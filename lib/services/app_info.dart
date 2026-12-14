@@ -1,0 +1,40 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+/// معلومات النسخة الحالية (تُقرأ تلقائياً من pubspec.yaml عند البناء)
+/// + تسجيل تراخيص الخطوط ونص القرآن حتى تظهر بصفحة التراخيص.
+class AppInfo {
+  AppInfo._();
+
+  static String version = '1.0.0';
+  static String buildNumber = '1';
+
+  static Future<void> init() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      if (info.version.isNotEmpty) version = info.version;
+      if (info.buildNumber.isNotEmpty) buildNumber = info.buildNumber;
+    } catch (_) {
+      // بالاختبارات أو إذا صار خلل، نبقى على القيمة الافتراضية
+    }
+    _registerLicenses();
+  }
+
+  static void _registerLicenses() {
+    LicenseRegistry.addLicense(() async* {
+      final amiri = await rootBundle.loadString('assets/fonts/OFL-Amiri.txt');
+      yield LicenseEntryWithLineBreaks(['خط أميري - Amiri font'], amiri);
+      final tajawal = await rootBundle.loadString(
+        'assets/fonts/OFL-Tajawal.txt',
+      );
+      yield LicenseEntryWithLineBreaks(['خط تجوال - Tajawal font'], tajawal);
+      yield const LicenseEntryWithLineBreaks(
+        ['نص القرآن الكريم - Tanzil Quran Text'],
+        'Quran text: Tanzil Quran Text (Simple), Tanzil Project - https://tanzil.net\n'
+        'License: Creative Commons Attribution 3.0 (CC BY 3.0).\n'
+        'The text is included verbatim, without any change.',
+      );
+    });
+  }
+}

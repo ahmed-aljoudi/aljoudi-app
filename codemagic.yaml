@@ -1,0 +1,76 @@
+# بناء تطبيق الجودي على Codemagic (codemagic.io) بدون الحاجة لكمبيوتر ماك.
+# الشرح الكامل بدليل النشر: docs/دليل_النشر.html
+#
+# قبل التشغيل، بموقع Codemagic:
+#  - أندرويد: Team settings > Code signing identities > Android keystores
+#    ارفع ملف upload-keystore.jks وسمّيه (Reference name): aljoodi_keystore
+#  - آيفون: Team settings > Integrations > Developer Portal
+#    اربط حساب Apple (App Store Connect API key) وسمّيه: aljoodi_asc
+
+workflows:
+  android-test:
+    name: الجودي - أندرويد (تجربة APK بدون توقيع)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+    scripts:
+      - name: تحميل المكتبات
+        script: flutter pub get
+      - name: بناء ملف APK للتجربة على الموبايل
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+
+  android-release:
+    name: الجودي - أندرويد (للنشر)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      android_signing:
+        - aljoodi_keystore
+    scripts:
+      - name: تحميل المكتبات
+        script: flutter pub get
+      - name: فحص الكود والاختبارات
+        script: |
+          flutter analyze
+          flutter test
+      - name: بناء ملف المتجر AAB
+        script: flutter build appbundle --release
+      - name: بناء ملف APK للتجربة على الموبايل
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab
+      - build/app/outputs/flutter-apk/*.apk
+
+  ios-release:
+    name: الجودي - آيفون (للنشر)
+    max_build_duration: 90
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: aljoodi_asc
+    environment:
+      flutter: stable
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.aljoodi.app
+    scripts:
+      - name: تحميل المكتبات
+        script: flutter pub get
+      - name: تجهيز التوقيع
+        script: xcode-project use-profiles
+      - name: فحص واختبارات
+        script: |
+          flutter analyze
+          flutter test
+      - name: بناء ملف IPA
+        script: flutter build ipa --release --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

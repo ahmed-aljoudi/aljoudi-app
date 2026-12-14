@@ -1,0 +1,224 @@
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../services/settings_service.dart';
+import '../theme/app_theme.dart';
+import '../utils/arabic.dart';
+import '../widgets/common.dart';
+
+class TasbeehPhrase {
+  final String key;
+  final String text;
+  const TasbeehPhrase(this.key, this.text);
+}
+
+/// لإضافة تسبيحة جديدة: زيد سطر هنا بمفتاح جديد (key) ما مستخدم قبل
+const List<TasbeehPhrase> kTasbeeh = [
+  TasbeehPhrase('subhan', 'سُبْحَانَ اللَّهِ'),
+  TasbeehPhrase('hamd', 'الْحَمْدُ لِلَّهِ'),
+  TasbeehPhrase('akbar', 'اللَّهُ أَكْبَرُ'),
+  TasbeehPhrase('istighfar', 'أَسْتَغْفِرُ اللَّهَ'),
+];
+
+/// المسبحة الإلكترونية: العدد ينحفظ لكل تسبيحة
+class TasbeehScreen extends StatefulWidget {
+  const TasbeehScreen({super.key});
+  @override
+  State<TasbeehScreen> createState() => _TasbeehScreenState();
+}
+
+class _TasbeehScreenState extends State<TasbeehScreen> {
+  int _selected = 0;
+
+  TasbeehPhrase get _phrase => kTasbeeh[_selected];
+
+  void _count(SettingsService s) {
+    final next = s.tasbeehCount(_phrase.key) + 1;
+    if (next % 33 == 0) {
+      HapticFeedback.heavyImpact(); // اهتزاز أقوى كل ٣٣
+    } else {
+      HapticFeedback.selectionClick();
+    }
+    s.setTasbeehCount(_phrase.key, next);
+  }
+
+  Future<void> _reset(SettingsService s) async {
+    final ok = await confirmAction(
+      context,
+      title: 'تصفير العداد',
+      message: 'راح يرجع عداد "${_phrase.text}" إلى صفر. متأكد؟',
+      confirmLabel: 'صفّر',
+    );
+    if (!ok) return;
+    await s.setTasbeehCount(_phrase.key, 0);
+    if (mounted) showSnack(context, 'تم تصفير العداد');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final count = s.tasbeehCount(_phrase.key);
+    final total = kTasbeeh.fold<int>(0, (a, p) => a + s.tasbeehCount(p.key));
+    final size = MediaQuery.of(context).size;
+    final circle = (size.width * 0.62).clamp(200.0, 320.0);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('المسبحة'),
+        actions: [
+          IconButton(
+            tooltip: 'تصفير',
+            icon: const Icon(Icons.restart_alt),
+            onPressed: () => _reset(s),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
+        children: [
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var i = 0; i < kTasbeeh.length; i++)
+                ChoiceChip(
+                  label: Text(
+                    kTasbeeh[i].text,
+                    style: TextStyle(
+                      fontFamily: AppTheme.duaFont,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: i == _selected ? AppColors.white : AppColors.green,
+                    ),
+                  ),
+                  selected: i == _selected,
+                  selectedColor: AppColors.green,
+                  backgroundColor: AppColors.white,
+                  showCheckmark: false,
+                  side: const BorderSide(color: AppColors.gold),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
+                  onSelected: (_) => setState(() => _selected = i),
+                ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Text(
+            _phrase.text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: AppTheme.duaFont,
+              fontSize: 36,
+              fontWeight: FontWeight.w700,
+              color: AppColors.green,
+            ),
+          ),
+          const SizedBox(height: 20),
+          Center(
+            child: Semantics(
+              button: true,
+              label: 'اضغط للتسبيح',
+              child: GestureDetector(
+                onTap: () => _count(s),
+                child: Container(
+                  width: circle,
+                  height: circle,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const RadialGradient(
+                      colors: [AppColors.greenMid, AppColors.green],
+                    ),
+                    border: Border.all(color: AppColors.gold, width: 6),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x44000000),
+                        blurRadius: 16,
+                        offset: Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        Arabic.digits(count),
+                        style: const TextStyle(
+                          fontSize: 72,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.gold,
+                        ),
+                      ),
+                      const Text(
+                        'اضغط هنا',
+                        style: TextStyle(fontSize: 19, color: AppColors.white),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  for (final p in kTasbeeh)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        children: [
+                          Text(
+                            p.text,
+                            style: const TextStyle(
+                              fontFamily: AppTheme.duaFont,
+                              fontSize: 20,
+                            ),
+                          ),
+                          const Spacer(),
+                          Text(
+                            Arabic.digits(s.tasbeehCount(p.key)),
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.green,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const Divider(),
+                  Row(
+                    children: [
+                      const Text(
+                        'المجموع الكلي',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        Arabic.digits(total),
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.gold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

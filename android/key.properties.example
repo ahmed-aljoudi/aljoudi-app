@@ -1,0 +1,6 @@
+# انسخ هذا الملف باسم key.properties بنفس المجلد (android/) واملأ القيم.
+# لا ترسل هذا الملف ولا ملف المفتاح (.jks) لأي أحد، ولا ترفعه على الإنترنت.
+storePassword=اكتب_كلمة_سر_المخزن
+keyPassword=اكتب_كلمة_سر_المفتاح
+keyAlias=upload
+storeFile=/المسار/الكامل/upload-keystore.jks

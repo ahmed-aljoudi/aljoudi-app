@@ -1,0 +1,29 @@
+import 'package:flutter/services.dart';
+import 'package:hijri/hijri_calendar.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+import 'app.dart';
+import 'services/app_info.dart';
+import 'services/notification_service.dart';
+import 'services/quran_service.dart';
+import 'services/settings_service.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  tzdata.initializeTimeZones();
+  await initializeDateFormatting('ar');
+  HijriCalendar.setLocal('ar');
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
+  final prefs = await SharedPreferences.getInstance();
+  final settings = SettingsService(prefs);
+
+  await AppInfo.init();
+  await QuranService.load();
+  await NotificationService.init();
+
+  runApp(AljoodiApp(settings: settings));
+}
