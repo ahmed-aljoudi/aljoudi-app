@@ -7,7 +7,8 @@ const Map<String, String> kStringsEn = {
   'retry': 'Try again',
   'confirm_yes': 'Yes, sure',
   'confirm_no': 'No, go back',
-  'net_error': "We couldn't reach the internet. Check your connection and try again.",
+  'net_error':
+      "We couldn't reach the internet. Check your connection and try again.",
   'no_results': 'No results',
   'open_settings': 'Open settings',
   'minutes_n': '{n} min',
@@ -58,14 +59,16 @@ const Map<String, String> kStringsEn = {
   'st_place': 'Your place',
   'st_method': 'Calculation method',
   'st_asr_later': 'Later Asr time',
-  'st_asr_later_hint': 'On: shadow twice the object. Off: shadow equal to the object (earlier)',
+  'st_asr_later_hint':
+      'On: shadow twice the object. Off: shadow equal to the object (earlier)',
   'st_offsets': 'Adjust times by minutes',
   'st_offsets_hint':
       "If your mosque or local calendar differs by a few minutes, adjust it here.",
   'st_min_short': 'm',
   'st_reset_offsets': 'Reset all adjustments to zero',
   'st_reset_offsets_title': 'Reset adjustments',
-  'st_reset_offsets_msg': 'All minute adjustments will go back to zero. Are you sure?',
+  'st_reset_offsets_msg':
+      'All minute adjustments will go back to zero. Are you sure?',
   'st_offsets_reset_done': 'Times are back to the original calculation',
   'st_notifications': 'Notifications',
   'st_notify_before': 'Alert before adhan',
@@ -73,12 +76,15 @@ const Map<String, String> kStringsEn = {
   'st_minutes_before': 'Minutes before adhan',
   'st_notify_at_adhan': 'Alert at adhan time',
   'st_alert_sounds': 'Alert sound for each prayer',
-  'st_alert_sounds_hint': 'A tone, the device sound, or silent, and loud alerts',
+  'st_alert_sounds_hint':
+      'A tone, the device sound, or silent, and loud alerts',
   'st_reminders': 'Reminders & sunnahs',
-  'st_reminders_hint': 'Fajr, night prayer, Duha, Witr, adhkar, daily hadith, fasting',
+  'st_reminders_hint':
+      'Fajr, night prayer, Duha, Witr, adhkar, daily hadith, fasting',
   'st_allow_notifs': 'Allow notifications',
   'st_notifs_on': 'Notifications are on ✅',
-  'st_notifs_off': "Notifications weren't allowed. You can turn them on in your device settings",
+  'st_notifs_off':
+      "Notifications weren't allowed. You can turn them on in your device settings",
   'st_test_notif': 'Send a test alert now',
   'st_quran': 'The Holy Quran',
   'st_reciter': 'Chosen reciter',
@@ -91,7 +97,8 @@ const Map<String, String> kStringsEn = {
   'st_download_offline': 'Download for offline reading',
   'st_downloading': 'Downloading...',
   'st_downloaded': 'Downloaded ✅',
-  'st_download_failed': "The download didn't finish. Check your internet and try again",
+  'st_download_failed':
+      "The download didn't finish. Check your internet and try again",
   'st_clear_cache': 'Delete downloaded texts',
   'st_cache_size': '{mb} MB',
   'st_clear_cache_title': 'Delete downloaded texts',
@@ -116,8 +123,10 @@ const Map<String, String> kStringsEn = {
   'iraq_cities': 'Cities of Iraq',
   'place_set': 'Your place is now {name}',
   'locate_off': 'Location is off on your device. Turn it on?',
-  'locate_denied': "The app isn't allowed to know your location. You can allow it in settings.",
-  'locate_failed': "We couldn't find your location. Try again or search for your city.",
+  'locate_denied':
+      "The app isn't allowed to know your location. You can allow it in settings.",
+  'locate_failed':
+      "We couldn't find your location. Try again or search for your city.",
   'source_geocoding': 'City search by Open-Meteo, with data from GeoNames',
 
   // ---------- Alert sounds ----------
@@ -127,7 +136,8 @@ const Map<String, String> kStringsEn = {
   'same_sound_all': 'Same sound for all prayers',
   'preview_sound': 'Hear the sound',
   'loud_alerts': 'Loud alerts',
-  'loud_alerts_hint': 'Rings like an alarm, even in silent mode (on some devices)',
+  'loud_alerts_hint':
+      'Rings like an alarm, even in silent mode (on some devices)',
   'test_alert': 'Test the alert',
   'adhan_voices_soon':
       "Adhan recordings by muezzins will come in a later update, in sha Allah, once we've confirmed recordings that are allowed to be used.",
@@ -186,7 +196,8 @@ const Map<String, String> kStringsEn = {
   'notif_tahajjud_title': 'The last third of the night',
   'notif_tahajjud_body': 'A time for night prayer and dua. Fajr is at {fajr}',
   'notif_test_title': 'Aljoodi test alert',
-  'notif_test_body': 'If you heard the sound and see this alert, notifications work ✅',
+  'notif_test_body':
+      'If you heard the sound and see this alert, notifications work ✅',
 
   // ---------- Mushaf ----------
   'quran_title': 'The Holy Quran',
@@ -224,7 +235,8 @@ const Map<String, String> kStringsEn = {
   'copy_verse': 'Copy',
   'share_verse': 'Share',
   'verse_copied': 'Verse copied',
-  'text_needs_net': 'This text needs internet the first time, then it stays saved.',
+  'text_needs_net':
+      'This text needs internet the first time, then it stays saved.',
   'edition_credit': 'Source: {name}',
   'source_alquran_cloud':
       'Translations and tafsirs from the free alquran.cloud; rights belong to their authors',
@@ -232,7 +244,8 @@ const Map<String, String> kStringsEn = {
   // ---------- Bookmarks & khatma ----------
   'bookmarks': 'Bookmarks',
   'bookmarks_n': '{n} bookmarks',
-  'bookmarks_empty': 'No bookmarks yet.\nTap the bookmark icon on any page to save it.',
+  'bookmarks_empty':
+      'No bookmarks yet.\nTap the bookmark icon on any page to save it.',
   'bookmark_add': 'Add bookmark',
   'bookmark_remove': 'Remove bookmark',
   'bookmark_added': 'Bookmark saved',
@@ -246,15 +259,18 @@ const Map<String, String> kStringsEn = {
   'khatma_in_days': 'In {n} days',
   'khatma_pages_day': '{n} pages a day',
   'khatma_day': 'Day {day} of {days}',
-  'khatma_done': 'Masha Allah, you finished the Quran! May Allah accept it from you',
+  'khatma_done':
+      'Masha Allah, you finished the Quran! May Allah accept it from you',
   'khatma_progress': 'Read {done} of {total} pages',
   'khatma_today_left': '{n} pages left for today',
   'khatma_today_done': "You've finished today's portion, barakallahu feek",
   'khatma_continue': 'Continue from page {n}',
   'khatma_set_page': 'Set where you reached',
   'khatma_reset': 'Start a new khatma',
-  'khatma_reset_msg': 'Your progress in the current khatma will be erased. Are you sure?',
-  'khatma_hint': 'Pages are counted from the last page you reach in the mushaf.',
+  'khatma_reset_msg':
+      'Your progress in the current khatma will be erased. Are you sure?',
+  'khatma_hint':
+      'Pages are counted from the last page you reach in the mushaf.',
 
   // ---------- Listen ----------
   'listen_title': 'Listen to the Quran',
@@ -270,7 +286,8 @@ const Map<String, String> kStringsEn = {
   'play_all': 'Play all',
   'my_reciter': 'My reciter ✓',
   'set_my_reciter': 'Make my reciter',
-  'set_my_reciter_hint': 'The reciter you choose recites for you from the mushaf',
+  'set_my_reciter_hint':
+      'The reciter you choose recites for you from the mushaf',
   'reciter_set_done': 'Now your chosen reciter',
   'surahs_count': '{n} surahs',
   'now_listening': 'Listening: {name}',
@@ -306,7 +323,8 @@ const Map<String, String> kStringsEn = {
   'left_to_iftar': 'Time left until iftar',
   'fast_accepted': 'May Allah accept your fast 🌙',
   'ramadan_in_days': '{n} days until Ramadan',
-  'ramadan_starts_on': 'Expected to start {date}, per your country\'s announcement',
+  'ramadan_starts_on':
+      'Expected to start {date}, per your country\'s announcement',
   'ramadan_unknown': "We couldn't calculate the start of Ramadan",
   'ramadan_reminders': 'Ramadan reminders',
   'suhoor_reminder': 'Suhoor reminder',
@@ -322,25 +340,31 @@ const Map<String, String> kStringsEn = {
   'table_day': 'Day',
   'table_date': 'Date',
   'hijri_adjust': 'Adjust the Hijri date',
-  'hijri_adjust_hint': 'If the month starts a day or two differently in your country, adjust it here',
+  'hijri_adjust_hint':
+      'If the month starts a day or two differently in your country, adjust it here',
   'hijri_calc_note':
       'The Hijri date is calculated with the Umm al-Qura calendar; the official start of each month follows your country\'s announcement.',
   'notif_fast_title': 'Fasting reminder 🌙',
   'notif_ramadan_start_title': 'Ramadan Kareem 🌙',
-  'notif_ramadan_start_body': 'Tomorrow is the first day of Ramadan by the calendar. Check your country\'s announcement',
+  'notif_ramadan_start_body':
+      'Tomorrow is the first day of Ramadan by the calendar. Check your country\'s announcement',
   'notif_suhoor_title': 'Suhoor time',
-  'notif_suhoor_body': 'Take suhoor, for in suhoor there is blessing. Imsak is at {fajr}',
+  'notif_suhoor_body':
+      'Take suhoor, for in suhoor there is blessing. Imsak is at {fajr}',
   'notif_iftar_title': 'Time to break your fast. May Allah accept it',
   'notif_qadr_title': 'One of the last ten nights',
 
   // ---------- Audio downloads ----------
-  'download_hint': 'Tap the download arrow to listen to a surah without internet',
+  'download_hint':
+      'Tap the download arrow to listen to a surah without internet',
   'download_surah': 'Download surah',
   'delete_download_title': 'Delete downloaded surah',
-  'delete_download_msg': 'This surah will be deleted from your device; you can download it again. Are you sure?',
+  'delete_download_msg':
+      'This surah will be deleted from your device; you can download it again. Are you sure?',
   'audio_downloads': 'Downloaded recitations',
   'audio_downloads_clear': 'Delete all downloaded recitations',
-  'audio_downloads_clear_msg': 'All downloaded surahs will be deleted from your device. Are you sure?',
+  'audio_downloads_clear_msg':
+      'All downloaded surahs will be deleted from your device. Are you sure?',
 
   // ---------- Alert reliability & permissions ----------
   'allow': 'Allow',
@@ -361,8 +385,10 @@ const Map<String, String> kStringsEn = {
   'location_why_body':
       'We use your location once to calculate prayer times and the qibla for your exact place.\nIt stays on your device and is never sent anywhere. If you prefer, you can pick your city from the list instead.',
   'notif_refresh_title': 'Refresh adhan times',
-  'notif_refresh_body': 'Open Aljoodi once so we can prepare the adhan for the coming days',
-  'travel_detected': 'Your phone is in a different time zone. If you travelled, update your location to keep the adhan on time',
+  'notif_refresh_body':
+      'Open Aljoodi once so we can prepare the adhan for the coming days',
+  'travel_detected':
+      'Your phone is in a different time zone. If you travelled, update your location to keep the adhan on time',
   'travel_update': 'Update',
   // ---------- Ayah-by-ayah listening ----------
   'ayah_listen': 'Listen',
@@ -382,7 +408,8 @@ const Map<String, String> kStringsEn = {
   'ayah_n': 'Ayah {n}',
   'continue_listening': 'Continue listening',
   'notif_kahf_title': 'Blessed Friday 🌿',
-  'notif_kahf_body': "Don't forget Surat al-Kahf: \"Whoever reads Surat al-Kahf on Friday, light will shine for him between the two Fridays\" (al-Hakim and al-Bayhaqi; graded sahih by al-Albani)",
+  'notif_kahf_body':
+      "Don't forget Surat al-Kahf: \"Whoever reads Surat al-Kahf on Friday, light will shine for him between the two Fridays\" (al-Hakim and al-Bayhaqi; graded sahih by al-Albani)",
   'kahf_notif': 'Surat al-Kahf on Friday',
   'kahf_notif_hint': 'A reminder every Friday morning; tap to open the surah',
   'notif_khatma_title': "Today's khatma portion",
@@ -397,23 +424,33 @@ const Map<String, String> kStringsEn = {
   // ---------- Hadith encyclopedia ----------
   'home_hadith': 'Hadith',
   'hadith_title': 'Prophetic Hadith',
-  'hadith_intro': 'Selected hadiths with their grade, source, explanation and lessons, sorted by topic. What you open is saved for offline use.',
+  'hadith_intro':
+      'Selected hadiths with their grade, source, explanation and lessons, sorted by topic. What you open is saved for offline use.',
   'hadith_all_in_section': 'All hadiths in this section',
   'hadith_count': '{n} hadiths',
   'hadith_explanation': 'Explanation',
   'hadith_benefits': 'Lessons from the hadith',
   'hadith_words': 'Word meanings',
   'hadith_reference': 'References',
-  'source_hadeethenc': 'Hadiths and explanations from the Encyclopedia of Translated Prophetic Hadiths, HadeethEnc.com',
+  'source_hadeethenc':
+      'Hadiths and explanations from the Encyclopedia of Translated Prophetic Hadiths, HadeethEnc.com',
   'share': 'Share',
   'copy': 'Copy',
   'copied': 'Copied ✓',
   'tajweed_colors': 'Color-coded tajweed',
-  'tajweed_colors_hint': 'Colors the rules in the mushaf (needs internet once per surah)',
+  'tajweed_colors_hint':
+      'Colors the rules in the mushaf (needs internet once per surah)',
   'tajweed_lessons': 'Tajweed colors explained',
-  'tajweed_need_net': 'The color-coded mushaf needs internet the first time, then works offline.',
-  'tajweed_intro': 'Each color in the mushaf marks a rule. Tap ▶ to hear the example.',
+  'tajweed_need_net':
+      'The color-coded mushaf needs internet the first time, then works offline.',
+  'tajweed_intro':
+      'Each color in the mushaf marks a rule. Tap ▶ to hear the example.',
   'home_tajweed': 'Tajweed',
   'source_tajweed': 'Color-coded text from alquran.cloud (open project).',
   'welcome_language': 'Language: {name}',
+  'st_appearance': 'Appearance',
+  'theme_system': 'Like phone',
+  'theme_light': 'Light',
+  'theme_dark': 'Dark',
+  'night_mode_app_on': 'The whole app is in dark mode now',
 };

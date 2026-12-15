@@ -14,11 +14,11 @@ class QuranTextApi {
 
   static final Map<String, List<String>> _memory = {};
 
-  static TextEdition edition(String id) => [
-        ...MediaConfig.translations,
-        ...MediaConfig.tafsirs,
-      ].firstWhere((e) => e.id == id,
-          orElse: () => TextEdition(id, id, id, id.split('.').first, id));
+  static TextEdition edition(String id) =>
+      [...MediaConfig.translations, ...MediaConfig.tafsirs].firstWhere(
+        (e) => e.id == id,
+        orElse: () => TextEdition(id, id, id, id.split('.').first, id),
+      );
 
   static Future<Directory> _dir() async {
     final base = await getApplicationSupportDirectory();
@@ -34,7 +34,9 @@ class QuranTextApi {
     if (cached != null) return cached;
     final file = File('${(await _dir()).path}/${editionId}_$surah.json');
     if (file.existsSync()) {
-      final list = List<String>.from(jsonDecode(await file.readAsString()) as List);
+      final list = List<String>.from(
+        jsonDecode(await file.readAsString()) as List,
+      );
       _memory[key] = list;
       return list;
     }
@@ -68,14 +70,20 @@ class QuranTextApi {
     String body;
     try {
       final res = await http
-          .get(Uri.parse('${MediaConfig.quranTextApi}/edition?format=text&type=$type'))
+          .get(
+            Uri.parse(
+              '${MediaConfig.quranTextApi}/edition?format=text&type=$type',
+            ),
+          )
           .timeout(const Duration(seconds: 20));
       if (res.statusCode != 200) throw HttpException('${res.statusCode}');
       body = utf8.decode(res.bodyBytes);
       await file.writeAsString(body);
     } catch (e) {
       if (!file.existsSync()) {
-        return type == 'tafsir' ? MediaConfig.tafsirs : MediaConfig.translations;
+        return type == 'tafsir'
+            ? MediaConfig.tafsirs
+            : MediaConfig.translations;
       }
       body = await file.readAsString();
     }
@@ -89,21 +97,25 @@ class QuranTextApi {
     for (final e in (data['data'] as List? ?? const [])) {
       final m = Map<String, dynamic>.from(e as Map);
       final id = '${m['identifier']}';
-      final known = [...MediaConfig.translations, ...MediaConfig.tafsirs]
-          .where((x) => x.id == id);
+      final known = [
+        ...MediaConfig.translations,
+        ...MediaConfig.tafsirs,
+      ].where((x) => x.id == id);
       if (known.isNotEmpty) {
         out.add(known.first);
         continue;
       }
       final lang = '${m['language']}';
-      out.add(TextEdition(
-        id,
-        '${m['name']}',
-        '${m['englishName']}',
-        lang,
-        '${m['englishName']}',
-        rtl: m['direction'] == 'rtl',
-      ));
+      out.add(
+        TextEdition(
+          id,
+          '${m['name']}',
+          '${m['englishName']}',
+          lang,
+          '${m['englishName']}',
+          rtl: m['direction'] == 'rtl',
+        ),
+      );
     }
     return out;
   }
@@ -119,8 +131,14 @@ class QuranTextApi {
     for (final su in ((data['data'] as Map)['surahs'] as List)) {
       final m = Map<String, dynamic>.from(su as Map);
       final n = (m['number'] as num).toInt();
-      final list = parseSurah(jsonEncode({'data': {'ayahs': m['ayahs']}}));
-      await File('${dir.path}/${editionId}_$n.json').writeAsString(jsonEncode(list));
+      final list = parseSurah(
+        jsonEncode({
+          'data': {'ayahs': m['ayahs']},
+        }),
+      );
+      await File(
+        '${dir.path}/${editionId}_$n.json',
+      ).writeAsString(jsonEncode(list));
       _memory['$editionId/$n'] = list;
     }
   }

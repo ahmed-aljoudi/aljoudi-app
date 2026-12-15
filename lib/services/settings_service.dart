@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/app_config.dart';
+import '../theme/app_theme.dart';
 import '../models/city.dart';
 
 /// طرق حساب مواقيت الصلاة المتاحة بالإعدادات
@@ -40,17 +41,41 @@ const List<CalcMethodOption> kCalcMethods = [
 /// طريقة الحساب المناسبة لكل دولة (تنختار تلقائياً لما يختار مكان جديد،
 /// ويقدر يغيّرها بعدين). الدول اللي مو موجودة هنا: رابطة العالم الإسلامي.
 const Map<String, String> kCountryMethods = {
-  'SA': 'umm_al_qura', 'YE': 'umm_al_qura',
-  'EG': 'egyptian', 'SD': 'egyptian', 'LY': 'egyptian', 'SY': 'egyptian',
-  'LB': 'egyptian', 'PS': 'egyptian', 'SO': 'egyptian',
-  'PK': 'karachi', 'IN': 'karachi', 'BD': 'karachi', 'AF': 'karachi',
-  'KW': 'kuwait', 'QA': 'qatar', 'AE': 'dubai', 'BH': 'gulf', 'OM': 'gulf',
-  'TR': 'turkiye', 'AZ': 'turkiye', 'IR': 'tehran',
-  'US': 'isna', 'CA': 'isna',
-  'GB': 'moonsighting', 'IE': 'moonsighting',
-  'MY': 'singapore', 'SG': 'singapore', 'BN': 'singapore',
-  'ID': 'indonesia', 'FR': 'france', 'RU': 'russia', 'JO': 'jordan',
-  'DZ': 'algeria', 'MA': 'morocco', 'TN': 'tunisia',
+  'SA': 'umm_al_qura',
+  'YE': 'umm_al_qura',
+  'EG': 'egyptian',
+  'SD': 'egyptian',
+  'LY': 'egyptian',
+  'SY': 'egyptian',
+  'LB': 'egyptian',
+  'PS': 'egyptian',
+  'SO': 'egyptian',
+  'PK': 'karachi',
+  'IN': 'karachi',
+  'BD': 'karachi',
+  'AF': 'karachi',
+  'KW': 'kuwait',
+  'QA': 'qatar',
+  'AE': 'dubai',
+  'BH': 'gulf',
+  'OM': 'gulf',
+  'TR': 'turkiye',
+  'AZ': 'turkiye',
+  'IR': 'tehran',
+  'US': 'isna',
+  'CA': 'isna',
+  'GB': 'moonsighting',
+  'IE': 'moonsighting',
+  'MY': 'singapore',
+  'SG': 'singapore',
+  'BN': 'singapore',
+  'ID': 'indonesia',
+  'FR': 'france',
+  'RU': 'russia',
+  'JO': 'jordan',
+  'DZ': 'algeria',
+  'MA': 'morocco',
+  'TN': 'tunisia',
 };
 
 /// أسماء الأوقات المحفوظة بالتعديلات اليدوية
@@ -73,7 +98,8 @@ class SettingsService extends ChangeNotifier {
   final SharedPreferences _prefs;
 
   int cityIndex = 0;
-  City? customPlace; // مكان من البحث أو من موقع الجهاز (null = مدينة عراقية من القائمة)
+  City?
+  customPlace; // مكان من البحث أو من موقع الجهاز (null = مدينة عراقية من القائمة)
   String methodKey = 'mwl';
   bool hanafiAsr = false;
   Map<String, int> offsets = {for (final k in kPrayerKeys) k: 0};
@@ -104,6 +130,9 @@ class SettingsService extends ChangeNotifier {
   // ---------- المصحف ----------
   int mushafColor = 0; // رقم لون صفحة المصحف من kMushafColors
   bool nightMode = false;
+
+  /// شكل التطبيق: 'system' يتبع الموبايل، 'light' نهاري، 'dark' ليلي
+  String appTheme = 'system';
   bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
   bool keepScreenOn = true;
   bool showTranslation = false;
@@ -119,7 +148,8 @@ class SettingsService extends ChangeNotifier {
   // ---------- أصوات التنبيه ----------
   /// صوت تنبيه كل صلاة: default / silent / tone_soft / tone_bell / tone_short / adhan_xxx
   Map<String, String> prayerSounds = {};
-  bool loudAlerts = true; // التنبيه على صوت المنبّه (عالي حتى لو صوت الوسائط واطي)
+  bool loudAlerts =
+      true; // التنبيه على صوت المنبّه (عالي حتى لو صوت الوسائط واطي)
 
   // ---------- تنبيهات الأذكار ----------
   bool morningAdhkarOn = true;
@@ -227,6 +257,7 @@ class SettingsService extends ChangeNotifier {
     reciterName = _prefs.getString('reciterName') ?? '';
     mushafColor = _prefs.getInt('mushafColor') ?? 0;
     nightMode = _prefs.getBool('nightMode') ?? false;
+    appTheme = _prefs.getString('appTheme') ?? 'system';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
@@ -238,7 +269,9 @@ class SettingsService extends ChangeNotifier {
     final b = _prefs.getString('bookmarks');
     if (b != null) {
       bookmarks = (jsonDecode(b) as List)
-          .map((e) => QuranBookmark.fromJson(Map<String, dynamic>.from(e as Map)))
+          .map(
+            (e) => QuranBookmark.fromJson(Map<String, dynamic>.from(e as Map)),
+          )
           .toList();
     }
     final ks = _prefs.getString('khatmaStart');
@@ -419,6 +452,15 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setAppTheme(String v) async {
+    appTheme = v;
+    await _prefs.setString('appTheme', v);
+    notifyListeners();
+  }
+
+  /// هل المصحف يطلع بالألوان الليلية (اختيار المصحف أو التطبيق كله ليلي)
+  bool get mushafNight => nightMode || AppColors.dark;
+
   Future<void> setTajweedColors(bool v) async {
     tajweedColors = v;
     await _prefs.setBool('tajweedColors', v);
@@ -564,7 +606,11 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setDhikrReminder({bool? on, int? everyHours, String? sound}) async {
+  Future<void> setDhikrReminder({
+    bool? on,
+    int? everyHours,
+    String? sound,
+  }) async {
     if (on != null) dhikrReminderOn = on;
     if (everyHours != null) dhikrEveryHours = everyHours;
     if (sound != null) dhikrSound = sound;
@@ -576,51 +622,51 @@ class SettingsService extends ChangeNotifier {
 
   /// مفتاح يتغيّر إذا تغيّر أي شي يأثر على التنبيهات
   String get notificationKey => [
-        cityIndex,
-        methodKey,
-        hanafiAsr,
-        offsets.toString(),
-        notifyBefore,
-        notifyAtAdhan,
-        minutesBefore,
-        prayerSounds.toString(),
-        loudAlerts,
-        morningAdhkarOn,
-        morningAdhkarMinute,
-        eveningAdhkarOn,
-        eveningAdhkarMinute,
-        sleepAdhkarOn,
-        sleepAdhkarMinute,
-        adhkarSound,
-        dhikrReminderOn,
-        dhikrEveryHours,
-        dhikrSound,
-        language,
-        customPlace?.toJson().toString(),
-        fajrWakeOn,
-        fajrWakeMinutes,
-        tahajjudOn,
-        duhaOn,
-        witrOn,
-        witrMinute,
-        rawatibOn,
-        afterFajrMaghribOn,
-        dailyHadithOn,
-        dailyHadithMinute,
-        kahfOn,
-        kahfMinute,
-        khatmaRemindOn,
-        khatmaRemindMinute,
-        khatmaStart,
-        khatmaDays,
-        hijriOffset,
-        (fastReminders.toList()..sort()).join(','),
-        fastRemindMinute,
-        suhoorOn,
-        suhoorMinutes,
-        iftarOn,
-        qadrOn,
-      ].join('|');
+    cityIndex,
+    methodKey,
+    hanafiAsr,
+    offsets.toString(),
+    notifyBefore,
+    notifyAtAdhan,
+    minutesBefore,
+    prayerSounds.toString(),
+    loudAlerts,
+    morningAdhkarOn,
+    morningAdhkarMinute,
+    eveningAdhkarOn,
+    eveningAdhkarMinute,
+    sleepAdhkarOn,
+    sleepAdhkarMinute,
+    adhkarSound,
+    dhikrReminderOn,
+    dhikrEveryHours,
+    dhikrSound,
+    language,
+    customPlace?.toJson().toString(),
+    fajrWakeOn,
+    fajrWakeMinutes,
+    tahajjudOn,
+    duhaOn,
+    witrOn,
+    witrMinute,
+    rawatibOn,
+    afterFajrMaghribOn,
+    dailyHadithOn,
+    dailyHadithMinute,
+    kahfOn,
+    kahfMinute,
+    khatmaRemindOn,
+    khatmaRemindMinute,
+    khatmaStart,
+    khatmaDays,
+    hijriOffset,
+    (fastReminders.toList()..sort()).join(','),
+    fastRemindMinute,
+    suhoorOn,
+    suhoorMinutes,
+    iftarOn,
+    qadrOn,
+  ].join('|');
 
   // ---------- مواقيت الصلاة ----------
   Future<void> setCity(int i) async {
@@ -817,18 +863,18 @@ class QuranBookmark {
   const QuranBookmark(this.page, this.surah, this.ayah, this.date);
 
   Map<String, dynamic> toJson() => {
-        'page': page,
-        'surah': surah,
-        'ayah': ayah,
-        'date': date.toIso8601String(),
-      };
+    'page': page,
+    'surah': surah,
+    'ayah': ayah,
+    'date': date.toIso8601String(),
+  };
 
   factory QuranBookmark.fromJson(Map<String, dynamic> m) => QuranBookmark(
-        (m['page'] as num).toInt(),
-        (m['surah'] as num).toInt(),
-        (m['ayah'] as num).toInt(),
-        DateTime.tryParse(m['date'] as String? ?? '') ?? DateTime.now(),
-      );
+    (m['page'] as num).toInt(),
+    (m['surah'] as num).toInt(),
+    (m['ayah'] as num).toInt(),
+    DateTime.tryParse(m['date'] as String? ?? '') ?? DateTime.now(),
+  );
 }
 
 /// يوصل الإعدادات لكل الشاشات

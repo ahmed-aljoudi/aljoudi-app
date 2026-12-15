@@ -61,9 +61,9 @@ class HadithDetail {
   factory HadithDetail.fromJson(Map<String, dynamic> m) {
     String s(String k) => '${m[k] ?? ''}'.trim();
     List<String> list(String k) => (m[k] is List)
-        ? [for (final x in m[k] as List) '$x'.trim()]
-              .where((e) => e.isNotEmpty)
-              .toList()
+        ? [
+            for (final x in m[k] as List) '$x'.trim(),
+          ].where((e) => e.isNotEmpty).toList()
         : const [];
     final words = <WordMeaning>[];
     final raw = m['words_meanings'] ?? m['words_meanings_ar'];
@@ -101,12 +101,72 @@ class HadithApi {
   static const source = 'HadeethEnc.com';
 
   static const Set<String> _langs = {
-    'ar', 'en', 'ur', 'es', 'id', 'ug', 'bn', 'fr', 'tr', 'ru', 'bs', 'si',
-    'hi', 'zh', 'fa', 'vi', 'tl', 'ku', 'ha', 'pt', 'ml', 'te', 'sw', 'ta',
-    'my', 'th', 'de', 'ja', 'ps', 'as', 'sq', 'sv', 'am', 'nl', 'gu', 'ky',
-    'ne', 'yo', 'lt', 'prs', 'sr', 'so', 'tg', 'rw', 'ro', 'hu', 'cs', 'mg',
-    'it', 'om', 'kn', 'wo', 'bg', 'az', 'el', 'uz', 'uk', 'ka', 'ln', 'mk',
-    'km', 'pa', 'mr', 'da', 'kmr', 'ms',
+    'ar',
+    'en',
+    'ur',
+    'es',
+    'id',
+    'ug',
+    'bn',
+    'fr',
+    'tr',
+    'ru',
+    'bs',
+    'si',
+    'hi',
+    'zh',
+    'fa',
+    'vi',
+    'tl',
+    'ku',
+    'ha',
+    'pt',
+    'ml',
+    'te',
+    'sw',
+    'ta',
+    'my',
+    'th',
+    'de',
+    'ja',
+    'ps',
+    'as',
+    'sq',
+    'sv',
+    'am',
+    'nl',
+    'gu',
+    'ky',
+    'ne',
+    'yo',
+    'lt',
+    'prs',
+    'sr',
+    'so',
+    'tg',
+    'rw',
+    'ro',
+    'hu',
+    'cs',
+    'mg',
+    'it',
+    'om',
+    'kn',
+    'wo',
+    'bg',
+    'az',
+    'el',
+    'uz',
+    'uk',
+    'ka',
+    'ln',
+    'mk',
+    'km',
+    'pa',
+    'mr',
+    'da',
+    'kmr',
+    'ms',
   };
 
   /// لغة الموسوعة المناسبة للغة الواجهة
@@ -151,10 +211,15 @@ class HadithApi {
   static Future<List<HadithCategory>> categories(String lang) async =>
       parseCategories(await _get('categories/list/?language=$lang'));
 
-  static Future<HadithPage> list(String lang, String categoryId, int page) async =>
-      parseList(await _get(
-        'hadeeths/list/?language=$lang&category_id=$categoryId&page=$page&per_page=20',
-      ));
+  static Future<HadithPage> list(
+    String lang,
+    String categoryId,
+    int page,
+  ) async => parseList(
+    await _get(
+      'hadeeths/list/?language=$lang&category_id=$categoryId&page=$page&per_page=20',
+    ),
+  );
 
   static Future<HadithDetail> one(String lang, String id) async {
     final v = await _get('hadeeths/one/?language=$lang&id=$id');
@@ -174,7 +239,8 @@ class HadithApi {
     return HadithPage(
       [
         for (final x in (m['data'] as List? ?? const []))
-          if (x is Map) HadithSummary('${x['id']}', '${x['title'] ?? ''}'.trim()),
+          if (x is Map)
+            HadithSummary('${x['id']}', '${x['title'] ?? ''}'.trim()),
       ],
       int.tryParse('${meta['current_page'] ?? 1}') ?? 1,
       int.tryParse('${meta['last_page'] ?? 1}') ?? 1,

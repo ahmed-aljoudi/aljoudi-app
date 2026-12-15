@@ -31,8 +31,9 @@ class _LiveScreenState extends State<LiveScreen> {
   Future<(List<LiveStation>, List<LiveStation>)> _load({
     bool refresh = false,
   }) async {
-    final tv = await MediaApi.liveTv(refresh: refresh)
-        .catchError((_) => <LiveStation>[]);
+    final tv = await MediaApi.liveTv(
+      refresh: refresh,
+    ).catchError((_) => <LiveStation>[]);
     final radios = await MediaApi.radios(refresh: refresh);
     final sorted = [
       for (final id in _topRadios) ...radios.where((r) => r.id == id),
@@ -78,7 +79,7 @@ class _LiveScreenState extends State<LiveScreen> {
                       vertical: 4,
                     ),
                     child: ListTile(
-                      leading: const CircleAvatar(
+                      leading: CircleAvatar(
                         backgroundColor: AppColors.pinkSoft,
                         child: Icon(Icons.live_tv, color: AppColors.primary),
                       ),
@@ -113,7 +114,7 @@ class _LiveScreenState extends State<LiveScreen> {
                     hintText: context.tr('search_radio'),
                     prefixIcon: const Icon(Icons.search),
                     filled: true,
-                    fillColor: AppColors.white,
+                    fillColor: AppColors.surface,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -140,7 +141,7 @@ class _LiveScreenState extends State<LiveScreen> {
                             ? AppColors.accentSoft
                             : null,
                         child: ListTile(
-                          leading: const Icon(
+                          leading: Icon(
                             Icons.radio,
                             color: AppColors.primaryMid,
                           ),
@@ -219,9 +220,7 @@ class _LiveVideoScreenState extends State<LiveVideoScreen> {
                 valueListenable: _c,
                 builder: (context, v, _) {
                   if (!v.isInitialized) {
-                    return const CircularProgressIndicator(
-                      color: AppColors.accent,
-                    );
+                    return CircularProgressIndicator(color: AppColors.accent);
                   }
                   return GestureDetector(
                     onTap: () => v.isPlaying ? _c.pause() : _c.play(),
@@ -239,9 +238,7 @@ class _LiveVideoScreenState extends State<LiveVideoScreen> {
                             color: Colors.white70,
                           ),
                         if (v.isBuffering)
-                          const CircularProgressIndicator(
-                            color: AppColors.accent,
-                          ),
+                          CircularProgressIndicator(color: AppColors.accent),
                       ],
                     ),
                   );

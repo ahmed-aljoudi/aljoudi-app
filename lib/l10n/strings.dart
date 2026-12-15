@@ -59,8 +59,9 @@ class Strings {
     return text;
   }
 
-  static bool isRtl(String lang) =>
-      kLanguages.firstWhere((l) => l.code == lang, orElse: () => kLanguages[0]).rtl;
+  static bool isRtl(String lang) => kLanguages
+      .firstWhere((l) => l.code == lang, orElse: () => kLanguages[0])
+      .rtl;
 }
 
 extension TrX on BuildContext {
@@ -69,6 +70,7 @@ extension TrX on BuildContext {
       Strings.get(AppScope.of(this).language, key, args);
 
   String get lang => AppScope.of(this).language;
+
   /// صحيح للعربي واللغات اللي أساسها العربي (مثل الكردية): الأرقام
   /// العربية وأسماء البيانات العربية
   bool get isAr => isArabicBase(AppScope.of(this).language);

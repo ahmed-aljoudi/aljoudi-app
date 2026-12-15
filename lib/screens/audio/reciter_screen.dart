@@ -71,7 +71,7 @@ class _ReciterScreenState extends State<ReciterScreen> {
                 decoration: InputDecoration(
                   labelText: context.tr('recitation_kind'),
                   filled: true,
-                  fillColor: AppColors.white,
+                  fillColor: AppColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -93,7 +93,7 @@ class _ReciterScreenState extends State<ReciterScreen> {
               padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
               child: Text(
                 _moshaf.name,
-                style: const TextStyle(fontSize: 17, color: AppColors.textSoft),
+                style: TextStyle(fontSize: 17, color: AppColors.textSoft),
               ),
             ),
           Padding(
@@ -102,7 +102,9 @@ class _ReciterScreenState extends State<ReciterScreen> {
               children: [
                 Expanded(
                   child: FilledButton.icon(
-                    onPressed: surahs.isEmpty ? null : () => _play(surahs.first),
+                    onPressed: surahs.isEmpty
+                        ? null
+                        : () => _play(surahs.first),
                     icon: const Icon(Icons.play_arrow_rounded),
                     label: Text(context.tr('play_all')),
                   ),
@@ -115,7 +117,10 @@ class _ReciterScreenState extends State<ReciterScreen> {
                         : () async {
                             await s.setReciter(r.id, _moshaf.id, r.name);
                             if (context.mounted) {
-                              showSnack(context, context.tr('reciter_set_done'));
+                              showSnack(
+                                context,
+                                context.tr('reciter_set_done'),
+                              );
                             }
                           },
                     icon: Icon(isMine ? Icons.check : Icons.favorite_border),
@@ -133,7 +138,7 @@ class _ReciterScreenState extends State<ReciterScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Text(
               context.tr('set_my_reciter_hint'),
-              style: const TextStyle(fontSize: 14, color: AppColors.textSoft),
+              style: TextStyle(fontSize: 14, color: AppColors.textSoft),
             ),
           ),
           SectionTitle(
@@ -144,7 +149,7 @@ class _ReciterScreenState extends State<ReciterScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Text(
               context.tr('download_hint'),
-              style: const TextStyle(fontSize: 14, color: AppColors.textSoft),
+              style: TextStyle(fontSize: 14, color: AppColors.textSoft),
             ),
           ),
           ValueListenableBuilder<int>(
@@ -166,11 +171,12 @@ class _ReciterScreenState extends State<ReciterScreen> {
                                 playing:
                                     np?.reciterId == r.id && np?.surah == n,
                                 downloaded: local.contains(n),
-                                progress: prog[AudioDownloads.progressKey(
-                                  r.id,
-                                  _moshaf,
-                                  n,
-                                )],
+                                progress:
+                                    prog[AudioDownloads.progressKey(
+                                      r.id,
+                                      _moshaf,
+                                      n,
+                                    )],
                                 onTap: () => _play(n),
                                 onDownload: () => _download(n),
                                 onDelete: () => _delete(n),
@@ -225,13 +231,13 @@ class _SurahRow extends StatelessWidget {
     } else if (downloaded) {
       dl = IconButton(
         tooltip: context.tr('delete_download_title'),
-        icon: const Icon(Icons.download_done_rounded, color: AppColors.primary),
+        icon: Icon(Icons.download_done_rounded, color: AppColors.primary),
         onPressed: onDelete,
       );
     } else {
       dl = IconButton(
         tooltip: context.tr('download_surah'),
-        icon: const Icon(Icons.download_rounded, color: AppColors.textSoft),
+        icon: Icon(Icons.download_rounded, color: AppColors.textSoft),
         onPressed: onDownload,
       );
     }
@@ -245,7 +251,7 @@ class _SurahRow extends StatelessWidget {
           backgroundColor: AppColors.primarySoft,
           child: Text(
             context.num(number),
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.primary,
               fontWeight: FontWeight.w700,
             ),

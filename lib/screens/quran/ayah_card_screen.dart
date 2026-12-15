@@ -19,12 +19,21 @@ class _CardStyle {
   const _CardStyle(this.background, this.text, this.accent);
 }
 
+// ألوان البطاقة ثابتة (ما تتغير ويا الوضع الليلي) حتى الصورة تطلع نفسها
 const _styles = [
-  _CardStyle(AppColors.warmGradient, Colors.white, Color(0xFFFFF3D6)),
+  _CardStyle(
+    LinearGradient(
+      begin: AlignmentDirectional.topStart,
+      end: AlignmentDirectional.bottomEnd,
+      colors: [Color(0xFFD9692B), Color(0xFFF2A93B), Color(0xFFEE9FB2)],
+    ),
+    Colors.white,
+    Color(0xFFFFF3D6),
+  ),
   _CardStyle(
     LinearGradient(colors: [Color(0xFFFFF8F1), Color(0xFFFCE6EC)]),
-    AppColors.text,
-    AppColors.primary,
+    Color(0xFF3A2418),
+    Color(0xFFB4501A),
   ),
   _CardStyle(
     LinearGradient(
@@ -33,7 +42,7 @@ const _styles = [
       colors: [Color(0xFF2B1D14), Color(0xFF4A2E1C)],
     ),
     Color(0xFFF7E7C6),
-    AppColors.accent,
+    Color(0xFFF2B33D),
   ),
   _CardStyle(
     LinearGradient(colors: [Color(0xFFFDE8D7), Color(0xFFFCEBC4)]),
@@ -44,7 +53,11 @@ const _styles = [
 
 /// يحوّل الآية لصورة حلوة تنشارك بالحالات، ويا اسم التطبيق صغير تحت
 class AyahCardScreen extends StatefulWidget {
-  const AyahCardScreen({super.key, required this.text, required this.reference});
+  const AyahCardScreen({
+    super.key,
+    required this.text,
+    required this.reference,
+  });
   final String text;
   final String reference;
   @override
@@ -60,7 +73,8 @@ class _AyahCardScreenState extends State<AyahCardScreen> {
     setState(() => _busy = true);
     final origin = btnCtx.findRenderObject() as RenderBox?;
     try {
-      final box = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      final box =
+          _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
       final image = await box.toImage(pixelRatio: 3);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
       final dir = await getTemporaryDirectory();

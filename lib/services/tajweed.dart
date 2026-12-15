@@ -7,8 +7,15 @@ class TajweedRule {
   final Color color;
   final String nameAr, nameEn, descAr, descEn;
   final (int, int) example; // سورة، آية
-  const TajweedRule(this.code, this.color, this.nameAr, this.nameEn,
-      this.descAr, this.descEn, this.example);
+  const TajweedRule(
+    this.code,
+    this.color,
+    this.nameAr,
+    this.nameEn,
+    this.descAr,
+    this.descEn,
+    this.example,
+  );
 
   String name(String lang) => isArabicBase(lang) ? nameAr : nameEn;
   String desc(String lang) => isArabicBase(lang) ? descAr : descEn;
@@ -23,60 +30,164 @@ class TajweedRule {
 
 /// المصدر: نسخة "المصحف الملوّن بأحكام التجويد" من alquran.cloud
 const List<TajweedRule> kTajweedRules = [
-  TajweedRule('g', Color(0xFFFF7E1E), 'الغنّة', 'Ghunnah',
-      'صوت من الأنف بمقدار حركتين، بالنون والميم المشددتين.',
-      'A nasal sound held for two counts on a doubled noon or meem.', (108, 3)),
-  TajweedRule('f', Color(0xFF9400A8), 'الإخفاء', 'Ikhfa',
-      'النون الساكنة أو التنوين يُخفى عند ١٥ حرف، ويا غنّة.',
-      'Noon sakinah or tanween is hidden before 15 letters, with ghunnah.', (113, 2)),
-  TajweedRule('a', Color(0xFF169777), 'الإدغام بغنّة', 'Idgham with ghunnah',
-      'النون الساكنة أو التنوين تندمج بحروف (ي ن م و) ويا غنّة.',
-      'Noon sakinah or tanween merges into ي ن م و with ghunnah.', (99, 7)),
-  TajweedRule('u', Color(0xFF169200), 'الإدغام بلا غنّة', 'Idgham without ghunnah',
-      'النون الساكنة أو التنوين تندمج باللام والراء بدون غنّة.',
-      'Noon sakinah or tanween merges into ل and ر without ghunnah.', (2, 5)),
-  TajweedRule('i', Color(0xFF26BFFD), 'الإقلاب', 'Iqlab',
-      'النون الساكنة أو التنوين قبل الباء تنقلب ميم مخفاة ويا غنّة.',
-      'Noon sakinah or tanween before ب turns into a hidden meem with ghunnah.', (2, 27)),
-  TajweedRule('q', Color(0xFFDD0008), 'القلقلة', 'Qalqalah',
-      'اهتزاز الصوت بحروف (ق ط ب ج د) لما تكون ساكنة.',
-      'A slight bounce on ق ط ب ج د when they carry sukoon.', (113, 1)),
-  TajweedRule('n', Color(0xFF537FFF), 'المد الطبيعي', 'Natural madd',
-      'مد بمقدار حركتين بحروف المد.',
-      'A natural lengthening of two counts.', (1, 4)),
-  TajweedRule('p', Color(0xFF4050FF), 'المد الجائز المنفصل', 'Permissible madd',
-      'حرف مد بآخر كلمة وبعده همزة بأول الكلمة الثانية: حركتين أو أربع أو ست.',
-      'A madd letter at the end of a word followed by hamzah: 2, 4 or 6 counts.', (2, 4)),
-  TajweedRule('o', Color(0xFF2144C1), 'المد الواجب المتصل', 'Obligatory madd',
-      'حرف مد وبعده همزة بنفس الكلمة: أربع أو خمس حركات.',
-      'A madd letter followed by hamzah in the same word: 4 or 5 counts.', (110, 1)),
-  TajweedRule('m', Color(0xFF000EBC), 'المد اللازم', 'Necessary madd',
-      'حرف مد وبعده سكون أصلي: ست حركات.',
-      'A madd letter followed by an original sukoon: 6 counts.', (1, 7)),
-  TajweedRule('c', Color(0xFFD500B7), 'الإخفاء الشفوي', 'Labial ikhfa',
-      'الميم الساكنة قبل الباء تُخفى ويا غنّة.',
-      'Meem sakinah before ب is hidden with ghunnah.', (105, 4)),
-  TajweedRule('w', Color(0xFF58B800), 'الإدغام الشفوي', 'Labial idgham',
-      'الميم الساكنة تندمج بالميم اللي بعدها ويا غنّة.',
-      'Meem sakinah merges into a following meem with ghunnah.', (106, 4)),
-  TajweedRule('d', Color(0xFFA1A1A1), 'إدغام المتجانسين', 'Idgham mutajanisayn',
-      'حرفين من نفس المخرج، الأول ساكن يندمج بالثاني.',
-      'Two letters from the same point of articulation merge.', (2, 256)),
-  TajweedRule('b', Color(0xFFA1A1A1), 'إدغام المتقاربين', 'Idgham mutaqaribayn',
-      'حرفين متقاربين بالمخرج، الأول ساكن يندمج بالثاني.',
-      'Two letters with close articulation points merge.', (77, 20)),
-  TajweedRule('l', Color(0xFFAAAAAA), 'اللام الشمسية', 'Silent laam (shamsiyyah)',
-      'لام "ال" ما تنلفظ وتندمج بالحرف اللي بعدها.',
-      'The laam of "al" is not pronounced and merges into the next letter.', (1, 3)),
-  TajweedRule('h', Color(0xFFAAAAAA), 'همزة الوصل', 'Hamzat al-wasl',
-      'همزة تنلفظ بالبداية بس، وتسقط بوصل الكلام.',
-      'A hamzah pronounced only when starting, dropped when joining.', (1, 2)),
-  TajweedRule('s', Color(0xFFAAAAAA), 'حرف ما ينلفظ', 'Silent letter',
-      'حرف مكتوب بس ما ينلفظ بالقراءة.',
-      'A letter that is written but not pronounced.', (2, 5)),
+  TajweedRule(
+    'g',
+    Color(0xFFFF7E1E),
+    'الغنّة',
+    'Ghunnah',
+    'صوت من الأنف بمقدار حركتين، بالنون والميم المشددتين.',
+    'A nasal sound held for two counts on a doubled noon or meem.',
+    (108, 3),
+  ),
+  TajweedRule(
+    'f',
+    Color(0xFF9400A8),
+    'الإخفاء',
+    'Ikhfa',
+    'النون الساكنة أو التنوين يُخفى عند ١٥ حرف، ويا غنّة.',
+    'Noon sakinah or tanween is hidden before 15 letters, with ghunnah.',
+    (113, 2),
+  ),
+  TajweedRule(
+    'a',
+    Color(0xFF169777),
+    'الإدغام بغنّة',
+    'Idgham with ghunnah',
+    'النون الساكنة أو التنوين تندمج بحروف (ي ن م و) ويا غنّة.',
+    'Noon sakinah or tanween merges into ي ن م و with ghunnah.',
+    (99, 7),
+  ),
+  TajweedRule(
+    'u',
+    Color(0xFF169200),
+    'الإدغام بلا غنّة',
+    'Idgham without ghunnah',
+    'النون الساكنة أو التنوين تندمج باللام والراء بدون غنّة.',
+    'Noon sakinah or tanween merges into ل and ر without ghunnah.',
+    (2, 5),
+  ),
+  TajweedRule(
+    'i',
+    Color(0xFF26BFFD),
+    'الإقلاب',
+    'Iqlab',
+    'النون الساكنة أو التنوين قبل الباء تنقلب ميم مخفاة ويا غنّة.',
+    'Noon sakinah or tanween before ب turns into a hidden meem with ghunnah.',
+    (2, 27),
+  ),
+  TajweedRule(
+    'q',
+    Color(0xFFDD0008),
+    'القلقلة',
+    'Qalqalah',
+    'اهتزاز الصوت بحروف (ق ط ب ج د) لما تكون ساكنة.',
+    'A slight bounce on ق ط ب ج د when they carry sukoon.',
+    (113, 1),
+  ),
+  TajweedRule(
+    'n',
+    Color(0xFF537FFF),
+    'المد الطبيعي',
+    'Natural madd',
+    'مد بمقدار حركتين بحروف المد.',
+    'A natural lengthening of two counts.',
+    (1, 4),
+  ),
+  TajweedRule(
+    'p',
+    Color(0xFF4050FF),
+    'المد الجائز المنفصل',
+    'Permissible madd',
+    'حرف مد بآخر كلمة وبعده همزة بأول الكلمة الثانية: حركتين أو أربع أو ست.',
+    'A madd letter at the end of a word followed by hamzah: 2, 4 or 6 counts.',
+    (2, 4),
+  ),
+  TajweedRule(
+    'o',
+    Color(0xFF2144C1),
+    'المد الواجب المتصل',
+    'Obligatory madd',
+    'حرف مد وبعده همزة بنفس الكلمة: أربع أو خمس حركات.',
+    'A madd letter followed by hamzah in the same word: 4 or 5 counts.',
+    (110, 1),
+  ),
+  TajweedRule(
+    'm',
+    Color(0xFF000EBC),
+    'المد اللازم',
+    'Necessary madd',
+    'حرف مد وبعده سكون أصلي: ست حركات.',
+    'A madd letter followed by an original sukoon: 6 counts.',
+    (1, 7),
+  ),
+  TajweedRule(
+    'c',
+    Color(0xFFD500B7),
+    'الإخفاء الشفوي',
+    'Labial ikhfa',
+    'الميم الساكنة قبل الباء تُخفى ويا غنّة.',
+    'Meem sakinah before ب is hidden with ghunnah.',
+    (105, 4),
+  ),
+  TajweedRule(
+    'w',
+    Color(0xFF58B800),
+    'الإدغام الشفوي',
+    'Labial idgham',
+    'الميم الساكنة تندمج بالميم اللي بعدها ويا غنّة.',
+    'Meem sakinah merges into a following meem with ghunnah.',
+    (106, 4),
+  ),
+  TajweedRule(
+    'd',
+    Color(0xFFA1A1A1),
+    'إدغام المتجانسين',
+    'Idgham mutajanisayn',
+    'حرفين من نفس المخرج، الأول ساكن يندمج بالثاني.',
+    'Two letters from the same point of articulation merge.',
+    (2, 256),
+  ),
+  TajweedRule(
+    'b',
+    Color(0xFFA1A1A1),
+    'إدغام المتقاربين',
+    'Idgham mutaqaribayn',
+    'حرفين متقاربين بالمخرج، الأول ساكن يندمج بالثاني.',
+    'Two letters with close articulation points merge.',
+    (77, 20),
+  ),
+  TajweedRule(
+    'l',
+    Color(0xFFAAAAAA),
+    'اللام الشمسية',
+    'Silent laam (shamsiyyah)',
+    'لام "ال" ما تنلفظ وتندمج بالحرف اللي بعدها.',
+    'The laam of "al" is not pronounced and merges into the next letter.',
+    (1, 3),
+  ),
+  TajweedRule(
+    'h',
+    Color(0xFFAAAAAA),
+    'همزة الوصل',
+    'Hamzat al-wasl',
+    'همزة تنلفظ بالبداية بس، وتسقط بوصل الكلام.',
+    'A hamzah pronounced only when starting, dropped when joining.',
+    (1, 2),
+  ),
+  TajweedRule(
+    's',
+    Color(0xFFAAAAAA),
+    'حرف ما ينلفظ',
+    'Silent letter',
+    'حرف مكتوب بس ما ينلفظ بالقراءة.',
+    'A letter that is written but not pronounced.',
+    (2, 5),
+  ),
 ];
 
-final Map<String, TajweedRule> _byCode = {for (final r in kTajweedRules) r.code: r};
+final Map<String, TajweedRule> _byCode = {
+  for (final r in kTajweedRules) r.code: r,
+};
 
 /// قطعة من نص الآية: نص عادي أو نص عليه حكم
 class TajweedPiece {
@@ -92,7 +203,9 @@ class Tajweed {
   static const edition = 'quran-tajweed';
 
   static bool startsWithBasmala(List<TajweedPiece> pieces) {
-    final p = plain(pieces).replaceAll(RegExp(r'[\u064B-\u065F\u0670\u06D6-\u06ED]'), '');
+    final p = plain(
+      pieces,
+    ).replaceAll(RegExp(r'[\u064B-\u065F\u0670\u06D6-\u06ED]'), '');
     return p.startsWith('بسم');
   }
 

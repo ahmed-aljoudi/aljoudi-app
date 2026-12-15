@@ -28,9 +28,9 @@ class _ListenScreenState extends State<ListenScreen> {
 
   void _reload() => setState(() => _future = MediaApi.reciters(refresh: true));
 
-  void _open(Reciter r) => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => ReciterScreen(reciter: r)),
-      );
+  void _open(Reciter r) => Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => ReciterScreen(reciter: r)));
 
   @override
   Widget build(BuildContext context) {
@@ -47,9 +47,10 @@ class _ListenScreenState extends State<ListenScreen> {
             return NetErrorView(onRetry: _reload);
           }
           final all = snap.data!;
-          final filtered = MediaApi.search(all, _query)
-              .where((r) => _type == null || r.hasType(_type!))
-              .toList();
+          final filtered = MediaApi.search(
+            all,
+            _query,
+          ).where((r) => _type == null || r.hasType(_type!)).toList();
           final searching = _query.isNotEmpty || _type != null;
           return RefreshIndicator(
             onRefresh: () async => _reload(),
@@ -57,9 +58,9 @@ class _ListenScreenState extends State<ListenScreen> {
               padding: const EdgeInsets.only(bottom: 24),
               children: [
                 _LiveCard(
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const LiveScreen()),
-                  ),
+                  onTap: () => Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (_) => const LiveScreen())),
                 ),
                 if (s.reciterId != null && !searching) ...[
                   SectionTitle(context.tr('my_reciter'), icon: Icons.favorite),
@@ -73,10 +74,10 @@ class _ListenScreenState extends State<ListenScreen> {
                       prefixIcon: const Icon(Icons.search),
                       hintText: context.tr('search_reciter'),
                       filled: true,
-                      fillColor: AppColors.white,
+                      fillColor: AppColors.surface,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: const BorderSide(color: AppColors.accentSoft),
+                        borderSide: BorderSide(color: AppColors.accentSoft),
                       ),
                     ),
                     onChanged: (v) => setState(() => _query = v),
@@ -106,7 +107,10 @@ class _ListenScreenState extends State<ListenScreen> {
                   ),
                 ),
                 if (!searching) ...[
-                  SectionTitle(context.tr('reciters_featured'), icon: Icons.star),
+                  SectionTitle(
+                    context.tr('reciters_featured'),
+                    icon: Icons.star,
+                  ),
                   for (final r in MediaApi.featured(all))
                     ReciterTile(reciter: r, onTap: () => _open(r)),
                   SectionTitle(context.tr('reciters_iraq'), icon: Icons.place),
@@ -137,12 +141,12 @@ class _ListenScreenState extends State<ListenScreen> {
   }
 
   static String _typeKey(RecitationType? t) => switch (t) {
-        null => 'type_all',
-        RecitationType.murattal => 'type_murattal',
-        RecitationType.mujawwad => 'type_mujawwad',
-        RecitationType.muallim => 'type_muallim',
-        RecitationType.other => 'type_all',
-      };
+    null => 'type_all',
+    RecitationType.murattal => 'type_murattal',
+    RecitationType.mujawwad => 'type_mujawwad',
+    RecitationType.muallim => 'type_muallim',
+    RecitationType.other => 'type_all',
+  };
 }
 
 class _LiveCard extends StatelessWidget {
@@ -162,22 +166,26 @@ class _LiveCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             child: Row(
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   radius: 26,
                   backgroundColor: AppColors.white,
-                  child: Icon(Icons.sensors, color: AppColors.primary, size: 30),
+                  child: Icon(
+                    Icons.sensors,
+                    color: AppColors.primary,
+                    size: 30,
+                  ),
                 ),
-                const SizedBox(width: 14),
+                SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         context.tr('live_title'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.white,
                           fontSize: 21,
                           fontWeight: FontWeight.w700,
@@ -185,12 +193,12 @@ class _LiveCard extends StatelessWidget {
                       ),
                       Text(
                         context.tr('live_subtitle'),
-                        style: const TextStyle(color: AppColors.white, fontSize: 15),
+                        style: TextStyle(color: AppColors.white, fontSize: 15),
                       ),
                     ],
                   ),
                 ),
-                const GoChevron(color: AppColors.white),
+                GoChevron(color: AppColors.white),
               ],
             ),
           ),
@@ -206,7 +214,7 @@ class ReciterTile extends StatelessWidget {
   final Reciter reciter;
   final VoidCallback onTap;
 
-  static const _colors = [
+  static final _colors = [
     AppColors.primaryMid,
     AppColors.accent,
     AppColors.pink,
@@ -246,7 +254,7 @@ class ReciterTile extends StatelessWidget {
             if (reciter.isIraqi) context.tr('country_iraq'),
             ...types,
           ].join(' • '),
-          style: const TextStyle(fontSize: 14, color: AppColors.textSoft),
+          style: TextStyle(fontSize: 14, color: AppColors.textSoft),
         ),
         trailing: const GoChevron(),
       ),

@@ -96,9 +96,9 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                   ),
                   selected: i == _selected,
                   selectedColor: AppColors.primary,
-                  backgroundColor: AppColors.white,
+                  backgroundColor: AppColors.surface,
                   showCheckmark: false,
-                  side: const BorderSide(color: AppColors.accent),
+                  side: BorderSide(color: AppColors.accent),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
                     vertical: 8,
@@ -111,7 +111,7 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
           Text(
             _phrase.text,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTheme.duaFont,
               fontSize: 36,
               fontWeight: FontWeight.w700,
@@ -131,7 +131,7 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const RadialGradient(
+                    gradient: RadialGradient(
                       colors: [AppColors.primaryMid, AppColors.primary],
                     ),
                     border: Border.all(color: AppColors.accent, width: 6),
@@ -148,7 +148,7 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                     children: [
                       Text(
                         context.num(count),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 72,
                           fontWeight: FontWeight.w700,
                           color: AppColors.accent,
@@ -156,10 +156,7 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                       ),
                       Text(
                         context.tr('tasbeeh_tap_here'),
-                        style: const TextStyle(
-                          fontSize: 19,
-                          color: AppColors.white,
-                        ),
+                        style: TextStyle(fontSize: 19, color: AppColors.white),
                       ),
                     ],
                   ),
@@ -188,7 +185,7 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                           const Spacer(),
                           Text(
                             context.num(s.tasbeehCount(p.key)),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
                               color: AppColors.primary,
@@ -210,7 +207,7 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                       const Spacer(),
                       Text(
                         context.num(total),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                           color: AppColors.accent,

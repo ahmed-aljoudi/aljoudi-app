@@ -47,7 +47,11 @@ class _ReliabilityScreenState extends State<ReliabilityScreen>
     return ListTile(
       leading: Icon(
         ok ? Icons.check_circle : Icons.error_outline,
-        color: ok ? const Color(0xFF2E7D32) : AppColors.danger,
+        color: ok
+            ? (AppColors.dark
+                  ? const Color(0xFF7CC47F)
+                  : const Color(0xFF2E7D32))
+            : AppColors.danger,
         size: 30,
       ),
       title: Text(context.tr(titleKey), style: const TextStyle(fontSize: 18)),

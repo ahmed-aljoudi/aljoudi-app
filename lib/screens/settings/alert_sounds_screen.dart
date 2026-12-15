@@ -31,7 +31,7 @@ class AlertSoundsScreen extends StatelessWidget {
     return showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.surface,
       builder: (ctx) => SafeArea(
         child: ListView(
           shrinkWrap: true,
@@ -60,7 +60,7 @@ class AlertSoundsScreen extends StatelessWidget {
                             NotificationService.showTest(s, soundId: x.id),
                       ),
                     if (x.id == current)
-                      const Icon(Icons.check_circle, color: AppColors.accent),
+                      Icon(Icons.check_circle, color: AppColors.accent),
                   ],
                 ),
                 onTap: () => Navigator.pop(ctx, x.id),
@@ -83,7 +83,7 @@ class AlertSoundsScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(18, 14, 18, 4),
             child: Text(
               context.tr('alert_sounds_intro'),
-              style: const TextStyle(fontSize: 16, color: AppColors.textSoft),
+              style: TextStyle(fontSize: 16, color: AppColors.textSoft),
             ),
           ),
           Card(
@@ -92,7 +92,7 @@ class AlertSoundsScreen extends StatelessWidget {
                 for (final p in PrayerName.values)
                   if (p.isPrayer)
                     ListTile(
-                      leading: const Icon(
+                      leading: Icon(
                         Icons.notifications_active,
                         color: AppColors.primary,
                       ),
@@ -114,7 +114,10 @@ class AlertSoundsScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   child: OutlinedButton.icon(
                     onPressed: () async {
-                      final id = await pickSound(context, s.prayerSound('fajr'));
+                      final id = await pickSound(
+                        context,
+                        s.prayerSound('fajr'),
+                      );
                       if (id != null) await s.setAllPrayerSounds(id);
                     },
                     icon: const Icon(Icons.done_all),
@@ -126,7 +129,7 @@ class AlertSoundsScreen extends StatelessWidget {
           ),
           Card(
             child: SwitchListTile(
-              secondary: const Icon(Icons.volume_up, color: AppColors.primary),
+              secondary: Icon(Icons.volume_up, color: AppColors.primary),
               title: Text(context.tr('loud_alerts')),
               subtitle: Text(context.tr('loud_alerts_hint')),
               value: s.loudAlerts,
@@ -147,7 +150,7 @@ class AlertSoundsScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
               child: Text(
                 context.tr('adhan_voices_soon'),
-                style: const TextStyle(fontSize: 14, color: AppColors.textSoft),
+                style: TextStyle(fontSize: 14, color: AppColors.textSoft),
               ),
             ),
         ],

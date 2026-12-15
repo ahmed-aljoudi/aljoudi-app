@@ -27,7 +27,7 @@ class PrayerTimesScreen extends StatelessWidget {
         children: [
           Card(
             child: ListTile(
-              leading: const Icon(
+              leading: Icon(
                 Icons.location_on,
                 color: AppColors.accent,
                 size: 30,
@@ -48,7 +48,7 @@ class PrayerTimesScreen extends StatelessWidget {
                 }),
                 style: const TextStyle(fontSize: 15),
               ),
-              trailing: const Icon(Icons.edit, color: AppColors.primary),
+              trailing: Icon(Icons.edit, color: AppColors.primary),
               onTap: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
@@ -78,7 +78,7 @@ class _DayCard extends StatelessWidget {
           children: [
             Text(
               '${isToday ? context.tr('prayers_today_prefix') : ''}${Arabic.weekdayFor(day.date, context.lang)} ${Arabic.gregorianFor(day.date, context.lang)}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w700,
                 color: AppColors.primary,
@@ -94,7 +94,7 @@ class _DayCard extends StatelessWidget {
                     width: 100,
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: AppColors.surface,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: AppColors.accentSoft),
                     ),
@@ -102,7 +102,7 @@ class _DayCard extends StatelessWidget {
                       children: [
                         Text(
                           context.prayer(p),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
                             color: AppColors.textSoft,
                           ),

@@ -93,7 +93,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                 'done': context.num(finished),
                 'total': context.num(items.length),
               }),
-              style: const TextStyle(color: AppColors.accentSoft, fontSize: 17),
+              style: TextStyle(color: AppColors.onColorSoft, fontSize: 17),
             ),
           ),
         ),
@@ -108,7 +108,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
           final text = _textOf(d);
           final isQuran = d.quran != null;
           return Card(
-            color: done ? AppColors.primarySoft : AppColors.white,
+            color: done ? AppColors.primarySoft : AppColors.surface,
             child: InkWell(
               borderRadius: BorderRadius.circular(18),
               onTap: () => _tap(i, d),
@@ -121,7 +121,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                       Text(
                         d.titleFor(context.isAr)!,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 19,
                           fontWeight: FontWeight.w700,
                           color: AppColors.accent,
@@ -133,7 +133,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                         child: Text(
                           d.instruction!,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
                             color: AppColors.textSoft,
                           ),
@@ -145,7 +145,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                         child: Text(
                           d.prefix!,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppTheme.quranFont,
                             fontSize: 20,
                             color: AppColors.primaryMid,
@@ -170,7 +170,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                       Text(
                         context.tr('adhkar_virtue', {'text': d.virtue}),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           color: AppColors.primaryMid,
                         ),
@@ -180,7 +180,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                       Text(
                         d.source!,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           color: AppColors.textSoft,
                         ),
@@ -191,10 +191,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                         Builder(
                           builder: (btnCtx) => IconButton(
                             tooltip: context.tr('adhkar_share'),
-                            icon: const Icon(
-                              Icons.share,
-                              color: AppColors.primary,
-                            ),
+                            icon: Icon(Icons.share, color: AppColors.primary),
                             onPressed: () => ShareService.shareText(
                               btnCtx,
                               '${d.prefix != null && d.instruction == null ? '${d.prefix}\n' : ''}$text',
@@ -206,10 +203,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                         ),
                         IconButton(
                           tooltip: context.tr('adhkar_copy'),
-                          icon: const Icon(
-                            Icons.copy,
-                            color: AppColors.primary,
-                          ),
+                          icon: Icon(Icons.copy, color: AppColors.primary),
                           onPressed: () async {
                             await Clipboard.setData(ClipboardData(text: text));
                             if (context.mounted) {
@@ -252,8 +246,7 @@ class _Counter extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (done)
-            const Icon(Icons.check_circle, color: AppColors.accent, size: 22),
+          if (done) Icon(Icons.check_circle, color: AppColors.accent, size: 22),
           if (done) const SizedBox(width: 6),
           Text(
             done

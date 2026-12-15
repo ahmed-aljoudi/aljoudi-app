@@ -41,10 +41,7 @@ class BookmarksScreen extends StatelessWidget {
                 child: Text(
                   context.tr('bookmarks_empty'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 19,
-                    color: AppColors.textSoft,
-                  ),
+                  style: TextStyle(fontSize: 19, color: AppColors.textSoft),
                 ),
               ),
             )
@@ -58,7 +55,7 @@ class BookmarksScreen extends StatelessWidget {
                       vertical: 4,
                     ),
                     child: ListTile(
-                      leading: const Icon(
+                      leading: Icon(
                         Icons.bookmark,
                         color: AppColors.primaryMid,
                         size: 32,

@@ -87,7 +87,10 @@ class _SurahListScreenState extends State<SurahListScreen> {
     if (q.isEmpty || context.isAr) return found;
     final extra = [
       for (var i = 0; i < kSurahNamesEn.length; i++)
-        if (kSurahNamesEn[i].toLowerCase().replaceAll(RegExp(r"[-' ]"), '').contains(q))
+        if (kSurahNamesEn[i]
+            .toLowerCase()
+            .replaceAll(RegExp(r"[-' ]"), '')
+            .contains(q))
           QuranService.surah(i + 1),
     ];
     return {...found, ...extra}.toList()
@@ -119,7 +122,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
               style: const TextStyle(fontSize: 20),
               decoration: InputDecoration(
                 hintText: context.tr('search_surah'),
-                prefixIcon: const Icon(
+                prefixIcon: Icon(
                   Icons.search,
                   color: AppColors.primary,
                   size: 28,
@@ -134,14 +137,14 @@ class _SurahListScreenState extends State<SurahListScreen> {
                         },
                       ),
                 filled: true,
-                fillColor: AppColors.white,
+                fillColor: AppColors.surface,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: AppColors.accent),
+                  borderSide: BorderSide(color: AppColors.accent),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(
+                  borderSide: BorderSide(
                     color: AppColors.accentSoft,
                     width: 1.5,
                   ),
@@ -157,14 +160,14 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   horizontal: 16,
                   vertical: 6,
                 ),
-                leading: const Icon(
+                leading: Icon(
                   Icons.bookmark,
                   color: AppColors.accent,
                   size: 34,
                 ),
                 title: Text(
                   context.tr('continue_reading'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.white,
                     fontSize: 21,
                     fontWeight: FontWeight.w700,
@@ -174,12 +177,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   s.lastQuranSurah > 0
                       ? '${_surahLabel(context, s.lastQuranSurah)} • ${context.tr('ayah_n', {'n': context.num(s.lastQuranAyah)})} • ${context.tr('page_n', {'n': context.num(s.lastQuranPage)})}'
                       : '${context.tr('page_n', {'n': context.num(s.lastQuranPage)})} • ${_surahLabel(context, QuranService.page(s.lastQuranPage).first.surah)}',
-                  style: const TextStyle(
-                    color: AppColors.accentSoft,
-                    fontSize: 17,
-                  ),
+                  style: TextStyle(color: AppColors.onColorSoft, fontSize: 17),
                 ),
-                trailing: const GoChevron(color: AppColors.accent),
+                trailing: GoChevron(color: AppColors.accent),
                 onTap: () => _open(s.lastQuranPage),
               ),
             ),
@@ -223,10 +223,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 ? Center(
                     child: Text(
                       context.tr('no_surah_found'),
-                      style: const TextStyle(
-                        fontSize: 19,
-                        color: AppColors.textSoft,
-                      ),
+                      style: TextStyle(fontSize: 19, color: AppColors.textSoft),
                     ),
                   )
                 : ListView.separated(
@@ -245,7 +242,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                         leading: _NumberBadge(surah.number),
                         title: Text(
                           _surahLabel(context, surah.number),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -259,7 +256,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                             'n': context.num(surah.ayahCount),
                             'page': context.num(page),
                           }),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
                             color: AppColors.textSoft,
                           ),
@@ -291,7 +288,7 @@ class _NumberBadge extends StatelessWidget {
       ),
       child: Text(
         context.num(n),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 17,
           fontWeight: FontWeight.w700,
           color: AppColors.primary,

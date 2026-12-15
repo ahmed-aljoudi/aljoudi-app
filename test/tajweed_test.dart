@@ -6,8 +6,11 @@ void main() {
     const src = 'أُ[s[وْ]لَ[o[ـٰٓ]ئِكَ عَلَىٰ هُ[a:21[دًى م]ّ';
     final p = Tajweed.parse(src);
     expect(Tajweed.plain(p), 'أُوْلَـٰٓئِكَ عَلَىٰ هُدًى مّ');
-    expect(p.where((x) => x.rule != null).map((x) => x.rule!.code).toList(),
-        ['s', 'o', 'a']);
+    expect(p.where((x) => x.rule != null).map((x) => x.rule!.code).toList(), [
+      's',
+      'o',
+      'a',
+    ]);
   });
 
   test('malformed markup falls back to plain text', () {
@@ -16,7 +19,9 @@ void main() {
   });
 
   test('basmala is detected and stripped, other first ayahs untouched', () {
-    final withB = Tajweed.parse('بِسْمِ [h:1[ٱ]للَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ قُلْ هُوَ');
+    final withB = Tajweed.parse(
+      'بِسْمِ [h:1[ٱ]للَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ قُلْ هُوَ',
+    );
     expect(Tajweed.startsWithBasmala(withB), isTrue);
     expect(Tajweed.plain(Tajweed.stripBasmala(withB)).trim(), 'قُلْ هُوَ');
     final noB = Tajweed.parse('قُلْ هُوَ ٱللَّهُ أَحَدٌ');

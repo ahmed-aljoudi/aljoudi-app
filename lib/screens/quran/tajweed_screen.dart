@@ -22,7 +22,10 @@ class TajweedScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(context.tr('tajweed_intro'), style: const TextStyle(height: 1.6)),
+          Text(
+            context.tr('tajweed_intro'),
+            style: const TextStyle(height: 1.6),
+          ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(context.tr('tajweed_colors')),
@@ -161,7 +164,10 @@ class _RuleCardState extends State<_RuleCard> {
             const SizedBox(height: 4),
             Text(
               '${context.surahName(surah, QuranService.surah(surah).name)} • ${context.num(ayah)}',
-              style: TextStyle(fontSize: 12, color: base?.withValues(alpha: 0.6)),
+              style: TextStyle(
+                fontSize: 12,
+                color: base?.withValues(alpha: 0.6),
+              ),
             ),
           ],
         ),

@@ -35,6 +35,35 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [
+          // ---------------- شكل التطبيق ----------------
+          SectionTitle(context.tr('st_appearance'), icon: Icons.contrast),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: SegmentedButton<String>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: 'system',
+                    icon: const Icon(Icons.phone_android),
+                    label: Text(context.tr('theme_system')),
+                  ),
+                  ButtonSegment(
+                    value: 'light',
+                    icon: const Icon(Icons.light_mode),
+                    label: Text(context.tr('theme_light')),
+                  ),
+                  ButtonSegment(
+                    value: 'dark',
+                    icon: const Icon(Icons.dark_mode),
+                    label: Text(context.tr('theme_dark')),
+                  ),
+                ],
+                selected: {s.appTheme},
+                onSelectionChanged: (v) => s.setAppTheme(v.first),
+              ),
+            ),
+          ),
           // ---------------- اللغة ----------------
           SectionTitle(context.tr('st_language'), icon: Icons.translate),
           Card(
@@ -43,12 +72,9 @@ class SettingsScreen extends StatelessWidget {
               title: context.tr('st_language'),
               value: lang.nativeName,
               onTap: () async {
-                final i = await pickOption(
-                  context,
-                  context.tr('st_language'),
-                  [for (final l in kLanguages) l.nativeName],
-                  kLanguages.indexOf(lang),
-                );
+                final i = await pickOption(context, context.tr('st_language'), [
+                  for (final l in kLanguages) l.nativeName,
+                ], kLanguages.indexOf(lang));
                 if (i != null) {
                   await s.setLanguage(kLanguages[i].code);
                   await NotificationService.reschedule(s);
@@ -94,7 +120,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  secondary: const Icon(
+                  secondary: Icon(
                     Icons.wb_sunny_outlined,
                     color: AppColors.primary,
                     size: 28,
@@ -120,7 +146,7 @@ class SettingsScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
               context.tr('st_offsets_hint'),
-              style: const TextStyle(fontSize: 16, color: AppColors.textSoft),
+              style: TextStyle(fontSize: 16, color: AppColors.textSoft),
             ),
           ),
           Card(
@@ -171,7 +197,7 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               children: [
                 SwitchListTile(
-                  secondary: const Icon(
+                  secondary: Icon(
                     Icons.alarm,
                     color: AppColors.primary,
                     size: 28,
@@ -212,7 +238,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  secondary: const Icon(
+                  secondary: Icon(
                     Icons.campaign,
                     color: AppColors.primary,
                     size: 28,
@@ -305,14 +331,17 @@ class SettingsScreen extends StatelessWidget {
                   onTap: () => pickAyahReciter(context),
                 ),
                 SwitchListTile(
-                  secondary: const Icon(Icons.data_saver_on, color: AppColors.primary),
+                  secondary: Icon(
+                    Icons.data_saver_on,
+                    color: AppColors.primary,
+                  ),
                   title: Text(context.tr('ayah_save_data')),
                   subtitle: Text(context.tr('ayah_save_data_hint')),
                   value: s.ayahSaveData,
                   onChanged: s.setAyahSaveData,
                 ),
                 SwitchListTile(
-                  secondary: const Icon(Icons.auto_stories, color: AppColors.primary),
+                  secondary: Icon(Icons.auto_stories, color: AppColors.primary),
                   title: Text(context.tr('follow_audio')),
                   subtitle: Text(context.tr('follow_audio_hint')),
                   value: s.followAudio,
@@ -445,7 +474,7 @@ Future<int?> pickOption(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.surface,
     builder: (ctx) => SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(
@@ -456,7 +485,7 @@ Future<int?> pickOption(
           children: [
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
                 color: AppColors.primary,
@@ -470,7 +499,7 @@ Future<int?> pickOption(
                 itemBuilder: (_, i) => ListTile(
                   title: Text(options[i], style: const TextStyle(fontSize: 20)),
                   trailing: i == current
-                      ? const Icon(
+                      ? Icon(
                           Icons.check_circle,
                           color: AppColors.accent,
                           size: 28,
@@ -497,7 +526,7 @@ Future<String?> pickEdition(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.surface,
     builder: (ctx) => SizedBox(
       height: MediaQuery.of(ctx).size.height * 0.85,
       child: _EditionPicker(type: type, currentId: currentId),
@@ -528,7 +557,7 @@ class _EditionPickerState extends State<_EditionPicker> {
             context.tr(
               widget.type == 'tafsir' ? 'st_tafsir' : 'st_translation',
             ),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
               color: AppColors.primary,
@@ -580,13 +609,13 @@ class _EditionPickerState extends State<_EditionPicker> {
                       ),
                       subtitle: Text(
                         langName(e.lang),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
                           color: AppColors.primaryMid,
                         ),
                       ),
                       trailing: selected
-                          ? const Icon(
+                          ? Icon(
                               Icons.check_circle,
                               color: AppColors.accent,
                               size: 28,
@@ -668,7 +697,7 @@ class _OfflineTileState extends State<_OfflineTile> {
         children: [
           Text(
             context.tr('st_download_hint'),
-            style: const TextStyle(fontSize: 15, color: AppColors.textSoft),
+            style: TextStyle(fontSize: 15, color: AppColors.textSoft),
           ),
           const SizedBox(height: 8),
           FilledButton.icon(
@@ -712,7 +741,7 @@ class _AudioDownloadsTile extends StatelessWidget {
         builder: (context, snap) {
           final mb = snap.data ?? 0;
           return ListTile(
-            leading: const Icon(Icons.library_music, color: AppColors.primary),
+            leading: Icon(Icons.library_music, color: AppColors.primary),
             title: Text(context.tr('audio_downloads')),
             subtitle: Text(
               context.tr('st_cache_size', {
@@ -782,7 +811,7 @@ class _PickerTile extends StatelessWidget {
       title: Text(title, style: const TextStyle(fontSize: 19)),
       subtitle: Text(
         value,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 17,
           color: AppColors.primaryMid,
           fontWeight: FontWeight.w700,
@@ -830,10 +859,7 @@ class _OffsetRow extends StatelessWidget {
                 ),
                 Text(
                   time,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: AppColors.textSoft,
-                  ),
+                  style: TextStyle(fontSize: 14, color: AppColors.textSoft),
                 ),
               ],
             ),

@@ -17,7 +17,13 @@ class FastingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final now = PrayerService.now();
-    final remind = DateTime(2000, 1, 1, s.fastRemindMinute ~/ 60, s.fastRemindMinute % 60);
+    final remind = DateTime(
+      2000,
+      1,
+      1,
+      s.fastRemindMinute ~/ 60,
+      s.fastRemindMinute % 60,
+    );
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('fasting_title'))),
       body: ListView(
@@ -34,7 +40,7 @@ class FastingScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.nights_stay, color: AppColors.primary),
+                  leading: Icon(Icons.nights_stay, color: AppColors.primary),
                   title: Text(context.tr('ramadan_title')),
                   subtitle: Text(context.tr('ramadan_tile_hint')),
                   trailing: const GoChevron(),
@@ -45,12 +51,12 @@ class FastingScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.alarm, color: AppColors.primary),
+                  leading: Icon(Icons.alarm, color: AppColors.primary),
                   title: Text(context.tr('fast_remind_time')),
                   subtitle: Text(context.tr('fast_remind_time_hint')),
                   trailing: Text(
                     context.time(remind),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primaryMid,
@@ -64,7 +70,9 @@ class FastingScreen extends StatelessWidget {
                         minute: s.fastRemindMinute % 60,
                       ),
                     );
-                    if (t != null) s.setRamadan(remindAt: t.hour * 60 + t.minute);
+                    if (t != null) {
+                      s.setRamadan(remindAt: t.hour * 60 + t.minute);
+                    }
                   },
                 ),
               ],
@@ -99,7 +107,7 @@ class _OccasionCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     o.name(context.lang),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary,
@@ -115,7 +123,7 @@ class _OccasionCard extends StatelessWidget {
             ),
             Text(
               o.when(context.lang),
-              style: const TextStyle(fontSize: 16, color: AppColors.primaryMid),
+              style: TextStyle(fontSize: 16, color: AppColors.primaryMid),
             ),
             if (next != null)
               Text(
@@ -123,7 +131,7 @@ class _OccasionCard extends StatelessWidget {
                   'date':
                       '${Arabic.weekdayFor(next, context.lang)} ${Arabic.gregorianFor(next, context.lang)}',
                 }),
-                style: const TextStyle(fontSize: 15, color: AppColors.textSoft),
+                style: TextStyle(fontSize: 15, color: AppColors.textSoft),
               ),
             const SizedBox(height: 8),
             for (final h in o.hadiths) HadithCard(h, inner: true),
@@ -167,7 +175,7 @@ class HadithCard extends StatelessWidget {
         Text(
           context.isAr ? h.sourceAr : h.sourceEn,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 14, color: AppColors.textSoft),
+          style: TextStyle(fontSize: 14, color: AppColors.textSoft),
         ),
       ],
     );
@@ -208,7 +216,7 @@ class HijriOffsetTile extends StatelessWidget {
             ),
             Text(
               context.tr('hijri_adjust_hint'),
-              style: const TextStyle(fontSize: 15, color: AppColors.textSoft),
+              style: TextStyle(fontSize: 15, color: AppColors.textSoft),
             ),
             const SizedBox(height: 6),
             Row(
@@ -239,7 +247,7 @@ class HijriOffsetTile extends StatelessWidget {
                                 : Arabic.hijriMonthEn(h.hMonth),
                             'y': context.num(h.hYear),
                           }),
-                          style: const TextStyle(color: AppColors.primaryMid),
+                          style: TextStyle(color: AppColors.primaryMid),
                         ),
                     ],
                   ),

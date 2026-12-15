@@ -52,8 +52,9 @@ class _HadithCategoryScreenState extends State<HadithCategoryScreen> {
             );
           }
           final all = snap.data!;
-          final children =
-              all.where((c) => c.parentId == widget.parentId).toList();
+          final children = all
+              .where((c) => c.parentId == widget.parentId)
+              .toList();
           return ListView(
             padding: const EdgeInsets.only(bottom: 20),
             children: [
@@ -62,15 +63,17 @@ class _HadithCategoryScreenState extends State<HadithCategoryScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
                   child: Text(
                     context.tr('hadith_intro'),
-                    style: const TextStyle(fontSize: 16, color: AppColors.textSoft),
+                    style: TextStyle(fontSize: 16, color: AppColors.textSoft),
                   ),
                 ),
               if (widget.parentId != null)
                 Card(
                   color: AppColors.primarySoft,
                   child: ListTile(
-                    leading: const Icon(Icons.format_list_bulleted,
-                        color: AppColors.primary),
+                    leading: Icon(
+                      Icons.format_list_bulleted,
+                      color: AppColors.primary,
+                    ),
                     title: Text(context.tr('hadith_all_in_section')),
                     trailing: const GoChevron(),
                     onTap: () => Navigator.of(context).push(
@@ -86,10 +89,14 @@ class _HadithCategoryScreenState extends State<HadithCategoryScreen> {
               for (final c in children)
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.menu_book_outlined,
-                        color: AppColors.primary),
-                    title: Text(c.title,
-                        style: const TextStyle(fontWeight: FontWeight.w600)),
+                    leading: Icon(
+                      Icons.menu_book_outlined,
+                      color: AppColors.primary,
+                    ),
+                    title: Text(
+                      c.title,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
                     subtitle: Text(
                       context.tr('hadith_count', {'n': context.num(c.count)}),
                     ),
@@ -99,8 +106,14 @@ class _HadithCategoryScreenState extends State<HadithCategoryScreen> {
                       Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (_) => hasSub
-                              ? HadithCategoryScreen(parentId: c.id, title: c.title)
-                              : HadithListScreen(categoryId: c.id, title: c.title),
+                              ? HadithCategoryScreen(
+                                  parentId: c.id,
+                                  title: c.title,
+                                )
+                              : HadithListScreen(
+                                  categoryId: c.id,
+                                  title: c.title,
+                                ),
                         ),
                       );
                     },
@@ -117,7 +130,11 @@ class _HadithCategoryScreenState extends State<HadithCategoryScreen> {
 
 /// قائمة أحاديث قسم معيّن، تنجاب ٢٠ ٢٠
 class HadithListScreen extends StatefulWidget {
-  const HadithListScreen({super.key, required this.categoryId, required this.title});
+  const HadithListScreen({
+    super.key,
+    required this.categoryId,
+    required this.title,
+  });
   final String categoryId;
   final String title;
   @override
@@ -181,7 +198,10 @@ class _HadithListScreenState extends State<HadithListScreen> {
                         child: _loading
                             ? const CircularProgressIndicator()
                             : _error
-                            ? TextButton(onPressed: _more, child: Text(context.tr('retry')))
+                            ? TextButton(
+                                onPressed: _more,
+                                child: Text(context.tr('retry')),
+                              )
                             : const SizedBox.shrink(),
                       ),
                     );
@@ -232,7 +252,7 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
         children: [
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w700,
               color: AppColors.primary,
@@ -257,11 +277,13 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
           }
           if (snap.hasError || snap.data == null) {
             return NetErrorView(
-              onRetry: () => setState(() => _future = HadithApi.one(_lang, widget.id)),
+              onRetry: () =>
+                  setState(() => _future = HadithApi.one(_lang, widget.id)),
             );
           }
           final h = snap.data!;
-          final showAr = _lang != 'ar' && h.textAr.isNotEmpty && h.textAr != h.text;
+          final showAr =
+              _lang != 'ar' && h.textAr.isNotEmpty && h.textAr != h.text;
           const body = TextStyle(fontSize: 17, height: 1.8);
           return ListView(
             padding: const EdgeInsets.only(bottom: 24),
@@ -299,11 +321,15 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
                         children: [
                           if (h.grade.isNotEmpty)
                             Chip(
-                              avatar: const Icon(Icons.verified, size: 18,
-                                  color: AppColors.primary),
+                              avatar: Icon(
+                                Icons.verified,
+                                size: 18,
+                                color: AppColors.primary,
+                              ),
                               label: Text(h.grade),
                             ),
-                          if (h.attribution.isNotEmpty) Chip(label: Text(h.attribution)),
+                          if (h.attribution.isNotEmpty)
+                            Chip(label: Text(h.attribution)),
                         ],
                       ),
                     ],
@@ -311,7 +337,10 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
                 ),
               ),
               if (h.explanation.isNotEmpty)
-                _section(context.tr('hadith_explanation'), Text(h.explanation, style: body)),
+                _section(
+                  context.tr('hadith_explanation'),
+                  Text(h.explanation, style: body),
+                ),
               if (h.hints.isNotEmpty)
                 _section(
                   context.tr('hadith_benefits'),
@@ -336,13 +365,17 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 6),
                           child: Text.rich(
-                            TextSpan(children: [
-                              TextSpan(
-                                text: '${w.word}: ',
-                                style: const TextStyle(fontWeight: FontWeight.w700),
-                              ),
-                              TextSpan(text: w.meaning),
-                            ]),
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '${w.word}: ',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                TextSpan(text: w.meaning),
+                              ],
+                            ),
                             style: body,
                           ),
                         ),
@@ -352,8 +385,10 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
               if (h.reference.isNotEmpty)
                 _section(
                   context.tr('hadith_reference'),
-                  Text(h.reference,
-                      style: const TextStyle(fontSize: 14, color: AppColors.textSoft)),
+                  Text(
+                    h.reference,
+                    style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+                  ),
                 ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -365,9 +400,10 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
                           onPressed: () => ShareService.shareText(
                             btnCtx,
                             h.text,
-                            reference: [h.attribution, h.grade]
-                                .where((e) => e.isNotEmpty)
-                                .join(' • '),
+                            reference: [
+                              h.attribution,
+                              h.grade,
+                            ].where((e) => e.isNotEmpty).join(' • '),
                           ),
                           icon: const Icon(Icons.share),
                           label: Text(context.tr('share')),
@@ -378,10 +414,15 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: () async {
-                          await Clipboard.setData(ClipboardData(
-                            text: '${h.text}\n[${h.attribution} • ${h.grade}]',
-                          ));
-                          if (context.mounted) showSnack(context, context.tr('copied'));
+                          await Clipboard.setData(
+                            ClipboardData(
+                              text:
+                                  '${h.text}\n[${h.attribution} • ${h.grade}]',
+                            ),
+                          );
+                          if (context.mounted) {
+                            showSnack(context, context.tr('copied'));
+                          }
                         },
                         icon: const Icon(Icons.copy),
                         label: Text(context.tr('copy')),

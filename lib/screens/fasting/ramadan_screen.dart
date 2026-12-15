@@ -60,7 +60,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
             child: Column(
               children: [
                 SwitchListTile(
-                  secondary: const Icon(
+                  secondary: Icon(
                     Icons.free_breakfast_rounded,
                     color: AppColors.primary,
                   ),
@@ -92,7 +92,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
                   ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  secondary: const Icon(
+                  secondary: Icon(
                     Icons.restaurant_rounded,
                     color: AppColors.primary,
                   ),
@@ -103,7 +103,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  secondary: const Icon(
+                  secondary: Icon(
                     Icons.nights_stay_rounded,
                     color: AppColors.primary,
                   ),
@@ -150,7 +150,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final today = DateTime(now.year, now.month, now.day);
-    const white = TextStyle(color: AppColors.white, fontSize: 18);
+    final white = TextStyle(color: AppColors.white, fontSize: 18);
     final children = <Widget>[];
     if (inRamadan) {
       final h = Fasting.hijri(today, s.hijriOffset)!;
@@ -163,7 +163,7 @@ class _Header extends StatelessWidget {
       children.addAll([
         Text(
           context.tr('ramadan_day', {'n': context.num(h.hDay)}),
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.white,
             fontSize: 24,
             fontWeight: FontWeight.w700,
@@ -173,8 +173,14 @@ class _Header extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            _TimeBox(label: context.tr('suhoor_ends'), time: context.time(fajr)),
-            _TimeBox(label: context.tr('iftar_time'), time: context.time(maghrib)),
+            _TimeBox(
+              label: context.tr('suhoor_ends'),
+              time: context.time(fajr),
+            ),
+            _TimeBox(
+              label: context.tr('iftar_time'),
+              time: context.time(maghrib),
+            ),
           ],
         ),
         if (now.isBefore(maghrib)) ...[
@@ -184,9 +190,12 @@ class _Header extends StatelessWidget {
             style: white,
           ),
           Text(
-            Arabic.countdown(target.difference(now), arabicDigits: context.isAr),
+            Arabic.countdown(
+              target.difference(now),
+              arabicDigits: context.isAr,
+            ),
             textDirection: TextDirection.ltr,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.accent,
               fontSize: 40,
               fontWeight: FontWeight.w700,
@@ -204,7 +213,7 @@ class _Header extends StatelessWidget {
         Text(
           context.tr('ramadan_in_days', {'n': context.num(left)}),
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.white,
             fontSize: 24,
             fontWeight: FontWeight.w700,
@@ -227,7 +236,7 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [AppColors.primary, AppColors.primaryMid],
         ),
         border: Border.all(color: AppColors.accent, width: 1.2),
@@ -247,11 +256,11 @@ class _TimeBox extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(color: AppColors.accentSoft, fontSize: 16),
+          style: TextStyle(color: AppColors.onColorSoft, fontSize: 16),
         ),
         Text(
           time,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.white,
             fontSize: 24,
             fontWeight: FontWeight.w700,
@@ -269,7 +278,10 @@ class _Table extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    const head = TextStyle(fontWeight: FontWeight.w700, color: AppColors.primary);
+    final head = TextStyle(
+      fontWeight: FontWeight.w700,
+      color: AppColors.primary,
+    );
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -279,10 +291,22 @@ class _Table extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
               child: Row(
                 children: [
-                  Expanded(flex: 2, child: Text(context.tr('table_day'), style: head)),
-                  Expanded(flex: 3, child: Text(context.tr('table_date'), style: head)),
-                  Expanded(flex: 3, child: Text(context.tr('suhoor_ends'), style: head)),
-                  Expanded(flex: 3, child: Text(context.tr('iftar_time'), style: head)),
+                  Expanded(
+                    flex: 2,
+                    child: Text(context.tr('table_day'), style: head),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(context.tr('table_date'), style: head),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(context.tr('suhoor_ends'), style: head),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(context.tr('iftar_time'), style: head),
+                  ),
                 ],
               ),
             ),
@@ -294,7 +318,10 @@ class _Table extends StatelessWidget {
                   final isToday = d == today;
                   return Container(
                     color: isToday ? AppColors.accentSoft : null,
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 6,
+                    ),
                     child: Row(
                       children: [
                         Expanded(flex: 2, child: Text(context.num(i + 1))),
@@ -306,8 +333,14 @@ class _Table extends StatelessWidget {
                                 : '${d.day}/${d.month}',
                           ),
                         ),
-                        Expanded(flex: 3, child: Text(context.time(t[PrayerName.fajr]!))),
-                        Expanded(flex: 3, child: Text(context.time(t[PrayerName.maghrib]!))),
+                        Expanded(
+                          flex: 3,
+                          child: Text(context.time(t[PrayerName.fajr]!)),
+                        ),
+                        Expanded(
+                          flex: 3,
+                          child: Text(context.time(t[PrayerName.maghrib]!)),
+                        ),
                       ],
                     ),
                   );

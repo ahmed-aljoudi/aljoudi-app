@@ -50,26 +50,55 @@ class MediaConfig {
 
   /// التفاسير (عربي)
   static const List<TextEdition> tafsirs = [
-    TextEdition('ar.muyassar', 'التفسير الميسر', 'Al-Muyassar (Arabic)', 'ar',
-        'مجمع الملك فهد لطباعة المصحف الشريف'),
-    TextEdition('ar.jalalayn', 'تفسير الجلالين', 'Al-Jalalayn (Arabic)', 'ar',
-        'جلال الدين المحلي وجلال الدين السيوطي'),
+    TextEdition(
+      'ar.muyassar',
+      'التفسير الميسر',
+      'Al-Muyassar (Arabic)',
+      'ar',
+      'مجمع الملك فهد لطباعة المصحف الشريف',
+    ),
+    TextEdition(
+      'ar.jalalayn',
+      'تفسير الجلالين',
+      'Al-Jalalayn (Arabic)',
+      'ar',
+      'جلال الدين المحلي وجلال الدين السيوطي',
+    ),
   ];
 
   /// ترجمات معاني القرآن. لإضافة لغة: أضف سطر بنفس الشكل.
   /// (الرمز من قائمة alquran.cloud/api/edition)
   static const List<TextEdition> translations = [
-    TextEdition('en.sahih', 'الإنكليزية', 'English', 'en',
-        'Saheeh International'),
-    TextEdition('ur.jalandhry', 'الأردية', 'Urdu', 'ur',
-        'Fateh Muhammad Jalandhry'),
+    TextEdition(
+      'en.sahih',
+      'الإنكليزية',
+      'English',
+      'en',
+      'Saheeh International',
+    ),
+    TextEdition(
+      'ur.jalandhry',
+      'الأردية',
+      'Urdu',
+      'ur',
+      'Fateh Muhammad Jalandhry',
+    ),
     TextEdition('tr.diyanet', 'التركية', 'Türkçe', 'tr', 'Diyanet İşleri'),
-    TextEdition('ku.asan', 'الكردية', 'Kurdî', 'ku',
-        'Burhan Muhammad-Amin'),
-    TextEdition('fr.hamidullah', 'الفرنسية', 'Français', 'fr',
-        'Muhammad Hamidullah'),
-    TextEdition('id.indonesian', 'الإندونيسية', 'Bahasa Indonesia', 'id',
-        'Kementerian Agama RI'),
+    TextEdition('ku.asan', 'الكردية', 'Kurdî', 'ku', 'Burhan Muhammad-Amin'),
+    TextEdition(
+      'fr.hamidullah',
+      'الفرنسية',
+      'Français',
+      'fr',
+      'Muhammad Hamidullah',
+    ),
+    TextEdition(
+      'id.indonesian',
+      'الإندونيسية',
+      'Bahasa Indonesia',
+      'id',
+      'Kementerian Agama RI',
+    ),
   ];
 
   // ---------------- أصوات الأذان ----------------
@@ -100,7 +129,18 @@ class TextEdition {
 
   /// اتجاه الكتابة لهاي اللغة
   bool get isRtl =>
-      _rtl ?? const ['ar', 'ur', 'ku', 'fa', 'ps', 'dv', 'sd', 'ug', 'he'].contains(lang);
+      _rtl ??
+      const [
+        'ar',
+        'ur',
+        'ku',
+        'fa',
+        'ps',
+        'dv',
+        'sd',
+        'ug',
+        'he',
+      ].contains(lang);
 }
 
 /// صوت أذان

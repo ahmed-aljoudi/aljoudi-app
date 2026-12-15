@@ -35,14 +35,20 @@ class RemindersScreen extends StatelessWidget {
       children: [
         SwitchListTile(
           secondary: Icon(icon, color: AppColors.primary),
-          title: Text(context.tr(titleKey), style: const TextStyle(fontSize: 18)),
+          title: Text(
+            context.tr(titleKey),
+            style: const TextStyle(fontSize: 18),
+          ),
           subtitle: subtitleKey == null ? null : Text(context.tr(subtitleKey)),
           value: on,
           onChanged: onToggle,
         ),
         if (on)
           ListTile(
-            contentPadding: const EdgeInsetsDirectional.only(start: 72, end: 16),
+            contentPadding: const EdgeInsetsDirectional.only(
+              start: 72,
+              end: 16,
+            ),
             title: Text(context.tr('at_time')),
             trailing: TextButton(
               onPressed: () async {
@@ -73,7 +79,7 @@ class RemindersScreen extends StatelessWidget {
             child: Column(
               children: [
                 SwitchListTile(
-                  secondary: const Icon(Icons.alarm, color: AppColors.primary),
+                  secondary: Icon(Icons.alarm, color: AppColors.primary),
                   title: Text(context.tr('fajr_wake')),
                   subtitle: Text(context.tr('fajr_wake_hint')),
                   value: s.fajrWakeOn,
@@ -98,10 +104,7 @@ class RemindersScreen extends StatelessWidget {
                   ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  secondary: const Icon(
-                    Icons.bedtime,
-                    color: AppColors.primary,
-                  ),
+                  secondary: Icon(Icons.bedtime, color: AppColors.primary),
                   title: Text(context.tr('tahajjud')),
                   subtitle: Text(context.tr('tahajjud_hint')),
                   value: s.tahajjudOn,
@@ -109,10 +112,7 @@ class RemindersScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  secondary: const Icon(
-                    Icons.wb_sunny,
-                    color: AppColors.primary,
-                  ),
+                  secondary: Icon(Icons.wb_sunny, color: AppColors.primary),
                   title: Text(context.tr('duha')),
                   subtitle: Text(context.tr('duha_hint')),
                   value: s.duhaOn,
@@ -131,7 +131,7 @@ class RemindersScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  secondary: const Icon(
+                  secondary: Icon(
                     Icons.format_list_numbered,
                     color: AppColors.primary,
                   ),
@@ -150,10 +150,7 @@ class RemindersScreen extends StatelessWidget {
             child: Column(
               children: [
                 SwitchListTile(
-                  secondary: const Icon(
-                    Icons.wb_twilight,
-                    color: AppColors.primary,
-                  ),
+                  secondary: Icon(Icons.wb_twilight, color: AppColors.primary),
                   title: Text(context.tr('after_fajr_maghrib')),
                   subtitle: Text(context.tr('after_fajr_maghrib_hint')),
                   value: s.afterFajrMaghribOn,
@@ -191,10 +188,7 @@ class RemindersScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(
-                    Icons.music_note,
-                    color: AppColors.primary,
-                  ),
+                  leading: Icon(Icons.music_note, color: AppColors.primary),
                   title: Text(context.tr('adhkar_sound')),
                   subtitle: Text(
                     AlertSoundsScreen.soundName(context, s.adhkarSound),
@@ -218,7 +212,7 @@ class RemindersScreen extends StatelessWidget {
             child: Column(
               children: [
                 SwitchListTile(
-                  secondary: const Icon(
+                  secondary: Icon(
                     Icons.favorite_border,
                     color: AppColors.primary,
                   ),
@@ -239,16 +233,14 @@ class RemindersScreen extends StatelessWidget {
                               context.tr('every_hours', {'n': context.num(h)}),
                             ),
                             selected: s.dhikrEveryHours == h,
-                            onSelected: (_) => s.setDhikrReminder(everyHours: h),
+                            onSelected: (_) =>
+                                s.setDhikrReminder(everyHours: h),
                           ),
                       ],
                     ),
                   ),
                   ListTile(
-                    leading: const Icon(
-                      Icons.music_note,
-                      color: AppColors.primary,
-                    ),
+                    leading: Icon(Icons.music_note, color: AppColors.primary),
                     title: Text(context.tr('dhikr_sound')),
                     subtitle: Text(
                       AlertSoundsScreen.soundName(context, s.dhikrSound),

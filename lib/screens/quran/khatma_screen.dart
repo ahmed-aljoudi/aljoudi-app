@@ -34,7 +34,7 @@ class KhatmaScreen extends StatelessWidget {
         for (final d in _plans)
           Card(
             child: ListTile(
-              leading: const Icon(Icons.flag, color: AppColors.primaryMid),
+              leading: Icon(Icons.flag, color: AppColors.primaryMid),
               title: Text(
                 context.tr('khatma_in_days', {'n': context.num(d)}),
                 style: const TextStyle(
@@ -79,7 +79,7 @@ class KhatmaScreen extends StatelessWidget {
                           'days': context.num(s.khatmaDays),
                         }),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     color: AppColors.primary,
@@ -111,10 +111,7 @@ class KhatmaScreen extends StatelessWidget {
                         : context.tr('khatma_today_left', {
                             'n': context.num(todayLeft),
                           }),
-                    style: const TextStyle(
-                      fontSize: 17,
-                      color: AppColors.textSoft,
-                    ),
+                    style: TextStyle(fontSize: 17, color: AppColors.textSoft),
                   ),
                 ],
               ],
@@ -141,8 +138,10 @@ class KhatmaScreen extends StatelessWidget {
           child: Column(
             children: [
               SwitchListTile(
-                secondary: const Icon(Icons.notifications_active_outlined,
-                    color: AppColors.primary),
+                secondary: Icon(
+                  Icons.notifications_active_outlined,
+                  color: AppColors.primary,
+                ),
                 title: Text(context.tr('khatma_remind')),
                 subtitle: Text(context.tr('khatma_remind_hint')),
                 value: s.khatmaRemindOn,
@@ -150,12 +149,22 @@ class KhatmaScreen extends StatelessWidget {
               ),
               if (s.khatmaRemindOn)
                 ListTile(
-                  leading: const Icon(Icons.schedule, color: AppColors.primary),
+                  leading: Icon(Icons.schedule, color: AppColors.primary),
                   title: Text(context.tr('remind_time')),
                   trailing: Text(
-                    context.time(DateTime(2000, 1, 1,
-                        s.khatmaRemindMinute ~/ 60, s.khatmaRemindMinute % 60)),
-                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                    context.time(
+                      DateTime(
+                        2000,
+                        1,
+                        1,
+                        s.khatmaRemindMinute ~/ 60,
+                        s.khatmaRemindMinute % 60,
+                      ),
+                    ),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   onTap: () async {
                     final m = s.khatmaRemindMinute;
@@ -174,7 +183,7 @@ class KhatmaScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           context.tr('khatma_hint'),
-          style: const TextStyle(fontSize: 14, color: AppColors.textSoft),
+          style: TextStyle(fontSize: 14, color: AppColors.textSoft),
         ),
         const SizedBox(height: 24),
         TextButton.icon(
@@ -212,10 +221,8 @@ class KhatmaScreen extends StatelessWidget {
             child: Text(context.tr('cancel')),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(
-              ctx,
-              int.tryParse(_latin(c.text.trim())),
-            ),
+            onPressed: () =>
+                Navigator.pop(ctx, int.tryParse(_latin(c.text.trim()))),
             child: Text(context.tr('save')),
           ),
         ],

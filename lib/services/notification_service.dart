@@ -350,7 +350,9 @@ class NotificationService {
           await at(
             _atMinute(day, s.dailyHadithMinute),
             t('notif_hadith_title'),
-            isArabicBase(lang) ? '${h.text}\n${h.source}' : '${h.meaningEn} (${h.sourceEn})',
+            isArabicBase(lang)
+                ? '${h.text}\n${h.source}'
+                : '${h.meaningEn} (${h.sourceEn})',
             soft,
             payload: 'hadith',
           );
@@ -370,20 +372,26 @@ class NotificationService {
         // ورد الختمة اليومي
         if (s.khatmaRemindOn && s.hasKhatma) {
           final perDayPages = (QuranService.totalPages / s.khatmaDays).ceil();
-          final dayNo = DateTime(day.year, day.month, day.day)
-                  .difference(DateTime(s.khatmaStart!.year, s.khatmaStart!.month,
-                      s.khatmaStart!.day))
+          final dayNo =
+              DateTime(day.year, day.month, day.day)
+                  .difference(
+                    DateTime(
+                      s.khatmaStart!.year,
+                      s.khatmaStart!.month,
+                      s.khatmaStart!.day,
+                    ),
+                  )
                   .inDays +
               1;
-          final target = (perDayPages * dayNo).clamp(1, QuranService.totalPages);
+          final target = (perDayPages * dayNo).clamp(
+            1,
+            QuranService.totalPages,
+          );
           if (s.khatmaPage < QuranService.totalPages && dayNo <= s.khatmaDays) {
             await at(
               _atMinute(day, s.khatmaRemindMinute),
               t('notif_khatma_title'),
-              t('notif_khatma_body', {
-                'from': s.khatmaPage + 1,
-                'to': target,
-              }),
+              t('notif_khatma_body', {'from': s.khatmaPage + 1, 'to': target}),
               soft,
               payload: 'khatma',
             );
@@ -405,8 +413,7 @@ class NotificationService {
           }
 
           // برمضان: تنبيه المغرب يصير تنبيه الإفطار ويا دعاء الإفطار
-          final iftarNow =
-              ramadanToday && s.iftarOn && p == PrayerName.maghrib;
+          final iftarNow = ramadanToday && s.iftarOn && p == PrayerName.maghrib;
           final dua =
               '${isArabicBase(lang) ? kIftarDua.ar : kIftarDua.en} (${isArabicBase(lang) ? kIftarDua.sourceAr : kIftarDua.sourceEn})';
           if (s.notifyAtAdhan) {
@@ -443,9 +450,11 @@ class NotificationService {
               (p == PrayerName.fajr || p == PrayerName.maghrib)) {
             await at(
               tm.add(const Duration(minutes: 20)),
-              t(p == PrayerName.fajr
-                  ? 'notif_after_fajr_title'
-                  : 'notif_after_maghrib_title'),
+              t(
+                p == PrayerName.fajr
+                    ? 'notif_after_fajr_title'
+                    : 'notif_after_maghrib_title',
+              ),
               t('notif_after_fm_body'),
               soft,
               payload: 'adhkar:after_fajr_maghrib',
@@ -477,7 +486,10 @@ class NotificationService {
             );
           }
           // ليلة ٢١ و٢٣ و٢٥ و٢٧ و٢٩ تبدي بمغرب اليوم ٢٠ و٢٢ ...
-          if (s.qadrOn && hToday != null && hToday.hDay >= 20 && hToday.hDay.isEven) {
+          if (s.qadrOn &&
+              hToday != null &&
+              hToday.hDay >= 20 &&
+              hToday.hDay.isEven) {
             await at(
               times.times[PrayerName.isha]!.add(const Duration(minutes: 30)),
               t('notif_qadr_title'),
@@ -532,9 +544,10 @@ class NotificationService {
       // آخر يوم مجدول: تذكير صغير يفتح التطبيق حتى نجهّز الأيام الجاية
       final last = DateTime(now.year, now.month, now.day + days - 1);
       await at(
-        PrayerService.forDate(last, s).times[PrayerName.dhuhr]!.add(
-          const Duration(minutes: 45),
-        ),
+        PrayerService.forDate(
+          last,
+          s,
+        ).times[PrayerName.dhuhr]!.add(const Duration(minutes: 45)),
         t('notif_refresh_title'),
         t('notif_refresh_body'),
         soft,

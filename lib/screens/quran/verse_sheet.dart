@@ -53,7 +53,7 @@ class _VerseSheetState extends State<VerseSheet> {
             Text(
               widget.reference,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w700,
                 color: AppColors.primary,
@@ -252,10 +252,7 @@ class _EditionTextState extends State<_EditionText> {
                 const SizedBox(height: 8),
                 Text(
                   context.tr('edition_credit', {'name': e.author}),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSoft,
-                  ),
+                  style: TextStyle(fontSize: 13, color: AppColors.textSoft),
                 ),
               ],
             );
@@ -265,7 +262,6 @@ class _EditionTextState extends State<_EditionText> {
     );
   }
 }
-
 
 /// أزرار الاستماع: الآية وحدها، من هنا لآخر السورة، أو مقطع ويا تكرار للحفظ
 class _ListenRow extends StatelessWidget {
@@ -330,8 +326,13 @@ class _ListenRow extends StatelessWidget {
                   builder: (_) => _RangeSheet(surah: surah, from: ayah),
                 );
                 if (r != null && context.mounted) {
-                  await _play(context, ayah, r.$1,
-                      ayahRepeat: r.$2, rangeRepeat: r.$3);
+                  await _play(
+                    context,
+                    ayah,
+                    r.$1,
+                    ayahRepeat: r.$2,
+                    rangeRepeat: r.$3,
+                  );
                 }
               },
               icon: const Icon(Icons.repeat),
@@ -355,15 +356,10 @@ class _ListenRow extends StatelessWidget {
 /// اختيار القارئ للتلاوة آية بآية، ويا خيار توفير النت
 Future<void> pickAyahReciter(BuildContext context) async {
   final s = AppScope.read(context);
-  final i = await pickOption(
-    context,
-    context.tr('ayah_reciter'),
-    [
-      for (final r in kAyahReciters)
-        '${r.name(s.language)} • ${r.country(s.language)}',
-    ],
-    kAyahReciters.indexWhere((r) => r.id == s.ayahReciter),
-  );
+  final i = await pickOption(context, context.tr('ayah_reciter'), [
+    for (final r in kAyahReciters)
+      '${r.name(s.language)} • ${r.country(s.language)}',
+  ], kAyahReciters.indexWhere((r) => r.id == s.ayahReciter));
   if (i != null) await s.setAyahReciter(kAyahReciters[i].id);
 }
 
@@ -430,10 +426,18 @@ class _RangeSheetState extends State<_RangeSheet> {
               ),
             const SizedBox(height: 6),
             Text(context.tr('repeat_each_ayah')),
-            _chips(const [1, 2, 3, 5, 7, 10], _ayahRepeat, (v) => _ayahRepeat = v),
+            _chips(
+              const [1, 2, 3, 5, 7, 10],
+              _ayahRepeat,
+              (v) => _ayahRepeat = v,
+            ),
             const SizedBox(height: 10),
             Text(context.tr('repeat_range')),
-            _chips(const [1, 2, 3, 5, 10, 0], _rangeRepeat, (v) => _rangeRepeat = v),
+            _chips(
+              const [1, 2, 3, 5, 10, 0],
+              _rangeRepeat,
+              (v) => _rangeRepeat = v,
+            ),
             const SizedBox(height: 14),
             FilledButton.icon(
               onPressed: () =>

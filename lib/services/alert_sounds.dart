@@ -33,23 +33,44 @@ class AlertSounds {
     AlertSound('tone_short', 'نغمة قصيرة', 'Short tone', 'tone_short'),
   ];
 
-  static const AlertSound deviceDefault =
-      AlertSound('default', 'صوت تنبيه الجهاز', 'Device sound', null);
-  static const AlertSound vibrate =
-      AlertSound('vibrate', 'اهتزاز فقط', 'Vibrate only', null);
-  static const AlertSound silent =
-      AlertSound('silent', 'بدون صوت (إشعار فقط)', 'Silent', null);
+  static const AlertSound deviceDefault = AlertSound(
+    'default',
+    'صوت تنبيه الجهاز',
+    'Device sound',
+    null,
+  );
+  static const AlertSound vibrate = AlertSound(
+    'vibrate',
+    'اهتزاز فقط',
+    'Vibrate only',
+    null,
+  );
+  static const AlertSound silent = AlertSound(
+    'silent',
+    'بدون صوت (إشعار فقط)',
+    'Silent',
+    null,
+  );
 
   /// أصوات المؤذنين من ملف الإعدادات (إذا أضفنا تسجيلات)
   static List<AlertSound> get adhanVoices => [
-        for (final v in MediaConfig.adhanVoices)
-          if (v.file != null)
-            AlertSound('adhan_${v.id}', 'أذان: ${v.nameAr}',
-                'Adhan: ${v.nameEn}', v.file),
-      ];
+    for (final v in MediaConfig.adhanVoices)
+      if (v.file != null)
+        AlertSound(
+          'adhan_${v.id}',
+          'أذان: ${v.nameAr}',
+          'Adhan: ${v.nameEn}',
+          v.file,
+        ),
+  ];
 
-  static List<AlertSound> get all =>
-      [deviceDefault, ...adhanVoices, ...tones, vibrate, silent];
+  static List<AlertSound> get all => [
+    deviceDefault,
+    ...adhanVoices,
+    ...tones,
+    vibrate,
+    silent,
+  ];
 
   static AlertSound byId(String id) =>
       all.firstWhere((s) => s.id == id, orElse: () => deviceDefault);

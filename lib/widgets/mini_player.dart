@@ -44,7 +44,7 @@ class MiniPlayer extends StatelessWidget {
                           np.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -54,7 +54,7 @@ class MiniPlayer extends StatelessWidget {
                           np.isLive ? context.tr('live_now') : np.subtitle,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             color: AppColors.textSoft,
                           ),
@@ -65,7 +65,11 @@ class MiniPlayer extends StatelessWidget {
                   if (!np.isLive)
                     IconButton(
                       tooltip: context.tr('player_prev'),
-                      icon: Icon(rtl ? Icons.skip_next_rounded : Icons.skip_previous_rounded),
+                      icon: Icon(
+                        rtl
+                            ? Icons.skip_next_rounded
+                            : Icons.skip_previous_rounded,
+                      ),
                       onPressed: PlayerService.previous,
                     ),
                   StreamBuilder<PlayerState>(
@@ -74,7 +78,7 @@ class MiniPlayer extends StatelessWidget {
                       final st = snap.data;
                       final loading =
                           st?.processingState == ProcessingState.loading ||
-                              st?.processingState == ProcessingState.buffering;
+                          st?.processingState == ProcessingState.buffering;
                       if (loading) {
                         return const Padding(
                           padding: EdgeInsets.all(12),
@@ -90,9 +94,13 @@ class MiniPlayer extends StatelessWidget {
                         style: IconButton.styleFrom(
                           backgroundColor: AppColors.primary,
                         ),
-                        tooltip: context.tr(playing ? 'player_pause' : 'player_play'),
+                        tooltip: context.tr(
+                          playing ? 'player_pause' : 'player_play',
+                        ),
                         icon: Icon(
-                          playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                          playing
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
                           color: AppColors.white,
                         ),
                         onPressed: PlayerService.toggle,
@@ -102,7 +110,11 @@ class MiniPlayer extends StatelessWidget {
                   if (!np.isLive)
                     IconButton(
                       tooltip: context.tr('player_next'),
-                      icon: Icon(rtl ? Icons.skip_previous_rounded : Icons.skip_next_rounded),
+                      icon: Icon(
+                        rtl
+                            ? Icons.skip_previous_rounded
+                            : Icons.skip_next_rounded,
+                      ),
                       onPressed: PlayerService.next,
                     ),
                   IconButton(

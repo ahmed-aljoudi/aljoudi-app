@@ -79,7 +79,8 @@ final List<FastOccasion> kFastOccasions = [
     whenAr: '١٣ و١٤ و١٥ من كل شهر هجري',
     whenEn: '13th, 14th and 15th of each Hijri month',
     remindAr: 'باچر من الأيام البيض (١٣ و١٤ و١٥ من الشهر الهجري)',
-    remindEn: 'Tomorrow is one of the White Days (13th-15th of the Hijri month)',
+    remindEn:
+        'Tomorrow is one of the White Days (13th-15th of the Hijri month)',
     matches: (h, w) => h.hDay >= 13 && h.hDay <= 15,
     hadiths: const [
       FastHadith(
@@ -97,7 +98,8 @@ final List<FastOccasion> kFastOccasions = [
     whenAr: 'من ١ لحد ٩ ذي الحجة',
     whenEn: '1st to 9th of Dhul Hijjah',
     remindAr: 'باچر من العشر الأوائل من ذي الحجة، أيام العمل الصالح فيها عظيم',
-    remindEn: 'Tomorrow is one of the first ten days of Dhul Hijjah, the best days for good deeds',
+    remindEn:
+        'Tomorrow is one of the first ten days of Dhul Hijjah, the best days for good deeds',
     matches: (h, w) => h.hMonth == 12 && h.hDay >= 1 && h.hDay <= 8,
     hadiths: const [
       FastHadith(
@@ -133,7 +135,8 @@ final List<FastOccasion> kFastOccasions = [
     whenAr: 'الإكثار من الصيام بشهر محرّم',
     whenEn: 'Fasting often in Muharram',
     remindAr: 'باچر يبدي شهر الله المحرّم، يستحب الإكثار من الصيام بيه',
-    remindEn: "Tomorrow begins Allah's month of Muharram; fasting often in it is recommended",
+    remindEn:
+        "Tomorrow begins Allah's month of Muharram; fasting often in it is recommended",
     matches: (h, w) => h.hMonth == 1 && h.hDay == 1,
     hadiths: const [
       FastHadith(

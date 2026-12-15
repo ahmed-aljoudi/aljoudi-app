@@ -33,7 +33,7 @@ class AboutScreen extends StatelessWidget {
           Text(
             appName,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTheme.duaFont,
               fontSize: 38,
               fontWeight: FontWeight.w700,
@@ -43,7 +43,7 @@ class AboutScreen extends StatelessWidget {
           Text(
             context.tr('about_version', {'v': AppInfo.version}),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 16, color: AppColors.textSoft),
+            style: TextStyle(fontSize: 16, color: AppColors.textSoft),
           ),
           const SizedBox(height: 12),
           Card(
@@ -55,7 +55,7 @@ class AboutScreen extends StatelessWidget {
                     ? AppConfig.dedication
                     : context.tr('about_dedication'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTheme.duaFont,
                   fontSize: 21,
                   height: 1.7,

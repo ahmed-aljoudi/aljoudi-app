@@ -127,9 +127,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         danger: false,
       );
       if (go && mounted) {
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const ListenScreen()),
-        );
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const ListenScreen()));
       }
       return;
     }
@@ -146,10 +146,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       }
       await PlayerService.playSurah(r, m, surah);
       if (mounted) {
-        showSnack(
-          context,
-          context.tr('now_listening', {'name': r.name}),
-        );
+        showSnack(context, context.tr('now_listening', {'name': r.name}));
       }
     } catch (_) {
       if (mounted) showSnack(context, context.tr('net_error'));
@@ -160,7 +157,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.surface,
       builder: (ctx) => const _ViewSettingsSheet(),
     );
   }
@@ -168,7 +165,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final pal = s.nightMode
+    final pal = s.mushafNight
         ? kMushafNight
         : kMushafColors[s.mushafColor.clamp(0, kMushafColors.length - 1)];
     final first = QuranService.page(_page).first;
@@ -215,7 +212,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         ),
       ),
       bottomNavigationBar: Container(
-        color: s.nightMode ? pal.banner : AppColors.primary,
+        color: s.mushafNight ? pal.banner : AppColors.primary,
         padding: EdgeInsets.fromLTRB(
           16,
           10,
@@ -229,20 +226,25 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
               color: AppColors.accent,
             ),
             const SizedBox(width: 6),
-            Text(
-              context.tr('page_n', {'n': context.num(_page)}),
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
+            Expanded(
+              child: Text(
+                context.tr('page_n', {'n': context.num(_page)}),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppColors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-            const Spacer(),
+            const SizedBox(width: 8),
             Text(
               context.tr('juz_n', {
                 'n': context.num(QuranService.juzOfPage(_page)),
               }),
-              style: const TextStyle(color: AppColors.accentSoft, fontSize: 18),
+              maxLines: 1,
+              style: const TextStyle(color: Color(0xFFFCEBC4), fontSize: 18),
             ),
           ],
         ),
@@ -287,9 +289,12 @@ class _ViewSettingsSheet extends StatelessWidget {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(context.tr('night_mode')),
+              subtitle: AppColors.dark
+                  ? Text(context.tr('night_mode_app_on'))
+                  : null,
               secondary: const Icon(Icons.dark_mode),
-              value: s.nightMode,
-              onChanged: s.setNightMode,
+              value: s.mushafNight,
+              onChanged: AppColors.dark ? null : s.setNightMode,
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
@@ -329,7 +334,7 @@ class _ViewSettingsSheet extends StatelessWidget {
                 for (var i = 0; i < kMushafColors.length; i++)
                   _ColorDot(
                     palette: kMushafColors[i],
-                    selected: !s.nightMode && s.mushafColor == i,
+                    selected: !s.mushafNight && s.mushafColor == i,
                     onTap: () {
                       s.setMushafColor(i);
                       if (s.nightMode) s.setNightMode(false);
@@ -340,7 +345,7 @@ class _ViewSettingsSheet extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               context.tr('tap_verse_hint'),
-              style: const TextStyle(color: AppColors.textSoft, fontSize: 14),
+              style: TextStyle(color: AppColors.textSoft, fontSize: 14),
             ),
           ],
         ),
@@ -378,11 +383,14 @@ class _ColorDot extends StatelessWidget {
               ),
             ),
             child: selected
-                ? const Icon(Icons.check, color: AppColors.primary)
+                ? Icon(Icons.check, color: AppColors.primary)
                 : null,
           ),
           const SizedBox(height: 4),
-          Text(context.tr(palette.nameKey), style: const TextStyle(fontSize: 13)),
+          Text(
+            context.tr(palette.nameKey),
+            style: const TextStyle(fontSize: 13),
+          ),
         ],
       ),
     );
@@ -454,18 +462,14 @@ class _MushafPageState extends State<_MushafPage> {
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.surface,
       builder: (ctx) => VerseSheet(
         surah: surahNo,
         ayah: ayah,
         text: text,
         reference: reference,
         onShare: (btnCtx) async {
-          await ShareService.shareText(
-            btnCtx,
-            '﴿$text﴾',
-            reference: reference,
-          );
+          await ShareService.shareText(btnCtx, '﴿$text﴾', reference: reference);
           if (ctx.mounted) Navigator.pop(ctx);
         },
         onCopy: () async {
@@ -522,9 +526,8 @@ class _MushafPageState extends State<_MushafPage> {
           ..onTap = () => _verseActions(seg.surah, a);
         _recognizers.add(r);
         // الآية اللي تنقرى هسه تتلوّن، وآخر آية وقفت عندها عليها لون خفيف
-        final isPlaying = playing != null &&
-            playing.$1 == seg.surah &&
-            playing.$2 == a;
+        final isPlaying =
+            playing != null && playing.$1 == seg.surah && playing.$2 == a;
         final isLast = s.lastQuranSurah == seg.surah && s.lastQuranAyah == a;
         final bg = isPlaying
             ? pal.frame.withValues(alpha: 0.28)
@@ -598,7 +601,10 @@ class _MushafPageState extends State<_MushafPage> {
                 child: Text(
                   context.tr('tajweed_need_net'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13, color: pal.text.withValues(alpha: 0.7)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: pal.text.withValues(alpha: 0.7),
+                  ),
                 ),
               ),
             ...children,

@@ -8,9 +8,52 @@ import 'screens/shell.dart';
 import 'services/settings_service.dart';
 import 'theme/app_theme.dart';
 
-class AljoodiApp extends StatelessWidget {
+class AljoodiApp extends StatefulWidget {
   const AljoodiApp({super.key, required this.settings});
   final SettingsService settings;
+
+  @override
+  State<AljoodiApp> createState() => _AljoodiAppState();
+}
+
+class _AljoodiAppState extends State<AljoodiApp> with WidgetsBindingObserver {
+  SettingsService get settings => widget.settings;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // إذا المستخدم غيّر وضع الموبايل (ليلي/نهاري) والتطبيق يتبعه
+  @override
+  void didChangePlatformBrightness() => setState(() {});
+
+  bool _wantDark(SettingsService s) => switch (s.appTheme) {
+    'dark' => true,
+    'light' => false,
+    _ =>
+      WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+          Brightness.dark,
+  };
+
+  /// نعيد رسم كل الشاشات المفتوحة بالألوان الجديدة بدون ما نسكرها
+  void _repaintAll(BuildContext context) {
+    void visit(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(visit);
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (context.mounted) (context as Element).visitChildren(visit);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +62,7 @@ class AljoodiApp extends StatelessWidget {
       child: Builder(
         builder: (context) {
           final s = AppScope.of(context);
+          if (AppTheme.applyDark(_wantDark(s))) _repaintAll(context);
           return MaterialApp(
             title: isArabicBase(s.language)
                 ? AppConfig.appNameAr

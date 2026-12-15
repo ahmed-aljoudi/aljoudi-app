@@ -52,7 +52,7 @@ class AdhkarMenuScreen extends StatelessWidget {
                           children: [
                             Text(
                               c.titleFor(context.isAr),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.primary,
@@ -60,7 +60,7 @@ class AdhkarMenuScreen extends StatelessWidget {
                             ),
                             Text(
                               c.subtitleFor(context.isAr),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 17,
                                 color: AppColors.textSoft,
                               ),
@@ -69,7 +69,7 @@ class AdhkarMenuScreen extends StatelessWidget {
                               context.tr('adhkar_count', {
                                 'n': context.num(c.items.length),
                               }),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
                                 color: AppColors.accent,
                                 fontWeight: FontWeight.w700,
@@ -78,7 +78,7 @@ class AdhkarMenuScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const GoChevron(color: AppColors.accent),
+                      GoChevron(color: AppColors.accent),
                     ],
                   ),
                 ),

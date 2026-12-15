@@ -122,11 +122,11 @@ class _LocationScreenState extends State<LocationScreen> {
           Card(
             color: AppColors.primarySoft,
             child: ListTile(
-              leading: const Icon(Icons.place, color: AppColors.primary),
+              leading: Icon(Icons.place, color: AppColors.primary),
               title: Text(context.tr('current_place')),
               subtitle: Text(
                 s.city.localName(context.lang),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: AppColors.primary,
@@ -152,7 +152,7 @@ class _LocationScreenState extends State<LocationScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Text(
               context.tr('location_privacy'),
-              style: const TextStyle(fontSize: 13, color: AppColors.textSoft),
+              style: TextStyle(fontSize: 13, color: AppColors.textSoft),
             ),
           ),
           Padding(
@@ -167,7 +167,7 @@ class _LocationScreenState extends State<LocationScreen> {
                 hintText: context.tr('search_city_world'),
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
-                fillColor: AppColors.white,
+                fillColor: AppColors.surface,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -202,7 +202,7 @@ class _LocationScreenState extends State<LocationScreen> {
               ListTile(
                 title: Text(kCities[i].localName(context.lang)),
                 trailing: s.customPlace == null && s.cityIndex == i
-                    ? const Icon(Icons.check_circle, color: AppColors.accent)
+                    ? Icon(Icons.check_circle, color: AppColors.accent)
                     : null,
                 onTap: () async {
                   await s.setCity(i);

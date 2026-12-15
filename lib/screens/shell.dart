@@ -158,9 +158,9 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           content: Text(context.tr('travel_detected')),
           action: SnackBarAction(
             label: context.tr('travel_update'),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const LocationScreen()),
-            ),
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const LocationScreen())),
           ),
         ),
       );
@@ -193,7 +193,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        icon: const Icon(
+        icon: Icon(
           Icons.notifications_active,
           color: AppColors.accent,
           size: 44,
@@ -219,12 +219,9 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
               ),
               onPressed: () async {
                 final st = AppScope.read(ctx);
-                final i = await pickOption(
-                  ctx,
-                  ctx.tr('st_language'),
-                  [for (final l in kLanguages) l.nativeName],
-                  kLanguages.indexWhere((l) => l.code == st.language),
-                );
+                final i = await pickOption(ctx, ctx.tr('st_language'), [
+                  for (final l in kLanguages) l.nativeName,
+                ], kLanguages.indexWhere((l) => l.code == st.language));
                 if (i != null) await st.setLanguage(kLanguages[i].code);
               },
             ),
@@ -248,10 +245,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       _lastScheduleKey = '';
       _onSettingsChanged();
       if (mounted) {
-        showSnack(
-          context,
-          context.tr(ok ? 'st_notifs_on' : 'st_notifs_off'),
-        );
+        showSnack(context, context.tr(ok ? 'st_notifs_on' : 'st_notifs_off'));
       }
     }
   }

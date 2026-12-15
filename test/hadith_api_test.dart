@@ -4,7 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('parses categories, list and one hadith', () {
     final cats = HadithApi.parseCategories([
-      {'id': '1', 'title': 'القرآن الكريم وعلومه', 'hadeeths_count': '197', 'parent_id': null},
+      {
+        'id': '1',
+        'title': 'القرآن الكريم وعلومه',
+        'hadeeths_count': '197',
+        'parent_id': null,
+      },
       {'id': '9', 'title': 'فضائل', 'hadeeths_count': '12', 'parent_id': '1'},
     ]);
     expect(cats.length, 2);
@@ -13,9 +18,18 @@ void main() {
 
     final p = HadithApi.parseList({
       'data': [
-        {'id': '2962', 'title': 'أول ما يقضى', 'translations': ['ar', 'en']},
+        {
+          'id': '2962',
+          'title': 'أول ما يقضى',
+          'translations': ['ar', 'en'],
+        },
       ],
-      'meta': {'current_page': '1', 'last_page': 40, 'total_items': 197, 'per_page': '20'},
+      'meta': {
+        'current_page': '1',
+        'last_page': 40,
+        'total_items': 197,
+        'per_page': '20',
+      },
     });
     expect(p.items.single.id, '2962');
     expect(p.lastPage, 40);

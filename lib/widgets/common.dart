@@ -14,7 +14,7 @@ class GoldDivider extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(width: width / 2, height: 1.5, color: AppColors.accent),
-        const Padding(
+        Padding(
           padding: EdgeInsets.symmetric(horizontal: 8),
           child: Icon(Icons.star, size: 14, color: AppColors.accent),
         ),
@@ -109,7 +109,7 @@ class BigTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.white,
+      color: AppColors.surface,
       borderRadius: BorderRadius.circular(18),
       elevation: 1,
       child: InkWell(
@@ -134,7 +134,7 @@ class BigTile extends StatelessWidget {
                 label,
                 textAlign: TextAlign.center,
                 maxLines: 2,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
                   color: AppColors.primary,
@@ -171,7 +171,7 @@ class NetErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.wifi_off_rounded, size: 64, color: AppColors.primaryMid),
+            Icon(Icons.wifi_off_rounded, size: 64, color: AppColors.primaryMid),
             const SizedBox(height: 12),
             Text(
               context.tr('net_error'),
@@ -202,7 +202,7 @@ class SourceNote extends StatelessWidget {
       child: Text(
         context.tr(textKey),
         textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 13, color: AppColors.textSoft),
+        style: TextStyle(fontSize: 13, color: AppColors.textSoft),
       ),
     );
   }

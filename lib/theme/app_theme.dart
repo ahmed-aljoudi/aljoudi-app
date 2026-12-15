@@ -4,27 +4,49 @@ import 'package:material_ui/material_ui.dart';
 /// إذا تريد تغيّر لون التطبيق كله، غيّر الألوان هنا بس.
 class AppColors {
   AppColors._();
+
+  /// الوضع الليلي لكل التطبيق. يتغيّر من [AppTheme.applyDark] بس.
+  static bool dark = false;
+
   // اللون الأساسي: برتقالي دافي غامق (للأشرطة والأزرار، والكتابة البيضاء تبين عليه)
-  static const Color primary = Color(0xFFB4501A);
-  static const Color primaryMid = Color(0xFFE07B39);
-  static const Color primarySoft = Color(0xFFFDE8D7);
+  static Color get primary =>
+      dark ? const Color(0xFFD46C30) : const Color(0xFFB4501A);
+  static Color get primaryMid =>
+      dark ? const Color(0xFFE8914F) : const Color(0xFFE07B39);
+  static Color get primarySoft =>
+      dark ? const Color(0xFF33241B) : const Color(0xFFFDE8D7);
   // اللون المساعد: أصفر عسلي
-  static const Color accent = Color(0xFFF2B33D);
-  static const Color accentSoft = Color(0xFFFCEBC4);
+  static Color get accent => const Color(0xFFF2B33D);
+  static Color get accentSoft =>
+      dark ? const Color(0xFF3A2D1E) : const Color(0xFFFCEBC4);
   // وردي هادي
-  static const Color pink = Color(0xFFEE9FB2);
-  static const Color pinkSoft = Color(0xFFFCE6EC);
-  static const Color cream = Color(0xFFFFF8F1);
-  static const Color white = Color(0xFFFFFFFF);
-  static const Color text = Color(0xFF3A2418);
-  static const Color textSoft = Color(0xFF6E5446);
-  static const Color danger = Color(0xFFB3261E);
+  static Color get pink => const Color(0xFFEE9FB2);
+  static Color get pinkSoft =>
+      dark ? const Color(0xFF3C2730) : const Color(0xFFFCE6EC);
+  // خلفية الشاشات
+  static Color get cream =>
+      dark ? const Color(0xFF17110D) : const Color(0xFFFFF8F1);
+  // خلفية البطاقات والحقول والنوافذ
+  static Color get surface =>
+      dark ? const Color(0xFF241C17) : const Color(0xFFFFFFFF);
+  // أبيض دائماً (للكتابة على الأشرطة والأزرار الملوّنة)
+  static Color get white => const Color(0xFFFFFFFF);
+  // كريمي فاتح دائماً (كتابة ثانوية على الخلفيات الملوّنة)
+  static Color get onColorSoft => const Color(0xFFFCEBC4);
+  static Color get text =>
+      dark ? const Color(0xFFF3E6DC) : const Color(0xFF3A2418);
+  static Color get textSoft =>
+      dark ? const Color(0xFFC9B4A6) : const Color(0xFF6E5446);
+  static Color get danger =>
+      dark ? const Color(0xFFF2867E) : const Color(0xFFB3261E);
 
   /// تدرّج الألوان للعناوين: برتقالي ← أصفر ← وردي
-  static const LinearGradient warmGradient = LinearGradient(
+  static LinearGradient get warmGradient => LinearGradient(
     begin: AlignmentDirectional.topStart,
     end: AlignmentDirectional.bottomEnd,
-    colors: [Color(0xFFD9692B), Color(0xFFF2A93B), Color(0xFFEE9FB2)],
+    colors: dark
+        ? const [Color(0xFF8E3F14), Color(0xFFA8681E), Color(0xFF8C5260)]
+        : const [Color(0xFFD9692B), Color(0xFFF2A93B), Color(0xFFEE9FB2)],
   );
 }
 
@@ -39,14 +61,22 @@ class AppTheme {
   /// النظام (Noto) اللي يدعمها كاملة.
   static String? fontFor(String lang) => lang == 'ckb' ? null : uiFont;
 
+  /// يغيّر ألوان التطبيق كله لليلي أو النهاري. يرجّع true إذا تغيّر شي.
+  static bool applyDark(bool dark) {
+    if (AppColors.dark == dark) return false;
+    AppColors.dark = dark;
+    return true;
+  }
+
   static ThemeData light({String? font = uiFont}) {
     final scheme = ColorScheme.fromSeed(
+      brightness: AppColors.dark ? Brightness.dark : Brightness.light,
       seedColor: AppColors.primary,
       primary: AppColors.primary,
       onPrimary: AppColors.white,
       secondary: AppColors.accent,
       onSecondary: AppColors.primary,
-      surface: AppColors.white,
+      surface: AppColors.surface,
       onSurface: AppColors.text,
       error: AppColors.danger,
     );
@@ -68,6 +98,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      brightness: AppColors.dark ? Brightness.dark : Brightness.light,
       colorScheme: scheme,
       fontFamily: font,
       scaffoldBackgroundColor: AppColors.cream,
@@ -87,16 +118,16 @@ class AppTheme {
           fontWeight: FontWeight.w700,
           color: AppColors.white,
         ),
-        iconTheme: const IconThemeData(color: AppColors.accent, size: 28),
+        iconTheme: IconThemeData(color: AppColors.accent, size: 28),
         actionsIconTheme: IconThemeData(color: AppColors.accent, size: 28),
       ),
       cardTheme: CardThemeData(
-        color: AppColors.white,
+        color: AppColors.surface,
         elevation: 1.5,
         margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: AppColors.accentSoft, width: 1),
+          side: BorderSide(color: AppColors.accentSoft, width: 1),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
@@ -139,7 +170,7 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
           minimumSize: const Size(64, 52),
-          side: const BorderSide(color: AppColors.accent, width: 1.5),
+          side: BorderSide(color: AppColors.accent, width: 1.5),
           textStyle: TextStyle(
             fontFamily: font,
             fontSize: 18,
@@ -158,7 +189,7 @@ class AppTheme {
           (s) => s.contains(WidgetState.selected) ? AppColors.primary : null,
         ),
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.accentSoft),
+      dividerTheme: DividerThemeData(color: AppColors.accentSoft),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.primary,
         contentTextStyle: TextStyle(
@@ -169,7 +200,7 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         titleTextStyle: TextStyle(
           fontFamily: font,

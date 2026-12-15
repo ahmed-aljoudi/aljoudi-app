@@ -18,7 +18,7 @@ class ShareAppScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),
         children: [
-          const Center(
+          Center(
             child: CircleAvatar(
               radius: 52,
               backgroundColor: AppColors.primary,
@@ -33,7 +33,7 @@ class ShareAppScreen extends StatelessWidget {
           Text(
             context.tr('share_heading'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w700,
               color: AppColors.primary,
@@ -63,7 +63,7 @@ class ShareAppScreen extends StatelessWidget {
           Text(
             context.tr('share_hadith_source'),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 15, color: AppColors.textSoft),
+            style: TextStyle(fontSize: 15, color: AppColors.textSoft),
           ),
           const SizedBox(height: 16),
           Card(
@@ -75,7 +75,7 @@ class ShareAppScreen extends StatelessWidget {
                     ? AppConfig.dedication
                     : context.tr('about_dedication'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTheme.duaFont,
                   fontSize: 21,
                   height: 1.7,
@@ -127,7 +127,7 @@ class ShareAppScreen extends StatelessWidget {
           Text(
             context.tr('share_where'),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 16, color: AppColors.textSoft),
+            style: TextStyle(fontSize: 16, color: AppColors.textSoft),
           ),
         ],
       ),

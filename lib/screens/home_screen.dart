@@ -95,7 +95,9 @@ class _HomeScreenState extends State<HomeScreen> {
             next: next,
             onTap: () => _push(const PrayerTimesScreen()),
           ),
-          _ContinueCards(onOpenReader: (page) => _push(QuranReaderScreen(initialPage: page))),
+          _ContinueCards(
+            onOpenReader: (page) => _push(QuranReaderScreen(initialPage: page)),
+          ),
           SectionTitle(context.tr('home_daily_dua'), icon: Icons.auto_awesome),
           _DailyDuaCard(date: now),
           SectionTitle(
@@ -199,7 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ? AppConfig.dedication
                   : context.tr('about_dedication'),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTheme.duaFont,
                 fontSize: 19,
                 color: AppColors.primaryMid,
@@ -242,7 +244,7 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [AppColors.primary, AppColors.primaryMid],
@@ -260,30 +262,31 @@ class _Header extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.location_on, color: AppColors.accent, size: 22),
+              Icon(Icons.location_on, color: AppColors.accent, size: 22),
               const SizedBox(width: 4),
-              Text(
-                cityName,
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 19,
-                  fontWeight: FontWeight.w700,
+              Expanded(
+                child: Text(
+                  cityName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppColors.white,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 8),
               Text(
                 Arabic.weekdayFor(now, context.lang),
-                style: const TextStyle(
-                  color: AppColors.accentSoft,
-                  fontSize: 18,
-                ),
+                style: TextStyle(color: AppColors.onColorSoft, fontSize: 18),
               ),
             ],
           ),
           const SizedBox(height: 6),
           Text(
             hijriText,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.white,
               fontSize: 18,
               fontWeight: FontWeight.w500,
@@ -291,14 +294,14 @@ class _Header extends StatelessWidget {
           ),
           Text(
             Arabic.gregorianFor(now, context.lang),
-            style: const TextStyle(color: AppColors.accentSoft, fontSize: 16),
+            style: TextStyle(color: AppColors.onColorSoft, fontSize: 16),
           ),
           const SizedBox(height: 14),
           const GoldDivider(width: 160),
           const SizedBox(height: 12),
           Text(
             context.tr('home_next_prayer', {'p': context.prayer(next.prayer)}),
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.white,
               fontSize: 22,
               fontWeight: FontWeight.w700,
@@ -307,13 +310,13 @@ class _Header extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             context.tr('home_adhan_at', {'t': context.time(next.time)}),
-            style: const TextStyle(color: AppColors.accentSoft, fontSize: 19),
+            style: TextStyle(color: AppColors.onColorSoft, fontSize: 19),
           ),
           const SizedBox(height: 10),
           Text(
             Arabic.countdown(remaining, arabicDigits: context.isAr),
             textDirection: TextDirection.ltr,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.accent,
               fontSize: 46,
               fontWeight: FontWeight.w700,
@@ -322,7 +325,7 @@ class _Header extends StatelessWidget {
           ),
           Text(
             context.tr('home_time_left'),
-            style: const TextStyle(color: AppColors.white, fontSize: 16),
+            style: TextStyle(color: AppColors.white, fontSize: 16),
           ),
         ],
       ),
@@ -361,10 +364,10 @@ class _PrayerList extends StatelessWidget {
               _row(context, p, today.times[p]!, sameDay && next.prayer == p),
             TextButton.icon(
               onPressed: onTap,
-              icon: const Icon(Icons.calendar_month, color: AppColors.primary),
+              icon: Icon(Icons.calendar_month, color: AppColors.primary),
               label: Text(
                 context.tr('home_week_times'),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 17,
                   color: AppColors.primary,
                   fontWeight: FontWeight.w700,
@@ -394,15 +397,18 @@ class _PrayerList extends StatelessWidget {
             size: small ? 22 : 28,
           ),
           const SizedBox(width: 12),
-          Text(
-            context.prayer(p),
-            style: TextStyle(
-              fontSize: small ? 18 : 22,
-              fontWeight: FontWeight.w700,
-              color: small ? AppColors.textSoft : AppColors.primary,
+          Expanded(
+            child: Text(
+              context.prayer(p),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: small ? 18 : 22,
+                fontWeight: FontWeight.w700,
+                color: small ? AppColors.textSoft : AppColors.primary,
+              ),
             ),
           ),
-          const Spacer(),
           Text(
             context.time(t),
             style: TextStyle(
@@ -435,7 +441,7 @@ class _DailyDuaCard extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTheme.quranFont,
                 fontSize: 24,
                 height: 2.0,
@@ -446,7 +452,7 @@ class _DailyDuaCard extends StatelessWidget {
             Text(
               reference,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, color: AppColors.primaryMid),
+              style: TextStyle(fontSize: 16, color: AppColors.primaryMid),
             ),
             const Divider(height: 20),
             Row(
@@ -459,10 +465,10 @@ class _DailyDuaCard extends StatelessWidget {
                       text,
                       reference: reference,
                     ),
-                    icon: const Icon(Icons.share, color: AppColors.primary),
+                    icon: Icon(Icons.share, color: AppColors.primary),
                     label: Text(
                       context.tr('home_share'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,
@@ -480,10 +486,10 @@ class _DailyDuaCard extends StatelessWidget {
                       showSnack(context, context.tr('home_dua_copied'));
                     }
                   },
-                  icon: const Icon(Icons.copy, color: AppColors.primary),
+                  icon: Icon(Icons.copy, color: AppColors.primary),
                   label: Text(
                     context.tr('home_copy'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       color: AppColors.primary,
                       fontWeight: FontWeight.w700,
@@ -498,7 +504,6 @@ class _DailyDuaCard extends StatelessWidget {
     );
   }
 }
-
 
 /// "كمّل القراءة" من آخر آية وقف عندها، و"كمّل الاستماع" من آخر آية سمعها
 class _ContinueCards extends StatelessWidget {
@@ -540,7 +545,9 @@ class _ContinueCards extends StatelessWidget {
                 title: context.tr('continue_listening'),
                 subtitle: where(s.lastHeardSurah, s.lastHeardAyah),
                 onTap: () async {
-                  final len = QuranService.surah(s.lastHeardSurah).verses.length;
+                  final len = QuranService.surah(
+                    s.lastHeardSurah,
+                  ).verses.length;
                   try {
                     await PlayerService.playAyahs(
                       ayahReciterById(s.ayahReciter),
@@ -550,7 +557,9 @@ class _ContinueCards extends StatelessWidget {
                       saveData: s.ayahSaveData,
                     );
                   } catch (_) {
-                    if (context.mounted) showSnack(context, context.tr('net_error'));
+                    if (context.mounted) {
+                      showSnack(context, context.tr('net_error'));
+                    }
                   }
                 },
               ),
@@ -591,7 +600,7 @@ class _ContinueTile extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -601,8 +610,8 @@ class _ContinueTile extends StatelessWidget {
                     subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.accentSoft,
+                    style: TextStyle(
+                      color: AppColors.onColorSoft,
                       fontSize: 13,
                     ),
                   ),

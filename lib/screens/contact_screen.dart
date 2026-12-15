@@ -76,7 +76,7 @@ class ContactScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),
         children: [
-          const Center(
+          Center(
             child: CircleAvatar(
               radius: 48,
               backgroundColor: AppColors.primary,
@@ -91,7 +91,7 @@ class ContactScreen extends StatelessWidget {
           Text(
             context.tr('contact_heading'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w700,
               color: AppColors.primary,
@@ -109,7 +109,7 @@ class ContactScreen extends StatelessWidget {
             Text(
               context.tr('contact_link_soon'),
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 17, color: AppColors.textSoft),
+              style: TextStyle(fontSize: 17, color: AppColors.textSoft),
             ),
           const SizedBox(height: 20),
           const GoldDivider(),
@@ -119,7 +119,7 @@ class ContactScreen extends StatelessWidget {
                 ? AppConfig.dedication
                 : context.tr('about_dedication'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTheme.duaFont,
               fontSize: 19,
               color: AppColors.primaryMid,

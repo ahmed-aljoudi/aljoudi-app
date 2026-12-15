@@ -99,7 +99,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           Card(
-            color: aligned ? AppColors.primary : AppColors.white,
+            color: aligned ? AppColors.primary : AppColors.surface,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -166,7 +166,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
                     ),
                   ),
                   // سهم ثابت يمثّل اتجاه الموبايل
-                  const Positioned(
+                  Positioned(
                     top: 0,
                     child: Icon(
                       Icons.arrow_drop_down,
@@ -182,11 +182,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
                       color: aligned ? AppColors.accent : AppColors.primary,
                       border: Border.all(color: AppColors.accent, width: 3),
                     ),
-                    child: const Icon(
-                      Icons.mosque,
-                      color: AppColors.white,
-                      size: 36,
-                    ),
+                    child: Icon(Icons.mosque, color: AppColors.white, size: 36),
                   ),
                 ],
               ),
@@ -201,7 +197,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
                 children: [
                   Text(
                     context.tr('qibla_how_title'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary,
@@ -216,19 +212,13 @@ class _QiblaScreenState extends State<QiblaScreen> {
                     const SizedBox(height: 8),
                     Text(
                       context.tr('qibla_low_accuracy'),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: AppColors.danger,
-                      ),
+                      style: TextStyle(fontSize: 16, color: AppColors.danger),
                     ),
                   ],
                   const SizedBox(height: 6),
                   Text(
                     context.tr('qibla_selected_city', {'city': cityName}),
-                    style: const TextStyle(
-                      fontSize: 15,
-                      color: AppColors.textSoft,
-                    ),
+                    style: TextStyle(fontSize: 15, color: AppColors.textSoft),
                   ),
                 ],
               ),
@@ -257,7 +247,7 @@ class _DialPainter extends CustomPainter {
     final c = size.center(Offset.zero);
     final r = size.width / 2;
 
-    canvas.drawCircle(c, r - 4, Paint()..color = AppColors.white);
+    canvas.drawCircle(c, r - 4, Paint()..color = AppColors.surface);
     canvas.drawCircle(
       c,
       r - 4,

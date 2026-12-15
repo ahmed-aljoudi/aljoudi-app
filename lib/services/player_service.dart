@@ -17,8 +17,13 @@ class NowPlaying {
   final bool isLive;
   final int? reciterId;
   final int? surah;
-  const NowPlaying(this.title, this.subtitle,
-      {this.isLive = false, this.reciterId, this.surah});
+  const NowPlaying(
+    this.title,
+    this.subtitle, {
+    this.isLive = false,
+    this.reciterId,
+    this.surah,
+  });
 }
 
 /// مشغّل الصوت الوحيد بالتطبيق: التلاوات والإذاعات.
@@ -77,7 +82,11 @@ class PlayerService {
   }
 
   /// يشغّل سورة، ويكمل بالسور اللي بعدها تلقائياً
-  static Future<void> playSurah(Reciter reciter, Moshaf moshaf, int surah) async {
+  static Future<void> playSurah(
+    Reciter reciter,
+    Moshaf moshaf,
+    int surah,
+  ) async {
     await init();
     final list = moshaf.surahs.toList()..sort();
     final start = list.indexOf(surah);
@@ -175,7 +184,9 @@ class PlayerService {
     for (var l = 0; l < loops; l++) {
       for (var a = from; a <= to; a++) {
         for (var r = 0; r < ayahRepeat.clamp(1, 20); r++) {
-          sources.add(src(base + a, '${surah}_${a}_${l}_$r', 'سورة $name • $a'));
+          sources.add(
+            src(base + a, '${surah}_${a}_${l}_$r', 'سورة $name • $a'),
+          );
           ayahs.add((surah, a));
         }
       }

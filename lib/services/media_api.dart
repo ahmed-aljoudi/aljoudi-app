@@ -44,12 +44,12 @@ class Reciter {
 
   /// المصحف الافتراضي: حفص المرتل إذا موجود
   Moshaf get defaultMoshaf => moshafs.firstWhere(
-        (m) => m.name.contains('حفص') && m.type == RecitationType.murattal,
-        orElse: () => moshafs.firstWhere(
-          (m) => m.type == RecitationType.murattal,
-          orElse: () => moshafs.first,
-        ),
-      );
+    (m) => m.name.contains('حفص') && m.type == RecitationType.murattal,
+    orElse: () => moshafs.firstWhere(
+      (m) => m.type == RecitationType.murattal,
+      orElse: () => moshafs.first,
+    ),
+  );
 }
 
 class LiveStation {
@@ -69,11 +69,15 @@ class MediaApi {
   static List<LiveStation>? _radios;
   static List<LiveStation>? _tv;
 
-  static Future<Map<String, dynamic>> _getJson(String path, String cacheName,
-      {bool refresh = false}) async {
+  static Future<Map<String, dynamic>> _getJson(
+    String path,
+    String cacheName, {
+    bool refresh = false,
+  }) async {
     final dir = await getApplicationSupportDirectory();
     final file = File('${dir.path}/$cacheName.json');
-    final fresh = file.existsSync() &&
+    final fresh =
+        file.existsSync() &&
         DateTime.now().difference(file.lastModifiedSync()).inDays < 7;
     if (!refresh && fresh) {
       return jsonDecode(await file.readAsString()) as Map<String, dynamic>;
@@ -98,8 +102,11 @@ class MediaApi {
 
   static Future<List<Reciter>> reciters({bool refresh = false}) async {
     if (_reciters != null && !refresh) return _reciters!;
-    final data =
-        await _getJson('/reciters?language=ar', 'reciters', refresh: refresh);
+    final data = await _getJson(
+      '/reciters?language=ar',
+      'reciters',
+      refresh: refresh,
+    );
     _reciters = parseReciters(data);
     return _reciters!;
   }
@@ -118,15 +125,19 @@ class MediaApi {
             .whereType<int>()
             .toSet();
         if (surahs.isEmpty || mm['server'] == null) continue;
-        moshafs.add(Moshaf(
-          (mm['id'] as num).toInt(),
-          '${mm['name']}',
-          '${mm['server']}',
-          surahs,
-        ));
+        moshafs.add(
+          Moshaf(
+            (mm['id'] as num).toInt(),
+            '${mm['name']}',
+            '${mm['server']}',
+            surahs,
+          ),
+        );
       }
       if (moshafs.isEmpty) continue;
-      list.add(Reciter((m['id'] as num).toInt(), '${m['name']}'.trim(), moshafs));
+      list.add(
+        Reciter((m['id'] as num).toInt(), '${m['name']}'.trim(), moshafs),
+      );
     }
     list.sort((a, b) => a.name.compareTo(b.name));
     return list;
@@ -176,14 +187,22 @@ class MediaApi {
 
   static Future<List<LiveStation>> radios({bool refresh = false}) async {
     if (_radios != null && !refresh) return _radios!;
-    final data =
-        await _getJson('/radios?language=ar', 'radios', refresh: refresh);
+    final data = await _getJson(
+      '/radios?language=ar',
+      'radios',
+      refresh: refresh,
+    );
     final list = <LiveStation>[];
     for (final r in (data['radios'] as List? ?? const [])) {
       final m = Map<String, dynamic>.from(r as Map);
       if (m['url'] == null) continue;
-      list.add(LiveStation(
-          (m['id'] as num).toInt(), '${m['name']}'.trim(), '${m['url']}'));
+      list.add(
+        LiveStation(
+          (m['id'] as num).toInt(),
+          '${m['name']}'.trim(),
+          '${m['url']}',
+        ),
+      );
     }
     _radios = list;
     return list;
@@ -196,9 +215,14 @@ class MediaApi {
     for (final r in (data['livetv'] as List? ?? const [])) {
       final m = Map<String, dynamic>.from(r as Map);
       if (m['url'] == null) continue;
-      list.add(LiveStation(
-          (m['id'] as num).toInt(), '${m['name']}'.trim(), '${m['url']}',
-          isVideo: true));
+      list.add(
+        LiveStation(
+          (m['id'] as num).toInt(),
+          '${m['name']}'.trim(),
+          '${m['url']}',
+          isVideo: true,
+        ),
+      );
     }
     _tv = list;
     return list;

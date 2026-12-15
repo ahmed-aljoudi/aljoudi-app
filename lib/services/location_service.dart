@@ -124,7 +124,8 @@ class LocationService {
 
   /// تخمين رمز الدولة من المنطقة الزمنية (للمدن الكبيرة المعروفة)،
   /// حتى نختار طريقة الحساب المناسبة. إذا ما عرفناها نرجع فاضي.
-  static String _countryFromZone(String zone) => const {
+  static String _countryFromZone(String zone) =>
+      const {
         'Asia/Baghdad': 'IQ',
         'Asia/Riyadh': 'SA',
         'Africa/Cairo': 'EG',
