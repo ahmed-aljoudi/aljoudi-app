@@ -14,11 +14,12 @@ import io.flutter.plugin.common.MethodChannel
 // AudioServiceActivity حتى تشتغل التلاوة بالخلفية وتظهر أزرار التحكم بالإشعار
 class MainActivity : AudioServiceActivity() {
 
-    // أسماء الأيقونات (لازم تطابق activity-alias بـ AndroidManifest.xml)
+    // اختيار صوت أذان من ملفات الموبايل: ننتظر النتيجة بـ onActivityResult
     private var pendingAdhan: MethodChannel.Result? = null
     private var pendingFade = false
     private val adhanRequest = 7401
 
+    // أسماء الأيقونات (لازم تطابق activity-alias بـ AndroidManifest.xml)
     private val icons = listOf("default", "jabal", "name", "mushaf", "qubba", "classic")
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {

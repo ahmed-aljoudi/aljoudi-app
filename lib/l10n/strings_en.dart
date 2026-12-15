@@ -548,9 +548,10 @@ const Map<String, String> kStringsEn = {
       'A small note in the app; the update comes from Google Play',
   'custom_adhan_title': 'Adhan in a voice you choose',
   'custom_adhan_intro':
-      'Pick an adhan audio file saved on your phone (any muezzin you like) and it becomes one of your alert sounds. The file stays on your phone and goes nowhere else.',
+      'Pick an audio file saved on your phone: an adhan by any muezzin you like, a takbeer, or istighfar, and it becomes one of your alert sounds. The file stays on your phone and goes nowhere else.',
   'custom_adhan_add': 'Adhan from a file on your phone',
-  'custom_adhan_add_hint': 'Pick an audio file (mp3 or other) from your phone',
+  'custom_adhan_add_hint':
+      'An adhan, takbeer or istighfar (mp3 or other audio file)',
   'custom_adhan_fade_title': 'Start it gently?',
   'custom_adhan_fade_msg':
       'The first 8 seconds start quiet and rise little by little, so nobody is startled. You can choose without it.',

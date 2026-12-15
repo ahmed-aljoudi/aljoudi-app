@@ -651,8 +651,8 @@ class SettingsService extends ChangeNotifier {
       for (final c in customSounds)
         AlertSound(
           c['id']!,
-          'أذان: ${c['name']}',
-          'Adhan: ${c['name']}',
+          'صوت من موبايلك: ${c['name']}',
+          'From your phone: ${c['name']}',
           null,
           uri: c['uri'],
         ),

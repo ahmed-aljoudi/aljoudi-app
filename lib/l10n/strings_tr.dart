@@ -626,10 +626,10 @@ const Map<String, String> kStringsTr = {
       'Uygulama içinde küçük bir not; güncelleme Google Play\'den gelir',
   'custom_adhan_title': 'Seçtiğiniz sesle ezan',
   'custom_adhan_intro':
-      'Telefonunuzda kayıtlı bir ezan ses dosyası seçin (sevdiğiniz herhangi bir müezzin), uyarı seslerinizden biri olsun. Dosya telefonunuzda kalır, başka hiçbir yere gitmez.',
+      'Telefonunuzda kayıtlı bir ses dosyası seçin: sevdiğiniz herhangi bir müezzinden ezan, tekbir veya istiğfar; uyarı seslerinizden biri olsun. Dosya telefonunuzda kalır, başka hiçbir yere gitmez.',
   'custom_adhan_add': 'Telefonunuzdaki bir dosyadan ezan',
   'custom_adhan_add_hint':
-      'Telefonunuzdan bir ses dosyası (mp3 veya başka) seçin',
+      'Ezan, tekbir veya istiğfar (mp3 veya başka ses dosyası)',
   'custom_adhan_fade_title': 'Yavaşça başlasın mı?',
   'custom_adhan_fade_msg':
       'İlk 8 saniye kısık başlar ve yavaş yavaş yükselir, kimse irkilmesin diye. Bunsuz da seçebilirsiniz.',
