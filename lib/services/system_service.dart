@@ -1,0 +1,66 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+/// أشياء بسيطة من نظام أندرويد: نوع الجهاز وإعدادات البطارية.
+class SystemService {
+  SystemService._();
+  static const _channel = MethodChannel('aljoodi/system');
+
+  static bool get android =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  /// نوع الجهاز بأحرف صغيرة (xiaomi, samsung, huawei ...)
+  static Future<String> manufacturer() async {
+    if (!android) return '';
+    try {
+      return (await _channel.invokeMethod<String>('manufacturer') ?? '')
+          .toLowerCase();
+    } catch (_) {
+      return '';
+    }
+  }
+
+  /// null = ما نعرف
+  static Future<bool?> batteryUnrestricted() async {
+    if (!android) return null;
+    try {
+      return await _channel.invokeMethod<bool>('batteryUnrestricted');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<bool> openBatterySettings() => _call('openBatterySettings');
+  static Future<bool> openAutostart() => _call('openAutostart');
+
+  static Future<bool> _call(String m) async {
+    if (!android) return false;
+    try {
+      return await _channel.invokeMethod<bool>(m) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// مفتاح خطوات البطارية الخاصة بنوع الجهاز (بالترجمات: rel_brand_xxx)
+  static String brandKey(String maker) {
+    if (maker.contains('xiaomi') ||
+        maker.contains('redmi') ||
+        maker.contains('poco')) {
+      return 'xiaomi';
+    }
+    if (maker.contains('samsung')) return 'samsung';
+    if (maker.contains('huawei') || maker.contains('honor')) return 'huawei';
+    if (maker.contains('oppo') ||
+        maker.contains('realme') ||
+        maker.contains('oneplus')) {
+      return 'oppo';
+    }
+    if (maker.contains('vivo') || maker.contains('iqoo')) return 'vivo';
+    return 'other';
+  }
+
+  /// الأجهزة اللي بيها صفحة "تشغيل تلقائي" خاصة
+  static bool hasAutostart(String brand) =>
+      const ['xiaomi', 'huawei', 'oppo', 'vivo'].contains(brand);
+}

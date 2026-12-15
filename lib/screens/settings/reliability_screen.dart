@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/strings.dart';
 import '../../services/notification_service.dart';
 import '../../services/settings_service.dart';
+import '../../services/system_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 
@@ -18,6 +19,8 @@ class ReliabilityScreen extends StatefulWidget {
 class _ReliabilityScreenState extends State<ReliabilityScreen>
     with WidgetsBindingObserver {
   (bool, bool)? _st;
+  String _brand = 'other';
+  bool? _battery; // بدون قيود؟
 
   @override
   void initState() {
@@ -40,7 +43,15 @@ class _ReliabilityScreenState extends State<ReliabilityScreen>
 
   Future<void> _check() async {
     final st = await NotificationService.status();
-    if (mounted) setState(() => _st = st);
+    final maker = await SystemService.manufacturer();
+    final battery = await SystemService.batteryUnrestricted();
+    if (mounted) {
+      setState(() {
+        _st = st;
+        _brand = SystemService.brandKey(maker);
+        _battery = battery;
+      });
+    }
   }
 
   Widget _row(bool ok, String titleKey, String hintKey, VoidCallback? fix) {
@@ -112,11 +123,48 @@ class _ReliabilityScreenState extends State<ReliabilityScreen>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (_battery != null)
+                      _row(
+                        _battery!,
+                        _battery! ? 'rel_battery_ok' : 'rel_battery_limited',
+                        'rel_battery_hint',
+                        SystemService.openBatterySettings,
+                      ),
+                    if (_brand != 'other') ...[
+                      Text(
+                        context.tr('rel_your_phone'),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        context.tr('rel_brand_$_brand'),
+                        style: const TextStyle(fontSize: 16, height: 1.7),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
                     Text(
                       context.tr('rel_battery_body'),
                       style: const TextStyle(fontSize: 16, height: 1.7),
                     ),
                     const SizedBox(height: 10),
+                    FilledButton.icon(
+                      onPressed: SystemService.openBatterySettings,
+                      icon: const Icon(Icons.battery_charging_full),
+                      label: Text(context.tr('rel_open_battery')),
+                    ),
+                    if (SystemService.hasAutostart(_brand)) ...[
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: SystemService.openAutostart,
+                        icon: const Icon(Icons.play_circle_outline),
+                        label: Text(context.tr('rel_open_autostart')),
+                      ),
+                    ],
+                    const SizedBox(height: 8),
                     OutlinedButton.icon(
                       onPressed: () => Geolocator.openAppSettings(),
                       icon: const Icon(Icons.settings_applications),

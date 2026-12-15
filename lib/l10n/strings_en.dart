@@ -479,4 +479,20 @@ const Map<String, String> kStringsEn = {
   'icon_jabal': 'Mount Judi',
   'icon_mushaf': 'Mushaf and light',
   'icon_name': 'Aljoodi name',
+  'rel_battery_ok': 'Battery is unrestricted for Aljoodi',
+  'rel_battery_limited': 'Battery saving may delay the adhan',
+  'rel_battery_hint': 'Choose "Unrestricted" or "Not optimized" for Aljoodi',
+  'rel_your_phone': 'Steps for your phone',
+  'rel_brand_xiaomi':
+      'Xiaomi/Redmi/Poco: Settings > Apps > Aljoodi > turn on "Autostart", and set Battery to "No restrictions". In recent apps, pull Aljoodi down to lock it.',
+  'rel_brand_samsung':
+      'Samsung: Settings > Device care > Battery > Background usage limits, remove Aljoodi from "Sleeping" and "Deep sleeping" apps. In Aljoodi app info > Battery, choose "Unrestricted".',
+  'rel_brand_huawei':
+      'Huawei/Honor: Settings > Battery > App launch > Aljoodi > "Manage manually" and turn on all three options.',
+  'rel_brand_oppo':
+      'Oppo/Realme/OnePlus: Aljoodi app info > Battery usage > allow background activity and auto launch.',
+  'rel_brand_vivo':
+      'Vivo: Settings > Battery > High background power consumption > turn on Aljoodi, and allow Autostart for Aljoodi.',
+  'rel_open_battery': 'Open battery setting',
+  'rel_open_autostart': 'Open autostart',
 };

@@ -1,7 +1,12 @@
 package com.aljoodi.app
 
 import android.content.ComponentName
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.PowerManager
+import android.provider.Settings
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -14,6 +19,7 @@ class MainActivity : AudioServiceActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        systemChannel(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/app_icon")
             .setMethodCallHandler { call, result ->
                 try {
@@ -34,6 +40,60 @@ class MainActivity : AudioServiceActivity() {
                     result.error("icon", e.message, null)
                 }
             }
+    }
+
+    // معلومات بسيطة عن الجهاز وفتح إعدادات البطارية (لدليل "الأذان ما يتأخر")
+    private fun systemChannel(flutterEngine: FlutterEngine) {
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/system")
+            .setMethodCallHandler { call, result ->
+                try {
+                    when (call.method) {
+                        "manufacturer" -> result.success(Build.MANUFACTURER ?: "")
+                        "batteryUnrestricted" -> {
+                            val pm = getSystemService(POWER_SERVICE) as PowerManager
+                            result.success(pm.isIgnoringBatteryOptimizations(packageName))
+                        }
+                        "openBatterySettings" -> result.success(
+                            tryStart(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) ||
+                                tryStart(appDetails())
+                        )
+                        "openAutostart" -> result.success(openAutostart() || tryStart(appDetails()))
+                        else -> result.notImplemented()
+                    }
+                } catch (e: Exception) {
+                    result.error("system", e.message, null)
+                }
+            }
+    }
+
+    private fun appDetails() = Intent(
+        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        Uri.parse("package:$packageName")
+    )
+
+    private fun tryStart(intent: Intent): Boolean = try {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(intent)
+        true
+    } catch (e: Exception) {
+        false
+    }
+
+    // صفحة "التشغيل التلقائي" بأجهزة شاومي وهواوي وأوبو وفيفو (إذا موجودة)
+    private fun openAutostart(): Boolean {
+        val targets = listOf(
+            "com.miui.securitycenter" to "com.miui.permcenter.autostart.AutoStartManagementActivity",
+            "com.huawei.systemmanager" to "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
+            "com.huawei.systemmanager" to "com.huawei.systemmanager.optimize.process.ProtectActivity",
+            "com.coloros.safecenter" to "com.coloros.safecenter.permission.startup.StartupAppListActivity",
+            "com.oppo.safe" to "com.oppo.safe.permission.startup.StartupAppListActivity",
+            "com.vivo.permissionmanager" to "com.vivo.permissionmanager.activity.BgStartUpManagerActivity",
+            "com.iqoo.secure" to "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity"
+        )
+        for ((pkg, cls) in targets) {
+            if (tryStart(Intent().setComponent(ComponentName(pkg, cls)))) return true
+        }
+        return false
     }
 
     private fun alias(name: String) = ComponentName(packageName, "com.aljoodi.app.Icon_$name")
