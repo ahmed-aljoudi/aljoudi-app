@@ -194,7 +194,10 @@ class AppTheme {
 
   /// خط Tajawal ما بيه حروف الكردية (ڕ ێ ۆ ڵ ە)، فللكردية نستعمل خط
   /// النظام (Noto) اللي يدعمها كاملة.
-  static String? fontFor(String lang) => lang == 'ckb' ? null : uiFont;
+  /// خط تجوال ما بيه بعض الحروف (مثل ğ ş İ التركية، والكردية)، فاللغات
+  /// الثانية تاخذ خط الجهاز
+  static String? fontFor(String lang) =>
+      lang == 'ar' || lang == 'en' ? uiFont : null;
 
   /// يغيّر مجموعة ألوان التطبيق. يرجّع true إذا تغيّر شي.
   static bool applyPalette(String id) {

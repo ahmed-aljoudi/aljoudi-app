@@ -89,6 +89,30 @@ class Arabic {
     'December',
   ];
 
+  static const _weekdaysTr = [
+    'Pazartesi',
+    'Salı',
+    'Çarşamba',
+    'Perşembe',
+    'Cuma',
+    'Cumartesi',
+    'Pazar',
+  ];
+  static const _monthsTr = [
+    'Ocak',
+    'Şubat',
+    'Mart',
+    'Nisan',
+    'Mayıs',
+    'Haziran',
+    'Temmuz',
+    'Ağustos',
+    'Eylül',
+    'Ekim',
+    'Kasım',
+    'Aralık',
+  ];
+
   /// أسماء الأشهر الهجرية بالإنكليزي (بالعربي نستخدم أسماء مكتبة hijri)
   static const hijriMonthsEn = [
     'Muharram',
@@ -111,8 +135,11 @@ class Arabic {
   static String weekdayEn(DateTime d) => _weekdaysEn[d.weekday - 1];
 
   /// اسم اليوم حسب لغة الواجهة ('ar' أو 'en')
-  static String weekdayFor(DateTime d, String lang) =>
-      isArabicBase(lang) ? weekday(d) : weekdayEn(d);
+  static String weekdayFor(DateTime d, String lang) => isArabicBase(lang)
+      ? weekday(d)
+      : lang == 'tr'
+      ? _weekdaysTr[d.weekday - 1]
+      : weekdayEn(d);
 
   /// تاريخ ميلادي بالأسماء العراقية للأشهر
   static String gregorian(DateTime d) =>
@@ -123,8 +150,11 @@ class Arabic {
       '${d.day} ${_monthsEn[d.month - 1]} ${d.year}';
 
   /// تاريخ ميلادي حسب لغة الواجهة ('ar' أو 'en')
-  static String gregorianFor(DateTime d, String lang) =>
-      isArabicBase(lang) ? gregorian(d) : gregorianEn(d);
+  static String gregorianFor(DateTime d, String lang) => isArabicBase(lang)
+      ? gregorian(d)
+      : lang == 'tr'
+      ? '${d.day} ${_monthsTr[d.month - 1]} ${d.year}'
+      : gregorianEn(d);
 
   /// اسم الشهر الهجري بالإنكليزي، [month] من ١ إلى ١٢
   static String hijriMonthEn(int month) => hijriMonthsEn[(month - 1) % 12];

@@ -9,6 +9,7 @@ import 'strings_ckb.dart';
 import 'strings_core_ar.dart';
 import 'strings_core_en.dart';
 import 'strings_en.dart';
+import 'strings_tr.dart';
 import 'surah_names_en.dart';
 
 export 'lang_base.dart';
@@ -33,6 +34,7 @@ const List<AppLanguage> kLanguages = [
   AppLanguage('ar', 'العربية', rtl: true),
   AppLanguage('en', 'English', rtl: false),
   AppLanguage('ckb', 'کوردی (سۆرانی)', rtl: true),
+  AppLanguage('tr', 'Türkçe', rtl: false),
 ];
 
 /// نصوص الشاشات الأصلية (strings_core_*) + نصوص الإضافات الجديدة (strings_*)
@@ -40,6 +42,7 @@ const Map<String, Map<String, String>> _tables = {
   'ar': {...kCoreStringsAr, ...kStringsAr},
   'en': {...kCoreStringsEn, ...kStringsEn},
   'ckb': kStringsCkb,
+  'tr': kStringsTr,
 };
 
 class Strings {

@@ -493,6 +493,7 @@ class SettingsService extends ChangeNotifier {
   static const Map<String, String> kSuggestedTranslation = {
     'en': 'en.sahih',
     'ckb': 'ku.asan',
+    'tr': 'tr.diyanet',
   };
 
   // ---------- الاستماع ----------

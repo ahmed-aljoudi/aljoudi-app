@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">Namaz vakitleri - Aljoodi</string>
+    <string name="widget_desc">Namaz vakitleri, Hicri tarih ve sonraki namaz</string>
+    <string name="widget_open_app">Vakitlerin görünmesi için Aljoodi\'yi bir kez açın</string>
+</resources>
