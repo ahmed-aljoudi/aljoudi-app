@@ -155,6 +155,29 @@ class QuranService {
     return surahs.where((s) => s.searchKey.contains(nq)).toList();
   }
 
+  static List<List<String>>? _looseVerses;
+
+  /// بحث بكلمة أو جملة من الآيات (يتجاهل التشكيل والهمزات والألفات).
+  /// يرجّع (السورة، الآية) لأول [limit] نتيجة.
+  static List<(int, int)> searchAyat(String query, {int limit = 100}) {
+    final q = Arabic.looseKey(query);
+    if (q.length < 3) return const [];
+    _looseVerses ??= [
+      for (final s in _surahs!) [for (final v in s.verses) Arabic.looseKey(v)],
+    ];
+    final out = <(int, int)>[];
+    for (var si = 0; si < _looseVerses!.length; si++) {
+      final vs = _looseVerses![si];
+      for (var ai = 0; ai < vs.length; ai++) {
+        if (vs[ai].contains(q)) {
+          out.add((si + 1, ai + 1));
+          if (out.length >= limit) return out;
+        }
+      }
+    }
+    return out;
+  }
+
   static String _latinDigits(String s) {
     const ar = '٠١٢٣٤٥٦٧٨٩';
     final b = StringBuffer();

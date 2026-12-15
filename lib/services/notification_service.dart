@@ -12,6 +12,7 @@ import 'prayer_service.dart';
 import 'quran_service.dart';
 import '../data/fasting_data.dart';
 import 'settings_service.dart';
+import 'system_service.dart';
 
 /// التنبيهات كلها محلية على الجهاز:
 ///  - قبل الأذان بعدد دقائق، ووقت الأذان (بالصوت اللي يختاره المستخدم لكل صلاة)
@@ -178,6 +179,33 @@ class NotificationService {
     return NotificationDetails(android: android, iOS: ios);
   }
 
+  /// الصامت التلقائي وقت الصلاة: نرسل للموبايل أوقات البداية والنهاية،
+  /// وهو يبدّل الوضع ويرجّعه وحده حتى لو التطبيق مسكّر.
+  static Future<void> _scheduleSilent(
+    SettingsService s,
+    DateTime now,
+    int days,
+  ) async {
+    final windows = <int>[];
+    if (s.silentOn) {
+      for (var d = 0; d < days; d++) {
+        final day = DateTime(now.year, now.month, now.day + d);
+        final times = PrayerService.forDate(day, s);
+        for (final p in PrayerName.values) {
+          if (!p.isPrayer || !s.silentPrayers.contains(p.key)) continue;
+          final start = times.times[p]!.add(Duration(minutes: s.silentAfter));
+          final end = start.add(Duration(minutes: s.silentFor));
+          if (end.isAfter(now)) {
+            windows
+              ..add(start.millisecondsSinceEpoch)
+              ..add(end.millisecondsSinceEpoch);
+          }
+        }
+      }
+    }
+    await SystemService.setSilentWindows(windows, s.silentMode);
+  }
+
   /// يمسح التنبيهات القديمة ويجدول الجديدة حسب الإعدادات الحالية
   static Future<void> reschedule(SettingsService s) async {
     if (!_supported) return;
@@ -274,7 +302,10 @@ class NotificationService {
                   )
               ? (s.suhoorOn ? 1 : 0) + (s.qadrOn ? 1 : 0)
               : 0);
-      if (perDay == 0) return;
+      if (perDay == 0) {
+        await _scheduleSilent(s, now, 14);
+        return;
+      }
       // آيفون يسمح بـ ٦٤ تنبيه بس، فنجدول أيام أقل. أندرويد نجدول أسبوعين،
       // حتى لو ما فتح التطبيق فترة يبقى الأذان شغّال. (+١ لتذكير التجديد)
       final android = defaultTargetPlatform == TargetPlatform.android;
@@ -555,6 +586,8 @@ class NotificationService {
           }
         }
       }
+
+      await _scheduleSilent(s, now, days);
 
       // آخر يوم مجدول: تذكير صغير يفتح التطبيق حتى نجهّز الأيام الجاية
       final last = DateTime(now.year, now.month, now.day + days - 1);

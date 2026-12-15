@@ -170,6 +170,17 @@ class SettingsService extends ChangeNotifier {
   Map<String, int> iqamaMinutes = Map.of(kIqamaDefaults);
   String iqamaSound = 'tone_short';
 
+  // ---------- الصامت التلقائي وقت الصلاة (اختياري، أندرويد) ----------
+  bool silentOn = false;
+  Set<String> silentPrayers = {'fajr', 'dhuhr', 'asr', 'maghrib', 'isha'};
+
+  /// يبدي بعد كم دقيقة من الأذان، ويبقى كم دقيقة
+  int silentAfter = 5;
+  int silentFor = 20;
+
+  /// 'vibrate' اهتزاز، أو 'silent' صامت تام (يحتاج إذن "عدم الإزعاج")
+  String silentMode = 'vibrate';
+
   // ---------- تنبيهات الأذكار ----------
   bool morningAdhkarOn = true;
   int morningAdhkarMinute = 7 * 60; // ٧ الصبح
@@ -306,6 +317,13 @@ class SettingsService extends ChangeNotifier {
     }
     loudAlerts = _prefs.getBool('loudAlerts') ?? true;
     iqamaOn = _prefs.getBool('iqamaOn') ?? false;
+    silentOn = _prefs.getBool('silentOn') ?? false;
+    silentPrayers =
+        (_prefs.getStringList('silentPrayers') ?? silentPrayers.toList())
+            .toSet();
+    silentAfter = _prefs.getInt('silentAfter') ?? 5;
+    silentFor = _prefs.getInt('silentFor') ?? 20;
+    silentMode = _prefs.getString('silentMode') ?? 'vibrate';
     iqamaSound = _prefs.getString('iqamaSound') ?? 'tone_short';
     final iq = _prefs.getString('iqamaMinutes');
     if (iq != null) {
@@ -629,6 +647,37 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ---------- الصامت التلقائي ----------
+  Future<void> setSilentOn(bool v) async {
+    silentOn = v;
+    await _prefs.setBool('silentOn', v);
+    notifyListeners();
+  }
+
+  Future<void> toggleSilentPrayer(String key) async {
+    if (!silentPrayers.remove(key)) silentPrayers.add(key);
+    await _prefs.setStringList('silentPrayers', silentPrayers.toList());
+    notifyListeners();
+  }
+
+  Future<void> setSilentAfter(int v) async {
+    silentAfter = v;
+    await _prefs.setInt('silentAfter', v);
+    notifyListeners();
+  }
+
+  Future<void> setSilentFor(int v) async {
+    silentFor = v;
+    await _prefs.setInt('silentFor', v);
+    notifyListeners();
+  }
+
+  Future<void> setSilentMode(String v) async {
+    silentMode = v;
+    await _prefs.setString('silentMode', v);
+    notifyListeners();
+  }
+
   Future<void> setLoudAlerts(bool v) async {
     loudAlerts = v;
     await _prefs.setBool('loudAlerts', v);
@@ -691,6 +740,11 @@ class SettingsService extends ChangeNotifier {
     iqamaOn,
     iqamaMinutes.toString(),
     iqamaSound,
+    silentOn,
+    (silentPrayers.toList()..sort()).join(','),
+    silentAfter,
+    silentFor,
+    silentMode,
     morningAdhkarOn,
     morningAdhkarMinute,
     eveningAdhkarOn,

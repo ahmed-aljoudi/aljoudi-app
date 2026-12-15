@@ -201,8 +201,8 @@ const Map<String, String> kStringsEn = {
 
   // ---------- Mushaf ----------
   'quran_title': 'The Holy Quran',
-  'search_surah': 'Search for a surah',
-  'no_surah_found': 'No surah found with this name',
+  'search_surah': 'Search a surah or words from a verse',
+  'no_surah_found': 'No surah or verse found',
   'surah_info': '{place} · {n} verses · page {page}',
   'meccan': 'Meccan',
   'medinan': 'Medinan',
@@ -495,4 +495,22 @@ const Map<String, String> kStringsEn = {
       'Vivo: Settings > Battery > High background power consumption > turn on Aljoodi, and allow Autostart for Aljoodi.',
   'rel_open_battery': 'Open battery setting',
   'rel_open_autostart': 'Open autostart',
+  'ayat_found_n': 'Verses with your words: {n}',
+  'silent_title': 'Silent at prayer time',
+  'silent_intro':
+      'If you like, your phone switches to vibrate or silent a little after the adhan so it won\'t ring in the mosque, then goes back by itself. The adhan sound itself is not affected.',
+  'silent_switch': 'Turn on auto silent',
+  'silent_which': 'For which prayers?',
+  'silent_after': 'Starts after the adhan by',
+  'silent_for': 'Stays silent for',
+  'silent_mode': 'Silent type',
+  'silent_vibrate': 'Vibrate',
+  'silent_full': 'Fully silent',
+  'silent_dnd_needed':
+      'Fully silent needs you to allow Aljoodi "Do Not Disturb" access. Without it, vibrate is used.',
+  'silent_dnd_open': 'Open Do Not Disturb access',
+  'silent_note':
+      'If you change the sound yourself while it is silent, we won\'t switch it back. If it was already silent, we leave it alone.',
+  'silent_on_hint': 'On: silent after the adhan, back by itself',
+  'silent_off_hint': 'Off: optional, so the phone won\'t ring in the mosque',
 };

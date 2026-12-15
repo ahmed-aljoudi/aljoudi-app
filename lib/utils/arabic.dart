@@ -142,4 +142,18 @@ class Arabic {
     if (s.startsWith('ال')) s = s.substring(2);
     return s.replaceAll(' ', '');
   }
+
+  /// مفتاح بحث متسامح بالآيات: يشيل التشكيل والهمزات والألفات والمسافات،
+  /// حتى "الرحمن" و"الرحمان" و"ان الانسان" بدون همزات كلها تلگى الآية.
+  static String looseKey(String input) {
+    var s = input.replaceAll(RegExp('[ؐ-ًؚ-ٰٟۖ-ۭـ]'), '');
+    s = s
+        .replaceAll(RegExp('[إأآٱاءٕٔ]'), '')
+        .replaceAll('ى', 'ي')
+        .replaceAll('ة', 'ه')
+        .replaceAll('ؤ', 'و')
+        .replaceAll('ئ', 'ي')
+        .replaceAll(RegExp(r'[^ء-ي]'), '');
+    return s;
+  }
 }

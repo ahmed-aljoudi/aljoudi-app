@@ -18,6 +18,7 @@ import 'settings/alert_sounds_screen.dart';
 import '../services/app_icon_service.dart';
 import 'settings/appearance_screen.dart';
 import 'settings/iqama_screen.dart';
+import 'settings/silent_screen.dart';
 import 'settings/location_screen.dart';
 import 'settings/reliability_screen.dart';
 import 'settings/reminders_screen.dart';
@@ -289,6 +290,17 @@ class SettingsScreen extends StatelessWidget {
                       : context.tr('iqama_off_hint'),
                   page: const IqamaScreen(),
                 ),
+                if (defaultTargetPlatform == TargetPlatform.android) ...[
+                  const Divider(height: 1),
+                  _NavTile(
+                    icon: Icons.notifications_paused_rounded,
+                    title: context.tr('silent_title'),
+                    subtitle: s.silentOn
+                        ? context.tr('silent_on_hint')
+                        : context.tr('silent_off_hint'),
+                    page: const SilentScreen(),
+                  ),
+                ],
                 const Divider(height: 1),
                 _NavTile(
                   icon: Icons.music_note_rounded,

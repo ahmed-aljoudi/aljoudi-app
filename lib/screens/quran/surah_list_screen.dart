@@ -101,6 +101,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final results = _search(context);
+    final ayat = QuranService.searchAyat(_query);
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr('quran_title')),
@@ -219,7 +220,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
               ),
             ),
           Expanded(
-            child: results.isEmpty
+            child: results.isEmpty && ayat.isEmpty
                 ? Center(
                     child: Text(
                       context.tr('no_surah_found'),
@@ -228,10 +229,55 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.only(bottom: 20),
-                    itemCount: results.length,
+                    itemCount:
+                        results.length + (ayat.isEmpty ? 0 : ayat.length + 1),
                     separatorBuilder: (_, _) =>
                         const Divider(height: 1, indent: 20, endIndent: 20),
                     itemBuilder: (context, i) {
+                      if (i >= results.length) {
+                        final k = i - results.length;
+                        if (k == 0) {
+                          return Padding(
+                            padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
+                            child: Text(
+                              context.tr('ayat_found_n', {
+                                'n': context.num(ayat.length),
+                              }),
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          );
+                        }
+                        final (sn, an) = ayat[k - 1];
+                        return ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 4,
+                          ),
+                          title: Text(
+                            QuranService.verse(sn, an, stripBasmala: true),
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            textDirection: TextDirection.rtl,
+                            style: const TextStyle(
+                              fontFamily: 'Amiri',
+                              fontSize: 20,
+                              height: 1.8,
+                            ),
+                          ),
+                          subtitle: Text(
+                            '${_surahLabel(context, sn)} • ${context.tr('ayah_n', {'n': context.num(an)})}',
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: AppColors.textSoft,
+                            ),
+                          ),
+                          onTap: () => _open(QuranService.pageOf(sn, an)),
+                        );
+                      }
                       final surah = results[i];
                       final page = QuranService.firstPageOf(surah.number);
                       return ListTile(

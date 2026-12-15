@@ -58,6 +58,17 @@ class MainActivity : AudioServiceActivity() {
                                 tryStart(appDetails())
                         )
                         "openAutostart" -> result.success(openAutostart() || tryStart(appDetails()))
+                        "setSilentWindows" -> {
+                            val list = (call.argument<List<Any>>("windows") ?: emptyList())
+                                .map { (it as Number).toLong() }
+                            SilentScheduler.save(this, list, call.argument<String>("mode") ?: "vibrate")
+                            result.success(true)
+                        }
+                        "dndAccess" -> result.success(SilentScheduler.dndAccess(this))
+                        "openDndSettings" -> result.success(
+                            tryStart(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) ||
+                                tryStart(appDetails())
+                        )
                         else -> result.notImplemented()
                     }
                 } catch (e: Exception) {

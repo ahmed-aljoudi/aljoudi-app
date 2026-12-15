@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- اختياري: للصامت التام وقت الصلاة (المستخدم يعطيه بنفسه من الإعدادات) -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
 
     <application
         android:label="الجودي"
@@ -119,6 +121,14 @@
         </receiver>
         <!-- مستقبلات إشعارات أوقات الصلاة (لازم حتى ترجع الإشعارات بعد إعادة تشغيل الجهاز) -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <!-- الصامت التلقائي وقت الصلاة: يرجع ينضبط بعد إعادة تشغيل الموبايل -->
+        <receiver android:exported="false" android:name=".SilentReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="com.aljoodi.app.SILENT_TICK"/>
+            </intent-filter>
+        </receiver>
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>

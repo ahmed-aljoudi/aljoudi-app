@@ -63,4 +63,22 @@ class SystemService {
   /// الأجهزة اللي بيها صفحة "تشغيل تلقائي" خاصة
   static bool hasAutostart(String brand) =>
       const ['xiaomi', 'huawei', 'oppo', 'vivo'].contains(brand);
+
+  // ---------- الصامت التلقائي وقت الصلاة ----------
+
+  /// يحفظ أوقات الصامت [start, end, start, end ...] بالملّي ثانية،
+  /// والموبايل نفسه يبدّل الوضع ويرجّعه حتى لو التطبيق مسكّر.
+  static Future<void> setSilentWindows(List<int> flat, String mode) async {
+    if (!android) return;
+    try {
+      await _channel.invokeMethod('setSilentWindows', {
+        'windows': flat,
+        'mode': mode,
+      });
+    } catch (_) {}
+  }
+
+  /// هل التطبيق عنده إذن "عدم الإزعاج" (يحتاجه الصامت التام)
+  static Future<bool> dndAccess() => _call('dndAccess');
+  static Future<bool> openDndSettings() => _call('openDndSettings');
 }
