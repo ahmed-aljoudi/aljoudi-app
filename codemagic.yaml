@@ -33,6 +33,15 @@ workflows:
     scripts:
       - name: تحميل المكتبات
         script: flutter pub get
+      - name: تجهيز ملف التوقيع
+        script: |
+          cat > "$CM_BUILD_DIR/android/key.properties" <<EOF
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          storeFile=$CM_KEYSTORE_PATH
+          EOF
+          if [ -z "$CM_KEYSTORE_PATH" ]; then echo "مفتاح التوقيع aljoodi_keystore مو مرفوع بـ Codemagic"; exit 1; fi
       - name: فحص الكود والاختبارات
         script: |
           flutter analyze
