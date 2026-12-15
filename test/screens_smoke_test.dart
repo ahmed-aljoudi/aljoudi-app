@@ -11,6 +11,7 @@ import 'package:aljoodi/screens/quran/khatma_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
+import 'package:aljoodi/screens/settings/iqama_screen.dart';
 import 'package:aljoodi/screens/settings/location_screen.dart';
 import 'package:aljoodi/screens/settings/reminders_screen.dart';
 import 'package:aljoodi/screens/share_app_screen.dart';
@@ -58,12 +59,14 @@ void main() {
           'reminders': (BuildContext c) => const RemindersScreen(),
           'sounds': (BuildContext c) => const AlertSoundsScreen(),
           'location': (BuildContext c) => const LocationScreen(),
+          'iqama': (BuildContext c) => const IqamaScreen(),
         }.entries) {
           testWidgets('${entry.key} $lang dark=$dark big=$big', (tester) async {
             SharedPreferences.setMockInitialValues({
               'language': lang,
               'appTheme': dark ? 'dark' : 'light',
               'onboardingDone': true,
+              'iqamaOn': big,
             });
             final prefs = await SharedPreferences.getInstance();
             final s = SettingsService(prefs);

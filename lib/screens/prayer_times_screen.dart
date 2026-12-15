@@ -69,6 +69,7 @@ class _DayCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppScope.of(context);
     return Card(
       color: isToday ? AppColors.accentSoft : null,
       child: Padding(
@@ -114,6 +115,20 @@ class _DayCard extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
+                        if (s.iqamaOn && p.isPrayer)
+                          Text(
+                            context.tr('iqama_at', {
+                              't': context.time(
+                                day.times[p]!.add(
+                                  Duration(minutes: s.iqamaAfter(p.key)),
+                                ),
+                              ),
+                            }),
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppColors.textSoft,
+                            ),
+                          ),
                       ],
                     ),
                   ),

@@ -88,6 +88,15 @@ const List<String> kPrayerKeys = [
   'isha',
 ];
 
+/// وقت الإقامة الافتراضي (دقائق بعد الأذان). يقدر المستخدم يغيّره لكل صلاة.
+const Map<String, int> kIqamaDefaults = {
+  'fajr': 20,
+  'dhuhr': 15,
+  'asr': 15,
+  'maghrib': 10,
+  'isha': 15,
+};
+
 /// كل إعدادات التطبيق ومحفوظاته بمكان واحد.
 /// تنحفظ على الجهاز نفسه فقط، وما تطلع لأي مكان.
 class SettingsService extends ChangeNotifier {
@@ -150,6 +159,13 @@ class SettingsService extends ChangeNotifier {
   Map<String, String> prayerSounds = {};
   bool loudAlerts =
       true; // التنبيه على صوت المنبّه (عالي حتى لو صوت الوسائط واطي)
+
+  // ---------- تنبيه الإقامة (اختياري) ----------
+  bool iqamaOn = false;
+
+  /// كم دقيقة بعد الأذان تكون الإقامة، لكل صلاة
+  Map<String, int> iqamaMinutes = Map.of(kIqamaDefaults);
+  String iqamaSound = 'tone_short';
 
   // ---------- تنبيهات الأذكار ----------
   bool morningAdhkarOn = true;
@@ -285,6 +301,15 @@ class SettingsService extends ChangeNotifier {
       ).map((k, v) => MapEntry(k, v as String));
     }
     loudAlerts = _prefs.getBool('loudAlerts') ?? true;
+    iqamaOn = _prefs.getBool('iqamaOn') ?? false;
+    iqamaSound = _prefs.getString('iqamaSound') ?? 'tone_short';
+    final iq = _prefs.getString('iqamaMinutes');
+    if (iq != null) {
+      final m = Map<String, dynamic>.from(jsonDecode(iq) as Map);
+      for (final k in kIqamaDefaults.keys) {
+        iqamaMinutes[k] = (m[k] as num?)?.toInt() ?? kIqamaDefaults[k]!;
+      }
+    }
     morningAdhkarOn = _prefs.getBool('morningAdhkarOn') ?? true;
     morningAdhkarMinute = _prefs.getInt('morningAdhkarMinute') ?? 7 * 60;
     eveningAdhkarOn = _prefs.getBool('eveningAdhkarOn') ?? true;
@@ -572,6 +597,28 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ---------- الإقامة ----------
+  int iqamaAfter(String prayerKey) =>
+      iqamaMinutes[prayerKey] ?? kIqamaDefaults[prayerKey] ?? 15;
+
+  Future<void> setIqamaOn(bool v) async {
+    iqamaOn = v;
+    await _prefs.setBool('iqamaOn', v);
+    notifyListeners();
+  }
+
+  Future<void> setIqamaMinutes(String prayerKey, int minutes) async {
+    iqamaMinutes[prayerKey] = minutes;
+    await _prefs.setString('iqamaMinutes', jsonEncode(iqamaMinutes));
+    notifyListeners();
+  }
+
+  Future<void> setIqamaSound(String sound) async {
+    iqamaSound = sound;
+    await _prefs.setString('iqamaSound', sound);
+    notifyListeners();
+  }
+
   Future<void> setLoudAlerts(bool v) async {
     loudAlerts = v;
     await _prefs.setBool('loudAlerts', v);
@@ -631,6 +678,9 @@ class SettingsService extends ChangeNotifier {
     minutesBefore,
     prayerSounds.toString(),
     loudAlerts,
+    iqamaOn,
+    iqamaMinutes.toString(),
+    iqamaSound,
     morningAdhkarOn,
     morningAdhkarMinute,
     eveningAdhkarOn,

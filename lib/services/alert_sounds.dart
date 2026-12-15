@@ -31,6 +31,16 @@ class AlertSounds {
     AlertSound('tone_soft', 'نغمة هادئة', 'Soft chime', 'tone_soft'),
     AlertSound('tone_bell', 'نغمة جرس', 'Bell', 'tone_bell'),
     AlertSound('tone_short', 'نغمة قصيرة', 'Short tone', 'tone_short'),
+    AlertSound('tone_harp', 'نغمة قيثارة', 'Harp', 'tone_harp'),
+    AlertSound(
+      'tone_dawn',
+      'نغمة الفجر (تبدي هادئة)',
+      'Dawn (gentle start)',
+      'tone_dawn',
+    ),
+    AlertSound('tone_drops', 'نغمة قطرات', 'Drops', 'tone_drops'),
+    AlertSound('tone_chimes', 'نغمة أجراس الريح', 'Wind chimes', 'tone_chimes'),
+    AlertSound('tone_nay', 'نغمة ناي', 'Nay flute', 'tone_nay'),
   ];
 
   static const AlertSound deviceDefault = AlertSound(

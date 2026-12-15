@@ -453,4 +453,16 @@ const Map<String, String> kStringsEn = {
   'theme_light': 'Light',
   'theme_dark': 'Dark',
   'night_mode_app_on': 'The whole app is in dark mode now',
+  'iqama_title': 'Iqama alert',
+  'iqama_intro':
+      'A simple alert when the prayer is about to start (iqama), so you can join the congregation. Optional; set the minutes after the adhan for each prayer.',
+  'iqama_switch': 'Alert me at iqama time',
+  'iqama_after_n': '{n} min after the adhan',
+  'iqama_sound': 'Iqama alert sound',
+  'iqama_on_hint': 'On, tap to change the times',
+  'iqama_off_hint': 'Off, tap to turn it on',
+  'notif_iqama_title': '{prayer} iqama',
+  'notif_iqama_body':
+      'The prayer is starting now. May Allah accept it from you',
+  'iqama_at': 'Iqama {t}',
 };

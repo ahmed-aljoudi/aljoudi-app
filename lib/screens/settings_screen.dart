@@ -15,6 +15,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'audio/listen_screen.dart';
 import 'settings/alert_sounds_screen.dart';
+import 'settings/iqama_screen.dart';
 import 'settings/location_screen.dart';
 import 'settings/reliability_screen.dart';
 import 'settings/reminders_screen.dart';
@@ -249,6 +250,15 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   value: s.notifyAtAdhan,
                   onChanged: s.setNotifyAtAdhan,
+                ),
+                const Divider(height: 1),
+                _NavTile(
+                  icon: Icons.groups_rounded,
+                  title: context.tr('iqama_title'),
+                  subtitle: s.iqamaOn
+                      ? context.tr('iqama_on_hint')
+                      : context.tr('iqama_off_hint'),
+                  page: const IqamaScreen(),
                 ),
                 const Divider(height: 1),
                 _NavTile(

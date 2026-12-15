@@ -433,4 +433,15 @@ const Map<String, String> kStringsAr = {
   'theme_light': 'نهاري',
   'theme_dark': 'ليلي',
   'night_mode_app_on': 'التطبيق كله بالوضع الليلي هسه',
+  'iqama_title': 'تنبيه الإقامة',
+  'iqama_intro':
+      'تنبيه بسيط وقت إقامة الصلاة، حتى تلحق الجماعة. اختياري، وتحدد لكل صلاة بعد كم دقيقة من الأذان.',
+  'iqama_switch': 'نبّهني وقت الإقامة',
+  'iqama_after_n': 'بعد الأذان بـ {n} دقيقة',
+  'iqama_sound': 'صوت تنبيه الإقامة',
+  'iqama_on_hint': 'شغّال، تكدر تغيّر الأوقات',
+  'iqama_off_hint': 'مطفي، اضغط حتى تشغّله',
+  'notif_iqama_title': 'إقامة صلاة {prayer}',
+  'notif_iqama_body': 'حان وقت إقامة الصلاة، الله يتقبّل منك',
+  'iqama_at': 'الإقامة {t}',
 };

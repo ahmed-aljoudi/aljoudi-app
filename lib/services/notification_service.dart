@@ -255,7 +255,10 @@ class NotificationService {
 
       // ---------- مواقيت الصلاة والصلوات المستحبة (لكل يوم) ----------
       final perDay =
-          5 * ((s.notifyBefore ? 1 : 0) + (s.notifyAtAdhan ? 1 : 0)) +
+          5 *
+              ((s.notifyBefore ? 1 : 0) +
+                  (s.notifyAtAdhan ? 1 : 0) +
+                  (s.iqamaOn ? 1 : 0)) +
           (s.fajrWakeOn ? 1 : 0) +
           (s.tahajjudOn ? 1 : 0) +
           (s.duhaOn ? 1 : 0) +
@@ -441,6 +444,18 @@ class NotificationService {
               dua,
               soft,
               payload: 'fasting',
+              scheduleMode: adhanMode,
+            );
+          }
+
+          // تنبيه الإقامة (اختياري): بعد الأذان بالدقائق اللي اختارها
+          if (s.iqamaOn) {
+            await at(
+              tm.add(Duration(minutes: s.iqamaAfter(p.key))),
+              t('notif_iqama_title', {'prayer': name}),
+              t('notif_iqama_body'),
+              details(AlertSounds.byId(s.iqamaSound), lang: lang, loud: false),
+              payload: 'prayers',
               scheduleMode: adhanMode,
             );
           }
