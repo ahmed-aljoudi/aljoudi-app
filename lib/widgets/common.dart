@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 
 /// زخرفة ذهبية بسيطة تفصل بين الأقسام
@@ -12,12 +13,12 @@ class GoldDivider extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Container(width: width / 2, height: 1.5, color: AppColors.gold),
+        Container(width: width / 2, height: 1.5, color: AppColors.accent),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 8),
-          child: Icon(Icons.star, size: 14, color: AppColors.gold),
+          child: Icon(Icons.star, size: 14, color: AppColors.accent),
         ),
-        Container(width: width / 2, height: 1.5, color: AppColors.gold),
+        Container(width: width / 2, height: 1.5, color: AppColors.accent),
       ],
     );
   }
@@ -35,7 +36,7 @@ class SectionTitle extends StatelessWidget {
       child: Row(
         children: [
           if (icon != null) ...[
-            Icon(icon, color: AppColors.gold, size: 26),
+            Icon(icon, color: AppColors.accent, size: 26),
             const SizedBox(width: 8),
           ],
           Expanded(
@@ -43,7 +44,7 @@ class SectionTitle extends StatelessWidget {
               text,
               style: Theme.of(
                 context,
-              ).textTheme.titleLarge?.copyWith(color: AppColors.green),
+              ).textTheme.titleLarge?.copyWith(color: AppColors.primary),
             ),
           ),
         ],
@@ -59,6 +60,8 @@ Future<bool> confirmAction(
   required String title,
   required String message,
   String confirmLabel = 'نعم، أكيد',
+  String cancelLabel = 'لا، رجوع',
+  bool danger = true,
 }) async {
   HapticFeedback.mediumImpact();
   final ok = await showDialog<bool>(
@@ -70,10 +73,12 @@ Future<bool> confirmAction(
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('لا، رجوع'),
+          child: Text(cancelLabel),
         ),
         FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
+          style: danger
+              ? FilledButton.styleFrom(backgroundColor: AppColors.danger)
+              : null,
           onPressed: () => Navigator.pop(ctx, true),
           child: Text(confirmLabel),
         ),
@@ -113,7 +118,7 @@ class BigTile extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.goldLight),
+            border: Border.all(color: AppColors.accentSoft),
           ),
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
           child: Column(
@@ -121,8 +126,8 @@ class BigTile extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 26,
-                backgroundColor: AppColors.greenLight,
-                child: Icon(icon, color: AppColors.green, size: 30),
+                backgroundColor: AppColors.primarySoft,
+                child: Icon(icon, color: AppColors.primary, size: 30),
               ),
               const SizedBox(height: 8),
               Text(
@@ -132,7 +137,7 @@ class BigTile extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.green,
+                  color: AppColors.primary,
                 ),
               ),
             ],
@@ -141,4 +146,80 @@ class BigTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// سهم "افتح": يأشر لليسار بالعربي ولليمين بالإنكليزي
+class GoChevron extends StatelessWidget {
+  const GoChevron({super.key, this.color});
+  final Color? color;
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Icon(rtl ? Icons.chevron_left : Icons.chevron_right, color: color);
+  }
+}
+
+/// تنعرض إذا ماكو إنترنت أو صار خطأ بالتحميل
+class NetErrorView extends StatelessWidget {
+  const NetErrorView({super.key, required this.onRetry});
+  final VoidCallback onRetry;
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.wifi_off_rounded, size: 64, color: AppColors.primaryMid),
+            const SizedBox(height: 12),
+            Text(
+              context.tr('net_error'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 19),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh),
+              label: Text(context.tr('retry')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// سطر صغير يذكر مصدر المحتوى (أمانة وشكر لأصحابه)
+class SourceNote extends StatelessWidget {
+  const SourceNote({super.key, required this.textKey});
+  final String textKey;
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+      child: Text(
+        context.tr(textKey),
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 13, color: AppColors.textSoft),
+      ),
+    );
+  }
+}
+
+/// تأكيد بضغطتين: الضغطة الأولى على الزر، والثانية بنافذة التأكيد
+/// (للمسح والتصفير). يرجع true إذا المستخدم أكّد.
+Future<bool> confirmDanger(
+  BuildContext context, {
+  required String titleKey,
+  required String messageKey,
+}) {
+  return confirmAction(
+    context,
+    title: context.tr(titleKey),
+    message: context.tr(messageKey),
+    confirmLabel: context.tr('confirm_yes'),
+    cancelLabel: context.tr('confirm_no'),
+  );
 }

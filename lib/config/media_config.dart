@@ -1,0 +1,115 @@
+/// ============================================================
+///  مصادر الصوت والتفسير والترجمات  —  كلها مجانية ومسموح استخدامها
+/// ============================================================
+///
+/// هنا تكدر تضيف قارئ أو مؤذن أو لغة ترجمة بسطر واحد.
+///
+/// المصادر:
+///  - التلاوات والإذاعات وبث الحرمين: mp3quran.net (واجهة مجانية بدون مفتاح)
+///  - التفسير والترجمات: alquran.cloud (مجانية بدون مفتاح، ونذكر اسم المترجم)
+///  - حقوق التلاوات تبقى للقرّاء، وحقوق الترجمات للمترجمين.
+///    التطبيق مجاني وبدون إعلانات، فما نبيع أي شي من هذا.
+class MediaConfig {
+  MediaConfig._();
+
+  // ---------------- التلاوات والإذاعات ----------------
+  static const String mp3QuranApi = 'https://mp3quran.net/api/v3';
+
+  /// القرّاء من العراق (حسب رقمهم بموقع mp3quran.net).
+  /// تأكدنا من بلد كل واحد منهم. لإضافة قارئ: حط رقمه هنا.
+  static const List<int> iraqReciterIds = [
+    127, // مصطفى رعد العزاوي
+    38, // شيرزاد عبدالرحمن طاهر
+    209, // وشيار حيدر اربيلي
+    221, // رعد محمد الكردي
+    268, // بيشه وا قادر الكردي
+  ];
+
+  /// قرّاء مشهورون يطلعون بأول القائمة (نبحث عنهم بالاسم)
+  static const List<String> featuredReciterNames = [
+    'عبدالباسط عبدالصمد',
+    'محمد صديق المنشاوي',
+    'محمود خليل الحصري',
+    'مشاري العفاسي',
+    'عبدالرحمن السديس',
+    'سعود الشريم',
+    'ماهر المعيقلي',
+    'سعد الغامدي',
+    'ياسر الدوسري',
+    'أحمد بن علي العجمي',
+    'ناصر القطامي',
+    'محمد أيوب',
+    'محمود علي البنا',
+    'مصطفى إسماعيل',
+    'محمد جبريل',
+    'إدريس أبكر',
+  ];
+
+  // ---------------- التفسير والترجمات ----------------
+  static const String quranTextApi = 'https://api.alquran.cloud/v1';
+
+  /// التفاسير (عربي)
+  static const List<TextEdition> tafsirs = [
+    TextEdition('ar.muyassar', 'التفسير الميسر', 'Al-Muyassar (Arabic)', 'ar',
+        'مجمع الملك فهد لطباعة المصحف الشريف'),
+    TextEdition('ar.jalalayn', 'تفسير الجلالين', 'Al-Jalalayn (Arabic)', 'ar',
+        'جلال الدين المحلي وجلال الدين السيوطي'),
+  ];
+
+  /// ترجمات معاني القرآن. لإضافة لغة: أضف سطر بنفس الشكل.
+  /// (الرمز من قائمة alquran.cloud/api/edition)
+  static const List<TextEdition> translations = [
+    TextEdition('en.sahih', 'الإنكليزية', 'English', 'en',
+        'Saheeh International'),
+    TextEdition('ur.jalandhry', 'الأردية', 'Urdu', 'ur',
+        'Fateh Muhammad Jalandhry'),
+    TextEdition('tr.diyanet', 'التركية', 'Türkçe', 'tr', 'Diyanet İşleri'),
+    TextEdition('ku.asan', 'الكردية', 'Kurdî', 'ku',
+        'Burhan Muhammad-Amin'),
+    TextEdition('fr.hamidullah', 'الفرنسية', 'Français', 'fr',
+        'Muhammad Hamidullah'),
+    TextEdition('id.indonesian', 'الإندونيسية', 'Bahasa Indonesia', 'id',
+        'Kementerian Agama RI'),
+  ];
+
+  // ---------------- أصوات الأذان ----------------
+  /// أصوات المؤذنين للتنبيه. أول واحد هو صوت تنبيه الجهاز العادي.
+  /// حتى نضيف صوت مؤذن نحتاج تسجيل مسموح استخدامه واسم المؤذن مؤكد،
+  /// ونحط الملف بـ android/app/src/main/res/raw/ بنفس الاسم [file].
+  static const List<AdhanVoice> adhanVoices = [
+    AdhanVoice('default', 'صوت تنبيه الجهاز', 'Device sound', null),
+  ];
+}
+
+/// نسخة نص (تفسير أو ترجمة) من alquran.cloud
+class TextEdition {
+  final String id;
+  final String nameAr;
+  final String nameEn;
+  final String lang;
+  final String author;
+  const TextEdition(
+    this.id,
+    this.nameAr,
+    this.nameEn,
+    this.lang,
+    this.author, {
+    bool? rtl,
+  }) : _rtl = rtl;
+  final bool? _rtl;
+
+  /// اتجاه الكتابة لهاي اللغة
+  bool get isRtl =>
+      _rtl ?? const ['ar', 'ur', 'ku', 'fa', 'ps', 'dv', 'sd', 'ug', 'he'].contains(lang);
+}
+
+/// صوت أذان
+class AdhanVoice {
+  final String id;
+  final String nameAr;
+  final String nameEn;
+
+  /// اسم ملف الصوت بدون امتداد (null = صوت الجهاز)
+  final String? file;
+  const AdhanVoice(this.id, this.nameAr, this.nameEn, this.file);
+}

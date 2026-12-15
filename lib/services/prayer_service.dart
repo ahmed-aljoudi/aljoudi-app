@@ -23,9 +23,24 @@ extension PrayerNameAr on PrayerName {
 }
 
 class DayTimes {
-  final DateTime date; // التاريخ (يوم/شهر/سنة) بتوقيت بغداد
+  final DateTime date; // التاريخ (يوم/شهر/سنة) بتوقيت المكان المختار
   final Map<PrayerName, tz.TZDateTime> times;
   const DayTimes(this.date, this.times);
+}
+
+class SunnahWindow {
+  final tz.TZDateTime middleOfNight;
+  final tz.TZDateTime lastThird;
+  final tz.TZDateTime nextFajr;
+  final tz.TZDateTime duhaStart;
+  final tz.TZDateTime duhaEnd;
+  const SunnahWindow({
+    required this.middleOfNight,
+    required this.lastThird,
+    required this.nextFajr,
+    required this.duhaStart,
+    required this.duhaEnd,
+  });
 }
 
 class NextPrayer {
@@ -38,7 +53,13 @@ class NextPrayer {
 class PrayerService {
   PrayerService._();
 
-  static tz.Location get location => tz.getLocation(kTimeZone);
+  static tz.Location get location {
+    try {
+      return tz.getLocation(currentTimeZone);
+    } catch (_) {
+      return tz.getLocation(kTimeZone);
+    }
+  }
 
   static tz.TZDateTime now() => tz.TZDateTime.now(location);
 
@@ -53,9 +74,26 @@ class PrayerService {
       'dubai' => CalculationMethodParameters.dubai(),
       'turkiye' => CalculationMethodParameters.turkiye(),
       'tehran' => CalculationMethodParameters.tehran(),
+      'isna' => CalculationMethodParameters.northAmerica(),
+      'moonsighting' => CalculationMethodParameters.moonsightingCommittee(),
+      'singapore' => CalculationMethodParameters.singapore(),
+      'indonesia' => CalculationMethodParameters.indonesian(),
+      'france' => CalculationMethodParameters.france(),
+      'russia' => CalculationMethodParameters.russia(),
+      'jordan' => CalculationMethodParameters.jordan(),
+      'algeria' => CalculationMethodParameters.algerian(),
+      'morocco' => CalculationMethodParameters.morocco(),
+      'tunisia' => CalculationMethodParameters.tunisia(),
+      'gulf' => CalculationMethodParameters.gulfRegion(),
       _ => CalculationMethodParameters.muslimWorldLeague(),
     };
     p.madhab = s.hanafiAsr ? Madhab.hanafi : Madhab.shafi;
+    // البلدان البعيدة عن خط الاستواء (أوروبا الشمالية مثلاً): الفجر والعشاء
+    // ممكن ما يتحققون بالصيف، فنستخدم قاعدة سُبع الليل، وقرب القطب أقرب بلد
+    if (s.city.lat.abs() > 48) {
+      p.highLatitudeRule = HighLatitudeRule.seventhOfTheNight;
+    }
+    p.polarCircleResolution = PolarCircleResolution.aqrabBalad;
     p.adjustments[Prayer.fajr] = s.offsets['fajr'] ?? 0;
     p.adjustments[Prayer.sunrise] = s.offsets['sunrise'] ?? 0;
     p.adjustments[Prayer.dhuhr] = s.offsets['dhuhr'] ?? 0;
@@ -65,7 +103,7 @@ class PrayerService {
     return p;
   }
 
-  /// مواقيت يوم معيّن (التاريخ حسب توقيت بغداد)
+  /// مواقيت يوم معيّن (التاريخ حسب توقيت المكان المختار)
   static DayTimes forDate(DateTime day, SettingsService s) {
     final c = s.city;
     final pt = PrayerTimes(
@@ -82,6 +120,23 @@ class PrayerService {
       PrayerName.maghrib: z(pt.maghrib),
       PrayerName.isha: z(pt.isha),
     });
+  }
+
+  /// أوقات الصلوات المستحبة لليلة/يوم [day]:
+  /// الثلث الأخير ومنتصف الليل (بين مغرب هذا اليوم وفجر اليوم اللي بعده)، ووقت الضحى
+  static SunnahWindow sunnahFor(DateTime day, SettingsService s) {
+    final t = forDate(day, s);
+    final next = forDate(DateTime(day.year, day.month, day.day + 1), s);
+    final maghrib = t.times[PrayerName.maghrib]!;
+    final night = next.times[PrayerName.fajr]!.difference(maghrib);
+    return SunnahWindow(
+      middleOfNight: maghrib.add(night ~/ 2),
+      lastThird: maghrib.add(night * 2 ~/ 3),
+      nextFajr: next.times[PrayerName.fajr]!,
+      // الضحى: من بعد الشروق بربع ساعة تقريباً إلى قبل الظهر بعشر دقائق
+      duhaStart: t.times[PrayerName.sunrise]!.add(const Duration(minutes: 15)),
+      duhaEnd: t.times[PrayerName.dhuhr]!.subtract(const Duration(minutes: 10)),
+    );
   }
 
   static DayTimes today(SettingsService s) {

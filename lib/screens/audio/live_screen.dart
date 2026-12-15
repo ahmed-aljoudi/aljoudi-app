@@ -1,0 +1,253 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:video_player/video_player.dart';
+
+import '../../l10n/strings.dart';
+import '../../services/media_api.dart';
+import '../../services/player_service.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/common.dart';
+
+/// البث المباشر: قنوات فيديو (القرآن الكريم والسنة النبوية من الحرمين)
+/// وإذاعات صوتية للقرآن الكريم
+class LiveScreen extends StatefulWidget {
+  const LiveScreen({super.key});
+  @override
+  State<LiveScreen> createState() => _LiveScreenState();
+}
+
+class _LiveScreenState extends State<LiveScreen> {
+  late Future<(List<LiveStation>, List<LiveStation>)> _future;
+  String _query = '';
+
+  /// الإذاعات العامة تطلع أول (أرقامها من mp3quran)
+  static const _topRadios = [109082, 108, 109];
+
+  @override
+  void initState() {
+    super.initState();
+    _future = _load();
+  }
+
+  Future<(List<LiveStation>, List<LiveStation>)> _load({
+    bool refresh = false,
+  }) async {
+    final tv = await MediaApi.liveTv(refresh: refresh)
+        .catchError((_) => <LiveStation>[]);
+    final radios = await MediaApi.radios(refresh: refresh);
+    final sorted = [
+      for (final id in _topRadios) ...radios.where((r) => r.id == id),
+      ...radios.where((r) => !_topRadios.contains(r.id)),
+    ];
+    return (tv, sorted);
+  }
+
+  Future<void> _playRadio(LiveStation st) async {
+    try {
+      await PlayerService.playLive(st);
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(context.tr('live_title'))),
+      body: FutureBuilder<(List<LiveStation>, List<LiveStation>)>(
+        future: _future,
+        builder: (context, snap) {
+          if (snap.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snap.hasError || snap.data == null) {
+            return NetErrorView(
+              onRetry: () => setState(() => _future = _load(refresh: true)),
+            );
+          }
+          final (tv, radios) = snap.data!;
+          final shown = MediaApi.searchStations(radios, _query);
+          return ListView(
+            padding: const EdgeInsets.only(bottom: 24),
+            children: [
+              if (tv.isNotEmpty) ...[
+                SectionTitle(context.tr('live_tv'), icon: Icons.live_tv),
+                for (final ch in tv)
+                  Card(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 4,
+                    ),
+                    child: ListTile(
+                      leading: const CircleAvatar(
+                        backgroundColor: AppColors.pinkSoft,
+                        child: Icon(Icons.live_tv, color: AppColors.primary),
+                      ),
+                      title: Text(
+                        ch.name,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: Text(context.tr('live_tv_hint')),
+                      trailing: const GoChevron(),
+                      onTap: () {
+                        PlayerService.stop();
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => LiveVideoScreen(station: ch),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+              ],
+              SectionTitle(
+                context.tr('live_radios', {'n': context.num(radios.length)}),
+                icon: Icons.radio,
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+                child: TextField(
+                  decoration: InputDecoration(
+                    hintText: context.tr('search_radio'),
+                    prefixIcon: const Icon(Icons.search),
+                    filled: true,
+                    fillColor: AppColors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  onChanged: (v) => setState(() => _query = v),
+                ),
+              ),
+              if (shown.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Center(child: Text(context.tr('no_results'))),
+                ),
+              ValueListenableBuilder<NowPlaying?>(
+                valueListenable: PlayerService.now,
+                builder: (context, np, _) => Column(
+                  children: [
+                    for (final r in shown)
+                      Card(
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 3,
+                        ),
+                        color: np?.isLive == true && np?.title == r.name
+                            ? AppColors.accentSoft
+                            : null,
+                        child: ListTile(
+                          leading: const Icon(
+                            Icons.radio,
+                            color: AppColors.primaryMid,
+                          ),
+                          title: Text(r.name),
+                          trailing: Icon(
+                            np?.isLive == true && np?.title == r.name
+                                ? Icons.graphic_eq
+                                : Icons.play_circle_fill,
+                            color: AppColors.primaryMid,
+                            size: 30,
+                          ),
+                          onTap: () => _playRadio(r),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SourceNote(textKey: 'source_mp3quran'),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// شاشة بث فيديو مباشر
+class LiveVideoScreen extends StatefulWidget {
+  const LiveVideoScreen({super.key, required this.station});
+  final LiveStation station;
+  @override
+  State<LiveVideoScreen> createState() => _LiveVideoScreenState();
+}
+
+class _LiveVideoScreenState extends State<LiveVideoScreen> {
+  late final VideoPlayerController _c;
+  bool _error = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _c = VideoPlayerController.networkUrl(Uri.parse(widget.station.url));
+    _start();
+  }
+
+  Future<void> _start() async {
+    try {
+      await _c.initialize();
+      await _c.play();
+      if (mounted) setState(() => _error = false);
+    } catch (_) {
+      if (mounted) setState(() => _error = true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(title: Text(widget.station.name)),
+      body: Center(
+        child: _error
+            ? NetErrorView(
+                onRetry: () {
+                  setState(() => _error = false);
+                  _start();
+                },
+              )
+            : ValueListenableBuilder<VideoPlayerValue>(
+                valueListenable: _c,
+                builder: (context, v, _) {
+                  if (!v.isInitialized) {
+                    return const CircularProgressIndicator(
+                      color: AppColors.accent,
+                    );
+                  }
+                  return GestureDetector(
+                    onTap: () => v.isPlaying ? _c.pause() : _c.play(),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        AspectRatio(
+                          aspectRatio: v.aspectRatio,
+                          child: VideoPlayer(_c),
+                        ),
+                        if (!v.isPlaying)
+                          const Icon(
+                            Icons.play_circle_fill,
+                            size: 72,
+                            color: Colors.white70,
+                          ),
+                        if (v.isBuffering)
+                          const CircularProgressIndicator(
+                            color: AppColors.accent,
+                          ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+      ),
+    );
+  }
+}

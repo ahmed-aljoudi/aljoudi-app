@@ -69,6 +69,12 @@
 		<string>https</string>
 		<string>whatsapp</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>نستخدم موقعك بس لحساب مواقيت الصلاة واتجاه القبلة، وما يطلع من جهازك.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

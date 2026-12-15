@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../config/app_config.dart';
 import '../data/daily_duas.dart';
+import '../l10n/strings.dart';
 import '../services/prayer_service.dart';
 import '../services/quran_service.dart';
 import '../services/settings_service.dart';
@@ -18,6 +19,7 @@ import 'contact_screen.dart';
 import 'prayer_times_screen.dart';
 import 'settings_screen.dart';
 import 'share_app_screen.dart';
+import 'tasbeeh_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.onOpenTab});
@@ -57,15 +59,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(AppConfig.appNameAr),
+        title: Text(context.isAr ? AppConfig.appNameAr : AppConfig.appNameEn),
         leading: IconButton(
-          tooltip: 'شارك التطبيق',
+          tooltip: context.tr('home_share_app'),
           icon: const Icon(Icons.volunteer_activism),
           onPressed: () => _push(const ShareAppScreen()),
         ),
         actions: [
           IconButton(
-            tooltip: 'الإعدادات',
+            tooltip: context.tr('home_settings'),
             icon: const Icon(Icons.settings),
             onPressed: () => _push(const SettingsScreen()),
           ),
@@ -75,7 +77,7 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.only(bottom: 24),
         children: [
           _Header(
-            cityName: s.city.name,
+            cityName: s.city.localName(context.lang),
             now: now,
             next: next,
             remaining: remaining,
@@ -85,9 +87,12 @@ class _HomeScreenState extends State<HomeScreen> {
             next: next,
             onTap: () => _push(const PrayerTimesScreen()),
           ),
-          const SectionTitle('دعاء اليوم', icon: Icons.auto_awesome),
+          SectionTitle(context.tr('home_daily_dua'), icon: Icons.auto_awesome),
           _DailyDuaCard(date: now),
-          const SectionTitle('الأقسام', icon: Icons.grid_view_rounded),
+          SectionTitle(
+            context.tr('home_sections'),
+            icon: Icons.grid_view_rounded,
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
             child: GridView.count(
@@ -100,47 +105,47 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 BigTile(
                   icon: Icons.menu_book_rounded,
-                  label: 'القرآن الكريم',
+                  label: context.tr('home_quran'),
                   onTap: () => widget.onOpenTab(1),
                 ),
                 BigTile(
                   icon: Icons.wb_twilight_rounded,
-                  label: 'الأذكار',
+                  label: context.tr('home_adhkar'),
                   onTap: () => widget.onOpenTab(2),
                 ),
                 BigTile(
                   icon: Icons.radio_button_checked,
-                  label: 'المسبحة',
-                  onTap: () => widget.onOpenTab(3),
+                  label: context.tr('home_tasbeeh'),
+                  onTap: () => _push(const TasbeehScreen()),
                 ),
                 BigTile(
                   icon: Icons.explore_rounded,
-                  label: 'اتجاه القبلة',
+                  label: context.tr('home_qibla'),
                   onTap: () => widget.onOpenTab(4),
                 ),
                 BigTile(
                   icon: Icons.access_time_filled,
-                  label: 'مواقيت الأسبوع',
+                  label: context.tr('home_week_times'),
                   onTap: () => _push(const PrayerTimesScreen()),
                 ),
                 BigTile(
                   icon: Icons.volunteer_activism,
-                  label: 'شارك التطبيق',
+                  label: context.tr('home_share_app'),
                   onTap: () => _push(const ShareAppScreen()),
                 ),
                 BigTile(
                   icon: Icons.forum_rounded,
-                  label: 'تواصل معنا',
+                  label: context.tr('home_contact'),
                   onTap: () => _push(const ContactScreen()),
                 ),
                 BigTile(
                   icon: Icons.settings,
-                  label: 'الإعدادات',
+                  label: context.tr('home_settings'),
                   onTap: () => _push(const SettingsScreen()),
                 ),
                 BigTile(
                   icon: Icons.info_outline,
-                  label: 'عن التطبيق',
+                  label: context.tr('home_about'),
                   onTap: () => _push(const AboutScreen()),
                 ),
               ],
@@ -151,12 +156,14 @@ class _HomeScreenState extends State<HomeScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
             child: Text(
-              AppConfig.dedication,
+              context.isAr
+                  ? AppConfig.dedication
+                  : context.tr('about_dedication'),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontFamily: AppTheme.duaFont,
                 fontSize: 19,
-                color: AppColors.greenMid,
+                color: AppColors.primaryMid,
                 height: 1.7,
               ),
             ),
@@ -184,8 +191,13 @@ class _Header extends StatelessWidget {
     final hijri = HijriCalendar.fromDate(
       DateTime(now.year, now.month, now.day),
     );
-    final hijriText =
-        '${Arabic.digits(hijri.hDay)} ${hijri.longMonthName} ${Arabic.digits(hijri.hYear)} هـ';
+    final hijriText = context.tr('home_hijri_date', {
+      'd': context.num(hijri.hDay),
+      'm': context.isAr
+          ? hijri.longMonthName
+          : Arabic.hijriMonthEn(hijri.hMonth),
+      'y': context.num(hijri.hYear),
+    });
     return Container(
       margin: const EdgeInsets.fromLTRB(14, 14, 14, 6),
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
@@ -194,9 +206,9 @@ class _Header extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
-          colors: [AppColors.green, AppColors.greenMid],
+          colors: [AppColors.primary, AppColors.primaryMid],
         ),
-        border: Border.all(color: AppColors.gold, width: 1.2),
+        border: Border.all(color: AppColors.accent, width: 1.2),
         boxShadow: const [
           BoxShadow(
             color: Color(0x33000000),
@@ -209,7 +221,7 @@ class _Header extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.location_on, color: AppColors.gold, size: 22),
+              const Icon(Icons.location_on, color: AppColors.accent, size: 22),
               const SizedBox(width: 4),
               Text(
                 cityName,
@@ -221,9 +233,9 @@ class _Header extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                Arabic.weekday(now),
+                Arabic.weekdayFor(now, context.lang),
                 style: const TextStyle(
-                  color: AppColors.goldLight,
+                  color: AppColors.accentSoft,
                   fontSize: 18,
                 ),
               ),
@@ -239,14 +251,14 @@ class _Header extends StatelessWidget {
             ),
           ),
           Text(
-            Arabic.gregorian(now),
-            style: const TextStyle(color: AppColors.goldLight, fontSize: 16),
+            Arabic.gregorianFor(now, context.lang),
+            style: const TextStyle(color: AppColors.accentSoft, fontSize: 16),
           ),
           const SizedBox(height: 14),
           const GoldDivider(width: 160),
           const SizedBox(height: 12),
           Text(
-            'الصلاة القادمة: ${next.prayer.ar}',
+            context.tr('home_next_prayer', {'p': context.prayer(next.prayer)}),
             style: const TextStyle(
               color: AppColors.white,
               fontSize: 22,
@@ -255,23 +267,23 @@ class _Header extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'الأذان ${Arabic.time12(next.time)}',
-            style: const TextStyle(color: AppColors.goldLight, fontSize: 19),
+            context.tr('home_adhan_at', {'t': context.time(next.time)}),
+            style: const TextStyle(color: AppColors.accentSoft, fontSize: 19),
           ),
           const SizedBox(height: 10),
           Text(
-            Arabic.countdown(remaining),
+            Arabic.countdown(remaining, arabicDigits: context.isAr),
             textDirection: TextDirection.ltr,
             style: const TextStyle(
-              color: AppColors.gold,
+              color: AppColors.accent,
               fontSize: 46,
               fontWeight: FontWeight.w700,
               letterSpacing: 2,
             ),
           ),
-          const Text(
-            'الوقت المتبقي',
-            style: TextStyle(color: AppColors.white, fontSize: 16),
+          Text(
+            context.tr('home_time_left'),
+            style: const TextStyle(color: AppColors.white, fontSize: 16),
           ),
         ],
       ),
@@ -307,15 +319,15 @@ class _PrayerList extends StatelessWidget {
         child: Column(
           children: [
             for (final p in PrayerName.values)
-              _row(p, today.times[p]!, sameDay && next.prayer == p),
+              _row(context, p, today.times[p]!, sameDay && next.prayer == p),
             TextButton.icon(
               onPressed: onTap,
-              icon: const Icon(Icons.calendar_month, color: AppColors.green),
-              label: const Text(
-                'مواقيت الأسبوع',
-                style: TextStyle(
+              icon: const Icon(Icons.calendar_month, color: AppColors.primary),
+              label: Text(
+                context.tr('home_week_times'),
+                style: const TextStyle(
                   fontSize: 17,
-                  color: AppColors.green,
+                  color: AppColors.primary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -326,34 +338,34 @@ class _PrayerList extends StatelessWidget {
     );
   }
 
-  Widget _row(PrayerName p, DateTime t, bool highlight) {
+  Widget _row(BuildContext context, PrayerName p, DateTime t, bool highlight) {
     final small = !p.isPrayer;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: small ? 6 : 10),
       decoration: BoxDecoration(
-        color: highlight ? AppColors.goldLight : null,
+        color: highlight ? AppColors.accentSoft : null,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
           Icon(
             _icons[p],
-            color: small ? AppColors.textSoft : AppColors.green,
+            color: small ? AppColors.textSoft : AppColors.primary,
             size: small ? 22 : 28,
           ),
           const SizedBox(width: 12),
           Text(
-            p.ar,
+            context.prayer(p),
             style: TextStyle(
               fontSize: small ? 18 : 22,
               fontWeight: FontWeight.w700,
-              color: small ? AppColors.textSoft : AppColors.green,
+              color: small ? AppColors.textSoft : AppColors.primary,
             ),
           ),
           const Spacer(),
           Text(
-            Arabic.time12(t),
+            context.time(t),
             style: TextStyle(
               fontSize: small ? 18 : 23,
               fontWeight: FontWeight.w700,
@@ -374,7 +386,7 @@ class _DailyDuaCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ref = duaForDate(date);
     final text = QuranService.versesText(ref.surah, ref.from, ref.to);
-    final reference = QuranService.reference(ref.surah, ref.from, ref.to);
+    final reference = ref.label(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
@@ -395,7 +407,7 @@ class _DailyDuaCard extends StatelessWidget {
             Text(
               reference,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, color: AppColors.greenMid),
+              style: const TextStyle(fontSize: 16, color: AppColors.primaryMid),
             ),
             const Divider(height: 20),
             Row(
@@ -408,12 +420,12 @@ class _DailyDuaCard extends StatelessWidget {
                       text,
                       reference: reference,
                     ),
-                    icon: const Icon(Icons.share, color: AppColors.green),
-                    label: const Text(
-                      'مشاركة',
-                      style: TextStyle(
+                    icon: const Icon(Icons.share, color: AppColors.primary),
+                    label: Text(
+                      context.tr('home_share'),
+                      style: const TextStyle(
                         fontSize: 18,
-                        color: AppColors.green,
+                        color: AppColors.primary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -425,14 +437,16 @@ class _DailyDuaCard extends StatelessWidget {
                     await Clipboard.setData(
                       ClipboardData(text: '$text\n[$reference]'),
                     );
-                    if (context.mounted) showSnack(context, 'تم نسخ الدعاء');
+                    if (context.mounted) {
+                      showSnack(context, context.tr('home_dua_copied'));
+                    }
                   },
-                  icon: const Icon(Icons.copy, color: AppColors.green),
-                  label: const Text(
-                    'نسخ',
-                    style: TextStyle(
+                  icon: const Icon(Icons.copy, color: AppColors.primary),
+                  label: Text(
+                    context.tr('home_copy'),
+                    style: const TextStyle(
                       fontSize: 18,
-                      color: AppColors.green,
+                      color: AppColors.primary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

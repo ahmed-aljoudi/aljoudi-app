@@ -5,10 +5,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/strings.dart';
 import '../services/prayer_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
-import '../utils/arabic.dart';
 
 /// اتجاه القبلة بالبوصلة.
 /// الاتجاه ينحسب من إحداثيات المدينة المختارة بالإعدادات،
@@ -91,38 +91,44 @@ class _QiblaScreenState extends State<QiblaScreen> {
     if (diff > 180) diff -= 360;
     final aligned = _heading != null && diff.abs() < 4;
     final size = (MediaQuery.of(context).size.width * 0.8).clamp(240.0, 360.0);
+    final cityName = s.city.localName(context.lang);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('اتجاه القبلة')),
+      appBar: AppBar(title: Text(context.tr('qibla_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           Card(
-            color: aligned ? AppColors.green : AppColors.white,
+            color: aligned ? AppColors.primary : AppColors.white,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
                   Text(
-                    _noSensor
-                        ? 'جهازك ما بيه بوصلة'
-                        : aligned
-                        ? 'أنت باتجاه القبلة ✅'
-                        : (_heading == null
-                              ? 'جاري تشغيل البوصلة...'
-                              : diff > 0
-                              ? 'لف الموبايل نحو اليمين'
-                              : 'لف الموبايل نحو اليسار'),
+                    context.tr(
+                      _noSensor
+                          ? 'qibla_no_sensor'
+                          : aligned
+                          ? 'qibla_aligned'
+                          : (_heading == null
+                                ? 'qibla_starting'
+                                : diff > 0
+                                ? 'qibla_turn_right'
+                                : 'qibla_turn_left'),
+                    ),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
-                      color: aligned ? AppColors.gold : AppColors.green,
+                      color: aligned ? AppColors.accent : AppColors.primary,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'القبلة من ${s.city.name}: ${Arabic.digits(qibla.toStringAsFixed(0))}° من الشمال',
+                    context.tr('qibla_bearing', {
+                      'city': cityName,
+                      'deg': context.num(qibla.toStringAsFixed(0)),
+                    }),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 17,
@@ -146,7 +152,17 @@ class _QiblaScreenState extends State<QiblaScreen> {
                     angle: -heading * math.pi / 180,
                     child: CustomPaint(
                       size: Size(size, size),
-                      painter: _DialPainter(qibla: qibla, heading: heading),
+                      painter: _DialPainter(
+                        qibla: qibla,
+                        heading: heading,
+                        labels: {
+                          0: context.tr('qibla_north'),
+                          90: context.tr('qibla_east'),
+                          180: context.tr('qibla_south'),
+                          270: context.tr('qibla_west'),
+                        },
+                        rtl: context.isAr,
+                      ),
                     ),
                   ),
                   // سهم ثابت يمثّل اتجاه الموبايل
@@ -163,8 +179,8 @@ class _QiblaScreenState extends State<QiblaScreen> {
                     height: 70,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: aligned ? AppColors.gold : AppColors.green,
-                      border: Border.all(color: AppColors.gold, width: 3),
+                      color: aligned ? AppColors.accent : AppColors.primary,
+                      border: Border.all(color: AppColors.accent, width: 3),
                     ),
                     child: const Icon(
                       Icons.mosque,
@@ -183,32 +199,32 @@ class _QiblaScreenState extends State<QiblaScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'طريقة الاستخدام',
-                    style: TextStyle(
+                  Text(
+                    context.tr('qibla_how_title'),
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.green,
+                      color: AppColors.primary,
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    '١. خلّي الموبايل مسطّح على كفّك أو على الطاولة.\n'
-                    '٢. لف بهدوء لحد ما يصير رمز الكعبة والخط الذهبي تحت السهم الأحمر.\n'
-                    '٣. ابتعد عن الحديد والسماعات والأجهزة الكهربائية.\n'
-                    '٤. إذا الاتجاه مو مضبوط، حرّك الموبايل بشكل رقم ٨ بالهوا حتى تتعاير البوصلة.',
-                    style: TextStyle(fontSize: 17, height: 1.7),
+                  Text(
+                    context.tr('qibla_how_steps'),
+                    style: const TextStyle(fontSize: 17, height: 1.7),
                   ),
                   if (_accuracy != null && _accuracy! > 30) ...[
                     const SizedBox(height: 8),
-                    const Text(
-                      'دقة البوصلة ضعيفة هسه، سوّي حركة رقم ٨ بالموبايل.',
-                      style: TextStyle(fontSize: 16, color: AppColors.danger),
+                    Text(
+                      context.tr('qibla_low_accuracy'),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: AppColors.danger,
+                      ),
                     ),
                   ],
                   const SizedBox(height: 6),
                   Text(
-                    'المدينة المختارة: ${s.city.name} (تتغيّر من الإعدادات)',
+                    context.tr('qibla_selected_city', {'city': cityName}),
                     style: const TextStyle(
                       fontSize: 15,
                       color: AppColors.textSoft,
@@ -225,9 +241,16 @@ class _QiblaScreenState extends State<QiblaScreen> {
 }
 
 class _DialPainter extends CustomPainter {
-  _DialPainter({required this.qibla, required this.heading});
+  _DialPainter({
+    required this.qibla,
+    required this.heading,
+    required this.labels,
+    required this.rtl,
+  });
   final double qibla;
   final double heading; // حتى تبقى حروف الاتجاهات معدولة للقراءة
+  final Map<int, String> labels; // حروف الاتجاهات الأربعة حسب اللغة
+  final bool rtl;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -239,7 +262,7 @@ class _DialPainter extends CustomPainter {
       c,
       r - 4,
       Paint()
-        ..color = AppColors.gold
+        ..color = AppColors.accent
         ..style = PaintingStyle.stroke
         ..strokeWidth = 4,
     );
@@ -247,7 +270,7 @@ class _DialPainter extends CustomPainter {
       c,
       r - 30,
       Paint()
-        ..color = AppColors.greenLight
+        ..color = AppColors.primarySoft
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2,
     );
@@ -265,7 +288,6 @@ class _DialPainter extends CustomPainter {
     }
 
     // الاتجاهات الأربعة
-    const labels = {0: 'ش', 90: 'شر', 180: 'ج', 270: 'غ'};
     labels.forEach((deg, label) {
       final a = (deg - 90) * math.pi / 180;
       final pos = c + Offset(math.cos(a), math.sin(a)) * (r - 44);
@@ -276,10 +298,10 @@ class _DialPainter extends CustomPainter {
             fontFamily: AppTheme.uiFont,
             fontSize: 20,
             fontWeight: FontWeight.w700,
-            color: deg == 0 ? AppColors.danger : AppColors.green,
+            color: deg == 0 ? AppColors.danger : AppColors.primary,
           ),
         ),
-        textDirection: TextDirection.rtl,
+        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
       )..layout();
       // نعدل الحرف حتى يبقى مقروء مهما لفت البوصلة
       canvas.save();
@@ -296,7 +318,7 @@ class _DialPainter extends CustomPainter {
       c,
       c + dir * (r - 40),
       Paint()
-        ..color = AppColors.gold
+        ..color = AppColors.accent
         ..strokeWidth = 6
         ..strokeCap = StrokeCap.round,
     );
@@ -309,11 +331,14 @@ class _DialPainter extends CustomPainter {
     );
     canvas.drawRect(
       Rect.fromLTWH(rect.left, rect.top + 6, rect.width, 4),
-      Paint()..color = AppColors.gold,
+      Paint()..color = AppColors.accent,
     );
   }
 
   @override
   bool shouldRepaint(_DialPainter old) =>
-      old.qibla != qibla || old.heading != heading;
+      old.qibla != qibla ||
+      old.heading != heading ||
+      old.rtl != rtl ||
+      old.labels[0] != labels[0];
 }

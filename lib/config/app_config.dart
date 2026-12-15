@@ -20,7 +20,7 @@ class AppConfig {
 
   // ---------------- طريقة حساب المواقيت الافتراضية ----------------
   // المستخدم يكدر يغيّرها من الإعدادات. القيم المتاحة:
-  // mwl (رابطة العالم الإسلامي)، jafari (الجعفري)، umm_al_qura، egyptian،
+  // mwl (رابطة العالم الإسلامي)، jafari (معهد ليفا - قم)، umm_al_qura، egyptian،
   // karachi، kuwait، qatar، dubai، turkiye، tehran
   static const String defaultCalcMethod = 'mwl';
 
@@ -33,7 +33,19 @@ class AppConfig {
 
   // اكتب رقم الواتساب بالصيغة الدولية بدون + وبدون أصفار بالبداية
   // مثال لرقم عراقي: 9647701234567
-  static const String whatsappNumber = 'PUT_WHATSAPP_NUMBER_HERE';
+  static const String whatsappNumber = '9647834377434';
+
+  // الإيميل اللي يوصلك عليه الناس (زر "راسلنا بالإيميل")
+  static const String contactEmail = 'ahmed19ahmed1968@gmail.com';
+
+  // اسم المستخدم بتليغرام بدون @، مثلاً: aljoodi_app
+  // إذا خليته فارغ '' الزر ما يطلع بالتطبيق
+  static const String telegramUsername = '';
+
+  // رابط مجموعة أو قناة المجتمع (واتساب أو تليغرام)، مثلاً:
+  // https://chat.whatsapp.com/XXXX  أو  https://t.me/aljoodi_group
+  // إذا خليته فارغ '' الزر ما يطلع بالتطبيق
+  static const String communityUrl = '';
 
   // ---------------- روابط المتاجر (تنعرف بعد النشر) ----------------
   // رابط متجر بلي يصير تلقائياً من معرّف التطبيق، ما يحتاج تغيير:
@@ -49,5 +61,6 @@ class AppConfig {
   static const String privacyPolicyUrl = 'PUT_PRIVACY_POLICY_LINK_HERE';
 
   /// يرجع true إذا الرابط بعده ما متعبّي
-  static bool isPlaceholder(String value) => value.startsWith('PUT_');
+  static bool isPlaceholder(String value) =>
+      value.trim().isEmpty || value.startsWith('PUT_');
 }

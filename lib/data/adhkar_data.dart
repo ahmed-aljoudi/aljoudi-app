@@ -5,6 +5,7 @@ class Dhikr {
   final String? text;
   final QuranRef? quran;
   final String? title; // عنوان قصير يظهر فوق الذكر (مثل: آية الكرسي)
+  final String? titleEn; // نفس العنوان بالإنكليزي (للواجهة الإنكليزية)
   final String? prefix; // كلام قبل الآيات (مثل: أعوذ بالله من الشيطان الرجيم)
   final String? instruction; // طريقة الذكر (تنعرض كملاحظة)
   final int count;
@@ -14,12 +15,16 @@ class Dhikr {
     this.text,
     this.quran,
     this.title,
+    this.titleEn,
     this.prefix,
     this.instruction,
     this.count = 1,
     this.virtue,
     this.source,
   });
+
+  /// العنوان حسب لغة الواجهة. نص الذكر نفسه يبقى عربي دائماً.
+  String? titleFor(bool isAr) => isAr ? title : (titleEn ?? title);
 }
 
 class AdhkarCategory {
@@ -27,7 +32,19 @@ class AdhkarCategory {
   final String title;
   final String subtitle;
   final List<Dhikr> items;
-  const AdhkarCategory(this.id, this.title, this.subtitle, this.items);
+  final String titleEn; // اسم القسم بالإنكليزي
+  final String subtitleEn; // الوصف بالإنكليزي
+  const AdhkarCategory(
+    this.id,
+    this.title,
+    this.subtitle,
+    this.items, {
+    required this.titleEn,
+    required this.subtitleEn,
+  });
+
+  String titleFor(bool isAr) => isAr ? title : titleEn;
+  String subtitleFor(bool isAr) => isAr ? subtitle : subtitleEn;
 }
 
 const String _isti = 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ';
@@ -39,6 +56,7 @@ const String _basmala = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ ا
 const List<Dhikr> _morning = [
   Dhikr(
     title: 'آية الكرسي',
+    titleEn: 'Ayat al-Kursi',
     prefix: _isti,
     quran: QuranRef(2, 255),
     virtue: 'من قالها حين يصبح أُجير من الجن حتى يمسي.',
@@ -46,6 +64,7 @@ const List<Dhikr> _morning = [
   ),
   Dhikr(
     title: 'سورة الإخلاص',
+    titleEn: 'Surah Al-Ikhlas',
     prefix: _basmala,
     quran: QuranRef(112, 1, 4),
     count: 3,
@@ -55,6 +74,7 @@ const List<Dhikr> _morning = [
   ),
   Dhikr(
     title: 'سورة الفلق',
+    titleEn: 'Surah Al-Falaq',
     prefix: _basmala,
     quran: QuranRef(113, 1, 5),
     count: 3,
@@ -62,6 +82,7 @@ const List<Dhikr> _morning = [
   ),
   Dhikr(
     title: 'سورة الناس',
+    titleEn: 'Surah An-Nas',
     prefix: _basmala,
     quran: QuranRef(114, 1, 6),
     count: 3,
@@ -79,6 +100,7 @@ const List<Dhikr> _morning = [
   ),
   Dhikr(
     title: 'سيد الاستغفار',
+    titleEn: 'The best plea for forgiveness',
     text:
         'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.',
     virtue:
@@ -195,6 +217,7 @@ const List<Dhikr> _morning = [
 const List<Dhikr> _evening = [
   Dhikr(
     title: 'آية الكرسي',
+    titleEn: 'Ayat al-Kursi',
     prefix: _isti,
     quran: QuranRef(2, 255),
     virtue: 'من قالها حين يمسي أُجير من الجن حتى يصبح.',
@@ -202,6 +225,7 @@ const List<Dhikr> _evening = [
   ),
   Dhikr(
     title: 'خواتيم سورة البقرة',
+    titleEn: 'The last verses of Surah Al-Baqarah',
     prefix: _isti,
     quran: QuranRef(2, 285, 286),
     virtue: 'من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه.',
@@ -209,6 +233,7 @@ const List<Dhikr> _evening = [
   ),
   Dhikr(
     title: 'سورة الإخلاص',
+    titleEn: 'Surah Al-Ikhlas',
     prefix: _basmala,
     quran: QuranRef(112, 1, 4),
     count: 3,
@@ -218,6 +243,7 @@ const List<Dhikr> _evening = [
   ),
   Dhikr(
     title: 'سورة الفلق',
+    titleEn: 'Surah Al-Falaq',
     prefix: _basmala,
     quran: QuranRef(113, 1, 5),
     count: 3,
@@ -225,6 +251,7 @@ const List<Dhikr> _evening = [
   ),
   Dhikr(
     title: 'سورة الناس',
+    titleEn: 'Surah An-Nas',
     prefix: _basmala,
     quran: QuranRef(114, 1, 6),
     count: 3,
@@ -242,6 +269,7 @@ const List<Dhikr> _evening = [
   ),
   Dhikr(
     title: 'سيد الاستغفار',
+    titleEn: 'The best plea for forgiveness',
     text:
         'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.',
     virtue: 'من قالها موقناً بها حين يمسي فمات من ليلته دخل الجنة.',
@@ -366,6 +394,7 @@ const List<Dhikr> _afterPrayer = [
   Dhikr(text: 'اللَّهُ أَكْبَرُ.', count: 33, source: 'رواه مسلم'),
   Dhikr(
     title: 'تمام المائة',
+    titleEn: 'Completing the hundred',
     text:
         'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
     virtue: 'غُفرت خطاياه وإن كانت مثل زبد البحر.',
@@ -373,6 +402,7 @@ const List<Dhikr> _afterPrayer = [
   ),
   Dhikr(
     title: 'آية الكرسي',
+    titleEn: 'Ayat al-Kursi',
     prefix: _isti,
     quran: QuranRef(2, 255),
     virtue: 'من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت.',
@@ -380,6 +410,7 @@ const List<Dhikr> _afterPrayer = [
   ),
   Dhikr(
     title: 'سورة الإخلاص',
+    titleEn: 'Surah Al-Ikhlas',
     prefix: _basmala,
     quran: QuranRef(112, 1, 4),
     virtue: 'مرة بعد كل صلاة، وثلاث مرات بعد صلاتي الفجر والمغرب.',
@@ -387,6 +418,7 @@ const List<Dhikr> _afterPrayer = [
   ),
   Dhikr(
     title: 'سورة الفلق',
+    titleEn: 'Surah Al-Falaq',
     prefix: _basmala,
     quran: QuranRef(113, 1, 5),
     virtue: 'مرة بعد كل صلاة، وثلاث مرات بعد صلاتي الفجر والمغرب.',
@@ -394,6 +426,7 @@ const List<Dhikr> _afterPrayer = [
   ),
   Dhikr(
     title: 'سورة الناس',
+    titleEn: 'Surah An-Nas',
     prefix: _basmala,
     quran: QuranRef(114, 1, 6),
     virtue: 'مرة بعد كل صلاة، وثلاث مرات بعد صلاتي الفجر والمغرب.',
@@ -406,6 +439,7 @@ const List<Dhikr> _afterPrayer = [
   ),
   Dhikr(
     title: 'بعد صلاتي الفجر والمغرب',
+    titleEn: 'After the Fajr and Maghrib prayers',
     text:
         'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
     count: 10,
@@ -413,6 +447,7 @@ const List<Dhikr> _afterPrayer = [
   ),
   Dhikr(
     title: 'بعد صلاة الفجر',
+    titleEn: 'After the Fajr prayer',
     text:
         'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',
     source: 'رواه ابن ماجه',
@@ -425,6 +460,7 @@ const List<Dhikr> _afterPrayer = [
 const List<Dhikr> _sleep = [
   Dhikr(
     title: 'سورة الإخلاص (مع النفث)',
+    titleEn: 'Surah Al-Ikhlas (blowing into the palms)',
     prefix: _basmala,
     instruction:
         'يجمع كفّيه ثم ينفث فيهما فيقرأ الإخلاص والفلق والناس، ثم يمسح بهما ما استطاع من جسده، يبدأ برأسه ووجهه وما أقبل من جسده، يفعل ذلك ثلاث مرات.',
@@ -434,6 +470,7 @@ const List<Dhikr> _sleep = [
   ),
   Dhikr(
     title: 'سورة الفلق',
+    titleEn: 'Surah Al-Falaq',
     prefix: _basmala,
     quran: QuranRef(113, 1, 5),
     count: 3,
@@ -441,6 +478,7 @@ const List<Dhikr> _sleep = [
   ),
   Dhikr(
     title: 'سورة الناس',
+    titleEn: 'Surah An-Nas',
     prefix: _basmala,
     quran: QuranRef(114, 1, 6),
     count: 3,
@@ -448,6 +486,7 @@ const List<Dhikr> _sleep = [
   ),
   Dhikr(
     title: 'آية الكرسي',
+    titleEn: 'Ayat al-Kursi',
     prefix: _isti,
     quran: QuranRef(2, 255),
     virtue: 'لا يزال عليه من الله حافظ ولا يقربه شيطان حتى يصبح.',
@@ -455,6 +494,7 @@ const List<Dhikr> _sleep = [
   ),
   Dhikr(
     title: 'خواتيم سورة البقرة',
+    titleEn: 'The last verses of Surah Al-Baqarah',
     prefix: _isti,
     quran: QuranRef(2, 285, 286),
     virtue: 'من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه.',
@@ -499,10 +539,72 @@ const List<Dhikr> _sleep = [
   ),
   Dhikr(
     title: 'آخر ما يقوله قبل النوم',
+    titleEn: 'The last words before sleeping',
     text:
         'اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ.',
     virtue: 'من قالها ثم مات من ليلته مات على الفطرة.',
     source: 'رواه البخاري ومسلم',
+  ),
+];
+
+/// أذكار خاصة بعد صلاتي الفجر والمغرب
+const List<Dhikr> _afterFajrMaghrib = [
+  Dhikr(
+    text:
+        'أَسْتَغْفِرُ اللَّهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.',
+    source: 'رواه مسلم',
+  ),
+  Dhikr(
+    title: 'بعد صلاتي الفجر والمغرب',
+    titleEn: 'After the Fajr and Maghrib prayers',
+    text:
+        'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
+    count: 10,
+    source: 'رواه الترمذي',
+  ),
+  Dhikr(
+    title: 'آية الكرسي',
+    titleEn: 'Ayat al-Kursi',
+    prefix: _isti,
+    quran: QuranRef(2, 255),
+    virtue: 'من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت.',
+    source: 'رواه النسائي',
+  ),
+  Dhikr(
+    title: 'سورة الإخلاص',
+    titleEn: 'Surah Al-Ikhlas',
+    prefix: _basmala,
+    quran: QuranRef(112, 1, 4),
+    count: 3,
+    source: 'رواه أبو داود والترمذي',
+  ),
+  Dhikr(
+    title: 'سورة الفلق',
+    titleEn: 'Surah Al-Falaq',
+    prefix: _basmala,
+    quran: QuranRef(113, 1, 5),
+    count: 3,
+    source: 'رواه أبو داود والترمذي',
+  ),
+  Dhikr(
+    title: 'سورة الناس',
+    titleEn: 'Surah An-Nas',
+    prefix: _basmala,
+    quran: QuranRef(114, 1, 6),
+    count: 3,
+    source: 'رواه أبو داود والترمذي',
+  ),
+  Dhikr(
+    title: 'بعد صلاة الفجر',
+    titleEn: 'After the Fajr prayer',
+    text:
+        'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',
+    source: 'رواه ابن ماجه',
+  ),
+  Dhikr(
+    text: 'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين لكل واحدة).',
+    instruction: 'وبعدها تكمل المائة بلا إله إلا الله وحده لا شريك له.',
+    source: 'رواه مسلم',
   ),
 ];
 
@@ -512,18 +614,39 @@ const List<AdhkarCategory> kAdhkar = [
     'أذكار الصباح',
     'من بعد الفجر إلى طلوع الشمس',
     _morning,
+    titleEn: 'Morning Adhkar',
+    subtitleEn: 'From after Fajr until sunrise',
   ),
   AdhkarCategory(
     'evening',
     'أذكار المساء',
     'من بعد العصر إلى المغرب',
     _evening,
+    titleEn: 'Evening Adhkar',
+    subtitleEn: 'From after Asr until Maghrib',
   ),
   AdhkarCategory(
     'after_prayer',
     'أذكار بعد الصلاة',
     'بعد السلام من الصلاة المفروضة',
     _afterPrayer,
+    titleEn: 'After-Prayer Adhkar',
+    subtitleEn: 'After finishing an obligatory prayer',
   ),
-  AdhkarCategory('sleep', 'أذكار النوم', 'قبل النوم', _sleep),
+  AdhkarCategory(
+    'after_fajr_maghrib',
+    'أذكار بعد الفجر والمغرب',
+    'أذكار خاصة بعد صلاتي الفجر والمغرب',
+    _afterFajrMaghrib,
+    titleEn: 'After Fajr & Maghrib',
+    subtitleEn: 'Special adhkar after the Fajr and Maghrib prayers',
+  ),
+  AdhkarCategory(
+    'sleep',
+    'أذكار النوم',
+    'قبل النوم',
+    _sleep,
+    titleEn: 'Bedtime Adhkar',
+    subtitleEn: 'Before going to sleep',
+  ),
 ];

@@ -15,7 +15,7 @@ class CalcMethodOption {
 
 const List<CalcMethodOption> kCalcMethods = [
   CalcMethodOption('mwl', 'رابطة العالم الإسلامي'),
-  CalcMethodOption('jafari', 'الجعفري (معهد ليفا - قم)'),
+  CalcMethodOption('jafari', 'معهد ليفا - قم'),
   CalcMethodOption('umm_al_qura', 'أم القرى (مكة المكرمة)'),
   CalcMethodOption('egyptian', 'الهيئة المصرية العامة للمساحة'),
   CalcMethodOption('karachi', 'جامعة العلوم الإسلامية - كراتشي'),
@@ -24,7 +24,34 @@ const List<CalcMethodOption> kCalcMethods = [
   CalcMethodOption('dubai', 'دبي'),
   CalcMethodOption('turkiye', 'تركيا (ديانت)'),
   CalcMethodOption('tehran', 'معهد الجيوفيزياء - طهران'),
+  CalcMethodOption('isna', 'أمريكا الشمالية (ISNA)'),
+  CalcMethodOption('moonsighting', 'لجنة رؤية الهلال (Moonsighting)'),
+  CalcMethodOption('singapore', 'سنغافورة وماليزيا وبروناي'),
+  CalcMethodOption('indonesia', 'إندونيسيا (كمنتريان أغاما)'),
+  CalcMethodOption('france', 'فرنسا (UOIF)'),
+  CalcMethodOption('russia', 'روسيا'),
+  CalcMethodOption('jordan', 'الأردن'),
+  CalcMethodOption('algeria', 'الجزائر'),
+  CalcMethodOption('morocco', 'المغرب'),
+  CalcMethodOption('tunisia', 'تونس'),
+  CalcMethodOption('gulf', 'منطقة الخليج'),
 ];
+
+/// طريقة الحساب المناسبة لكل دولة (تنختار تلقائياً لما يختار مكان جديد،
+/// ويقدر يغيّرها بعدين). الدول اللي مو موجودة هنا: رابطة العالم الإسلامي.
+const Map<String, String> kCountryMethods = {
+  'SA': 'umm_al_qura', 'YE': 'umm_al_qura',
+  'EG': 'egyptian', 'SD': 'egyptian', 'LY': 'egyptian', 'SY': 'egyptian',
+  'LB': 'egyptian', 'PS': 'egyptian', 'SO': 'egyptian',
+  'PK': 'karachi', 'IN': 'karachi', 'BD': 'karachi', 'AF': 'karachi',
+  'KW': 'kuwait', 'QA': 'qatar', 'AE': 'dubai', 'BH': 'gulf', 'OM': 'gulf',
+  'TR': 'turkiye', 'AZ': 'turkiye', 'IR': 'tehran',
+  'US': 'isna', 'CA': 'isna',
+  'GB': 'moonsighting', 'IE': 'moonsighting',
+  'MY': 'singapore', 'SG': 'singapore', 'BN': 'singapore',
+  'ID': 'indonesia', 'FR': 'france', 'RU': 'russia', 'JO': 'jordan',
+  'DZ': 'algeria', 'MA': 'morocco', 'TN': 'tunisia',
+};
 
 /// أسماء الأوقات المحفوظة بالتعديلات اليدوية
 const List<String> kPrayerKeys = [
@@ -46,6 +73,7 @@ class SettingsService extends ChangeNotifier {
   final SharedPreferences _prefs;
 
   int cityIndex = 0;
+  City? customPlace; // مكان من البحث أو من موقع الجهاز (null = مدينة عراقية من القائمة)
   String methodKey = 'mwl';
   bool hanafiAsr = false;
   Map<String, int> offsets = {for (final k in kPrayerKeys) k: 0};
@@ -58,7 +86,61 @@ class SettingsService extends ChangeNotifier {
   Map<String, int> tasbeeh = {};
   bool onboardingDone = false;
 
-  City get city => kCities[cityIndex.clamp(0, kCities.length - 1)];
+  // ---------- اللغة ----------
+  String language = 'ar';
+
+  // ---------- الاستماع ----------
+  int? reciterId; // القارئ المختار لتلاوة المصحف
+  int? moshafId;
+  String reciterName = '';
+
+  // ---------- المصحف ----------
+  int mushafColor = 0; // رقم لون صفحة المصحف من kMushafColors
+  bool nightMode = false;
+  bool keepScreenOn = true;
+  bool showTranslation = false;
+  String translationId = 'en.sahih';
+  String tafsirId = 'ar.muyassar';
+  List<QuranBookmark> bookmarks = [];
+
+  // ---------- الختمة ----------
+  DateTime? khatmaStart; // null = ماكو ختمة
+  int khatmaDays = 30;
+  int khatmaPage = 0; // أبعد صفحة وصلها بالختمة
+
+  // ---------- أصوات التنبيه ----------
+  /// صوت تنبيه كل صلاة: default / silent / tone_soft / tone_bell / tone_short / adhan_xxx
+  Map<String, String> prayerSounds = {};
+  bool loudAlerts = true; // التنبيه على صوت المنبّه (عالي حتى لو صوت الوسائط واطي)
+
+  // ---------- تنبيهات الأذكار ----------
+  bool morningAdhkarOn = true;
+  int morningAdhkarMinute = 7 * 60; // ٧ الصبح
+  bool eveningAdhkarOn = true;
+  int eveningAdhkarMinute = 17 * 60; // ٥ العصر
+  bool sleepAdhkarOn = false;
+  int sleepAdhkarMinute = 22 * 60; // ١٠ بالليل
+  String adhkarSound = 'tone_soft';
+
+  // ---------- تذكير الاستغفار والذكر ----------
+  bool dhikrReminderOn = false;
+  int dhikrEveryHours = 3;
+  String dhikrSound = 'tone_short';
+
+  // ---------- الصلوات المستحبة والتذكيرات الإضافية ----------
+  bool fajrWakeOn = false; // منبّه قبل الفجر
+  int fajrWakeMinutes = 30; // كم دقيقة قبل الفجر
+  bool tahajjudOn = false; // قيام الليل بالثلث الأخير
+  bool duhaOn = false; // صلاة الضحى
+  bool witrOn = false; // الوتر
+  int witrMinute = 22 * 60 + 30;
+  bool rawatibOn = false; // تذكير بالسنن الرواتب ويا تنبيه الأذان
+  bool afterFajrMaghribOn = true; // أذكار بعد صلاة الفجر والمغرب
+  bool dailyHadithOn = false; // حديث ونصيحة اليوم
+  int dailyHadithMinute = 9 * 60;
+
+  City get city =>
+      customPlace ?? kCities[cityIndex.clamp(0, kCities.length - 1)];
 
   String get methodName => kCalcMethods
       .firstWhere((m) => m.key == methodKey, orElse: () => kCalcMethods.first)
@@ -66,6 +148,11 @@ class SettingsService extends ChangeNotifier {
 
   void _load() {
     cityIndex = _prefs.getInt('cityIndex') ?? 0;
+    final cp = _prefs.getString('customPlace');
+    customPlace = cp == null
+        ? null
+        : City.fromJson(Map<String, dynamic>.from(jsonDecode(cp) as Map));
+    currentTimeZone = city.timeZone;
     methodKey = _prefs.getString('methodKey') ?? AppConfig.defaultCalcMethod;
     hanafiAsr = _prefs.getBool('hanafiAsr') ?? false;
     final off = _prefs.getString('offsets');
@@ -88,12 +175,327 @@ class SettingsService extends ChangeNotifier {
       ).map((k, v) => MapEntry(k, (v as num).toInt()));
     }
     onboardingDone = _prefs.getBool('onboardingDone') ?? false;
+
+    language = _prefs.getString('language') ?? 'ar';
+    reciterId = _prefs.getInt('reciterId');
+    moshafId = _prefs.getInt('moshafId');
+    reciterName = _prefs.getString('reciterName') ?? '';
+    mushafColor = _prefs.getInt('mushafColor') ?? 0;
+    nightMode = _prefs.getBool('nightMode') ?? false;
+    keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
+    showTranslation = _prefs.getBool('showTranslation') ?? false;
+    translationId = _prefs.getString('translationId') ?? 'en.sahih';
+    tafsirId = _prefs.getString('tafsirId') ?? 'ar.muyassar';
+    final b = _prefs.getString('bookmarks');
+    if (b != null) {
+      bookmarks = (jsonDecode(b) as List)
+          .map((e) => QuranBookmark.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    }
+    final ks = _prefs.getString('khatmaStart');
+    khatmaStart = ks == null ? null : DateTime.tryParse(ks);
+    khatmaDays = _prefs.getInt('khatmaDays') ?? 30;
+    khatmaPage = _prefs.getInt('khatmaPage') ?? 0;
+    final ps = _prefs.getString('prayerSounds');
+    if (ps != null) {
+      prayerSounds = Map<String, dynamic>.from(
+        jsonDecode(ps) as Map,
+      ).map((k, v) => MapEntry(k, v as String));
+    }
+    loudAlerts = _prefs.getBool('loudAlerts') ?? true;
+    morningAdhkarOn = _prefs.getBool('morningAdhkarOn') ?? true;
+    morningAdhkarMinute = _prefs.getInt('morningAdhkarMinute') ?? 7 * 60;
+    eveningAdhkarOn = _prefs.getBool('eveningAdhkarOn') ?? true;
+    eveningAdhkarMinute = _prefs.getInt('eveningAdhkarMinute') ?? 17 * 60;
+    sleepAdhkarOn = _prefs.getBool('sleepAdhkarOn') ?? false;
+    sleepAdhkarMinute = _prefs.getInt('sleepAdhkarMinute') ?? 22 * 60;
+    adhkarSound = _prefs.getString('adhkarSound') ?? 'tone_soft';
+    dhikrReminderOn = _prefs.getBool('dhikrReminderOn') ?? false;
+    dhikrEveryHours = _prefs.getInt('dhikrEveryHours') ?? 3;
+    dhikrSound = _prefs.getString('dhikrSound') ?? 'tone_short';
+    fajrWakeOn = _prefs.getBool('fajrWakeOn') ?? false;
+    fajrWakeMinutes = _prefs.getInt('fajrWakeMinutes') ?? 30;
+    tahajjudOn = _prefs.getBool('tahajjudOn') ?? false;
+    duhaOn = _prefs.getBool('duhaOn') ?? false;
+    witrOn = _prefs.getBool('witrOn') ?? false;
+    witrMinute = _prefs.getInt('witrMinute') ?? 22 * 60 + 30;
+    rawatibOn = _prefs.getBool('rawatibOn') ?? false;
+    afterFajrMaghribOn = _prefs.getBool('afterFajrMaghribOn') ?? true;
+    dailyHadithOn = _prefs.getBool('dailyHadithOn') ?? false;
+    dailyHadithMinute = _prefs.getInt('dailyHadithMinute') ?? 9 * 60;
   }
+
+  // ---------- الصلوات المستحبة ----------
+  Future<void> setExtras({
+    bool? fajrWake,
+    int? fajrWakeMin,
+    bool? tahajjud,
+    bool? duha,
+    bool? witr,
+    int? witrAt,
+    bool? rawatib,
+    bool? afterFajrMaghrib,
+    bool? dailyHadith,
+    int? dailyHadithAt,
+  }) async {
+    if (fajrWake != null) fajrWakeOn = fajrWake;
+    if (fajrWakeMin != null) fajrWakeMinutes = fajrWakeMin;
+    if (tahajjud != null) tahajjudOn = tahajjud;
+    if (duha != null) duhaOn = duha;
+    if (witr != null) witrOn = witr;
+    if (witrAt != null) witrMinute = witrAt;
+    if (rawatib != null) rawatibOn = rawatib;
+    if (afterFajrMaghrib != null) afterFajrMaghribOn = afterFajrMaghrib;
+    if (dailyHadith != null) dailyHadithOn = dailyHadith;
+    if (dailyHadithAt != null) dailyHadithMinute = dailyHadithAt;
+    await _prefs.setBool('fajrWakeOn', fajrWakeOn);
+    await _prefs.setInt('fajrWakeMinutes', fajrWakeMinutes);
+    await _prefs.setBool('tahajjudOn', tahajjudOn);
+    await _prefs.setBool('duhaOn', duhaOn);
+    await _prefs.setBool('witrOn', witrOn);
+    await _prefs.setInt('witrMinute', witrMinute);
+    await _prefs.setBool('rawatibOn', rawatibOn);
+    await _prefs.setBool('afterFajrMaghribOn', afterFajrMaghribOn);
+    await _prefs.setBool('dailyHadithOn', dailyHadithOn);
+    await _prefs.setInt('dailyHadithMinute', dailyHadithMinute);
+    notifyListeners();
+  }
+
+  // ---------- اللغة ----------
+  Future<void> setLanguage(String code) async {
+    language = code;
+    await _prefs.setString('language', code);
+    notifyListeners();
+  }
+
+  // ---------- الاستماع ----------
+  Future<void> setReciter(int id, int moshaf, String name) async {
+    reciterId = id;
+    moshafId = moshaf;
+    reciterName = name;
+    await _prefs.setInt('reciterId', id);
+    await _prefs.setInt('moshafId', moshaf);
+    await _prefs.setString('reciterName', name);
+    notifyListeners();
+  }
+
+  // ---------- المصحف ----------
+  Future<void> setMushafColor(int i) async {
+    mushafColor = i;
+    await _prefs.setInt('mushafColor', i);
+    notifyListeners();
+  }
+
+  Future<void> setNightMode(bool v) async {
+    nightMode = v;
+    await _prefs.setBool('nightMode', v);
+    notifyListeners();
+  }
+
+  Future<void> setKeepScreenOn(bool v) async {
+    keepScreenOn = v;
+    await _prefs.setBool('keepScreenOn', v);
+    notifyListeners();
+  }
+
+  Future<void> setShowTranslation(bool v) async {
+    showTranslation = v;
+    await _prefs.setBool('showTranslation', v);
+    notifyListeners();
+  }
+
+  Future<void> setTranslationId(String id) async {
+    translationId = id;
+    await _prefs.setString('translationId', id);
+    notifyListeners();
+  }
+
+  Future<void> setTafsirId(String id) async {
+    tafsirId = id;
+    await _prefs.setString('tafsirId', id);
+    notifyListeners();
+  }
+
+  // ---------- العلامات ----------
+  bool isBookmarked(int page) => bookmarks.any((b) => b.page == page);
+
+  Future<void> _saveBookmarks() async {
+    await _prefs.setString(
+      'bookmarks',
+      jsonEncode(bookmarks.map((b) => b.toJson()).toList()),
+    );
+    notifyListeners();
+  }
+
+  Future<void> addBookmark(QuranBookmark b) async {
+    bookmarks.removeWhere((x) => x.page == b.page);
+    bookmarks.insert(0, b);
+    await _saveBookmarks();
+  }
+
+  Future<void> removeBookmark(int page) async {
+    bookmarks.removeWhere((x) => x.page == page);
+    await _saveBookmarks();
+  }
+
+  Future<void> clearBookmarks() async {
+    bookmarks = [];
+    await _saveBookmarks();
+  }
+
+  // ---------- الختمة ----------
+  bool get hasKhatma => khatmaStart != null;
+
+  Future<void> startKhatma(int days) async {
+    khatmaStart = DateTime.now();
+    khatmaDays = days;
+    khatmaPage = 0;
+    await _prefs.setString('khatmaStart', khatmaStart!.toIso8601String());
+    await _prefs.setInt('khatmaDays', days);
+    await _prefs.setInt('khatmaPage', 0);
+    notifyListeners();
+  }
+
+  /// نسجّل الصفحة إذا هي أبعد من اللي وصلها (القراءة بالترتيب)
+  Future<void> recordKhatmaPage(int page) async {
+    if (!hasKhatma || page <= khatmaPage) return;
+    // ما نحسب القفزات الكبيرة (مثلاً فتح سورة بعيدة) كقراءة
+    if (page - khatmaPage > 3 && khatmaPage != 0) return;
+    if (khatmaPage == 0 && page > 3) return;
+    khatmaPage = page;
+    await _prefs.setInt('khatmaPage', page);
+  }
+
+  Future<void> setKhatmaPage(int page) async {
+    khatmaPage = page.clamp(0, 604);
+    await _prefs.setInt('khatmaPage', khatmaPage);
+    notifyListeners();
+  }
+
+  Future<void> resetKhatma() async {
+    khatmaStart = null;
+    khatmaPage = 0;
+    await _prefs.remove('khatmaStart');
+    await _prefs.setInt('khatmaPage', 0);
+    notifyListeners();
+  }
+
+  // ---------- أصوات التنبيه ----------
+  String prayerSound(String prayerKey) => prayerSounds[prayerKey] ?? 'default';
+
+  Future<void> setPrayerSound(String prayerKey, String sound) async {
+    prayerSounds[prayerKey] = sound;
+    await _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
+    notifyListeners();
+  }
+
+  Future<void> setAllPrayerSounds(String sound) async {
+    for (final k in kPrayerKeys) {
+      prayerSounds[k] = sound;
+    }
+    await _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
+    notifyListeners();
+  }
+
+  Future<void> setLoudAlerts(bool v) async {
+    loudAlerts = v;
+    await _prefs.setBool('loudAlerts', v);
+    notifyListeners();
+  }
+
+  // ---------- تنبيهات الأذكار ----------
+  Future<void> setAdhkarReminder(String which, {bool? on, int? minute}) async {
+    switch (which) {
+      case 'morning':
+        if (on != null) morningAdhkarOn = on;
+        if (minute != null) morningAdhkarMinute = minute;
+        await _prefs.setBool('morningAdhkarOn', morningAdhkarOn);
+        await _prefs.setInt('morningAdhkarMinute', morningAdhkarMinute);
+      case 'evening':
+        if (on != null) eveningAdhkarOn = on;
+        if (minute != null) eveningAdhkarMinute = minute;
+        await _prefs.setBool('eveningAdhkarOn', eveningAdhkarOn);
+        await _prefs.setInt('eveningAdhkarMinute', eveningAdhkarMinute);
+      case 'sleep':
+        if (on != null) sleepAdhkarOn = on;
+        if (minute != null) sleepAdhkarMinute = minute;
+        await _prefs.setBool('sleepAdhkarOn', sleepAdhkarOn);
+        await _prefs.setInt('sleepAdhkarMinute', sleepAdhkarMinute);
+    }
+    notifyListeners();
+  }
+
+  Future<void> setAdhkarSound(String sound) async {
+    adhkarSound = sound;
+    await _prefs.setString('adhkarSound', sound);
+    notifyListeners();
+  }
+
+  Future<void> setDhikrReminder({bool? on, int? everyHours, String? sound}) async {
+    if (on != null) dhikrReminderOn = on;
+    if (everyHours != null) dhikrEveryHours = everyHours;
+    if (sound != null) dhikrSound = sound;
+    await _prefs.setBool('dhikrReminderOn', dhikrReminderOn);
+    await _prefs.setInt('dhikrEveryHours', dhikrEveryHours);
+    await _prefs.setString('dhikrSound', dhikrSound);
+    notifyListeners();
+  }
+
+  /// مفتاح يتغيّر إذا تغيّر أي شي يأثر على التنبيهات
+  String get notificationKey => [
+        cityIndex,
+        methodKey,
+        hanafiAsr,
+        offsets.toString(),
+        notifyBefore,
+        notifyAtAdhan,
+        minutesBefore,
+        prayerSounds.toString(),
+        loudAlerts,
+        morningAdhkarOn,
+        morningAdhkarMinute,
+        eveningAdhkarOn,
+        eveningAdhkarMinute,
+        sleepAdhkarOn,
+        sleepAdhkarMinute,
+        adhkarSound,
+        dhikrReminderOn,
+        dhikrEveryHours,
+        dhikrSound,
+        language,
+        customPlace?.toJson().toString(),
+        fajrWakeOn,
+        fajrWakeMinutes,
+        tahajjudOn,
+        duhaOn,
+        witrOn,
+        witrMinute,
+        rawatibOn,
+        afterFajrMaghribOn,
+        dailyHadithOn,
+        dailyHadithMinute,
+      ].join('|');
 
   // ---------- مواقيت الصلاة ----------
   Future<void> setCity(int i) async {
     cityIndex = i;
+    customPlace = null;
+    currentTimeZone = city.timeZone;
     await _prefs.setInt('cityIndex', i);
+    await _prefs.remove('customPlace');
+    notifyListeners();
+  }
+
+  /// مكان من أي دولة بالعالم. إذا الدولة إلها طريقة حساب معروفة نختارها تلقائياً.
+  Future<void> setCustomPlace(City place, {bool autoMethod = true}) async {
+    customPlace = place;
+    currentTimeZone = place.timeZone;
+    await _prefs.setString('customPlace', jsonEncode(place.toJson()));
+    final m = kCountryMethods[place.country.toUpperCase()];
+    if (autoMethod && place.country.toUpperCase() != 'IQ') {
+      methodKey = m ?? 'mwl';
+      await _prefs.setString('methodKey', methodKey);
+    }
     notifyListeners();
   }
 
@@ -203,6 +605,29 @@ class SettingsService extends ChangeNotifier {
     onboardingDone = true;
     await _prefs.setBool('onboardingDone', true);
   }
+}
+
+/// علامة مرجعية بالمصحف
+class QuranBookmark {
+  final int page;
+  final int surah;
+  final int ayah;
+  final DateTime date;
+  const QuranBookmark(this.page, this.surah, this.ayah, this.date);
+
+  Map<String, dynamic> toJson() => {
+        'page': page,
+        'surah': surah,
+        'ayah': ayah,
+        'date': date.toIso8601String(),
+      };
+
+  factory QuranBookmark.fromJson(Map<String, dynamic> m) => QuranBookmark(
+        (m['page'] as num).toInt(),
+        (m['surah'] as num).toInt(),
+        (m['ayah'] as num).toInt(),
+        DateTime.tryParse(m['date'] as String? ?? '') ?? DateTime.now(),
+      );
 }
 
 /// يوصل الإعدادات لكل الشاشات

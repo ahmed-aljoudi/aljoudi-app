@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../config/app_config.dart';
+import '../l10n/strings.dart';
 import '../services/app_info.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
@@ -10,20 +11,11 @@ import '../widgets/common.dart';
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
-  static const String privacyText =
-      'تطبيق الجودي ما يجمع أي معلومات شخصية، وما يحتاج حساب أو تسجيل دخول.\n\n'
-      '• ما يستخدم الإنترنت لأي شي: القرآن والأذكار والمواقيت كلها محفوظة داخل التطبيق.\n'
-      '• ما يطلب إذن الموقع (GPS)، والمدينة تختارها انت بنفسك.\n'
-      '• البوصلة تُستخدم بس لعرض اتجاه القبلة وما تنحفظ.\n'
-      '• إعداداتك (المدينة، عدادات المسبحة، آخر صفحة) تنحفظ على جهازك فقط.\n'
-      '• ماكو إعلانات، وماكو أي جهة ثانية تستلم بياناتك.\n'
-      '• التنبيهات تنجدول على جهازك نفسه.\n\n'
-      'إذا مسحت التطبيق، تنمسح كل بياناته من جهازك.';
-
   @override
   Widget build(BuildContext context) {
+    final appName = context.isAr ? AppConfig.appNameAr : AppConfig.appNameEn;
     return Scaffold(
-      appBar: AppBar(title: const Text('عن التطبيق')),
+      appBar: AppBar(title: Text(context.tr('about_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),
         children: [
@@ -38,45 +30,47 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          const Text(
-            AppConfig.appNameAr,
+          Text(
+            appName,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontFamily: AppTheme.duaFont,
               fontSize: 38,
               fontWeight: FontWeight.w700,
-              color: AppColors.green,
+              color: AppColors.primary,
             ),
           ),
           Text(
-            'الإصدار ${AppInfo.version}',
+            context.tr('about_version', {'v': AppInfo.version}),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 16, color: AppColors.textSoft),
           ),
           const SizedBox(height: 12),
           Card(
-            color: AppColors.goldLight,
+            color: AppColors.accentSoft,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                AppConfig.dedication,
+                context.isAr
+                    ? AppConfig.dedication
+                    : context.tr('about_dedication'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: AppTheme.duaFont,
                   fontSize: 21,
                   height: 1.7,
-                  color: AppColors.green,
+                  color: AppColors.primary,
                 ),
               ),
             ),
           ),
-          const SectionTitle('سياسة الخصوصية', icon: Icons.privacy_tip),
-          const Card(
+          SectionTitle(context.tr('about_privacy'), icon: Icons.privacy_tip),
+          Card(
             child: Padding(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               child: Text(
-                privacyText,
-                style: TextStyle(fontSize: 17, height: 1.7),
+                context.tr('about_privacy_text'),
+                style: const TextStyle(fontSize: 17, height: 1.7),
               ),
             ),
           ),
@@ -87,19 +81,16 @@ class AboutScreen extends StatelessWidget {
                 onPressed: () =>
                     ShareService.openUrl(AppConfig.privacyPolicyUrl),
                 icon: const Icon(Icons.open_in_new),
-                label: const Text('سياسة الخصوصية الكاملة'),
+                label: Text(context.tr('about_privacy_full')),
               ),
             ),
-          const SectionTitle('المصادر', icon: Icons.menu_book),
-          const Card(
+          SectionTitle(context.tr('about_sources'), icon: Icons.menu_book),
+          Card(
             child: Padding(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               child: Text(
-                '• نص القرآن الكريم: مشروع تنزيل (Tanzil.net)، برخصة Creative Commons Attribution 3.0، منقول حرفياً بدون تعديل.\n'
-                '• الأذكار: من كتاب حصن المسلم وكتب السنة المذكورة تحت كل ذكر.\n'
-                '• حساب المواقيت والقبلة: مكتبة Adhan المفتوحة المصدر (رخصة MIT).\n'
-                '• الخطوط: أميري (Amiri) وتجوال (Tajawal) برخصة SIL Open Font License.',
-                style: TextStyle(fontSize: 16, height: 1.7),
+                context.tr('about_sources_text'),
+                style: const TextStyle(fontSize: 16, height: 1.7),
               ),
             ),
           ),
@@ -109,11 +100,11 @@ class AboutScreen extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: () => showLicensePage(
                 context: context,
-                applicationName: AppConfig.appNameAr,
+                applicationName: appName,
                 applicationVersion: AppInfo.version,
               ),
               icon: const Icon(Icons.description),
-              label: const Text('تراخيص المكتبات المستخدمة'),
+              label: Text(context.tr('about_licenses')),
             ),
           ),
         ],

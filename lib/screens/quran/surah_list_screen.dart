@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/strings.dart';
 import '../../services/quran_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
-import '../../utils/arabic.dart';
 import '../../widgets/common.dart';
+import 'bookmarks_screen.dart';
+import 'khatma_screen.dart';
 import 'quran_reader_screen.dart';
 
 /// فهرس السور مع البحث، وزر "أكمل القراءة"
@@ -36,32 +38,32 @@ class _SurahListScreenState extends State<SurahListScreen> {
     final page = await showDialog<int>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('اذهب إلى صفحة'),
+        title: Text(context.tr('go_to_page')),
         content: TextField(
           controller: c,
           autofocus: true,
           keyboardType: TextInputType.number,
           style: const TextStyle(fontSize: 22),
-          decoration: const InputDecoration(hintText: 'رقم الصفحة (١ - ٦٠٤)'),
+          decoration: InputDecoration(hintText: context.tr('page_number_hint')),
         ),
         actions: [
           OutlinedButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('إلغاء'),
+            child: Text(context.tr('cancel')),
           ),
           FilledButton(
             onPressed: () {
               final v = int.tryParse(_toLatin(c.text.trim()));
               Navigator.pop(ctx, v);
             },
-            child: const Text('اذهب'),
+            child: Text(context.tr('go')),
           ),
         ],
       ),
     );
     if (page == null) return;
     if (page < 1 || page > QuranService.totalPages) {
-      if (mounted) showSnack(context, 'رقم الصفحة لازم يكون بين ١ و ٦٠٤');
+      if (mounted) showSnack(context, context.tr('page_number_error'));
       return;
     }
     _open(page);
@@ -75,16 +77,33 @@ class _SurahListScreenState extends State<SurahListScreen> {
     }).join();
   }
 
+  String _surahLabel(BuildContext context, int n) =>
+      context.surahName(n, QuranService.surah(n).name);
+
+  /// بحث بالاسم العربي أو الرقم، وبالاسم الإنكليزي إذا الواجهة إنكليزية
+  List<Surah> _search(BuildContext context) {
+    final found = QuranService.search(_query);
+    final q = _query.trim().toLowerCase().replaceAll(RegExp(r"[-' ]"), '');
+    if (q.isEmpty || context.isAr) return found;
+    final extra = [
+      for (var i = 0; i < kSurahNamesEn.length; i++)
+        if (kSurahNamesEn[i].toLowerCase().replaceAll(RegExp(r"[-' ]"), '').contains(q))
+          QuranService.surah(i + 1),
+    ];
+    return {...found, ...extra}.toList()
+      ..sort((a, b) => a.number.compareTo(b.number));
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final results = QuranService.search(_query);
+    final results = _search(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('القرآن الكريم'),
+        title: Text(context.tr('quran_title')),
         actions: [
           IconButton(
-            tooltip: 'اذهب إلى صفحة',
+            tooltip: context.tr('go_to_page'),
             icon: const Icon(Icons.find_in_page),
             onPressed: _goToPage,
           ),
@@ -99,10 +118,10 @@ class _SurahListScreenState extends State<SurahListScreen> {
               onChanged: (v) => setState(() => _query = v),
               style: const TextStyle(fontSize: 20),
               decoration: InputDecoration(
-                hintText: 'ابحث باسم السورة أو رقمها',
+                hintText: context.tr('search_surah'),
                 prefixIcon: const Icon(
                   Icons.search,
-                  color: AppColors.green,
+                  color: AppColors.primary,
                   size: 28,
                 ),
                 suffixIcon: _query.isEmpty
@@ -118,12 +137,12 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 fillColor: AppColors.white,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: AppColors.gold),
+                  borderSide: const BorderSide(color: AppColors.accent),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: const BorderSide(
-                    color: AppColors.goldLight,
+                    color: AppColors.accentSoft,
                     width: 1.5,
                   ),
                 ),
@@ -132,7 +151,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
           ),
           if (s.lastQuranPage > 0 && _query.isEmpty)
             Card(
-              color: AppColors.green,
+              color: AppColors.primary,
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -140,37 +159,72 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 ),
                 leading: const Icon(
                   Icons.bookmark,
-                  color: AppColors.gold,
+                  color: AppColors.accent,
                   size: 34,
                 ),
-                title: const Text(
-                  'أكمل القراءة',
-                  style: TextStyle(
+                title: Text(
+                  context.tr('continue_reading'),
+                  style: const TextStyle(
                     color: AppColors.white,
                     fontSize: 21,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 subtitle: Text(
-                  'الصفحة ${Arabic.digits(s.lastQuranPage)} — سورة ${QuranService.surah(QuranService.page(s.lastQuranPage).first.surah).name}',
+                  '${context.tr('page_n', {'n': context.num(s.lastQuranPage)})} • ${_surahLabel(context, QuranService.page(s.lastQuranPage).first.surah)}',
                   style: const TextStyle(
-                    color: AppColors.goldLight,
+                    color: AppColors.accentSoft,
                     fontSize: 17,
                   ),
                 ),
-                trailing: const Icon(
-                  Icons.arrow_back_ios_new,
-                  color: AppColors.gold,
-                ),
+                trailing: const GoChevron(color: AppColors.accent),
                 onTap: () => _open(s.lastQuranPage),
+              ),
+            ),
+          if (_query.isEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => BookmarksScreen(onOpen: _open),
+                        ),
+                      ),
+                      icon: const Icon(Icons.bookmarks_outlined),
+                      label: Text(
+                        context.tr('bookmarks_n', {
+                          'n': context.num(s.bookmarks.length),
+                        }),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => KhatmaScreen(onOpen: _open),
+                        ),
+                      ),
+                      icon: const Icon(Icons.flag_outlined),
+                      label: Text(context.tr('khatma')),
+                    ),
+                  ),
+                ],
               ),
             ),
           Expanded(
             child: results.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text(
-                      'ما لگينا سورة بهذا الاسم',
-                      style: TextStyle(fontSize: 19, color: AppColors.textSoft),
+                      context.tr('no_surah_found'),
+                      style: const TextStyle(
+                        fontSize: 19,
+                        color: AppColors.textSoft,
+                      ),
                     ),
                   )
                 : ListView.separated(
@@ -188,15 +242,21 @@ class _SurahListScreenState extends State<SurahListScreen> {
                         ),
                         leading: _NumberBadge(surah.number),
                         title: Text(
-                          'سورة ${surah.name}',
+                          _surahLabel(context, surah.number),
                           style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.green,
+                            color: AppColors.primary,
                           ),
                         ),
                         subtitle: Text(
-                          '${surah.place} • ${Arabic.digits(surah.ayahCount)} آية • صفحة ${Arabic.digits(page)}',
+                          context.tr('surah_info', {
+                            'place': context.tr(
+                              surah.place == 'مكية' ? 'meccan' : 'medinan',
+                            ),
+                            'n': context.num(surah.ayahCount),
+                            'page': context.num(page),
+                          }),
                           style: const TextStyle(
                             fontSize: 16,
                             color: AppColors.textSoft,
@@ -224,15 +284,15 @@ class _NumberBadge extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.greenLight,
-        border: Border.all(color: AppColors.gold, width: 1.5),
+        color: AppColors.primarySoft,
+        border: Border.all(color: AppColors.accent, width: 1.5),
       ),
       child: Text(
-        Arabic.digits(n),
+        context.num(n),
         style: const TextStyle(
           fontSize: 17,
           fontWeight: FontWeight.w700,
-          color: AppColors.green,
+          color: AppColors.primary,
         ),
       ),
     );

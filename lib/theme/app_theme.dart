@@ -1,18 +1,31 @@
 import 'package:material_ui/material_ui.dart';
 
-/// ألوان الجودي: أخضر غامق، ذهبي، أبيض
+/// ألوان الجودي: دافية ومريحة، برتقالي يميل للأصفر ولمسة وردي هادي.
+/// إذا تريد تغيّر لون التطبيق كله، غيّر الألوان هنا بس.
 class AppColors {
   AppColors._();
-  static const Color green = Color(0xFF0B3D2E);
-  static const Color greenMid = Color(0xFF145A41);
-  static const Color greenLight = Color(0xFFE3EFE8);
-  static const Color gold = Color(0xFFC9A227);
-  static const Color goldLight = Color(0xFFF3E6B8);
-  static const Color cream = Color(0xFFFBF8EF);
+  // اللون الأساسي: برتقالي دافي غامق (للأشرطة والأزرار، والكتابة البيضاء تبين عليه)
+  static const Color primary = Color(0xFFB4501A);
+  static const Color primaryMid = Color(0xFFE07B39);
+  static const Color primarySoft = Color(0xFFFDE8D7);
+  // اللون المساعد: أصفر عسلي
+  static const Color accent = Color(0xFFF2B33D);
+  static const Color accentSoft = Color(0xFFFCEBC4);
+  // وردي هادي
+  static const Color pink = Color(0xFFEE9FB2);
+  static const Color pinkSoft = Color(0xFFFCE6EC);
+  static const Color cream = Color(0xFFFFF8F1);
   static const Color white = Color(0xFFFFFFFF);
-  static const Color text = Color(0xFF1B2A24);
-  static const Color textSoft = Color(0xFF4A5A52);
+  static const Color text = Color(0xFF3A2418);
+  static const Color textSoft = Color(0xFF6E5446);
   static const Color danger = Color(0xFFB3261E);
+
+  /// تدرّج الألوان للعناوين: برتقالي ← أصفر ← وردي
+  static const LinearGradient warmGradient = LinearGradient(
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
+    colors: [Color(0xFFD9692B), Color(0xFFF2A93B), Color(0xFFEE9FB2)],
+  );
 }
 
 class AppTheme {
@@ -24,11 +37,11 @@ class AppTheme {
 
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.green,
-      primary: AppColors.green,
+      seedColor: AppColors.primary,
+      primary: AppColors.primary,
       onPrimary: AppColors.white,
-      secondary: AppColors.gold,
-      onSecondary: AppColors.green,
+      secondary: AppColors.accent,
+      onSecondary: AppColors.primary,
       surface: AppColors.white,
       onSurface: AppColors.text,
       error: AppColors.danger,
@@ -60,7 +73,7 @@ class AppTheme {
         fontFamily: uiFont,
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.green,
+        backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
         centerTitle: true,
         elevation: 0,
@@ -70,8 +83,8 @@ class AppTheme {
           fontWeight: FontWeight.w700,
           color: AppColors.white,
         ),
-        iconTheme: IconThemeData(color: AppColors.gold, size: 28),
-        actionsIconTheme: IconThemeData(color: AppColors.gold, size: 28),
+        iconTheme: IconThemeData(color: AppColors.accent, size: 28),
+        actionsIconTheme: IconThemeData(color: AppColors.accent, size: 28),
       ),
       cardTheme: CardThemeData(
         color: AppColors.white,
@@ -79,18 +92,18 @@ class AppTheme {
         margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: AppColors.goldLight, width: 1),
+          side: const BorderSide(color: AppColors.accentSoft, width: 1),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.green,
-        indicatorColor: AppColors.gold,
+        backgroundColor: AppColors.primary,
+        indicatorColor: AppColors.accent,
         height: 76,
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return IconThemeData(
             size: 30,
-            color: selected ? AppColors.green : AppColors.white,
+            color: selected ? AppColors.primary : AppColors.white,
           );
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -99,13 +112,13 @@ class AppTheme {
             fontFamily: uiFont,
             fontSize: 15,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? AppColors.gold : AppColors.white,
+            color: selected ? AppColors.accent : AppColors.white,
           );
         }),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.green,
+          backgroundColor: AppColors.primary,
           foregroundColor: AppColors.white,
           minimumSize: const Size(64, 56),
           textStyle: const TextStyle(
@@ -120,9 +133,9 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.green,
+          foregroundColor: AppColors.primary,
           minimumSize: const Size(64, 52),
-          side: const BorderSide(color: AppColors.gold, width: 1.5),
+          side: const BorderSide(color: AppColors.accent, width: 1.5),
           textStyle: const TextStyle(
             fontFamily: uiFont,
             fontSize: 18,
@@ -135,15 +148,15 @@ class AppTheme {
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? AppColors.gold : null,
+          (s) => s.contains(WidgetState.selected) ? AppColors.accent : null,
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? AppColors.green : null,
+          (s) => s.contains(WidgetState.selected) ? AppColors.primary : null,
         ),
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.goldLight),
+      dividerTheme: const DividerThemeData(color: AppColors.accentSoft),
       snackBarTheme: const SnackBarThemeData(
-        backgroundColor: AppColors.green,
+        backgroundColor: AppColors.primary,
         contentTextStyle: TextStyle(
           fontFamily: uiFont,
           fontSize: 18,
@@ -158,7 +171,7 @@ class AppTheme {
           fontFamily: uiFont,
           fontSize: 23,
           fontWeight: FontWeight.w700,
-          color: AppColors.green,
+          color: AppColors.primary,
         ),
         contentTextStyle: const TextStyle(
           fontFamily: uiFont,
@@ -170,3 +183,73 @@ class AppTheme {
     );
   }
 }
+
+/// ألوان صفحة المصحف اللي يختار منها المستخدم
+class MushafPalette {
+  final String nameKey; // مفتاح الاسم بملف النصوص
+  final Color background; // خلفية الشاشة
+  final Color page; // لون الورقة
+  final Color text; // لون الآيات
+  final Color frame; // إطار الصفحة وأرقام الآيات
+  final Color banner; // شريط اسم السورة
+  final Color bannerText;
+  const MushafPalette(
+    this.nameKey, {
+    required this.background,
+    required this.page,
+    required this.text,
+    required this.frame,
+    required this.banner,
+    required this.bannerText,
+  });
+}
+
+const List<MushafPalette> kMushafColors = [
+  MushafPalette(
+    'mushaf_color_white',
+    background: Color(0xFFFFFDF6),
+    page: Color(0xFFFFFFFF),
+    text: Color(0xFF3A2418),
+    frame: Color(0xFFF2B33D),
+    banner: Color(0xFFB4501A),
+    bannerText: Color(0xFFFCEBC4),
+  ),
+  MushafPalette(
+    'mushaf_color_cream',
+    background: Color(0xFFF7EBD6),
+    page: Color(0xFFFFF4DF),
+    text: Color(0xFF3A2418),
+    frame: Color(0xFFD9692B),
+    banner: Color(0xFF8C4A1E),
+    bannerText: Color(0xFFFCEBC4),
+  ),
+  MushafPalette(
+    'mushaf_color_pink',
+    background: Color(0xFFFCE6EC),
+    page: Color(0xFFFFF5F7),
+    text: Color(0xFF3A2418),
+    frame: Color(0xFFEE9FB2),
+    banner: Color(0xFFB4501A),
+    bannerText: Color(0xFFFFF5F7),
+  ),
+  MushafPalette(
+    'mushaf_color_green',
+    background: Color(0xFFE8F1E6),
+    page: Color(0xFFF6FBF4),
+    text: Color(0xFF22311F),
+    frame: Color(0xFFC9A24A),
+    banner: Color(0xFF3F6B3A),
+    bannerText: Color(0xFFF3E3B4),
+  ),
+];
+
+/// الوضع الليلي للمصحف: خلفية غامقة وخط فاتح يريّح العين
+const MushafPalette kMushafNight = MushafPalette(
+  'night_mode',
+  background: Color(0xFF14100D),
+  page: Color(0xFF1F1915),
+  text: Color(0xFFEDE3D6),
+  frame: Color(0xFF8A6A3A),
+  banner: Color(0xFF3A2A1E),
+  bannerText: Color(0xFFF2B33D),
+);

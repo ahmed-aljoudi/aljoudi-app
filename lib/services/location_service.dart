@@ -1,0 +1,164 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
+
+import '../models/city.dart';
+
+/// نتيجة طلب الموقع
+enum LocateError { serviceOff, denied, failed }
+
+class LocateResult {
+  final City? place;
+  final LocateError? error;
+  const LocateResult.ok(City this.place) : error = null;
+  const LocateResult.fail(LocateError this.error) : place = null;
+}
+
+/// إيجاد المكان بأي دولة بالعالم:
+///  - بموقع الجهاز (GPS): يطلب الإذن بس لما المستخدم يضغط الزر، والموقع
+///    يبقى على الجهاز ويستخدم بس لحساب المواقيت والقبلة.
+///  - بالبحث عن اسم المدينة: من Open-Meteo (مجاني، بيانات GeoNames).
+class LocationService {
+  LocationService._();
+
+  static const _geocodeApi = 'https://geocoding-api.open-meteo.com/v1/search';
+
+  static Future<LocateResult> fromDevice({
+    required String nameAr,
+    required String nameEn,
+  }) async {
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        return const LocateResult.fail(LocateError.serviceOff);
+      }
+      var perm = await Geolocator.checkPermission();
+      if (perm == LocationPermission.denied) {
+        perm = await Geolocator.requestPermission();
+      }
+      if (perm == LocationPermission.denied ||
+          perm == LocationPermission.deniedForever) {
+        return const LocateResult.fail(LocateError.denied);
+      }
+      final pos = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.low,
+          timeLimit: Duration(seconds: 30),
+        ),
+      );
+      String zone = kTimeZone;
+      try {
+        zone = (await FlutterTimezone.getLocalTimezone()).identifier;
+      } catch (_) {}
+      return LocateResult.ok(
+        City(
+          nameAr,
+          double.parse(pos.latitude.toStringAsFixed(4)),
+          double.parse(pos.longitude.toStringAsFixed(4)),
+          nameEn,
+          timeZone: zone,
+          country: _countryFromZone(zone),
+        ),
+      );
+    } catch (e) {
+      debugPrint('locate: $e');
+      return const LocateResult.fail(LocateError.failed);
+    }
+  }
+
+  /// يفتح إعدادات الموقع أو إعدادات التطبيق بالجهاز
+  static Future<void> openSettings(LocateError e) async {
+    if (e == LocateError.serviceOff) {
+      await Geolocator.openLocationSettings();
+    } else {
+      await Geolocator.openAppSettings();
+    }
+  }
+
+  /// بحث عن مدينة بالاسم (أي لغة). يرجع قائمة فاضية إذا ماكو نت.
+  static Future<List<City>> search(String query, String lang) async {
+    final q = query.trim();
+    if (q.length < 2) return const [];
+    final uri = Uri.parse(_geocodeApi).replace(
+      queryParameters: {
+        'name': q,
+        'count': '15',
+        'language': lang,
+        'format': 'json',
+      },
+    );
+    final res = await http.get(uri).timeout(const Duration(seconds: 15));
+    if (res.statusCode != 200) throw HttpException('${res.statusCode}');
+    return parseSearch(utf8.decode(res.bodyBytes));
+  }
+
+  @visibleForTesting
+  static List<City> parseSearch(String body) {
+    final data = jsonDecode(body) as Map<String, dynamic>;
+    final out = <City>[];
+    for (final r in (data['results'] as List? ?? const [])) {
+      final m = Map<String, dynamic>.from(r as Map);
+      if (m['latitude'] == null || m['timezone'] == null) continue;
+      final parts = [
+        '${m['name']}',
+        if (m['admin1'] != null && m['admin1'] != m['name']) '${m['admin1']}',
+        if (m['country'] != null) '${m['country']}',
+      ];
+      final label = parts.join('، ');
+      out.add(
+        City(
+          label,
+          (m['latitude'] as num).toDouble(),
+          (m['longitude'] as num).toDouble(),
+          parts.join(', '),
+          timeZone: '${m['timezone']}',
+          country: '${m['country_code'] ?? ''}'.toUpperCase(),
+        ),
+      );
+    }
+    return out;
+  }
+
+  /// تخمين رمز الدولة من المنطقة الزمنية (للمدن الكبيرة المعروفة)،
+  /// حتى نختار طريقة الحساب المناسبة. إذا ما عرفناها نرجع فاضي.
+  static String _countryFromZone(String zone) => const {
+        'Asia/Baghdad': 'IQ',
+        'Asia/Riyadh': 'SA',
+        'Africa/Cairo': 'EG',
+        'Asia/Karachi': 'PK',
+        'Asia/Kolkata': 'IN',
+        'Asia/Dhaka': 'BD',
+        'Asia/Kuwait': 'KW',
+        'Asia/Qatar': 'QA',
+        'Asia/Dubai': 'AE',
+        'Asia/Bahrain': 'BH',
+        'Asia/Muscat': 'OM',
+        'Europe/Istanbul': 'TR',
+        'Asia/Tehran': 'IR',
+        'Asia/Kuala_Lumpur': 'MY',
+        'Asia/Singapore': 'SG',
+        'Asia/Jakarta': 'ID',
+        'Europe/Paris': 'FR',
+        'Europe/London': 'GB',
+        'Europe/Moscow': 'RU',
+        'Asia/Amman': 'JO',
+        'Africa/Algiers': 'DZ',
+        'Africa/Casablanca': 'MA',
+        'Africa/Tunis': 'TN',
+        'America/New_York': 'US',
+        'America/Chicago': 'US',
+        'America/Denver': 'US',
+        'America/Los_Angeles': 'US',
+        'America/Toronto': 'CA',
+        'Asia/Damascus': 'SY',
+        'Asia/Beirut': 'LB',
+        'Africa/Khartoum': 'SD',
+        'Asia/Aden': 'YE',
+        'Africa/Tripoli': 'LY',
+        'Asia/Kabul': 'AF',
+      }[zone] ??
+      '';
+}

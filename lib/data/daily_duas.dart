@@ -1,3 +1,8 @@
+import 'package:flutter/widgets.dart';
+
+import '../l10n/strings.dart';
+import '../services/quran_service.dart';
+
 /// أدعية من القرآن الكريم. نص الدعاء ينسحب مباشرة من نص المصحف الموجود
 /// داخل التطبيق، حتى يكون مطابق للمصحف حرفياً.
 /// كل يوم ينعرض دعاء واحد بالصفحة الرئيسية، ويتغيّر تلقائياً.
@@ -6,6 +11,25 @@ class QuranRef {
   final int from;
   final int to;
   const QuranRef(this.surah, this.from, [int? to]) : to = to ?? from;
+}
+
+/// مرجع الآية حسب لغة الواجهة، مثل: سورة البقرة - الآية ٢٠١
+/// أو بالإنكليزي: Surah Al-Baqarah, verse 201
+extension QuranRefLabel on QuranRef {
+  String label(BuildContext context) {
+    final name = context.surahName(surah, QuranService.surah(surah).name);
+    if (from == to) {
+      return context.tr('duas_ref_one', {
+        'surah': name,
+        'n': context.num(from),
+      });
+    }
+    return context.tr('duas_ref_range', {
+      'surah': name,
+      'from': context.num(from),
+      'to': context.num(to),
+    });
+  }
 }
 
 const List<QuranRef> kDailyDuas = [

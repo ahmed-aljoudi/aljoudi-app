@@ -8,6 +8,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'app.dart';
 import 'services/app_info.dart';
 import 'services/notification_service.dart';
+import 'services/player_service.dart';
 import 'services/quran_service.dart';
 import 'services/settings_service.dart';
 
@@ -24,6 +25,12 @@ Future<void> main() async {
   await AppInfo.init();
   await QuranService.load();
   await NotificationService.init();
+  // مشغّل التلاوة والإذاعة (يشتغل بالخلفية ويظهر بشاشة القفل)
+  try {
+    await PlayerService.init();
+  } catch (_) {
+    // إذا فشل التشغيل بالخلفية، يبقى التطبيق يشتغل عادي
+  }
 
   runApp(AljoodiApp(settings: settings));
 }

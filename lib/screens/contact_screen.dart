@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../config/app_config.dart';
+import '../l10n/strings.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
@@ -11,75 +12,117 @@ class ContactScreen extends StatelessWidget {
 
   Future<void> _open(BuildContext context, String url) async {
     if (AppConfig.isPlaceholder(url)) {
-      showSnack(context, 'هذا الرابط راح ينضاف قريباً إن شاء الله');
+      showSnack(context, context.tr('contact_link_soon'));
       return;
     }
     final ok = await ShareService.openUrl(url);
-    if (!ok && context.mounted) showSnack(context, 'ما گدرنا نفتح الرابط');
+    if (!ok && context.mounted) {
+      showSnack(context, context.tr('contact_link_failed'));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final whatsappUrl = AppConfig.isPlaceholder(AppConfig.whatsappNumber)
-        ? AppConfig.whatsappNumber
-        : 'https://wa.me/${AppConfig.whatsappNumber}';
+    // الزر اللي قيمته فارغة أو بعدها ما متعبّية بملف app_config ما يطلع.
+    bool has(String v) => !AppConfig.isPlaceholder(v);
+    final buttons = <Widget>[
+      if (has(AppConfig.whatsappNumber))
+        _ContactButton(
+          label: context.tr('contact_whatsapp'),
+          icon: Icons.chat,
+          color: const Color(0xFF1FA855),
+          onTap: () =>
+              _open(context, 'https://wa.me/${AppConfig.whatsappNumber}'),
+        ),
+      if (has(AppConfig.telegramUsername))
+        _ContactButton(
+          label: context.tr('contact_telegram'),
+          icon: Icons.send_rounded,
+          color: const Color(0xFF229ED9),
+          onTap: () =>
+              _open(context, 'https://t.me/${AppConfig.telegramUsername}'),
+        ),
+      if (has(AppConfig.contactEmail))
+        _ContactButton(
+          label: context.tr('contact_email'),
+          icon: Icons.email_rounded,
+          color: AppColors.primary,
+          onTap: () => _open(context, 'mailto:${AppConfig.contactEmail}'),
+        ),
+      if (has(AppConfig.communityUrl))
+        _ContactButton(
+          label: context.tr('contact_community'),
+          icon: Icons.groups_rounded,
+          color: AppColors.primaryMid,
+          onTap: () => _open(context, AppConfig.communityUrl),
+        ),
+      if (has(AppConfig.instagramUrl))
+        _ContactButton(
+          label: context.tr('contact_instagram'),
+          icon: Icons.camera_alt_rounded,
+          color: const Color(0xFFC13584),
+          onTap: () => _open(context, AppConfig.instagramUrl),
+        ),
+      if (has(AppConfig.facebookUrl))
+        _ContactButton(
+          label: context.tr('contact_facebook'),
+          icon: Icons.facebook,
+          color: const Color(0xFF1877F2),
+          onTap: () => _open(context, AppConfig.facebookUrl),
+        ),
+    ];
     return Scaffold(
-      appBar: AppBar(title: const Text('تواصل معنا')),
+      appBar: AppBar(title: Text(context.tr('contact_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),
         children: [
           const Center(
             child: CircleAvatar(
               radius: 48,
-              backgroundColor: AppColors.green,
-              child: Icon(Icons.forum_rounded, color: AppColors.gold, size: 50),
+              backgroundColor: AppColors.primary,
+              child: Icon(
+                Icons.forum_rounded,
+                color: AppColors.accent,
+                size: 50,
+              ),
             ),
           ),
           const SizedBox(height: 14),
-          const Text(
-            'يسعدنا نسمع منك',
+          Text(
+            context.tr('contact_heading'),
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w700,
-              color: AppColors.green,
+              color: AppColors.primary,
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'دزّلنا ملاحظتك أو اقتراحك أو إذا لگيت خطأ، حتى نطوّر التطبيق.',
+          Text(
+            context.tr('contact_intro'),
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 18, height: 1.6),
+            style: const TextStyle(fontSize: 18, height: 1.6),
           ),
           const SizedBox(height: 20),
-          _ContactButton(
-            label: 'واتساب',
-            icon: Icons.chat,
-            color: const Color(0xFF1FA855),
-            onTap: () => _open(context, whatsappUrl),
-          ),
-          _ContactButton(
-            label: 'انستغرام',
-            icon: Icons.camera_alt_rounded,
-            color: const Color(0xFFC13584),
-            onTap: () => _open(context, AppConfig.instagramUrl),
-          ),
-          _ContactButton(
-            label: 'فيسبوك',
-            icon: Icons.facebook,
-            color: const Color(0xFF1877F2),
-            onTap: () => _open(context, AppConfig.facebookUrl),
-          ),
+          ...buttons,
+          if (buttons.isEmpty)
+            Text(
+              context.tr('contact_link_soon'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 17, color: AppColors.textSoft),
+            ),
           const SizedBox(height: 20),
           const GoldDivider(),
           const SizedBox(height: 12),
           Text(
-            AppConfig.dedication,
+            context.isAr
+                ? AppConfig.dedication
+                : context.tr('about_dedication'),
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontFamily: AppTheme.duaFont,
               fontSize: 19,
-              color: AppColors.greenMid,
+              color: AppColors.primaryMid,
               height: 1.7,
             ),
           ),

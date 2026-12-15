@@ -29,12 +29,14 @@ class Arabic {
   }
 
   /// مدة على شكل ساعات:دقائق:ثواني
-  static String countdown(Duration d) {
+  /// [arabicDigits] = false يرجعها بأرقام إنكليزية (للواجهة الإنكليزية)
+  static String countdown(Duration d, {bool arabicDigits = true}) {
     if (d.isNegative) d = Duration.zero;
     final h = d.inHours.toString().padLeft(2, '0');
     final m = (d.inMinutes % 60).toString().padLeft(2, '0');
     final s = (d.inSeconds % 60).toString().padLeft(2, '0');
-    return digits('$h:$m:$s');
+    final text = '$h:$m:$s';
+    return arabicDigits ? digits(text) : text;
   }
 
   static const _weekdays = [
@@ -61,11 +63,69 @@ class Arabic {
     'كانون الأول',
   ];
 
+  static const _weekdaysEn = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+  ];
+  static const _monthsEn = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+
+  /// أسماء الأشهر الهجرية بالإنكليزي (بالعربي نستخدم أسماء مكتبة hijri)
+  static const hijriMonthsEn = [
+    'Muharram',
+    'Safar',
+    "Rabi' al-Awwal",
+    "Rabi' al-Thani",
+    'Jumada al-Ula',
+    'Jumada al-Akhirah',
+    'Rajab',
+    "Sha'ban",
+    'Ramadan',
+    'Shawwal',
+    "Dhu al-Qi'dah",
+    'Dhu al-Hijjah',
+  ];
+
   static String weekday(DateTime d) => _weekdays[d.weekday - 1];
+
+  /// اسم اليوم بالإنكليزي
+  static String weekdayEn(DateTime d) => _weekdaysEn[d.weekday - 1];
+
+  /// اسم اليوم حسب لغة الواجهة ('ar' أو 'en')
+  static String weekdayFor(DateTime d, String lang) =>
+      lang == 'ar' ? weekday(d) : weekdayEn(d);
 
   /// تاريخ ميلادي بالأسماء العراقية للأشهر
   static String gregorian(DateTime d) =>
       '${digits(d.day)} ${_months[d.month - 1]} ${digits(d.year)}';
+
+  /// تاريخ ميلادي بالإنكليزي، مثل: 15 December 2026
+  static String gregorianEn(DateTime d) =>
+      '${d.day} ${_monthsEn[d.month - 1]} ${d.year}';
+
+  /// تاريخ ميلادي حسب لغة الواجهة ('ar' أو 'en')
+  static String gregorianFor(DateTime d, String lang) =>
+      lang == 'ar' ? gregorian(d) : gregorianEn(d);
+
+  /// اسم الشهر الهجري بالإنكليزي، [month] من ١ إلى ١٢
+  static String hijriMonthEn(int month) => hijriMonthsEn[(month - 1) % 12];
 
   /// يشيل التشكيل والتطويل ويوحّد الألف والياء والتاء المربوطة، حتى البحث يصير سهل
   static String normalize(String input) {

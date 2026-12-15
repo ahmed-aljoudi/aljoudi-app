@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/strings.dart';
 import '../services/prayer_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
@@ -20,7 +21,7 @@ class PrayerTimesScreen extends StatelessWidget {
           PrayerService.forDate(DateTime(now.year, now.month, now.day + i), s),
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('مواقيت الصلاة')),
+      appBar: AppBar(title: Text(context.tr('prayers_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
@@ -28,21 +29,26 @@ class PrayerTimesScreen extends StatelessWidget {
             child: ListTile(
               leading: const Icon(
                 Icons.location_on,
-                color: AppColors.gold,
+                color: AppColors.accent,
                 size: 30,
               ),
               title: Text(
-                '${s.city.name} — ${s.methodName}',
+                '${s.city.localName(context.lang)} — ${context.isAr ? s.methodName : context.tr('prayers_method_${s.methodKey}')}',
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               subtitle: Text(
-                'العصر: ${s.hanafiAsr ? 'حنفي' : 'الجمهور'}  •  التنبيه قبل الأذان بـ ${Arabic.digits(s.minutesBefore)} دقائق',
+                context.tr('prayers_settings_line', {
+                  'asr': context.tr(
+                    s.hanafiAsr ? 'prayers_asr_later' : 'prayers_asr_standard',
+                  ),
+                  'n': context.num(s.minutesBefore),
+                }),
                 style: const TextStyle(fontSize: 15),
               ),
-              trailing: const Icon(Icons.edit, color: AppColors.green),
+              trailing: const Icon(Icons.edit, color: AppColors.primary),
               onTap: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
@@ -64,18 +70,18 @@ class _DayCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: isToday ? AppColors.goldLight : null,
+      color: isToday ? AppColors.accentSoft : null,
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '${isToday ? 'اليوم - ' : ''}${Arabic.weekday(day.date)} ${Arabic.gregorian(day.date)}',
+              '${isToday ? context.tr('prayers_today_prefix') : ''}${Arabic.weekdayFor(day.date, context.lang)} ${Arabic.gregorianFor(day.date, context.lang)}',
               style: const TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w700,
-                color: AppColors.green,
+                color: AppColors.primary,
               ),
             ),
             const SizedBox(height: 8),
@@ -90,19 +96,19 @@ class _DayCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppColors.goldLight),
+                      border: Border.all(color: AppColors.accentSoft),
                     ),
                     child: Column(
                       children: [
                         Text(
-                          p.ar,
+                          context.prayer(p),
                           style: const TextStyle(
                             fontSize: 16,
                             color: AppColors.textSoft,
                           ),
                         ),
                         Text(
-                          Arabic.time12(day.times[p]!),
+                          context.time(day.times[p]!),
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,

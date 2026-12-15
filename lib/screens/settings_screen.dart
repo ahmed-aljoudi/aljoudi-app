@@ -1,13 +1,19 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../models/city.dart';
+import '../config/media_config.dart';
+import '../l10n/lang_names.dart';
+import '../l10n/strings.dart';
 import '../services/notification_service.dart';
 import '../services/prayer_service.dart';
+import '../services/quran_text_api.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
-import '../utils/arabic.dart';
 import '../widgets/common.dart';
+import 'audio/listen_screen.dart';
+import 'settings/alert_sounds_screen.dart';
+import 'settings/location_screen.dart';
+import 'settings/reminders_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -16,13 +22,40 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final today = PrayerService.today(s);
+    final lang = kLanguages.firstWhere(
+      (l) => l.code == s.language,
+      orElse: () => kLanguages.first,
+    );
     return Scaffold(
-      appBar: AppBar(title: const Text('الإعدادات')),
+      appBar: AppBar(title: Text(context.tr('settings_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [
-          const SectionTitle(
-            'المدينة وطريقة الحساب',
+          // ---------------- اللغة ----------------
+          SectionTitle(context.tr('st_language'), icon: Icons.translate),
+          Card(
+            child: _PickerTile(
+              icon: Icons.language,
+              title: context.tr('st_language'),
+              value: lang.nativeName,
+              onTap: () async {
+                final i = await pickOption(
+                  context,
+                  context.tr('st_language'),
+                  [for (final l in kLanguages) l.nativeName],
+                  kLanguages.indexOf(lang),
+                );
+                if (i != null) {
+                  await s.setLanguage(kLanguages[i].code);
+                  await NotificationService.reschedule(s);
+                }
+              },
+            ),
+          ),
+
+          // ---------------- المكان وطريقة الحساب ----------------
+          SectionTitle(
+            context.tr('st_place_method'),
             icon: Icons.location_city,
           ),
           Card(
@@ -30,24 +63,28 @@ class SettingsScreen extends StatelessWidget {
               children: [
                 _PickerTile(
                   icon: Icons.location_on,
-                  title: 'المدينة',
-                  value: s.city.name,
-                  onTap: () async {
-                    final i = await _pick(context, 'اختر المدينة', [
-                      for (final c in kCities) c.name,
-                    ], s.cityIndex);
-                    if (i != null) s.setCity(i);
-                  },
+                  title: context.tr('st_place'),
+                  value: s.city.localName(s.language),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const LocationScreen()),
+                  ),
                 ),
                 const Divider(height: 1),
                 _PickerTile(
                   icon: Icons.calculate,
-                  title: 'طريقة حساب المواقيت',
-                  value: s.methodName,
+                  title: context.tr('st_method'),
+                  value: context.tr('prayers_method_${s.methodKey}'),
                   onTap: () async {
-                    final i = await _pick(context, 'طريقة الحساب', [
-                      for (final m in kCalcMethods) m.name,
-                    ], kCalcMethods.indexWhere((m) => m.key == s.methodKey));
+                    final i = await pickOption(
+                      context,
+                      context.tr('st_method'),
+                      [
+                        for (final m in kCalcMethods)
+                          context.tr('prayers_method_${m.key}'),
+                      ],
+                      kCalcMethods.indexWhere((m) => m.key == s.methodKey),
+                    );
                     if (i != null) s.setMethod(kCalcMethods[i].key);
                   },
                 ),
@@ -55,16 +92,16 @@ class SettingsScreen extends StatelessWidget {
                 SwitchListTile(
                   secondary: const Icon(
                     Icons.wb_sunny_outlined,
-                    color: AppColors.green,
+                    color: AppColors.primary,
                     size: 28,
                   ),
-                  title: const Text(
-                    'وقت العصر على المذهب الحنفي',
-                    style: TextStyle(fontSize: 19),
+                  title: Text(
+                    context.tr('st_asr_later'),
+                    style: const TextStyle(fontSize: 19),
                   ),
-                  subtitle: const Text(
-                    'إذا مطفي: حساب الجمهور (أبكر)',
-                    style: TextStyle(fontSize: 15),
+                  subtitle: Text(
+                    context.tr('st_asr_later_hint'),
+                    style: const TextStyle(fontSize: 15),
                   ),
                   value: s.hanafiAsr,
                   onChanged: s.setHanafiAsr,
@@ -72,12 +109,14 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SectionTitle('تعديل المواقيت بالدقائق', icon: Icons.tune),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
+
+          // ---------------- تعديل الدقائق ----------------
+          SectionTitle(context.tr('st_offsets'), icon: Icons.tune),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              'إذا وقت مسجدك أو تقويم منطقتك يختلف بكم دقيقة، عدّله من هنا.',
-              style: TextStyle(fontSize: 16, color: AppColors.textSoft),
+              context.tr('st_offsets_hint'),
+              style: const TextStyle(fontSize: 16, color: AppColors.textSoft),
             ),
           ),
           Card(
@@ -85,51 +124,62 @@ class SettingsScreen extends StatelessWidget {
               children: [
                 for (final p in PrayerName.values)
                   _OffsetRow(
-                    label: p.ar,
-                    time: Arabic.time12(today.times[p]!),
+                    label: context.prayer(p),
+                    time: context.time(today.times[p]!),
                     value: s.offsets[p.key] ?? 0,
+                    unit: context.tr('st_min_short'),
+                    format: context.num,
                     onChanged: (v) => s.setOffset(p.key, v),
                   ),
                 Padding(
                   padding: const EdgeInsets.all(12),
                   child: OutlinedButton.icon(
                     onPressed: () async {
-                      final ok = await confirmAction(
+                      final ok = await confirmDanger(
                         context,
-                        title: 'إرجاع التعديلات',
-                        message: 'راح ترجع كل تعديلات الدقائق إلى صفر. متأكد؟',
-                        confirmLabel: 'نعم، ارجعها',
+                        titleKey: 'st_reset_offsets_title',
+                        messageKey: 'st_reset_offsets_msg',
                       );
                       if (ok) {
                         await s.resetOffsets();
                         if (context.mounted) {
-                          showSnack(context, 'رجعت المواقيت للحساب الأصلي');
+                          showSnack(
+                            context,
+                            context.tr('st_offsets_reset_done'),
+                          );
                         }
                       }
                     },
                     icon: const Icon(Icons.restart_alt),
-                    label: const Text('إرجاع كل التعديلات إلى صفر'),
+                    label: Text(context.tr('st_reset_offsets')),
                   ),
                 ),
               ],
             ),
           ),
-          const SectionTitle('التنبيهات', icon: Icons.notifications_active),
+
+          // ---------------- التنبيهات ----------------
+          SectionTitle(
+            context.tr('st_notifications'),
+            icon: Icons.notifications_active,
+          ),
           Card(
             child: Column(
               children: [
                 SwitchListTile(
                   secondary: const Icon(
                     Icons.alarm,
-                    color: AppColors.green,
+                    color: AppColors.primary,
                     size: 28,
                   ),
-                  title: const Text(
-                    'تنبيه قبل الأذان',
-                    style: TextStyle(fontSize: 19),
+                  title: Text(
+                    context.tr('st_notify_before'),
+                    style: const TextStyle(fontSize: 19),
                   ),
                   subtitle: Text(
-                    'قبل ${Arabic.digits(s.minutesBefore)} دقائق',
+                    context.tr('st_before_n', {
+                      'n': context.num(s.minutesBefore),
+                    }),
                     style: const TextStyle(fontSize: 15),
                   ),
                   value: s.notifyBefore,
@@ -138,13 +188,21 @@ class SettingsScreen extends StatelessWidget {
                 const Divider(height: 1),
                 _PickerTile(
                   icon: Icons.timer,
-                  title: 'كم دقيقة قبل الأذان',
-                  value: '${Arabic.digits(s.minutesBefore)} دقائق',
+                  title: context.tr('st_minutes_before'),
+                  value: context.tr('minutes_n', {
+                    'n': context.num(s.minutesBefore),
+                  }),
                   onTap: () async {
                     const options = [5, 10, 15, 20, 30];
-                    final i = await _pick(context, 'التنبيه قبل الأذان بـ', [
-                      for (final o in options) '${Arabic.digits(o)} دقائق',
-                    ], options.indexOf(s.minutesBefore));
+                    final i = await pickOption(
+                      context,
+                      context.tr('st_minutes_before'),
+                      [
+                        for (final o in options)
+                          context.tr('minutes_n', {'n': context.num(o)}),
+                      ],
+                      options.indexOf(s.minutesBefore),
+                    );
                     if (i != null) s.setMinutesBefore(options[i]);
                   },
                 ),
@@ -152,15 +210,29 @@ class SettingsScreen extends StatelessWidget {
                 SwitchListTile(
                   secondary: const Icon(
                     Icons.campaign,
-                    color: AppColors.green,
+                    color: AppColors.primary,
                     size: 28,
                   ),
-                  title: const Text(
-                    'تنبيه وقت الأذان',
-                    style: TextStyle(fontSize: 19),
+                  title: Text(
+                    context.tr('st_notify_at_adhan'),
+                    style: const TextStyle(fontSize: 19),
                   ),
                   value: s.notifyAtAdhan,
                   onChanged: s.setNotifyAtAdhan,
+                ),
+                const Divider(height: 1),
+                _NavTile(
+                  icon: Icons.music_note_rounded,
+                  title: context.tr('st_alert_sounds'),
+                  subtitle: context.tr('st_alert_sounds_hint'),
+                  page: const AlertSoundsScreen(),
+                ),
+                const Divider(height: 1),
+                _NavTile(
+                  icon: Icons.nightlight_round,
+                  title: context.tr('st_reminders'),
+                  subtitle: context.tr('st_reminders_hint'),
+                  page: const RemindersScreen(),
                 ),
                 if (!kIsWeb)
                   Padding(
@@ -176,20 +248,20 @@ class SettingsScreen extends StatelessWidget {
                             if (context.mounted) {
                               showSnack(
                                 context,
-                                ok
-                                    ? 'التنبيهات مفعّلة ✅'
-                                    : 'افتح إعدادات الجهاز واسمح بتنبيهات الجودي',
+                                context.tr(
+                                  ok ? 'st_notifs_on' : 'st_notifs_off',
+                                ),
                               );
                             }
                           },
                           icon: const Icon(Icons.verified_user),
-                          label: const Text('السماح بالتنبيهات'),
+                          label: Text(context.tr('st_allow_notifs')),
                         ),
                         const SizedBox(height: 8),
                         OutlinedButton.icon(
-                          onPressed: NotificationService.showTest,
+                          onPressed: () => NotificationService.showTest(s),
                           icon: const Icon(Icons.notifications),
-                          label: const Text('جرّب تنبيه هسه'),
+                          label: Text(context.tr('st_test_notif')),
                         ),
                       ],
                     ),
@@ -197,35 +269,89 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SectionTitle('حجم الخط', icon: Icons.format_size),
+
+          // ---------------- القرآن ----------------
+          SectionTitle(context.tr('st_quran'), icon: Icons.menu_book_rounded),
+          Card(
+            child: Column(
+              children: [
+                _PickerTile(
+                  icon: Icons.headphones_rounded,
+                  title: context.tr('st_reciter'),
+                  value: s.reciterName.isEmpty
+                      ? context.tr('st_reciter_none')
+                      : s.reciterName,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const ListenScreen()),
+                  ),
+                ),
+                const Divider(height: 1),
+                _PickerTile(
+                  icon: Icons.g_translate_rounded,
+                  title: context.tr('st_translation'),
+                  value: _editionLabel(
+                    context,
+                    QuranTextApi.edition(s.translationId),
+                  ),
+                  onTap: () async {
+                    final id = await pickEdition(
+                      context,
+                      'translation',
+                      s.translationId,
+                    );
+                    if (id != null) s.setTranslationId(id);
+                  },
+                ),
+                const Divider(height: 1),
+                _PickerTile(
+                  icon: Icons.auto_stories_rounded,
+                  title: context.tr('st_tafsir'),
+                  value: _editionLabel(
+                    context,
+                    QuranTextApi.edition(s.tafsirId),
+                  ),
+                  onTap: () async {
+                    final id = await pickEdition(context, 'tafsir', s.tafsirId);
+                    if (id != null) s.setTafsirId(id);
+                  },
+                ),
+                const Divider(height: 1),
+                _OfflineTile(ids: [s.translationId, s.tafsirId]),
+              ],
+            ),
+          ),
+
+          // ---------------- حجم الخط ----------------
+          SectionTitle(context.tr('st_font'), icon: Icons.format_size),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
-                    'حجم خط التطبيق',
-                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+                  Text(
+                    context.tr('st_font_app'),
+                    style: const TextStyle(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   SegmentedButton<double>(
-                    segments: const [
-                      ButtonSegment(
-                        value: 1.0,
-                        label: Text('عادي', style: TextStyle(fontSize: 17)),
-                      ),
-                      ButtonSegment(
-                        value: 1.15,
-                        label: Text('كبير', style: TextStyle(fontSize: 17)),
-                      ),
-                      ButtonSegment(
-                        value: 1.3,
-                        label: Text(
-                          'كبير جداً',
-                          style: TextStyle(fontSize: 17),
+                    segments: [
+                      for (final (v, k) in const [
+                        (1.0, 'st_font_normal'),
+                        (1.15, 'st_font_large'),
+                        (1.3, 'st_font_xlarge'),
+                      ])
+                        ButtonSegment(
+                          value: v,
+                          label: Text(
+                            context.tr(k),
+                            style: const TextStyle(fontSize: 17),
+                          ),
                         ),
-                      ),
                     ],
                     selected: {s.textScale},
                     onSelectionChanged: (v) => s.setTextScale(v.first),
@@ -233,7 +359,9 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    'حجم خط المصحف: ${Arabic.digits(s.quranFontSize.round())}',
+                    context.tr('st_font_quran', {
+                      'n': context.num(s.quranFontSize.round()),
+                    }),
                     style: const TextStyle(
                       fontSize: 19,
                       fontWeight: FontWeight.w700,
@@ -244,12 +372,13 @@ class SettingsScreen extends StatelessWidget {
                     min: 20,
                     max: 48,
                     divisions: 14,
-                    activeColor: AppColors.green,
+                    activeColor: AppColors.primary,
                     onChanged: s.setQuranFontSize,
                   ),
                   Text(
                     'بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ',
                     textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
                     style: TextStyle(
                       fontFamily: AppTheme.quranFont,
                       fontSize: s.quranFontSize,
@@ -259,63 +388,304 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SourceNote(textKey: 'source_alquran_cloud'),
         ],
       ),
     );
   }
 
-  static Future<int?> _pick(
-    BuildContext context,
-    String title,
-    List<String> options,
-    int current,
-  ) {
-    return showModalBottomSheet<int>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      backgroundColor: AppColors.white,
-      builder: (ctx) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(ctx).size.height * 0.75,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.green,
+  static String _editionLabel(BuildContext context, TextEdition e) {
+    final name = context.isAr ? e.nameAr : e.nameEn;
+    return '${langName(e.lang)} · $name';
+  }
+}
+
+/// قائمة اختيار بسيطة من الأسفل، ترجع رقم الاختيار
+Future<int?> pickOption(
+  BuildContext context,
+  String title,
+  List<String> options,
+  int current,
+) {
+  return showModalBottomSheet<int>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    backgroundColor: AppColors.white,
+    builder: (ctx) => SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(ctx).size.height * 0.75,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: options.length,
+                itemBuilder: (_, i) => ListTile(
+                  title: Text(options[i], style: const TextStyle(fontSize: 20)),
+                  trailing: i == current
+                      ? const Icon(
+                          Icons.check_circle,
+                          color: AppColors.accent,
+                          size: 28,
+                        )
+                      : null,
+                  onTap: () => Navigator.pop(ctx, i),
                 ),
               ),
-              const SizedBox(height: 8),
-              Flexible(
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: options.length,
-                  itemBuilder: (_, i) => ListTile(
-                    title: Text(
-                      options[i],
-                      style: const TextStyle(fontSize: 20),
-                    ),
-                    trailing: i == current
-                        ? const Icon(
-                            Icons.check_circle,
-                            color: AppColors.gold,
-                            size: 28,
-                          )
-                        : null,
-                    onTap: () => Navigator.pop(ctx, i),
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
+    ),
+  );
+}
+
+/// اختيار ترجمة أو تفسير من كل اللغات اللي يوفرها المصدر، مع بحث
+Future<String?> pickEdition(
+  BuildContext context,
+  String type,
+  String currentId,
+) {
+  return showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    backgroundColor: AppColors.white,
+    builder: (ctx) => SizedBox(
+      height: MediaQuery.of(ctx).size.height * 0.85,
+      child: _EditionPicker(type: type, currentId: currentId),
+    ),
+  );
+}
+
+class _EditionPicker extends StatefulWidget {
+  const _EditionPicker({required this.type, required this.currentId});
+  final String type;
+  final String currentId;
+  @override
+  State<_EditionPicker> createState() => _EditionPickerState();
+}
+
+class _EditionPickerState extends State<_EditionPicker> {
+  late final Future<List<TextEdition>> _future = QuranTextApi.allEditions(
+    widget.type,
+  );
+  String _q = '';
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Column(
+        children: [
+          Text(
+            context.tr(
+              widget.type == 'tafsir' ? 'st_tafsir' : 'st_translation',
+            ),
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primary,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: TextField(
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                hintText: context.tr('st_search_lang'),
+                border: const OutlineInputBorder(),
+              ),
+              onChanged: (v) => setState(() => _q = v.trim().toLowerCase()),
+            ),
+          ),
+          Expanded(
+            child: FutureBuilder<List<TextEdition>>(
+              future: _future,
+              builder: (context, snap) {
+                if (!snap.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final all = [...snap.data!]
+                  ..sort((a, b) {
+                    // لغة التطبيق أولاً، بعدين حسب اسم اللغة
+                    final la = a.lang == context.lang ? 0 : 1;
+                    final lb = b.lang == context.lang ? 0 : 1;
+                    if (la != lb) return la - lb;
+                    return langName(a.lang).compareTo(langName(b.lang));
+                  });
+                final list = _q.isEmpty
+                    ? all
+                    : all.where((e) {
+                        final t =
+                            '${langName(e.lang)} ${e.lang} ${e.nameAr} ${e.nameEn} ${e.author}'
+                                .toLowerCase();
+                        return t.contains(_q);
+                      }).toList();
+                return ListView.builder(
+                  itemCount: list.length,
+                  itemBuilder: (_, i) {
+                    final e = list[i];
+                    final selected = e.id == widget.currentId;
+                    return ListTile(
+                      title: Text(
+                        context.isAr ? e.nameAr : e.nameEn,
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                      subtitle: Text(
+                        langName(e.lang),
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: AppColors.primaryMid,
+                        ),
+                      ),
+                      trailing: selected
+                          ? const Icon(
+                              Icons.check_circle,
+                              color: AppColors.accent,
+                              size: 28,
+                            )
+                          : null,
+                      onTap: () => Navigator.pop(context, e.id),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// تنزيل الترجمة والتفسير المختارين حتى يشتغلن بدون نت، ومسح المحفوظ
+class _OfflineTile extends StatefulWidget {
+  const _OfflineTile({required this.ids});
+  final List<String> ids;
+  @override
+  State<_OfflineTile> createState() => _OfflineTileState();
+}
+
+class _OfflineTileState extends State<_OfflineTile> {
+  bool _busy = false;
+  double? _mb;
+
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final mb = await QuranTextApi.cacheSizeMb().catchError((_) => 0.0);
+    if (mounted) setState(() => _mb = mb);
+  }
+
+  Future<void> _download() async {
+    setState(() => _busy = true);
+    var ok = true;
+    for (final id in widget.ids) {
+      try {
+        if (!await QuranTextApi.isDownloaded(id)) {
+          await QuranTextApi.downloadAll(id);
+        }
+      } catch (_) {
+        ok = false;
+      }
+    }
+    if (!mounted) return;
+    setState(() => _busy = false);
+    showSnack(context, context.tr(ok ? 'st_downloaded' : 'st_download_failed'));
+    _refresh();
+  }
+
+  Future<void> _clear() async {
+    final ok = await confirmDanger(
+      context,
+      titleKey: 'st_clear_cache_title',
+      messageKey: 'st_clear_cache_msg',
+    );
+    if (!ok) return;
+    await QuranTextApi.clearCache();
+    if (!mounted) return;
+    showSnack(context, context.tr('st_cache_cleared'));
+    _refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            context.tr('st_download_hint'),
+            style: const TextStyle(fontSize: 15, color: AppColors.textSoft),
+          ),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            onPressed: _busy ? null : _download,
+            icon: _busy
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2.5),
+                  )
+                : const Icon(Icons.download_rounded),
+            label: Text(
+              context.tr(_busy ? 'st_downloading' : 'st_download_offline'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _busy ? null : _clear,
+            icon: const Icon(Icons.delete_outline),
+            label: Text(
+              _mb == null
+                  ? context.tr('st_clear_cache')
+                  : '${context.tr('st_clear_cache')} (${context.tr('st_cache_size', {'mb': context.num(_mb!.toStringAsFixed(1))})})',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NavTile extends StatelessWidget {
+  const _NavTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.page,
+  });
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Widget page;
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(icon, color: AppColors.primary, size: 28),
+      title: Text(title, style: const TextStyle(fontSize: 19)),
+      subtitle: Text(subtitle, style: const TextStyle(fontSize: 15)),
+      trailing: const GoChevron(),
+      onTap: () =>
+          Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
     );
   }
 }
@@ -334,21 +704,17 @@ class _PickerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.green, size: 28),
+      leading: Icon(icon, color: AppColors.primary, size: 28),
       title: Text(title, style: const TextStyle(fontSize: 19)),
       subtitle: Text(
         value,
         style: const TextStyle(
           fontSize: 17,
-          color: AppColors.greenMid,
+          color: AppColors.primaryMid,
           fontWeight: FontWeight.w700,
         ),
       ),
-      trailing: const Icon(
-        Icons.arrow_back_ios_new,
-        size: 18,
-        color: AppColors.gold,
-      ),
+      trailing: const GoChevron(),
       onTap: onTap,
     );
   }
@@ -359,11 +725,15 @@ class _OffsetRow extends StatelessWidget {
     required this.label,
     required this.time,
     required this.value,
+    required this.unit,
+    required this.format,
     required this.onChanged,
   });
   final String label;
   final String time;
   final int value;
+  final String unit;
+  final String Function(Object) format;
   final ValueChanged<int> onChanged;
   @override
   Widget build(BuildContext context) {
@@ -402,7 +772,7 @@ class _OffsetRow extends StatelessWidget {
           SizedBox(
             width: 64,
             child: Text(
-              '${Arabic.digits('$sign$value')} د',
+              '${format('$sign$value')} $unit',
               textAlign: TextAlign.center,
               textDirection: TextDirection.ltr,
               style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),

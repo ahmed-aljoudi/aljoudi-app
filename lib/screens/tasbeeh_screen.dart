@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/strings.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
-import '../utils/arabic.dart';
 import '../widgets/common.dart';
 
 class TasbeehPhrase {
@@ -45,13 +45,13 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
   Future<void> _reset(SettingsService s) async {
     final ok = await confirmAction(
       context,
-      title: 'تصفير العداد',
-      message: 'راح يرجع عداد "${_phrase.text}" إلى صفر. متأكد؟',
-      confirmLabel: 'صفّر',
+      title: context.tr('tasbeeh_reset_title'),
+      message: context.tr('tasbeeh_reset_message', {'name': _phrase.text}),
+      confirmLabel: context.tr('tasbeeh_reset_confirm'),
     );
     if (!ok) return;
     await s.setTasbeehCount(_phrase.key, 0);
-    if (mounted) showSnack(context, 'تم تصفير العداد');
+    if (mounted) showSnack(context, context.tr('tasbeeh_reset_done'));
   }
 
   @override
@@ -64,10 +64,10 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('المسبحة'),
+        title: Text(context.tr('tasbeeh_title')),
         actions: [
           IconButton(
-            tooltip: 'تصفير',
+            tooltip: context.tr('tasbeeh_reset'),
             icon: const Icon(Icons.restart_alt),
             onPressed: () => _reset(s),
           ),
@@ -89,14 +89,16 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                       fontFamily: AppTheme.duaFont,
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: i == _selected ? AppColors.white : AppColors.green,
+                      color: i == _selected
+                          ? AppColors.white
+                          : AppColors.primary,
                     ),
                   ),
                   selected: i == _selected,
-                  selectedColor: AppColors.green,
+                  selectedColor: AppColors.primary,
                   backgroundColor: AppColors.white,
                   showCheckmark: false,
-                  side: const BorderSide(color: AppColors.gold),
+                  side: const BorderSide(color: AppColors.accent),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
                     vertical: 8,
@@ -113,14 +115,14 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
               fontFamily: AppTheme.duaFont,
               fontSize: 36,
               fontWeight: FontWeight.w700,
-              color: AppColors.green,
+              color: AppColors.primary,
             ),
           ),
           const SizedBox(height: 20),
           Center(
             child: Semantics(
               button: true,
-              label: 'اضغط للتسبيح',
+              label: context.tr('tasbeeh_tap_label'),
               child: GestureDetector(
                 onTap: () => _count(s),
                 child: Container(
@@ -130,9 +132,9 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const RadialGradient(
-                      colors: [AppColors.greenMid, AppColors.green],
+                      colors: [AppColors.primaryMid, AppColors.primary],
                     ),
-                    border: Border.all(color: AppColors.gold, width: 6),
+                    border: Border.all(color: AppColors.accent, width: 6),
                     boxShadow: const [
                       BoxShadow(
                         color: Color(0x44000000),
@@ -145,16 +147,19 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        Arabic.digits(count),
+                        context.num(count),
                         style: const TextStyle(
                           fontSize: 72,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.gold,
+                          color: AppColors.accent,
                         ),
                       ),
-                      const Text(
-                        'اضغط هنا',
-                        style: TextStyle(fontSize: 19, color: AppColors.white),
+                      Text(
+                        context.tr('tasbeeh_tap_here'),
+                        style: const TextStyle(
+                          fontSize: 19,
+                          color: AppColors.white,
+                        ),
                       ),
                     ],
                   ),
@@ -182,11 +187,11 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                           ),
                           const Spacer(),
                           Text(
-                            Arabic.digits(s.tasbeehCount(p.key)),
+                            context.num(s.tasbeehCount(p.key)),
                             style: const TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.green,
+                              color: AppColors.primary,
                             ),
                           ),
                         ],
@@ -195,20 +200,20 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                   const Divider(),
                   Row(
                     children: [
-                      const Text(
-                        'المجموع الكلي',
-                        style: TextStyle(
+                      Text(
+                        context.tr('tasbeeh_total'),
+                        style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       const Spacer(),
                       Text(
-                        Arabic.digits(total),
+                        context.num(total),
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.gold,
+                          color: AppColors.accent,
                         ),
                       ),
                     ],

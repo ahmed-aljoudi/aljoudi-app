@@ -1,11 +1,19 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
+import '../data/adhkar_data.dart';
+import '../l10n/strings.dart';
 import '../services/notification_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../widgets/mini_player.dart';
+import 'adhkar/adhkar_list_screen.dart';
 import 'adhkar/adhkar_menu_screen.dart';
+import 'audio/listen_screen.dart';
 import 'home_screen.dart';
+import 'prayer_times_screen.dart';
 import 'qibla_screen.dart';
 import 'quran/surah_list_screen.dart';
 import 'tasbeeh_screen.dart';
@@ -21,12 +29,38 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   int _index = 0;
   SettingsService? _settings;
   String _lastScheduleKey = '';
+  StreamSubscription<String>? _tapSub;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _firstRun());
+    _tapSub = NotificationService.taps.stream.listen(_openFromNotification);
+  }
+
+  /// لما المستخدم يضغط على تنبيه نفتح القسم المناسب
+  void _openFromNotification(String payload) {
+    if (!mounted) return;
+    Widget? page;
+    if (payload.startsWith('adhkar:')) {
+      final id = payload.substring(7);
+      final cat = kAdhkar.where((c) => c.id == id);
+      if (cat.isNotEmpty) {
+        page = AdhkarListScreen(category: cat.first);
+      } else {
+        setState(() => _index = 2);
+      }
+    } else if (payload == 'prayers') {
+      page = const PrayerTimesScreen();
+    } else if (payload == 'dhikr') {
+      page = const TasbeehScreen();
+    } else {
+      setState(() => _index = 0);
+    }
+    if (page != null) {
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => page!));
+    }
   }
 
   @override
@@ -44,6 +78,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _settings?.removeListener(_onSettingsChanged);
+    _tapSub?.cancel();
     super.dispose();
   }
 
@@ -59,16 +94,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   /// نعيد جدولة التنبيهات بس إذا تغيّر شي يأثر عليها
   void _onSettingsChanged() {
     final s = _settings!;
-    final key = [
-      s.cityIndex,
-      s.methodKey,
-      s.hanafiAsr,
-      s.offsets.toString(),
-      s.notifyBefore,
-      s.notifyAtAdhan,
-      s.minutesBefore,
-      DateTime.now().day,
-    ].join('|');
+    final key = '${s.notificationKey}|${DateTime.now().day}';
     if (key == _lastScheduleKey) return;
     _lastScheduleKey = key;
     NotificationService.reschedule(s);
@@ -77,6 +103,11 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   Future<void> _firstRun() async {
     final s = AppScope.read(context);
     _onSettingsChanged();
+    final launch = NotificationService.launchPayload;
+    if (launch != null) {
+      NotificationService.launchPayload = null;
+      _openFromNotification(launch);
+    }
     if (s.onboardingDone) return;
     await s.setOnboardingDone();
     if (!mounted) return;
@@ -86,23 +117,20 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       builder: (ctx) => AlertDialog(
         icon: const Icon(
           Icons.notifications_active,
-          color: AppColors.gold,
+          color: AppColors.accent,
           size: 44,
         ),
-        title: const Text('أهلاً بك في الجودي', textAlign: TextAlign.center),
-        content: const Text(
-          'حتى نذكّرك بالصلاة قبل الأذان بـ ١٠ دقائق ووقت الأذان، نحتاج إذن التنبيهات.\n\nتگدر تغيّر هذا بأي وقت من الإعدادات.',
-          textAlign: TextAlign.center,
-        ),
+        title: Text(ctx.tr('welcome_title'), textAlign: TextAlign.center),
+        content: Text(ctx.tr('welcome_body'), textAlign: TextAlign.center),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
           OutlinedButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('مو هسه'),
+            child: Text(ctx.tr('welcome_later')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('اسمح بالتنبيهات'),
+            child: Text(ctx.tr('st_allow_notifs')),
           ),
         ],
       ),
@@ -114,9 +142,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       if (mounted) {
         showSnack(
           context,
-          ok
-              ? 'تم تفعيل تنبيهات الصلاة ✅'
-              : 'ما انسمح بالتنبيهات. تگدر تفعّلها من إعدادات الجهاز',
+          context.tr(ok ? 'st_notifs_on' : 'st_notifs_off'),
         );
       }
     }
@@ -128,35 +154,41 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       HomeScreen(onOpenTab: (i) => setState(() => _index = i)),
       const SurahListScreen(),
       const AdhkarMenuScreen(),
-      const TasbeehScreen(),
+      const ListenScreen(),
       QiblaScreen(active: _index == 4),
     ];
     return Scaffold(
       body: IndexedStack(index: _index, children: pages),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_rounded),
-            label: 'الرئيسية',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_rounded),
-            label: 'القرآن',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.wb_twilight_rounded),
-            label: 'الأذكار',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.radio_button_checked),
-            label: 'المسبحة',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.explore_rounded),
-            label: 'القبلة',
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const MiniPlayer(),
+          NavigationBar(
+            selectedIndex: _index,
+            onDestinationSelected: (i) => setState(() => _index = i),
+            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.home_rounded),
+                label: context.tr('tab_home'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.menu_book_rounded),
+                label: context.tr('tab_quran'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.wb_twilight_rounded),
+                label: context.tr('tab_adhkar'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.headphones_rounded),
+                label: context.tr('tab_listen'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.explore_rounded),
+                label: context.tr('tab_qibla'),
+              ),
+            ],
           ),
         ],
       ),

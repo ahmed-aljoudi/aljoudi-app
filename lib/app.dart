@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:material_ui/material_ui.dart';
 
 import 'config/app_config.dart';
+import 'l10n/strings.dart';
 import 'screens/shell.dart';
 import 'services/settings_service.dart';
 import 'theme/app_theme.dart';
@@ -19,11 +20,15 @@ class AljoodiApp extends StatelessWidget {
         builder: (context) {
           final s = AppScope.of(context);
           return MaterialApp(
-            title: AppConfig.appNameAr,
+            title: s.language == 'ar'
+                ? AppConfig.appNameAr
+                : AppConfig.appNameEn,
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light(),
-            locale: const Locale('ar'),
-            supportedLocales: const [Locale('ar')],
+            locale: _materialLocale(s.language),
+            supportedLocales: {
+              for (final l in kLanguages) _materialLocale(l.code),
+            }.toList(),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               GlobalWidgetsLocalizations.delegate,
@@ -38,7 +43,9 @@ class AljoodiApp extends StatelessWidget {
               return MediaQuery(
                 data: mq.copyWith(textScaler: TextScaler.linear(scale)),
                 child: Directionality(
-                  textDirection: TextDirection.rtl,
+                  textDirection: Strings.isRtl(s.language)
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
                   child: child!,
                 ),
               );
@@ -48,5 +55,12 @@ class AljoodiApp extends StatelessWidget {
         },
       ),
     );
+  }
+
+  /// بعض اللغات (مثل الكردية) ما عدها ترجمة جاهزة لأزرار النظام،
+  /// فنستعمل العربي للغات اللي تنكتب من اليمين والإنكليزي للباقي.
+  static Locale _materialLocale(String code) {
+    if (kMaterialSupportedLanguages.contains(code)) return Locale(code);
+    return Locale(Strings.isRtl(code) ? 'ar' : 'en');
   }
 }

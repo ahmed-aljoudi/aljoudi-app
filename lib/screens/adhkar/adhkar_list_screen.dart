@@ -2,11 +2,12 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/adhkar_data.dart';
+import '../../data/daily_duas.dart';
+import '../../l10n/strings.dart';
 import '../../services/quran_service.dart';
 import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
-import '../../utils/arabic.dart';
 import '../../widgets/common.dart';
 
 /// قائمة أذكار قسم واحد، كل ذكر بيه عداد.
@@ -50,9 +51,11 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
   Future<void> _resetAll() async {
     final ok = await confirmAction(
       context,
-      title: 'تصفير العدادات',
-      message: 'راح ترجع كل عدادات "${widget.category.title}" إلى صفر. متأكد؟',
-      confirmLabel: 'صفّر',
+      title: context.tr('adhkar_reset_title'),
+      message: context.tr('adhkar_reset_message', {
+        'name': widget.category.titleFor(context.isAr),
+      }),
+      confirmLabel: context.tr('adhkar_reset_confirm'),
     );
     if (!ok) return;
     setState(() => _progress = {});
@@ -61,7 +64,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
         context,
       ).saveAdhkarProgress(widget.category.id, _progress);
     }
-    if (mounted) showSnack(context, 'تم تصفير العدادات');
+    if (mounted) showSnack(context, context.tr('adhkar_reset_done'));
   }
 
   @override
@@ -73,10 +76,10 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
     ].length;
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.category.title),
+        title: Text(widget.category.titleFor(context.isAr)),
         actions: [
           IconButton(
-            tooltip: 'تصفير العدادات',
+            tooltip: context.tr('adhkar_reset_title'),
             icon: const Icon(Icons.restart_alt),
             onPressed: _resetAll,
           ),
@@ -86,8 +89,11 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
           child: Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Text(
-              'أنجزت ${Arabic.digits(finished)} من ${Arabic.digits(items.length)}',
-              style: const TextStyle(color: AppColors.goldLight, fontSize: 17),
+              context.tr('adhkar_progress', {
+                'done': context.num(finished),
+                'total': context.num(items.length),
+              }),
+              style: const TextStyle(color: AppColors.accentSoft, fontSize: 17),
             ),
           ),
         ),
@@ -102,7 +108,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
           final text = _textOf(d);
           final isQuran = d.quran != null;
           return Card(
-            color: done ? AppColors.greenLight : AppColors.white,
+            color: done ? AppColors.primarySoft : AppColors.white,
             child: InkWell(
               borderRadius: BorderRadius.circular(18),
               onTap: () => _tap(i, d),
@@ -113,12 +119,12 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                   children: [
                     if (d.title != null)
                       Text(
-                        d.title!,
+                        d.titleFor(context.isAr)!,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 19,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.gold,
+                          color: AppColors.accent,
                         ),
                       ),
                     if (d.instruction != null)
@@ -142,7 +148,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                           style: const TextStyle(
                             fontFamily: AppTheme.quranFont,
                             fontSize: 20,
-                            color: AppColors.greenMid,
+                            color: AppColors.primaryMid,
                           ),
                         ),
                       ),
@@ -162,11 +168,11 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                     if (d.virtue != null) ...[
                       const SizedBox(height: 8),
                       Text(
-                        'الفضل: ${d.virtue}',
+                        context.tr('adhkar_virtue', {'text': d.virtue}),
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 16,
-                          color: AppColors.greenMid,
+                          color: AppColors.primaryMid,
                         ),
                       ),
                     ],
@@ -184,30 +190,31 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                       children: [
                         Builder(
                           builder: (btnCtx) => IconButton(
-                            tooltip: 'مشاركة',
+                            tooltip: context.tr('adhkar_share'),
                             icon: const Icon(
                               Icons.share,
-                              color: AppColors.green,
+                              color: AppColors.primary,
                             ),
                             onPressed: () => ShareService.shareText(
                               btnCtx,
                               '${d.prefix != null && d.instruction == null ? '${d.prefix}\n' : ''}$text',
                               reference: d.quran != null
-                                  ? QuranService.reference(
-                                      d.quran!.surah,
-                                      d.quran!.from,
-                                      d.quran!.to,
-                                    )
+                                  ? d.quran!.label(context)
                                   : d.source,
                             ),
                           ),
                         ),
                         IconButton(
-                          tooltip: 'نسخ',
-                          icon: const Icon(Icons.copy, color: AppColors.green),
+                          tooltip: context.tr('adhkar_copy'),
+                          icon: const Icon(
+                            Icons.copy,
+                            color: AppColors.primary,
+                          ),
                           onPressed: () async {
                             await Clipboard.setData(ClipboardData(text: text));
-                            if (context.mounted) showSnack(context, 'تم النسخ');
+                            if (context.mounted) {
+                              showSnack(context, context.tr('adhkar_copied'));
+                            }
                           },
                         ),
                         const Spacer(),
@@ -239,23 +246,26 @@ class _Counter extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: done ? AppColors.green : AppColors.goldLight,
+        color: done ? AppColors.primary : AppColors.accentSoft,
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (done)
-            const Icon(Icons.check_circle, color: AppColors.gold, size: 22),
+            const Icon(Icons.check_circle, color: AppColors.accent, size: 22),
           if (done) const SizedBox(width: 6),
           Text(
             done
-                ? 'تم (${Arabic.digits(total)})'
-                : '${Arabic.digits(count)} من ${Arabic.digits(total)}',
+                ? context.tr('adhkar_done', {'n': context.num(total)})
+                : context.tr('adhkar_counter', {
+                    'count': context.num(count),
+                    'total': context.num(total),
+                  }),
             style: TextStyle(
               fontSize: 19,
               fontWeight: FontWeight.w700,
-              color: done ? AppColors.white : AppColors.green,
+              color: done ? AppColors.white : AppColors.primary,
             ),
           ),
         ],
