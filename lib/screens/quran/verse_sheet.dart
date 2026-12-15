@@ -5,6 +5,7 @@ import '../../data/ayah_reciters.dart';
 import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
 import '../settings_screen.dart' show pickOption;
+import 'ayah_card_screen.dart';
 import '../../widgets/common.dart';
 import '../../l10n/strings.dart';
 import '../../services/quran_text_api.dart';
@@ -133,6 +134,19 @@ class _VerseSheetState extends State<VerseSheet> {
                     icon: const Icon(Icons.copy),
                     label: Text(context.tr('copy_verse')),
                   ),
+                ),
+                const SizedBox(width: 6),
+                IconButton.outlined(
+                  tooltip: context.tr('ayah_card'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => AyahCardScreen(
+                        text: widget.text,
+                        reference: widget.reference,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.image_outlined),
                 ),
               ],
             ),

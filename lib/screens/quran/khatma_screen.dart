@@ -137,6 +137,41 @@ class KhatmaScreen extends StatelessWidget {
           label: Text(context.tr('khatma_set_page')),
         ),
         const SizedBox(height: 8),
+        Card(
+          child: Column(
+            children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.notifications_active_outlined,
+                    color: AppColors.primary),
+                title: Text(context.tr('khatma_remind')),
+                subtitle: Text(context.tr('khatma_remind_hint')),
+                value: s.khatmaRemindOn,
+                onChanged: (v) => s.setExtras(khatmaRemind: v),
+              ),
+              if (s.khatmaRemindOn)
+                ListTile(
+                  leading: const Icon(Icons.schedule, color: AppColors.primary),
+                  title: Text(context.tr('remind_time')),
+                  trailing: Text(
+                    context.time(DateTime(2000, 1, 1,
+                        s.khatmaRemindMinute ~/ 60, s.khatmaRemindMinute % 60)),
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                  ),
+                  onTap: () async {
+                    final m = s.khatmaRemindMinute;
+                    final t = await showTimePicker(
+                      context: context,
+                      initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+                    );
+                    if (t != null) {
+                      await s.setExtras(khatmaRemindAt: t.hour * 60 + t.minute);
+                    }
+                  },
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
         Text(
           context.tr('khatma_hint'),
           style: const TextStyle(fontSize: 14, color: AppColors.textSoft),

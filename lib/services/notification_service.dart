@@ -9,6 +9,7 @@ import '../l10n/strings.dart';
 import '../utils/arabic.dart';
 import 'alert_sounds.dart';
 import 'prayer_service.dart';
+import 'quran_service.dart';
 import '../data/fasting_data.dart';
 import 'settings_service.dart';
 
@@ -260,6 +261,8 @@ class NotificationService {
           (s.duhaOn ? 1 : 0) +
           (s.afterFajrMaghribOn ? 2 : 0) +
           (s.dailyHadithOn ? 1 : 0) +
+          (s.kahfOn ? 1 : 0) +
+          (s.khatmaRemindOn && s.hasKhatma ? 1 : 0) +
           (s.fastReminders.isNotEmpty || s.suhoorOn || s.iftarOn ? 1 : 0) +
           (Fasting.isRamadan(now, s.hijriOffset) ||
                   Fasting.isRamadan(
@@ -351,6 +354,40 @@ class NotificationService {
             soft,
             payload: 'hadith',
           );
+        }
+
+        // سورة الكهف صباح الجمعة
+        if (s.kahfOn && day.weekday == DateTime.friday) {
+          await at(
+            _atMinute(day, s.kahfMinute),
+            t('notif_kahf_title'),
+            t('notif_kahf_body'),
+            soft,
+            payload: 'kahf',
+          );
+        }
+
+        // ورد الختمة اليومي
+        if (s.khatmaRemindOn && s.hasKhatma) {
+          final perDayPages = (QuranService.totalPages / s.khatmaDays).ceil();
+          final dayNo = DateTime(day.year, day.month, day.day)
+                  .difference(DateTime(s.khatmaStart!.year, s.khatmaStart!.month,
+                      s.khatmaStart!.day))
+                  .inDays +
+              1;
+          final target = (perDayPages * dayNo).clamp(1, QuranService.totalPages);
+          if (s.khatmaPage < QuranService.totalPages && dayNo <= s.khatmaDays) {
+            await at(
+              _atMinute(day, s.khatmaRemindMinute),
+              t('notif_khatma_title'),
+              t('notif_khatma_body', {
+                'from': s.khatmaPage + 1,
+                'to': target,
+              }),
+              soft,
+              payload: 'khatma',
+            );
+          }
         }
 
         for (final p in PrayerName.values) {

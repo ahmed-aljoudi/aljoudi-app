@@ -281,6 +281,18 @@ class RemindersScreen extends StatelessWidget {
               onTime: (m) => s.setExtras(dailyHadithAt: m),
             ),
           ),
+          Card(
+            child: _timeTile(
+              context,
+              icon: Icons.wb_sunny_outlined,
+              titleKey: 'kahf_notif',
+              subtitleKey: 'kahf_notif_hint',
+              on: s.kahfOn,
+              minute: s.kahfMinute,
+              onToggle: (v) => s.setExtras(kahf: v),
+              onTime: (m) => s.setExtras(kahfAt: m),
+            ),
+          ),
         ],
       ),
     );

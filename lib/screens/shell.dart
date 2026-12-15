@@ -12,6 +12,10 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/mini_player.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:in_app_review/in_app_review.dart';
+import '../services/quran_service.dart';
+import 'quran/khatma_screen.dart';
+import 'quran/quran_reader_screen.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'settings/location_screen.dart';
 import 'adhkar/adhkar_list_screen.dart';
@@ -67,6 +71,15 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           : const FastingScreen();
     } else if (payload == 'dhikr') {
       page = const TasbeehScreen();
+    } else if (payload == 'kahf') {
+      page = QuranReaderScreen(initialPage: QuranService.firstPageOf(18));
+    } else if (payload == 'khatma') {
+      final nav = Navigator.of(context);
+      page = KhatmaScreen(
+        onOpen: (p) => nav.push(
+          MaterialPageRoute(builder: (_) => QuranReaderScreen(initialPage: p)),
+        ),
+      );
     } else {
       setState(() => _index = 0);
     }
@@ -103,6 +116,21 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       _onSettingsChanged();
       _checkTravel();
     }
+  }
+
+  /// طلب التقييم من نافذة جوجل نفسها، بعد ٥ أيام استعمال، ومرة وحدة بس
+  Future<void> _maybeAskReview(SettingsService s) async {
+    try {
+      await s.markUsedToday();
+      if (!s.shouldAskReview) return;
+      final r = InAppReview.instance;
+      if (await r.isAvailable()) {
+        await Future<void>.delayed(const Duration(seconds: 20));
+        if (!mounted) return;
+        await r.requestReview();
+      }
+      await s.setReviewAsked();
+    } catch (_) {}
   }
 
   bool _travelWarned = false;
@@ -148,6 +176,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     final s = AppScope.read(context);
     _onSettingsChanged();
     _checkTravel();
+    _maybeAskReview(s);
     final launch = NotificationService.launchPayload;
     if (launch != null) {
       NotificationService.launchPayload = null;

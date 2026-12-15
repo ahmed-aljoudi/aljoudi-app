@@ -145,6 +145,13 @@ class SettingsService extends ChangeNotifier {
   bool afterFajrMaghribOn = true; // أذكار بعد صلاة الفجر والمغرب
   bool dailyHadithOn = false; // حديث ونصيحة اليوم
   int dailyHadithMinute = 9 * 60;
+  // طلب التقييم: مرة وحدة بس، بعد استعمال حقيقي (مو أول ما يفتح التطبيق)
+  Set<String> usedDays = {};
+  bool reviewAsked = false;
+  bool kahfOn = false; // تذكير سورة الكهف صباح الجمعة
+  int kahfMinute = 9 * 60;
+  bool khatmaRemindOn = false; // تذكير الورد اليومي للختمة
+  int khatmaRemindMinute = 20 * 60;
 
   // ---------- الصيام ورمضان ----------
   /// تعديل التاريخ الهجري بالأيام (-٢ لحد +٢) حسب إعلان بلدك
@@ -260,6 +267,12 @@ class SettingsService extends ChangeNotifier {
     afterFajrMaghribOn = _prefs.getBool('afterFajrMaghribOn') ?? true;
     dailyHadithOn = _prefs.getBool('dailyHadithOn') ?? false;
     dailyHadithMinute = _prefs.getInt('dailyHadithMinute') ?? 9 * 60;
+    usedDays = (_prefs.getStringList('usedDays') ?? const []).toSet();
+    reviewAsked = _prefs.getBool('reviewAsked') ?? false;
+    kahfOn = _prefs.getBool('kahfOn') ?? false;
+    kahfMinute = _prefs.getInt('kahfMinute') ?? 9 * 60;
+    khatmaRemindOn = _prefs.getBool('khatmaRemindOn') ?? false;
+    khatmaRemindMinute = _prefs.getInt('khatmaRemindMinute') ?? 20 * 60;
     hijriOffset = _prefs.getInt('hijriOffset') ?? 0;
     locationExplained = _prefs.getBool('locationExplained') ?? false;
     final fr = _prefs.getStringList('fastReminders');
@@ -322,7 +335,19 @@ class SettingsService extends ChangeNotifier {
     bool? afterFajrMaghrib,
     bool? dailyHadith,
     int? dailyHadithAt,
+    bool? kahf,
+    int? kahfAt,
+    bool? khatmaRemind,
+    int? khatmaRemindAt,
   }) async {
+    if (kahf != null) kahfOn = kahf;
+    if (kahfAt != null) kahfMinute = kahfAt;
+    if (khatmaRemind != null) khatmaRemindOn = khatmaRemind;
+    if (khatmaRemindAt != null) khatmaRemindMinute = khatmaRemindAt;
+    await _prefs.setBool('kahfOn', kahfOn);
+    await _prefs.setInt('kahfMinute', kahfMinute);
+    await _prefs.setBool('khatmaRemindOn', khatmaRemindOn);
+    await _prefs.setInt('khatmaRemindMinute', khatmaRemindMinute);
     if (fajrWake != null) fajrWakeOn = fajrWake;
     if (fajrWakeMin != null) fajrWakeMinutes = fajrWakeMin;
     if (tahajjud != null) tahajjudOn = tahajjud;
@@ -559,6 +584,12 @@ class SettingsService extends ChangeNotifier {
         afterFajrMaghribOn,
         dailyHadithOn,
         dailyHadithMinute,
+        kahfOn,
+        kahfMinute,
+        khatmaRemindOn,
+        khatmaRemindMinute,
+        khatmaStart,
+        khatmaDays,
         hijriOffset,
         (fastReminders.toList()..sort()).join(','),
         fastRemindMinute,
@@ -655,6 +686,26 @@ class SettingsService extends ChangeNotifier {
   }
 
   void refreshLastPage() => notifyListeners();
+
+  /// يسجّل إن اليوم استعمل التطبيق (نحتاجه بس حتى نعرف وقت طلب التقييم)
+  Future<void> markUsedToday() async {
+    if (reviewAsked) return;
+    final n = DateTime.now();
+    final k = '${n.year}-${n.month}-${n.day}';
+    if (usedDays.add(k)) {
+      await _prefs.setStringList('usedDays', usedDays.toList());
+    }
+  }
+
+  /// نطلب التقييم بعد ما يستعمل التطبيق ٥ أيام مختلفة، ومرة وحدة بس
+  bool get shouldAskReview => !reviewAsked && usedDays.length >= 5;
+
+  Future<void> setReviewAsked() async {
+    reviewAsked = true;
+    usedDays = {};
+    await _prefs.setBool('reviewAsked', true);
+    await _prefs.remove('usedDays');
+  }
 
   /// آخر آية وقف عندها بالقراءة (تنحفظ تلقائياً لما يضغط على آية)
   Future<void> setLastAyah(int surah, int ayah, {bool notify = true}) async {
