@@ -396,4 +396,18 @@ const Map<String, String> kStringsAr = {
   'ayah_card_style': 'اختار شكل البطاقة',
   'ayah_card_share': 'شارك الصورة',
   'share_failed': 'ما گدرنا نشارك، حاول مرة ثانية',
+  // ---------- موسوعة الأحاديث ----------
+  'home_hadith': 'الأحاديث',
+  'hadith_title': 'الأحاديث النبوية',
+  'hadith_intro': 'أحاديث مختارة ويا درجتها وتخريجها وشرحها وفوائدها، مرتبة حسب المواضيع. اللي تفتحه ينحفظ ويشتغل بعدين بدون نت.',
+  'hadith_all_in_section': 'كل أحاديث هذا القسم',
+  'hadith_count': '{n} حديث',
+  'hadith_explanation': 'الشرح',
+  'hadith_benefits': 'من فوائد الحديث',
+  'hadith_words': 'معاني الكلمات',
+  'hadith_reference': 'المراجع',
+  'source_hadeethenc': 'الأحاديث وشرحها من موسوعة الأحاديث النبوية HadeethEnc.com',
+  'share': 'شارك',
+  'copy': 'انسخ',
+  'copied': 'تم النسخ ✓',
 };

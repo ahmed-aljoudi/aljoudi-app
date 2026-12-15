@@ -15,6 +15,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:in_app_review/in_app_review.dart';
 import '../services/quran_service.dart';
 import 'quran/khatma_screen.dart';
+import 'hadith/hadith_screens.dart';
 import 'quran/quran_reader_screen.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'settings/location_screen.dart';
@@ -71,6 +72,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           : const FastingScreen();
     } else if (payload == 'dhikr') {
       page = const TasbeehScreen();
+    } else if (payload == 'hadith') {
+      page = const HadithHomeScreen();
     } else if (payload == 'kahf') {
       page = QuranReaderScreen(initialPage: QuranService.firstPageOf(18));
     } else if (payload == 'khatma') {

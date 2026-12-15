@@ -20,6 +20,7 @@ import '../widgets/common.dart';
 import 'about_screen.dart';
 import 'audio/live_screen.dart';
 import 'fasting/fasting_screen.dart';
+import 'hadith/hadith_screens.dart';
 import 'fasting/ramadan_screen.dart';
 import 'contact_screen.dart';
 import 'prayer_times_screen.dart';
@@ -114,6 +115,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   icon: Icons.menu_book_rounded,
                   label: context.tr('home_quran'),
                   onTap: () => widget.onOpenTab(1),
+                ),
+                BigTile(
+                  icon: Icons.auto_stories_rounded,
+                  label: context.tr('home_hadith'),
+                  onTap: () => _push(const HadithHomeScreen()),
                 ),
                 BigTile(
                   icon: Icons.wb_twilight_rounded,

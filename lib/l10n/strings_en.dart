@@ -394,4 +394,18 @@ const Map<String, String> kStringsEn = {
   'ayah_card_style': 'Choose a card style',
   'ayah_card_share': 'Share image',
   'share_failed': "Couldn't share, please try again",
+  // ---------- Hadith encyclopedia ----------
+  'home_hadith': 'Hadith',
+  'hadith_title': 'Prophetic Hadith',
+  'hadith_intro': 'Selected hadiths with their grade, source, explanation and lessons, sorted by topic. What you open is saved for offline use.',
+  'hadith_all_in_section': 'All hadiths in this section',
+  'hadith_count': '{n} hadiths',
+  'hadith_explanation': 'Explanation',
+  'hadith_benefits': 'Lessons from the hadith',
+  'hadith_words': 'Word meanings',
+  'hadith_reference': 'References',
+  'source_hadeethenc': 'Hadiths and explanations from the Encyclopedia of Translated Prophetic Hadiths, HadeethEnc.com',
+  'share': 'Share',
+  'copy': 'Copy',
+  'copied': 'Copied ✓',
 };
