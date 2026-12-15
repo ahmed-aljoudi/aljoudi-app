@@ -95,9 +95,9 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".Icon_qubba_name"
+            android:name=".Icon_classic"
             android:targetActivity=".MainActivity"
-            android:icon="@mipmap/ic_launcher_qubba_name"
+            android:icon="@mipmap/ic_launcher_classic"
             android:enabled="false"
             android:exported="true">
             <intent-filter>

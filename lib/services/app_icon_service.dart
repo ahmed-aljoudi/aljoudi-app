@@ -17,15 +17,11 @@ class AppIconService {
 
   static const List<AppIconOption> options = [
     AppIconOption('default', 'icon_default', 'assets/images/icon_default.png'),
-    AppIconOption(
-      'qubba_name',
-      'icon_qubba_name',
-      'assets/images/icon_qubba_name.png',
-    ),
     AppIconOption('qubba', 'icon_qubba', 'assets/images/icon_qubba.png'),
     AppIconOption('jabal', 'icon_jabal', 'assets/images/icon_jabal.png'),
     AppIconOption('mushaf', 'icon_mushaf', 'assets/images/icon_mushaf.png'),
     AppIconOption('name', 'icon_name', 'assets/images/icon_name.png'),
+    AppIconOption('classic', 'icon_classic', 'assets/images/icon_classic.png'),
   ];
 
   static bool get supported =>

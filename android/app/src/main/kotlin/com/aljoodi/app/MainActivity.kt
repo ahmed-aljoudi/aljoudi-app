@@ -15,7 +15,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : AudioServiceActivity() {
 
     // أسماء الأيقونات (لازم تطابق activity-alias بـ AndroidManifest.xml)
-    private val icons = listOf("default", "jabal", "name", "mushaf", "qubba", "qubba_name")
+    private val icons = listOf("default", "jabal", "name", "mushaf", "qubba", "classic")
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
