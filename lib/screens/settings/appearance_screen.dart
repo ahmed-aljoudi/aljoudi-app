@@ -1,0 +1,179 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/strings.dart';
+import '../../services/app_icon_service.dart';
+import '../../services/settings_service.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/common.dart';
+
+/// اختيار مجموعة ألوان التطبيق: دوائر ملوّنة، الضغط عليها يغيّر الألوان فوراً
+class PaletteChooser extends StatelessWidget {
+  const PaletteChooser({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+      child: Wrap(
+        spacing: 10,
+        runSpacing: 12,
+        alignment: WrapAlignment.center,
+        children: [
+          for (final p in kPalettes)
+            Semantics(
+              button: true,
+              selected: p.id == s.colorTheme,
+              label: context.isAr ? p.nameAr : p.nameEn,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: () => s.setColorTheme(p.id),
+                child: SizedBox(
+                  width: 92,
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 52,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: p.gradient,
+                          ),
+                          border: Border.all(
+                            color: p.id == s.colorTheme
+                                ? AppColors.text
+                                : Colors.transparent,
+                            width: 3,
+                          ),
+                        ),
+                        child: p.id == s.colorTheme
+                            ? const Icon(Icons.check, color: Colors.white)
+                            : null,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        (context.isAr ? p.nameAr : p.nameEn).split(' (').first,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        style: const TextStyle(fontSize: 14),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// اختيار أيقونة التطبيق (أندرويد)
+class AppIconScreen extends StatefulWidget {
+  const AppIconScreen({super.key});
+  @override
+  State<AppIconScreen> createState() => _AppIconScreenState();
+}
+
+class _AppIconScreenState extends State<AppIconScreen> {
+  String? _current;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    AppIconService.current().then((v) {
+      if (mounted) setState(() => _current = v);
+    });
+  }
+
+  Future<void> _pick(String id) async {
+    if (_busy || id == _current) return;
+    setState(() => _busy = true);
+    final ok = await AppIconService.set(id);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (ok) _current = id;
+    });
+    showSnack(context, context.tr(ok ? 'icon_changed' : 'icon_failed'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(context.tr('icon_title'))),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 8),
+            child: Text(
+              context.tr(
+                AppIconService.supported ? 'icon_intro' : 'icon_android_only',
+              ),
+              style: TextStyle(fontSize: 16, color: AppColors.textSoft),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 16,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final o in AppIconService.options)
+                  InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: AppIconService.supported ? () => _pick(o.id) : null,
+                    child: SizedBox(
+                      width: 104,
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(3),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(24),
+                              border: Border.all(
+                                color: o.id == _current
+                                    ? AppColors.primary
+                                    : Colors.transparent,
+                                width: 3,
+                              ),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(20),
+                              child: Image.asset(
+                                o.preview,
+                                width: 88,
+                                height: 88,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            context.tr(o.nameKey),
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            style: const TextStyle(fontSize: 14),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (_busy)
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Center(child: CircularProgressIndicator()),
+            ),
+        ],
+      ),
+    );
+  }
+}

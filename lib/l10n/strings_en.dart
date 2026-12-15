@@ -465,4 +465,18 @@ const Map<String, String> kStringsEn = {
   'notif_iqama_body':
       'The prayer is starting now. May Allah accept it from you',
   'iqama_at': 'Iqama {t}',
+  'st_colors': 'App colors',
+  'icon_title': 'App icon',
+  'icon_hint': 'Choose the icon on your home screen',
+  'icon_intro':
+      'Pick the icon you like. Some phones take a few seconds to update, and the app may close for a moment.',
+  'icon_android_only': 'Changing the icon is available on Android only.',
+  'icon_changed': 'Icon changed, it may take a few seconds to show',
+  'icon_failed': 'Could not change the icon, please try again',
+  'icon_default': 'Main',
+  'icon_qubba_name': 'Dome and name',
+  'icon_qubba': 'Dome and crescent',
+  'icon_jabal': 'Mount Judi',
+  'icon_mushaf': 'Mushaf and light',
+  'icon_name': 'Aljoodi name',
 };

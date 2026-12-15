@@ -11,6 +11,7 @@ import 'package:aljoodi/screens/quran/khatma_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
+import 'package:aljoodi/screens/settings/appearance_screen.dart';
 import 'package:aljoodi/screens/settings/iqama_screen.dart';
 import 'package:aljoodi/screens/settings/location_screen.dart';
 import 'package:aljoodi/screens/settings/reminders_screen.dart';
@@ -38,6 +39,12 @@ void main() {
   for (final big in [false, true]) {
     for (final dark in [false, true]) {
       for (final lang in kLanguages.map((l) => l.code)) {
+        final palette =
+            kPalettes[(kLanguages.indexWhere((l) => l.code == lang) +
+                        (dark ? 1 : 0) +
+                        (big ? 2 : 0)) %
+                    kPalettes.length]
+                .id;
         for (final entry in {
           'home': (BuildContext c) => HomeScreen(onOpenTab: (_) {}),
           'settings': (BuildContext c) => const SettingsScreen(),
@@ -60,6 +67,7 @@ void main() {
           'sounds': (BuildContext c) => const AlertSoundsScreen(),
           'location': (BuildContext c) => const LocationScreen(),
           'iqama': (BuildContext c) => const IqamaScreen(),
+          'icon': (BuildContext c) => const AppIconScreen(),
         }.entries) {
           testWidgets('${entry.key} $lang dark=$dark big=$big', (tester) async {
             SharedPreferences.setMockInitialValues({
@@ -67,10 +75,12 @@ void main() {
               'appTheme': dark ? 'dark' : 'light',
               'onboardingDone': true,
               'iqamaOn': big,
+              'colorTheme': palette,
             });
             final prefs = await SharedPreferences.getInstance();
             final s = SettingsService(prefs);
             AppTheme.applyDark(dark);
+            AppTheme.applyPalette(palette);
             await tester.binding.setSurfaceSize(
               big ? const Size(360, 780) : const Size(420, 900),
             );

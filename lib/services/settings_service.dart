@@ -142,6 +142,9 @@ class SettingsService extends ChangeNotifier {
 
   /// شكل التطبيق: 'system' يتبع الموبايل، 'light' نهاري، 'dark' ليلي
   String appTheme = 'system';
+
+  /// مجموعة ألوان التطبيق (kPalettes)، الافتراضية الدافئة
+  String colorTheme = 'warm';
   bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
   bool keepScreenOn = true;
   bool showTranslation = false;
@@ -274,6 +277,7 @@ class SettingsService extends ChangeNotifier {
     mushafColor = _prefs.getInt('mushafColor') ?? 0;
     nightMode = _prefs.getBool('nightMode') ?? false;
     appTheme = _prefs.getString('appTheme') ?? 'system';
+    colorTheme = _prefs.getString('colorTheme') ?? 'warm';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
@@ -474,6 +478,12 @@ class SettingsService extends ChangeNotifier {
   Future<void> setNightMode(bool v) async {
     nightMode = v;
     await _prefs.setBool('nightMode', v);
+    notifyListeners();
+  }
+
+  Future<void> setColorTheme(String v) async {
+    colorTheme = v;
+    await _prefs.setString('colorTheme', v);
     notifyListeners();
   }
 

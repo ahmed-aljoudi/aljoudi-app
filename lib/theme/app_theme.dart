@@ -1,31 +1,166 @@
 import 'package:material_ui/material_ui.dart';
 
-/// ألوان الجودي: دافية ومريحة، برتقالي يميل للأصفر ولمسة وردي هادي.
-/// إذا تريد تغيّر لون التطبيق كله، غيّر الألوان هنا بس.
+/// مجموعة ألوان يختارها المستخدم من الإعدادات. الافتراضية: "دافئ".
+class AppPalette {
+  final String id;
+  final String nameAr;
+  final String nameEn;
+  final Color primary; // للأشرطة والأزرار (الكتابة البيضاء تبين عليه)
+  final Color primaryDark; // نفسه بالوضع الليلي (أفتح شوية)
+  final Color primaryMid;
+  final Color primarySoft;
+  final Color accent;
+  final Color accentSoft;
+  final Color pink;
+  final Color pinkSoft;
+  final Color cream; // خلفية الشاشات بالنهار
+  final List<Color> gradient; // تدرّج العناوين
+  const AppPalette({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+    required this.primary,
+    required this.primaryDark,
+    required this.primaryMid,
+    required this.primarySoft,
+    required this.accent,
+    required this.accentSoft,
+    required this.pink,
+    required this.pinkSoft,
+    required this.cream,
+    required this.gradient,
+  });
+}
+
+/// كل مجموعات الألوان. أول وحدة هي الافتراضية.
+/// حتى تضيف مجموعة: انسخ وحدة وغيّر ألوانها (تأكد الكتابة البيضاء تبين على primary).
+const List<AppPalette> kPalettes = [
+  AppPalette(
+    id: 'warm',
+    nameAr: 'دافئ (برتقالي وأصفر ووردي)',
+    nameEn: 'Warm (orange, yellow, pink)',
+    primary: Color(0xFFB4501A),
+    primaryDark: Color(0xFFD46C30),
+    primaryMid: Color(0xFFE07B39),
+    primarySoft: Color(0xFFFDE8D7),
+    accent: Color(0xFFF2B33D),
+    accentSoft: Color(0xFFFCEBC4),
+    pink: Color(0xFFEE9FB2),
+    pinkSoft: Color(0xFFFCE6EC),
+    cream: Color(0xFFFFF8F1),
+    gradient: [Color(0xFFD9692B), Color(0xFFF2A93B), Color(0xFFEE9FB2)],
+  ),
+  AppPalette(
+    id: 'rose',
+    nameAr: 'وردي',
+    nameEn: 'Rose',
+    primary: Color(0xFFA8385A),
+    primaryDark: Color(0xFFCC5C7D),
+    primaryMid: Color(0xFFD9668A),
+    primarySoft: Color(0xFFFCE4EC),
+    accent: Color(0xFFF2B33D),
+    accentSoft: Color(0xFFFCEBC4),
+    pink: Color(0xFFEE9FB2),
+    pinkSoft: Color(0xFFFCE6EC),
+    cream: Color(0xFFFFF7F8),
+    gradient: [Color(0xFFC2456B), Color(0xFFE98AA6), Color(0xFFF6C27A)],
+  ),
+  AppPalette(
+    id: 'gold',
+    nameAr: 'ذهبي',
+    nameEn: 'Gold',
+    primary: Color(0xFF8A5A00),
+    primaryDark: Color(0xFFB37A1A),
+    primaryMid: Color(0xFFC98A14),
+    primarySoft: Color(0xFFFBEFD3),
+    accent: Color(0xFFE8B84A),
+    accentSoft: Color(0xFFFAEDC8),
+    pink: Color(0xFFEE9FB2),
+    pinkSoft: Color(0xFFFCE6EC),
+    cream: Color(0xFFFFFAF0),
+    gradient: [Color(0xFFA86A08), Color(0xFFE2A93A), Color(0xFFF4D58A)],
+  ),
+  AppPalette(
+    id: 'green',
+    nameAr: 'أخضر',
+    nameEn: 'Green',
+    primary: Color(0xFF1E6B4F),
+    primaryDark: Color(0xFF3A8F6C),
+    primaryMid: Color(0xFF3E9A74),
+    primarySoft: Color(0xFFDDF0E6),
+    accent: Color(0xFFD4A73A),
+    accentSoft: Color(0xFFF6EBCF),
+    pink: Color(0xFFEE9FB2),
+    pinkSoft: Color(0xFFFCE6EC),
+    cream: Color(0xFFF7FAF5),
+    gradient: [Color(0xFF17543E), Color(0xFF2F8A63), Color(0xFFC9A646)],
+  ),
+  AppPalette(
+    id: 'blue',
+    nameAr: 'أزرق هادئ',
+    nameEn: 'Calm blue',
+    primary: Color(0xFF1F5F8B),
+    primaryDark: Color(0xFF3D83B5),
+    primaryMid: Color(0xFF3D8BC0),
+    primarySoft: Color(0xFFDCEBF6),
+    accent: Color(0xFFE9B649),
+    accentSoft: Color(0xFFF8EBCB),
+    pink: Color(0xFFEE9FB2),
+    pinkSoft: Color(0xFFFCE6EC),
+    cream: Color(0xFFF6F9FC),
+    gradient: [Color(0xFF1B4F75), Color(0xFF3D8BC0), Color(0xFF8FC6E6)],
+  ),
+  AppPalette(
+    id: 'violet',
+    nameAr: 'بنفسجي',
+    nameEn: 'Violet',
+    primary: Color(0xFF6A3E91),
+    primaryDark: Color(0xFF9060BA),
+    primaryMid: Color(0xFF9466BE),
+    primarySoft: Color(0xFFEDE3F6),
+    accent: Color(0xFFE9B649),
+    accentSoft: Color(0xFFF8EBCB),
+    pink: Color(0xFFEE9FB2),
+    pinkSoft: Color(0xFFFCE6EC),
+    cream: Color(0xFFFAF7FC),
+    gradient: [Color(0xFF5A3380), Color(0xFF9466BE), Color(0xFFE5A8C8)],
+  ),
+];
+
+AppPalette paletteById(String id) =>
+    kPalettes.firstWhere((p) => p.id == id, orElse: () => kPalettes.first);
+
+/// ألوان الجودي: الافتراضية دافية ومريحة، برتقالي يميل للأصفر ولمسة وردي هادي.
+/// المستخدم يقدر يختار مجموعة ثانية من الإعدادات ([kPalettes]).
 class AppColors {
   AppColors._();
 
   /// الوضع الليلي لكل التطبيق. يتغيّر من [AppTheme.applyDark] بس.
   static bool dark = false;
 
-  // اللون الأساسي: برتقالي دافي غامق (للأشرطة والأزرار، والكتابة البيضاء تبين عليه)
-  static Color get primary =>
-      dark ? const Color(0xFFD46C30) : const Color(0xFFB4501A);
-  static Color get primaryMid =>
-      dark ? const Color(0xFFE8914F) : const Color(0xFFE07B39);
+  /// مجموعة الألوان الحالية. تتغيّر من [AppTheme.applyPalette] بس.
+  static AppPalette palette = kPalettes.first;
+
+  static const Color _darkBg = Color(0xFF17110D);
+  static Color _mixDark(Color c, double t) => Color.lerp(_darkBg, c, t)!;
+
+  // اللون الأساسي (للأشرطة والأزرار، والكتابة البيضاء تبين عليه)
+  static Color get primary => dark ? palette.primaryDark : palette.primary;
+  static Color get primaryMid => dark
+      ? Color.lerp(palette.primaryMid, Colors.white, .12)!
+      : palette.primaryMid;
   static Color get primarySoft =>
-      dark ? const Color(0xFF33241B) : const Color(0xFFFDE8D7);
-  // اللون المساعد: أصفر عسلي
-  static Color get accent => const Color(0xFFF2B33D);
+      dark ? _mixDark(palette.primaryDark, .2) : palette.primarySoft;
+  // اللون المساعد
+  static Color get accent => palette.accent;
   static Color get accentSoft =>
-      dark ? const Color(0xFF3A2D1E) : const Color(0xFFFCEBC4);
+      dark ? _mixDark(palette.accent, .16) : palette.accentSoft;
   // وردي هادي
-  static Color get pink => const Color(0xFFEE9FB2);
+  static Color get pink => palette.pink;
   static Color get pinkSoft =>
-      dark ? const Color(0xFF3C2730) : const Color(0xFFFCE6EC);
+      dark ? _mixDark(palette.pink, .16) : palette.pinkSoft;
   // خلفية الشاشات
-  static Color get cream =>
-      dark ? const Color(0xFF17110D) : const Color(0xFFFFF8F1);
+  static Color get cream => dark ? _darkBg : palette.cream;
   // خلفية البطاقات والحقول والنوافذ
   static Color get surface =>
       dark ? const Color(0xFF241C17) : const Color(0xFFFFFFFF);
@@ -40,13 +175,13 @@ class AppColors {
   static Color get danger =>
       dark ? const Color(0xFFF2867E) : const Color(0xFFB3261E);
 
-  /// تدرّج الألوان للعناوين: برتقالي ← أصفر ← وردي
+  /// تدرّج الألوان للعناوين
   static LinearGradient get warmGradient => LinearGradient(
     begin: AlignmentDirectional.topStart,
     end: AlignmentDirectional.bottomEnd,
     colors: dark
-        ? const [Color(0xFF8E3F14), Color(0xFFA8681E), Color(0xFF8C5260)]
-        : const [Color(0xFFD9692B), Color(0xFFF2A93B), Color(0xFFEE9FB2)],
+        ? [for (final c in palette.gradient) Color.lerp(c, Colors.black, .4)!]
+        : palette.gradient,
   );
 }
 
@@ -60,6 +195,14 @@ class AppTheme {
   /// خط Tajawal ما بيه حروف الكردية (ڕ ێ ۆ ڵ ە)، فللكردية نستعمل خط
   /// النظام (Noto) اللي يدعمها كاملة.
   static String? fontFor(String lang) => lang == 'ckb' ? null : uiFont;
+
+  /// يغيّر مجموعة ألوان التطبيق. يرجّع true إذا تغيّر شي.
+  static bool applyPalette(String id) {
+    final p = paletteById(id);
+    if (identical(AppColors.palette, p)) return false;
+    AppColors.palette = p;
+    return true;
+  }
 
   /// يغيّر ألوان التطبيق كله لليلي أو النهاري. يرجّع true إذا تغيّر شي.
   static bool applyDark(bool dark) {

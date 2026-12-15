@@ -15,6 +15,8 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'audio/listen_screen.dart';
 import 'settings/alert_sounds_screen.dart';
+import '../services/app_icon_service.dart';
+import 'settings/appearance_screen.dart';
 import 'settings/iqama_screen.dart';
 import 'settings/location_screen.dart';
 import 'settings/reliability_screen.dart';
@@ -63,6 +65,33 @@ class SettingsScreen extends StatelessWidget {
                 selected: {s.appTheme},
                 onSelectionChanged: (v) => s.setAppTheme(v.first),
               ),
+            ),
+          ),
+          Card(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 4),
+                  child: Text(
+                    context.tr('st_colors'),
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const PaletteChooser(),
+                if (AppIconService.supported) ...[
+                  const Divider(height: 1),
+                  _NavTile(
+                    icon: Icons.apps_rounded,
+                    title: context.tr('icon_title'),
+                    subtitle: context.tr('icon_hint'),
+                    page: const AppIconScreen(),
+                  ),
+                ],
+              ],
             ),
           ),
           // ---------------- اللغة ----------------
