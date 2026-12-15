@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:aljoodi/app.dart';
 import 'package:aljoodi/data/adhkar_data.dart';
 import 'package:aljoodi/screens/adhkar/adhkar_list_screen.dart';
+import 'package:aljoodi/screens/library/library_screen.dart';
 import 'package:aljoodi/screens/qibla_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/screens/settings_screen.dart';
@@ -151,6 +152,10 @@ void main() {
       addTearDown(() => QiblaScreen.debugEvents = null);
       await shot(t, '5_qibla', (t, c) => push(t, c, const QiblaScreen()));
     });
+    testWidgets(
+      '${size.name} 7 library',
+      (t) => shot(t, '7_library', (t, c) => push(t, c, const LibraryScreen())),
+    );
     testWidgets(
       '${size.name} 6 settings',
       (t) =>
