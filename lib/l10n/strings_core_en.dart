@@ -102,7 +102,7 @@ const Map<String, String> kCoreStringsEn = {
   'about_privacy_text':
       "Aljoodi doesn't collect any personal information. It needs no account or sign-in, and has no ads or tracking.\n\n"
       '• The Quran text, adhkar and prayer times are stored inside the app and work offline.\n'
-      '• The internet is used only when you ask for it: recitations and radio, tafsirs and translations, hadiths with explanations, and the color-coded mushaf. These come from open Islamic services, and we send them nothing about you.\n'
+      '• The internet is used only when you ask for it: recitations and radio, tafsirs and translations, hadiths with explanations, library books, and the color-coded mushaf. These come from open Islamic services, and we send them nothing about you.\n'
       '• Location (GPS) is optional: it is used once to calculate prayer times and the qibla and stays on your device. You can pick your city from the list instead.\n'
       '• The compass is used only to show the qibla direction, and nothing is saved.\n'
       '• Your settings, bookmarks, khatma and downloads are saved on your device only.\n'
@@ -116,6 +116,7 @@ const Map<String, String> kCoreStringsEn = {
       '• Quran text: the Tanzil project (Tanzil.net), under the Creative Commons Attribution 3.0 license, copied word for word without changes.\n'
       '• Adhkar: from the book Hisn al-Muslim and the hadith books named under each dhikr.\n'
       '• Recitations and radio: mp3quran.net. Ayah audio, tafsirs, translations and the color-coded mushaf: alquran.cloud.\n'
+      '• Library: seerah and hadith books from Wikisource (CC BY-SA); the extra tafsirs from the QUL library via the tafsir_api project (MIT).\n'
       '• Hadiths and explanations: the Encyclopedia of Translated Prophetic Hadiths, HadeethEnc.com.\n'
       '• Prayer times and qibla: the open-source Adhan library (MIT license). City search: Open-Meteo and GeoNames.\n'
       '• Fonts: Amiri and Tajawal, under the SIL Open Font License.',

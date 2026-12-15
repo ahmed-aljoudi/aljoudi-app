@@ -1,3 +1,5 @@
+import 'package:aljoodi/config/library_config.dart';
+import 'package:aljoodi/screens/library/library_screen.dart';
 import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/screens/about_screen.dart';
 import 'package:aljoodi/screens/adhkar/adhkar_menu_screen.dart';
@@ -72,6 +74,9 @@ void main() {
           'silent': (BuildContext c) => const SilentScreen(),
           'remind': (BuildContext c) => const ShareReminderScreen(),
           'icon': (BuildContext c) => const AppIconScreen(),
+          'library': (BuildContext c) => const LibraryScreen(),
+          'tafsir_book': (BuildContext c) =>
+              TafsirBookScreen(edition: LibraryConfig.tafsirs.first),
         }.entries) {
           testWidgets('${entry.key} $lang dark=$dark big=$big', (tester) async {
             SharedPreferences.setMockInitialValues({

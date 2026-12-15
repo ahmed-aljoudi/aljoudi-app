@@ -5,7 +5,10 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
+import '../config/library_config.dart';
 import '../config/media_config.dart';
+import '../utils/html_text.dart';
+import 'quran_service.dart';
 
 /// التفسير والترجمات من alquran.cloud.
 /// كل سورة تنجاب مرة وحدة وتنحفظ على الجهاز، وبعدها تشتغل بدون نت.
@@ -15,7 +18,11 @@ class QuranTextApi {
   static final Map<String, List<String>> _memory = {};
 
   static TextEdition edition(String id) =>
-      [...MediaConfig.translations, ...MediaConfig.tafsirs].firstWhere(
+      [
+        ...MediaConfig.translations,
+        ...MediaConfig.tafsirs,
+        ...LibraryConfig.tafsirs,
+      ].firstWhere(
         (e) => e.id == id,
         orElse: () => TextEdition(id, id, id, id.split('.').first, id),
       );
@@ -40,14 +47,69 @@ class QuranTextApi {
       _memory[key] = list;
       return list;
     }
-    final res = await http
-        .get(Uri.parse('${MediaConfig.quranTextApi}/surah/$surah/$editionId'))
-        .timeout(const Duration(seconds: 25));
-    if (res.statusCode != 200) throw HttpException('${res.statusCode}');
-    final list = parseSurah(utf8.decode(res.bodyBytes));
+    final List<String> list;
+    if (isLibrary(editionId)) {
+      final slug = editionId.substring(LibraryConfig.tafsirPrefix.length);
+      final res = await http
+          .get(Uri.parse('${LibraryConfig.tafsirApi}/$slug/$surah.json'))
+          .timeout(const Duration(seconds: 60));
+      if (res.statusCode != 200) throw HttpException('${res.statusCode}');
+      final count = QuranService.isLoaded
+          ? QuranService.surah(surah).ayahCount
+          : 0;
+      list = parseLibrarySurah(utf8.decode(res.bodyBytes), count);
+      if (list.every((e) => e.isEmpty)) throw const HttpException('empty');
+    } else {
+      final res = await http
+          .get(Uri.parse('${MediaConfig.quranTextApi}/surah/$surah/$editionId'))
+          .timeout(const Duration(seconds: 25));
+      if (res.statusCode != 200) throw HttpException('${res.statusCode}');
+      list = parseSurah(utf8.decode(res.bodyBytes));
+    }
     await file.writeAsString(jsonEncode(list));
     _memory[key] = list;
     return list;
+  }
+
+  /// تفسير من المكتبة (مو من alquran.cloud)
+  static bool isLibrary(String editionId) =>
+      editionId.startsWith(LibraryConfig.tafsirPrefix);
+
+  /// علامة تعني «تفسير هاي الآية ويا الآية رقم كذا» حتى ما يتكرر النص
+  static const String _sameAs = '\u0000';
+
+  /// ملف سورة من tafsir_api: قائمة {surah, ayah, text}.
+  /// بعض التفاسير تشرح كم آية سوة، فالآيات اللي بلا نص تأشر على أول آية بالمجموعة.
+  @visibleForTesting
+  static List<String> parseLibrarySurah(String body, int ayahCount) {
+    final raw = jsonDecode(body);
+    final items = raw is List
+        ? raw
+        : (raw is Map ? (raw['ayahs'] as List? ?? const []) : const []);
+    final texts = <int, String>{};
+    var maxAyah = 0;
+    for (final it in items) {
+      if (it is! Map) continue;
+      final n = (it['ayah'] as num?)?.toInt() ?? 0;
+      if (n < 1) continue;
+      final t = HtmlText.toText('${it['text'] ?? ''}');
+      if (t.isEmpty) continue;
+      texts[n] = t;
+      if (n > maxAyah) maxAyah = n;
+    }
+    final len = ayahCount > 0 ? ayahCount : maxAyah;
+    final out = List<String>.filled(len, '');
+    int? last;
+    for (var n = 1; n <= len; n++) {
+      final t = texts[n];
+      if (t != null) {
+        out[n - 1] = t;
+        last = n;
+      } else if (last != null) {
+        out[n - 1] = '$_sameAs$last';
+      }
+    }
+    return out;
   }
 
   @visibleForTesting
@@ -82,12 +144,18 @@ class QuranTextApi {
     } catch (e) {
       if (!file.existsSync()) {
         return type == 'tafsir'
-            ? MediaConfig.tafsirs
+            ? [...MediaConfig.tafsirs, ...LibraryConfig.tafsirs]
             : MediaConfig.translations;
       }
       body = await file.readAsString();
     }
-    return parseEditions(body);
+    final list = parseEditions(body);
+    if (type == 'tafsir') {
+      list.addAll(
+        LibraryConfig.tafsirs.where((e) => !list.any((x) => x.id == e.id)),
+      );
+    }
+    return list;
   }
 
   @visibleForTesting
@@ -120,8 +188,20 @@ class QuranTextApi {
     return out;
   }
 
-  /// ينزّل النسخة كاملة (كل القرآن) مرة وحدة حتى تشتغل بدون نت
-  static Future<void> downloadAll(String editionId) async {
+  /// ينزّل النسخة كاملة (كل القرآن) مرة وحدة حتى تشتغل بدون نت.
+  /// [onProgress] من ٠ لـ ١.
+  static Future<void> downloadAll(
+    String editionId, {
+    void Function(double)? onProgress,
+  }) async {
+    if (isLibrary(editionId)) {
+      for (var n = 1; n <= 114; n++) {
+        await surah(editionId, n);
+        onProgress?.call(n / 114);
+      }
+      return;
+    }
+    onProgress?.call(0.05);
     final res = await http
         .get(Uri.parse('${MediaConfig.quranTextApi}/quran/$editionId'))
         .timeout(const Duration(minutes: 3));
@@ -141,6 +221,38 @@ class QuranTextApi {
       ).writeAsString(jsonEncode(list));
       _memory['$editionId/$n'] = list;
     }
+    onProgress?.call(1);
+  }
+
+  /// كم سورة منزّلة من هاي النسخة
+  static Future<int> downloadedCount(String editionId) async {
+    final dir = await _dir();
+    var c = 0;
+    for (var n = 1; n <= 114; n++) {
+      if (File('${dir.path}/${editionId}_$n.json').existsSync()) c++;
+    }
+    return c;
+  }
+
+  /// حجم نسخة وحدة على الموبايل بالميغا
+  static Future<double> editionSizeMb(String editionId) async {
+    final dir = await _dir();
+    var total = 0;
+    for (var n = 1; n <= 114; n++) {
+      final f = File('${dir.path}/${editionId}_$n.json');
+      if (f.existsSync()) total += f.lengthSync();
+    }
+    return total / (1024 * 1024);
+  }
+
+  /// يمسح نسخة وحدة من الموبايل
+  static Future<void> deleteEdition(String editionId) async {
+    _memory.removeWhere((k, _) => k.startsWith('$editionId/'));
+    final dir = await _dir();
+    for (var n = 1; n <= 114; n++) {
+      final f = File('${dir.path}/${editionId}_$n.json');
+      if (f.existsSync()) await f.delete();
+    }
   }
 
   /// هل النسخة منزّلة كاملة على الجهاز؟
@@ -154,7 +266,25 @@ class QuranTextApi {
 
   static Future<String> ayah(String editionId, int surahNo, int ayah) async {
     final list = await surah(editionId, surahNo);
-    return ayah >= 1 && ayah <= list.length ? list[ayah - 1] : '';
+    return resolve(list, ayah);
+  }
+
+  /// لو تفسير الآية مكتوب ويا آية قبلها يرجع رقم أول آية بالمجموعة
+  static int? groupStart(List<String> list, int ayah) {
+    if (ayah < 1 || ayah > list.length) return null;
+    final t = list[ayah - 1];
+    return t.startsWith(_sameAs) ? int.tryParse(t.substring(1)) : null;
+  }
+
+  /// نص الآية من قائمة السورة، ولو مشروحة ويا اللي قبلها يرجع شرح المجموعة
+  static String resolve(List<String> list, int ayah) {
+    if (ayah < 1 || ayah > list.length) return '';
+    final t = list[ayah - 1];
+    if (t.startsWith(_sameAs)) {
+      final n = int.tryParse(t.substring(1)) ?? 0;
+      return n >= 1 && n < ayah ? list[n - 1] : '';
+    }
+    return t;
   }
 
   /// حجم الملفات المحفوظة بالميغا

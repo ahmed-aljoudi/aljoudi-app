@@ -4,7 +4,8 @@ import '../../config/media_config.dart';
 import '../../data/ayah_reciters.dart';
 import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
-import '../settings_screen.dart' show pickOption;
+import '../../config/library_config.dart';
+import '../settings_screen.dart' show pickOption, pickEdition;
 import 'ayah_card_screen.dart';
 import '../../widgets/common.dart';
 import '../../l10n/strings.dart';
@@ -96,7 +97,11 @@ class _VerseSheetState extends State<VerseSheet> {
                   ),
                   _Tab.tafsir => _EditionText(
                     key: ValueKey('t${s.tafsirId}'),
-                    editions: MediaConfig.tafsirs,
+                    editions: [
+                      ...MediaConfig.tafsirs,
+                      ...LibraryConfig.tafsirs.take(4),
+                    ],
+                    type: 'tafsir',
                     selected: s.tafsirId,
                     onSelect: s.setTafsirId,
                     surah: widget.surah,
@@ -105,6 +110,7 @@ class _VerseSheetState extends State<VerseSheet> {
                   _Tab.translation => _EditionText(
                     key: ValueKey('r${s.translationId}'),
                     editions: MediaConfig.translations,
+                    type: 'translation',
                     selected: s.translationId,
                     onSelect: s.setTranslationId,
                     surah: widget.surah,
@@ -162,12 +168,14 @@ class _EditionText extends StatefulWidget {
   const _EditionText({
     super.key,
     required this.editions,
+    required this.type,
     required this.selected,
     required this.onSelect,
     required this.surah,
     required this.ayah,
   });
   final List<TextEdition> editions;
+  final String type;
   final String selected;
   final Future<void> Function(String) onSelect;
   final int surah;
@@ -179,7 +187,14 @@ class _EditionText extends StatefulWidget {
 class _EditionTextState extends State<_EditionText> {
   late Future<String> _future;
 
-  TextEdition get _edition => widget.editions.firstWhere(
+  /// القائمة القصيرة + المختار لو مو بيها (اختاره من الإعدادات أو من «المزيد»)
+  List<TextEdition> get _chips => [
+    ...widget.editions,
+    if (!widget.editions.any((e) => e.id == widget.selected))
+      QuranTextApi.edition(widget.selected),
+  ];
+
+  TextEdition get _edition => _chips.firstWhere(
     (e) => e.id == widget.selected,
     orElse: () => widget.editions.first,
   );
@@ -200,19 +215,26 @@ class _EditionTextState extends State<_EditionText> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (widget.editions.length > 1)
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            children: [
-              for (final x in widget.editions)
-                ChoiceChip(
-                  label: Text(context.isAr ? x.nameAr : x.nameEn),
-                  selected: x.id == e.id,
-                  onSelected: (_) => widget.onSelect(x.id),
-                ),
-            ],
-          ),
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          children: [
+            for (final x in _chips)
+              ChoiceChip(
+                label: Text(context.isAr ? x.nameAr : x.nameEn),
+                selected: x.id == e.id,
+                onSelected: (_) => widget.onSelect(x.id),
+              ),
+            ActionChip(
+              avatar: const Icon(Icons.add, size: 18),
+              label: Text(context.tr('more_editions')),
+              onPressed: () async {
+                final id = await pickEdition(context, widget.type, e.id);
+                if (id != null) await widget.onSelect(id);
+              },
+            ),
+          ],
+        ),
         const SizedBox(height: 10),
         FutureBuilder<String>(
           future: _future,

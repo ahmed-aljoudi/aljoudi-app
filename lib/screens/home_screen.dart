@@ -1,3 +1,4 @@
+import 'library/library_screen.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -124,6 +125,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   icon: Icons.auto_stories_rounded,
                   label: context.tr('home_hadith'),
                   onTap: () => _push(const HadithHomeScreen()),
+                ),
+                BigTile(
+                  icon: Icons.local_library_rounded,
+                  label: context.tr('home_library'),
+                  onTap: () => _push(const LibraryScreen()),
                 ),
                 BigTile(
                   icon: Icons.palette_rounded,
