@@ -1,3 +1,5 @@
+import '../l10n/lang_base.dart';
+
 /// مدينة أو موقع لحساب المواقيت.
 /// المدن العراقية الجاهزة كلها على توقيت بغداد، وأي مكان بالعالم
 /// (بالبحث أو بموقع الجهاز) يجي ويا منطقته الزمنية ورمز دولته.
@@ -18,7 +20,7 @@ class City {
   });
 
   /// اسم المدينة حسب لغة التطبيق
-  String localName(String lang) => lang == 'ar' ? name : nameEn;
+  String localName(String lang) => isArabicBase(lang) ? name : nameEn;
 
   Map<String, dynamic> toJson() => {
     'name': name,

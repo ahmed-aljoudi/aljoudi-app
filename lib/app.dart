@@ -20,11 +20,11 @@ class AljoodiApp extends StatelessWidget {
         builder: (context) {
           final s = AppScope.of(context);
           return MaterialApp(
-            title: s.language == 'ar'
+            title: isArabicBase(s.language)
                 ? AppConfig.appNameAr
                 : AppConfig.appNameEn,
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light(),
+            theme: AppTheme.light(font: AppTheme.fontFor(s.language)),
             locale: _materialLocale(s.language),
             supportedLocales: {
               for (final l in kLanguages) _materialLocale(l.code),

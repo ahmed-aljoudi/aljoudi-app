@@ -100,12 +100,12 @@ const Map<String, String> kCoreStringsEn = {
       'Please keep them in your prayers for mercy and forgiveness.',
   'about_privacy': 'Privacy Policy',
   'about_privacy_text':
-      "Aljoodi doesn't collect any personal information, and it doesn't need an account or sign-in.\n\n"
-      "• It doesn't use the internet for anything: the Quran, adhkar and prayer times are all stored inside the app.\n"
-      "• It doesn't ask for location (GPS) permission. You choose your city yourself.\n"
-      '• The compass is used only to show the Qibla direction, and nothing is saved.\n'
-      '• Your settings (city, tasbeeh counters, last page) are saved on your device only.\n'
-      '• There are no ads, and no third party receives your data.\n'
+      "Aljoodi doesn't collect any personal information. It needs no account or sign-in, and has no ads or tracking.\n\n"
+      '• The Quran text, adhkar and prayer times are stored inside the app and work offline.\n'
+      '• The internet is used only when you ask for it: recitations and radio, tafsirs and translations, hadiths with explanations, and the color-coded mushaf. These come from open Islamic services, and we send them nothing about you.\n'
+      '• Location (GPS) is optional: it is used once to calculate prayer times and the qibla and stays on your device. You can pick your city from the list instead.\n'
+      '• The compass is used only to show the qibla direction, and nothing is saved.\n'
+      '• Your settings, bookmarks, khatma and downloads are saved on your device only.\n'
       '• Reminders are scheduled on your own device.\n\n'
       'If you delete the app, all of its data is removed from your device.',
   'about_privacy_full': 'Full Privacy Policy',
@@ -113,7 +113,9 @@ const Map<String, String> kCoreStringsEn = {
   'about_sources_text':
       '• Quran text: the Tanzil project (Tanzil.net), under the Creative Commons Attribution 3.0 license, copied word for word without changes.\n'
       '• Adhkar: from the book Hisn al-Muslim and the hadith books named under each dhikr.\n'
-      '• Prayer times and Qibla calculation: the open-source Adhan library (MIT license).\n'
+      '• Recitations and radio: mp3quran.net. Ayah audio, tafsirs, translations and the color-coded mushaf: alquran.cloud.\n'
+      '• Hadiths and explanations: the Encyclopedia of Translated Prophetic Hadiths, HadeethEnc.com.\n'
+      '• Prayer times and qibla: the open-source Adhan library (MIT license). City search: Open-Meteo and GeoNames.\n'
       '• Fonts: Amiri and Tajawal, under the SIL Open Font License.',
   'about_licenses': 'Open-source licenses',
 

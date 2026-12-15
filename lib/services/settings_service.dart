@@ -230,7 +230,10 @@ class SettingsService extends ChangeNotifier {
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
-    translationId = _prefs.getString('translationId') ?? 'en.sahih';
+    translationId =
+        _prefs.getString('translationId') ??
+        kSuggestedTranslation[language] ??
+        'en.sahih';
     tafsirId = _prefs.getString('tafsirId') ?? 'ar.muyassar';
     final b = _prefs.getString('bookmarks');
     if (b != null) {
@@ -377,8 +380,20 @@ class SettingsService extends ChangeNotifier {
   Future<void> setLanguage(String code) async {
     language = code;
     await _prefs.setString('language', code);
+    // إذا المستخدم بعده ما اختار ترجمة بنفسه، نقترح ترجمة بلغته
+    // (يگدر يغيرها بالإعدادات بأي وقت)
+    final suggested = kSuggestedTranslation[code];
+    if (suggested != null && !_prefs.containsKey('translationId')) {
+      translationId = suggested;
+    }
     notifyListeners();
   }
+
+  /// ترجمة المعاني المقترحة لكل لغة واجهة (من alquran.cloud)
+  static const Map<String, String> kSuggestedTranslation = {
+    'en': 'en.sahih',
+    'ckb': 'ku.asan',
+  };
 
   // ---------- الاستماع ----------
   Future<void> setReciter(int id, int moshaf, String name) async {

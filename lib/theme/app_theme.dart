@@ -35,7 +35,11 @@ class AppTheme {
   static const String duaFont = 'Amiri';
   static const String quranFont = 'AmiriQuran';
 
-  static ThemeData light() {
+  /// خط Tajawal ما بيه حروف الكردية (ڕ ێ ۆ ڵ ە)، فللكردية نستعمل خط
+  /// النظام (Noto) اللي يدعمها كاملة.
+  static String? fontFor(String lang) => lang == 'ckb' ? null : uiFont;
+
+  static ThemeData light({String? font = uiFont}) {
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.primary,
       primary: AppColors.primary,
@@ -65,25 +69,25 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      fontFamily: uiFont,
+      fontFamily: font,
       scaffoldBackgroundColor: AppColors.cream,
       textTheme: base.apply(
         bodyColor: AppColors.text,
         displayColor: AppColors.text,
-        fontFamily: uiFont,
+        fontFamily: font,
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
         centerTitle: true,
         elevation: 0,
         titleTextStyle: TextStyle(
-          fontFamily: uiFont,
+          fontFamily: font,
           fontSize: 24,
           fontWeight: FontWeight.w700,
           color: AppColors.white,
         ),
-        iconTheme: IconThemeData(color: AppColors.accent, size: 28),
+        iconTheme: const IconThemeData(color: AppColors.accent, size: 28),
         actionsIconTheme: IconThemeData(color: AppColors.accent, size: 28),
       ),
       cardTheme: CardThemeData(
@@ -109,7 +113,7 @@ class AppTheme {
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return TextStyle(
-            fontFamily: uiFont,
+            fontFamily: font,
             fontSize: 15,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             color: selected ? AppColors.accent : AppColors.white,
@@ -121,8 +125,8 @@ class AppTheme {
           backgroundColor: AppColors.primary,
           foregroundColor: AppColors.white,
           minimumSize: const Size(64, 56),
-          textStyle: const TextStyle(
-            fontFamily: uiFont,
+          textStyle: TextStyle(
+            fontFamily: font,
             fontSize: 19,
             fontWeight: FontWeight.w700,
           ),
@@ -136,8 +140,8 @@ class AppTheme {
           foregroundColor: AppColors.primary,
           minimumSize: const Size(64, 52),
           side: const BorderSide(color: AppColors.accent, width: 1.5),
-          textStyle: const TextStyle(
-            fontFamily: uiFont,
+          textStyle: TextStyle(
+            fontFamily: font,
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
@@ -155,10 +159,10 @@ class AppTheme {
         ),
       ),
       dividerTheme: const DividerThemeData(color: AppColors.accentSoft),
-      snackBarTheme: const SnackBarThemeData(
+      snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.primary,
         contentTextStyle: TextStyle(
-          fontFamily: uiFont,
+          fontFamily: font,
           fontSize: 18,
           color: AppColors.white,
         ),
@@ -167,14 +171,14 @@ class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: AppColors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        titleTextStyle: const TextStyle(
-          fontFamily: uiFont,
+        titleTextStyle: TextStyle(
+          fontFamily: font,
           fontSize: 23,
           fontWeight: FontWeight.w700,
           color: AppColors.primary,
         ),
-        contentTextStyle: const TextStyle(
-          fontFamily: uiFont,
+        contentTextStyle: TextStyle(
+          fontFamily: font,
           fontSize: 19,
           color: AppColors.text,
           height: 1.5,

@@ -1,3 +1,5 @@
+import '../l10n/lang_base.dart';
+
 /// أدوات بسيطة للنص العربي والأرقام والأوقات
 class Arabic {
   Arabic._();
@@ -110,7 +112,7 @@ class Arabic {
 
   /// اسم اليوم حسب لغة الواجهة ('ar' أو 'en')
   static String weekdayFor(DateTime d, String lang) =>
-      lang == 'ar' ? weekday(d) : weekdayEn(d);
+      isArabicBase(lang) ? weekday(d) : weekdayEn(d);
 
   /// تاريخ ميلادي بالأسماء العراقية للأشهر
   static String gregorian(DateTime d) =>
@@ -122,7 +124,7 @@ class Arabic {
 
   /// تاريخ ميلادي حسب لغة الواجهة ('ar' أو 'en')
   static String gregorianFor(DateTime d, String lang) =>
-      lang == 'ar' ? gregorian(d) : gregorianEn(d);
+      isArabicBase(lang) ? gregorian(d) : gregorianEn(d);
 
   /// اسم الشهر الهجري بالإنكليزي، [month] من ١ إلى ١٢
   static String hijriMonthEn(int month) => hijriMonthsEn[(month - 1) % 12];

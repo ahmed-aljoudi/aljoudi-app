@@ -27,6 +27,7 @@ import 'fasting/ramadan_screen.dart';
 import 'home_screen.dart';
 import 'prayer_times_screen.dart';
 import 'qibla_screen.dart';
+import 'settings_screen.dart' show pickOption;
 import 'quran/surah_list_screen.dart';
 import 'tasbeeh_screen.dart';
 
@@ -198,7 +199,37 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           size: 44,
         ),
         title: Text(ctx.tr('welcome_title'), textAlign: TextAlign.center),
-        content: Text(ctx.tr('welcome_body'), textAlign: TextAlign.center),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(ctx.tr('welcome_body'), textAlign: TextAlign.center),
+            const SizedBox(height: 8),
+            // اختيار اللغة من أول مرة (اختياري)
+            TextButton.icon(
+              icon: const Icon(Icons.language),
+              label: Text(
+                ctx.tr('welcome_language', {
+                  'name': kLanguages
+                      .firstWhere(
+                        (l) => l.code == AppScope.of(ctx).language,
+                        orElse: () => kLanguages.first,
+                      )
+                      .nativeName,
+                }),
+              ),
+              onPressed: () async {
+                final st = AppScope.read(ctx);
+                final i = await pickOption(
+                  ctx,
+                  ctx.tr('st_language'),
+                  [for (final l in kLanguages) l.nativeName],
+                  kLanguages.indexWhere((l) => l.code == st.language),
+                );
+                if (i != null) await st.setLanguage(kLanguages[i].code);
+              },
+            ),
+          ],
+        ),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
           OutlinedButton(

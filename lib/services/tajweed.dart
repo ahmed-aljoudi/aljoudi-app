@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../l10n/lang_base.dart';
 
 /// حكم من أحكام التجويد: لونه واسمه وشرح مبسّط ومثال من القرآن
 class TajweedRule {
@@ -9,8 +10,8 @@ class TajweedRule {
   const TajweedRule(this.code, this.color, this.nameAr, this.nameEn,
       this.descAr, this.descEn, this.example);
 
-  String name(String lang) => lang == 'ar' ? nameAr : nameEn;
-  String desc(String lang) => lang == 'ar' ? descAr : descEn;
+  String name(String lang) => isArabicBase(lang) ? nameAr : nameEn;
+  String desc(String lang) => isArabicBase(lang) ? descAr : descEn;
 
   /// بالوضع الليلي نفتّح اللون حتى يبين على الخلفية الغامقة
   Color colorOn(bool dark) {

@@ -149,7 +149,7 @@ class NotificationService {
     final loudKey = loud && !sound.noSound ? '_alarm' : '';
     final channelId = 'aljoodi_${sound.id}$loudKey';
     final channelName =
-        '${Strings.get(lang, 'notif_channel')}: ${lang == 'ar' ? sound.nameAr : sound.nameEn}';
+        '${Strings.get(lang, 'notif_channel')}: ${isArabicBase(lang) ? sound.nameAr : sound.nameEn}';
     final android = AndroidNotificationDetails(
       channelId,
       channelName,
@@ -350,7 +350,7 @@ class NotificationService {
           await at(
             _atMinute(day, s.dailyHadithMinute),
             t('notif_hadith_title'),
-            lang == 'ar' ? '${h.text}\n${h.source}' : '${h.meaningEn} (${h.sourceEn})',
+            isArabicBase(lang) ? '${h.text}\n${h.source}' : '${h.meaningEn} (${h.sourceEn})',
             soft,
             payload: 'hadith',
           );
@@ -408,7 +408,7 @@ class NotificationService {
           final iftarNow =
               ramadanToday && s.iftarOn && p == PrayerName.maghrib;
           final dua =
-              '${lang == 'ar' ? kIftarDua.ar : kIftarDua.en} (${lang == 'ar' ? kIftarDua.sourceAr : kIftarDua.sourceEn})';
+              '${isArabicBase(lang) ? kIftarDua.ar : kIftarDua.en} (${isArabicBase(lang) ? kIftarDua.sourceAr : kIftarDua.sourceEn})';
           if (s.notifyAtAdhan) {
             final sound = AlertSounds.byId(s.prayerSound(p.key));
             var body = t('notif_adhan_body', {'city': s.city.localName(lang)});
@@ -481,7 +481,7 @@ class NotificationService {
             await at(
               times.times[PrayerName.isha]!.add(const Duration(minutes: 30)),
               t('notif_qadr_title'),
-              lang == 'ar'
+              isArabicBase(lang)
                   ? '${kQadrDua.ar} (${kQadrDua.sourceAr})'
                   : '${kQadrDua.en} (${kQadrDua.sourceEn})',
               soft,
@@ -518,7 +518,7 @@ class NotificationService {
               t('notif_fast_title'),
               [
                 for (final o in occ) o.remind(lang),
-                lang == 'ar'
+                isArabicBase(lang)
                     ? '${h.ar} (${h.sourceAr})'
                     : '${h.en} (${h.sourceEn})',
               ].join('\n'),
@@ -559,7 +559,7 @@ class NotificationService {
     var h = t.hour % 12;
     if (h == 0) h = 12;
     final m = t.minute.toString().padLeft(2, '0');
-    if (lang == 'ar') {
+    if (isArabicBase(lang)) {
       return '${Arabic.digits('$h:$m')} ${t.hour < 12 ? 'ص' : 'م'}';
     }
     return '$h:$m ${t.hour < 12 ? 'AM' : 'PM'}';

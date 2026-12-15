@@ -415,4 +415,5 @@ const Map<String, String> kStringsEn = {
   'tajweed_intro': 'Each color in the mushaf marks a rule. Tap ▶ to hear the example.',
   'home_tajweed': 'Tajweed',
   'source_tajweed': 'Color-coded text from alquran.cloud (open project).',
+  'welcome_language': 'Language: {name}',
 };

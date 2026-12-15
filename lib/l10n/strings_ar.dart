@@ -417,4 +417,5 @@ const Map<String, String> kStringsAr = {
   'tajweed_intro': 'كل لون بالمصحف يدل على حكم. اضغط ▶ حتى تسمع المثال.',
   'home_tajweed': 'التجويد',
   'source_tajweed': 'نص المصحف الملوّن من alquran.cloud (مشروع مفتوح).',
+  'welcome_language': 'اللغة: {name}',
 };

@@ -1,3 +1,5 @@
+import '../l10n/lang_base.dart';
+
 /// قرّاء التلاوة آية بآية (حتى تسمع آية وحدة أو مقطع وتكرره للحفظ).
 /// المصدر: خدمة alquran.cloud / cdn.islamic.network المفتوحة للتطبيقات.
 /// الاسم والبلد بس، بدون أي شي ثاني.
@@ -9,8 +11,8 @@ class AyahReciter {
   const AyahReciter(this.id, this.nameAr, this.nameEn, this.countryAr,
       this.countryEn, this.high, [this.low]);
 
-  String name(String lang) => lang == 'ar' ? nameAr : nameEn;
-  String country(String lang) => lang == 'ar' ? countryAr : countryEn;
+  String name(String lang) => isArabicBase(lang) ? nameAr : nameEn;
+  String country(String lang) => isArabicBase(lang) ? countryAr : countryEn;
 
   int bitrate(bool saveData) => saveData ? (low ?? high) : high;
 

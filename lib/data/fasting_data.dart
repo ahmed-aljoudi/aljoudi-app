@@ -1,4 +1,5 @@
 import 'package:hijri/hijri_calendar.dart';
+import '../l10n/lang_base.dart';
 
 /// ============================================================
 ///  الصيام المستحب ورمضان
@@ -45,9 +46,9 @@ class FastOccasion {
     this.infoOnly = false,
   });
 
-  String name(String lang) => lang == 'ar' ? nameAr : nameEn;
-  String when(String lang) => lang == 'ar' ? whenAr : whenEn;
-  String remind(String lang) => lang == 'ar' ? remindAr : remindEn;
+  String name(String lang) => isArabicBase(lang) ? nameAr : nameEn;
+  String when(String lang) => isArabicBase(lang) ? whenAr : whenEn;
+  String remind(String lang) => isArabicBase(lang) ? remindAr : remindEn;
 }
 
 bool _never(HijriCalendar h, int w) => false;

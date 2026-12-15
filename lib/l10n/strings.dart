@@ -3,12 +3,15 @@ import 'package:flutter/widgets.dart';
 import '../services/prayer_service.dart';
 import '../services/settings_service.dart';
 import '../utils/arabic.dart';
+import 'lang_base.dart';
 import 'strings_ar.dart';
+import 'strings_ckb.dart';
 import 'strings_core_ar.dart';
 import 'strings_core_en.dart';
 import 'strings_en.dart';
 import 'surah_names_en.dart';
 
+export 'lang_base.dart';
 export 'surah_names_en.dart';
 
 /// ============================================================
@@ -29,12 +32,14 @@ class AppLanguage {
 const List<AppLanguage> kLanguages = [
   AppLanguage('ar', 'العربية', rtl: true),
   AppLanguage('en', 'English', rtl: false),
+  AppLanguage('ckb', 'کوردی (سۆرانی)', rtl: true),
 ];
 
 /// نصوص الشاشات الأصلية (strings_core_*) + نصوص الإضافات الجديدة (strings_*)
 const Map<String, Map<String, String>> _tables = {
   'ar': {...kCoreStringsAr, ...kStringsAr},
   'en': {...kCoreStringsEn, ...kStringsEn},
+  'ckb': kStringsCkb,
 };
 
 class Strings {
@@ -43,7 +48,11 @@ class Strings {
   /// ترجمة مفتاح. إذا الترجمة ناقصة نرجع للعربي.
   /// [args] تبدّل {name} بالنص، مثلاً tr('x', {'n': 5})
   static String get(String lang, String key, [Map<String, Object?>? args]) {
-    var text = _tables[lang]?[key] ?? _tables['ar']![key] ?? key;
+    var text =
+        _tables[lang]?[key] ??
+        _tables[baseLanguage(lang)]![key] ??
+        _tables['ar']![key] ??
+        key;
     if (args != null) {
       args.forEach((k, v) => text = text.replaceAll('{$k}', '$v'));
     }
@@ -60,7 +69,9 @@ extension TrX on BuildContext {
       Strings.get(AppScope.of(this).language, key, args);
 
   String get lang => AppScope.of(this).language;
-  bool get isAr => AppScope.of(this).language == 'ar';
+  /// صحيح للعربي واللغات اللي أساسها العربي (مثل الكردية): الأرقام
+  /// العربية وأسماء البيانات العربية
+  bool get isAr => isArabicBase(AppScope.of(this).language);
 
   /// الأرقام: عربية (١٢٣) بالواجهة العربية، وإنكليزية (123) بالإنكليزية
   String num(Object value) => isAr ? Arabic.digits(value) : '$value';
