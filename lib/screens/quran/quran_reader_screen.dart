@@ -7,6 +7,9 @@ import '../../l10n/strings.dart';
 import '../../services/media_api.dart';
 import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
+import '../../services/quran_text_api.dart';
+import '../../services/tajweed.dart';
+import 'tajweed_screen.dart';
 import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
@@ -207,6 +210,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
             page: index + 1,
             fontSize: s.quranFontSize,
             palette: pal,
+            tajweed: s.tajweedColors,
           ),
         ),
       ),
@@ -286,6 +290,24 @@ class _ViewSettingsSheet extends StatelessWidget {
               secondary: const Icon(Icons.dark_mode),
               value: s.nightMode,
               onChanged: s.setNightMode,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.tr('tajweed_colors')),
+              subtitle: Text(context.tr('tajweed_colors_hint')),
+              secondary: const Icon(Icons.palette_outlined),
+              value: s.tajweedColors,
+              onChanged: s.setTajweedColors,
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const TajweedScreen()),
+                ),
+                icon: const Icon(Icons.school_outlined),
+                label: Text(context.tr('tajweed_lessons')),
+              ),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
@@ -372,16 +394,47 @@ class _MushafPage extends StatefulWidget {
     required this.page,
     required this.fontSize,
     required this.palette,
+    required this.tajweed,
   });
   final int page;
   final double fontSize;
   final MushafPalette palette;
+  final bool tajweed;
   @override
   State<_MushafPage> createState() => _MushafPageState();
 }
 
 class _MushafPageState extends State<_MushafPage> {
   final List<TapGestureRecognizer> _recognizers = [];
+  // نص المصحف الملوّن لكل سورة بالصفحة (ينجاب مرة وينحفظ)
+  final Map<int, List<String>> _tajweed = {};
+  bool _tajweedError = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadTajweed();
+  }
+
+  @override
+  void didUpdateWidget(covariant _MushafPage old) {
+    super.didUpdateWidget(old);
+    if (widget.tajweed && !old.tajweed) _loadTajweed();
+  }
+
+  Future<void> _loadTajweed() async {
+    if (!widget.tajweed) return;
+    for (final seg in QuranService.page(widget.page)) {
+      if (_tajweed.containsKey(seg.surah)) continue;
+      try {
+        final list = await QuranTextApi.surah(Tajweed.edition, seg.surah);
+        if (!mounted) return;
+        setState(() => _tajweed[seg.surah] = list);
+      } catch (_) {
+        if (mounted) setState(() => _tajweedError = true);
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -437,6 +490,7 @@ class _MushafPageState extends State<_MushafPage> {
     _recognizers.clear();
     final pal = widget.palette;
     final s = AppScope.read(context);
+    final dark = pal.page.computeLuminance() < 0.3;
 
     final segments = QuranService.page(widget.page);
     final children = <Widget>[];
@@ -472,17 +526,38 @@ class _MushafPageState extends State<_MushafPage> {
             playing.$1 == seg.surah &&
             playing.$2 == a;
         final isLast = s.lastQuranSurah == seg.surah && s.lastQuranAyah == a;
-        spans.add(
-          TextSpan(
-            text: QuranService.verse(seg.surah, a, stripBasmala: true),
-            recognizer: r,
-            style: isPlaying
-                ? TextStyle(backgroundColor: pal.frame.withValues(alpha: 0.28))
-                : isLast
-                ? TextStyle(backgroundColor: pal.frame.withValues(alpha: 0.10))
-                : null,
-          ),
-        );
+        final bg = isPlaying
+            ? pal.frame.withValues(alpha: 0.28)
+            : isLast
+            ? pal.frame.withValues(alpha: 0.10)
+            : null;
+        final tj = widget.tajweed ? _tajweed[seg.surah] : null;
+        if (tj != null && a - 1 < tj.length) {
+          var pieces = Tajweed.parse(tj[a - 1]);
+          if (a == 1 && seg.surah != 1 && Tajweed.startsWithBasmala(pieces)) {
+            pieces = Tajweed.stripBasmala(pieces);
+          }
+          for (final p in pieces) {
+            spans.add(
+              TextSpan(
+                text: p.text,
+                recognizer: r,
+                style: TextStyle(
+                  color: p.rule?.colorOn(dark),
+                  backgroundColor: bg,
+                ),
+              ),
+            );
+          }
+        } else {
+          spans.add(
+            TextSpan(
+              text: QuranService.verse(seg.surah, a, stripBasmala: true),
+              recognizer: r,
+              style: bg == null ? null : TextStyle(backgroundColor: bg),
+            ),
+          );
+        }
         spans.add(
           TextSpan(
             text: ' ﴿${Arabic.digits(a)}﴾ ',
@@ -517,6 +592,15 @@ class _MushafPageState extends State<_MushafPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (widget.tajweed && _tajweedError && _tajweed.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  context.tr('tajweed_need_net'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 13, color: pal.text.withValues(alpha: 0.7)),
+                ),
+              ),
             ...children,
             const SizedBox(height: 10),
             Text(

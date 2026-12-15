@@ -408,4 +408,11 @@ const Map<String, String> kStringsEn = {
   'share': 'Share',
   'copy': 'Copy',
   'copied': 'Copied ✓',
+  'tajweed_colors': 'Color-coded tajweed',
+  'tajweed_colors_hint': 'Colors the rules in the mushaf (needs internet once per surah)',
+  'tajweed_lessons': 'Tajweed colors explained',
+  'tajweed_need_net': 'The color-coded mushaf needs internet the first time, then works offline.',
+  'tajweed_intro': 'Each color in the mushaf marks a rule. Tap ▶ to hear the example.',
+  'home_tajweed': 'Tajweed',
+  'source_tajweed': 'Color-coded text from alquran.cloud (open project).',
 };

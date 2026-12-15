@@ -410,4 +410,11 @@ const Map<String, String> kStringsAr = {
   'share': 'شارك',
   'copy': 'انسخ',
   'copied': 'تم النسخ ✓',
+  'tajweed_colors': 'تلوين أحكام التجويد',
+  'tajweed_colors_hint': 'يلوّن الأحكام بالمصحف (يحتاج نت أول مرة لكل سورة)',
+  'tajweed_lessons': 'شرح ألوان التجويد',
+  'tajweed_need_net': 'المصحف الملوّن يحتاج إنترنت أول مرة، وبعدها يشتغل بدون نت.',
+  'tajweed_intro': 'كل لون بالمصحف يدل على حكم. اضغط ▶ حتى تسمع المثال.',
+  'home_tajweed': 'التجويد',
+  'source_tajweed': 'نص المصحف الملوّن من alquran.cloud (مشروع مفتوح).',
 };

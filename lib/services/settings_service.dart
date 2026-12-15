@@ -104,6 +104,7 @@ class SettingsService extends ChangeNotifier {
   // ---------- المصحف ----------
   int mushafColor = 0; // رقم لون صفحة المصحف من kMushafColors
   bool nightMode = false;
+  bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
   bool keepScreenOn = true;
   bool showTranslation = false;
   String translationId = 'en.sahih';
@@ -226,6 +227,7 @@ class SettingsService extends ChangeNotifier {
     reciterName = _prefs.getString('reciterName') ?? '';
     mushafColor = _prefs.getInt('mushafColor') ?? 0;
     nightMode = _prefs.getBool('nightMode') ?? false;
+    tajweedColors = _prefs.getBool('tajweedColors') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
     translationId = _prefs.getString('translationId') ?? 'en.sahih';
@@ -399,6 +401,12 @@ class SettingsService extends ChangeNotifier {
   Future<void> setNightMode(bool v) async {
     nightMode = v;
     await _prefs.setBool('nightMode', v);
+    notifyListeners();
+  }
+
+  Future<void> setTajweedColors(bool v) async {
+    tajweedColors = v;
+    await _prefs.setBool('tajweedColors', v);
     notifyListeners();
   }
 
