@@ -15,7 +15,12 @@ class AlertSound {
 
   /// اسم الملف بدون امتداد (بالأندرويد: res/raw، وبالتطبيق: assets/sounds)
   final String? file;
-  const AlertSound(this.id, this.nameAr, this.nameEn, this.file);
+
+  /// صوت اختاره المستخدم من ملف بموبايله (أندرويد): عنوانه بالموبايل
+  final String? uri;
+  const AlertSound(this.id, this.nameAr, this.nameEn, this.file, {this.uri});
+
+  bool get isCustom => uri != null;
 
   bool get isSilent => id == 'silent';
 
@@ -74,8 +79,12 @@ class AlertSounds {
         ),
   ];
 
+  /// أصوات المستخدم نفسه (أذان من ملف بموبايله)، تنملي من الإعدادات
+  static List<AlertSound> custom = [];
+
   static List<AlertSound> get all => [
     deviceDefault,
+    ...custom,
     ...adhanVoices,
     ...tones,
     vibrate,

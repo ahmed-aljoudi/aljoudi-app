@@ -160,7 +160,9 @@ class NotificationService {
       category: AndroidNotificationCategory.reminder,
       playSound: !sound.noSound,
       enableVibration: !sound.isSilent,
-      sound: sound.file == null
+      sound: sound.uri != null
+          ? UriAndroidNotificationSound(sound.uri!)
+          : sound.file == null
           ? null
           : RawResourceAndroidNotificationSound(sound.file),
       // على صوت المنبّه: يطلع عالي حتى لو صوت الوسائط أو الرنين واطي

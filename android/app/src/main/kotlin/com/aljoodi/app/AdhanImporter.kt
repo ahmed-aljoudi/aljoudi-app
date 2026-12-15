@@ -1,0 +1,231 @@
+package com.aljoodi.app
+
+import android.annotation.TargetApi
+import android.content.ContentValues
+import android.content.Context
+import android.media.AudioFormat
+import android.media.MediaCodec
+import android.media.MediaExtractor
+import android.media.MediaFormat
+import android.net.Uri
+import android.os.Build
+import android.provider.MediaStore
+import android.provider.OpenableColumns
+import java.io.OutputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+
+/**
+ * أذان من ملف بموبايل المستخدم (أندرويد ١٠ وأحدث):
+ * نفك الصوت، نخليه قناة وحدة بحجم أصغر، ونخلي بدايته هادئة تعلى تدريجي إذا اختار،
+ * وبعدين نحفظه بمجلد المنبّهات (Alarms/Aljoodi) حتى يقدر الإشعار يشغّله.
+ * إذا ما نكدر نفك الملف، ننسخه مثل ما هو.
+ */
+@TargetApi(Build.VERSION_CODES.Q)
+object AdhanImporter {
+    private const val MAX_SECONDS = 420 // ٧ دقايق كحد أعلى
+    private const val FADE_SECONDS = 8
+    private const val FADE_START = 0.15f
+
+    private class Pcm(var data: ShortArray, var size: Int, val rate: Int)
+
+    fun import(ctx: Context, src: Uri, fade: Boolean): Pair<String, String> {
+        val name = displayName(ctx, src)
+        val safe = name.replace(Regex("[^\\p{L}\\p{N} _-]"), "").trim().ifEmpty { "adhan" }
+        val stamp = System.currentTimeMillis()
+        val pcm = try {
+            decode(ctx, src)
+        } catch (e: Exception) {
+            null
+        }
+        val out: Uri = if (pcm != null && pcm.size > 0) {
+            if (fade) applyFade(pcm)
+            insert(ctx, "${safe}_$stamp.wav", "audio/wav") { writeWav(it, pcm) }
+        } else {
+            val mime = ctx.contentResolver.getType(src) ?: "audio/mpeg"
+            val ext = when {
+                mime.contains("ogg") -> "ogg"
+                mime.contains("wav") -> "wav"
+                mime.contains("mp4") || mime.contains("aac") || mime.contains("m4a") -> "m4a"
+                else -> "mp3"
+            }
+            insert(ctx, "${safe}_$stamp.$ext", mime) { os ->
+                ctx.contentResolver.openInputStream(src)!!.use { it.copyTo(os) }
+            }
+        }
+        return Pair(out.toString(), name)
+    }
+
+    fun delete(ctx: Context, uri: String) {
+        try {
+            ctx.contentResolver.delete(Uri.parse(uri), null, null)
+        } catch (e: Exception) {
+        }
+    }
+
+    private fun displayName(ctx: Context, uri: Uri): String {
+        var n = ""
+        try {
+            ctx.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { c -> if (c.moveToFirst()) n = c.getString(0) ?: "" }
+        } catch (e: Exception) {
+        }
+        val dot = n.lastIndexOf('.')
+        if (dot > 0) n = n.substring(0, dot)
+        return n.take(40).ifEmpty { "adhan" }
+    }
+
+    private fun decode(ctx: Context, src: Uri): Pcm? {
+        val ex = MediaExtractor()
+        try {
+            ex.setDataSource(ctx, src, null)
+            var track = -1
+            var format: MediaFormat? = null
+            for (i in 0 until ex.trackCount) {
+                val f = ex.getTrackFormat(i)
+                if ((f.getString(MediaFormat.KEY_MIME) ?: "").startsWith("audio/")) {
+                    track = i
+                    format = f
+                    break
+                }
+            }
+            if (track < 0 || format == null) return null
+            ex.selectTrack(track)
+            val codec = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!)
+            codec.configure(format, null, null, 0)
+            codec.start()
+
+            var rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+            var channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+            var isFloat = false
+            var pcm: Pcm? = null
+            val info = MediaCodec.BufferInfo()
+            var inputDone = false
+            var outputDone = false
+            var leftover = -1 // عيّنة تنتظر شريكها لما ننزّل التردد للنص
+
+            while (!outputDone) {
+                if (!inputDone) {
+                    val ii = codec.dequeueInputBuffer(10000)
+                    if (ii >= 0) {
+                        val buf = codec.getInputBuffer(ii)!!
+                        val n = ex.readSampleData(buf, 0)
+                        if (n < 0) {
+                            codec.queueInputBuffer(ii, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                            inputDone = true
+                        } else {
+                            codec.queueInputBuffer(ii, 0, n, ex.sampleTime, 0)
+                            ex.advance()
+                        }
+                    }
+                }
+                val oi = codec.dequeueOutputBuffer(info, 10000)
+                if (oi == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    val of = codec.outputFormat
+                    rate = of.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                    channels = of.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                    isFloat = of.containsKey(MediaFormat.KEY_PCM_ENCODING) &&
+                        of.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
+                } else if (oi >= 0) {
+                    val half = rate >= 32000
+                    if (pcm == null) {
+                        val outRate = if (half) rate / 2 else rate
+                        pcm = Pcm(ShortArray(outRate * 30), 0, outRate)
+                    }
+                    val p = pcm
+                    val buf: ByteBuffer = codec.getOutputBuffer(oi)!!
+                    buf.position(info.offset)
+                    buf.limit(info.offset + info.size)
+                    val ch = if (channels < 1) 1 else channels
+                    if (isFloat) {
+                        val fb = buf.order(ByteOrder.nativeOrder()).asFloatBuffer()
+                        val frames = fb.remaining() / ch
+                        for (f in 0 until frames) {
+                            var sum = 0f
+                            for (c in 0 until ch) sum += fb.get()
+                            val v = (sum / ch * 32767f).coerceIn(-32768f, 32767f).toInt()
+                            leftover = push(p, v, half, leftover)
+                        }
+                    } else {
+                        val sb = buf.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+                        val frames = sb.remaining() / ch
+                        for (f in 0 until frames) {
+                            var sum = 0
+                            for (c in 0 until ch) sum += sb.get().toInt()
+                            leftover = push(p, sum / ch, half, leftover)
+                        }
+                    }
+                    codec.releaseOutputBuffer(oi, false)
+                    if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0 ||
+                        p.size >= p.rate * MAX_SECONDS
+                    ) outputDone = true
+                }
+            }
+            codec.stop()
+            codec.release()
+            return pcm
+        } finally {
+            ex.release()
+        }
+    }
+
+    // نضيف عيّنة؛ إذا ننزّل التردد للنص، نجمع كل عيّنتين بوحدة
+    private fun push(p: Pcm, v: Int, half: Boolean, leftover: Int): Int {
+        if (half && leftover == -1) return v and 0xFFFF
+        val value = if (half) (v + leftover.toShort().toInt()) / 2 else v
+        if (p.size == p.data.size) p.data = p.data.copyOf(p.data.size * 2)
+        p.data[p.size++] = value.coerceIn(-32768, 32767).toShort()
+        return -1
+    }
+
+    private fun applyFade(p: Pcm) {
+        val n = minOf(p.size, p.rate * FADE_SECONDS)
+        for (i in 0 until n) {
+            val g = FADE_START + (1f - FADE_START) * (i.toFloat() / n)
+            p.data[i] = (p.data[i] * g).toInt().toShort()
+        }
+    }
+
+    private fun writeWav(os: OutputStream, p: Pcm) {
+        val dataLen = p.size * 2
+        val h = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
+        h.put("RIFF".toByteArray()).putInt(36 + dataLen).put("WAVE".toByteArray())
+        h.put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1)
+        h.putInt(p.rate).putInt(p.rate * 2).putShort(2).putShort(16)
+        h.put("data".toByteArray()).putInt(dataLen)
+        os.write(h.array())
+        val chunk = ByteBuffer.allocate(8192 * 2).order(ByteOrder.LITTLE_ENDIAN)
+        var i = 0
+        while (i < p.size) {
+            chunk.clear()
+            val end = minOf(p.size, i + 8192)
+            for (k in i until end) chunk.putShort(p.data[k])
+            os.write(chunk.array(), 0, (end - i) * 2)
+            i = end
+        }
+    }
+
+    private fun insert(ctx: Context, file: String, mime: String, write: (OutputStream) -> Unit): Uri {
+        val resolver = ctx.contentResolver
+        val values = ContentValues().apply {
+            put(MediaStore.Audio.Media.DISPLAY_NAME, file)
+            put(MediaStore.Audio.Media.MIME_TYPE, mime)
+            put(MediaStore.Audio.Media.RELATIVE_PATH, "Alarms/Aljoodi")
+            put(MediaStore.Audio.Media.IS_ALARM, 1)
+            put(MediaStore.Audio.Media.IS_NOTIFICATION, 1)
+            put(MediaStore.Audio.Media.IS_PENDING, 1)
+        }
+        val collection = MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+        val uri = resolver.insert(collection, values) ?: throw Exception("insert failed")
+        try {
+            resolver.openOutputStream(uri)!!.use { write(it) }
+            values.clear()
+            values.put(MediaStore.Audio.Media.IS_PENDING, 0)
+            resolver.update(uri, values, null, null)
+        } catch (e: Exception) {
+            resolver.delete(uri, null, null)
+            throw e
+        }
+        return uri
+    }
+}

@@ -15,6 +15,10 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : AudioServiceActivity() {
 
     // أسماء الأيقونات (لازم تطابق activity-alias بـ AndroidManifest.xml)
+    private var pendingAdhan: MethodChannel.Result? = null
+    private var pendingFade = false
+    private val adhanRequest = 7401
+
     private val icons = listOf("default", "jabal", "name", "mushaf", "qubba", "classic")
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -69,6 +73,11 @@ class MainActivity : AudioServiceActivity() {
                             result.success(true)
                         }
                         "pinWidget" -> result.success(PrayerWidget.requestPin(this))
+                        "importAdhan" -> startAdhanImport(call.argument<Boolean>("fade") ?: false, result)
+                        "deleteSound" -> {
+                            AdhanImporter.delete(this, call.argument<String>("uri") ?: "")
+                            result.success(true)
+                        }
                         "dndAccess" -> result.success(SilentScheduler.dndAccess(this))
                         "openDndSettings" -> result.success(
                             tryStart(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) ||
@@ -80,6 +89,48 @@ class MainActivity : AudioServiceActivity() {
                     result.error("system", e.message, null)
                 }
             }
+    }
+
+    // يفتح اختيار ملف صوت، والنتيجة ترجع بـ onActivityResult
+    private fun startAdhanImport(fade: Boolean, result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            result.error("old_android", "needs Android 10", null)
+            return
+        }
+        pendingAdhan?.success(null)
+        pendingAdhan = result
+        pendingFade = fade
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("audio/*")
+        try {
+            startActivityForResult(intent, adhanRequest)
+        } catch (e: Exception) {
+            pendingAdhan = null
+            result.error("failed", e.message, null)
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != adhanRequest) return
+        val r = pendingAdhan ?: return
+        pendingAdhan = null
+        val src = data?.data
+        if (resultCode != android.app.Activity.RESULT_OK || src == null) {
+            r.success(null)
+            return
+        }
+        val fade = pendingFade
+        Thread {
+            try {
+                val (uri, name) = AdhanImporter.import(applicationContext, src, fade)
+                runOnUiThread { r.success(mapOf("uri" to uri, "name" to name)) }
+            } catch (e: Exception) {
+                runOnUiThread { r.error("failed", e.message, null) }
+            }
+        }.start()
     }
 
     private fun appDetails() = Intent(

@@ -81,4 +81,25 @@ class SystemService {
   /// هل التطبيق عنده إذن "عدم الإزعاج" (يحتاجه الصامت التام)
   static Future<bool> dndAccess() => _call('dndAccess');
   static Future<bool> openDndSettings() => _call('openDndSettings');
+
+  // ---------- أذان من ملف بموبايل المستخدم ----------
+
+  /// يفتح اختيار ملف صوت، ويحفظه بمجلد المنبّهات بالموبايل.
+  /// [fade]: يخلي أول ٨ ثواني تبدي هادئة وتعلى تدريجي.
+  /// يرجّع (uri, name)، أو null إذا لغى، أو يرمي 'old_android' / 'failed'.
+  static Future<({String uri, String name})?> importAdhan({
+    required bool fade,
+  }) async {
+    if (!android) throw 'unsupported';
+    final r = await _channel.invokeMethod<Map>('importAdhan', {'fade': fade});
+    if (r == null) return null;
+    return (uri: r['uri'] as String, name: r['name'] as String);
+  }
+
+  static Future<void> deleteSound(String uri) async {
+    if (!android) return;
+    try {
+      await _channel.invokeMethod('deleteSound', {'uri': uri});
+    } catch (_) {}
+  }
 }

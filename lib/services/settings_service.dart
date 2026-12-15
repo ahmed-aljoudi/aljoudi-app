@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config/app_config.dart';
 import '../theme/app_theme.dart';
 import '../models/city.dart';
+import 'alert_sounds.dart';
 
 /// طرق حساب مواقيت الصلاة المتاحة بالإعدادات
 class CalcMethodOption {
@@ -170,6 +171,9 @@ class SettingsService extends ChangeNotifier {
   Map<String, int> iqamaMinutes = Map.of(kIqamaDefaults);
   String iqamaSound = 'tone_short';
 
+  /// أصوات أذان اختارها المستخدم من ملفات بموبايله: id و name و uri
+  List<Map<String, String>> customSounds = [];
+
   // ---------- الصامت التلقائي وقت الصلاة (اختياري، أندرويد) ----------
   bool silentOn = false;
   Set<String> silentPrayers = {'fajr', 'dhuhr', 'asr', 'maghrib', 'isha'};
@@ -329,6 +333,16 @@ class SettingsService extends ChangeNotifier {
     silentFor = _prefs.getInt('silentFor') ?? 20;
     silentMode = _prefs.getString('silentMode') ?? 'vibrate';
     iqamaSound = _prefs.getString('iqamaSound') ?? 'tone_short';
+    try {
+      customSounds = [
+        for (final m
+            in jsonDecode(_prefs.getString('customSounds') ?? '[]') as List)
+          Map<String, String>.from(m as Map),
+      ];
+    } catch (_) {
+      customSounds = [];
+    }
+    _syncCustomSounds();
     final iq = _prefs.getString('iqamaMinutes');
     if (iq != null) {
       final m = Map<String, dynamic>.from(jsonDecode(iq) as Map);
@@ -631,6 +645,39 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _syncCustomSounds() {
+    AlertSounds.custom = [
+      for (final c in customSounds)
+        AlertSound(
+          c['id']!,
+          'أذان: ${c['name']}',
+          'Adhan: ${c['name']}',
+          null,
+          uri: c['uri'],
+        ),
+    ];
+  }
+
+  Future<void> addCustomSound(String id, String name, String uri) async {
+    customSounds.add({'id': id, 'name': name, 'uri': uri});
+    _syncCustomSounds();
+    await _prefs.setString('customSounds', jsonEncode(customSounds));
+    notifyListeners();
+  }
+
+  /// يشيل الصوت، وكل تنبيه كان عليه يرجع لصوت الجهاز
+  Future<void> removeCustomSound(String id) async {
+    customSounds.removeWhere((c) => c['id'] == id);
+    _syncCustomSounds();
+    await _prefs.setString('customSounds', jsonEncode(customSounds));
+    prayerSounds.updateAll((k, v) => v == id ? 'default' : v);
+    await _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
+    if (iqamaSound == id) await setIqamaSound('tone_short');
+    if (adhkarSound == id) await setAdhkarSound('tone_soft');
+    if (dhikrSound == id) await setDhikrReminder(sound: 'tone_short');
+    notifyListeners();
+  }
+
   // ---------- الإقامة ----------
   int iqamaAfter(String prayerKey) =>
       iqamaMinutes[prayerKey] ?? kIqamaDefaults[prayerKey] ?? 15;
@@ -746,6 +793,7 @@ class SettingsService extends ChangeNotifier {
     iqamaOn,
     iqamaMinutes.toString(),
     iqamaSound,
+    customSounds.map((c) => c['id']).join(','),
     silentOn,
     (silentPrayers.toList()..sort()).join(','),
     silentAfter,

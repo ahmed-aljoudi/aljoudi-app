@@ -107,6 +107,7 @@ const Map<String, String> kCoreStringsEn = {
       '• The compass is used only to show the qibla direction, and nothing is saved.\n'
       '• Your settings, bookmarks, khatma and downloads are saved on your device only.\n'
       '• Reminders, silent-at-prayer and the home screen widget all run on your own device.\n'
+      '• If you pick an adhan from a file on your phone, a copy is saved only in your phone\'s alarms folder (Alarms/Aljoodi), and stays there until you delete it in Aljoodi.\n'
       '• If "Tell me when an update is out" is on, the app only asks Google Play whether a new version exists.\n\n'
       'If you delete the app, all of its data is removed from your device.',
   'about_privacy_full': 'Full Privacy Policy',

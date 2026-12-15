@@ -140,7 +140,7 @@ const Map<String, String> kStringsEn = {
       'Rings like an alarm, even in silent mode (on some devices)',
   'test_alert': 'Test the alert',
   'adhan_voices_soon':
-      "Adhan recordings by muezzins will come in a later update, in sha Allah, once we've confirmed recordings that are allowed to be used.",
+      'Built-in muezzin recordings will come in a later update, in sha Allah, once we\'ve confirmed recordings that are allowed to be used. For now you can pick an adhan from a file on your phone.',
 
   // ---------- Reminders ----------
   'reminders_title': 'Reminders & sunnahs',
@@ -546,4 +546,21 @@ const Map<String, String> kStringsEn = {
   'update_switch': 'Tell me when an update is out',
   'update_switch_hint':
       'A small note in the app; the update comes from Google Play',
+  'custom_adhan_title': 'Adhan in a voice you choose',
+  'custom_adhan_intro':
+      'Pick an adhan audio file saved on your phone (any muezzin you like) and it becomes one of your alert sounds. The file stays on your phone and goes nowhere else.',
+  'custom_adhan_add': 'Adhan from a file on your phone',
+  'custom_adhan_add_hint': 'Pick an audio file (mp3 or other) from your phone',
+  'custom_adhan_fade_title': 'Start it gently?',
+  'custom_adhan_fade_msg':
+      'The first 8 seconds start quiet and rise little by little, so nobody is startled. You can choose without it.',
+  'custom_adhan_fade_yes': 'Yes, start gently',
+  'custom_adhan_fade_no': 'No, keep it as is',
+  'custom_adhan_working': 'Preparing the sound...',
+  'custom_adhan_added': 'Sound added. Choose it for any prayer from the list.',
+  'custom_adhan_failed': 'Couldn\'t add this file. Try another audio file.',
+  'custom_adhan_old_android': 'This needs Android 10 or newer.',
+  'custom_adhan_delete_title': 'Delete this sound',
+  'custom_adhan_delete_msg':
+      'The sound will be removed from Aljoodi and from the alarms folder, and prayers using it go back to the device sound. Are you sure?',
 };
