@@ -19,6 +19,8 @@ import 'quran/khatma_screen.dart';
 import 'hadith/hadith_screens.dart';
 import 'quran/quran_reader_screen.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:flutter/foundation.dart';
+import 'package:in_app_update/in_app_update.dart';
 import 'settings/location_screen.dart';
 import 'adhkar/adhkar_list_screen.dart';
 import 'adhkar/adhkar_menu_screen.dart';
@@ -138,6 +140,52 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     } catch (_) {}
   }
 
+  /// إذا نزل تحديث بـ Google Play نعرض سطر صغير يا زر "حدّث" (اختياري).
+  /// التحديث ينزل بالخلفية وهو يستعمل التطبيق، وبعدين يثبّته بضغطة.
+  Future<void> _maybeCheckUpdate(SettingsService s) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    if (!s.shouldCheckUpdate) return;
+    try {
+      await s.markUpdateChecked();
+      final info = await InAppUpdate.checkForUpdate();
+      if (info.updateAvailability != UpdateAvailability.updateAvailable ||
+          !info.flexibleUpdateAllowed ||
+          !mounted) {
+        return;
+      }
+      final messenger = ScaffoldMessenger.of(context);
+      final readyText = context.tr('update_ready');
+      final installText = context.tr('update_install');
+      messenger.showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 12),
+          content: Text(context.tr('update_available')),
+          action: SnackBarAction(
+            label: context.tr('update_now'),
+            onPressed: () async {
+              try {
+                final r = await InAppUpdate.startFlexibleUpdate();
+                if (r != AppUpdateResult.success) return;
+                messenger.showSnackBar(
+                  SnackBar(
+                    duration: const Duration(seconds: 30),
+                    content: Text(readyText),
+                    action: SnackBarAction(
+                      label: installText,
+                      onPressed: InAppUpdate.completeFlexibleUpdate,
+                    ),
+                  ),
+                );
+              } catch (_) {}
+            },
+          ),
+        ),
+      );
+    } catch (_) {
+      // مو منزّل من المتجر أو ماكو Google Play: ما نسوي شي
+    }
+  }
+
   bool _travelWarned = false;
 
   /// إذا ساعة الجهاز صارت على منطقة زمنية غير منطقة المكان المختار
@@ -183,6 +231,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     _onSettingsChanged();
     _checkTravel();
     _maybeAskReview(s);
+    _maybeCheckUpdate(s);
     final launch = NotificationService.launchPayload;
     if (launch != null) {
       NotificationService.launchPayload = null;

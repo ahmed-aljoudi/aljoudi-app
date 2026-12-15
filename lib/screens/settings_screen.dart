@@ -140,6 +140,26 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
           ),
+          if (defaultTargetPlatform == TargetPlatform.android)
+            Card(
+              child: SwitchListTile(
+                secondary: Icon(
+                  Icons.system_update_rounded,
+                  color: AppColors.primary,
+                  size: 28,
+                ),
+                title: Text(
+                  context.tr('update_switch'),
+                  style: const TextStyle(fontSize: 19),
+                ),
+                subtitle: Text(
+                  context.tr('update_switch_hint'),
+                  style: const TextStyle(fontSize: 15),
+                ),
+                value: s.updatePromptOn,
+                onChanged: s.setUpdatePromptOn,
+              ),
+            ),
 
           // ---------------- المكان وطريقة الحساب ----------------
           SectionTitle(

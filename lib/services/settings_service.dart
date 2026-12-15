@@ -209,6 +209,10 @@ class SettingsService extends ChangeNotifier {
   // طلب التقييم: مرة وحدة بس، بعد استعمال حقيقي (مو أول ما يفتح التطبيق)
   Set<String> usedDays = {};
   bool reviewAsked = false;
+
+  /// ينبهه إذا نزل تحديث بالمتجر (اختياري، مشغّل بالبداية)
+  bool updatePromptOn = true;
+  int updateCheckedAt = 0;
   bool kahfOn = false; // تذكير سورة الكهف صباح الجمعة
   int kahfMinute = 9 * 60;
   bool khatmaRemindOn = false; // تذكير الورد اليومي للختمة
@@ -354,6 +358,8 @@ class SettingsService extends ChangeNotifier {
     dailyHadithMinute = _prefs.getInt('dailyHadithMinute') ?? 9 * 60;
     usedDays = (_prefs.getStringList('usedDays') ?? const []).toSet();
     reviewAsked = _prefs.getBool('reviewAsked') ?? false;
+    updatePromptOn = _prefs.getBool('updatePromptOn') ?? true;
+    updateCheckedAt = _prefs.getInt('updateCheckedAt') ?? 0;
     kahfOn = _prefs.getBool('kahfOn') ?? false;
     kahfMinute = _prefs.getInt('kahfMinute') ?? 9 * 60;
     khatmaRemindOn = _prefs.getBool('khatmaRemindOn') ?? false;
@@ -878,6 +884,23 @@ class SettingsService extends ChangeNotifier {
     if (usedDays.add(k)) {
       await _prefs.setStringList('usedDays', usedDays.toList());
     }
+  }
+
+  Future<void> setUpdatePromptOn(bool v) async {
+    updatePromptOn = v;
+    await _prefs.setBool('updatePromptOn', v);
+    notifyListeners();
+  }
+
+  /// نفحص التحديث مرة باليوم بس
+  bool get shouldCheckUpdate =>
+      updatePromptOn &&
+      DateTime.now().millisecondsSinceEpoch - updateCheckedAt >
+          const Duration(hours: 20).inMilliseconds;
+
+  Future<void> markUpdateChecked() async {
+    updateCheckedAt = DateTime.now().millisecondsSinceEpoch;
+    await _prefs.setInt('updateCheckedAt', updateCheckedAt);
   }
 
   /// نطلب التقييم بعد ما يستعمل التطبيق ٥ أيام مختلفة، ومرة وحدة بس

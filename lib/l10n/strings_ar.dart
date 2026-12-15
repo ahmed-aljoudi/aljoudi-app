@@ -518,4 +518,10 @@ const Map<String, String> kStringsAr = {
   'widget_hint': 'أوقات الصلاة والتاريخ الهجري على شاشة الموبايل',
   'widget_manual':
       'اضغط مطولاً على شاشة الموبايل ← أدوات (ويدجت) ← الجودي، واسحبه للشاشة.',
+  'update_available': 'نزل تحديث جديد للجودي',
+  'update_now': 'حدّث',
+  'update_ready': 'التحديث نزل، ثبّته هسه؟',
+  'update_install': 'ثبّت',
+  'update_switch': 'نبهني إذا نزل تحديث',
+  'update_switch_hint': 'سطر صغير بالتطبيق، والتحديث ينزل من Google Play',
 };

@@ -539,4 +539,11 @@ const Map<String, String> kStringsEn = {
   'widget_hint': 'Prayer times and the Hijri date on your home screen',
   'widget_manual':
       'Long press your home screen > Widgets > Aljoodi, then drag it to the screen.',
+  'update_available': 'A new Aljoodi update is available',
+  'update_now': 'Update',
+  'update_ready': 'The update is downloaded. Install it now?',
+  'update_install': 'Install',
+  'update_switch': 'Tell me when an update is out',
+  'update_switch_hint':
+      'A small note in the app; the update comes from Google Play',
 };

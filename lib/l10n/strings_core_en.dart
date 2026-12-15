@@ -106,7 +106,8 @@ const Map<String, String> kCoreStringsEn = {
       '• Location (GPS) is optional: it is used once to calculate prayer times and the qibla and stays on your device. You can pick your city from the list instead.\n'
       '• The compass is used only to show the qibla direction, and nothing is saved.\n'
       '• Your settings, bookmarks, khatma and downloads are saved on your device only.\n'
-      '• Reminders are scheduled on your own device.\n\n'
+      '• Reminders, silent-at-prayer and the home screen widget all run on your own device.\n'
+      '• If "Tell me when an update is out" is on, the app only asks Google Play whether a new version exists.\n\n'
       'If you delete the app, all of its data is removed from your device.',
   'about_privacy_full': 'Full Privacy Policy',
   'about_sources': 'Sources',
