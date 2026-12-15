@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">أوقات الصلاة - الجودي</string>
+    <string name="widget_desc">أوقات الصلاة والتاريخ الهجري والصلاة الجاية</string>
+    <string name="widget_open_app">افتح الجودي مرة وحدة حتى تطلع الأوقات</string>
+</resources>

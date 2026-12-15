@@ -14,6 +14,7 @@ import '../widgets/mini_player.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:in_app_review/in_app_review.dart';
 import '../services/quran_service.dart';
+import '../services/widget_service.dart';
 import 'quran/khatma_screen.dart';
 import 'hadith/hadith_screens.dart';
 import 'quran/quran_reader_screen.dart';
@@ -174,6 +175,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     if (key == _lastScheduleKey) return;
     _lastScheduleKey = key;
     NotificationService.reschedule(s);
+    WidgetService.update(s);
   }
 
   Future<void> _firstRun() async {

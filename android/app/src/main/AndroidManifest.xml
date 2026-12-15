@@ -121,6 +121,13 @@
         </receiver>
         <!-- مستقبلات إشعارات أوقات الصلاة (لازم حتى ترجع الإشعارات بعد إعادة تشغيل الجهاز) -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <!-- ويدجت أوقات الصلاة للشاشة الرئيسية (اختياري، المستخدم يضيفه بنفسه) -->
+        <receiver android:name=".PrayerWidget" android:exported="false" android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/prayer_widget_info"/>
+        </receiver>
         <!-- الصامت التلقائي وقت الصلاة: يرجع ينضبط بعد إعادة تشغيل الموبايل -->
         <receiver android:exported="false" android:name=".SilentReceiver">
             <intent-filter>

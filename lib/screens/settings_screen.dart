@@ -16,6 +16,7 @@ import '../widgets/common.dart';
 import 'audio/listen_screen.dart';
 import 'settings/alert_sounds_screen.dart';
 import '../services/app_icon_service.dart';
+import '../services/widget_service.dart';
 import 'settings/appearance_screen.dart';
 import 'settings/iqama_screen.dart';
 import 'settings/silent_screen.dart';
@@ -90,6 +91,32 @@ class SettingsScreen extends StatelessWidget {
                     title: context.tr('icon_title'),
                     subtitle: context.tr('icon_hint'),
                     page: const AppIconScreen(),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: Icon(
+                      Icons.widgets_rounded,
+                      color: AppColors.primary,
+                      size: 28,
+                    ),
+                    title: Text(
+                      context.tr('widget_title'),
+                      style: const TextStyle(fontSize: 19),
+                    ),
+                    subtitle: Text(
+                      context.tr('widget_hint'),
+                      style: const TextStyle(fontSize: 15),
+                    ),
+                    trailing: Icon(
+                      Icons.add_circle_outline_rounded,
+                      color: AppColors.primary,
+                    ),
+                    onTap: () async {
+                      final manual = context.tr('widget_manual');
+                      await WidgetService.update(s);
+                      final ok = await WidgetService.pin();
+                      if (!ok && context.mounted) showSnack(context, manual);
+                    },
                   ),
                 ],
               ],

@@ -64,6 +64,11 @@ class MainActivity : AudioServiceActivity() {
                             SilentScheduler.save(this, list, call.argument<String>("mode") ?: "vibrate")
                             result.success(true)
                         }
+                        "updateWidget" -> {
+                            PrayerWidget.save(this, call.argument<String>("data") ?: "")
+                            result.success(true)
+                        }
+                        "pinWidget" -> result.success(PrayerWidget.requestPin(this))
                         "dndAccess" -> result.success(SilentScheduler.dndAccess(this))
                         "openDndSettings" -> result.success(
                             tryStart(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) ||

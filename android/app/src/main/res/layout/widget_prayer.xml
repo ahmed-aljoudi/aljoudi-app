@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ويدجت أوقات الصلاة: التاريخ الهجري والمدينة، والصلاة الجاية، والخمس صلوات -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/hijri"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@string/widget_label"
+            android:textColor="#FFFCEBC4"
+            android:textSize="13sp" />
+        <TextView
+            android:id="@+id/city"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="#FFFCEBC4"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/next_line"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:text="@string/widget_open_app"
+        android:textColor="#FFFFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <LinearLayout android:id="@+id/c0" style="@style/WidgetCell">
+            <TextView android:id="@+id/n0" style="@style/WidgetName" />
+            <TextView android:id="@+id/t0" style="@style/WidgetTime" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/c1" style="@style/WidgetCell">
+            <TextView android:id="@+id/n1" style="@style/WidgetName" />
+            <TextView android:id="@+id/t1" style="@style/WidgetTime" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/c2" style="@style/WidgetCell">
+            <TextView android:id="@+id/n2" style="@style/WidgetName" />
+            <TextView android:id="@+id/t2" style="@style/WidgetTime" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/c3" style="@style/WidgetCell">
+            <TextView android:id="@+id/n3" style="@style/WidgetName" />
+            <TextView android:id="@+id/t3" style="@style/WidgetTime" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/c4" style="@style/WidgetCell">
+            <TextView android:id="@+id/n4" style="@style/WidgetName" />
+            <TextView android:id="@+id/t4" style="@style/WidgetTime" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

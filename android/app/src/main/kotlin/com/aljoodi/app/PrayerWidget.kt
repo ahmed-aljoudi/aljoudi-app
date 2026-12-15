@@ -1,0 +1,157 @@
+package com.aljoodi.app
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.os.Build
+import android.view.View
+import android.widget.RemoteViews
+import org.json.JSONObject
+
+/**
+ * ويدجت الشاشة الرئيسية: أوقات الصلاة والتاريخ الهجري والصلاة الجاية.
+ * التطبيق يحفظ أوقات أسبوعين جاهزة، والويدجت يختار منها وحده،
+ * ويتحدّث بوقت كل صلاة حتى يأشّر على الصلاة الجاية.
+ */
+class PrayerWidget : AppWidgetProvider() {
+
+    override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
+        val views = build(ctx)
+        for (id in ids) mgr.updateAppWidget(id, views)
+        scheduleNext(ctx)
+    }
+
+    override fun onReceive(ctx: Context, intent: Intent) {
+        super.onReceive(ctx, intent)
+        if (intent.action == ACTION_REFRESH) refreshAll(ctx)
+    }
+
+    override fun onDisabled(ctx: Context) {
+        val am = ctx.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+        am.cancel(refreshIntent(ctx))
+    }
+
+    companion object {
+        private const val PREFS = "aljoodi_widget"
+        const val ACTION_REFRESH = "com.aljoodi.app.WIDGET_REFRESH"
+        private val NAMES = intArrayOf(R.id.n0, R.id.n1, R.id.n2, R.id.n3, R.id.n4)
+        private val TIMES = intArrayOf(R.id.t0, R.id.t1, R.id.t2, R.id.t3, R.id.t4)
+        private val CELLS = intArrayOf(R.id.c0, R.id.c1, R.id.c2, R.id.c3, R.id.c4)
+
+        fun save(ctx: Context, json: String) {
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("data", json).apply()
+            refreshAll(ctx)
+        }
+
+        fun refreshAll(ctx: Context) {
+            val mgr = AppWidgetManager.getInstance(ctx)
+            val ids = mgr.getAppWidgetIds(ComponentName(ctx, PrayerWidget::class.java))
+            if (ids.isEmpty()) return
+            val views = build(ctx)
+            for (id in ids) mgr.updateAppWidget(id, views)
+            scheduleNext(ctx)
+        }
+
+        /** يطلب من الموبايل يضيف الويدجت للشاشة (أندرويد ٨ وفوق) */
+        fun requestPin(ctx: Context): Boolean {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+            val mgr = AppWidgetManager.getInstance(ctx)
+            if (!mgr.isRequestPinAppWidgetSupported) return false
+            return mgr.requestPinAppWidget(ComponentName(ctx, PrayerWidget::class.java), null, null)
+        }
+
+        private fun data(ctx: Context): JSONObject? = try {
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("data", null)?.let { JSONObject(it) }
+        } catch (e: Exception) {
+            null
+        }
+
+        private fun build(ctx: Context): RemoteViews {
+            val v = RemoteViews(ctx.packageName, R.layout.widget_prayer)
+            ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)?.let {
+                val pi = PendingIntent.getActivity(
+                    ctx, 0, it, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                v.setOnClickPendingIntent(R.id.widget_root, pi)
+            }
+            val d = data(ctx) ?: return v
+            try {
+                val now = System.currentTimeMillis()
+                val days = d.getJSONArray("days")
+                // اليوم الحالي = أول يوم عشاه بعدها ما فاتت (بعد العشاء نعرض باچر)
+                var day: JSONObject? = null
+                for (i in 0 until days.length()) {
+                    val t = days.getJSONObject(i).getJSONArray("t")
+                    if (t.getLong(t.length() - 1) > now) { day = days.getJSONObject(i); break }
+                }
+                v.setTextViewText(R.id.city, d.optString("city"))
+                if (day == null) {
+                    v.setTextViewText(R.id.next_line, d.optString("open"))
+                    v.setTextViewText(R.id.hijri, "")
+                    return v
+                }
+                v.setTextViewText(R.id.hijri, day.optString("h"))
+                val labels = d.getJSONArray("labels")
+                val t = day.getJSONArray("t")
+                val s = day.getJSONArray("s")
+                var next = -1
+                for (i in 0 until t.length()) if (t.getLong(i) > now) { next = i; break }
+                val cream = Color.parseColor("#FCEBC4")
+                for (i in 0 until minOf(5, t.length())) {
+                    v.setTextViewText(NAMES[i], labels.optString(i))
+                    v.setTextViewText(TIMES[i], s.optString(i))
+                    val hl = i == next
+                    v.setInt(CELLS[i], "setBackgroundResource",
+                        if (hl) R.drawable.widget_cell_hl else R.drawable.widget_cell)
+                    v.setTextColor(NAMES[i], if (hl) Color.WHITE else cream)
+                    v.setTextColor(TIMES[i], if (hl) Color.WHITE else cream)
+                }
+                if (next >= 0) {
+                    v.setTextViewText(R.id.next_line,
+                        "${d.optString("next")} ${labels.optString(next)} • ${s.optString(next)}")
+                    v.setViewVisibility(R.id.next_line, View.VISIBLE)
+                }
+            } catch (e: Exception) {
+                // بيانات ناقصة: يبقى الشكل الافتراضي
+            }
+            return v
+        }
+
+        private fun refreshIntent(ctx: Context): PendingIntent {
+            val i = Intent(ctx, PrayerWidget::class.java).setAction(ACTION_REFRESH)
+            return PendingIntent.getBroadcast(
+                ctx, 7302, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        }
+
+        /** منبّه هادئ بوقت الصلاة الجاية حتى الويدجت يحرّك التأشير */
+        private fun scheduleNext(ctx: Context) {
+            val am = ctx.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+            val pi = refreshIntent(ctx)
+            am.cancel(pi)
+            val d = data(ctx) ?: return
+            val now = System.currentTimeMillis()
+            var next = Long.MAX_VALUE
+            try {
+                val days = d.getJSONArray("days")
+                for (i in 0 until days.length()) {
+                    val t = days.getJSONObject(i).getJSONArray("t")
+                    for (j in 0 until t.length()) {
+                        val x = t.getLong(j) + 30_000
+                        if (x > now && x < next) next = x
+                    }
+                }
+            } catch (e: Exception) {
+                return
+            }
+            if (next == Long.MAX_VALUE) return
+            // ما يحتاج دقة المنبّه: يكفي يتحدّث قريب من وقت الصلاة
+            am.setAndAllowWhileIdle(AlarmManager.RTC, next, pi)
+        }
+    }
+}

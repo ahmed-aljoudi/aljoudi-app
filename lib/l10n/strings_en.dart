@@ -533,4 +533,10 @@ const Map<String, String> kStringsEn = {
   'remind_calendar_hint':
       'When they open the file, the event is added to their phone calendar with an alert at prayer time. The time follows your city.',
   'remind_open': 'Remind someone to pray',
+  'widget_next': 'Next:',
+  'widget_open_app': 'Open Aljoodi once to show the times',
+  'widget_title': 'Prayer times widget',
+  'widget_hint': 'Prayer times and the Hijri date on your home screen',
+  'widget_manual':
+      'Long press your home screen > Widgets > Aljoodi, then drag it to the screen.',
 };
