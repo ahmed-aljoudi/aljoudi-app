@@ -10,6 +10,9 @@ import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/mini_player.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:timezone/timezone.dart' as tz;
+import 'settings/location_screen.dart';
 import 'adhkar/adhkar_list_screen.dart';
 import 'adhkar/adhkar_menu_screen.dart';
 import 'audio/listen_screen.dart';
@@ -96,7 +99,38 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed && _settings != null) {
       _lastScheduleKey = '';
       _onSettingsChanged();
+      _checkTravel();
     }
+  }
+
+  bool _travelWarned = false;
+
+  /// إذا ساعة الجهاز صارت على منطقة زمنية غير منطقة المكان المختار
+  /// (يعني سافر)، ننبهه حتى يحدّث مكانه وتبقى مواقيت الأذان صحيحة
+  Future<void> _checkTravel() async {
+    if (_travelWarned || _settings == null) return;
+    try {
+      final device = (await FlutterTimezone.getLocalTimezone()).identifier;
+      final place = _settings!.city.timeZone;
+      if (device == place) return;
+      final now = DateTime.now().toUtc();
+      final a = tz.TZDateTime.from(now, tz.getLocation(device)).timeZoneOffset;
+      final b = tz.TZDateTime.from(now, tz.getLocation(place)).timeZoneOffset;
+      if (a == b || !mounted) return;
+      _travelWarned = true;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 12),
+          content: Text(context.tr('travel_detected')),
+          action: SnackBarAction(
+            label: context.tr('travel_update'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const LocationScreen()),
+            ),
+          ),
+        ),
+      );
+    } catch (_) {}
   }
 
   /// نعيد جدولة التنبيهات بس إذا تغيّر شي يأثر عليها
@@ -111,6 +145,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   Future<void> _firstRun() async {
     final s = AppScope.read(context);
     _onSettingsChanged();
+    _checkTravel();
     final launch = NotificationService.launchPayload;
     if (launch != null) {
       NotificationService.launchPayload = null;

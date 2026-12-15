@@ -360,4 +360,8 @@ const Map<String, String> kStringsEn = {
   'location_why_title': 'Why do we need your location?',
   'location_why_body':
       'We use your location once to calculate prayer times and the qibla for your exact place.\nIt stays on your device and is never sent anywhere. If you prefer, you can pick your city from the list instead.',
+  'notif_refresh_title': 'Refresh adhan times',
+  'notif_refresh_body': 'Open Aljoodi once so we can prepare the adhan for the coming days',
+  'travel_detected': 'Your phone is in a different time zone. If you travelled, update your location to keep the adhan on time',
+  'travel_update': 'Update',
 };

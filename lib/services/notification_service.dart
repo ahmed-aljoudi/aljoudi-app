@@ -34,6 +34,8 @@ class NotificationService {
 
   /// الآيفون يسمح بـ ٦٤ تنبيه مجدول بس، فنوزّعها
   static const int _iosLimit = 64;
+  // أندرويد يسمح بـ ٥٠٠ منبّه لكل تطبيق، نخلي هامش
+  static const int _androidLimit = 400;
 
   static const int _dhikrFromHour = 8; // تذكير الاستغفار من ٨ الصبح
   static const int _dhikrToHour = 22; // لحد ١٠ بالليل
@@ -267,7 +269,17 @@ class NotificationService {
               ? (s.suhoorOn ? 1 : 0) + (s.qadrOn ? 1 : 0)
               : 0);
       if (perDay == 0) return;
-      final days = ((_iosLimit - extras) ~/ perDay).clamp(2, 6);
+      // آيفون يسمح بـ ٦٤ تنبيه بس، فنجدول أيام أقل. أندرويد نجدول أسبوعين،
+      // حتى لو ما فتح التطبيق فترة يبقى الأذان شغّال. (+١ لتذكير التجديد)
+      final android = defaultTargetPlatform == TargetPlatform.android;
+      final days = android
+          ? ((_androidLimit - extras - 1) ~/ perDay).clamp(2, 14)
+          : ((_iosLimit - extras - 1) ~/ perDay).clamp(2, 6);
+      // وقت الأذان نفسه ينضبط كـ"منبّه" بالنظام: هذا أدق نوع، ما يتأخر
+      // بوضع توفير البطارية، ويرجع ينضبط لو انطفى الجهاز
+      final adhanMode = mode == AndroidScheduleMode.exactAllowWhileIdle
+          ? AndroidScheduleMode.alarmClock
+          : mode;
       final beforeSound = AlertSounds.tones.first;
       final soft = details(adhkarSound, lang: lang, loud: false);
 
@@ -277,6 +289,7 @@ class NotificationService {
         String body,
         NotificationDetails d, {
         String? payload,
+        AndroidScheduleMode? scheduleMode,
       }) async {
         if (!when.isAfter(now)) {
           id++;
@@ -288,7 +301,7 @@ class NotificationService {
           body: body,
           scheduledDate: when,
           notificationDetails: d,
-          androidScheduleMode: mode,
+          androidScheduleMode: scheduleMode ?? mode,
           payload: payload,
         );
       }
@@ -313,6 +326,7 @@ class NotificationService {
               loud: true,
             ),
             payload: 'prayers',
+            scheduleMode: adhanMode,
           );
         }
 
@@ -374,9 +388,17 @@ class NotificationService {
               body,
               details(sound, lang: lang, loud: s.loudAlerts),
               payload: iftarNow ? 'fasting' : 'prayers',
+              scheduleMode: adhanMode,
             );
           } else if (iftarNow) {
-            await at(tm, t('notif_iftar_title'), dua, soft, payload: 'fasting');
+            await at(
+              tm,
+              t('notif_iftar_title'),
+              dua,
+              soft,
+              payload: 'fasting',
+              scheduleMode: adhanMode,
+            );
           }
 
           // أذكار خاصة بعد الفجر والمغرب: بعد الأذان بـ ٢٠ دقيقة (بعد ما يصلي)
@@ -469,6 +491,18 @@ class NotificationService {
           }
         }
       }
+
+      // آخر يوم مجدول: تذكير صغير يفتح التطبيق حتى نجهّز الأيام الجاية
+      final last = DateTime(now.year, now.month, now.day + days - 1);
+      await at(
+        PrayerService.forDate(last, s).times[PrayerName.dhuhr]!.add(
+          const Duration(minutes: 45),
+        ),
+        t('notif_refresh_title'),
+        t('notif_refresh_body'),
+        soft,
+        payload: 'prayers',
+      );
     } catch (e) {
       debugPrint('notification schedule error: $e');
     }

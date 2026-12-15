@@ -63,8 +63,21 @@ class PrayerService {
 
   static tz.TZDateTime now() => tz.TZDateTime.now(location);
 
-  static CalculationParameters _params(SettingsService s) {
-    final CalculationParameters p = switch (s.methodKey) {
+  static CalculationParameters _params(SettingsService s) => paramsFor(
+    methodKey: s.methodKey,
+    hanafiAsr: s.hanafiAsr,
+    lat: s.city.lat,
+    offsets: s.offsets,
+  );
+
+  /// إعدادات الحساب لطريقة معيّنة (مفصولة عن الإعدادات حتى نگدر نفحصها بالاختبارات)
+  static CalculationParameters paramsFor({
+    required String methodKey,
+    bool hanafiAsr = false,
+    required double lat,
+    Map<String, int> offsets = const {},
+  }) {
+    final CalculationParameters p = switch (methodKey) {
       'jafari' => CalculationMethodParameters.jafari(),
       'umm_al_qura' => CalculationMethodParameters.ummAlQura(),
       'egyptian' => CalculationMethodParameters.egyptian(),
@@ -87,39 +100,53 @@ class PrayerService {
       'gulf' => CalculationMethodParameters.gulfRegion(),
       _ => CalculationMethodParameters.muslimWorldLeague(),
     };
-    p.madhab = s.hanafiAsr ? Madhab.hanafi : Madhab.shafi;
+    p.madhab = hanafiAsr ? Madhab.hanafi : Madhab.shafi;
     // البلدان البعيدة عن خط الاستواء (أوروبا الشمالية مثلاً): الفجر والعشاء
     // ممكن ما يتحققون بالصيف، فنستخدم قاعدة سُبع الليل، وقرب القطب أقرب بلد
-    if (s.city.lat.abs() > 48) {
+    if (lat.abs() > 48) {
       p.highLatitudeRule = HighLatitudeRule.seventhOfTheNight;
     }
     p.polarCircleResolution = PolarCircleResolution.aqrabBalad;
-    p.adjustments[Prayer.fajr] = s.offsets['fajr'] ?? 0;
-    p.adjustments[Prayer.sunrise] = s.offsets['sunrise'] ?? 0;
-    p.adjustments[Prayer.dhuhr] = s.offsets['dhuhr'] ?? 0;
-    p.adjustments[Prayer.asr] = s.offsets['asr'] ?? 0;
-    p.adjustments[Prayer.maghrib] = s.offsets['maghrib'] ?? 0;
-    p.adjustments[Prayer.isha] = s.offsets['isha'] ?? 0;
+    p.adjustments[Prayer.fajr] = offsets['fajr'] ?? 0;
+    p.adjustments[Prayer.sunrise] = offsets['sunrise'] ?? 0;
+    p.adjustments[Prayer.dhuhr] = offsets['dhuhr'] ?? 0;
+    p.adjustments[Prayer.asr] = offsets['asr'] ?? 0;
+    p.adjustments[Prayer.maghrib] = offsets['maghrib'] ?? 0;
+    p.adjustments[Prayer.isha] = offsets['isha'] ?? 0;
     return p;
   }
 
-  /// مواقيت يوم معيّن (التاريخ حسب توقيت المكان المختار)
-  static DayTimes forDate(DateTime day, SettingsService s) {
-    final c = s.city;
+  /// مواقيت يوم لمكان وطريقة معيّنة، بتوقيت [loc]
+  static Map<PrayerName, tz.TZDateTime> compute(
+    DateTime day, {
+    required double lat,
+    required double lng,
+    required CalculationParameters params,
+    required tz.Location loc,
+  }) {
     final pt = PrayerTimes(
       date: DateTime.utc(day.year, day.month, day.day),
-      coordinates: Coordinates(c.lat, c.lng),
-      calculationParameters: _params(s),
+      coordinates: Coordinates(lat, lng),
+      calculationParameters: params,
     );
-    tz.TZDateTime z(DateTime t) => tz.TZDateTime.from(t, location);
-    return DayTimes(DateTime(day.year, day.month, day.day), {
+    tz.TZDateTime z(DateTime t) => tz.TZDateTime.from(t, loc);
+    return {
       PrayerName.fajr: z(pt.fajr),
       PrayerName.sunrise: z(pt.sunrise),
       PrayerName.dhuhr: z(pt.dhuhr),
       PrayerName.asr: z(pt.asr),
       PrayerName.maghrib: z(pt.maghrib),
       PrayerName.isha: z(pt.isha),
-    });
+    };
+  }
+
+  /// مواقيت يوم معيّن (التاريخ حسب توقيت المكان المختار)
+  static DayTimes forDate(DateTime day, SettingsService s) {
+    final c = s.city;
+    return DayTimes(
+      DateTime(day.year, day.month, day.day),
+      compute(day, lat: c.lat, lng: c.lng, params: _params(s), loc: location),
+    );
   }
 
   /// أوقات الصلوات المستحبة لليلة/يوم [day]:
