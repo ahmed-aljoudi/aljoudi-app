@@ -14,6 +14,7 @@ import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
 import 'package:aljoodi/screens/settings/appearance_screen.dart';
 import 'package:aljoodi/screens/settings/iqama_screen.dart';
 import 'package:aljoodi/screens/settings/silent_screen.dart';
+import 'package:aljoodi/screens/share_reminder_screen.dart';
 import 'package:aljoodi/screens/settings/location_screen.dart';
 import 'package:aljoodi/screens/settings/reminders_screen.dart';
 import 'package:aljoodi/screens/share_app_screen.dart';
@@ -69,6 +70,7 @@ void main() {
           'location': (BuildContext c) => const LocationScreen(),
           'iqama': (BuildContext c) => const IqamaScreen(),
           'silent': (BuildContext c) => const SilentScreen(),
+          'remind': (BuildContext c) => const ShareReminderScreen(),
           'icon': (BuildContext c) => const AppIconScreen(),
         }.entries) {
           testWidgets('${entry.key} $lang dark=$dark big=$big', (tester) async {

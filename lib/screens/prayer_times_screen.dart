@@ -6,6 +6,7 @@ import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/arabic.dart';
 import 'settings_screen.dart';
+import 'share_reminder_screen.dart';
 
 /// مواقيت الصلاة لسبعة أيام
 class PrayerTimesScreen extends StatelessWidget {
@@ -52,6 +53,16 @@ class PrayerTimesScreen extends StatelessWidget {
               onTap: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ShareReminderScreen()),
+              ),
+              icon: const Icon(Icons.campaign_rounded),
+              label: Text(context.tr('remind_open')),
             ),
           ),
           for (var i = 0; i < days.length; i++)

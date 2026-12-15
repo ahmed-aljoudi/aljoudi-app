@@ -513,4 +513,24 @@ const Map<String, String> kStringsEn = {
       'If you change the sound yourself while it is silent, we won\'t switch it back. If it was already silent, we leave it alone.',
   'silent_on_hint': 'On: silent after the adhan, back by itself',
   'silent_off_hint': 'Off: optional, so the phone won\'t ring in the mosque',
+  'remind_title': 'Remind someone to pray',
+  'remind_intro':
+      'Pick a prayer and send the card to family or friends on WhatsApp or any app. If they want their phone to alert them, send the calendar file too.',
+  'remind_today': 'Today',
+  'remind_tomorrow': 'Tomorrow',
+  'remind_card_title': 'Reminder: {prayer} prayer',
+  'remind_share_text': 'Reminder: {prayer} prayer {day} at {time} ({city})',
+  'remind_message': 'Words on the card',
+  'remind_msg_quran':
+      '"Guard strictly the prayers, and the middle prayer." [Al-Baqarah 2:238]',
+  'remind_msg_quran_short': 'Verse',
+  'remind_msg_hadith':
+      'The Prophet ﷺ was asked which deed God loves most. He said: "Prayer on time." (Bukhari and Muslim)',
+  'remind_msg_hadith_short': 'Hadith',
+  'remind_msg_none': 'None',
+  'remind_share_card': 'Send the card',
+  'remind_share_calendar': 'Send a calendar event',
+  'remind_calendar_hint':
+      'When they open the file, the event is added to their phone calendar with an alert at prayer time. The time follows your city.',
+  'remind_open': 'Remind someone to pray',
 };
