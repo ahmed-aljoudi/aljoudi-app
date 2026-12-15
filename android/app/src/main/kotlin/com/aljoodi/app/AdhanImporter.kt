@@ -29,7 +29,7 @@ object AdhanImporter {
 
     private class Pcm(var data: ShortArray, var size: Int, val rate: Int)
 
-    fun import(ctx: Context, src: Uri, fade: Boolean): Pair<String, String> {
+    fun importFile(ctx: Context, src: Uri, fade: Boolean): Pair<String, String> {
         val name = displayName(ctx, src)
         val safe = name.replace(Regex("[^\\p{L}\\p{N} _-]"), "").trim().ifEmpty { "adhan" }
         val stamp = System.currentTimeMillis()
@@ -92,78 +92,81 @@ object AdhanImporter {
             if (track < 0 || format == null) return null
             ex.selectTrack(track)
             val codec = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!)
-            codec.configure(format, null, null, 0)
-            codec.start()
+            try {
+                codec.configure(format, null, null, 0)
+                codec.start()
 
-            var rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-            var channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-            var isFloat = false
-            var pcm: Pcm? = null
-            val info = MediaCodec.BufferInfo()
-            var inputDone = false
-            var outputDone = false
-            var leftover = -1 // عيّنة تنتظر شريكها لما ننزّل التردد للنص
+                var rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                var channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                var isFloat = false
+                var pcm: Pcm? = null
+                val info = MediaCodec.BufferInfo()
+                var inputDone = false
+                var outputDone = false
+                var leftover = -1 // عيّنة تنتظر شريكها لما ننزّل التردد للنص
 
-            while (!outputDone) {
-                if (!inputDone) {
-                    val ii = codec.dequeueInputBuffer(10000)
-                    if (ii >= 0) {
-                        val buf = codec.getInputBuffer(ii)!!
-                        val n = ex.readSampleData(buf, 0)
-                        if (n < 0) {
-                            codec.queueInputBuffer(ii, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
-                            inputDone = true
+                while (!outputDone) {
+                    if (!inputDone) {
+                        val ii = codec.dequeueInputBuffer(10000)
+                        if (ii >= 0) {
+                            val buf = codec.getInputBuffer(ii)!!
+                            val n = ex.readSampleData(buf, 0)
+                            if (n < 0) {
+                                codec.queueInputBuffer(ii, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                                inputDone = true
+                            } else {
+                                codec.queueInputBuffer(ii, 0, n, ex.sampleTime, 0)
+                                ex.advance()
+                            }
+                        }
+                    }
+                    val oi = codec.dequeueOutputBuffer(info, 10000)
+                    if (oi == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                        val of = codec.outputFormat
+                        rate = of.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                        channels = of.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                        isFloat = of.containsKey(MediaFormat.KEY_PCM_ENCODING) &&
+                            of.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
+                    } else if (oi >= 0) {
+                        val half = rate >= 32000
+                        val p: Pcm = pcm ?: Pcm(
+                            ShortArray((if (half) rate / 2 else rate) * 30),
+                            0,
+                            if (half) rate / 2 else rate
+                        ).also { pcm = it }
+                        val buf: ByteBuffer = codec.getOutputBuffer(oi)!!
+                        buf.position(info.offset)
+                        buf.limit(info.offset + info.size)
+                        val ch = if (channels < 1) 1 else channels
+                        if (isFloat) {
+                            val fb = buf.order(ByteOrder.nativeOrder()).asFloatBuffer()
+                            val frames = fb.remaining() / ch
+                            for (f in 0 until frames) {
+                                var sum = 0f
+                                for (c in 0 until ch) sum += fb.get()
+                                val v = (sum / ch * 32767f).coerceIn(-32768f, 32767f).toInt()
+                                leftover = push(p, v, half, leftover)
+                            }
                         } else {
-                            codec.queueInputBuffer(ii, 0, n, ex.sampleTime, 0)
-                            ex.advance()
+                            val sb = buf.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+                            val frames = sb.remaining() / ch
+                            for (f in 0 until frames) {
+                                var sum = 0
+                                for (c in 0 until ch) sum += sb.get().toInt()
+                                leftover = push(p, sum / ch, half, leftover)
+                            }
                         }
+                        codec.releaseOutputBuffer(oi, false)
+                        if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0 ||
+                            p.size >= p.rate * MAX_SECONDS
+                        ) outputDone = true
                     }
                 }
-                val oi = codec.dequeueOutputBuffer(info, 10000)
-                if (oi == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                    val of = codec.outputFormat
-                    rate = of.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-                    channels = of.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-                    isFloat = of.containsKey(MediaFormat.KEY_PCM_ENCODING) &&
-                        of.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
-                } else if (oi >= 0) {
-                    val half = rate >= 32000
-                    if (pcm == null) {
-                        val outRate = if (half) rate / 2 else rate
-                        pcm = Pcm(ShortArray(outRate * 30), 0, outRate)
-                    }
-                    val p = pcm
-                    val buf: ByteBuffer = codec.getOutputBuffer(oi)!!
-                    buf.position(info.offset)
-                    buf.limit(info.offset + info.size)
-                    val ch = if (channels < 1) 1 else channels
-                    if (isFloat) {
-                        val fb = buf.order(ByteOrder.nativeOrder()).asFloatBuffer()
-                        val frames = fb.remaining() / ch
-                        for (f in 0 until frames) {
-                            var sum = 0f
-                            for (c in 0 until ch) sum += fb.get()
-                            val v = (sum / ch * 32767f).coerceIn(-32768f, 32767f).toInt()
-                            leftover = push(p, v, half, leftover)
-                        }
-                    } else {
-                        val sb = buf.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
-                        val frames = sb.remaining() / ch
-                        for (f in 0 until frames) {
-                            var sum = 0
-                            for (c in 0 until ch) sum += sb.get().toInt()
-                            leftover = push(p, sum / ch, half, leftover)
-                        }
-                    }
-                    codec.releaseOutputBuffer(oi, false)
-                    if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0 ||
-                        p.size >= p.rate * MAX_SECONDS
-                    ) outputDone = true
-                }
+                codec.stop()
+                return pcm
+            } finally {
+                codec.release()
             }
-            codec.stop()
-            codec.release()
-            return pcm
         } finally {
             ex.release()
         }

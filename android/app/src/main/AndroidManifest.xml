@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <!-- صلاحيات التطبيق: إشعارات الصلاة والأذكار، والإنترنت لتشغيل التلاوات والبث والتفسير والترجمات.
-         التطبيق ما يستخدم الموقع ولا يجمع أي بيانات. -->
+         الموقع اختياري ويبقى على الجهاز، والتطبيق ما يجمع أي بيانات. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- الموقع التقريبي: بس لما المستخدم يضغط "موقعي الحالي" حتى نحسب المواقيت والقبلة -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>

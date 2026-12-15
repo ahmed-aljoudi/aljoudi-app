@@ -10,6 +10,7 @@ import '../data/daily_duas.dart';
 import '../services/player_service.dart';
 import 'quran/quran_reader_screen.dart';
 import 'quran/tajweed_screen.dart';
+import '../data/fasting_data.dart';
 import '../l10n/strings.dart';
 import '../services/prayer_service.dart';
 import '../services/quran_service.dart';
@@ -229,9 +230,10 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hijri = HijriCalendar.fromDate(
-      DateTime(now.year, now.month, now.day),
-    );
+    // ويا تعديل التاريخ الهجري اللي اختاره المستخدم (مثل شاشة الصيام والويدجت)
+    final hijri =
+        Fasting.hijri(now, AppScope.of(context).hijriOffset) ??
+        HijriCalendar.fromDate(DateTime(now.year, now.month, now.day));
     final hijriText = context.tr('home_hijri_date', {
       'd': context.num(hijri.hDay),
       'm': context.isAr
