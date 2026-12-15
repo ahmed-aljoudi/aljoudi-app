@@ -1,6 +1,7 @@
 import 'package:aljoodi/data/adhkar_data.dart';
 import 'package:aljoodi/data/daily_duas.dart';
 import 'package:aljoodi/models/city.dart';
+import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/services/prayer_service.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
@@ -19,6 +20,12 @@ void main() {
   });
 
   group('القرآن الكريم', () {
+    test('رقم الآية العام للصوت آية بآية', () {
+      expect(PlayerService.globalAyah(1, 1), 1);
+      expect(PlayerService.globalAyah(2, 255), 262); // آية الكرسي
+      expect(PlayerService.globalAyah(114, 6), 6236);
+    });
+
     test('114 سورة و6236 آية و604 صفحة', () {
       expect(QuranService.surahs.length, 114);
       final total = QuranService.surahs.fold<int>(0, (a, s) => a + s.ayahCount);

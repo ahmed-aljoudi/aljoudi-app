@@ -5,7 +5,10 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../config/app_config.dart';
+import '../data/ayah_reciters.dart';
 import '../data/daily_duas.dart';
+import '../services/player_service.dart';
+import 'quran/quran_reader_screen.dart';
 import '../l10n/strings.dart';
 import '../services/prayer_service.dart';
 import '../services/quran_service.dart';
@@ -90,6 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
             next: next,
             onTap: () => _push(const PrayerTimesScreen()),
           ),
+          _ContinueCards(onOpenReader: (page) => _push(QuranReaderScreen(initialPage: page))),
           SectionTitle(context.tr('home_daily_dua'), icon: Icons.auto_awesome),
           _DailyDuaCard(date: now),
           SectionTitle(
@@ -481,4 +485,121 @@ class _DailyDuaCard extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// "كمّل القراءة" من آخر آية وقف عندها، و"كمّل الاستماع" من آخر آية سمعها
+class _ContinueCards extends StatelessWidget {
+  const _ContinueCards({required this.onOpenReader});
+  final ValueChanged<int> onOpenReader;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final hasRead = s.lastQuranPage > 0;
+    final hasHeard = s.lastHeardSurah > 0;
+    if (!hasRead && !hasHeard) return const SizedBox.shrink();
+    String where(int surah, int ayah) =>
+        '${context.surahName(surah, QuranService.surah(surah).name)} • ${context.tr('ayah_n', {'n': context.num(ayah)})}';
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+      child: Row(
+        children: [
+          if (hasRead)
+            Expanded(
+              child: _ContinueTile(
+                icon: Icons.menu_book_rounded,
+                title: context.tr('continue_reading'),
+                subtitle: s.lastQuranSurah > 0
+                    ? where(s.lastQuranSurah, s.lastQuranAyah)
+                    : context.tr('page_n', {'n': context.num(s.lastQuranPage)}),
+                onTap: () => onOpenReader(
+                  s.lastQuranSurah > 0
+                      ? QuranService.pageOf(s.lastQuranSurah, s.lastQuranAyah)
+                      : s.lastQuranPage,
+                ),
+              ),
+            ),
+          if (hasRead && hasHeard) const SizedBox(width: 10),
+          if (hasHeard)
+            Expanded(
+              child: _ContinueTile(
+                icon: Icons.headphones_rounded,
+                title: context.tr('continue_listening'),
+                subtitle: where(s.lastHeardSurah, s.lastHeardAyah),
+                onTap: () async {
+                  final len = QuranService.surah(s.lastHeardSurah).verses.length;
+                  try {
+                    await PlayerService.playAyahs(
+                      ayahReciterById(s.ayahReciter),
+                      s.lastHeardSurah,
+                      s.lastHeardAyah,
+                      len,
+                      saveData: s.ayahSaveData,
+                    );
+                  } catch (_) {
+                    if (context.mounted) showSnack(context, context.tr('net_error'));
+                  }
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ContinueTile extends StatelessWidget {
+  const _ContinueTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String title, subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    color: AppColors.primary,
+    margin: EdgeInsets.zero,
+    child: InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Icon(icon, color: AppColors.accent, size: 28),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: AppColors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: AppColors.accentSoft,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

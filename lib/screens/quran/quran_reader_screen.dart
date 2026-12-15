@@ -38,7 +38,34 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       final s = AppScope.read(context);
       s.setLastQuranPage(_page);
       s.recordKhatmaPage(_page);
+      _syncLastAyah(s);
     });
+    PlayerService.playingAyah.addListener(_followAudio);
+  }
+
+  /// إذا آخر آية محفوظة مو بهاي الصفحة، نخليها أول آية بالصفحة
+  void _syncLastAyah(SettingsService s) {
+    if (s.lastQuranSurah > 0 &&
+        QuranService.pageOf(s.lastQuranSurah, s.lastQuranAyah) == _page) {
+      return;
+    }
+    final seg = QuranService.page(_page).first;
+    s.setLastAyah(seg.surah, seg.start, notify: false);
+  }
+
+  /// المصحف يقلب ويا التلاوة آية بآية
+  void _followAudio() {
+    final a = PlayerService.playingAyah.value;
+    if (a == null || !mounted) return;
+    if (!AppScope.read(context).followAudio) return;
+    final p = QuranService.pageOf(a.$1, a.$2);
+    if (p != _page && _controller.hasClients) {
+      _controller.animateToPage(
+        p - 1,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeOut,
+      );
+    }
   }
 
   @override
@@ -56,6 +83,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   @override
   void dispose() {
     if (_wakeOn) WakelockPlus.disable().catchError((_) {});
+    PlayerService.playingAyah.removeListener(_followAudio);
     _controller.dispose();
     super.dispose();
   }
@@ -65,6 +93,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     final s = AppScope.read(context);
     s.setLastQuranPage(_page);
     s.recordKhatmaPage(_page);
+    _syncLastAyah(s);
   }
 
   Future<void> _toggleBookmark() async {
@@ -363,6 +392,9 @@ class _MushafPageState extends State<_MushafPage> {
   }
 
   void _verseActions(int surahNo, int ayah) {
+    final s = AppScope.read(context);
+    s.setLastAyah(surahNo, ayah, notify: false);
+    setState(() {});
     final text = QuranService.verse(surahNo, ayah, stripBasmala: true);
     final reference = QuranService.reference(surahNo, ayah, ayah);
     showModalBottomSheet(
@@ -393,12 +425,18 @@ class _MushafPageState extends State<_MushafPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<(int, int)?>(
+    valueListenable: PlayerService.playingAyah,
+    builder: (context, playing, _) => _buildPage(context, playing),
+  );
+
+  Widget _buildPage(BuildContext context, (int, int)? playing) {
     for (final r in _recognizers) {
       r.dispose();
     }
     _recognizers.clear();
     final pal = widget.palette;
+    final s = AppScope.read(context);
 
     final segments = QuranService.page(widget.page);
     final children = <Widget>[];
@@ -429,10 +467,20 @@ class _MushafPageState extends State<_MushafPage> {
         final r = TapGestureRecognizer()
           ..onTap = () => _verseActions(seg.surah, a);
         _recognizers.add(r);
+        // الآية اللي تنقرى هسه تتلوّن، وآخر آية وقفت عندها عليها لون خفيف
+        final isPlaying = playing != null &&
+            playing.$1 == seg.surah &&
+            playing.$2 == a;
+        final isLast = s.lastQuranSurah == seg.surah && s.lastQuranAyah == a;
         spans.add(
           TextSpan(
             text: QuranService.verse(seg.surah, a, stripBasmala: true),
             recognizer: r,
+            style: isPlaying
+                ? TextStyle(backgroundColor: pal.frame.withValues(alpha: 0.28))
+                : isLast
+                ? TextStyle(backgroundColor: pal.frame.withValues(alpha: 0.10))
+                : null,
           ),
         );
         spans.add(

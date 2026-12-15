@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../config/media_config.dart';
 import '../l10n/lang_names.dart';
+import '../data/ayah_reciters.dart';
 import '../l10n/strings.dart';
+import 'quran/verse_sheet.dart' show pickAyahReciter;
 import '../services/audio_downloads.dart';
 import '../services/notification_service.dart';
 import '../services/prayer_service.dart';
@@ -294,6 +296,27 @@ class SettingsScreen extends StatelessWidget {
                     context,
                     MaterialPageRoute(builder: (_) => const ListenScreen()),
                   ),
+                ),
+                const Divider(height: 1),
+                _PickerTile(
+                  icon: Icons.record_voice_over,
+                  title: context.tr('ayah_reciter'),
+                  value: ayahReciterById(s.ayahReciter).name(s.language),
+                  onTap: () => pickAyahReciter(context),
+                ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.data_saver_on, color: AppColors.primary),
+                  title: Text(context.tr('ayah_save_data')),
+                  subtitle: Text(context.tr('ayah_save_data_hint')),
+                  value: s.ayahSaveData,
+                  onChanged: s.setAyahSaveData,
+                ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.auto_stories, color: AppColors.primary),
+                  title: Text(context.tr('follow_audio')),
+                  subtitle: Text(context.tr('follow_audio_hint')),
+                  value: s.followAudio,
+                  onChanged: s.setFollowAudio,
                 ),
                 const Divider(height: 1),
                 _PickerTile(

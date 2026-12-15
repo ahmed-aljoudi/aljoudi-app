@@ -1,6 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/media_config.dart';
+import '../../data/ayah_reciters.dart';
+import '../../services/player_service.dart';
+import '../../services/quran_service.dart';
+import '../settings_screen.dart' show pickOption;
+import '../../widgets/common.dart';
 import '../../l10n/strings.dart';
 import '../../services/quran_text_api.dart';
 import '../../services/settings_service.dart';
@@ -107,7 +112,9 @@ class _VerseSheetState extends State<VerseSheet> {
                 },
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
+            _ListenRow(surah: widget.surah, ayah: widget.ayah),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(
@@ -241,6 +248,190 @@ class _EditionTextState extends State<_EditionText> {
           },
         ),
       ],
+    );
+  }
+}
+
+
+/// أزرار الاستماع: الآية وحدها، من هنا لآخر السورة، أو مقطع ويا تكرار للحفظ
+class _ListenRow extends StatelessWidget {
+  const _ListenRow({required this.surah, required this.ayah});
+  final int surah;
+  final int ayah;
+
+  Future<void> _play(
+    BuildContext context,
+    int from,
+    int to, {
+    int ayahRepeat = 1,
+    int rangeRepeat = 1,
+  }) async {
+    final s = AppScope.read(context);
+    final nav = Navigator.of(context);
+    try {
+      await PlayerService.playAyahs(
+        ayahReciterById(s.ayahReciter),
+        surah,
+        from,
+        to,
+        ayahRepeat: ayahRepeat,
+        rangeRepeat: rangeRepeat,
+        saveData: s.ayahSaveData,
+      );
+      nav.pop();
+    } catch (_) {
+      if (context.mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final rec = ayahReciterById(s.ayahReciter);
+    final last = QuranService.surah(surah).verses.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            FilledButton.tonalIcon(
+              onPressed: () => _play(context, ayah, ayah),
+              icon: const Icon(Icons.play_arrow),
+              label: Text(context.tr('ayah_listen')),
+            ),
+            FilledButton.tonalIcon(
+              onPressed: () => _play(context, ayah, last),
+              icon: const Icon(Icons.playlist_play),
+              label: Text(context.tr('ayah_from_here')),
+            ),
+            FilledButton.tonalIcon(
+              onPressed: () async {
+                final r = await showModalBottomSheet<(int, int, int)>(
+                  context: context,
+                  showDragHandle: true,
+                  isScrollControlled: true,
+                  builder: (_) => _RangeSheet(surah: surah, from: ayah),
+                );
+                if (r != null && context.mounted) {
+                  await _play(context, ayah, r.$1,
+                      ayahRepeat: r.$2, rangeRepeat: r.$3);
+                }
+              },
+              icon: const Icon(Icons.repeat),
+              label: Text(context.tr('ayah_range')),
+            ),
+          ],
+        ),
+        TextButton.icon(
+          onPressed: () => pickAyahReciter(context),
+          icon: const Icon(Icons.record_voice_over, size: 18),
+          label: Text(
+            '${context.tr('ayah_reciter')}: ${rec.name(s.language)}',
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// اختيار القارئ للتلاوة آية بآية، ويا خيار توفير النت
+Future<void> pickAyahReciter(BuildContext context) async {
+  final s = AppScope.read(context);
+  final i = await pickOption(
+    context,
+    context.tr('ayah_reciter'),
+    [
+      for (final r in kAyahReciters)
+        '${r.name(s.language)} • ${r.country(s.language)}',
+    ],
+    kAyahReciters.indexWhere((r) => r.id == s.ayahReciter),
+  );
+  if (i != null) await s.setAyahReciter(kAyahReciters[i].id);
+}
+
+/// نافذة المقطع: لحد أي آية، وكم مرة تتكرر كل آية، وكم مرة يتكرر المقطع
+class _RangeSheet extends StatefulWidget {
+  const _RangeSheet({required this.surah, required this.from});
+  final int surah;
+  final int from;
+  @override
+  State<_RangeSheet> createState() => _RangeSheetState();
+}
+
+class _RangeSheetState extends State<_RangeSheet> {
+  late int _to;
+  int _ayahRepeat = 1;
+  int _rangeRepeat = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    final last = QuranService.surah(widget.surah).verses.length;
+    _to = (widget.from + 4).clamp(widget.from, last);
+  }
+
+  Widget _chips(List<int> values, int selected, ValueChanged<int> on) => Wrap(
+    spacing: 6,
+    runSpacing: 4,
+    children: [
+      for (final v in values)
+        ChoiceChip(
+          label: Text(v == 0 ? context.tr('repeat_forever') : context.num(v)),
+          selected: v == selected,
+          onSelected: (_) => setState(() => on(v)),
+        ),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final last = QuranService.surah(widget.surah).verses.length;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              context.tr('ayah_range_title', {
+                'from': context.num(widget.from),
+                'to': context.num(_to),
+              }),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+            ),
+            if (last > widget.from)
+              Slider(
+                value: _to.toDouble(),
+                min: widget.from.toDouble(),
+                max: last.toDouble(),
+                divisions: last - widget.from,
+                label: context.num(_to),
+                onChanged: (v) => setState(() => _to = v.round()),
+              ),
+            const SizedBox(height: 6),
+            Text(context.tr('repeat_each_ayah')),
+            _chips(const [1, 2, 3, 5, 7, 10], _ayahRepeat, (v) => _ayahRepeat = v),
+            const SizedBox(height: 10),
+            Text(context.tr('repeat_range')),
+            _chips(const [1, 2, 3, 5, 10, 0], _rangeRepeat, (v) => _rangeRepeat = v),
+            const SizedBox(height: 14),
+            FilledButton.icon(
+              onPressed: () =>
+                  Navigator.pop(context, (_to, _ayahRepeat, _rangeRepeat)),
+              icon: const Icon(Icons.play_arrow),
+              label: Text(context.tr('play')),
+            ),
+            const SizedBox(height: 6),
+            SourceNote(textKey: 'source_ayah_audio'),
+          ],
+        ),
+      ),
     );
   }
 }

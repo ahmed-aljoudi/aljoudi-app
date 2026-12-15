@@ -83,6 +83,13 @@ class SettingsService extends ChangeNotifier {
   double textScale = 1.0;
   double quranFontSize = 28;
   int lastQuranPage = 0; // 0 = بعد ما قرى
+  int lastQuranSurah = 0; // آخر آية وقف عندها (0 = ما اكو)
+  int lastQuranAyah = 0;
+  int lastHeardSurah = 0; // آخر آية سمعها بالتلاوة آية بآية
+  int lastHeardAyah = 0;
+  String ayahReciter = 'ar.alafasy';
+  bool ayahSaveData = false; // جودة أقل حتى يوفّر النت
+  bool followAudio = true; // المصحف يقلب الصفحة ويا الآية اللي تنقرى
   Map<String, int> tasbeeh = {};
   bool onboardingDone = false;
 
@@ -191,6 +198,13 @@ class SettingsService extends ChangeNotifier {
     textScale = _prefs.getDouble('textScale') ?? 1.0;
     quranFontSize = _prefs.getDouble('quranFontSize') ?? 28;
     lastQuranPage = _prefs.getInt('lastQuranPage') ?? 0;
+    lastQuranSurah = _prefs.getInt('lastQuranSurah') ?? 0;
+    lastQuranAyah = _prefs.getInt('lastQuranAyah') ?? 0;
+    lastHeardSurah = _prefs.getInt('lastHeardSurah') ?? 0;
+    lastHeardAyah = _prefs.getInt('lastHeardAyah') ?? 0;
+    ayahReciter = _prefs.getString('ayahReciter') ?? 'ar.alafasy';
+    ayahSaveData = _prefs.getBool('ayahSaveData') ?? false;
+    followAudio = _prefs.getBool('followAudio') ?? true;
     final t = _prefs.getString('tasbeeh');
     if (t != null) {
       tasbeeh = Map<String, dynamic>.from(
@@ -641,6 +655,41 @@ class SettingsService extends ChangeNotifier {
   }
 
   void refreshLastPage() => notifyListeners();
+
+  /// آخر آية وقف عندها بالقراءة (تنحفظ تلقائياً لما يضغط على آية)
+  Future<void> setLastAyah(int surah, int ayah, {bool notify = true}) async {
+    lastQuranSurah = surah;
+    lastQuranAyah = ayah;
+    await _prefs.setInt('lastQuranSurah', surah);
+    await _prefs.setInt('lastQuranAyah', ayah);
+    if (notify) notifyListeners();
+  }
+
+  /// آخر آية سمعها (حتى يكمل الاستماع من نفس المكان)
+  Future<void> setLastHeard(int surah, int ayah) async {
+    lastHeardSurah = surah;
+    lastHeardAyah = ayah;
+    await _prefs.setInt('lastHeardSurah', surah);
+    await _prefs.setInt('lastHeardAyah', ayah);
+  }
+
+  Future<void> setAyahReciter(String id) async {
+    ayahReciter = id;
+    await _prefs.setString('ayahReciter', id);
+    notifyListeners();
+  }
+
+  Future<void> setAyahSaveData(bool v) async {
+    ayahSaveData = v;
+    await _prefs.setBool('ayahSaveData', v);
+    notifyListeners();
+  }
+
+  Future<void> setFollowAudio(bool v) async {
+    followAudio = v;
+    await _prefs.setBool('followAudio', v);
+    notifyListeners();
+  }
 
   // ---------- المسبحة ----------
   int tasbeehCount(String key) => tasbeeh[key] ?? 0;

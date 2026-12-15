@@ -171,7 +171,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   ),
                 ),
                 subtitle: Text(
-                  '${context.tr('page_n', {'n': context.num(s.lastQuranPage)})} • ${_surahLabel(context, QuranService.page(s.lastQuranPage).first.surah)}',
+                  s.lastQuranSurah > 0
+                      ? '${_surahLabel(context, s.lastQuranSurah)} • ${context.tr('ayah_n', {'n': context.num(s.lastQuranAyah)})} • ${context.tr('page_n', {'n': context.num(s.lastQuranPage)})}'
+                      : '${context.tr('page_n', {'n': context.num(s.lastQuranPage)})} • ${_surahLabel(context, QuranService.page(s.lastQuranPage).first.surah)}',
                   style: const TextStyle(
                     color: AppColors.accentSoft,
                     fontSize: 17,

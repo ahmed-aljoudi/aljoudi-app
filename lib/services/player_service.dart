@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 
+import '../data/ayah_reciters.dart';
 import 'audio_downloads.dart';
 import 'media_api.dart';
 import 'quran_service.dart';
@@ -32,6 +33,11 @@ class PlayerService {
   static StreamSubscription<int?>? _indexSub;
   static bool _ready = false;
 
+  /// الآية اللي تنقرى هسه بالتلاوة آية بآية (حتى تتلوّن بالمصحف)
+  static final ValueNotifier<(int, int)?> playingAyah = ValueNotifier(null);
+  static List<(int, int)?> _queueAyahs = const [];
+  static void Function(int surah, int ayah)? onAyahHeard;
+
   static Future<void> init() async {
     if (_ready || kIsWeb) return;
     try {
@@ -43,6 +49,9 @@ class PlayerService {
       final session = await AudioSession.instance;
       await session.configure(const AudioSessionConfiguration.speech());
       _indexSub = player.currentIndexStream.listen(_onIndex);
+      player.processingStateStream.listen((st) {
+        if (st == ProcessingState.completed) playingAyah.value = null;
+      });
       _ready = true;
     } catch (e) {
       debugPrint('player init: $e');
@@ -50,6 +59,12 @@ class PlayerService {
   }
 
   static void _onIndex(int? i) {
+    if (_queueAyahs.isNotEmpty) {
+      final a = (i != null && i < _queueAyahs.length) ? _queueAyahs[i] : null;
+      playingAyah.value = a;
+      if (a != null) onAyahHeard?.call(a.$1, a.$2);
+      return;
+    }
     final r = _reciter;
     if (i == null || r == null || i >= _queueSurahs.length) return;
     final surah = _queueSurahs[i];
@@ -69,6 +84,8 @@ class PlayerService {
     if (start < 0) throw StateError('surah not available');
     _reciter = reciter;
     _queueSurahs = list;
+    _queueAyahs = const [];
+    playingAyah.value = null;
     // السور المنزّلة تشتغل من الجهاز بدون نت
     final local = await AudioDownloads.downloaded(reciter.id, moshaf);
     final sources = <AudioSource>[];
@@ -89,6 +106,7 @@ class PlayerService {
       );
     }
     _onIndex(start);
+    await player.setLoopMode(LoopMode.off);
     await player.setAudioSources(sources, initialIndex: start);
     unawaited(player.play());
   }
@@ -98,6 +116,8 @@ class PlayerService {
     await init();
     _reciter = null;
     _queueSurahs = const [];
+    _queueAyahs = const [];
+    playingAyah.value = null;
     now.value = NowPlaying(station.name, 'بث مباشر', isLive: true);
     await player.setAudioSource(
       AudioSource.uri(
@@ -112,6 +132,68 @@ class PlayerService {
     unawaited(player.play());
   }
 
+  /// رقم الآية من ١ إلى ٦٢٣٦
+  static int globalAyah(int surah, int ayah) {
+    var n = 0;
+    for (var s = 1; s < surah; s++) {
+      n += QuranService.surah(s).verses.length;
+    }
+    return n + ayah;
+  }
+
+  /// يشغّل آيات من [from] إلى [to] بسورة [surah].
+  /// [ayahRepeat] كم مرة تتكرر كل آية، و[rangeRepeat] كم مرة يتكرر المقطع
+  /// كله (0 = بلا توقف). مفيد للحفظ.
+  static Future<void> playAyahs(
+    AyahReciter reciter,
+    int surah,
+    int from,
+    int to, {
+    int ayahRepeat = 1,
+    int rangeRepeat = 1,
+    bool saveData = false,
+    String title = '',
+  }) async {
+    await init();
+    final count = QuranService.surah(surah).verses.length;
+    from = from.clamp(1, count);
+    to = to.clamp(from, count);
+    final sources = <AudioSource>[];
+    final ayahs = <(int, int)?>[];
+    final name = QuranService.surah(surah).name;
+    AudioSource src(int global, String id, String t) => AudioSource.uri(
+      Uri.parse(reciter.url(global, saveData: saveData)),
+      tag: MediaItem(id: id, title: t, artist: reciter.nameAr, album: name),
+    );
+    // البسملة قبل أول آية بالسورة (عدا الفاتحة لأنها آية منها، والتوبة)
+    if (from == 1 && surah != 1 && surah != 9) {
+      sources.add(src(1, 'b_$surah', 'بسم الله الرحمن الرحيم'));
+      ayahs.add(null);
+    }
+    final base = globalAyah(surah, 0);
+    final loops = rangeRepeat <= 0 ? 1 : rangeRepeat;
+    for (var l = 0; l < loops; l++) {
+      for (var a = from; a <= to; a++) {
+        for (var r = 0; r < ayahRepeat.clamp(1, 20); r++) {
+          sources.add(src(base + a, '${surah}_${a}_${l}_$r', 'سورة $name • $a'));
+          ayahs.add((surah, a));
+        }
+      }
+    }
+    _reciter = null;
+    _queueSurahs = const [];
+    _queueAyahs = ayahs;
+    now.value = NowPlaying(
+      title.isEmpty ? 'سورة $name • $from${to > from ? '-$to' : ''}' : title,
+      reciter.nameAr,
+      surah: surah,
+    );
+    await player.setLoopMode(rangeRepeat <= 0 ? LoopMode.all : LoopMode.off);
+    await player.setAudioSources(sources, initialIndex: 0);
+    _onIndex(0);
+    unawaited(player.play());
+  }
+
   static Future<void> toggle() async {
     if (player.playing) {
       await player.pause();
@@ -122,7 +204,10 @@ class PlayerService {
 
   static Future<void> stop() async {
     await player.stop();
+    await player.setLoopMode(LoopMode.off);
     now.value = null;
+    playingAyah.value = null;
+    _queueAyahs = const [];
   }
 
   static Future<void> next() => player.seekToNext();

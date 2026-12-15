@@ -6,6 +6,7 @@ import '../data/adhkar_data.dart';
 import '../data/fasting_data.dart';
 import '../l10n/strings.dart';
 import '../services/notification_service.dart';
+import '../services/player_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
@@ -82,6 +83,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       _settings?.removeListener(_onSettingsChanged);
       _settings = s;
       s.addListener(_onSettingsChanged);
+      PlayerService.onAyahHeard = s.setLastHeard;
     }
   }
 
