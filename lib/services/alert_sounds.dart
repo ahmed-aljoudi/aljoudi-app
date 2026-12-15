@@ -18,6 +18,9 @@ class AlertSound {
   const AlertSound(this.id, this.nameAr, this.nameEn, this.file);
 
   bool get isSilent => id == 'silent';
+
+  /// بدون صوت: "بدون صوت" و"اهتزاز فقط"
+  bool get noSound => id == 'silent' || id == 'vibrate';
 }
 
 class AlertSounds {
@@ -32,6 +35,8 @@ class AlertSounds {
 
   static const AlertSound deviceDefault =
       AlertSound('default', 'صوت تنبيه الجهاز', 'Device sound', null);
+  static const AlertSound vibrate =
+      AlertSound('vibrate', 'اهتزاز فقط', 'Vibrate only', null);
   static const AlertSound silent =
       AlertSound('silent', 'بدون صوت (إشعار فقط)', 'Silent', null);
 
@@ -44,7 +49,7 @@ class AlertSounds {
       ];
 
   static List<AlertSound> get all =>
-      [deviceDefault, ...adhanVoices, ...tones, silent];
+      [deviceDefault, ...adhanVoices, ...tones, vibrate, silent];
 
   static AlertSound byId(String id) =>
       all.firstWhere((s) => s.id == id, orElse: () => deviceDefault);

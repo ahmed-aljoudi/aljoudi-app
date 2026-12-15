@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 
+import 'audio_downloads.dart';
 import 'media_api.dart';
 import 'quran_service.dart';
 
@@ -68,10 +69,16 @@ class PlayerService {
     if (start < 0) throw StateError('surah not available');
     _reciter = reciter;
     _queueSurahs = list;
-    final sources = [
-      for (final s in list)
+    // السور المنزّلة تشتغل من الجهاز بدون نت
+    final local = await AudioDownloads.downloaded(reciter.id, moshaf);
+    final sources = <AudioSource>[];
+    for (final s in list) {
+      final path = local.contains(s)
+          ? await AudioDownloads.localPath(reciter.id, moshaf, s)
+          : null;
+      sources.add(
         AudioSource.uri(
-          Uri.parse(moshaf.surahUrl(s)),
+          path != null ? Uri.file(path) : Uri.parse(moshaf.surahUrl(s)),
           tag: MediaItem(
             id: '${moshaf.id}_$s',
             title: 'سورة ${QuranService.surah(s).name}',
@@ -79,7 +86,8 @@ class PlayerService {
             album: moshaf.name,
           ),
         ),
-    ];
+      );
+    }
     _onIndex(start);
     await player.setAudioSources(sources, initialIndex: start);
     unawaited(player.play());

@@ -9,6 +9,7 @@ import '../l10n/strings.dart';
 import '../utils/arabic.dart';
 import 'alert_sounds.dart';
 import 'prayer_service.dart';
+import '../data/fasting_data.dart';
 import 'settings_service.dart';
 
 /// التنبيهات كلها محلية على الجهاز:
@@ -95,6 +96,30 @@ class NotificationService {
     }
   }
 
+  /// حالة الأذونات: (التنبيهات مسموحة؟، التوقيت الدقيق مسموح؟)
+  static Future<(bool, bool)> status() async {
+    if (!_supported) return (false, false);
+    await init();
+    if (defaultTargetPlatform != TargetPlatform.android) return (true, true);
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    final on = await android?.areNotificationsEnabled() ?? false;
+    final exact = await android?.canScheduleExactNotifications() ?? false;
+    return (on, exact);
+  }
+
+  /// يفتح صفحة السماح بالتوقيت الدقيق (أندرويد ١٢ وفوق)
+  static Future<void> requestExact() async {
+    if (!_supported || defaultTargetPlatform != TargetPlatform.android) return;
+    await _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestExactAlarmsPermission();
+  }
+
   static Future<AndroidScheduleMode> _mode() async {
     if (defaultTargetPlatform != TargetPlatform.android) {
       return AndroidScheduleMode.exactAllowWhileIdle;
@@ -118,7 +143,7 @@ class NotificationService {
     required bool loud,
     bool important = true,
   }) {
-    final loudKey = loud && !sound.isSilent ? '_alarm' : '';
+    final loudKey = loud && !sound.noSound ? '_alarm' : '';
     final channelId = 'aljoodi_${sound.id}$loudKey';
     final channelName =
         '${Strings.get(lang, 'notif_channel')}: ${lang == 'ar' ? sound.nameAr : sound.nameEn}';
@@ -129,18 +154,19 @@ class NotificationService {
       importance: important ? Importance.max : Importance.high,
       priority: Priority.high,
       category: AndroidNotificationCategory.reminder,
-      playSound: !sound.isSilent,
+      playSound: !sound.noSound,
+      enableVibration: !sound.isSilent,
       sound: sound.file == null
           ? null
           : RawResourceAndroidNotificationSound(sound.file),
       // على صوت المنبّه: يطلع عالي حتى لو صوت الوسائط أو الرنين واطي
-      audioAttributesUsage: loud
+      audioAttributesUsage: loud && !sound.noSound
           ? AudioAttributesUsage.alarm
           : AudioAttributesUsage.notification,
       styleInformation: const BigTextStyleInformation(''),
     );
     final ios = DarwinNotificationDetails(
-      presentSound: !sound.isSilent,
+      presentSound: !sound.noSound,
       sound: sound.file == null ? null : '${sound.file}.wav',
       interruptionLevel: loud
           ? InterruptionLevel.timeSensitive
@@ -231,7 +257,15 @@ class NotificationService {
           (s.tahajjudOn ? 1 : 0) +
           (s.duhaOn ? 1 : 0) +
           (s.afterFajrMaghribOn ? 2 : 0) +
-          (s.dailyHadithOn ? 1 : 0);
+          (s.dailyHadithOn ? 1 : 0) +
+          (s.fastReminders.isNotEmpty || s.suhoorOn || s.iftarOn ? 1 : 0) +
+          (Fasting.isRamadan(now, s.hijriOffset) ||
+                  Fasting.isRamadan(
+                    now.add(const Duration(days: 6)),
+                    s.hijriOffset,
+                  )
+              ? (s.suhoorOn ? 1 : 0) + (s.qadrOn ? 1 : 0)
+              : 0);
       if (perDay == 0) return;
       final days = ((_iosLimit - extras) ~/ perDay).clamp(2, 6);
       final beforeSound = AlertSounds.tones.first;
@@ -263,6 +297,8 @@ class NotificationService {
         final day = DateTime(now.year, now.month, now.day + d);
         final times = PrayerService.forDate(day, s);
         final sunnah = PrayerService.sunnahFor(day, s);
+        final ramadanToday = Fasting.isRamadan(day, s.hijriOffset);
+        final hToday = Fasting.hijri(day, s.hijriOffset);
 
         // منبّه قبل الفجر (على صوت المنبّه حتى يصحّي)
         if (s.fajrWakeOn) {
@@ -317,6 +353,11 @@ class NotificationService {
             );
           }
 
+          // برمضان: تنبيه المغرب يصير تنبيه الإفطار ويا دعاء الإفطار
+          final iftarNow =
+              ramadanToday && s.iftarOn && p == PrayerName.maghrib;
+          final dua =
+              '${lang == 'ar' ? kIftarDua.ar : kIftarDua.en} (${lang == 'ar' ? kIftarDua.sourceAr : kIftarDua.sourceEn})';
           if (s.notifyAtAdhan) {
             final sound = AlertSounds.byId(s.prayerSound(p.key));
             var body = t('notif_adhan_body', {'city': s.city.localName(lang)});
@@ -324,13 +365,18 @@ class NotificationService {
               final r = t('rawatib_${p.key}');
               if (r.isNotEmpty && r != 'rawatib_${p.key}') body = '$body\n$r';
             }
+            if (iftarNow) body = '$dua\n$body';
             await at(
               tm,
-              t('notif_adhan_title', {'prayer': name}),
+              iftarNow
+                  ? t('notif_iftar_title')
+                  : t('notif_adhan_title', {'prayer': name}),
               body,
               details(sound, lang: lang, loud: s.loudAlerts),
-              payload: 'prayers',
+              payload: iftarNow ? 'fasting' : 'prayers',
             );
+          } else if (iftarNow) {
+            await at(tm, t('notif_iftar_title'), dua, soft, payload: 'fasting');
           }
 
           // أذكار خاصة بعد الفجر والمغرب: بعد الأذان بـ ٢٠ دقيقة (بعد ما يصلي)
@@ -357,6 +403,70 @@ class NotificationService {
             details(adhkarSound, lang: lang, loud: s.loudAlerts),
             payload: 'prayers',
           );
+        }
+
+        // ---------- رمضان: السحور وليالي العشر الأواخر ----------
+        if (ramadanToday) {
+          final fajr = times.times[PrayerName.fajr]!;
+          if (s.suhoorOn) {
+            await at(
+              fajr.subtract(Duration(minutes: s.suhoorMinutes)),
+              t('notif_suhoor_title'),
+              t('notif_suhoor_body', {'fajr': _clock(fajr, lang)}),
+              details(adhkarSound, lang: lang, loud: s.loudAlerts),
+              payload: 'fasting',
+            );
+          }
+          // ليلة ٢١ و٢٣ و٢٥ و٢٧ و٢٩ تبدي بمغرب اليوم ٢٠ و٢٢ ...
+          if (s.qadrOn && hToday != null && hToday.hDay >= 20 && hToday.hDay.isEven) {
+            await at(
+              times.times[PrayerName.isha]!.add(const Duration(minutes: 30)),
+              t('notif_qadr_title'),
+              lang == 'ar'
+                  ? '${kQadrDua.ar} (${kQadrDua.sourceAr})'
+                  : '${kQadrDua.en} (${kQadrDua.sourceEn})',
+              soft,
+              payload: 'fasting',
+            );
+          }
+        }
+
+        // ---------- تذكير الصيام بالليلة اللي قبل ----------
+        final tomorrow = DateTime(day.year, day.month, day.day + 1);
+        final hTomorrow = Fasting.hijri(tomorrow, s.hijriOffset);
+        final evening = _atMinute(day, s.fastRemindMinute);
+        if (hTomorrow != null &&
+            hTomorrow.hMonth == 9 &&
+            hTomorrow.hDay == 1 &&
+            (s.suhoorOn || s.iftarOn)) {
+          await at(
+            evening,
+            t('notif_ramadan_start_title'),
+            t('notif_ramadan_start_body'),
+            soft,
+            payload: 'fasting',
+          );
+        } else {
+          final occ = Fasting.occasionsOn(
+            tomorrow,
+            s.hijriOffset,
+            only: s.fastReminders,
+          );
+          if (occ.isNotEmpty) {
+            final h = occ.first.hadiths.first;
+            await at(
+              evening,
+              t('notif_fast_title'),
+              [
+                for (final o in occ) o.remind(lang),
+                lang == 'ar'
+                    ? '${h.ar} (${h.sourceAr})'
+                    : '${h.en} (${h.sourceEn})',
+              ].join('\n'),
+              soft,
+              payload: 'fasting',
+            );
+          }
         }
       }
     } catch (e) {

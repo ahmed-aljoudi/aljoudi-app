@@ -41,6 +41,8 @@ class AlertSoundsScreen extends StatelessWidget {
                 leading: Icon(
                   x.isSilent
                       ? Icons.notifications_off
+                      : x.id == 'vibrate'
+                      ? Icons.vibration
                       : x.id.startsWith('adhan_')
                       ? Icons.mosque
                       : Icons.music_note,

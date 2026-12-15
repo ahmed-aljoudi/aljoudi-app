@@ -139,6 +139,29 @@ class SettingsService extends ChangeNotifier {
   bool dailyHadithOn = false; // حديث ونصيحة اليوم
   int dailyHadithMinute = 9 * 60;
 
+  // ---------- الصيام ورمضان ----------
+  /// تعديل التاريخ الهجري بالأيام (-٢ لحد +٢) حسب إعلان بلدك
+  int hijriOffset = 0;
+
+  /// شرحنا للمستخدم ليش نحتاج الموقع قبل طلب الإذن
+  bool locationExplained = false;
+
+  /// أيام الصيام المستحبة اللي يجي تذكيرها بالليلة اللي قبلها
+  /// (المفاتيح من kFastOccasions بملف fasting_data.dart)
+  Set<String> fastReminders = {
+    'arafah',
+    'ashura',
+    'dhul_hijjah',
+    'shawwal',
+    'muharram',
+    'shaban',
+  };
+  int fastRemindMinute = 21 * 60; // وقت تذكير الصيام بالليلة اللي قبل
+  bool suhoorOn = true; // تذكير السحور برمضان
+  int suhoorMinutes = 45; // قبل الفجر بكم دقيقة
+  bool iftarOn = true; // تذكير الإفطار برمضان
+  bool qadrOn = false; // تذكير ليالي العشر الأواخر
+
   City get city =>
       customPlace ?? kCities[cityIndex.clamp(0, kCities.length - 1)];
 
@@ -223,6 +246,54 @@ class SettingsService extends ChangeNotifier {
     afterFajrMaghribOn = _prefs.getBool('afterFajrMaghribOn') ?? true;
     dailyHadithOn = _prefs.getBool('dailyHadithOn') ?? false;
     dailyHadithMinute = _prefs.getInt('dailyHadithMinute') ?? 9 * 60;
+    hijriOffset = _prefs.getInt('hijriOffset') ?? 0;
+    locationExplained = _prefs.getBool('locationExplained') ?? false;
+    final fr = _prefs.getStringList('fastReminders');
+    if (fr != null) fastReminders = fr.toSet();
+    fastRemindMinute = _prefs.getInt('fastRemindMinute') ?? 21 * 60;
+    suhoorOn = _prefs.getBool('suhoorOn') ?? true;
+    suhoorMinutes = _prefs.getInt('suhoorMinutes') ?? 45;
+    iftarOn = _prefs.getBool('iftarOn') ?? true;
+    qadrOn = _prefs.getBool('qadrOn') ?? false;
+  }
+
+  Future<void> setLocationExplained() async {
+    locationExplained = true;
+    await _prefs.setBool('locationExplained', true);
+  }
+
+  // ---------- الصيام ورمضان ----------
+  Future<void> setHijriOffset(int v) async {
+    hijriOffset = v.clamp(-2, 2);
+    await _prefs.setInt('hijriOffset', hijriOffset);
+    notifyListeners();
+  }
+
+  Future<void> setFastReminder(String key, bool on) async {
+    fastReminders = {...fastReminders};
+    on ? fastReminders.add(key) : fastReminders.remove(key);
+    await _prefs.setStringList('fastReminders', fastReminders.toList());
+    notifyListeners();
+  }
+
+  Future<void> setRamadan({
+    int? remindAt,
+    bool? suhoor,
+    int? suhoorMin,
+    bool? iftar,
+    bool? qadr,
+  }) async {
+    if (remindAt != null) fastRemindMinute = remindAt;
+    if (suhoor != null) suhoorOn = suhoor;
+    if (suhoorMin != null) suhoorMinutes = suhoorMin;
+    if (iftar != null) iftarOn = iftar;
+    if (qadr != null) qadrOn = qadr;
+    await _prefs.setInt('fastRemindMinute', fastRemindMinute);
+    await _prefs.setBool('suhoorOn', suhoorOn);
+    await _prefs.setInt('suhoorMinutes', suhoorMinutes);
+    await _prefs.setBool('iftarOn', iftarOn);
+    await _prefs.setBool('qadrOn', qadrOn);
+    notifyListeners();
   }
 
   // ---------- الصلوات المستحبة ----------
@@ -474,6 +545,13 @@ class SettingsService extends ChangeNotifier {
         afterFajrMaghribOn,
         dailyHadithOn,
         dailyHadithMinute,
+        hijriOffset,
+        (fastReminders.toList()..sort()).join(','),
+        fastRemindMinute,
+        suhoorOn,
+        suhoorMinutes,
+        iftarOn,
+        qadrOn,
       ].join('|');
 
   // ---------- مواقيت الصلاة ----------

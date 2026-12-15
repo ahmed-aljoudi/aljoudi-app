@@ -15,6 +15,9 @@ import '../theme/app_theme.dart';
 import '../utils/arabic.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
+import 'audio/live_screen.dart';
+import 'fasting/fasting_screen.dart';
+import 'fasting/ramadan_screen.dart';
 import 'contact_screen.dart';
 import 'prayer_times_screen.dart';
 import 'settings_screen.dart';
@@ -122,6 +125,26 @@ class _HomeScreenState extends State<HomeScreen> {
                   icon: Icons.explore_rounded,
                   label: context.tr('home_qibla'),
                   onTap: () => widget.onOpenTab(4),
+                ),
+                BigTile(
+                  icon: Icons.headphones_rounded,
+                  label: context.tr('tab_listen'),
+                  onTap: () => widget.onOpenTab(3),
+                ),
+                BigTile(
+                  icon: Icons.radio_rounded,
+                  label: context.tr('live_title'),
+                  onTap: () => _push(const LiveScreen()),
+                ),
+                BigTile(
+                  icon: Icons.nights_stay_rounded,
+                  label: context.tr('ramadan_title'),
+                  onTap: () => _push(const RamadanScreen()),
+                ),
+                BigTile(
+                  icon: Icons.event_available_rounded,
+                  label: context.tr('fasting_title'),
+                  onTap: () => _push(const FastingScreen()),
                 ),
                 BigTile(
                   icon: Icons.access_time_filled,

@@ -24,7 +24,7 @@ const Map<String, String> kStringsEn = {
   // ---------- Welcome ----------
   'welcome_title': 'Welcome to Aljoodi',
   'welcome_body':
-      'To remind you of prayers and adhkar, we need permission to send notifications.\n\nEvery reminder is optional, and you can turn each one on or off any time in Settings.',
+      'To remind you of prayers and adhkar, we need permission to send notifications, and "exact timing" so the adhan fires at the exact minute.\n\nEvery reminder is optional, and you can turn each one on or off any time in Settings.',
   'welcome_later': 'Not now',
 
   // ---------- Prayers ----------
@@ -289,4 +289,75 @@ const Map<String, String> kStringsEn = {
   'live_tv_hint': 'Live video',
   'live_radios': 'Radio stations ({n})',
   'search_radio': 'Search for a station',
+
+  // ---------- Fasting & Ramadan ----------
+  'fasting_title': 'Recommended fasting',
+  'fasting_intro':
+      'Days that Allah and His Messenger ﷺ love to be fasted, each with its hadith and source. Turn on the reminders you want, and you will be reminded the night before. All are optional.',
+  'fast_remind_time': 'Reminder time the night before',
+  'fast_remind_time_hint': 'So you can make your intention and plan suhoor',
+  'next_on': 'Next: {date}',
+  'ramadan_title': 'Ramadan',
+  'ramadan_tile_hint': 'Suhoor, iftar and the month timetable',
+  'ramadan_day': 'Day {n} of Ramadan',
+  'suhoor_ends': 'Imsak (Fajr)',
+  'iftar_time': 'Iftar (Maghrib)',
+  'left_to_imsak': 'Time left until imsak',
+  'left_to_iftar': 'Time left until iftar',
+  'fast_accepted': 'May Allah accept your fast 🌙',
+  'ramadan_in_days': '{n} days until Ramadan',
+  'ramadan_starts_on': 'Expected to start {date}, per your country\'s announcement',
+  'ramadan_unknown': "We couldn't calculate the start of Ramadan",
+  'ramadan_reminders': 'Ramadan reminders',
+  'suhoor_reminder': 'Suhoor reminder',
+  'suhoor_reminder_hint': '{n} minutes before Fajr',
+  'iftar_reminder': 'Iftar reminder',
+  'iftar_reminder_hint': 'At Maghrib, with the iftar dua',
+  'qadr_reminder': 'The last ten nights',
+  'qadr_reminder_hint': 'Reminder on the odd nights to seek Laylat al-Qadr',
+  'ramadan_hadiths': 'Hadiths about Ramadan',
+  'iftar_dua': 'Dua for breaking the fast',
+  'qadr_dua': 'Dua of Laylat al-Qadr',
+  'ramadan_table': 'Imsak & iftar timetable',
+  'table_day': 'Day',
+  'table_date': 'Date',
+  'hijri_adjust': 'Adjust the Hijri date',
+  'hijri_adjust_hint': 'If the month starts a day or two differently in your country, adjust it here',
+  'hijri_calc_note':
+      'The Hijri date is calculated with the Umm al-Qura calendar; the official start of each month follows your country\'s announcement.',
+  'notif_fast_title': 'Fasting reminder 🌙',
+  'notif_ramadan_start_title': 'Ramadan Kareem 🌙',
+  'notif_ramadan_start_body': 'Tomorrow is the first day of Ramadan by the calendar. Check your country\'s announcement',
+  'notif_suhoor_title': 'Suhoor time',
+  'notif_suhoor_body': 'Take suhoor, for in suhoor there is blessing. Imsak is at {fajr}',
+  'notif_iftar_title': 'Time to break your fast. May Allah accept it',
+  'notif_qadr_title': 'One of the last ten nights',
+
+  // ---------- Audio downloads ----------
+  'download_hint': 'Tap the download arrow to listen to a surah without internet',
+  'download_surah': 'Download surah',
+  'delete_download_title': 'Delete downloaded surah',
+  'delete_download_msg': 'This surah will be deleted from your device; you can download it again. Are you sure?',
+  'audio_downloads': 'Downloaded recitations',
+  'audio_downloads_clear': 'Delete all downloaded recitations',
+  'audio_downloads_clear_msg': 'All downloaded surahs will be deleted from your device. Are you sure?',
+
+  // ---------- Alert reliability & permissions ----------
+  'allow': 'Allow',
+  'continue_label': 'Continue',
+  'reliability_title': 'Make sure the adhan reaches you',
+  'reliability_hint': 'So alerts fire on time even when the phone is locked',
+  'reliability_intro':
+      'Some phones stop apps to save battery, which can delay the adhan. Check these steps once.',
+  'rel_notifs': 'Notifications',
+  'rel_notifs_hint': 'So we can remind you of prayers',
+  'rel_exact': 'Exact timing',
+  'rel_exact_hint': 'So the adhan fires at the exact minute',
+  'rel_battery': 'Battery saving',
+  'rel_battery_body':
+      'Open App settings → Battery → choose "Unrestricted".\nXiaomi: turn on "Autostart".\nHuawei: "App launch" → Manage manually, and turn on all options.\nSamsung: remove Aljoodi from "Sleeping apps".',
+  'rel_open_app_settings': 'Open app settings',
+  'location_why_title': 'Why do we need your location?',
+  'location_why_body':
+      'We use your location once to calculate prayer times and the qibla for your exact place.\nIt stays on your device and is never sent anywhere. If you prefer, you can pick your city from the list instead.',
 };

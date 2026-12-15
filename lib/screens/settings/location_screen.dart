@@ -67,6 +67,20 @@ class _LocationScreenState extends State<LocationScreen> {
   }
 
   Future<void> _useDevice() async {
+    // نشرح السبب قبل ما الجهاز يطلب الإذن
+    final s = AppScope.read(context);
+    if (!s.locationExplained) {
+      final go = await confirmAction(
+        context,
+        title: context.tr('location_why_title'),
+        message: context.tr('location_why_body'),
+        confirmLabel: context.tr('continue_label'),
+        cancelLabel: context.tr('cancel'),
+        danger: false,
+      );
+      if (!go || !mounted) return;
+      await s.setLocationExplained();
+    }
     setState(() => _locating = true);
     final r = await LocationService.fromDevice(
       nameAr: Strings.get('ar', 'my_location'),

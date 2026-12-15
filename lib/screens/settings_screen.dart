@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../config/media_config.dart';
 import '../l10n/lang_names.dart';
 import '../l10n/strings.dart';
+import '../services/audio_downloads.dart';
 import '../services/notification_service.dart';
 import '../services/prayer_service.dart';
 import '../services/quran_text_api.dart';
@@ -13,6 +14,7 @@ import '../widgets/common.dart';
 import 'audio/listen_screen.dart';
 import 'settings/alert_sounds_screen.dart';
 import 'settings/location_screen.dart';
+import 'settings/reliability_screen.dart';
 import 'settings/reminders_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -234,6 +236,13 @@ class SettingsScreen extends StatelessWidget {
                   subtitle: context.tr('st_reminders_hint'),
                   page: const RemindersScreen(),
                 ),
+                const Divider(height: 1),
+                _NavTile(
+                  icon: Icons.verified_rounded,
+                  title: context.tr('reliability_title'),
+                  subtitle: context.tr('reliability_hint'),
+                  page: const ReliabilityScreen(),
+                ),
                 if (!kIsWeb)
                   Padding(
                     padding: const EdgeInsets.all(12),
@@ -318,6 +327,8 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 _OfflineTile(ids: [s.translationId, s.tafsirId]),
+                const Divider(height: 1),
+                const _AudioDownloadsTile(),
               ],
             ),
           ),
@@ -661,6 +672,46 @@ class _OfflineTileState extends State<_OfflineTile> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// التلاوات المنزّلة: حجمها ومسحها
+class _AudioDownloadsTile extends StatelessWidget {
+  const _AudioDownloadsTile();
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: AudioDownloads.changed,
+      builder: (context, _, _) => FutureBuilder<double>(
+        future: AudioDownloads.sizeMb().catchError((_) => 0.0),
+        builder: (context, snap) {
+          final mb = snap.data ?? 0;
+          return ListTile(
+            leading: const Icon(Icons.library_music, color: AppColors.primary),
+            title: Text(context.tr('audio_downloads')),
+            subtitle: Text(
+              context.tr('st_cache_size', {
+                'mb': context.num(mb.toStringAsFixed(1)),
+              }),
+            ),
+            trailing: mb <= 0
+                ? null
+                : IconButton(
+                    tooltip: context.tr('audio_downloads_clear'),
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () async {
+                      final ok = await confirmDanger(
+                        context,
+                        titleKey: 'audio_downloads_clear',
+                        messageKey: 'audio_downloads_clear_msg',
+                      );
+                      if (ok) await AudioDownloads.deleteAll();
+                    },
+                  ),
+          );
+        },
       ),
     );
   }

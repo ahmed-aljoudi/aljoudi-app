@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/strings.dart';
+import '../../services/audio_downloads.dart';
 import '../../services/media_api.dart';
 import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
@@ -31,6 +32,23 @@ class _ReciterScreenState extends State<ReciterScreen> {
     } catch (_) {
       if (mounted) showSnack(context, context.tr('net_error'));
     }
+  }
+
+  Future<void> _download(int surah) async {
+    try {
+      await AudioDownloads.download(widget.reciter.id, _moshaf, surah);
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
+  Future<void> _delete(int surah) async {
+    final ok = await confirmDanger(
+      context,
+      titleKey: 'delete_download_title',
+      messageKey: 'delete_download_msg',
+    );
+    if (ok) await AudioDownloads.delete(widget.reciter.id, _moshaf, surah);
   }
 
   @override
@@ -122,17 +140,46 @@ class _ReciterScreenState extends State<ReciterScreen> {
             context.tr('surahs_count', {'n': context.num(surahs.length)}),
             icon: Icons.format_list_numbered,
           ),
-          ValueListenableBuilder<NowPlaying?>(
-            valueListenable: PlayerService.now,
-            builder: (context, np, _) => Column(
-              children: [
-                for (final n in surahs)
-                  _SurahRow(
-                    number: n,
-                    playing: np?.reciterId == r.id && np?.surah == n,
-                    onTap: () => _play(n),
-                  ),
-              ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Text(
+              context.tr('download_hint'),
+              style: const TextStyle(fontSize: 14, color: AppColors.textSoft),
+            ),
+          ),
+          ValueListenableBuilder<int>(
+            valueListenable: AudioDownloads.changed,
+            builder: (context, _, _) => FutureBuilder<Set<int>>(
+              future: AudioDownloads.downloaded(r.id, _moshaf),
+              builder: (context, snap) {
+                final local = snap.data ?? const <int>{};
+                return ValueListenableBuilder<Map<String, double>>(
+                  valueListenable: AudioDownloads.progress,
+                  builder: (context, prog, _) =>
+                      ValueListenableBuilder<NowPlaying?>(
+                        valueListenable: PlayerService.now,
+                        builder: (context, np, _) => Column(
+                          children: [
+                            for (final n in surahs)
+                              _SurahRow(
+                                number: n,
+                                playing:
+                                    np?.reciterId == r.id && np?.surah == n,
+                                downloaded: local.contains(n),
+                                progress: prog[AudioDownloads.progressKey(
+                                  r.id,
+                                  _moshaf,
+                                  n,
+                                )],
+                                onTap: () => _play(n),
+                                onDownload: () => _download(n),
+                                onDelete: () => _delete(n),
+                              ),
+                          ],
+                        ),
+                      ),
+                );
+              },
             ),
           ),
         ],
@@ -145,20 +192,55 @@ class _SurahRow extends StatelessWidget {
   const _SurahRow({
     required this.number,
     required this.playing,
+    required this.downloaded,
+    required this.progress,
     required this.onTap,
+    required this.onDownload,
+    required this.onDelete,
   });
   final int number;
   final bool playing;
+  final bool downloaded;
+  final double? progress;
   final VoidCallback onTap;
+  final VoidCallback onDownload;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
     final surah = QuranService.surah(number);
+    Widget dl;
+    if (progress != null) {
+      dl = SizedBox(
+        width: 40,
+        height: 40,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: CircularProgressIndicator(
+            value: progress == 0 ? null : progress,
+            strokeWidth: 3,
+          ),
+        ),
+      );
+    } else if (downloaded) {
+      dl = IconButton(
+        tooltip: context.tr('delete_download_title'),
+        icon: const Icon(Icons.download_done_rounded, color: AppColors.primary),
+        onPressed: onDelete,
+      );
+    } else {
+      dl = IconButton(
+        tooltip: context.tr('download_surah'),
+        icon: const Icon(Icons.download_rounded, color: AppColors.textSoft),
+        onPressed: onDownload,
+      );
+    }
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
       color: playing ? AppColors.accentSoft : null,
       child: ListTile(
         onTap: onTap,
+        contentPadding: const EdgeInsetsDirectional.only(start: 12, end: 4),
         leading: CircleAvatar(
           backgroundColor: AppColors.primarySoft,
           child: Text(
@@ -173,10 +255,16 @@ class _SurahRow extends StatelessWidget {
           context.surahName(number, surah.name),
           style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
         ),
-        trailing: Icon(
-          playing ? Icons.graphic_eq : Icons.play_circle_fill,
-          color: AppColors.primaryMid,
-          size: 32,
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            dl,
+            Icon(
+              playing ? Icons.graphic_eq : Icons.play_circle_fill,
+              color: AppColors.primaryMid,
+              size: 32,
+            ),
+          ],
         ),
       ),
     );

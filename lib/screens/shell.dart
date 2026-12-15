@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/adhkar_data.dart';
+import '../data/fasting_data.dart';
 import '../l10n/strings.dart';
 import '../services/notification_service.dart';
 import '../services/settings_service.dart';
@@ -12,6 +13,8 @@ import '../widgets/mini_player.dart';
 import 'adhkar/adhkar_list_screen.dart';
 import 'adhkar/adhkar_menu_screen.dart';
 import 'audio/listen_screen.dart';
+import 'fasting/fasting_screen.dart';
+import 'fasting/ramadan_screen.dart';
 import 'home_screen.dart';
 import 'prayer_times_screen.dart';
 import 'qibla_screen.dart';
@@ -53,6 +56,11 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       }
     } else if (payload == 'prayers') {
       page = const PrayerTimesScreen();
+    } else if (payload == 'fasting') {
+      final s = AppScope.read(context);
+      page = Fasting.isRamadan(DateTime.now(), s.hijriOffset)
+          ? const RamadanScreen()
+          : const FastingScreen();
     } else if (payload == 'dhikr') {
       page = const TasbeehScreen();
     } else {
