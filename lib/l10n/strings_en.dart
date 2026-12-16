@@ -638,4 +638,23 @@ const Map<String, String> kStringsEn = {
   'color_shade_mid': 'Medium',
   'color_shade_deep': 'Deep',
   'palette_night_hint': 'This color looks best with dark mode.',
+  'tasbeeh_feel_title': 'Tasbeeh feel',
+  'tasbeeh_haptic': 'Vibration on each count',
+  'tasbeeh_haptic_off': 'Off',
+  'tasbeeh_haptic_light': 'Light',
+  'tasbeeh_haptic_medium': 'Medium',
+  'tasbeeh_haptic_hint':
+      'The same vibration is used for the adhkar counter, with a stronger pulse when you reach your target.',
+  'tasbeeh_click': 'Soft bead sound',
+  'tasbeeh_click_hint': 'A gentle click like real prayer beads on each count.',
+  'tasbeeh_volume': 'Count with volume buttons',
+  'tasbeeh_volume_hint': 'Works in count-without-looking mode, on most phones.',
+  'tasbeeh_volume_on': 'You can also count with the volume buttons.',
+  'tasbeeh_target_hint':
+      'Pick your target under the beads: 33, 99, 100 or 1000.',
+  'tasbeeh_of': '{n} of {t}',
+  'tasbeeh_swipe_hint': 'Swipe the beads or tap the circle',
+  'tasbeeh_blind': 'Count without looking',
+  'tasbeeh_blind_hint': 'Tap anywhere on the screen to count.',
+  'tasbeeh_blind_exit': 'Back',
 };

@@ -5,6 +5,7 @@ import '../../data/adhkar_data.dart';
 import '../../data/daily_duas.dart';
 import '../../l10n/strings.dart';
 import '../../services/quran_service.dart';
+import '../../services/feel_service.dart';
 import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
@@ -42,9 +43,14 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
   void _tap(int i, Dhikr d) {
     final done = _progress[i] ?? 0;
     if (done >= d.count) return;
-    HapticFeedback.lightImpact();
+    final s = AppScope.read(context);
+    if (done + 1 == d.count) {
+      FeelService.pulse(s.tasbeehHaptic);
+    } else {
+      FeelService.tick(s.tasbeehHaptic);
+    }
+    if (s.tasbeehClick) FeelService.click();
     setState(() => _progress[i] = done + 1);
-    if (done + 1 == d.count) HapticFeedback.mediumImpact();
     AppScope.read(context).saveAdhkarProgress(widget.category.id, _progress);
   }
 

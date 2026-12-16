@@ -724,4 +724,25 @@ const Map<String, String> kStringsCkb = {
   'color_shade_mid': 'ناوەند',
   'color_shade_deep': 'تۆخ',
   'palette_night_hint': 'ئەم ڕەنگە لەگەڵ دۆخی شەو جوانترە.',
+  'tasbeeh_feel_title': 'هەستی تەسبیح',
+  'tasbeeh_haptic': 'لەرزین لەگەڵ هەر ژماردنێک',
+  'tasbeeh_haptic_off': 'بێ',
+  'tasbeeh_haptic_light': 'سووک',
+  'tasbeeh_haptic_medium': 'ناوەند',
+  'tasbeeh_haptic_hint':
+      'هەمان لەرزین بۆ ژمێرەری زیکرەکانیش بەکاردێت، و لەرزینێکی بەهێزتر کاتێک دەگەیتە ئامانج.',
+  'tasbeeh_click': 'دەنگی دەنکی سووک',
+  'tasbeeh_click_hint':
+      'تەقەیەکی نەرم وەک تەسبیحی ڕاستەقینە لەگەڵ هەر ژماردنێک.',
+  'tasbeeh_volume': 'ژماردن بە دوگمەکانی دەنگ',
+  'tasbeeh_volume_hint':
+      'لە دۆخی ژماردن بێ سەیرکردن کار دەکات، لە زۆربەی مۆبایلەکان.',
+  'tasbeeh_volume_on': 'دەتوانیت بە دوگمەکانی دەنگیش بژمێریت.',
+  'tasbeeh_target_hint':
+      'ئامانجەکەت لە ژێر دەنکەکان هەڵبژێرە: ٣٣ یان ٩٩ یان ١٠٠ یان ١٠٠٠.',
+  'tasbeeh_of': '{n} لە {t}',
+  'tasbeeh_swipe_hint': 'دەنکەکان ڕابکێشە یان بازنەکە دابگرە',
+  'tasbeeh_blind': 'ژماردن بێ سەیرکردن',
+  'tasbeeh_blind_hint': 'لە هەر شوێنێکی شاشەکە دابگرە بۆ ژماردن.',
+  'tasbeeh_blind_exit': 'گەڕانەوە',
 };

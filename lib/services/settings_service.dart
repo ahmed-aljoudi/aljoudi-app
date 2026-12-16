@@ -127,6 +127,18 @@ class SettingsService extends ChangeNotifier {
   bool ayahSaveData = false; // جودة أقل حتى يوفّر النت
   bool followAudio = true; // المصحف يقلب الصفحة ويا الآية اللي تنقرى
   Map<String, int> tasbeeh = {};
+
+  /// اهتزاز السبحة والأذكار: off / light / medium
+  String tasbeehHaptic = 'light';
+
+  /// طقّة حبّة خفيفة ويا كل عدّة (مطفية من الأساس)
+  bool tasbeehClick = false;
+
+  /// الهدف: نبضة أقوى كل ما يوصله (٣٣ أو ٩٩ أو ١٠٠ أو ١٠٠٠)
+  int tasbeehTarget = 33;
+
+  /// العدّ بأزرار الصوت داخل وضع العدّ بدون نظر
+  bool tasbeehVolumeKeys = false;
   bool onboardingDone = false;
 
   // ---------- اللغة ----------
@@ -287,6 +299,10 @@ class SettingsService extends ChangeNotifier {
     ayahReciter = _prefs.getString('ayahReciter') ?? 'ar.alafasy';
     ayahSaveData = _prefs.getBool('ayahSaveData') ?? false;
     followAudio = _prefs.getBool('followAudio') ?? true;
+    tasbeehHaptic = _prefs.getString('tasbeehHaptic') ?? 'light';
+    tasbeehClick = _prefs.getBool('tasbeehClick') ?? false;
+    tasbeehTarget = _prefs.getInt('tasbeehTarget') ?? 33;
+    tasbeehVolumeKeys = _prefs.getBool('tasbeehVolumeKeys') ?? false;
     final t = _prefs.getString('tasbeeh');
     if (t != null) {
       tasbeeh = Map<String, dynamic>.from(
@@ -1025,6 +1041,25 @@ class SettingsService extends ChangeNotifier {
   Future<void> setTasbeehCount(String key, int value) async {
     tasbeeh[key] = value;
     await _prefs.setString('tasbeeh', jsonEncode(tasbeeh));
+    notifyListeners();
+  }
+
+  Future<void> setTasbeehFeel({
+    String? haptic,
+    bool? click,
+    int? target,
+    bool? volumeKeys,
+  }) async {
+    if (haptic != null && const {'off', 'light', 'medium'}.contains(haptic)) {
+      tasbeehHaptic = haptic;
+    }
+    if (click != null) tasbeehClick = click;
+    if (target != null && target > 0) tasbeehTarget = target;
+    if (volumeKeys != null) tasbeehVolumeKeys = volumeKeys;
+    await _prefs.setString('tasbeehHaptic', tasbeehHaptic);
+    await _prefs.setBool('tasbeehClick', tasbeehClick);
+    await _prefs.setInt('tasbeehTarget', tasbeehTarget);
+    await _prefs.setBool('tasbeehVolumeKeys', tasbeehVolumeKeys);
     notifyListeners();
   }
 

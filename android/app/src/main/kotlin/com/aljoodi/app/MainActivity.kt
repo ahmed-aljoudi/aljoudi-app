@@ -79,6 +79,10 @@ class MainActivity : AudioServiceActivity() {
                             AdhanImporter.delete(this, call.argument<String>("uri") ?: "")
                             result.success(true)
                         }
+                        "feel" -> result.success(
+                            Feel.vibrate(this, call.argument<String>("level") ?: "light")
+                        )
+                        "beadClick" -> result.success(Feel.click(this))
                         "dndAccess" -> result.success(SilentScheduler.dndAccess(this))
                         "openDndSettings" -> result.success(
                             tryStart(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) ||

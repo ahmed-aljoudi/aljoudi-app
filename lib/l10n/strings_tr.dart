@@ -715,4 +715,23 @@ const Map<String, String> kStringsTr = {
   'color_shade_mid': 'Orta',
   'color_shade_deep': 'Koyu',
   'palette_night_hint': 'Bu renk karanlık modda daha güzel görünür.',
+  'tasbeeh_feel_title': 'Tesbih hissi',
+  'tasbeeh_haptic': 'Her sayımda titreşim',
+  'tasbeeh_haptic_off': 'Kapalı',
+  'tasbeeh_haptic_light': 'Hafif',
+  'tasbeeh_haptic_medium': 'Orta',
+  'tasbeeh_haptic_hint':
+      'Aynı titreşim zikir sayacında da kullanılır; hedefe ulaşınca daha güçlü bir titreşim olur.',
+  'tasbeeh_click': 'Hafif tane sesi',
+  'tasbeeh_click_hint': 'Her sayımda gerçek tesbih gibi yumuşak bir tık.',
+  'tasbeeh_volume': 'Ses tuşlarıyla sayma',
+  'tasbeeh_volume_hint': 'Bakmadan sayma modunda, çoğu telefonda çalışır.',
+  'tasbeeh_volume_on': 'Ses tuşlarıyla da sayabilirsiniz.',
+  'tasbeeh_target_hint':
+      'Hedefinizi tanelerin altından seçin: 33, 99, 100 veya 1000.',
+  'tasbeeh_of': '{n} / {t}',
+  'tasbeeh_swipe_hint': 'Taneleri kaydırın veya daireye dokunun',
+  'tasbeeh_blind': 'Bakmadan say',
+  'tasbeeh_blind_hint': 'Saymak için ekranın herhangi bir yerine dokunun.',
+  'tasbeeh_blind_exit': 'Geri',
 };
