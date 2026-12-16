@@ -22,6 +22,9 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:aljoodi/screens/adhkar/adhkar_menu_screen.dart';
 import 'package:aljoodi/screens/settings/reminders_screen.dart';
 import 'package:aljoodi/screens/settings/reliability_screen.dart';
+import 'package:aljoodi/screens/about_screen.dart';
+import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
+import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 
 Future<void> _loadFont(String family, List<String> files) async {
   final loader = FontLoader(family);
@@ -145,6 +148,32 @@ void main() {
     '10_travel_adhkar': (
       {'colorTheme': 'green_gold'},
       AdhkarListScreen(category: kAdhkar.firstWhere((c) => c.id == 'travel')),
+    ),
+    '11_about_small_sadaqa': ({'colorTheme': 'teal'}, const AboutScreen()),
+    '12_home_stop_mark': (
+      {'colorTheme': 'teal', 'stopSurah': 18, 'stopAyah': 10},
+      null,
+    ),
+    '13_quran_stop_mark': (
+      {'colorTheme': 'teal', 'stopSurah': 18, 'stopAyah': 10},
+      const SurahListScreen(),
+    ),
+    '14_after_prayer_adhkar': (
+      {'colorTheme': 'teal'},
+      AdhkarListScreen(
+        category: kAdhkar.firstWhere((c) => c.id == 'after_prayer'),
+      ),
+    ),
+    '15_prayer_tasbeeh_steps': (
+      {'colorTheme': 'teal'},
+      const PrayerTasbeehScreen(),
+    ),
+    '16_settings_hub_default': (<String, Object>{}, const SettingsScreen()),
+    '17_fajr_adhkar': (
+      {'colorTheme': 'teal'},
+      AdhkarListScreen(
+        category: kAdhkar.firstWhere((c) => c.id == 'after_fajr_maghrib'),
+      ),
     ),
   };
   cases.forEach((name, c) {

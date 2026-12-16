@@ -214,22 +214,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          const GoldDivider(),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-            child: Text(
-              context.isAr
-                  ? AppConfig.dedication
-                  : context.tr('about_dedication'),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: AppTheme.duaFont,
-                fontSize: 19,
-                color: AppColors.primaryMid,
-                height: 1.7,
-              ),
-            ),
-          ),
         ],
       ),
     );

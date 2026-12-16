@@ -96,8 +96,7 @@ const Map<String, String> kCoreStringsEn = {
   'about_title': 'About',
   'about_version': 'Version {v}',
   'about_dedication':
-      'An ongoing charity (sadaqah jariyah) for Jood, Sanad and my family. '
-      'Please keep them in your prayers for mercy and forgiveness.',
+      'An ongoing charity (sadaqah jariyah). Please remember us in your prayers.',
   'about_privacy': 'Privacy Policy',
   'about_privacy_text':
       "Aljoodi doesn't collect any personal information. It needs no account or sign-in, and has no ads or tracking.\n\n"

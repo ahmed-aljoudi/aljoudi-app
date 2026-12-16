@@ -66,25 +66,6 @@ class ShareAppScreen extends StatelessWidget {
             style: TextStyle(fontSize: 15, color: AppColors.textSoft),
           ),
           const SizedBox(height: 16),
-          Card(
-            color: AppColors.accentSoft,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                context.isAr
-                    ? AppConfig.dedication
-                    : context.tr('about_dedication'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: AppTheme.duaFont,
-                  fontSize: 21,
-                  height: 1.7,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
           Text(
             context.tr('share_reward_note'),
             textAlign: TextAlign.center,

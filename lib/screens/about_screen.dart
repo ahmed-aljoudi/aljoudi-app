@@ -46,24 +46,14 @@ class AboutScreen extends StatelessWidget {
             style: TextStyle(fontSize: 16, color: AppColors.textSoft),
           ),
           const SizedBox(height: 12),
-          Card(
-            color: AppColors.accentSoft,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                context.isAr
-                    ? AppConfig.dedication
-                    : context.tr('about_dedication'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: AppTheme.duaFont,
-                  fontSize: 21,
-                  height: 1.7,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
+          Text(
+            context.isAr
+                ? AppConfig.dedication
+                : context.tr('about_dedication'),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14, color: AppColors.textSoft),
           ),
+          const SizedBox(height: 8),
           SectionTitle(context.tr('about_privacy'), icon: Icons.privacy_tip),
           Card(
             child: Padding(

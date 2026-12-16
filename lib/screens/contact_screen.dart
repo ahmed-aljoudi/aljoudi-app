@@ -111,21 +111,6 @@ class ContactScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 17, color: AppColors.textSoft),
             ),
-          const SizedBox(height: 20),
-          const GoldDivider(),
-          const SizedBox(height: 12),
-          Text(
-            context.isAr
-                ? AppConfig.dedication
-                : context.tr('about_dedication'),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: AppTheme.duaFont,
-              fontSize: 19,
-              color: AppColors.primaryMid,
-              height: 1.7,
-            ),
-          ),
         ],
       ),
     );

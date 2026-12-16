@@ -48,8 +48,6 @@ class ShareService {
     );
     b.writeln('مجاني وبدون إعلانات، ويشتغل بدون إنترنت.');
     b.writeln();
-    b.writeln('${AppConfig.dedication}.');
-    b.writeln();
     b.writeln('للأندرويد: ${AppConfig.playStoreUrl}');
     if (!AppConfig.isPlaceholder(AppConfig.appStoreUrl)) {
       b.writeln('للآيفون: ${AppConfig.appStoreUrl}');
