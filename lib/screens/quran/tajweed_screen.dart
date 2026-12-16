@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/ayah_reciters.dart';
+import '../../data/waqf_marks.dart';
 import '../../l10n/strings.dart';
 import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
@@ -10,47 +11,201 @@ import '../../services/tajweed.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 
-/// أحكام التجويد: كل حكم بلونه وشرح مبسّط ومثال ملوّن تقدر تسمعه
+/// أحكام التجويد: ثلاث تبويبات (الكل، الأحكام، علامات الوقف).
+/// كل حكم بلونه وشرح مبسّط ومثال ملوّن تقدر تسمعه، وكل علامة وقف بمعناها.
 class TajweedScreen extends StatelessWidget {
-  const TajweedScreen({super.key});
+  const TajweedScreen({super.key, this.initialTab = 0});
+  final int initialTab;
 
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(context.tr('tajweed_lessons'))),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+    final intro = [
+      Text(context.tr('tajweed_intro'), style: const TextStyle(height: 1.6)),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(context.tr('tajweed_colors')),
+        subtitle: Text(context.tr('tajweed_colors_hint')),
+        value: s.tajweedColors,
+        onChanged: s.setTajweedColors,
+      ),
+      const SizedBox(height: 8),
+    ];
+    Widget heading(String k) => Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+      child: Text(
+        context.tr(k),
+        style: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: AppColors.primary,
+        ),
+      ),
+    );
+    final rules = [for (final r in kTajweedRules) TajweedRuleCard(rule: r)];
+    const source = [SizedBox(height: 8), SourceNote(textKey: 'source_tajweed')];
+    return DefaultTabController(
+      length: 3,
+      initialIndex: initialTab.clamp(0, 2),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(context.tr('tajweed_lessons')),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: context.tr('tajweed_tab_all')),
+              Tab(text: context.tr('tajweed_tab_rules')),
+              Tab(text: context.tr('tajweed_tab_waqf')),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                ...intro,
+                heading('tajweed_tab_rules'),
+                ...rules,
+                heading('tajweed_tab_waqf'),
+                const WaqfMarksCard(),
+                ...source,
+              ],
+            ),
+            ListView(
+              padding: const EdgeInsets.all(16),
+              children: [...intro, ...rules, ...source],
+            ),
+            ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(
+                  context.tr('waqf_intro'),
+                  style: const TextStyle(height: 1.6),
+                ),
+                const SizedBox(height: 10),
+                const WaqfMarksCard(),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// علامات الوقف: كل علامة تنفتح وتبين معناها
+class WaqfMarksCard extends StatelessWidget {
+  const WaqfMarksCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final ar = context.isAr;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
         children: [
-          Text(
-            context.tr('tajweed_intro'),
-            style: const TextStyle(height: 1.6),
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(context.tr('tajweed_colors')),
-            subtitle: Text(context.tr('tajweed_colors_hint')),
-            value: s.tajweedColors,
-            onChanged: s.setTajweedColors,
-          ),
-          const SizedBox(height: 8),
-          for (final r in kTajweedRules) _RuleCard(rule: r),
-          const SizedBox(height: 8),
-          const SourceNote(textKey: 'source_tajweed'),
+          for (final m in kWaqfMarks)
+            ExpansionTile(
+              leading: SizedBox(
+                width: 44,
+                child: Center(
+                  child: m.mark == '∴'
+                      ? _ThreeDots(color: AppColors.accent)
+                      : Text(
+                          m.mark,
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(
+                            fontFamily: AppTheme.quranFont,
+                            fontSize: 24,
+                            color: AppColors.accent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                ),
+              ),
+              title: Text(
+                ar ? m.nameAr : m.nameEn,
+                style: const TextStyle(fontSize: 18),
+              ),
+              childrenPadding: const EdgeInsetsDirectional.fromSTEB(
+                72,
+                0,
+                16,
+                14,
+              ),
+              expandedAlignment: AlignmentDirectional.centerStart,
+              children: [
+                Text(
+                  ar ? m.descAr : m.descEn,
+                  style: const TextStyle(height: 1.6, fontSize: 16),
+                ),
+              ],
+            ),
         ],
       ),
     );
   }
 }
 
-class _RuleCard extends StatefulWidget {
-  const _RuleCard({required this.rule});
-  final TajweedRule rule;
-  @override
-  State<_RuleCard> createState() => _RuleCardState();
+/// نافذة صغيرة تطلع من تضغط حرف ملوّن بالمصحف: اسم الحكم وشرحه ومثال تسمعه
+Future<void> showTajweedRuleSheet(
+  BuildContext context,
+  TajweedRule rule, {
+  VoidCallback? onVerse,
+}) {
+  return showModalBottomSheet(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TajweedRuleCard(rule: rule),
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                if (onVerse != null)
+                  TextButton.icon(
+                    onPressed: () {
+                      Navigator.of(ctx).pop();
+                      onVerse();
+                    },
+                    icon: const Icon(Icons.more_horiz),
+                    label: Text(ctx.tr('tajweed_verse_options')),
+                  ),
+                TextButton.icon(
+                  onPressed: () {
+                    Navigator.of(ctx).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const TajweedScreen()),
+                    );
+                  },
+                  icon: const Icon(Icons.school_outlined),
+                  label: Text(ctx.tr('tajweed_show_all')),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
-class _RuleCardState extends State<_RuleCard> {
+class TajweedRuleCard extends StatefulWidget {
+  const TajweedRuleCard({super.key, required this.rule});
+  final TajweedRule rule;
+  @override
+  State<TajweedRuleCard> createState() => _TajweedRuleCardState();
+}
+
+class _TajweedRuleCardState extends State<TajweedRuleCard> {
   List<TajweedPiece>? _pieces;
   bool _failed = false;
 
@@ -163,7 +318,7 @@ class _RuleCardState extends State<_RuleCard> {
               const LinearProgressIndicator(),
             const SizedBox(height: 4),
             Text(
-              '${context.surahName(surah, QuranService.surah(surah).name)} • ${context.num(ayah)}',
+              '${context.surahName(surah, QuranService.surah(surah).name)}: ${context.num(ayah)}',
               style: TextStyle(
                 fontSize: 12,
                 color: base?.withValues(alpha: 0.6),
@@ -172,6 +327,33 @@ class _RuleCardState extends State<_RuleCard> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Draws the "embracing pause" mark (three dots, one on top) so it never
+/// shows as an empty box in fonts that lack the ∴ glyph.
+class _ThreeDots extends StatelessWidget {
+  const _ThreeDots({required this.color});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget dot() => Container(
+      width: 7,
+      height: 7,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        dot(),
+        const SizedBox(height: 4),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [dot(), const SizedBox(width: 6), dot()],
+        ),
+      ],
     );
   }
 }

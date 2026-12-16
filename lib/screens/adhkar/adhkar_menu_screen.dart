@@ -3,11 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/adhkar_data.dart';
 import '../../l10n/strings.dart';
 import '../../theme/app_theme.dart';
+import '../../services/settings_service.dart';
 import '../../widgets/common.dart';
+import '../../widgets/scene_art.dart';
+import '../prayer_tasbeeh_screen.dart';
+import '../tasbeeh_screen.dart';
 import 'adhkar_list_screen.dart';
 
 /// قائمة أقسام الأذكار، مقسّمة مجموعات: اليوم والليلة، الصلاة، المناسبات، الأدعية.
-class AdhkarMenuScreen extends StatelessWidget {
+/// شكلين يختار بيناتهم: بطاقات بمناظر هادئة (الافتراضي) أو قائمة.
+/// فوك: بحث، وصف اختصارات (المسبحة، التسبيح بعد الصلاة، آخر قسم فتحته).
+class AdhkarMenuScreen extends StatefulWidget {
   const AdhkarMenuScreen({super.key});
 
   static const _icons = {
@@ -47,34 +53,346 @@ class AdhkarMenuScreen extends StatelessWidget {
   static void open(BuildContext context, String id) {
     final c = kAdhkar.where((c) => c.id == id);
     if (c.isEmpty) return;
+    AppScope.read(context).setLastAdhkarId(id);
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => AdhkarListScreen(category: c.first)),
     );
   }
 
   @override
+  State<AdhkarMenuScreen> createState() => _AdhkarMenuScreenState();
+}
+
+class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
+  final _search = TextEditingController();
+  String _q = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  /// نشيل التشكيل والهمزات حتى البحث يلكى الكلمة بأي كتابة
+  static String _norm(String t) => t
+      .replaceAll(RegExp(r'[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]'), '')
+      .replaceAll(RegExp('[أإآٱ]'), 'ا')
+      .replaceAll('ة', 'ه')
+      .replaceAll('ى', 'ي')
+      .toLowerCase();
+
+  @override
   Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final cards = s.adhkarCards;
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('adhkar_title'))),
+      appBar: AppBar(
+        title: Text(context.tr('adhkar_title')),
+        actions: [
+          IconButton(
+            tooltip: context.tr(
+              cards ? 'adhkar_view_list' : 'adhkar_view_cards',
+            ),
+            icon: Icon(
+              cards ? Icons.view_list_rounded : Icons.view_carousel_rounded,
+            ),
+            onPressed: () => s.setAdhkarCards(!cards),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 20),
         children: [
-          for (final g in AdhkarGroup.values) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 18, 22, 6),
-              child: Text(
-                context.tr(_groupKeys[g]!),
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textSoft,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: TextField(
+              controller: _search,
+              onChanged: (v) => setState(() => _q = v.trim()),
+              decoration: InputDecoration(
+                hintText: context.tr('adhkar_search'),
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _q.isEmpty
+                    ? null
+                    : IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: () {
+                          _search.clear();
+                          setState(() => _q = '');
+                        },
+                      ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                isDense: true,
+              ),
+            ),
+          ),
+          if (_q.isNotEmpty)
+            ..._results(context)
+          else if (cards) ...[
+            _QuickTiles(last: s.lastAdhkarId),
+            for (final g in AdhkarGroup.values) ..._cardsGroup(context, g),
+          ] else
+            for (final g in AdhkarGroup.values) ...[
+              _groupTitle(context, g),
+              for (final c in kAdhkar.where((c) => c.group == g))
+                _CategoryCard(category: c, icon: AdhkarMenuScreen._icons[c.id]),
+            ],
+        ],
+      ),
+    );
+  }
+
+  Widget _groupTitle(BuildContext context, AdhkarGroup g) => Padding(
+    padding: const EdgeInsets.fromLTRB(22, 18, 22, 8),
+    child: Text(
+      context.tr(AdhkarMenuScreen._groupKeys[g]!),
+      style: TextStyle(
+        fontSize: 19,
+        fontWeight: FontWeight.w700,
+        color: AppColors.primary,
+      ),
+    ),
+  );
+
+  List<Widget> _cardsGroup(BuildContext context, AdhkarGroup g) {
+    final list = kAdhkar.where((c) => c.group == g).toList();
+    final big = g == AdhkarGroup.duas;
+    return [
+      _groupTitle(context, g),
+      SizedBox(
+        height: big ? 300 : 186,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: list.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          itemBuilder: (_, i) =>
+              big ? _DuaCard(category: list[i]) : _SceneCard(category: list[i]),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _results(BuildContext context) {
+    final q = _norm(_q);
+    final out = <Widget>[];
+    for (final c in kAdhkar) {
+      final head = _norm(
+        '${c.title} ${c.subtitle} ${c.titleEn} ${c.subtitleEn}',
+      );
+      final hits = [
+        for (final d in [...c.items, ...c.more])
+          if (_norm('${d.title ?? ''} ${d.text ?? ''}').contains(q)) d,
+      ];
+      if (!head.contains(q) && hits.isEmpty) continue;
+      out.add(
+        ListTile(
+          leading: SizedBox(
+            width: 56,
+            height: 40,
+            child: SceneArt(sceneFor(c.id), radius: 10),
+          ),
+          title: Text(c.titleFor(context.isAr)),
+          subtitle: Text(
+            hits.isEmpty
+                ? c.subtitleFor(context.isAr)
+                : (hits.first.title ?? hits.first.text ?? '').replaceAll(
+                    '\n',
+                    ' ',
+                  ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: GoChevron(color: AppColors.accent),
+          onTap: () => AdhkarMenuScreen.open(context, c.id),
+        ),
+      );
+    }
+    if (out.isEmpty) {
+      out.add(
+        Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            context.tr('adhkar_search_none'),
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.textSoft),
+          ),
+        ),
+      );
+    }
+    return out;
+  }
+}
+
+/// صف الاختصارات: المسبحة، التسبيح بعد الصلاة، وآخر قسم فتحته
+class _QuickTiles extends StatelessWidget {
+  const _QuickTiles({required this.last});
+  final String last;
+
+  @override
+  Widget build(BuildContext context) {
+    final lastCat = kAdhkar.where((c) => c.id == last);
+    Widget tile(IconData icon, String label, VoidCallback onTap) => Expanded(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+          child: Column(
+            children: [
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: AppColors.accent.withValues(alpha: 0.15),
+                child: Icon(icon, color: AppColors.accent, size: 26),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: const TextStyle(fontSize: 15),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return Card(
+      margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: Row(
+        children: [
+          tile(
+            Icons.radio_button_checked_rounded,
+            context.tr('adhkar_quick_tasbeeh'),
+            () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const TasbeehScreen())),
+          ),
+          tile(
+            Icons.mosque_rounded,
+            context.tr('adhkar_quick_after_prayer'),
+            () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const PrayerTasbeehScreen()),
+            ),
+          ),
+          tile(
+            Icons.bookmark_rounded,
+            lastCat.isEmpty
+                ? context.tr('adhkar_quick_morning')
+                : context.tr('adhkar_quick_last'),
+            () => AdhkarMenuScreen.open(
+              context,
+              lastCat.isEmpty ? 'morning' : lastCat.first.id,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// بطاقة قسم: منظر هادئ مرسوم، واسم القسم، وعدد الأذكار
+class _SceneCard extends StatelessWidget {
+  const _SceneCard({required this.category});
+  final AdhkarCategory category;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = category;
+    final n = c.items.length + c.more.length;
+    return SizedBox(
+      width: 170,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => AdhkarMenuScreen.open(context, c.id),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: SizedBox(width: 170, child: SceneArt(sceneFor(c.id))),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              c.titleFor(context.isAr),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            ),
+            Text(
+              context.tr('adhkar_count', {'n': context.num(n)}),
+              maxLines: 1,
+              style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// بطاقة دعاء كبيرة: منظر، اسم، سطر قصير عنه، وزر "اقرأ"
+class _DuaCard extends StatelessWidget {
+  const _DuaCard({required this.category});
+  final AdhkarCategory category;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = category;
+    return SizedBox(
+      width: 250,
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 120,
+              width: 250,
+              child: SceneArt(sceneFor(c.id), radius: 0),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      c.titleFor(context.isAr),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Expanded(
+                      child: Text(
+                        c.subtitleFor(context.isAr),
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: AppColors.textSoft,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: FilledButton.tonal(
+                        onPressed: () => AdhkarMenuScreen.open(context, c.id),
+                        child: Text(context.tr('adhkar_read')),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-            for (final c in kAdhkar.where((c) => c.group == g))
-              _CategoryCard(category: c, icon: _icons[c.id]),
           ],
-        ],
+        ),
       ),
     );
   }
@@ -92,9 +410,7 @@ class _CategoryCard extends StatelessWidget {
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => AdhkarListScreen(category: c)),
-        ),
+        onTap: () => AdhkarMenuScreen.open(context, c.id),
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Row(

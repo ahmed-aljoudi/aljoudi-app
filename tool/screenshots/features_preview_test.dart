@@ -29,6 +29,9 @@ import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
 import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/goals/goals_screen.dart';
 import 'package:aljoodi/screens/guide_screen.dart';
+import 'package:aljoodi/screens/quran/tajweed_screen.dart';
+import 'package:aljoodi/services/quran_text_api.dart';
+import 'package:aljoodi/services/tajweed.dart';
 
 import 'preview_mocks.dart';
 
@@ -48,6 +51,10 @@ void main() {
     await initializeDateFormatting('ar');
     HijriCalendar.setLocal('ar');
     await QuranService.load();
+    // نص ملوّن لمثال القلقلة (سورة الفلق آية ١) حتى المعاينة تشتغل بدون نت
+    QuranTextApi.seed(Tajweed.edition, 113, [
+      'قُلْ أَعُوذُ بِرَبِّ [h[ٱ]لْفَلَ[q[قِ]',
+    ]);
     await _loadFont('Tajawal', [
       'assets/fonts/Tajawal-Regular.ttf',
       'assets/fonts/Tajawal-Medium.ttf',
@@ -246,6 +253,28 @@ void main() {
     '30_tajweed_calm': ({'colorTheme': 'teal'}, const TajweedPaletteMock()),
     '31_clock_widget': ({'colorTheme': 'teal'}, const ClockWidgetMock()),
     '32_lock_screen': ({'colorTheme': 'teal'}, const LockScreenMock()),
+    '33_adhkar_cards': ({'colorTheme': 'teal'}, const AdhkarMenuScreen()),
+    '34_adhkar_cards_dark': (
+      {'colorTheme': 'teal', 'appTheme': 'dark'},
+      const AdhkarMenuScreen(),
+    ),
+    '35_tajweed_waqf': (
+      {'colorTheme': 'teal'},
+      const TajweedScreen(initialTab: 2),
+    ),
+    '36_tajweed_rule_tap': (
+      {'colorTheme': 'teal', 'tajweedColors': true, 'mushafColor': 4},
+      const RuleSheetPreview(code: 'q'),
+    ),
+    '37_reading_goal': (
+      <String, Object>{
+        'colorTheme': 'teal',
+        'mushafColor': 4,
+        'quranReadDay': SettingsService.dayKey(DateTime.now()),
+        'quranReadSecs': 130,
+      },
+      const QuranReaderScreen(initialPage: 293),
+    ),
     '25_mushaf_naskh': (
       {'colorTheme': 'teal', 'quranFontId': 'naskh'},
       const QuranReaderScreen(initialPage: 293),

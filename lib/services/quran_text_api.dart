@@ -34,6 +34,11 @@ class QuranTextApi {
     return d;
   }
 
+  /// للاختبار والمعاينة فقط: نحط نص سورة بالذاكرة بدون نت
+  @visibleForTesting
+  static void seed(String editionId, int surah, List<String> ayahs) =>
+      _memory['$editionId/$surah'] = ayahs;
+
   /// نص كل آيات السورة بهاي النسخة (الفهرس ٠ = الآية ١)
   static Future<List<String>> surah(String editionId, int surah) async {
     final key = '$editionId/$surah';

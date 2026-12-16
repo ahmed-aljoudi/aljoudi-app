@@ -191,6 +191,11 @@ class SettingsService extends ChangeNotifier {
   String homeScene = 'none';
   bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
   bool tajweedCalm = true; // ألوان التجويد هادئة (أو زاهية)
+  int quranGoalMin = 5; // هدف القراءة اليومي بالدقائق (0 = مطفي)
+  String quranReadDay = '';
+  int quranReadSecs = 0; // كم ثانية قرى اليوم
+  String lastAdhkarId = ''; // آخر قسم أذكار فتحه
+  bool adhkarCards = true; // شكل صفحة الأذكار: بطاقات بصور أو قائمة
   String ayahMarker =
       'frame'; // شكل رقم الآية: frame / maroon / bronze / classic
   bool quranLargePrint = false; // خط كبير وكلمات أقل بالسطر
@@ -379,6 +384,11 @@ class SettingsService extends ChangeNotifier {
     homeScene = _prefs.getString('homeScene') ?? 'none';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
     tajweedCalm = _prefs.getBool('tajweedCalm') ?? true;
+    quranGoalMin = _prefs.getInt('quranGoalMin') ?? 5;
+    quranReadDay = _prefs.getString('quranReadDay') ?? '';
+    quranReadSecs = _prefs.getInt('quranReadSecs') ?? 0;
+    lastAdhkarId = _prefs.getString('lastAdhkarId') ?? '';
+    adhkarCards = _prefs.getBool('adhkarCards') ?? true;
     Tajweed.calm = tajweedCalm;
     ayahMarker = _prefs.getString('ayahMarker') ?? 'frame';
     quranLargePrint = _prefs.getBool('quranLargePrint') ?? false;
@@ -668,6 +678,36 @@ class SettingsService extends ChangeNotifier {
   Future<void> setTajweedColors(bool v) async {
     tajweedColors = v;
     await _prefs.setBool('tajweedColors', v);
+    notifyListeners();
+  }
+
+  Future<void> setQuranGoalMin(int v) async {
+    quranGoalMin = v;
+    await _prefs.setInt('quranGoalMin', v);
+    notifyListeners();
+  }
+
+  /// ثواني القراءة اليوم (تبدي من صفر كل يوم)
+  int quranReadToday([DateTime? now]) =>
+      quranReadDay == dayKey(now ?? DateTime.now()) ? quranReadSecs : 0;
+
+  /// يحفظ وقت القراءة بدون ما يعيد رسم التطبيق كله
+  Future<void> saveQuranRead(int secs, [DateTime? now]) async {
+    quranReadDay = dayKey(now ?? DateTime.now());
+    quranReadSecs = secs;
+    await _prefs.setString('quranReadDay', quranReadDay);
+    await _prefs.setInt('quranReadSecs', secs);
+  }
+
+  Future<void> setLastAdhkarId(String id) async {
+    if (lastAdhkarId == id) return;
+    lastAdhkarId = id;
+    await _prefs.setString('lastAdhkarId', id);
+  }
+
+  Future<void> setAdhkarCards(bool v) async {
+    adhkarCards = v;
+    await _prefs.setBool('adhkarCards', v);
     notifyListeners();
   }
 

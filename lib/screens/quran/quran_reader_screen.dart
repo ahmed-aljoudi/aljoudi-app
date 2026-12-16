@@ -36,10 +36,16 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   late int _page;
   bool _wakeOn = false;
   Timer? _auto; // التصفح التلقائي
+  Timer? _readTimer; // يحسب وقت القراءة لهدف اليوم
+  int _readSecs = 0;
 
   @override
   void initState() {
     super.initState();
+    _readTimer = Timer.periodic(
+      const Duration(seconds: 10),
+      (_) => _tickRead(),
+    );
     _page = widget.initialPage.clamp(1, QuranService.totalPages);
     _controller = PageController(initialPage: _page - 1);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -47,6 +53,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       s.setLastQuranPage(_page);
       s.recordKhatmaPage(_page);
       _syncLastAyah(s);
+      setState(() => _readSecs = s.quranReadToday());
     });
     PlayerService.playingAyah.addListener(_followAudio);
   }
@@ -165,8 +172,26 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     (on ? WakelockPlus.enable() : WakelockPlus.disable()).catchError((_) {});
   }
 
+  /// كل ١٠ ثواني والمصحف مفتوح قدامه نضيفها لوقت القراءة
+  void _tickRead() {
+    if (!mounted) return;
+    if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    final s = AppScope.read(context);
+    final before = s.quranReadToday();
+    final now = before + 10;
+    s.saveQuranRead(now);
+    setState(() => _readSecs = now);
+    final goal = s.quranGoalMin * 60;
+    if (goal > 0 && before < goal && now >= goal) {
+      showSnack(context, context.tr('quran_goal_done'));
+    }
+  }
+
   @override
   void dispose() {
+    _readTimer?.cancel();
     _auto?.cancel();
     if (_wakeOn || _auto != null) WakelockPlus.disable().catchError((_) {});
     PlayerService.playingAyah.removeListener(_followAudio);
@@ -287,6 +312,13 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
             onPressed: _viewSettings,
           ),
         ],
+        bottom: s.quranGoalMin > 0
+            ? _ReadGoalBar(
+                secs: _readSecs,
+                goalMin: s.quranGoalMin,
+                color: s.mushafNight ? pal.bannerText : AppColors.accent,
+              )
+            : null,
       ),
       body: Directionality(
         // المصحف دائماً من اليمين لليسار حتى لو الواجهة إنكليزية
@@ -424,6 +456,28 @@ class _ViewSettingsSheet extends StatelessWidget {
                     label: Text(context.tr(k)),
                     selected: s.ayahMarker == v,
                     onSelected: (_) => s.setAyahMarker(v),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              context.tr('quran_goal'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final m in const [0, 5, 10, 15, 20, 30])
+                  ChoiceChip(
+                    label: Text(
+                      m == 0
+                          ? context.tr('quran_goal_off')
+                          : context.tr('quran_goal_min', {'n': context.num(m)}),
+                    ),
+                    selected: s.quranGoalMin == m,
+                    onSelected: (_) => s.setQuranGoalMin(m),
                   ),
               ],
             ),
@@ -700,11 +754,27 @@ class _MushafPageState extends State<_MushafPage> {
           if (a == 1 && seg.surah != 1 && Tajweed.startsWithBasmala(pieces)) {
             pieces = Tajweed.stripBasmala(pieces);
           }
+          // الحرف الملوّن: من تضغطه يطلع شرح الحكم ومثاله
+          final ruleTaps = <String, TapGestureRecognizer>{};
           for (final p in pieces) {
+            final rule = p.rule;
+            TapGestureRecognizer? rr;
+            if (rule != null) {
+              rr = ruleTaps.putIfAbsent(rule.code, () {
+                final t = TapGestureRecognizer()
+                  ..onTap = () => showTajweedRuleSheet(
+                    context,
+                    rule,
+                    onVerse: () => _verseActions(seg.surah, a),
+                  );
+                _recognizers.add(t);
+                return t;
+              });
+            }
             spans.add(
               TextSpan(
                 text: p.text,
-                recognizer: r,
+                recognizer: rr ?? r,
                 style: TextStyle(
                   color: p.rule?.colorOn(dark),
                   backgroundColor: bg,
@@ -867,6 +937,76 @@ class _SurahBanner extends StatelessWidget {
           fontWeight: FontWeight.w700,
           color: palette.bannerText,
         ),
+      ),
+    );
+  }
+}
+
+/// شريط هدف القراءة تحت العنوان: "هدف القراءة ٢/٥ دقائق" مع حلقة صغيرة وخط تقدّم
+class _ReadGoalBar extends StatelessWidget implements PreferredSizeWidget {
+  const _ReadGoalBar({
+    required this.secs,
+    required this.goalMin,
+    required this.color,
+  });
+  final int secs;
+  final int goalMin;
+  final Color color;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(34);
+
+  @override
+  Widget build(BuildContext context) {
+    final goal = goalMin * 60;
+    final p = goal == 0 ? 0.0 : (secs / goal).clamp(0.0, 1.0);
+    final done = p >= 1;
+    final mins = (secs ~/ 60).clamp(0, goalMin);
+    return SizedBox(
+      height: 34,
+      child: Column(
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: done
+                        ? Icon(Icons.check_circle, size: 16, color: color)
+                        : CircularProgressIndicator(
+                            value: p,
+                            strokeWidth: 2.4,
+                            color: color,
+                            backgroundColor: color.withValues(alpha: 0.25),
+                          ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      context.tr('quran_goal_bar', {
+                        'done': context.num(mins),
+                        'goal': context.num(goalMin),
+                      }),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textScaler: TextScaler.noScaling,
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          LinearProgressIndicator(
+            value: p,
+            minHeight: 3,
+            color: color,
+            backgroundColor: Colors.white.withValues(alpha: 0.15),
+          ),
+        ],
       ),
     );
   }

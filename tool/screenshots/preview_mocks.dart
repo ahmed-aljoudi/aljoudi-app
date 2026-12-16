@@ -1,6 +1,8 @@
 // رسومات للمعاينة فقط: شكل ويدجت الساعة (نفس رسم الأندرويد) ولوحة ألوان التجويد
 import 'dart:math' as math;
 
+import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
+import 'package:aljoodi/screens/quran/tajweed_screen.dart';
 import 'package:aljoodi/services/tajweed.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -408,4 +410,30 @@ class LockScreenMock extends StatelessWidget {
       ),
     );
   }
+}
+
+/// المصحف وفوكه نافذة شرح حكم (مثل لما تضغط حرف ملوّن)
+class RuleSheetPreview extends StatefulWidget {
+  const RuleSheetPreview({super.key, required this.code});
+  final String code;
+  @override
+  State<RuleSheetPreview> createState() => _RuleSheetPreviewState();
+}
+
+class _RuleSheetPreviewState extends State<RuleSheetPreview> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      showTajweedRuleSheet(
+        context,
+        kTajweedRules.firstWhere((r) => r.code == widget.code),
+        onVerse: () {},
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      const QuranReaderScreen(initialPage: 604);
 }
