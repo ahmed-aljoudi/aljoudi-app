@@ -756,4 +756,68 @@ const Map<String, String> kStringsEn = {
   'stop_mark_removed': 'Reading mark removed',
   'stop_mark_continue': 'Continue from your mark',
   'stop_mark_go': 'Go to reading mark',
+  'home_goals': 'Today\'s goals',
+  'goals_title': 'Today\'s goals',
+  'goals_edit': 'Choose goals',
+  'goals_empty':
+      'You haven\'t chosen any goals yet. Tap the pen above and pick what you like.',
+  'goals_open': 'Open adhkar',
+  'goals_note':
+      'Goals reset every new day, and you choose and change them yourself. Nothing leaves your phone.',
+  'goals_today': 'Today\'s goals',
+  'goals_all_done': 'Masha Allah, you finished today\'s goals',
+  'goals_streak': '{n} days in a row with all goals done',
+  'goals_streak_none': 'Every day you finish your goals is counted here',
+  'goals_choose': 'Choose the goals you want each day',
+  'goal_five_prayers': 'The five prayers on time',
+  'goal_fajr_ontime': 'Fajr on time',
+  'goal_morning_adhkar': 'Morning adhkar',
+  'goal_evening_adhkar': 'Evening adhkar',
+  'goal_quran_page': 'Daily Quran, even one page',
+  'goal_salawat': 'Salawat upon the Prophet (peace be upon him)',
+  'goal_istighfar': 'Istighfar',
+  'goal_duha': 'Duha prayer',
+  'goal_witr': 'Witr prayer',
+  'goal_sleep_adhkar': 'Sleep adhkar',
+  'goal_parents': 'Kindness to parents and family',
+  'auto_turn': 'Auto page turn',
+  'auto_turn_title': 'Auto page turn',
+  'auto_turn_msg':
+      'The mushaf turns the page by itself. Choose every how many seconds:',
+  'auto_turn_secs': '{n} seconds',
+  'auto_turn_on': 'Auto page turn is on: a page every {n} seconds',
+  'auto_turn_off': 'Auto page turn stopped',
+  'auto_turn_stop': 'Stop',
+  'home_guide': 'How to use',
+  'guide_title': 'How to use',
+  'guide_intro':
+      'A quick guide to the main things in the app. Tap any question to open its answer.',
+  'guide_adhan_q': 'The adhan is late, or doesn\'t sound at all?',
+  'guide_adhan_s':
+      'Open Settings, then the Notifications group.\nTap the reliability page and follow its steps one by one.\nTap the test notification to make sure it reaches you.',
+  'guide_voice_q': 'How do I change the adhan voice?',
+  'guide_voice_s':
+      'Open Settings, then the alert sound for each prayer.\nChoose a sound for each prayer: adhan, tone or silent.\nOn the same page you can download adhans with one tap, or pick a sound file from your phone.',
+  'guide_qibla_q': 'The qibla looks wrong?',
+  'guide_qibla_s':
+      'Keep the phone away from metal, speakers and chargers.\nTap Calibrate and move the phone in a figure 8.\nIn a mosque, point the phone at the mihrab and tap the mosque qibla button.',
+  'guide_stop_q': 'How do I mark where I stopped reading?',
+  'guide_stop_s':
+      'In the mushaf, tap the verse you reached.\nChoose to make it your stop mark.\nGo back to it from the home screen with one tap.',
+  'guide_listen_q': 'How do I listen to one verse or more?',
+  'guide_listen_s':
+      'In the mushaf, tap the verse.\nListen to the verse, from it to the end of the surah, or choose a range and repeat it.\nThe mushaf turns with the recitation.',
+  'guide_tasbeeh_q': 'How do I count without looking?',
+  'guide_tasbeeh_s':
+      'Open the tasbeeh and tap the settings icon at the top.\nTurn on counting with the volume buttons and the vibration you like.\nEvery press of a volume button counts one bead.',
+  'guide_goals_q': 'What are today\'s goals?',
+  'guide_goals_s':
+      'A small list you tick every day: prayers, adhkar, Quran and more.\nChoose your goals with the pen at the top.\nIt resets every new day, and the days you finish are counted.',
+  'guide_auto_q': 'I want the mushaf to turn pages by itself',
+  'guide_auto_s':
+      'In the mushaf, tap the play button on the bottom bar.\nChoose every how many seconds it turns.\nStop it with the same button. The screen stays on while it runs.',
+  'guide_look_q': 'I want to change colours or font size',
+  'guide_look_s':
+      'Open Settings, then Colours and look.\nPick the colour, its shade and the background you like.\nFont size is in the Language and font group.',
+  'goals_count': '{n} of {m}',
 };

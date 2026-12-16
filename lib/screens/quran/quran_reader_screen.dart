@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,6 +33,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   late final PageController _controller;
   late int _page;
   bool _wakeOn = false;
+  Timer? _auto; // التصفح التلقائي
 
   @override
   void initState() {
@@ -77,6 +80,83 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     _syncWakelock(AppScope.of(context).keepScreenOn);
   }
 
+  /// يشغّل أو يوقف التصفح التلقائي
+  Future<void> _toggleAuto() async {
+    if (_auto != null) {
+      _stopAuto();
+      showSnack(context, context.tr('auto_turn_off'));
+      return;
+    }
+    final s = AppScope.read(context);
+    const options = [20, 30, 45, 60, 90, 120, 180];
+    final picked = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                ctx.tr('auto_turn_title'),
+                style: TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(ctx.tr('auto_turn_msg'), textAlign: TextAlign.center),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final o in options)
+                    ChoiceChip(
+                      label: Text(ctx.tr('auto_turn_secs', {'n': ctx.num(o)})),
+                      selected: o == s.autoTurnSecs,
+                      onSelected: (_) => Navigator.pop(ctx, o),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    await s.setAutoTurnSecs(picked);
+    _auto = Timer.periodic(Duration(seconds: picked), (_) {
+      if (!_controller.hasClients || _page >= QuranService.totalPages) {
+        _stopAuto();
+        return;
+      }
+      _controller.nextPage(
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeInOut,
+      );
+    });
+    WakelockPlus.enable().catchError((_) {});
+    if (mounted) {
+      setState(() {});
+      showSnack(
+        context,
+        context.tr('auto_turn_on', {'n': context.num(picked)}),
+      );
+    }
+  }
+
+  void _stopAuto() {
+    _auto?.cancel();
+    _auto = null;
+    if (!_wakeOn) WakelockPlus.disable().catchError((_) {});
+    if (mounted) setState(() {});
+  }
+
   void _syncWakelock(bool on) {
     if (on == _wakeOn) return;
     _wakeOn = on;
@@ -85,7 +165,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
 
   @override
   void dispose() {
-    if (_wakeOn) WakelockPlus.disable().catchError((_) {});
+    _auto?.cancel();
+    if (_wakeOn || _auto != null) WakelockPlus.disable().catchError((_) {});
     PlayerService.playingAyah.removeListener(_followAudio);
     _controller.dispose();
     super.dispose();
@@ -247,7 +328,21 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
+            IconButton(
+              tooltip: context.tr(
+                _auto == null ? 'auto_turn' : 'auto_turn_stop',
+              ),
+              visualDensity: VisualDensity.compact,
+              icon: Icon(
+                _auto == null
+                    ? Icons.play_circle_outline_rounded
+                    : Icons.pause_circle_filled_rounded,
+                color: AppColors.accent,
+                size: 30,
+              ),
+              onPressed: _toggleAuto,
+            ),
+            const SizedBox(width: 4),
             Text(
               context.tr('juz_n', {
                 'n': context.num(QuranService.juzOfPage(_page)),

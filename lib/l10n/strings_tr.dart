@@ -831,4 +831,68 @@ const Map<String, String> kStringsTr = {
   'stop_mark_removed': 'Okuma işareti kaldırıldı',
   'stop_mark_continue': 'İşaretinden devam et',
   'stop_mark_go': 'Okuma işaretine git',
+  'home_goals': 'Bugünkü hedeflerim',
+  'goals_title': 'Bugünkü hedeflerim',
+  'goals_edit': 'Hedefleri seç',
+  'goals_empty':
+      'Henüz hedef seçmediniz. Yukarıdaki kaleme dokunun ve istediklerinizi seçin.',
+  'goals_open': 'Zikirleri aç',
+  'goals_note':
+      'Hedefler her yeni gün sıfırlanır, onları siz seçer ve değiştirirsiniz. Telefonunuzdan hiçbir şey çıkmaz.',
+  'goals_today': 'Bugünün hedefleri',
+  'goals_all_done': 'Maşallah, bugünün hedeflerini tamamladınız',
+  'goals_streak': 'Arka arkaya {n} gün tüm hedefler tamam',
+  'goals_streak_none': 'Hedeflerinizi tamamladığınız her gün burada sayılır',
+  'goals_choose': 'Her gün istediğiniz hedefleri seçin',
+  'goal_five_prayers': 'Beş vakit namaz vaktinde',
+  'goal_fajr_ontime': 'Sabah namazı vaktinde',
+  'goal_morning_adhkar': 'Sabah zikirleri',
+  'goal_evening_adhkar': 'Akşam zikirleri',
+  'goal_quran_page': 'Günlük Kur\'an, bir sayfa da olsa',
+  'goal_salawat': 'Peygamber\'e (s.a.v.) salavat',
+  'goal_istighfar': 'İstiğfar',
+  'goal_duha': 'Kuşluk namazı',
+  'goal_witr': 'Vitir namazı',
+  'goal_sleep_adhkar': 'Uyku zikirleri',
+  'goal_parents': 'Anne babaya ve akrabaya iyilik',
+  'auto_turn': 'Otomatik sayfa çevirme',
+  'auto_turn_title': 'Otomatik sayfa çevirme',
+  'auto_turn_msg':
+      'Mushaf sayfayı kendisi çevirir. Kaç saniyede bir olacağını seçin:',
+  'auto_turn_secs': '{n} saniye',
+  'auto_turn_on': 'Otomatik çevirme açık: her {n} saniyede bir sayfa',
+  'auto_turn_off': 'Otomatik çevirme durdu',
+  'auto_turn_stop': 'Durdur',
+  'home_guide': 'Kullanım rehberi',
+  'guide_title': 'Kullanım rehberi',
+  'guide_intro':
+      'Uygulamadaki önemli şeylerin kısa açıklaması. Cevabını açmak için bir soruya dokunun.',
+  'guide_adhan_q': 'Ezan geç geliyor ya da hiç gelmiyor mu?',
+  'guide_adhan_s':
+      'Ayarları açın, sonra Bildirimler grubunu.\nEzanın ulaştığından emin olma sayfasını açın ve adımları tek tek yapın.\nUlaştığından emin olmak için deneme bildirimi gönderin.',
+  'guide_voice_q': 'Ezan sesini nasıl değiştiririm?',
+  'guide_voice_s':
+      'Ayarları açın, sonra her namaz için uyarı sesi.\nHer namaz için bir ses seçin: ezan, ton ya da sessiz.\nAynı sayfada tek dokunuşla ezan indirebilir ya da telefonunuzdan bir ses dosyası seçebilirsiniz.',
+  'guide_qibla_q': 'Kıble yanlış mı görünüyor?',
+  'guide_qibla_s':
+      'Telefonu metalden, hoparlörden ve şarj aletinden uzak tutun.\nKalibre et\'e dokunun ve telefonu 8 şeklinde hareket ettirin.\nCamideyseniz telefonu mihraba çevirin ve cami kıblesi düğmesine dokunun.',
+  'guide_stop_q': 'Okumayı bıraktığım yeri nasıl işaretlerim?',
+  'guide_stop_s':
+      'Mushafta ulaştığınız ayete dokunun.\nOnu durma işareti yapın.\nAna ekrandan tek dokunuşla ona dönün.',
+  'guide_listen_q': 'Bir veya daha fazla ayeti nasıl dinlerim?',
+  'guide_listen_s':
+      'Mushafta ayete dokunun.\nAyeti, ondan surenin sonuna kadar dinleyin ya da bir aralık seçip tekrarlayın.\nMushaf okumayla birlikte sayfa çevirir.',
+  'guide_tasbeeh_q': 'Bakmadan nasıl sayarım?',
+  'guide_tasbeeh_s':
+      'Tesbihi açın ve üstteki ayarlar simgesine dokunun.\nSes tuşlarıyla saymayı ve istediğiniz titreşimi açın.\nSes tuşuna her basış bir tane sayılır.',
+  'guide_goals_q': 'Bugünkü hedeflerim nedir?',
+  'guide_goals_s':
+      'Her gün işaretlediğiniz küçük bir liste: namaz, zikir, Kur\'an ve dahası.\nHedeflerinizi üstteki kalemle seçin.\nHer yeni gün sıfırlanır ve tamamladığınız günler sayılır.',
+  'guide_auto_q': 'Mushafın sayfayı kendisi çevirmesini istiyorum',
+  'guide_auto_s':
+      'Mushafta alt çubuktaki oynat düğmesine dokunun.\nKaç saniyede bir çevireceğini seçin.\nAynı düğmeyle durdurun. Çalışırken ekran açık kalır.',
+  'guide_look_q': 'Renkleri veya yazı boyutunu değiştirmek istiyorum',
+  'guide_look_s':
+      'Ayarları açın, sonra Renkler ve görünüm.\nRengi, tonunu ve arka planı seçin.\nYazı boyutu Dil ve yazı grubundadır.',
+  'goals_count': '{n} / {m}',
 };

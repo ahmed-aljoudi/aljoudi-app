@@ -25,6 +25,8 @@ import 'package:aljoodi/screens/settings/reliability_screen.dart';
 import 'package:aljoodi/screens/about_screen.dart';
 import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
 import 'package:aljoodi/screens/quran/surah_list_screen.dart';
+import 'package:aljoodi/screens/goals/goals_screen.dart';
+import 'package:aljoodi/screens/guide_screen.dart';
 
 Future<void> _loadFont(String family, List<String> files) async {
   final loader = FontLoader(family);
@@ -169,6 +171,19 @@ void main() {
       const PrayerTasbeehScreen(),
     ),
     '16_settings_hub_default': (<String, Object>{}, const SettingsScreen()),
+    '20_goals': (
+      {
+        'colorTheme': 'teal',
+        'goalsDay': SettingsService.dayKey(DateTime.now()),
+        'goalsDone': <String>['five_prayers', 'morning_adhkar', 'salawat'],
+        'goalsFullDays': <String>[
+          for (var i = 1; i <= 4; i++)
+            SettingsService.dayKey(DateTime.now().subtract(Duration(days: i))),
+        ],
+      },
+      const GoalsScreen(),
+    ),
+    '21_guide': ({'colorTheme': 'teal'}, const GuideScreen(openFirst: true)),
     '17_fajr_adhkar': (
       {'colorTheme': 'teal'},
       AdhkarListScreen(

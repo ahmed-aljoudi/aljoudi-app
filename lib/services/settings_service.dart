@@ -101,6 +101,15 @@ const Map<String, int> kIqamaDefaults = {
 
 /// كل إعدادات التطبيق ومحفوظاته بمكان واحد.
 /// تنحفظ على الجهاز نفسه فقط، وما تطلع لأي مكان.
+/// الأهداف اللي تنختار أول مرة (يكدر يغيّرها)
+const List<String> kDefaultGoals = [
+  'five_prayers',
+  'morning_adhkar',
+  'evening_adhkar',
+  'quran_page',
+  'salawat',
+];
+
 class SettingsService extends ChangeNotifier {
   SettingsService(this._prefs) {
     _load();
@@ -122,6 +131,12 @@ class SettingsService extends ChangeNotifier {
   int lastQuranPage = 0; // 0 = بعد ما قرى
   int lastQuranSurah = 0; // آخر آية وقف عندها (0 = ما اكو)
   int lastQuranAyah = 0;
+  // أهدافي اليوم: الأهداف اللي اختارها، وشنو خلّص منها اليوم
+  List<String> goalsSelected = List.of(kDefaultGoals);
+  String goalsDay = '';
+  List<String> goalsDone = [];
+  List<String> goalsFullDays = []; // الأيام اللي كمّل بيها كل أهدافه
+  int autoTurnSecs = 60; // التصفح التلقائي للمصحف: كل كم ثانية يقلب صفحة
   int stopSurah = 0; // علامة التوقف اللي يختارها هو بنفسه (0 = ما اكو)
   int stopAyah = 0;
   int lastHeardSurah = 0; // آخر آية سمعها بالتلاوة آية بآية
@@ -314,6 +329,12 @@ class SettingsService extends ChangeNotifier {
     lastQuranPage = _prefs.getInt('lastQuranPage') ?? 0;
     lastQuranSurah = _prefs.getInt('lastQuranSurah') ?? 0;
     lastQuranAyah = _prefs.getInt('lastQuranAyah') ?? 0;
+    goalsSelected =
+        _prefs.getStringList('goalsSelected') ?? List.of(kDefaultGoals);
+    goalsDay = _prefs.getString('goalsDay') ?? '';
+    goalsDone = _prefs.getStringList('goalsDone') ?? [];
+    goalsFullDays = _prefs.getStringList('goalsFullDays') ?? [];
+    autoTurnSecs = _prefs.getInt('autoTurnSecs') ?? 60;
     stopSurah = _prefs.getInt('stopSurah') ?? 0;
     stopAyah = _prefs.getInt('stopAyah') ?? 0;
     lastHeardSurah = _prefs.getInt('lastHeardSurah') ?? 0;
@@ -1098,6 +1119,57 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// علامة التوقف: الآية اللي اختارها حتى يرجعلها بسهولة
+  // ---------------- أهدافي اليوم ----------------
+  static String dayKey(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// الأهداف اللي خلّصها اليوم (إذا تبدّل اليوم ترجع فاضية)
+  List<String> goalsDoneToday([DateTime? now]) =>
+      goalsDay == dayKey(now ?? DateTime.now()) ? goalsDone : const [];
+
+  Future<void> toggleGoal(String id, [DateTime? now]) async {
+    final today = dayKey(now ?? DateTime.now());
+    final done = List.of(goalsDoneToday(now));
+    done.contains(id) ? done.remove(id) : done.add(id);
+    goalsDay = today;
+    goalsDone = done;
+    final full = goalsSelected.isNotEmpty && goalsSelected.every(done.contains);
+    final days = List.of(goalsFullDays)..remove(today);
+    if (full) days.add(today);
+    if (days.length > 400) days.removeRange(0, days.length - 400);
+    goalsFullDays = days;
+    await _prefs.setString('goalsDay', today);
+    await _prefs.setStringList('goalsDone', done);
+    await _prefs.setStringList('goalsFullDays', days);
+    notifyListeners();
+  }
+
+  Future<void> setGoalsSelected(List<String> ids) async {
+    goalsSelected = ids;
+    await _prefs.setStringList('goalsSelected', ids);
+    notifyListeners();
+  }
+
+  /// كم يوم ورا بعض كمّل بيها أهدافه (إذا اليوم بعده ما كمّل، نحسب من البارحة)
+  int goalsStreak([DateTime? now]) {
+    final set = goalsFullDays.toSet();
+    var d = now ?? DateTime.now();
+    d = DateTime(d.year, d.month, d.day);
+    if (!set.contains(dayKey(d))) d = d.subtract(const Duration(days: 1));
+    var n = 0;
+    while (set.contains(dayKey(d))) {
+      n++;
+      d = d.subtract(const Duration(days: 1));
+    }
+    return n;
+  }
+
+  Future<void> setAutoTurnSecs(int v) async {
+    autoTurnSecs = v;
+    await _prefs.setInt('autoTurnSecs', v);
+    notifyListeners();
+  }
+
   bool get hasStopMark => stopSurah > 0 && stopAyah > 0;
 
   bool isStopMark(int surah, int ayah) =>

@@ -23,6 +23,8 @@ import 'settings/reliability_screen.dart';
 import '../utils/arabic.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
+import 'goals/goals_screen.dart';
+import 'guide_screen.dart';
 import 'audio/live_screen.dart';
 import 'fasting/fasting_screen.dart';
 import 'hadith/hadith_screens.dart';
@@ -151,6 +153,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   onTap: () => _push(const TasbeehScreen()),
                 ),
                 BigTile(
+                  icon: Icons.task_alt_rounded,
+                  label: context.tr('home_goals'),
+                  onTap: () => _push(const GoalsScreen()),
+                ),
+                BigTile(
                   icon: Icons.wb_twilight_rounded,
                   label: context.tr('home_fajr'),
                   onTap: () => AdhkarMenuScreen.open(context, 'fajr'),
@@ -204,6 +211,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   icon: Icons.settings,
                   label: context.tr('home_settings'),
                   onTap: () => _push(const SettingsScreen()),
+                ),
+                BigTile(
+                  icon: Icons.help_outline_rounded,
+                  label: context.tr('home_guide'),
+                  onTap: () => _push(const GuideScreen()),
                 ),
                 BigTile(
                   icon: Icons.info_outline,
