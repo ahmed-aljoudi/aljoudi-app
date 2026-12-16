@@ -45,6 +45,16 @@ class AboutScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 16, color: AppColors.textSoft),
           ),
+          const SizedBox(height: 10),
+          Text(
+            context.tr('about_sadaqa_line'),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              height: 1.6,
+              color: AppColors.textSoft,
+            ),
+          ),
           const SizedBox(height: 16),
           SectionTitle(context.tr('about_privacy'), icon: Icons.privacy_tip),
           Card(

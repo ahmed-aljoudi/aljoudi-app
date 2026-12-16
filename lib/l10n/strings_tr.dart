@@ -895,4 +895,6 @@ const Map<String, String> kStringsTr = {
   'guide_look_s':
       'Ayarları açın, sonra Renkler ve görünüm.\nRengi, tonunu ve arka planı seçin.\nYazı boyutu Dil ve yazı grubundadır.',
   'goals_count': '{n} / {m}',
+  'about_sadaqa_line':
+      'Allah rızası için sadaka-i câriyedir; sahibi, anne babası ve tüm ailesi adına, yaşayanlar ve vefat edenler için. Hayır dualarınızda bizi unutmayın.',
 };

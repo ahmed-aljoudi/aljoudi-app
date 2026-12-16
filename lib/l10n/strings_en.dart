@@ -820,4 +820,6 @@ const Map<String, String> kStringsEn = {
   'guide_look_s':
       'Open Settings, then Colours and look.\nPick the colour, its shade and the background you like.\nFont size is in the Language and font group.',
   'goals_count': '{n} of {m}',
+  'about_sadaqa_line':
+      'An ongoing charity (sadaqa jariya) for the sake of Allah, on behalf of its maker, his parents and all his family, living and departed. Please remember us in your prayers.',
 };
