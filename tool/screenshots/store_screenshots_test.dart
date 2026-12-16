@@ -73,7 +73,12 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'onboardingDone': true,
       'lastQuranPage': 293,
-      'tasbeeh': '{"subhan":33,"hamd":33,"akbar":12,"istighfar":100}',
+      'tasbeeh':
+          '{"subhan":33,"hamd":33,"akbar":12,"istighfar":100,"salawat":21}',
+      // شكل اليوم: ألوان هادئة، شكل ناعم، وخلفية القوس بالرئيسية
+      'uiStyle': 'soft',
+      'colorTheme': 'teal',
+      'homeScene': 'portal_dusk',
     });
     return SettingsService(await SharedPreferences.getInstance());
   }
@@ -87,6 +92,9 @@ void main() {
       t.view.physicalSize = Size(size.w * size.dpr, size.h * size.dpr);
       t.view.devicePixelRatio = size.dpr;
       addTearDown(t.view.reset);
+      // الظلال الحقيقية مثل الموبايل (الاختبار يطفيها افتراضياً)
+      debugDisableShadows = false;
+      addTearDown(() => debugDisableShadows = true);
       final s = await settings();
       await t.runAsync(() async {
         await t.pumpWidget(AljoodiApp(settings: s));
