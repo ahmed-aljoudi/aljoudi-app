@@ -7,7 +7,7 @@ import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
-/// صفحة "شارك التطبيق" حتى الناس تنشره صدقة جارية
+/// صفحة "شارك التطبيق" حتى الناس تنشره
 class ShareAppScreen extends StatelessWidget {
   const ShareAppScreen({super.key});
 

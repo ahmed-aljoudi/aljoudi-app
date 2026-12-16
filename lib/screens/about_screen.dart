@@ -45,25 +45,7 @@ class AboutScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 16, color: AppColors.textSoft),
           ),
-          const SizedBox(height: 12),
-          Center(
-            child: TextButton.icon(
-              onPressed: () => showSadaqa(context),
-              icon: Icon(
-                Icons.volunteer_activism_outlined,
-                size: 18,
-                color: AppColors.textSoft,
-              ),
-              label: Text(
-                context.isAr
-                    ? AppConfig.dedication
-                    : context.tr('about_dedication'),
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: AppColors.textSoft),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 16),
           SectionTitle(context.tr('about_privacy'), icon: Icons.privacy_tip),
           Card(
             child: Padding(
@@ -111,54 +93,4 @@ class AboutScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-/// فقرة الصدقة الجارية: تنفتح بس إذا ضغط عليها
-Future<void> showSadaqa(BuildContext context) {
-  return showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    builder: (ctx) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(28, 4, 28, 28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.volunteer_activism_outlined,
-              size: 34,
-              color: AppColors.accent,
-            ),
-            const SizedBox(height: 10),
-            Text(
-              ctx.tr('sadaqa_title'),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: AppColors.primary,
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              ctx.tr('sadaqa_text'),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: AppTheme.duaFont,
-                fontSize: 20,
-                height: 1.8,
-                color: AppColors.text,
-              ),
-            ),
-            const SizedBox(height: 14),
-            Text(
-              ctx.tr('sadaqa_dua'),
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 15, color: AppColors.textSoft),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
 }

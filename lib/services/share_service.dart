@@ -56,7 +56,7 @@ class ShareService {
     return b.toString();
   }
 
-  /// مشاركة التطبيق نفسه (صدقة جارية)
+  /// مشاركة التطبيق نفسه
   static Future<void> shareApp(BuildContext context) async {
     await SharePlus.instance.share(
       ShareParams(

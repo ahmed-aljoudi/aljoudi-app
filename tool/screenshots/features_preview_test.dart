@@ -149,7 +149,7 @@ void main() {
       {'colorTheme': 'green_gold'},
       AdhkarListScreen(category: kAdhkar.firstWhere((c) => c.id == 'travel')),
     ),
-    '11_about_small_sadaqa': ({'colorTheme': 'teal'}, const AboutScreen()),
+    '19_about_page': ({'colorTheme': 'teal'}, const AboutScreen()),
     '12_home_stop_mark': (
       {'colorTheme': 'teal', 'stopSurah': 18, 'stopAyah': 10},
       null,
@@ -169,7 +169,6 @@ void main() {
       const PrayerTasbeehScreen(),
     ),
     '16_settings_hub_default': (<String, Object>{}, const SettingsScreen()),
-    '18_sadaqa_section': ({'colorTheme': 'teal'}, const _SadaqaHost()),
     '17_fajr_adhkar': (
       {'colorTheme': 'teal'},
       AdhkarListScreen(
@@ -180,21 +179,4 @@ void main() {
   cases.forEach((name, c) {
     testWidgets(name, (t) => shot(t, name, c.$1, c.$2));
   });
-}
-
-class _SadaqaHost extends StatefulWidget {
-  const _SadaqaHost();
-  @override
-  State<_SadaqaHost> createState() => _SadaqaHostState();
-}
-
-class _SadaqaHostState extends State<_SadaqaHost> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => showSadaqa(context));
-  }
-
-  @override
-  Widget build(BuildContext context) => const AboutScreen();
 }

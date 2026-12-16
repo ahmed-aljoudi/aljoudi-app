@@ -81,8 +81,6 @@ const Map<String, String> kStringsTr = {
   'adhkar_counter': '{count} / {total}',
   'about_title': 'Hakkında',
   'about_version': 'Sürüm {v}',
-  'about_dedication':
-      'Bir sadaka-i câriyedir. Lütfen bizi dualarınızda unutmayın.',
   'about_privacy': 'Gizlilik Politikası',
   'about_privacy_text':
       'Aljoodi hiçbir kişisel bilgi toplamaz. Hesap veya giriş gerektirmez; reklam ve takip içermez.\n\n• Kur\'an metni, zikirler ve namaz vakitleri uygulamanın içindedir ve internetsiz çalışır.\n• İnternet yalnızca siz istediğinizde kullanılır: tilavetler ve radyo, tefsirler ve mealler, hadisler ve şerhleri ve renkli tecvidli mushaf. Bunlar açık İslami hizmetlerden gelir ve onlara sizinle ilgili hiçbir bilgi göndermeyiz.\n• Konum (GPS) isteğe bağlıdır: namaz vakitlerini ve kıbleyi hesaplamak için bir kez kullanılır ve cihazınızda kalır. Bunun yerine listeden şehrinizi seçebilirsiniz.\n• Pusula yalnızca kıble yönünü göstermek için kullanılır ve hiçbir şey kaydedilmez.\n• Ayarlarınız, işaretleriniz, hatminiz ve indirdikleriniz yalnızca cihazınızda saklanır.\n• Hatırlatmalar, namaz vaktinde sessiz mod ve ana ekran widget\'ı tamamen kendi cihazınızda çalışır.\n• Telefonunuzdaki bir dosyadan ezan seçerseniz, bir kopyası yalnızca telefonunuzun alarm klasörüne (Alarms/Aljoodi) kaydedilir ve siz Aljoodi\'den silene kadar orada kalır.\n• "Güncelleme çıkınca haber ver" açıksa uygulama yalnızca Google Play\'e yeni sürüm olup olmadığını sorar.\n\nUygulamayı silerseniz tüm verileri cihazınızdan kaldırılır.',
@@ -833,8 +831,4 @@ const Map<String, String> kStringsTr = {
   'stop_mark_removed': 'Okuma işareti kaldırıldı',
   'stop_mark_continue': 'İşaretinden devam et',
   'stop_mark_go': 'Okuma işaretine git',
-  'sadaqa_title': 'Allah rızası için sadaka-i câriye',
-  'sadaqa_text':
-      'Bu uygulama Allah rızası için bir sadaka-i câriyedir;\nannem, babam ve tüm ailem için.\n\nAllah\'ım, bizden kabul et ve onların sevap terazisine koy.',
-  'sadaqa_dua': 'Lütfen onları dualarınızda unutmayın',
 };
