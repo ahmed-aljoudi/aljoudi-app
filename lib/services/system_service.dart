@@ -64,6 +64,28 @@ class SystemService {
   static bool hasAutostart(String brand) =>
       const ['xiaomi', 'huawei', 'oppo', 'vivo'].contains(brand);
 
+  // ---------- دعاء الركوب بالسيارة ----------
+
+  /// هل عندنا إذن "الأجهزة القريبة"؟
+  static Future<bool> carAllowed() => _call('carAllowed');
+
+  /// يطلب الإذن (يرجّع true إذا انسمح)
+  static Future<bool> carRequest() => _call('carRequest');
+
+  /// أجهزة البلوتوث المقترنة: name, address, car
+  static Future<List<Map<String, Object?>>> carPaired() async {
+    if (!android) return const [];
+    try {
+      final r = await _channel.invokeMethod<List<Object?>>('carPaired') ?? [];
+      return [
+        for (final e in r)
+          if (e is Map) Map<String, Object?>.from(e),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
   // ---------- الصامت التلقائي وقت الصلاة ----------
 
   /// يحفظ أوقات الصامت [start, end, start, end ...] بالملّي ثانية،

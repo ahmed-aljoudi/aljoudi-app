@@ -83,7 +83,7 @@ const Map<String, String> kStringsTr = {
   'about_version': 'Sürüm {v}',
   'about_privacy': 'Gizlilik Politikası',
   'about_privacy_text':
-      'Aljoodi hiçbir kişisel bilgi toplamaz. Hesap veya giriş gerektirmez; reklam ve takip içermez.\n\n• Kur\'an metni, zikirler ve namaz vakitleri uygulamanın içindedir ve internetsiz çalışır.\n• İnternet yalnızca siz istediğinizde kullanılır: tilavetler ve radyo, tefsirler ve mealler, hadisler ve şerhleri ve renkli tecvidli mushaf. Bunlar açık İslami hizmetlerden gelir ve onlara sizinle ilgili hiçbir bilgi göndermeyiz.\n• Konum (GPS) isteğe bağlıdır: namaz vakitlerini ve kıbleyi hesaplamak için bir kez kullanılır ve cihazınızda kalır. Bunun yerine listeden şehrinizi seçebilirsiniz.\n• Pusula yalnızca kıble yönünü göstermek için kullanılır ve hiçbir şey kaydedilmez.\n• Ayarlarınız, işaretleriniz, hatminiz ve indirdikleriniz yalnızca cihazınızda saklanır.\n• Hatırlatmalar, namaz vaktinde sessiz mod ve ana ekran widget\'ı tamamen kendi cihazınızda çalışır.\n• Telefonunuzdaki bir dosyadan ezan seçerseniz, bir kopyası yalnızca telefonunuzun alarm klasörüne (Alarms/Aljoodi) kaydedilir ve siz Aljoodi\'den silene kadar orada kalır.\n• "Güncelleme çıkınca haber ver" açıksa uygulama yalnızca Google Play\'e yeni sürüm olup olmadığını sorar.\n\nUygulamayı silerseniz tüm verileri cihazınızdan kaldırılır.',
+      'Aljoodi hiçbir kişisel bilgi toplamaz. Hesap veya giriş gerektirmez; reklam ve takip içermez.\n\n• Kur\'an metni, zikirler ve namaz vakitleri uygulamanın içindedir ve internetsiz çalışır.\n• İnternet yalnızca siz istediğinizde kullanılır: tilavetler ve radyo, tefsirler ve mealler, hadisler ve şerhleri ve renkli tecvidli mushaf. Bunlar açık İslami hizmetlerden gelir ve onlara sizinle ilgili hiçbir bilgi göndermeyiz.\n• Konum (GPS) isteğe bağlıdır: namaz vakitlerini ve kıbleyi hesaplamak için bir kez kullanılır ve cihazınızda kalır. Bunun yerine listeden şehrinizi seçebilirsiniz.\n• Pusula yalnızca kıble yönünü göstermek için kullanılır ve hiçbir şey kaydedilmez.\n• Binek duası hatırlatıcısını açarsanız, uygulama yalnızca telefonunuz arabanın Bluetooth\'una bağlandığında duayı göstermek için bunu fark eder. Cihaz adı telefonunuzda kalır ve hiçbir yere gönderilmez.\n• Ayarlarınız, işaretleriniz, hatminiz ve indirdikleriniz yalnızca cihazınızda saklanır.\n• Hatırlatmalar, namaz vaktinde sessiz mod ve ana ekran widget\'ı tamamen kendi cihazınızda çalışır.\n• Telefonunuzdaki bir dosyadan ezan seçerseniz, bir kopyası yalnızca telefonunuzun alarm klasörüne (Alarms/Aljoodi) kaydedilir ve siz Aljoodi\'den silene kadar orada kalır.\n• "Güncelleme çıkınca haber ver" açıksa uygulama yalnızca Google Play\'e yeni sürüm olup olmadığını sorar.\n\nUygulamayı silerseniz tüm verileri cihazınızdan kaldırılır.',
   'about_privacy_full': 'Gizlilik Politikasının Tamamı',
   'about_sources': 'Kaynaklar',
   'about_sources_text':
@@ -1004,4 +1004,16 @@ const Map<String, String> kStringsTr = {
   'home_card_prayers': 'Bugünün namaz vakitleri',
   'home_card_continue': 'Kaldığın yerden devam et',
   'home_card_dua': 'Günün duası',
+  'qibla_open_haram': 'Mescid-i Haram\'ı haritada aç',
+  'car_dua_title': 'Binek duası',
+  'car_dua_notif': 'Arabada binek duası',
+  'car_dua_notif_hint':
+      'Telefonunuz arabanın Bluetooth\'una bağlandığında binek duası sessizce görünür. Yakındaki cihazlar izni gerekir; telefonunuzdan hiçbir şey çıkmaz.',
+  'car_dua_denied':
+      'Yakındaki cihazlar iznine izin verilmedi, hatırlatıcı kapalı kalıyor.',
+  'car_dua_pick':
+      'Arabanızın cihazını seçin. Hiçbirini seçmezseniz araba gibi görünen her cihaz sayılır.',
+  'car_dua_no_devices':
+      'Eşlenmiş Bluetooth cihazı bulunamadı. Telefonu bir kez arabayla eşleyip geri gelin.',
+  'car_dua_looks_car': 'Araba cihazına benziyor',
 };

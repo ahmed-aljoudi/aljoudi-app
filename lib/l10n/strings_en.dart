@@ -934,4 +934,16 @@ const Map<String, String> kStringsEn = {
   'home_card_prayers': 'Today\'s prayer times',
   'home_card_continue': 'Continue where you left off',
   'home_card_dua': 'Dua of the day',
+  'qibla_open_haram': 'Open Masjid al-Haram in Maps',
+  'car_dua_title': 'Riding supplication',
+  'car_dua_notif': 'Riding dua in the car',
+  'car_dua_notif_hint':
+      'When your phone connects to the car\'s Bluetooth, the riding dua appears quietly. Needs the Nearby devices permission; nothing leaves your phone.',
+  'car_dua_denied':
+      'Nearby devices permission was not allowed, so the reminder stays off.',
+  'car_dua_pick':
+      'Pick your car\'s device. If you pick none, any device that looks like a car counts.',
+  'car_dua_no_devices':
+      'No paired Bluetooth devices found. Pair your phone with the car once, then come back.',
+  'car_dua_looks_car': 'Looks like a car device',
 };

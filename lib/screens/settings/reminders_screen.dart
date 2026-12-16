@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/strings.dart';
 import '../../services/salawat.dart';
 import '../../services/settings_service.dart';
+import '../../services/system_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'alert_sounds_screen.dart';
@@ -401,6 +402,7 @@ class RemindersScreen extends StatelessWidget {
               ],
             ),
           ),
+          if (SystemService.android) const CarDuaCard(),
           Card(
             child: SwitchListTile(
               secondary: const Icon(Icons.volunteer_activism_outlined),
@@ -410,6 +412,93 @@ class RemindersScreen extends StatelessWidget {
               onChanged: (v) => s.setExtras(duaForUs: v),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// دعاء الركوب: إشعار لما يرتبط الموبايل ببلوتوث السيارة
+class CarDuaCard extends StatefulWidget {
+  const CarDuaCard({super.key});
+  @override
+  State<CarDuaCard> createState() => _CarDuaCardState();
+}
+
+class _CarDuaCardState extends State<CarDuaCard> {
+  List<Map<String, Object?>> _devices = const [];
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final ok = await SystemService.carAllowed();
+    final list = ok
+        ? await SystemService.carPaired()
+        : const <Map<String, Object?>>[];
+    if (!mounted) return;
+    setState(() {
+      _devices = list;
+      _loaded = true;
+    });
+  }
+
+  Future<void> _toggle(SettingsService s, bool v) async {
+    if (!v) {
+      await s.setCarDuaOn(false);
+      return;
+    }
+    final denied = context.tr('car_dua_denied');
+    final ok = await SystemService.carRequest();
+    if (!mounted) return;
+    if (!ok) {
+      showSnack(context, denied);
+      return;
+    }
+    await s.setCarDuaOn(true);
+    await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SwitchListTile(
+            key: const ValueKey('car_dua_switch'),
+            secondary: const Icon(Icons.directions_car_outlined),
+            title: Text(context.tr('car_dua_notif')),
+            subtitle: Text(context.tr('car_dua_notif_hint')),
+            value: s.carDuaOn,
+            onChanged: (v) => _toggle(s, v),
+          ),
+          if (s.carDuaOn && _loaded) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+              child: Text(
+                context.tr(
+                  _devices.isEmpty ? 'car_dua_no_devices' : 'car_dua_pick',
+                ),
+                style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+              ),
+            ),
+            for (final d in _devices)
+              CheckboxListTile(
+                dense: true,
+                title: Text('${d['name'] ?? ''}'),
+                subtitle: d['car'] == true
+                    ? Text(context.tr('car_dua_looks_car'))
+                    : null,
+                value: s.carDevices.contains('${d['address']}'),
+                onChanged: (_) => s.toggleCarDevice('${d['address']}'),
+              ),
+          ],
         ],
       ),
     );

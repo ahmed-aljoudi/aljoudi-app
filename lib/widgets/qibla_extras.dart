@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
 import '../models/city.dart';
+import '../services/share_service.dart';
 import '../services/compass_math.dart';
 import '../services/prayer_service.dart';
 import '../services/settings_service.dart';
@@ -233,6 +234,19 @@ class QiblaMapView extends StatelessWidget {
                     fontSize: 15,
                     height: 1.6,
                     color: AppColors.textSoft,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    key: const ValueKey('qibla_open_haram_map'),
+                    icon: const Icon(Icons.map_rounded),
+                    label: Text(context.tr('qibla_open_haram')),
+                    onPressed: () => ShareService.openUrl(
+                      'https://www.google.com/maps/search/?api=1&query='
+                      '$kKaabaLat,$kKaabaLng',
+                    ),
                   ),
                 ),
               ],

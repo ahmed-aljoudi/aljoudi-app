@@ -19,6 +19,10 @@ class MainActivity : AudioServiceActivity() {
     private var pendingFade = false
     private val adhanRequest = 7401
 
+    // إذن "الأجهزة القريبة" لتذكير دعاء الركوب بالسيارة
+    private var pendingCar: MethodChannel.Result? = null
+    private val carRequest = 7402
+
     // أسماء الأيقونات (لازم تطابق activity-alias بـ AndroidManifest.xml)
     private val icons = listOf("default", "jabal", "name", "mushaf", "qubba", "classic")
 
@@ -93,6 +97,9 @@ class MainActivity : AudioServiceActivity() {
                             Feel.vibrate(this, call.argument<String>("level") ?: "light")
                         )
                         "beadClick" -> result.success(Feel.click(this))
+                        "carAllowed" -> result.success(CarDua.allowed(this))
+                        "carPaired" -> result.success(CarDua.paired(this))
+                        "carRequest" -> requestCarPermission(result)
                         // هل صوت الأذان المحفوظ داخل التطبيق موجود فعلاً بـ res/raw؟
                         "hasRaw" -> result.success(
                             hasRawSound(call.argument<String>("name") ?: "")
@@ -108,6 +115,28 @@ class MainActivity : AudioServiceActivity() {
                     result.error("system", e.message, null)
                 }
             }
+    }
+
+    private fun requestCarPermission(result: MethodChannel.Result) {
+        if (CarDua.allowed(this) || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            result.success(CarDua.allowed(this))
+            return
+        }
+        pendingCar?.success(false)
+        pendingCar = result
+        requestPermissions(arrayOf(android.Manifest.permission.BLUETOOTH_CONNECT), carRequest)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != carRequest) return
+        val r = pendingCar ?: return
+        pendingCar = null
+        r.success(CarDua.allowed(this))
     }
 
     @Suppress("DiscouragedApi")

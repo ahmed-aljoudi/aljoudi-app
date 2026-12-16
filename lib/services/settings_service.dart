@@ -7,6 +7,8 @@ import '../config/app_config.dart';
 import '../config/media_config.dart';
 import '../theme/app_theme.dart';
 import '../models/city.dart';
+import '../data/adhkar_data.dart';
+import '../l10n/strings.dart';
 import 'alert_sounds.dart';
 import 'tajweed.dart';
 
@@ -303,6 +305,12 @@ class SettingsService extends ChangeNotifier {
   /// وحدة المسافة إلى الكعبة: km أو mi أو both
   String qiblaUnit = 'both';
 
+  /// تذكير دعاء الركوب لما يرتبط بلوتوث السيارة (مطفي بالأساس)
+  bool carDuaOn = false;
+
+  /// عناوين أجهزة السيارة اللي اختارها (فاضي = أي جهاز يبين سيارة)
+  List<String> carDevices = [];
+
   /// ترتيب أقسام الرئيسية (فاضي = الترتيب الأصلي)
   List<String> homeOrder = [];
 
@@ -505,6 +513,11 @@ class SettingsService extends ChangeNotifier {
     qiblaVibrate = _prefs.getBool('qiblaVibrate') ?? true;
     qiblaStyle = _prefs.getInt('qiblaStyle') ?? 0;
     qiblaUnit = _prefs.getString('qiblaUnit') ?? 'both';
+    carDuaOn = _prefs.getBool('carDuaOn') ?? false;
+    carDevices = (_prefs.getString('carDevices') ?? '')
+        .split(',')
+        .where((e) => e.isNotEmpty)
+        .toList();
     homeOrder = _prefs.getStringList('homeOrder') ?? [];
     homeHidden = (_prefs.getStringList('homeHidden') ?? const []).toSet();
     homeCols = (_prefs.getInt('homeCols') ?? 3).clamp(2, 4);
@@ -540,6 +553,29 @@ class SettingsService extends ChangeNotifier {
     qiblaUnit = v;
     await _prefs.setString('qiblaUnit', v);
     notifyListeners();
+  }
+
+  Future<void> setCarDuaOn(bool v) async {
+    carDuaOn = v;
+    await _prefs.setBool('carDuaOn', v);
+    await _saveCarText();
+    notifyListeners();
+  }
+
+  Future<void> toggleCarDevice(String address) async {
+    if (!carDevices.remove(address)) carDevices.add(address);
+    await _prefs.setString('carDevices', carDevices.join(','));
+    notifyListeners();
+  }
+
+  /// نص الإشعار بلغة التطبيق (الجزء الأصلي بأندرويد يقراه من هنا)
+  Future<void> _saveCarText() async {
+    final d = kAdhkar.firstWhere((c) => c.id == 'travel').items.first;
+    await _prefs.setString(
+      'carDuaTitle',
+      Strings.get(language, 'car_dua_title'),
+    );
+    await _prefs.setString('carDuaText', d.text ?? '');
   }
 
   Future<void> setHomeOrder(List<String> v) async {
@@ -679,6 +715,7 @@ class SettingsService extends ChangeNotifier {
     if (suggested != null && !_prefs.containsKey('translationId')) {
       translationId = suggested;
     }
+    if (carDuaOn) await _saveCarText();
     notifyListeners();
   }
 

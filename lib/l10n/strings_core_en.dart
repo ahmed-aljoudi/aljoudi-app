@@ -102,6 +102,7 @@ const Map<String, String> kCoreStringsEn = {
       '• The internet is used only when you ask for it: recitations and radio, tafsirs and translations, hadiths with explanations, library books, and the color-coded mushaf. These come from open Islamic services, and we send them nothing about you.\n'
       '• Location (GPS) is optional: it is used once to calculate prayer times and the qibla and stays on your device. You can pick your city from the list instead.\n'
       '• The compass is used only to show the qibla direction, and nothing is saved.\n'
+      '• If you turn on the riding dua reminder, the app only notices when your phone connects to the car\'s Bluetooth so it can show the dua. The device name stays on your phone and is never sent anywhere.\n'
       '• Your settings, bookmarks, khatma and downloads are saved on your device only.\n'
       '• Reminders, silent-at-prayer and the home screen widget all run on your own device.\n'
       '• If you pick an adhan from a file on your phone, a copy is saved only in your phone\'s alarms folder (Alarms/Aljoodi), and stays there until you delete it in Aljoodi.\n'
