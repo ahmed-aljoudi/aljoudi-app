@@ -119,30 +119,47 @@ class BigTile extends StatelessWidget {
         child: InkWell(
           borderRadius: radius,
           onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: AppDeco.iconBadge(),
-                  child: Icon(icon, color: AppColors.primary, size: 30),
+          child: LayoutBuilder(
+            builder: (context, c) {
+              // بالشبكة الضيقة (٤ بالسطر) نصغّر الأيقونة والخط حتى ما يطفح
+              final small = c.maxWidth < 90;
+              return Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: small ? 6 : 14,
+                  horizontal: small ? 3 : 6,
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
-                  ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: small ? 40 : 52,
+                      height: small ? 40 : 52,
+                      decoration: AppDeco.iconBadge(),
+                      child: Icon(
+                        icon,
+                        color: AppColors.primary,
+                        size: small ? 23 : 30,
+                      ),
+                    ),
+                    SizedBox(height: small ? 4 : 8),
+                    Flexible(
+                      child: Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: small ? 14 : 17,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primary,
+                          height: small ? 1.2 : null,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              );
+            },
           ),
         ),
       ),

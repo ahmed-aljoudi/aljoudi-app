@@ -17,6 +17,7 @@ import 'package:aljoodi/screens/settings_screen.dart';
 import 'package:aljoodi/screens/tasbeeh_screen.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
+import 'package:aljoodi/services/system_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hijri/hijri_calendar.dart';
@@ -37,6 +38,8 @@ import 'package:aljoodi/screens/guide_screen.dart';
 import 'package:aljoodi/screens/quran/tajweed_screen.dart';
 import 'package:aljoodi/services/quran_text_api.dart';
 import 'package:aljoodi/services/tajweed.dart';
+
+import 'package:aljoodi/screens/settings/home_customize_screen.dart';
 
 import 'preview_mocks.dart';
 
@@ -330,5 +333,60 @@ void main() {
     return shot(t, '41_qibla_sun', {
       'colorTheme': 'teal',
     }, const QiblaScreen(active: false, initialTab: 2));
+  });
+
+  // تخصيص الرئيسية
+  testWidgets(
+    '42_home_customize',
+    (t) => shot(t, '42_home_customize', {
+      'colorTheme': 'teal',
+    }, const HomeCustomizeScreen()),
+  );
+  testWidgets(
+    '43_home_4cols',
+    (t) => shot(t, '43_home_4cols', {
+      'colorTheme': 'teal',
+      'homeCols': 4,
+      'homeHidden': <String>['card_prayers', 'card_dua', 'card_continue'],
+      'homeOrder': <String>['fajr', 'adhkar', 'quran', 'car', 'qibla'],
+    }, null),
+  );
+  // دعاء الركوب: بطاقة الاختيار مع أجهزة بلوتوث وهمية
+  testWidgets('44_car_dua', (t) async {
+    SystemService.debugAndroid = true;
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('aljoodi/system'),
+      (call) async => switch (call.method) {
+        'carAllowed' => true,
+        'carPaired' => [
+          {'name': 'My Car', 'address': 'AA:BB', 'car': true},
+          {'name': 'Headphones', 'address': 'CC:DD', 'car': false},
+        ],
+        _ => null,
+      },
+    );
+    addTearDown(() {
+      SystemService.debugAndroid = null;
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('aljoodi/system'),
+        null,
+      );
+    });
+    await shot(
+      t,
+      '44_car_dua',
+      {'colorTheme': 'teal', 'carDuaOn': true, 'carDevices': 'AA:BB'},
+      Scaffold(
+        appBar: AppBar(),
+        body: ListView(children: const [SizedBox(height: 8), CarDuaCard()]),
+      ),
+    );
+  });
+  testWidgets('45_qibla_map_haram', (t) {
+    QiblaScreen.debugNow = DateTime.utc(2026, 12, 16, 9, 30);
+    addTearDown(() => QiblaScreen.debugNow = null);
+    return shot(t, '45_qibla_map_haram', {
+      'colorTheme': 'teal',
+    }, const QiblaScreen(active: false, initialTab: 1));
   });
 }

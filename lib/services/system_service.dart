@@ -6,8 +6,13 @@ class SystemService {
   SystemService._();
   static const _channel = MethodChannel('aljoodi/system');
 
+  /// للمعاينات والاختبارات فقط
+  @visibleForTesting
+  static bool? debugAndroid;
+
   static bool get android =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+      debugAndroid ??
+      (!kIsWeb && defaultTargetPlatform == TargetPlatform.android);
 
   /// نوع الجهاز بأحرف صغيرة (xiaomi, samsung, huawei ...)
   static Future<String> manufacturer() async {

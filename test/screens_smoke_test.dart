@@ -99,6 +99,14 @@ void main() {
               'silentOn': true,
               'silentMode': big ? 'silent' : 'vibrate',
               'colorTheme': palette,
+              // الرئيسية: ٤ مربعات بالسطر مع خط كبير، وبطاقات مخفية حتى تبين الشبكة
+              'homeCols': big ? 4 : 2,
+              if (big)
+                'homeHidden': <String>[
+                  'card_prayers',
+                  'card_continue',
+                  'card_dua',
+                ],
             });
             final prefs = await SharedPreferences.getInstance();
             final s = SettingsService(prefs);
