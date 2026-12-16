@@ -39,7 +39,7 @@ object BackgroundRefresh {
         try {
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
         } catch (e: Exception) {
-            try { am.set(AlarmManager.RTC_WAKEUP, at, pi) } catch (_: Exception) {}
+            try { am.set(AlarmManager.RTC_WAKEUP, at, pi) } catch (ignored: Exception) {}
         }
     }
 
@@ -58,7 +58,7 @@ object BackgroundRefresh {
                     val finish: () -> Unit = {
                         if (!finished) {
                             finished = true
-                            try { engine?.destroy() } catch (_: Exception) {}
+                            try { engine?.destroy() } catch (ignored: Exception) {}
                             running = false
                             done()
                         }
@@ -120,7 +120,7 @@ class RefreshReceiver : BroadcastReceiver() {
         BackgroundRefresh.scheduleNext(context)
         val pending = goAsync()
         BackgroundRefresh.run(context) {
-            try { pending.finish() } catch (_: Exception) {}
+            try { pending.finish() } catch (ignored: Exception) {}
         }
     }
 }
