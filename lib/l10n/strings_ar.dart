@@ -808,4 +808,10 @@ const Map<String, String> kStringsAr = {
   'ayah_marker_frame': 'إطار مزخرف بلون المصحف',
   'ayah_marker_maroon': 'إطار مزخرف عنابي',
   'ayah_marker_classic': 'الأقواس ﴿ ﴾',
+  'lock_times': 'أوقات الصلاة بقفل الشاشة',
+  'lock_times_hint':
+      'إشعار هادئ بدون صوت يبين الصلاة الجاية والخمس أوقات، ويتحدّث وحده',
+  'lock_countdown': 'عدّاد الوقت الباقي',
+  'lock_countdown_hint': 'يعدّ تنازلي لحد الصلاة الجاية، مثل ساعة الفجر',
+  'lock_next': 'الجاية: {prayer} • {time}',
 };

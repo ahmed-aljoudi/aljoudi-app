@@ -913,4 +913,10 @@ const Map<String, String> kStringsTr = {
   'ayah_marker_frame': 'Süslü çerçeve (mushaf rengi)',
   'ayah_marker_maroon': 'Süslü çerçeve (bordo)',
   'ayah_marker_classic': 'Parantez ﴿ ﴾',
+  'lock_times': 'Kilit ekranında namaz vakitleri',
+  'lock_times_hint':
+      'Sıradaki namazı ve beş vakti gösteren sessiz bildirim, kendiliğinden güncellenir',
+  'lock_countdown': 'Geri sayım',
+  'lock_countdown_hint': 'Sıradaki namaza kadar geri sayar',
+  'lock_next': 'Sıradaki: {prayer} • {time}',
 };

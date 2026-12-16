@@ -919,4 +919,10 @@ const Map<String, String> kStringsCkb = {
   'ayah_marker_frame': 'چوارچێوەی نەخشدار (ڕەنگی قورئان)',
   'ayah_marker_maroon': 'چوارچێوەی نەخشدار (سووری تاریک)',
   'ayah_marker_classic': 'کەوانە ﴿ ﴾',
+  'lock_times': 'کاتەکانی نوێژ لە شاشەی داخراو',
+  'lock_times_hint':
+      'ئاگادارییەکی بێدەنگ کە نوێژی داهاتوو و پێنج کاتەکە پیشان دەدات',
+  'lock_countdown': 'ژمێرەری کاتی ماوە',
+  'lock_countdown_hint': 'تا نوێژی داهاتوو بە پێچەوانە دەژمێرێت',
+  'lock_next': 'داهاتوو: {prayer} • {time}',
 };

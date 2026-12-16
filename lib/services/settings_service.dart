@@ -271,6 +271,8 @@ class SettingsService extends ChangeNotifier {
   bool updatePromptOn = true;
   int updateCheckedAt = 0;
   bool kahfOn = false; // تذكير سورة الكهف صباح الجمعة
+  bool lockTimesOn = false; // أوقات الصلاة بقفل الشاشة (إشعار هادئ)
+  bool lockCountdown = true; // عدّاد الوقت الباقي للصلاة الجاية
   bool duaForUsOn =
       true; // تذكير أسبوعي بالدعاء لصاحب التطبيق (الجمعة بعد العصر)
   int kahfMinute = 9 * 60;
@@ -460,6 +462,8 @@ class SettingsService extends ChangeNotifier {
     updateCheckedAt = _prefs.getInt('updateCheckedAt') ?? 0;
     kahfOn = _prefs.getBool('kahfOn') ?? false;
     duaForUsOn = _prefs.getBool('duaForUsOn') ?? true;
+    lockTimesOn = _prefs.getBool('lockTimesOn') ?? false;
+    lockCountdown = _prefs.getBool('lockCountdown') ?? true;
     kahfMinute = _prefs.getInt('kahfMinute') ?? 9 * 60;
     khatmaRemindOn = _prefs.getBool('khatmaRemindOn') ?? false;
     khatmaRemindMinute = _prefs.getInt('khatmaRemindMinute') ?? 20 * 60;
@@ -537,16 +541,22 @@ class SettingsService extends ChangeNotifier {
     bool? kahf,
     int? kahfAt,
     bool? duaForUs,
+    bool? lockTimes,
+    bool? lockCount,
     bool? khatmaRemind,
     int? khatmaRemindAt,
   }) async {
     if (kahf != null) kahfOn = kahf;
     if (duaForUs != null) duaForUsOn = duaForUs;
+    if (lockTimes != null) lockTimesOn = lockTimes;
+    if (lockCount != null) lockCountdown = lockCount;
     if (kahfAt != null) kahfMinute = kahfAt;
     if (khatmaRemind != null) khatmaRemindOn = khatmaRemind;
     if (khatmaRemindAt != null) khatmaRemindMinute = khatmaRemindAt;
     await _prefs.setBool('kahfOn', kahfOn);
     await _prefs.setBool('duaForUsOn', duaForUsOn);
+    await _prefs.setBool('lockTimesOn', lockTimesOn);
+    await _prefs.setBool('lockCountdown', lockCountdown);
     await _prefs.setInt('kahfMinute', kahfMinute);
     await _prefs.setBool('khatmaRemindOn', khatmaRemindOn);
     await _prefs.setInt('khatmaRemindMinute', khatmaRemindMinute);
@@ -985,6 +995,8 @@ class SettingsService extends ChangeNotifier {
     kahfOn,
     kahfMinute,
     duaForUsOn,
+    lockTimesOn,
+    lockCountdown,
     khatmaRemindOn,
     khatmaRemindMinute,
     khatmaStart,

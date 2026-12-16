@@ -358,6 +358,7 @@ class NotificationService {
           (s.dailyHadithOn ? 1 : 0) +
           (s.kahfOn ? 1 : 0) +
           (s.duaForUsOn ? 1 : 0) +
+          (s.lockTimesOn ? 5 : 0) +
           (s.khatmaRemindOn && s.hasKhatma ? 1 : 0) +
           (s.fastReminders.isNotEmpty || s.suhoorOn || s.iftarOn ? 1 : 0) +
           (Fasting.isRamadan(now, s.hijriOffset) ||
@@ -407,6 +408,8 @@ class NotificationService {
           payload: payload,
         );
       }
+
+      if (s.lockTimesOn) await _showLockNow(s);
 
       for (var d = 0; d < days; d++) {
         final day = DateTime(now.year, now.month, now.day + d);
@@ -503,6 +506,38 @@ class NotificationService {
               t('notif_khatma_body', {'from': s.khatmaPage + 1, 'to': target}),
               soft,
               payload: 'khatma',
+            );
+          }
+        }
+
+        // أوقات الصلاة بقفل الشاشة: إشعار هادئ يتبدّل وقت كل صلاة
+        if (s.lockTimesOn) {
+          final five = [
+            for (final p in PrayerName.values)
+              if (p.isPrayer) p,
+          ];
+          for (var i = 0; i < five.length; i++) {
+            final from = times.times[five[i]]!;
+            final last = i == five.length - 1;
+            final nextTimes = last
+                ? PrayerService.forDate(
+                    DateTime(day.year, day.month, day.day + 1),
+                    s,
+                  )
+                : times;
+            final next = last ? PrayerName.fajr : five[i + 1];
+            final (title, body) = _lockText(t, lang, nextTimes, next);
+            await at(
+              from,
+              title,
+              body,
+              _lockDetails(
+                lang,
+                from,
+                nextTimes.times[next]!,
+                countdown: s.lockCountdown,
+              ),
+              payload: 'prayers',
             );
           }
         }
@@ -692,6 +727,90 @@ class NotificationService {
         minuteOfDay ~/ 60,
         minuteOfDay % 60,
       );
+
+  /// عنوان ونص إشعار قفل الشاشة: الصلاة الجاية، وتحتها الخمس أوقات
+  static (String, String) _lockText(
+    String Function(String, [Map<String, Object?>?]) t,
+    String lang,
+    DayTimes day,
+    PrayerName next,
+  ) {
+    final title = t('lock_next', {
+      'prayer': t('prayer_${next.key}'),
+      'time': _clock(day.times[next]!, lang),
+    });
+    final body = [
+      for (final p in PrayerName.values)
+        if (p.isPrayer)
+          '${t('prayer_${p.key}')} ${_clock(day.times[p]!, lang)}',
+    ].join('  ·  ');
+    return (title, body);
+  }
+
+  /// إشعار هادئ (بدون صوت ولا اهتزاز) يبين بقفل الشاشة، وبيه عدّاد
+  /// تنازلي للصلاة الجاية (النظام يعدّه، فما يصرف بطارية).
+  /// يختفي وحده وقت الصلاة الجاية وينطلع بداله الإشعار الجديد.
+  static NotificationDetails _lockDetails(
+    String lang,
+    DateTime from,
+    DateTime next, {
+    required bool countdown,
+  }) => NotificationDetails(
+    android: AndroidNotificationDetails(
+      'aljoodi_lock_times',
+      Strings.get(lang, 'lock_times'),
+      channelDescription: Strings.get(lang, 'lock_times_hint'),
+      importance: Importance.defaultImportance,
+      priority: Priority.low,
+      playSound: false,
+      enableVibration: false,
+      onlyAlertOnce: true,
+      silent: true,
+      ongoing: true,
+      autoCancel: false,
+      visibility: NotificationVisibility.public,
+      category: AndroidNotificationCategory.status,
+      showWhen: countdown,
+      when: countdown ? next.millisecondsSinceEpoch : null,
+      usesChronometer: countdown,
+      chronometerCountDown: countdown,
+      timeoutAfter: next.difference(from).inMilliseconds + 30000,
+      styleInformation: const BigTextStyleInformation(''),
+    ),
+  );
+
+  /// يطلّع إشعار قفل الشاشة هسه (للفترة لحد الصلاة الجاية)
+  static Future<void> _showLockNow(SettingsService s) async {
+    final lang = s.language;
+    String t(String k, [Map<String, Object?>? a]) => Strings.get(lang, k, a);
+    final now = PrayerService.now();
+    for (var d = 0; d < 2; d++) {
+      final day = PrayerService.forDate(
+        DateTime(now.year, now.month, now.day + d),
+        s,
+      );
+      for (final p in PrayerName.values) {
+        if (!p.isPrayer) continue;
+        final tm = day.times[p]!;
+        if (tm.isAfter(now)) {
+          final (title, body) = _lockText(t, lang, day, p);
+          await _plugin.show(
+            id: 998,
+            title: title,
+            body: body,
+            notificationDetails: _lockDetails(
+              lang,
+              now,
+              tm,
+              countdown: s.lockCountdown,
+            ),
+            payload: 'prayers',
+          );
+          return;
+        }
+      }
+    }
+  }
 
   static String _clock(DateTime t, String lang) {
     var h = t.hour % 12;

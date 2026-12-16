@@ -838,4 +838,10 @@ const Map<String, String> kStringsEn = {
   'ayah_marker_frame': 'Ornate frame (mushaf colour)',
   'ayah_marker_maroon': 'Ornate frame (maroon)',
   'ayah_marker_classic': 'Brackets ﴿ ﴾',
+  'lock_times': 'Prayer times on the lock screen',
+  'lock_times_hint':
+      'A quiet, silent notification with the next prayer and all five times, updated by itself',
+  'lock_countdown': 'Countdown',
+  'lock_countdown_hint': 'Counts down to the next prayer',
+  'lock_next': 'Next: {prayer} • {time}',
 };

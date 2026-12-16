@@ -381,6 +381,27 @@ class RemindersScreen extends StatelessWidget {
             ),
           ),
           Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  secondary: const Icon(Icons.screen_lock_portrait_outlined),
+                  title: Text(context.tr('lock_times')),
+                  subtitle: Text(context.tr('lock_times_hint')),
+                  value: s.lockTimesOn,
+                  onChanged: (v) => s.setExtras(lockTimes: v),
+                ),
+                if (s.lockTimesOn)
+                  SwitchListTile(
+                    secondary: const Icon(Icons.timer_outlined),
+                    title: Text(context.tr('lock_countdown')),
+                    subtitle: Text(context.tr('lock_countdown_hint')),
+                    value: s.lockCountdown,
+                    onChanged: (v) => s.setExtras(lockCount: v),
+                  ),
+              ],
+            ),
+          ),
+          Card(
             child: SwitchListTile(
               secondary: const Icon(Icons.volunteer_activism_outlined),
               title: Text(context.tr('dua_us_notif')),
