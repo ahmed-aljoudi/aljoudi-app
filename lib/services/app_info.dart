@@ -38,6 +38,11 @@ class AppInfo {
         yield LicenseEntryWithLineBreaks([name], text);
       }
       yield const LicenseEntryWithLineBreaks(
+        ['الأذان داخل التطبيق - Built-in adhan recordings'],
+        'Calm adhan: "Beautiful adhan" by Adam-synagda, Wikimedia Commons, CC0 1.0.\n'
+        'Fajr adhan, Masjid al-Haram: by forrecordings, Internet Archive, CC0 1.0.',
+      );
+      yield const LicenseEntryWithLineBreaks(
         ['نص القرآن الكريم - Tanzil Quran Text'],
         'Quran text: Tanzil Quran Text (Simple), Tanzil Project - https://tanzil.net\n'
         'License: Creative Commons Attribution 3.0 (CC BY 3.0).\n'

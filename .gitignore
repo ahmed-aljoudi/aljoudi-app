@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# الأذان اللي داخل التطبيق ينزل وقت البناء بـ Codemagic
+android/app/src/main/res/raw/adhan_builtin.*
+android/app/src/main/res/raw/adhan_fajr.*

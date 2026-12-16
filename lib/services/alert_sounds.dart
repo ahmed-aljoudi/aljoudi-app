@@ -103,7 +103,8 @@ class AlertSounds {
       final dir = Directory('${lib.path}/Sounds');
       if (!dir.existsSync()) dir.createSync(recursive: true);
       for (final s in all) {
-        if (s.file == null) continue;
+        // الأذان الطويل ما يصير تنبيه بالآيفون (حده ٣٠ ثانية)
+        if (s.file == null || s.id.startsWith('adhan_')) continue;
         final out = File('${dir.path}/${s.file}.wav');
         if (out.existsSync()) continue;
         final data = await rootBundle.load('assets/sounds/${s.file}.wav');

@@ -174,7 +174,9 @@ class NotificationService {
     );
     final ios = DarwinNotificationDetails(
       presentSound: !sound.noSound,
-      sound: sound.file == null ? null : '${sound.file}.wav',
+      sound: sound.file == null || sound.id.startsWith('adhan_')
+          ? null
+          : '${sound.file}.wav',
       interruptionLevel: loud
           ? InterruptionLevel.timeSensitive
           : InterruptionLevel.active,

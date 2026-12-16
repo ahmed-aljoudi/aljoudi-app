@@ -107,7 +107,26 @@ class MediaConfig {
   /// ونحط الملف بـ android/app/src/main/res/raw/ بنفس الاسم [file].
   static const List<AdhanVoice> adhanVoices = [
     AdhanVoice('default', 'صوت تنبيه الجهاز', 'Device sound', null),
+    // أذانات محفوظة داخل التطبيق: تشتغل من أول تشغيل بدون تنزيل.
+    // الملفات تنزل من مصدرها وقت البناء بـ Codemagic (codemagic.yaml)
+    // وتنحط بـ res/raw. رخصتها CC0 (تأكدنا من صفحة كل واحد).
+    AdhanVoice(
+      'calm',
+      'أذان هادئ (داخل التطبيق)',
+      'Calm adhan (built in)',
+      'adhan_builtin',
+    ),
+    AdhanVoice(
+      'fajr',
+      'أذان الفجر، الحرم المكي (داخل التطبيق)',
+      'Fajr adhan, Makkah (built in)',
+      'adhan_fajr',
+    ),
   ];
+
+  /// الصوت الافتراضي للأذان: فجر بأذان الفجر، والباقي بالأذان الهادئ
+  static String defaultPrayerSound(String prayerKey) =>
+      prayerKey == 'fajr' ? 'adhan_fajr' : 'adhan_calm';
 
   // ---------------- أذانات تنزل بضغطة ----------------
   /// تسجيلات أذان رخصتها تسمح نستخدمها ونوزّعها (تأكدنا من صفحة كل واحد).

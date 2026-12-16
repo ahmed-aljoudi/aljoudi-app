@@ -741,7 +741,8 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ---------- أصوات التنبيه ----------
-  String prayerSound(String prayerKey) => prayerSounds[prayerKey] ?? 'default';
+  String prayerSound(String prayerKey) =>
+      prayerSounds[prayerKey] ?? MediaConfig.defaultPrayerSound(prayerKey);
 
   Future<void> setPrayerSound(String prayerKey, String sound) async {
     prayerSounds[prayerKey] = sound;
@@ -787,12 +788,12 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// يشيل الصوت، وكل تنبيه كان عليه يرجع لصوت الجهاز
+  /// يشيل الصوت، وكل أذان كان عليه يرجع للأذان اللي داخل التطبيق
   Future<void> removeCustomSound(String id) async {
     customSounds.removeWhere((c) => c['id'] == id);
     _syncCustomSounds();
     await _prefs.setString('customSounds', jsonEncode(customSounds));
-    prayerSounds.updateAll((k, v) => v == id ? 'default' : v);
+    prayerSounds.removeWhere((k, v) => v == id);
     await _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
     if (iqamaSound == id) await setIqamaSound('tone_short');
     if (adhkarSound == id) await setAdhkarSound('tone_soft');
