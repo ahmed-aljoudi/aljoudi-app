@@ -19,6 +19,7 @@ import '../services/settings_service.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/scenes.dart';
+import 'settings/reliability_screen.dart';
 import '../utils/arabic.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
@@ -98,6 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
             next: next,
             onTap: () => _push(const PrayerTimesScreen()),
           ),
+          const ReliabilityNudge(),
           _ContinueCards(
             onOpenReader: (page) => _push(QuranReaderScreen(initialPage: page)),
           ),

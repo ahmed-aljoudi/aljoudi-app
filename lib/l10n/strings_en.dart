@@ -488,7 +488,7 @@ const Map<String, String> kStringsEn = {
   'rel_brand_samsung':
       'Samsung: Settings > Device care > Battery > Background usage limits, remove Aljoodi from "Sleeping" and "Deep sleeping" apps. In Aljoodi app info > Battery, choose "Unrestricted".',
   'rel_brand_huawei':
-      'Huawei/Honor: Settings > Battery > App launch > Aljoodi > "Manage manually" and turn on all three options.',
+      'Huawei/Honor: 1) Settings > Apps > App launch > Aljoodi > turn off "Manage automatically" and turn on all three: Auto-launch, Secondary launch, Run in background.\n2) Settings > Battery: avoid Power saving mode at prayer times if you can.\n3) Settings > Apps > Aljoodi > Notifications: allow all alerts, including on the lock screen.\n4) In recent apps, pull Aljoodi down to lock it so it is not closed.',
   'rel_brand_oppo':
       'Oppo/Realme/OnePlus: Aljoodi app info > Battery usage > allow background activity and auto launch.',
   'rel_brand_vivo':
@@ -682,4 +682,20 @@ const Map<String, String> kStringsEn = {
   'ui_style_soft': 'Soft raised',
   'scene_title': 'Prayer card background',
   'scene_none': 'None',
+  'notif_test_later_body':
+      'This is the one-minute test. If it rang with the app closed, the adhan will reach you on time ✅',
+  'rel_test_title': 'Test with the app closed',
+  'rel_test_body':
+      'Tap the button, then close Aljoodi from recent apps and lock the screen. The alert should ring in one minute. If it doesn\'t, do the battery steps above and try again.',
+  'rel_test_later': 'Test alert in one minute',
+  'rel_test_later_done':
+      'Done. Now close the app and lock the screen; it should ring in one minute.',
+  'rel_auto_refresh':
+      'Aljoodi refreshes the adhan schedule by itself every day, after a restart, after an update and when the time changes, even if you don\'t open it for days.',
+  'nudge_title': 'Make sure the adhan always rings',
+  'nudge_body':
+      'Your phone may stop alerts to save battery. One step keeps the adhan and reminders ringing on time with the app closed.',
+  'nudge_fix': 'Set it up',
+  'nudge_later': 'Later',
+  'nudge_never': 'Don\'t remind me',
 };

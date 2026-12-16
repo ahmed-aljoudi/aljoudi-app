@@ -175,15 +175,161 @@ class _ReliabilityScreenState extends State<ReliabilityScreen>
               ),
             ),
           ],
-          Padding(
-            padding: const EdgeInsets.all(14),
-            child: OutlinedButton.icon(
-              onPressed: () => NotificationService.showTest(s),
-              icon: const Icon(Icons.notifications),
-              label: Text(context.tr('st_test_notif')),
+          SectionTitle(context.tr('rel_test_title'), icon: Icons.alarm_on),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    context.tr('rel_test_body'),
+                    style: const TextStyle(fontSize: 16, height: 1.7),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: () async {
+                      final at = await NotificationService.scheduleTest(s);
+                      if (!context.mounted || at == null) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          duration: const Duration(seconds: 8),
+                          content: Text(context.tr('rel_test_later_done')),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.timer),
+                    label: Text(context.tr('rel_test_later')),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () => NotificationService.showTest(s),
+                    icon: const Icon(Icons.notifications),
+                    label: Text(context.tr('st_test_notif')),
+                  ),
+                  if (android) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      context.tr('rel_auto_refresh'),
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.6,
+                        color: AppColors.textSoft,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// بطاقة صغيرة بالرئيسية تطلع بس إذا شي ناقص (إذن، توقيت دقيق، بطارية)
+/// حتى الأذان يرن دائماً والموبايل مسكّر. اختيارية: "لاحقاً" أو "لا تذكّرني".
+class ReliabilityNudge extends StatefulWidget {
+  const ReliabilityNudge({super.key});
+  @override
+  State<ReliabilityNudge> createState() => _ReliabilityNudgeState();
+}
+
+class _ReliabilityNudgeState extends State<ReliabilityNudge>
+    with WidgetsBindingObserver {
+  bool _needed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _check();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _check();
+  }
+
+  Future<void> _check() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    bool needed;
+    try {
+      final st = await NotificationService.status();
+      final battery = await SystemService.batteryUnrestricted();
+      needed = !st.$1 || !st.$2 || battery == false;
+    } catch (_) {
+      return; // ما نگدر نعرف: ما نطلّع البطاقة
+    }
+    if (mounted && needed != _needed) setState(() => _needed = needed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final after = s.reliabilityNudgeAfter;
+    final hidden =
+        after < 0 ||
+        (after > 0 && DateTime.now().millisecondsSinceEpoch < after);
+    if (!_needed || hidden) return const SizedBox.shrink();
+    return Card(
+      margin: const EdgeInsets.fromLTRB(14, 10, 14, 2),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 8, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.notifications_active, color: AppColors.accent),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.tr('nudge_title'),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              context.tr('nudge_body'),
+              style: const TextStyle(fontSize: 15, height: 1.6),
+            ),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 4,
+              children: [
+                TextButton(
+                  onPressed: () => s.hideReliabilityNudge(),
+                  child: Text(context.tr('nudge_never')),
+                ),
+                TextButton(
+                  onPressed: () => s.hideReliabilityNudge(days: 7),
+                  child: Text(context.tr('nudge_later')),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const ReliabilityScreen(),
+                    ),
+                  ),
+                  child: Text(context.tr('nudge_fix')),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

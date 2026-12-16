@@ -140,6 +140,8 @@ class SettingsService extends ChangeNotifier {
   /// العدّ بأزرار الصوت داخل وضع العدّ بدون نظر
   bool tasbeehVolumeKeys = false;
   bool onboardingDone = false;
+  // بطاقة "خلي الأذان يرن دائماً" بالرئيسية: ما تطلع قبل هذا الوقت (0 = تطلع، -1 = أبداً)
+  int reliabilityNudgeAfter = 0;
 
   // ---------- اللغة ----------
   String language = 'ar';
@@ -325,6 +327,7 @@ class SettingsService extends ChangeNotifier {
       ).map((k, v) => MapEntry(k, (v as num).toInt()));
     }
     onboardingDone = _prefs.getBool('onboardingDone') ?? false;
+    reliabilityNudgeAfter = _prefs.getInt('reliabilityNudgeAfter') ?? 0;
 
     language = _prefs.getString('language') ?? 'ar';
     reciterId = _prefs.getInt('reciterId');
@@ -1159,6 +1162,15 @@ class SettingsService extends ChangeNotifier {
         'p': progress.map((k, v) => MapEntry(k.toString(), v)),
       }),
     );
+  }
+
+  /// [days] = بعد كم يوم ترجع البطاقة، أو null = لا تطلع بعد
+  Future<void> hideReliabilityNudge({int? days}) async {
+    reliabilityNudgeAfter = days == null
+        ? -1
+        : DateTime.now().add(Duration(days: days)).millisecondsSinceEpoch;
+    await _prefs.setInt('reliabilityNudgeAfter', reliabilityNudgeAfter);
+    notifyListeners();
   }
 
   Future<void> setOnboardingDone() async {

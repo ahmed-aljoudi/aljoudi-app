@@ -74,6 +74,10 @@ class MainActivity : AudioServiceActivity() {
                             result.success(true)
                         }
                         "pinWidget" -> result.success(PrayerWidget.requestPin(this))
+                        "scheduleRefresh" -> {
+                            BackgroundRefresh.scheduleNext(this)
+                            result.success(true)
+                        }
                         "importAdhan" -> startAdhanImport(call.argument<Boolean>("fade") ?: false, result)
                         "deleteSound" -> {
                             AdhanImporter.delete(this, call.argument<String>("uri") ?: "")
@@ -157,6 +161,8 @@ class MainActivity : AudioServiceActivity() {
             "com.miui.securitycenter" to "com.miui.permcenter.autostart.AutoStartManagementActivity",
             "com.huawei.systemmanager" to "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
             "com.huawei.systemmanager" to "com.huawei.systemmanager.optimize.process.ProtectActivity",
+            "com.hihonor.systemmanager" to "com.hihonor.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
+            "com.hihonor.systemmanager" to "com.hihonor.systemmanager.optimize.process.ProtectActivity",
             "com.coloros.safecenter" to "com.coloros.safecenter.permission.startup.StartupAppListActivity",
             "com.oppo.safe" to "com.oppo.safe.permission.startup.StartupAppListActivity",
             "com.vivo.permissionmanager" to "com.vivo.permissionmanager.activity.BgStartUpManagerActivity",

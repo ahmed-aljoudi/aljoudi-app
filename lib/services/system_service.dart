@@ -68,6 +68,14 @@ class SystemService {
 
   /// يحفظ أوقات الصامت [start, end, start, end ...] بالملّي ثانية،
   /// والموبايل نفسه يبدّل الوضع ويرجّعه حتى لو التطبيق مسكّر.
+  /// منبّه خفيف يعبّي جدول الأذان بالخلفية كل يوم تقريباً (حتى لو ما انفتح التطبيق)
+  static Future<void> scheduleRefresh() async {
+    if (!android) return;
+    try {
+      await _channel.invokeMethod('scheduleRefresh');
+    } catch (_) {}
+  }
+
   static Future<void> setSilentWindows(List<int> flat, String mode) async {
     if (!android) return;
     try {

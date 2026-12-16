@@ -11,6 +11,7 @@ import 'services/notification_service.dart';
 import 'services/player_service.dart';
 import 'services/quran_service.dart';
 import 'services/settings_service.dart';
+import 'services/widget_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,4 +34,26 @@ Future<void> main() async {
   }
 
   runApp(AljoodiApp(settings: settings));
+}
+
+/// يشتغل بالخلفية بدون واجهة (من الموبايل نفسه): كل يوم تقريباً، بعد إعادة التشغيل،
+/// بعد التحديث، ولما يتغيّر الوقت. يعيد جدولة الأذان والتذكيرات ويسكّر.
+@pragma('vm:entry-point')
+Future<void> backgroundReschedule() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    tzdata.initializeTimeZones();
+    await initializeDateFormatting('ar');
+    HijriCalendar.setLocal('ar');
+    final prefs = await SharedPreferences.getInstance();
+    final settings = SettingsService(prefs);
+    await NotificationService.init();
+    await NotificationService.reschedule(settings);
+    await WidgetService.update(settings);
+  } catch (e) {
+    debugPrint('background reschedule: $e');
+  }
+  try {
+    await const MethodChannel('aljoodi/background').invokeMethod('done');
+  } catch (_) {}
 }

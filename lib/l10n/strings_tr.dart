@@ -567,7 +567,7 @@ const Map<String, String> kStringsTr = {
   'rel_brand_samsung':
       'Samsung: Ayarlar > Cihaz bakımı > Pil > Arka plan kullanım sınırları, Aljoodi\'yi "Uyuyan" ve "Derin uyuyan" uygulamalardan çıkarın. Aljoodi uygulama bilgisi > Pil\'de "Kısıtlamasız" seçin.',
   'rel_brand_huawei':
-      'Huawei/Honor: Ayarlar > Pil > Uygulama başlatma > Aljoodi > "Manuel yönet" ve üç seçeneğin hepsini açın.',
+      'Huawei/Honor: 1) Ayarlar > Uygulamalar > Uygulama başlatma > Aljoodi > "Otomatik yönet"i kapatın ve üçünü açın: Otomatik başlatma, İkincil başlatma, Arka planda çalış.\n2) Ayarlar > Pil: mümkünse namaz vakitlerinde güç tasarrufu modunu kullanmayın.\n3) Ayarlar > Uygulamalar > Aljoodi > Bildirimler: kilit ekranı dahil tüm uyarılara izin verin.\n4) Son uygulamalarda Aljoodi\'yi aşağı çekerek kilitleyin, böylece kapanmaz.',
   'rel_brand_oppo':
       'Oppo/Realme/OnePlus: Aljoodi uygulama bilgisi > Pil kullanımı > arka plan etkinliğine ve otomatik başlatmaya izin verin.',
   'rel_brand_vivo':
@@ -759,4 +759,20 @@ const Map<String, String> kStringsTr = {
   'ui_style_soft': 'Yumuşak kabartma',
   'scene_title': 'Namaz kartı arka planı',
   'scene_none': 'Yok',
+  'notif_test_later_body':
+      'Bu bir dakikalık denemedir. Uygulama kapalıyken çaldıysa ezan vaktinde gelecektir ✅',
+  'rel_test_title': 'Uygulama kapalıyken dene',
+  'rel_test_body':
+      'Düğmeye bas, sonra Aljoodi\'yi son uygulamalardan kapat ve ekranı kilitle. Bir dakika sonra çalmalı. Çalmazsa yukarıdaki pil adımlarını yapıp tekrar dene.',
+  'rel_test_later': 'Bir dakika sonra deneme uyarısı',
+  'rel_test_later_done':
+      'Tamam. Şimdi uygulamayı kapat ve ekranı kilitle; bir dakika sonra çalmalı.',
+  'rel_auto_refresh':
+      'Aljoodi, ezan vakitlerini her gün, yeniden başlatmadan sonra, güncellemeden sonra ve saat değişince kendisi yeniler; günlerce açmasan bile.',
+  'nudge_title': 'Ezan her zaman çalsın',
+  'nudge_body':
+      'Telefonun pil tasarrufu için uyarıları durdurabilir. Tek bir adımla ezan ve hatırlatmalar uygulama kapalıyken de vaktinde çalar.',
+  'nudge_fix': 'Ayarla',
+  'nudge_later': 'Sonra',
+  'nudge_never': 'Hatırlatma',
 };

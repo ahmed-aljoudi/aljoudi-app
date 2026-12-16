@@ -650,6 +650,8 @@ class NotificationService {
       }
 
       await _scheduleSilent(s, now, days);
+      // التعبئة الجاية بالخلفية (كل يوم تقريباً)
+      await SystemService.scheduleRefresh();
 
       // آخر يوم مجدول: تذكير صغير يفتح التطبيق حتى نجهّز الأيام الجاية
       final last = DateTime(now.year, now.month, now.day + days - 1);
@@ -722,6 +724,31 @@ class NotificationService {
   }
 
   /// تنبيه تجريبي فوري بالصوت المختار حتى المستخدم يسمعه
+  /// تجربة حقيقية: تنبيه بعد دقيقة بنفس طريقة الأذان، حتى المستخدم يسكّر التطبيق
+  /// ويقفل الشاشة ويتأكد إنه يرن. يرجّع وقت التنبيه.
+  static Future<DateTime?> scheduleTest(
+    SettingsService s, {
+    String? soundId,
+    int seconds = 60,
+  }) async {
+    if (!_supported) return null;
+    await init();
+    final sound = AlertSounds.byId(soundId ?? s.prayerSound('fajr'));
+    final mode = await _mode();
+    final at = tz.TZDateTime.now(tz.UTC).add(Duration(seconds: seconds));
+    await _plugin.zonedSchedule(
+      id: 998,
+      title: Strings.get(s.language, 'notif_test_title'),
+      body: Strings.get(s.language, 'notif_test_later_body'),
+      scheduledDate: at,
+      notificationDetails: details(sound, lang: s.language, loud: s.loudAlerts),
+      androidScheduleMode: mode == AndroidScheduleMode.exactAllowWhileIdle
+          ? AndroidScheduleMode.alarmClock
+          : mode,
+    );
+    return at.toLocal();
+  }
+
   static Future<void> showTest(SettingsService s, {String? soundId}) async {
     if (!_supported) return;
     await init();
