@@ -16,6 +16,7 @@ import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/arabic.dart';
+import '../../widgets/ayah_marker.dart';
 import '../../widgets/common.dart';
 import '../../widgets/quran_font_picker.dart';
 import '../audio/listen_screen.dart';
@@ -296,7 +297,10 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           onPageChanged: _onPageChanged,
           itemBuilder: (context, index) => _MushafPage(
             page: index + 1,
-            fontSize: s.quranFontSize,
+            // الطباعة الكبيرة: خط أكبر وكلمات أقل بكل سطر
+            fontSize: s.quranLargePrint
+                ? (s.quranFontSize * 1.45).clamp(36, 70).toDouble()
+                : s.quranFontSize,
             palette: pal,
             tajweed: s.tajweedColors,
           ),
@@ -389,6 +393,37 @@ class _ViewSettingsSheet extends StatelessWidget {
                   icon: const Icon(Icons.text_increase),
                   onPressed: () => s.setQuranFontSize(s.quranFontSize + 2),
                 ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.tr('large_print')),
+              subtitle: Text(context.tr('large_print_hint')),
+              secondary: const Icon(Icons.format_size),
+              value: s.quranLargePrint,
+              onChanged: s.setQuranLargePrint,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              context.tr('ayah_marker'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (v, k) in const [
+                  ('frame', 'ayah_marker_frame'),
+                  ('maroon', 'ayah_marker_maroon'),
+                  ('classic', 'ayah_marker_classic'),
+                ])
+                  ChoiceChip(
+                    label: Text(context.tr(k)),
+                    selected: s.ayahMarker == v,
+                    onSelected: (_) => s.setAyahMarker(v),
+                  ),
               ],
             ),
             const SizedBox(height: 12),
@@ -670,15 +705,46 @@ class _MushafPageState extends State<_MushafPage> {
             ),
           );
         }
-        spans.add(
-          TextSpan(
-            text: ' ﴿${Arabic.digits(a)}﴾ ',
-            style: TextStyle(color: pal.frame, fontWeight: FontWeight.w700),
-            recognizer: r,
-          ),
-        );
-        // علامة التوقف: شارة صغيرة بعد رقم الآية
-        if (s.isStopMark(seg.surah, a)) {
+        final stopHere = s.isStopMark(seg.surah, a);
+        if (s.ayahMarker == 'classic') {
+          spans.add(
+            TextSpan(
+              text: ' ﴿${Arabic.digits(a)}﴾ ',
+              style: TextStyle(color: pal.frame, fontWeight: FontWeight.w700),
+              recognizer: r,
+            ),
+          );
+        } else {
+          // إطار دائري مزخرف، وعلامة التوقف تطلع بنفس الإطار مع كتاب مفتوح
+          final markerColor = s.ayahMarker == 'maroon'
+              ? (dark ? const Color(0xFFE08A8A) : const Color(0xFF8E2A2A))
+              : pal.frame;
+          spans.add(
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: GestureDetector(
+                onTap: () => _verseActions(seg.surah, a),
+                child: Semantics(
+                  label: stopHere ? context.tr('stop_mark') : Arabic.digits(a),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: widget.fontSize * 0.12,
+                    ),
+                    child: AyahMarker(
+                      number: a,
+                      size: widget.fontSize * 1.25,
+                      color: markerColor,
+                      pageColor: pal.page,
+                      stop: stopHere,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+        // علامة التوقف بالشكل الكلاسيكي: شارة صغيرة بعد رقم الآية
+        if (stopHere && s.ayahMarker == 'classic') {
           spans.add(
             WidgetSpan(
               alignment: PlaceholderAlignment.middle,
@@ -705,11 +771,11 @@ class _MushafPageState extends State<_MushafPage> {
       children.add(
         Text.rich(
           TextSpan(children: spans),
-          textAlign: TextAlign.justify,
+          textAlign: s.quranLargePrint ? TextAlign.center : TextAlign.justify,
           style: TextStyle(
             fontFamily: AppTheme.quranFont,
             fontSize: widget.fontSize,
-            height: 2.1,
+            height: s.quranLargePrint ? 2.3 : 2.1,
             color: pal.text,
           ),
         ),

@@ -913,4 +913,10 @@ const Map<String, String> kStringsCkb = {
   'qfont_scheherazade': 'شەهرەزاد',
   'qfont_naskh': 'نەسخی ڕوون',
   'qfont_lateef': 'لەتیف',
+  'large_print': 'چاپی گەورە',
+  'large_print_hint': 'نووسینی گەورەتر و وشەی کەمتر لە هەر دێڕێکدا',
+  'ayah_marker': 'شێوەی ژمارەی ئایەت',
+  'ayah_marker_frame': 'چوارچێوەی نەخشدار (ڕەنگی قورئان)',
+  'ayah_marker_maroon': 'چوارچێوەی نەخشدار (سووری تاریک)',
+  'ayah_marker_classic': 'کەوانە ﴿ ﴾',
 };

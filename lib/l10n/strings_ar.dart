@@ -802,4 +802,10 @@ const Map<String, String> kStringsAr = {
   'qfont_scheherazade': 'شهرزاد',
   'qfont_naskh': 'نسخ واضح',
   'qfont_lateef': 'لطيف',
+  'large_print': 'طباعة كبيرة',
+  'large_print_hint': 'خط أكبر وكلمات أقل بكل سطر، مريح للعين',
+  'ayah_marker': 'شكل رقم الآية',
+  'ayah_marker_frame': 'إطار مزخرف بلون المصحف',
+  'ayah_marker_maroon': 'إطار مزخرف عنابي',
+  'ayah_marker_classic': 'الأقواس ﴿ ﴾',
 };

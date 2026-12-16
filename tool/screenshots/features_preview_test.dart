@@ -208,6 +208,20 @@ void main() {
       {'colorTheme': 'teal', 'quranFontId': 'scheherazade'},
       const QuranReaderScreen(initialPage: 293),
     ),
+    '26_ayah_frame_stop': (
+      {'colorTheme': 'teal', 'stopSurah': 17, 'stopAyah': 106},
+      const QuranReaderScreen(initialPage: 293),
+    ),
+    '27_ayah_maroon_large': (
+      {
+        'colorTheme': 'teal',
+        'ayahMarker': 'maroon',
+        'quranLargePrint': true,
+        'stopSurah': 17,
+        'stopAyah': 106,
+      },
+      const QuranReaderScreen(initialPage: 293),
+    ),
     '25_mushaf_naskh': (
       {'colorTheme': 'teal', 'quranFontId': 'naskh'},
       const QuranReaderScreen(initialPage: 293),

@@ -832,4 +832,10 @@ const Map<String, String> kStringsEn = {
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'Clear Naskh',
   'qfont_lateef': 'Lateef',
+  'large_print': 'Large print',
+  'large_print_hint': 'Bigger text and fewer words per line, easy on the eyes',
+  'ayah_marker': 'Verse number style',
+  'ayah_marker_frame': 'Ornate frame (mushaf colour)',
+  'ayah_marker_maroon': 'Ornate frame (maroon)',
+  'ayah_marker_classic': 'Brackets ﴿ ﴾',
 };

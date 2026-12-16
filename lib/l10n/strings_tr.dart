@@ -907,4 +907,10 @@ const Map<String, String> kStringsTr = {
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'Sade Nesih',
   'qfont_lateef': 'Lateef',
+  'large_print': 'Büyük yazı',
+  'large_print_hint': 'Daha büyük yazı, satır başına daha az kelime',
+  'ayah_marker': 'Ayet numarası şekli',
+  'ayah_marker_frame': 'Süslü çerçeve (mushaf rengi)',
+  'ayah_marker_maroon': 'Süslü çerçeve (bordo)',
+  'ayah_marker_classic': 'Parantez ﴿ ﴾',
 };

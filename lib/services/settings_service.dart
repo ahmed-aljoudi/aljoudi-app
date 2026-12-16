@@ -189,6 +189,8 @@ class SettingsService extends ChangeNotifier {
   /// خلفية بطاقة الصلاة بالرئيسية (مشهد جامع مرسوم)، none بدون
   String homeScene = 'none';
   bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
+  String ayahMarker = 'frame'; // شكل رقم الآية: frame / maroon / classic
+  bool quranLargePrint = false; // خط كبير وكلمات أقل بالسطر
   bool keepScreenOn = true;
   bool showTranslation = false;
   String translationId = 'en.sahih';
@@ -371,6 +373,8 @@ class SettingsService extends ChangeNotifier {
     uiStyle = _prefs.getString('uiStyle') ?? 'flat';
     homeScene = _prefs.getString('homeScene') ?? 'none';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
+    ayahMarker = _prefs.getString('ayahMarker') ?? 'frame';
+    quranLargePrint = _prefs.getBool('quranLargePrint') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
     translationId =
@@ -1064,6 +1068,18 @@ class SettingsService extends ChangeNotifier {
   Future<void> setTextScale(double v) async {
     textScale = v;
     await _prefs.setDouble('textScale', v);
+    notifyListeners();
+  }
+
+  Future<void> setAyahMarker(String v) async {
+    ayahMarker = v;
+    await _prefs.setString('ayahMarker', v);
+    notifyListeners();
+  }
+
+  Future<void> setQuranLargePrint(bool v) async {
+    quranLargePrint = v;
+    await _prefs.setBool('quranLargePrint', v);
     notifyListeners();
   }
 
