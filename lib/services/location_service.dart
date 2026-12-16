@@ -43,12 +43,20 @@ class LocationService {
           perm == LocationPermission.deniedForever) {
         return const LocateResult.fail(LocateError.denied);
       }
-      final pos = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 30),
-        ),
-      );
+      Position? pos;
+      try {
+        pos = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.medium,
+            timeLimit: Duration(seconds: 25),
+          ),
+        );
+      } catch (e) {
+        // داخل بناية أو الإشارة ضعيفة: نستخدم آخر موقع يعرفه الموبايل
+        debugPrint('locate fresh: $e');
+        pos = await Geolocator.getLastKnownPosition();
+      }
+      if (pos == null) return const LocateResult.fail(LocateError.failed);
       String zone = kTimeZone;
       try {
         zone = (await FlutterTimezone.getLocalTimezone()).identifier;

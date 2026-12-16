@@ -14,6 +14,7 @@ class AdhkarMenuScreen extends StatelessWidget {
     'evening': Icons.nights_stay_rounded,
     'after_prayer': Icons.mosque_rounded,
     'sleep': Icons.bedtime_rounded,
+    'travel': Icons.directions_car_rounded,
   };
 
   @override
