@@ -6,6 +6,11 @@
 import 'dart:io';
 
 import 'package:aljoodi/app.dart';
+import 'package:aljoodi/models/city.dart';
+import 'package:aljoodi/screens/qibla_screen.dart';
+import 'package:aljoodi/services/compass_math.dart';
+import 'package:aljoodi/services/prayer_service.dart';
+import 'package:flutter_compass/flutter_compass.dart';
 import 'package:aljoodi/data/adhkar_data.dart';
 import 'package:aljoodi/screens/adhkar/adhkar_list_screen.dart';
 import 'package:aljoodi/screens/settings_screen.dart';
@@ -288,5 +293,42 @@ void main() {
   };
   cases.forEach((name, c) {
     testWidgets(name, (t) => shot(t, name, c.$1, c.$2));
+  });
+
+  // القبلة: البوصلة باتجاه القبلة، والشكل الليلي، والخريطة، والشمس
+  Future<void> qiblaShot(
+    WidgetTester t,
+    String name,
+    Map<String, Object> prefs,
+  ) async {
+    const baghdad = City('بغداد', 33.3152, 44.3661, 'Baghdad');
+    final q = PrayerService.qiblaFor(baghdad);
+    final d = CompassMath.declination(baghdad.lat, baghdad.lng);
+    QiblaScreen.debugEvents = Stream.periodic(
+      const Duration(milliseconds: 50),
+      (_) => CompassEvent.fromList([q - d, 0, 10]),
+    ).take(40);
+    addTearDown(() => QiblaScreen.debugEvents = null);
+    await shot(t, name, {'colorTheme': 'teal', ...prefs}, const QiblaScreen());
+  }
+
+  testWidgets('38_qibla_compass', (t) => qiblaShot(t, '38_qibla_compass', {}));
+  testWidgets(
+    '39_qibla_night',
+    (t) => qiblaShot(t, '39_qibla_night', {'qiblaStyle': 2}),
+  );
+  testWidgets('40_qibla_map', (t) {
+    QiblaScreen.debugNow = DateTime.utc(2026, 12, 16, 9, 30);
+    addTearDown(() => QiblaScreen.debugNow = null);
+    return shot(t, '40_qibla_map', {
+      'colorTheme': 'teal',
+    }, const QiblaScreen(active: false, initialTab: 1));
+  });
+  testWidgets('41_qibla_sun', (t) {
+    QiblaScreen.debugNow = DateTime.utc(2026, 12, 16, 9, 30);
+    addTearDown(() => QiblaScreen.debugNow = null);
+    return shot(t, '41_qibla_sun', {
+      'colorTheme': 'teal',
+    }, const QiblaScreen(active: false, initialTab: 2));
   });
 }

@@ -117,6 +117,110 @@ class CompassMath {
   }
 }
 
+/// الكعبة المشرفة (إحداثيات الكعبة نفسها).
+const double kKaabaLat = 21.4225;
+const double kKaabaLng = 39.8262;
+
+/// حسابات إضافية لصفحة القبلة: المسافة، والقمر، ونقاط خط أقصر مسار.
+class QiblaGeo {
+  QiblaGeo._();
+
+  static double _rad(double d) => d * math.pi / 180;
+  static double _deg(double r) => r * 180 / math.pi;
+
+  /// المسافة على سطح الأرض بالكيلومتر (أقصر مسار).
+  static double distanceKm(double lat1, double lng1, double lat2, double lng2) {
+    const r = 6371.0;
+    final dLat = _rad(lat2 - lat1);
+    final dLng = _rad(lng2 - lng1);
+    final a =
+        math.pow(math.sin(dLat / 2), 2) +
+        math.cos(_rad(lat1)) *
+            math.cos(_rad(lat2)) *
+            math.pow(math.sin(dLng / 2), 2);
+    return 2 * r * math.asin(math.sqrt(a.clamp(0.0, 1.0)));
+  }
+
+  static double kaabaKm(double lat, double lng) =>
+      distanceKm(lat, lng, kKaabaLat, kKaabaLng);
+
+  /// نقاط على خط أقصر مسار بين نقطتين (للرسم على الخريطة).
+  static List<({double lat, double lng})> path(
+    double lat1,
+    double lng1,
+    double lat2,
+    double lng2, {
+    int steps = 48,
+  }) {
+    List<double> vec(double la, double ln) => [
+      math.cos(_rad(la)) * math.cos(_rad(ln)),
+      math.cos(_rad(la)) * math.sin(_rad(ln)),
+      math.sin(_rad(la)),
+    ];
+    final a = vec(lat1, lng1);
+    final b = vec(lat2, lng2);
+    final dot = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]).clamp(-1.0, 1.0);
+    final w = math.acos(dot);
+    final out = <({double lat, double lng})>[];
+    for (var i = 0; i <= steps; i++) {
+      final t = i / steps;
+      final double k1, k2;
+      if (w < 1e-9) {
+        k1 = 1 - t;
+        k2 = t;
+      } else {
+        k1 = math.sin((1 - t) * w) / math.sin(w);
+        k2 = math.sin(t * w) / math.sin(w);
+      }
+      final x = k1 * a[0] + k2 * b[0];
+      final y = k1 * a[1] + k2 * b[1];
+      final z = k1 * a[2] + k2 * b[2];
+      out.add((
+        lat: _deg(math.atan2(z, math.sqrt(x * x + y * y))),
+        lng: _deg(math.atan2(y, x)),
+      ));
+    }
+    return out;
+  }
+
+  /// مكان القمر (الاتجاه من الشمال الحقيقي والارتفاع) بالدرجات.
+  /// معادلات مبسطة من التقويم الفلكي، دقتها حوالي درجة إلى درجتين.
+  static ({double azimuth, double altitude}) moon(
+    DateTime when,
+    double lat,
+    double lng,
+  ) {
+    final t = when.toUtc();
+    final jd = t.millisecondsSinceEpoch / 86400000.0 + 2440587.5;
+    final d = jd - 2451545.0;
+    final l = 218.316 + 13.176396 * d;
+    final m = 134.963 + 13.064993 * d;
+    final f = 93.272 + 13.229350 * d;
+    final lon = _rad(l + 6.289 * math.sin(_rad(m)));
+    final bet = _rad(5.128 * math.sin(_rad(f)));
+    final e = _rad(23.439 - 0.0000004 * d);
+    final ra = math.atan2(
+      math.sin(lon) * math.cos(e) - math.tan(bet) * math.sin(e),
+      math.cos(lon),
+    );
+    final dec = math.asin(
+      math.sin(bet) * math.cos(e) + math.cos(bet) * math.sin(e) * math.sin(lon),
+    );
+    final gmst = CompassMath.norm360(280.46061837 + 360.98564736629 * d);
+    final h = _rad(gmst + lng) - ra;
+    final phi = _rad(lat);
+    final alt = math.asin(
+      math.sin(phi) * math.sin(dec) +
+          math.cos(phi) * math.cos(dec) * math.cos(h),
+    );
+    final az = math.atan2(
+      math.sin(h),
+      math.cos(h) * math.sin(phi) - math.tan(dec) * math.cos(phi),
+    );
+    return (azimuth: CompassMath.norm360(_deg(az) + 180), altitude: _deg(alt));
+  }
+}
+
 /// تنعيم اتجاه البوصلة حتى ما يرجف السهم (يتعامل صح مع اللفة ٣٥٩←٠).
 class HeadingSmoother {
   HeadingSmoother({this.alpha = 0.25});

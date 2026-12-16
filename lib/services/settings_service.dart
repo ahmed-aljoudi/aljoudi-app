@@ -294,6 +294,15 @@ class SettingsService extends ChangeNotifier {
   /// تصحيح يدوي اختياري للبوصلة بالدرجات (صفر = بدون تصحيح).
   double qiblaOffset = 0;
 
+  /// اهتزاز خفيف لما يصير الموبايل باتجاه القبلة (اختياري)
+  bool qiblaVibrate = true;
+
+  /// شكل البوصلة: 0 كلاسيكي، 1 أخضر هادئ، 2 ليلي
+  int qiblaStyle = 0;
+
+  /// وحدة المسافة إلى الكعبة: km أو mi أو both
+  String qiblaUnit = 'both';
+
   /// شرحنا للمستخدم ليش نحتاج الموقع قبل طلب الإذن
   bool locationExplained = false;
 
@@ -484,6 +493,9 @@ class SettingsService extends ChangeNotifier {
     khatmaRemindMinute = _prefs.getInt('khatmaRemindMinute') ?? 20 * 60;
     hijriOffset = _prefs.getInt('hijriOffset') ?? 0;
     qiblaOffset = _prefs.getDouble('qiblaOffset') ?? 0;
+    qiblaVibrate = _prefs.getBool('qiblaVibrate') ?? true;
+    qiblaStyle = _prefs.getInt('qiblaStyle') ?? 0;
+    qiblaUnit = _prefs.getString('qiblaUnit') ?? 'both';
     locationExplained = _prefs.getBool('locationExplained') ?? false;
     final fr = _prefs.getStringList('fastReminders');
     if (fr != null) fastReminders = fr.toSet();
@@ -500,6 +512,24 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ---------- الصيام ورمضان ----------
+  Future<void> setQiblaVibrate(bool v) async {
+    qiblaVibrate = v;
+    await _prefs.setBool('qiblaVibrate', v);
+    notifyListeners();
+  }
+
+  Future<void> setQiblaStyle(int v) async {
+    qiblaStyle = v;
+    await _prefs.setInt('qiblaStyle', v);
+    notifyListeners();
+  }
+
+  Future<void> setQiblaUnit(String v) async {
+    qiblaUnit = v;
+    await _prefs.setString('qiblaUnit', v);
+    notifyListeners();
+  }
+
   Future<void> setQiblaOffset(double v) async {
     var d = v % 360;
     if (d > 180) d -= 360;

@@ -869,4 +869,57 @@ const Map<String, String> kStringsEn = {
   'adhkar_quick_last': 'Last read',
   'adhkar_quick_morning': 'Morning adhkar',
   'adhkar_read': 'Read',
+  'qibla_tab_compass': 'Compass',
+  'qibla_tab_map': 'Map',
+  'qibla_tab_sky': 'Sun & Moon',
+  'qibla_from_true_north': 'Qibla from true north',
+  'qibla_next_prayer': 'Next prayer',
+  'qibla_after': 'in {t}',
+  'qibla_distance': 'Distance to the Kaaba',
+  'qibla_km': '{n} km',
+  'qibla_mi': '{n} mi',
+  'qibla_straight': 'in a straight line',
+  'qibla_method':
+      'Method: shortest path on the globe (great circle), from true north. Magnetic declination here is {dec}° and is corrected automatically.',
+  'qibla_share': 'Share my city\'s qibla',
+  'qibla_share_text':
+      'Qibla from {city}: {deg}° from true north. Distance to the Kaaba: {km} km.',
+  'qibla_options': 'Compass options',
+  'qibla_style': 'Compass style',
+  'qibla_style_classic': 'Classic',
+  'qibla_style_green': 'Calm green',
+  'qibla_style_night': 'Night',
+  'qibla_unit': 'Distance unit',
+  'qibla_unit_km': 'Kilometres',
+  'qibla_unit_mi': 'Miles',
+  'qibla_unit_both': 'Both',
+  'qibla_vibrate': 'Gentle vibration when you face the qibla',
+  'qibla_map_you': 'Your city',
+  'qibla_map_makkah': 'Makkah',
+  'qibla_map_note':
+      'The gold line is the shortest path from your city to Makkah on the globe, which is the qibla direction. Small dots are cities for reference; north is up.',
+  'qibla_sky_sun': 'Sun',
+  'qibla_sky_moon': 'Moon',
+  'qibla_sky_none':
+      'The sun and moon are below the horizon now. Use the compass or the map.',
+  'qibla_sky_hint_sun':
+      'Point the sun mark at the sun in the sky; the gold arrow then points to the qibla. No compass needed. Don\'t look straight at the sun.',
+  'qibla_sky_hint_moon':
+      'Point the moon mark at the moon in the sky; the gold arrow then points to the qibla. No compass needed.',
+  'qibla_sky_right_sun': 'The qibla is {deg}° to the right of the sun',
+  'qibla_sky_left_sun': 'The qibla is {deg}° to the left of the sun',
+  'qibla_sky_same_sun': 'The qibla is almost toward the sun',
+  'qibla_sky_right_moon': 'The qibla is {deg}° to the right of the moon',
+  'qibla_sky_left_moon': 'The qibla is {deg}° to the left of the moon',
+  'qibla_sky_same_moon': 'The qibla is almost toward the moon',
+  'qibla_sky_at_sun':
+      'The sun is now at {deg}° from north, {alt}° above the horizon.',
+  'qibla_sky_at_moon':
+      'The moon is now at {deg}° from north, {alt}° above the horizon.',
+  'qibla_sky_low_sun':
+      'The sun is low near the horizon, so this is approximate.',
+  'qibla_sky_low_moon':
+      'The moon is low near the horizon, so this is approximate.',
+  'qibla_sky_moves':
+      'This updates every 30 seconds because the sun and moon move.',
 };

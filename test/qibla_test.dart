@@ -9,6 +9,7 @@ import 'package:aljoodi/services/prayer_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:flutter_compass/flutter_compass.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,6 +27,8 @@ double greatCircle(double lat, double lng) {
 }
 
 void main() {
+  setUpAll(tzdata.initializeTimeZones);
+
   group('qibla bearing', () {
     test('Baghdad is about 200° from true north', () {
       final q = PrayerService.qiblaFor(baghdad);
@@ -191,7 +194,11 @@ void main() {
       await feed(t, 230); // الحساس غلطان ~٣٥ درجة
       expect(find.text(Strings.get('ar', 'qibla_aligned')), findsNothing);
 
+      await t.ensureVisible(find.text(Strings.get('ar', 'qibla_manual_title')));
+      await t.pumpAndSettle();
       await t.tap(find.text(Strings.get('ar', 'qibla_manual_title')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.text(Strings.get('ar', 'qibla_mosque_btn')));
       await t.pumpAndSettle();
       await t.tap(find.text(Strings.get('ar', 'qibla_mosque_btn')));
       await t.pumpAndSettle();
@@ -202,6 +209,8 @@ void main() {
       expect(find.text(Strings.get('ar', 'qibla_aligned')), findsOneWidget);
 
       // المسح يحتاج تأكيد
+      await t.ensureVisible(find.text(Strings.get('ar', 'qibla_offset_clear')));
+      await t.pumpAndSettle();
       await t.tap(find.text(Strings.get('ar', 'qibla_offset_clear')));
       await t.pumpAndSettle();
       expect(s.qiblaOffset, isNot(0));
