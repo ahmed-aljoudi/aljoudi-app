@@ -925,4 +925,8 @@ const Map<String, String> kStringsCkb = {
   'lock_countdown': 'ژمێرەری کاتی ماوە',
   'lock_countdown_hint': 'تا نوێژی داهاتوو بە پێچەوانە دەژمێرێت',
   'lock_next': 'داهاتوو: {prayer} • {time}',
+  'ayah_marker_bronze': 'چوارچێوەی هێلکەیی بڕۆنزی',
+  'tajweed_calm': 'ڕەنگی هێمن',
+  'tajweed_vivid': 'ڕەنگی گەش',
+  'mushaf_color_ivory': 'عاجی هێمن',
 };

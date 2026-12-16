@@ -814,4 +814,8 @@ const Map<String, String> kStringsAr = {
   'lock_countdown': 'عدّاد الوقت الباقي',
   'lock_countdown_hint': 'يعدّ تنازلي لحد الصلاة الجاية، مثل ساعة الفجر',
   'lock_next': 'الجاية: {prayer} • {time}',
+  'ayah_marker_bronze': 'إطار بيضوي برونزي',
+  'tajweed_calm': 'ألوان هادئة',
+  'tajweed_vivid': 'ألوان زاهية',
+  'mushaf_color_ivory': 'عاجي هادئ',
 };

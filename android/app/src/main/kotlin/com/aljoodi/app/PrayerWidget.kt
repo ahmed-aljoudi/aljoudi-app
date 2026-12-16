@@ -46,6 +46,7 @@ class PrayerWidget : AppWidgetProvider() {
         fun save(ctx: Context, json: String) {
             ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("data", json).apply()
             refreshAll(ctx)
+            PrayerClockWidget.refreshAll(ctx)
         }
 
         fun refreshAll(ctx: Context) {
@@ -65,7 +66,7 @@ class PrayerWidget : AppWidgetProvider() {
             return mgr.requestPinAppWidget(ComponentName(ctx, PrayerWidget::class.java), null, null)
         }
 
-        private fun data(ctx: Context): JSONObject? = try {
+        fun data(ctx: Context): JSONObject? = try {
             ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("data", null)?.let { JSONObject(it) }
         } catch (e: Exception) {
             null

@@ -3,4 +3,6 @@
     <string name="widget_label">Prayer times - Aljoodi</string>
     <string name="widget_desc">Prayer times, Hijri date and the next prayer</string>
     <string name="widget_open_app">Open Aljoodi once to show the times</string>
+    <string name="clock_widget_label">Prayer clock - Aljoodi</string>
+    <string name="clock_widget_desc">A clock with the five prayers and the time left to the next one</string>
 </resources>

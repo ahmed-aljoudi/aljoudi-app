@@ -3,4 +3,6 @@
     <string name="widget_label">أوقات الصلاة - الجودي</string>
     <string name="widget_desc">أوقات الصلاة والتاريخ الهجري والصلاة الجاية</string>
     <string name="widget_open_app">افتح الجودي مرة وحدة حتى تطلع الأوقات</string>
+    <string name="clock_widget_label">ساعة الصلاة - الجودي</string>
+    <string name="clock_widget_desc">ساعة فيها الخمس صلوات والوقت الباقي للصلاة الجاية</string>
 </resources>

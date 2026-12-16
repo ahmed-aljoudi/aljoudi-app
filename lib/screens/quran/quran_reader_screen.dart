@@ -417,6 +417,7 @@ class _ViewSettingsSheet extends StatelessWidget {
                 for (final (v, k) in const [
                   ('frame', 'ayah_marker_frame'),
                   ('maroon', 'ayah_marker_maroon'),
+                  ('bronze', 'ayah_marker_bronze'),
                   ('classic', 'ayah_marker_classic'),
                 ])
                   ChoiceChip(
@@ -446,6 +447,21 @@ class _ViewSettingsSheet extends StatelessWidget {
               value: s.tajweedColors,
               onChanged: s.setTajweedColors,
             ),
+            if (s.tajweedColors)
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final (v, k) in const [
+                    (true, 'tajweed_calm'),
+                    (false, 'tajweed_vivid'),
+                  ])
+                    ChoiceChip(
+                      label: Text(context.tr(k)),
+                      selected: s.tajweedCalm == v,
+                      onSelected: (_) => s.setTajweedCalm(v),
+                    ),
+                ],
+              ),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
@@ -716,9 +732,13 @@ class _MushafPageState extends State<_MushafPage> {
           );
         } else {
           // إطار دائري مزخرف، وعلامة التوقف تطلع بنفس الإطار مع كتاب مفتوح
-          final markerColor = s.ayahMarker == 'maroon'
-              ? (dark ? const Color(0xFFE08A8A) : const Color(0xFF8E2A2A))
-              : pal.frame;
+          final markerColor = switch (s.ayahMarker) {
+            'maroon' =>
+              dark ? const Color(0xFFE08A8A) : const Color(0xFF8E2A2A),
+            'bronze' =>
+              dark ? const Color(0xFFD4A877) : const Color(0xFF9A6A3A),
+            _ => pal.frame,
+          };
           spans.add(
             WidgetSpan(
               alignment: PlaceholderAlignment.middle,
@@ -736,6 +756,7 @@ class _MushafPageState extends State<_MushafPage> {
                       color: markerColor,
                       pageColor: pal.page,
                       stop: stopHere,
+                      oval: s.ayahMarker == 'bronze',
                     ),
                   ),
                 ),

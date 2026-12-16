@@ -919,4 +919,8 @@ const Map<String, String> kStringsTr = {
   'lock_countdown': 'Geri sayım',
   'lock_countdown_hint': 'Sıradaki namaza kadar geri sayar',
   'lock_next': 'Sıradaki: {prayer} • {time}',
+  'ayah_marker_bronze': 'Oval çerçeve (bronz)',
+  'tajweed_calm': 'Sakin renkler',
+  'tajweed_vivid': 'Canlı renkler',
+  'mushaf_color_ivory': 'Yumuşak fildişi',
 };

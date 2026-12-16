@@ -30,6 +30,8 @@ import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/goals/goals_screen.dart';
 import 'package:aljoodi/screens/guide_screen.dart';
 
+import 'preview_mocks.dart';
+
 Future<void> _loadFont(String family, List<String> files) async {
   final loader = FontLoader(family);
   for (final f in files) {
@@ -222,6 +224,28 @@ void main() {
       },
       const QuranReaderScreen(initialPage: 293),
     ),
+    '28_ayah_bronze_ivory': (
+      {
+        'colorTheme': 'teal',
+        'ayahMarker': 'bronze',
+        'mushafColor': 4,
+        'stopSurah': 17,
+        'stopAyah': 106,
+      },
+      const QuranReaderScreen(initialPage: 293),
+    ),
+    '29_ayah_bronze_large': (
+      {
+        'colorTheme': 'teal',
+        'ayahMarker': 'bronze',
+        'mushafColor': 4,
+        'quranLargePrint': true,
+      },
+      const QuranReaderScreen(initialPage: 293),
+    ),
+    '30_tajweed_calm': ({'colorTheme': 'teal'}, const TajweedPaletteMock()),
+    '31_clock_widget': ({'colorTheme': 'teal'}, const ClockWidgetMock()),
+    '32_lock_screen': ({'colorTheme': 'teal'}, const LockScreenMock()),
     '25_mushaf_naskh': (
       {'colorTheme': 'teal', 'quranFontId': 'naskh'},
       const QuranReaderScreen(initialPage: 293),

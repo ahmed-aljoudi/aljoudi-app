@@ -3,4 +3,6 @@
     <string name="widget_label">Namaz vakitleri - Aljoodi</string>
     <string name="widget_desc">Namaz vakitleri, Hicri tarih ve sonraki namaz</string>
     <string name="widget_open_app">Vakitlerin görünmesi için Aljoodi\'yi bir kez açın</string>
+    <string name="clock_widget_label">Namaz saati - Aljoodi</string>
+    <string name="clock_widget_desc">Beş vakit ve sıradaki namaza kalan süreyi gösteren saat</string>
 </resources>

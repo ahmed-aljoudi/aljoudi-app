@@ -844,4 +844,8 @@ const Map<String, String> kStringsEn = {
   'lock_countdown': 'Countdown',
   'lock_countdown_hint': 'Counts down to the next prayer',
   'lock_next': 'Next: {prayer} • {time}',
+  'ayah_marker_bronze': 'Oval frame (bronze)',
+  'tajweed_calm': 'Calm colours',
+  'tajweed_vivid': 'Bright colours',
+  'mushaf_color_ivory': 'Soft ivory',
 };

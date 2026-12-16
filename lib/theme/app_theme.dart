@@ -743,6 +743,16 @@ const List<MushafPalette> kMushafColors = [
     banner: Color(0xFF3F6B3A),
     bannerText: Color(0xFFF3E3B4),
   ),
+  // عاجي هادئ: ورقة كريمية فاتحة وخط غامق وزخرفة برونزية
+  MushafPalette(
+    'mushaf_color_ivory',
+    background: Color(0xFFF8F2E6),
+    page: Color(0xFFFCF7EE),
+    text: Color(0xFF1F1A15),
+    frame: Color(0xFF9A6A3A),
+    banner: Color(0xFF8A6440),
+    bannerText: Color(0xFFFCF7EE),
+  ),
 ];
 
 /// الوضع الليلي للمصحف: خلفية غامقة وخط فاتح يريّح العين

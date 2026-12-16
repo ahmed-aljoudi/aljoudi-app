@@ -8,6 +8,7 @@ import '../config/media_config.dart';
 import '../theme/app_theme.dart';
 import '../models/city.dart';
 import 'alert_sounds.dart';
+import 'tajweed.dart';
 
 /// طرق حساب مواقيت الصلاة المتاحة بالإعدادات
 class CalcMethodOption {
@@ -189,7 +190,9 @@ class SettingsService extends ChangeNotifier {
   /// خلفية بطاقة الصلاة بالرئيسية (مشهد جامع مرسوم)، none بدون
   String homeScene = 'none';
   bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
-  String ayahMarker = 'frame'; // شكل رقم الآية: frame / maroon / classic
+  bool tajweedCalm = true; // ألوان التجويد هادئة (أو زاهية)
+  String ayahMarker =
+      'frame'; // شكل رقم الآية: frame / maroon / bronze / classic
   bool quranLargePrint = false; // خط كبير وكلمات أقل بالسطر
   bool keepScreenOn = true;
   bool showTranslation = false;
@@ -375,6 +378,8 @@ class SettingsService extends ChangeNotifier {
     uiStyle = _prefs.getString('uiStyle') ?? 'flat';
     homeScene = _prefs.getString('homeScene') ?? 'none';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
+    tajweedCalm = _prefs.getBool('tajweedCalm') ?? true;
+    Tajweed.calm = tajweedCalm;
     ayahMarker = _prefs.getString('ayahMarker') ?? 'frame';
     quranLargePrint = _prefs.getBool('quranLargePrint') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
@@ -663,6 +668,13 @@ class SettingsService extends ChangeNotifier {
   Future<void> setTajweedColors(bool v) async {
     tajweedColors = v;
     await _prefs.setBool('tajweedColors', v);
+    notifyListeners();
+  }
+
+  Future<void> setTajweedCalm(bool v) async {
+    tajweedCalm = v;
+    Tajweed.calm = v;
+    await _prefs.setBool('tajweedCalm', v);
     notifyListeners();
   }
 

@@ -128,6 +128,13 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/prayer_widget_info"/>
         </receiver>
+        <!-- ويدجت على شكل ساعة (اختياري) -->
+        <receiver android:name=".PrayerClockWidget" android:exported="false" android:label="@string/clock_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/prayer_clock_widget_info"/>
+        </receiver>
         <!-- الصامت التلقائي وقت الصلاة: يرجع ينضبط بعد إعادة تشغيل الموبايل -->
         <receiver android:exported="false" android:name=".SilentReceiver">
             <intent-filter>

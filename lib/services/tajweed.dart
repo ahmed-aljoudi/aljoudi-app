@@ -20,10 +20,13 @@ class TajweedRule {
   String name(String lang) => isArabicBase(lang) ? nameAr : nameEn;
   String desc(String lang) => isArabicBase(lang) ? descAr : descEn;
 
+  /// اللون المعروض: الهادئ (الافتراضي) أو الزاهي الأصلي، حسب اختيار المستخدم
+  Color get shown => Tajweed.calm ? (kTajweedCalm[code] ?? color) : color;
+
   /// بالوضع الليلي نفتّح اللون حتى يبين على الخلفية الغامقة
   Color colorOn(bool dark) {
-    if (!dark) return color;
-    final h = HSLColor.fromColor(color);
+    if (!dark) return shown;
+    final h = HSLColor.fromColor(shown);
     return h.withLightness((h.lightness + 0.32).clamp(0.55, 0.8)).toColor();
   }
 }
@@ -185,6 +188,28 @@ const List<TajweedRule> kTajweedRules = [
   ),
 ];
 
+/// ألوان هادئة للتجويد: أخضر ناعم للغنّة والإدغام، أزرق ناعم للمد،
+/// أحمر خافت للمد الواجب واللازم والقلقلة، ورمادي للحروف اللي ما تنلفظ
+const Map<String, Color> kTajweedCalm = {
+  'g': Color(0xFF4E8A57),
+  'f': Color(0xFF8A6FA6),
+  'a': Color(0xFF3E8C78),
+  'u': Color(0xFF6E9658),
+  'i': Color(0xFF4F8DAE),
+  'q': Color(0xFFB0564F),
+  'n': Color(0xFF5E80C2),
+  'p': Color(0xFF4A6DB3),
+  'o': Color(0xFFA8473F),
+  'm': Color(0xFF8C3238),
+  'c': Color(0xFF9E6A96),
+  'w': Color(0xFF739A50),
+  'd': Color(0xFF8E8E8E),
+  'b': Color(0xFF8E8E8E),
+  'l': Color(0xFF999999),
+  'h': Color(0xFF999999),
+  's': Color(0xFF999999),
+};
+
 final Map<String, TajweedRule> _byCode = {
   for (final r in kTajweedRules) r.code: r,
 };
@@ -198,6 +223,9 @@ class TajweedPiece {
 
 class Tajweed {
   Tajweed._();
+
+  /// ألوان هادئة (الافتراضي) أو زاهية
+  static bool calm = true;
 
   /// نسخة المصحف الملوّن بخدمة alquran.cloud
   static const edition = 'quran-tajweed';
