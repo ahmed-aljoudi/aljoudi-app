@@ -10,6 +10,7 @@ import '../utils/arabic.dart';
 import 'alert_sounds.dart';
 import 'prayer_service.dart';
 import 'quran_service.dart';
+import 'salawat.dart';
 import '../data/fasting_data.dart';
 import 'settings_service.dart';
 import 'system_service.dart';
@@ -264,6 +265,65 @@ class NotificationService {
             payload: 'dhikr',
           );
           i++;
+          extras++;
+        }
+      }
+
+      // ---------- الصلاة على النبي ﷺ (اختياري) ----------
+      if (s.salawatOn) {
+        final todayTimes = PrayerService.forDate(
+          DateTime(now.year, now.month, now.day),
+          s,
+        );
+        final plan = salawatPlan(
+          every: s.salawatEvery,
+          from: s.salawatFrom,
+          to: s.salawatTo,
+          fridayMore: s.salawatFriday,
+          quietAtPrayers: s.salawatQuietPrayers,
+          prayerMinutes: [
+            for (final p in PrayerName.values)
+              if (p.isPrayer)
+                todayTimes.times[p]!.hour * 60 + todayTimes.times[p]!.minute,
+          ],
+          maxSlots: defaultTargetPlatform == TargetPlatform.android ? 120 : 16,
+        );
+        final salSound = details(
+          AlertSounds.byId(s.salawatSound),
+          lang: lang,
+          loud: false,
+          important: false,
+        );
+        final ar = isArabicBase(lang);
+        var i = 0;
+        for (final m in plan.daily) {
+          final txt = kSalawatTexts[i % kSalawatTexts.length];
+          await _plugin.zonedSchedule(
+            id: 1000 + i,
+            title: t('notif_salawat_title'),
+            body: ar ? txt.ar : txt.en,
+            scheduledDate: _nextAt(now, m),
+            notificationDetails: salSound,
+            androidScheduleMode: mode,
+            matchDateTimeComponents: DateTimeComponents.time,
+            payload: 'salawat',
+          );
+          i++;
+          extras++;
+        }
+        var f = 0;
+        for (final m in plan.friday) {
+          await _plugin.zonedSchedule(
+            id: 1200 + f,
+            title: t('notif_salawat_title'),
+            body: ar ? kSalawatFriday.ar : kSalawatFriday.en,
+            scheduledDate: _nextWeekdayAt(now, DateTime.friday, m),
+            notificationDetails: salSound,
+            androidScheduleMode: mode,
+            matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
+            payload: 'salawat',
+          );
+          f++;
           extras++;
         }
       }
@@ -639,6 +699,25 @@ class NotificationService {
       minuteOfDay % 60,
     );
     if (!t.isAfter(now)) t = t.add(const Duration(days: 1));
+    return t;
+  }
+
+  static tz.TZDateTime _nextWeekdayAt(
+    tz.TZDateTime now,
+    int weekday,
+    int minuteOfDay,
+  ) {
+    var t = tz.TZDateTime(
+      now.location,
+      now.year,
+      now.month,
+      now.day,
+      minuteOfDay ~/ 60,
+      minuteOfDay % 60,
+    );
+    while (t.weekday != weekday || !t.isAfter(now)) {
+      t = t.add(const Duration(days: 1));
+    }
     return t;
   }
 

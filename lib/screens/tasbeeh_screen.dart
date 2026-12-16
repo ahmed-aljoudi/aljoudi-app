@@ -22,6 +22,7 @@ const List<TasbeehPhrase> kTasbeeh = [
   TasbeehPhrase('hamd', 'الْحَمْدُ لِلَّهِ'),
   TasbeehPhrase('akbar', 'اللَّهُ أَكْبَرُ'),
   TasbeehPhrase('istighfar', 'أَسْتَغْفِرُ اللَّهَ'),
+  TasbeehPhrase('salawat', 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ'),
 ];
 
 /// أهداف العدّ الجاهزة
@@ -30,13 +31,19 @@ const List<int> kTasbeehTargets = [33, 99, 100, 1000];
 /// المسبحة الإلكترونية: العدد ينحفظ لكل تسبيحة.
 /// كل الإحساس اختياري: الاهتزاز وقوته، صوت الحبّة، الهدف، والعدّ بدون نظر.
 class TasbeehScreen extends StatefulWidget {
-  const TasbeehScreen({super.key});
+  /// التسبيحة اللي تنفتح أول (مثلاً من تذكير الصلاة على النبي ﷺ)
+  final String? initialKey;
+  const TasbeehScreen({super.key, this.initialKey});
   @override
   State<TasbeehScreen> createState() => _TasbeehScreenState();
 }
 
 class _TasbeehScreenState extends State<TasbeehScreen> {
-  int _selected = 0;
+  late int _selected = widget.initialKey == null
+      ? 0
+      : kTasbeeh
+            .indexWhere((p) => p.key == widget.initialKey)
+            .clamp(0, kTasbeeh.length - 1);
   final _beads = GlobalKey<_BeadStringState>();
 
   TasbeehPhrase get _phrase => kTasbeeh[_selected];
@@ -241,14 +248,15 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
                         children: [
-                          Text(
-                            p.text,
-                            style: const TextStyle(
-                              fontFamily: AppTheme.duaFont,
-                              fontSize: 20,
+                          Expanded(
+                            child: Text(
+                              p.text,
+                              style: const TextStyle(
+                                fontFamily: AppTheme.duaFont,
+                                fontSize: 20,
+                              ),
                             ),
                           ),
-                          const Spacer(),
                           Text(
                             context.num(s.tasbeehCount(p.key)),
                             style: TextStyle(

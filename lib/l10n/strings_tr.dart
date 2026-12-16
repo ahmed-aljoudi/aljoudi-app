@@ -734,4 +734,23 @@ const Map<String, String> kStringsTr = {
   'tasbeeh_blind': 'Bakmadan say',
   'tasbeeh_blind_hint': 'Saymak için ekranın herhangi bir yerine dokunun.',
   'tasbeeh_blind_exit': 'Geri',
+  'sec_salawat': 'Peygamber\'e ﷺ salavat',
+  'salawat_reminder': 'Salavat hatırlatıcısı',
+  'salawat_reminder_hint':
+      'Seçtiğiniz aralık ve saatlerde nazik bir hatırlatma.',
+  'salawat_e15': '15 dakikada bir',
+  'salawat_e30': '30 dakikada bir',
+  'salawat_e60': 'Saatte bir',
+  'salawat_e120': '2 saatte bir',
+  'salawat_e180': '3 saatte bir',
+  'salawat_from': 'Başlangıç',
+  'salawat_to': 'Bitiş',
+  'salawat_quiet': 'Namaz vaktinde sessiz',
+  'salawat_quiet_hint':
+      'Ezandan 10 dakika önce ile 25 dakika sonrası arasında hatırlatma yok (yaklaşık).',
+  'salawat_friday': 'Cuma günü daha sık',
+  'salawat_friday_hint':
+      'Cuma günü araya ek hatırlatmalar eklenir; Cuma günü çok salavat getirmek müstehaptır.',
+  'salawat_sound': 'Hatırlatma sesi',
+  'notif_salawat_title': 'Peygamber\'e ﷺ salavat getirin',
 };

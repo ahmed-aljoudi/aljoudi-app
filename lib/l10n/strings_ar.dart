@@ -631,4 +631,23 @@ const Map<String, String> kStringsAr = {
   'tasbeeh_blind': 'عدّ بدون نظر',
   'tasbeeh_blind_hint': 'اضغط بأي مكان بالشاشة حتى تعدّ.',
   'tasbeeh_blind_exit': 'رجوع',
+  'sec_salawat': 'الصلاة على النبي ﷺ',
+  'salawat_reminder': 'تذكير بالصلاة على النبي ﷺ',
+  'salawat_reminder_hint':
+      'تنبيه هادئ يذكّرك تصلي على النبي ﷺ، بالفترة والأوقات اللي تختارها.',
+  'salawat_e15': 'كل ربع ساعة',
+  'salawat_e30': 'كل نص ساعة',
+  'salawat_e60': 'كل ساعة',
+  'salawat_e120': 'كل ساعتين',
+  'salawat_e180': 'كل ٣ ساعات',
+  'salawat_from': 'يبدي من الساعة',
+  'salawat_to': 'ويوقف الساعة',
+  'salawat_quiet': 'يسكت وقت الصلاة',
+  'salawat_quiet_hint':
+      'ما يذكّرك من قبل الأذان بـ١٠ دقايق لحد بعده بـ٢٥ دقيقة (بالتقريب).',
+  'salawat_friday': 'أكثر يوم الجمعة',
+  'salawat_friday_hint':
+      'يوم الجمعة يزيد التذكير بين الأوقات، لأن الإكثار من الصلاة على النبي ﷺ بيه مستحب.',
+  'salawat_sound': 'صوت التذكير',
+  'notif_salawat_title': 'صلِّ على النبي ﷺ',
 };

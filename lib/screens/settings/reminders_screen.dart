@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/strings.dart';
+import '../../services/salawat.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
@@ -252,6 +253,100 @@ class RemindersScreen extends StatelessWidget {
                         s.dhikrSound,
                       );
                       if (id != null) await s.setDhikrReminder(sound: id);
+                    },
+                  ),
+                ],
+              ],
+            ),
+          ),
+
+          // ---------- الصلاة على النبي ﷺ ----------
+          SectionTitle(context.tr('sec_salawat'), icon: Icons.brightness_5),
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  secondary: Icon(
+                    Icons.brightness_5_outlined,
+                    color: AppColors.primary,
+                  ),
+                  title: Text(context.tr('salawat_reminder')),
+                  subtitle: Text(context.tr('salawat_reminder_hint')),
+                  value: s.salawatOn,
+                  onChanged: (v) => s.setSalawat(on: v),
+                ),
+                if (s.salawatOn) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        for (final m in kSalawatEvery)
+                          ChoiceChip(
+                            label: Text(context.tr('salawat_e$m')),
+                            selected: s.salawatEvery == m,
+                            onSelected: (_) => s.setSalawat(every: m),
+                          ),
+                      ],
+                    ),
+                  ),
+                  ListTile(
+                    leading: Icon(Icons.schedule, color: AppColors.primary),
+                    title: Text(context.tr('salawat_from')),
+                    trailing: TextButton(
+                      onPressed: () async {
+                        final m = await _pickTime(context, s.salawatFrom);
+                        if (m != null) await s.setSalawat(from: m);
+                      },
+                      child: Text(
+                        _time(context, s.salawatFrom),
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                    ),
+                  ),
+                  ListTile(
+                    leading: Icon(
+                      Icons.bedtime_outlined,
+                      color: AppColors.primary,
+                    ),
+                    title: Text(context.tr('salawat_to')),
+                    trailing: TextButton(
+                      onPressed: () async {
+                        final m = await _pickTime(context, s.salawatTo);
+                        if (m != null) await s.setSalawat(to: m);
+                      },
+                      child: Text(
+                        _time(context, s.salawatTo),
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                    ),
+                  ),
+                  SwitchListTile(
+                    title: Text(context.tr('salawat_quiet')),
+                    subtitle: Text(context.tr('salawat_quiet_hint')),
+                    value: s.salawatQuietPrayers,
+                    onChanged: (v) => s.setSalawat(quietPrayers: v),
+                  ),
+                  SwitchListTile(
+                    title: Text(context.tr('salawat_friday')),
+                    subtitle: Text(context.tr('salawat_friday_hint')),
+                    value: s.salawatFriday,
+                    onChanged: (v) => s.setSalawat(friday: v),
+                  ),
+                  ListTile(
+                    leading: Icon(Icons.music_note, color: AppColors.primary),
+                    title: Text(context.tr('salawat_sound')),
+                    subtitle: Text(
+                      AlertSoundsScreen.soundName(context, s.salawatSound),
+                    ),
+                    trailing: const GoChevron(),
+                    onTap: () async {
+                      final id = await AlertSoundsScreen.pickSound(
+                        context,
+                        s.salawatSound,
+                      );
+                      if (id != null) await s.setSalawat(sound: id);
                     },
                   ),
                 ],

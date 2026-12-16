@@ -657,4 +657,23 @@ const Map<String, String> kStringsEn = {
   'tasbeeh_blind': 'Count without looking',
   'tasbeeh_blind_hint': 'Tap anywhere on the screen to count.',
   'tasbeeh_blind_exit': 'Back',
+  'sec_salawat': 'Prayers upon the Prophet ﷺ',
+  'salawat_reminder': 'Remind me to send prayers upon the Prophet ﷺ',
+  'salawat_reminder_hint':
+      'A gentle reminder at the interval and hours you choose.',
+  'salawat_e15': 'Every 15 min',
+  'salawat_e30': 'Every 30 min',
+  'salawat_e60': 'Every hour',
+  'salawat_e120': 'Every 2 hours',
+  'salawat_e180': 'Every 3 hours',
+  'salawat_from': 'Start at',
+  'salawat_to': 'Stop at',
+  'salawat_quiet': 'Quiet during prayer time',
+  'salawat_quiet_hint':
+      'No reminder from 10 minutes before the adhan until 25 minutes after (approximately).',
+  'salawat_friday': 'More on Friday',
+  'salawat_friday_hint':
+      'On Fridays, extra reminders between the usual ones, since sending many prayers upon the Prophet ﷺ on Friday is recommended.',
+  'salawat_sound': 'Reminder sound',
+  'notif_salawat_title': 'Send prayers upon the Prophet ﷺ',
 };

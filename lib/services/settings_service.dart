@@ -211,6 +211,15 @@ class SettingsService extends ChangeNotifier {
 
   // ---------- تذكير الاستغفار والذكر ----------
   bool dhikrReminderOn = false;
+
+  /// تذكير الصلاة على النبي ﷺ (مطفي من الأساس)
+  bool salawatOn = false;
+  int salawatEvery = 60; // بالدقائق
+  int salawatFrom = 8 * 60;
+  int salawatTo = 22 * 60;
+  bool salawatQuietPrayers = true; // يسكت قرب أوقات الصلاة
+  bool salawatFriday = true; // أكثر يوم الجمعة
+  String salawatSound = 'tone_soft';
   int dhikrEveryHours = 3;
   String dhikrSound = 'tone_short';
 
@@ -381,6 +390,13 @@ class SettingsService extends ChangeNotifier {
     sleepAdhkarMinute = _prefs.getInt('sleepAdhkarMinute') ?? 22 * 60;
     adhkarSound = _prefs.getString('adhkarSound') ?? 'tone_soft';
     dhikrReminderOn = _prefs.getBool('dhikrReminderOn') ?? false;
+    salawatOn = _prefs.getBool('salawatOn') ?? false;
+    salawatEvery = _prefs.getInt('salawatEvery') ?? 60;
+    salawatFrom = _prefs.getInt('salawatFrom') ?? 8 * 60;
+    salawatTo = _prefs.getInt('salawatTo') ?? 22 * 60;
+    salawatQuietPrayers = _prefs.getBool('salawatQuietPrayers') ?? true;
+    salawatFriday = _prefs.getBool('salawatFriday') ?? true;
+    salawatSound = _prefs.getString('salawatSound') ?? 'tone_soft';
     dhikrEveryHours = _prefs.getInt('dhikrEveryHours') ?? 3;
     dhikrSound = _prefs.getString('dhikrSound') ?? 'tone_short';
     fajrWakeOn = _prefs.getBool('fajrWakeOn') ?? false;
@@ -714,6 +730,7 @@ class SettingsService extends ChangeNotifier {
     if (iqamaSound == id) await setIqamaSound('tone_short');
     if (adhkarSound == id) await setAdhkarSound('tone_soft');
     if (dhikrSound == id) await setDhikrReminder(sound: 'tone_short');
+    if (salawatSound == id) await setSalawat(sound: 'tone_soft');
     notifyListeners();
   }
 
@@ -818,6 +835,32 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setSalawat({
+    bool? on,
+    int? every,
+    int? from,
+    int? to,
+    bool? quietPrayers,
+    bool? friday,
+    String? sound,
+  }) async {
+    if (on != null) salawatOn = on;
+    if (every != null) salawatEvery = every.clamp(15, 720);
+    if (from != null) salawatFrom = from % 1440;
+    if (to != null) salawatTo = to % 1440;
+    if (quietPrayers != null) salawatQuietPrayers = quietPrayers;
+    if (friday != null) salawatFriday = friday;
+    if (sound != null) salawatSound = sound;
+    await _prefs.setBool('salawatOn', salawatOn);
+    await _prefs.setInt('salawatEvery', salawatEvery);
+    await _prefs.setInt('salawatFrom', salawatFrom);
+    await _prefs.setInt('salawatTo', salawatTo);
+    await _prefs.setBool('salawatQuietPrayers', salawatQuietPrayers);
+    await _prefs.setBool('salawatFriday', salawatFriday);
+    await _prefs.setString('salawatSound', salawatSound);
+    notifyListeners();
+  }
+
   /// مفتاح يتغيّر إذا تغيّر أي شي يأثر على التنبيهات
   String get notificationKey => [
     cityIndex,
@@ -848,6 +891,13 @@ class SettingsService extends ChangeNotifier {
     dhikrReminderOn,
     dhikrEveryHours,
     dhikrSound,
+    salawatOn,
+    salawatEvery,
+    salawatFrom,
+    salawatTo,
+    salawatQuietPrayers,
+    salawatFriday,
+    salawatSound,
     language,
     customPlace?.toJson().toString(),
     fajrWakeOn,

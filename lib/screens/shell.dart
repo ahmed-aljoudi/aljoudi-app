@@ -76,6 +76,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           : const FastingScreen();
     } else if (payload == 'dhikr') {
       page = const TasbeehScreen();
+    } else if (payload == 'salawat') {
+      page = const TasbeehScreen(initialKey: 'salawat');
     } else if (payload == 'hadith') {
       page = const HadithHomeScreen();
     } else if (payload == 'kahf') {
