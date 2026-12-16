@@ -42,7 +42,12 @@ class _ReliabilityScreenState extends State<ReliabilityScreen>
   }
 
   Future<void> _check() async {
-    final st = await NotificationService.status();
+    (bool, bool) st;
+    try {
+      st = await NotificationService.status();
+    } catch (_) {
+      st = (false, false);
+    }
     final maker = await SystemService.manufacturer();
     final battery = await SystemService.batteryUnrestricted();
     if (mounted) {

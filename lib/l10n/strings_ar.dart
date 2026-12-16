@@ -429,7 +429,7 @@ const Map<String, String> kStringsAr = {
   'source_tajweed': 'نص المصحف الملوّن من alquran.cloud (مشروع مفتوح).',
   'welcome_language': 'اللغة: {name}',
   'st_appearance': 'شكل التطبيق',
-  'theme_system': 'مثل الموبايل',
+  'theme_system': 'تلقائي',
   'theme_light': 'نهاري',
   'theme_dark': 'ليلي',
   'night_mode_app_on': 'التطبيق كله بالوضع الليلي هسه',

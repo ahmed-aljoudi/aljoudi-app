@@ -254,7 +254,7 @@ class _Header extends StatelessWidget {
     final deco = AppDeco.colored();
     final radius = deco.borderRadius as BorderRadius;
     final content = Padding(
-      padding: EdgeInsets.fromLTRB(18, scene == null ? 16 : 120, 18, 20),
+      padding: EdgeInsets.fromLTRB(18, scene == null ? 16 : 56, 18, 20),
       child: Column(
         children: [
           Row(

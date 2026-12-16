@@ -1,0 +1,153 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+// معاينات الإضافات الجديدة (ألوان، أشكال، خلفيات، تذكيرات) بصور حقيقية من التطبيق.
+// الأمر:
+//   flutter test tool/screenshots/features_preview_test.dart --update-goldens
+// الصور تطلع بمجلد tool/screenshots/preview/ (مو للمتجر)
+import 'dart:io';
+
+import 'package:aljoodi/app.dart';
+import 'package:aljoodi/data/adhkar_data.dart';
+import 'package:aljoodi/screens/adhkar/adhkar_list_screen.dart';
+import 'package:aljoodi/screens/settings_screen.dart';
+import 'package:aljoodi/screens/tasbeeh_screen.dart';
+import 'package:aljoodi/services/quran_service.dart';
+import 'package:aljoodi/services/settings_service.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hijri/hijri_calendar.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+import 'package:aljoodi/screens/adhkar/adhkar_menu_screen.dart';
+import 'package:aljoodi/screens/settings/reminders_screen.dart';
+import 'package:aljoodi/screens/settings/reliability_screen.dart';
+
+Future<void> _loadFont(String family, List<String> files) async {
+  final loader = FontLoader(family);
+  for (final f in files) {
+    final bytes = File(f).readAsBytesSync();
+    loader.addFont(Future.value(ByteData.view(bytes.buffer)));
+  }
+  await loader.load();
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    tzdata.initializeTimeZones();
+    await initializeDateFormatting('ar');
+    HijriCalendar.setLocal('ar');
+    await QuranService.load();
+    await _loadFont('Tajawal', [
+      'assets/fonts/Tajawal-Regular.ttf',
+      'assets/fonts/Tajawal-Medium.ttf',
+      'assets/fonts/Tajawal-Bold.ttf',
+    ]);
+    await _loadFont('Amiri', [
+      'assets/fonts/Amiri-Regular.ttf',
+      'assets/fonts/Amiri-Bold.ttf',
+    ]);
+    await _loadFont('AmiriQuran', ['assets/fonts/AmiriQuran-Regular.ttf']);
+    final flutterRoot =
+        Platform.environment['FLUTTER_ROOT'] ?? '/opt/sdk/flutter';
+    await _loadFont('MaterialIcons', [
+      '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ]);
+  });
+
+  Future<SettingsService> settings(Map<String, Object> extra) async {
+    SharedPreferences.setMockInitialValues({
+      'onboardingDone': true,
+      'lastQuranPage': 293,
+      'tasbeeh':
+          '{"subhan":33,"hamd":33,"akbar":12,"istighfar":100,"salawat":21}',
+      ...extra,
+    });
+    return SettingsService(await SharedPreferences.getInstance());
+  }
+
+  Future<void> shot(
+    WidgetTester t,
+    String name,
+    Map<String, Object> prefs,
+    Widget? page,
+  ) async {
+    // ظلال حقيقية بدل الخط الأسود اللي يرسمه وضع الاختبار
+    debugDisableShadows = false;
+    addTearDown(() => debugDisableShadows = true);
+    t.view.physicalSize = const Size(360 * 3, 720 * 3);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    final s = await settings(prefs);
+    await t.runAsync(() async {
+      await t.pumpWidget(AljoodiApp(settings: s));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await t.pump(const Duration(milliseconds: 500));
+    if (page != null) {
+      final ctx = t.element(find.byType(Scaffold).first);
+      Navigator.of(ctx).push(MaterialPageRoute(builder: (_) => page));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 800));
+    }
+    await t.runAsync(() async {
+      for (final e in find.byType(Image).evaluate()) {
+        await precacheImage((e.widget as Image).image, e);
+      }
+    });
+    await t.pump(const Duration(milliseconds: 600));
+    await t.pump(const Duration(milliseconds: 600));
+    await expectLater(
+      find.byType(AljoodiApp),
+      matchesGoldenFile('preview/$name.png'),
+    );
+  }
+
+  final cases = <String, (Map<String, Object>, Widget?)>{
+    '01_home_soft_teal_dusk': (
+      {'uiStyle': 'soft', 'colorTheme': 'teal', 'homeScene': 'portal_dusk'},
+      null,
+    ),
+    '02_home_3d_lavender_dome': (
+      {'uiStyle': '3d', 'colorTheme': 'lavender', 'homeScene': 'dome_dusk'},
+      null,
+    ),
+    '03_home_flat_olive': (
+      {'colorTheme': 'olive', 'colorShade': 'light'},
+      null,
+    ),
+    '04_home_night_blue_dark': (
+      {
+        'colorTheme': 'night_blue',
+        'appTheme': 'dark',
+        'homeScene': 'skyline_night',
+      },
+      null,
+    ),
+    '05_settings_appearance': (
+      {'uiStyle': 'soft', 'colorTheme': 'sky'},
+      const SettingsScreen(),
+    ),
+    '06_tasbeeh_salawat': (
+      {'colorTheme': 'mint', 'uiStyle': '3d'},
+      const TasbeehScreen(initialKey: 'salawat'),
+    ),
+    '07_reminders_salawat': (
+      {'salawatOn': true, 'colorTheme': 'peach'},
+      const RemindersScreen(),
+    ),
+    '08_reliability': ({'colorTheme': 'sand'}, const ReliabilityScreen()),
+    '09_adhkar_menu': (
+      {'colorTheme': 'dusty_rose', 'uiStyle': 'soft'},
+      const AdhkarMenuScreen(),
+    ),
+    '10_travel_adhkar': (
+      {'colorTheme': 'green_gold'},
+      AdhkarListScreen(category: kAdhkar.firstWhere((c) => c.id == 'travel')),
+    ),
+  };
+  cases.forEach((name, c) {
+    testWidgets(name, (t) => shot(t, name, c.$1, c.$2));
+  });
+}

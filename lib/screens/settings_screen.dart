@@ -51,17 +51,17 @@ class SettingsScreen extends StatelessWidget {
                   ButtonSegment(
                     value: 'system',
                     icon: const Icon(Icons.phone_android),
-                    label: Text(context.tr('theme_system')),
+                    label: _oneLine(context.tr('theme_system')),
                   ),
                   ButtonSegment(
                     value: 'light',
                     icon: const Icon(Icons.light_mode),
-                    label: Text(context.tr('theme_light')),
+                    label: _oneLine(context.tr('theme_light')),
                   ),
                   ButtonSegment(
                     value: 'dark',
                     icon: const Icon(Icons.dark_mode),
-                    label: Text(context.tr('theme_dark')),
+                    label: _oneLine(context.tr('theme_dark')),
                   ),
                 ],
                 selected: {s.appTheme},
@@ -879,6 +879,12 @@ Widget _subTitle(BuildContext context, String key) => Padding(
     context.tr(key),
     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
   ),
+);
+
+/// كلمة وحدة بسطر واحد: تصغر شوي إذا الشاشة ضيّقة بدل ما تنكسر الكلمة
+Widget _oneLine(String text) => FittedBox(
+  fit: BoxFit.scaleDown,
+  child: Text(text, maxLines: 1, softWrap: false),
 );
 
 class _NavTile extends StatelessWidget {
