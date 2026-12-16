@@ -380,6 +380,15 @@ class RemindersScreen extends StatelessWidget {
               onTime: (m) => s.setExtras(kahfAt: m),
             ),
           ),
+          Card(
+            child: SwitchListTile(
+              secondary: const Icon(Icons.volunteer_activism_outlined),
+              title: Text(context.tr('dua_us_notif')),
+              subtitle: Text(context.tr('dua_us_notif_hint')),
+              value: s.duaForUsOn,
+              onChanged: (v) => s.setExtras(duaForUs: v),
+            ),
+          ),
         ],
       ),
     );

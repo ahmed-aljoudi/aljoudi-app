@@ -897,4 +897,9 @@ const Map<String, String> kStringsTr = {
   'goals_count': '{n} / {m}',
   'about_sadaqa_line':
       'Allah rızası için sadaka-i câriyedir; sahibi, anne babası ve tüm ailesi adına, yaşayanlar ve vefat edenler için. Hayır dualarınızda bizi unutmayın.',
+  'notif_dua_us_title': 'Gıyabında bir dua 🤲',
+  'notif_dua_us_body':
+      'Cuma gününün son saati duaların kabul edildiği bir vakittir. Bu uygulamanın sahibini, anne babasını ve ailesini hayır dualarınızda unutmayın.',
+  'dua_us_notif': 'Her cuma bize dua hatırlatması',
+  'dua_us_notif_hint': 'Haftada bir, cuma ikindiden sonra. Kapatabilirsiniz.',
 };

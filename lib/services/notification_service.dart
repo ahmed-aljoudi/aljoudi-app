@@ -355,6 +355,7 @@ class NotificationService {
           (s.afterFajrMaghribOn ? 2 : 0) +
           (s.dailyHadithOn ? 1 : 0) +
           (s.kahfOn ? 1 : 0) +
+          (s.duaForUsOn ? 1 : 0) +
           (s.khatmaRemindOn && s.hasKhatma ? 1 : 0) +
           (s.fastReminders.isNotEmpty || s.suhoorOn || s.iftarOn ? 1 : 0) +
           (Fasting.isRamadan(now, s.hijriOffset) ||
@@ -462,6 +463,16 @@ class NotificationService {
             t('notif_kahf_body'),
             soft,
             payload: 'kahf',
+          );
+        }
+
+        // تذكير أسبوعي بالدعاء لصاحب التطبيق: الجمعة بعد العصر بنص ساعة
+        if (s.duaForUsOn && day.weekday == DateTime.friday) {
+          await at(
+            times.times[PrayerName.asr]!.add(const Duration(minutes: 30)),
+            t('notif_dua_us_title'),
+            t('notif_dua_us_body'),
+            soft,
           );
         }
 

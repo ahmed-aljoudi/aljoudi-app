@@ -268,6 +268,8 @@ class SettingsService extends ChangeNotifier {
   bool updatePromptOn = true;
   int updateCheckedAt = 0;
   bool kahfOn = false; // تذكير سورة الكهف صباح الجمعة
+  bool duaForUsOn =
+      true; // تذكير أسبوعي بالدعاء لصاحب التطبيق (الجمعة بعد العصر)
   int kahfMinute = 9 * 60;
   bool khatmaRemindOn = false; // تذكير الورد اليومي للختمة
   int khatmaRemindMinute = 20 * 60;
@@ -451,6 +453,7 @@ class SettingsService extends ChangeNotifier {
     updatePromptOn = _prefs.getBool('updatePromptOn') ?? true;
     updateCheckedAt = _prefs.getInt('updateCheckedAt') ?? 0;
     kahfOn = _prefs.getBool('kahfOn') ?? false;
+    duaForUsOn = _prefs.getBool('duaForUsOn') ?? true;
     kahfMinute = _prefs.getInt('kahfMinute') ?? 9 * 60;
     khatmaRemindOn = _prefs.getBool('khatmaRemindOn') ?? false;
     khatmaRemindMinute = _prefs.getInt('khatmaRemindMinute') ?? 20 * 60;
@@ -527,14 +530,17 @@ class SettingsService extends ChangeNotifier {
     int? dailyHadithAt,
     bool? kahf,
     int? kahfAt,
+    bool? duaForUs,
     bool? khatmaRemind,
     int? khatmaRemindAt,
   }) async {
     if (kahf != null) kahfOn = kahf;
+    if (duaForUs != null) duaForUsOn = duaForUs;
     if (kahfAt != null) kahfMinute = kahfAt;
     if (khatmaRemind != null) khatmaRemindOn = khatmaRemind;
     if (khatmaRemindAt != null) khatmaRemindMinute = khatmaRemindAt;
     await _prefs.setBool('kahfOn', kahfOn);
+    await _prefs.setBool('duaForUsOn', duaForUsOn);
     await _prefs.setInt('kahfMinute', kahfMinute);
     await _prefs.setBool('khatmaRemindOn', khatmaRemindOn);
     await _prefs.setInt('khatmaRemindMinute', khatmaRemindMinute);
@@ -971,6 +977,7 @@ class SettingsService extends ChangeNotifier {
     dailyHadithMinute,
     kahfOn,
     kahfMinute,
+    duaForUsOn,
     khatmaRemindOn,
     khatmaRemindMinute,
     khatmaStart,

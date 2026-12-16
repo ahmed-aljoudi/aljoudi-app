@@ -822,4 +822,9 @@ const Map<String, String> kStringsEn = {
   'goals_count': '{n} of {m}',
   'about_sadaqa_line':
       'An ongoing charity (sadaqa jariya) for the sake of Allah, on behalf of its maker, his parents and all his family, living and departed. Please remember us in your prayers.',
+  'notif_dua_us_title': 'A prayer in absence 🤲',
+  'notif_dua_us_body':
+      'The last hour of Friday is a time when prayers are answered. Please remember the maker of this app, his parents and family in your prayers.',
+  'dua_us_notif': 'Weekly reminder to pray for us',
+  'dua_us_notif_hint': 'Once a week, Friday after Asr. You can turn it off.',
 };
