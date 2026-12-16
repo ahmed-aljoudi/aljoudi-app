@@ -69,6 +69,7 @@ class NotificationService {
       launchPayload = launch!.notificationResponse?.payload;
     }
     await AlertSounds.prepareIosSounds();
+    await AlertSounds.checkBuiltIn();
     _ready = true;
   }
 

@@ -1,3 +1,4 @@
+import 'settings/home_customize_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,6 +57,12 @@ class SettingsScreen extends StatelessWidget {
                 title: context.tr('st_g_look_row'),
                 value: context.isAr ? palette.nameAr : palette.nameEn,
                 page: const _LookPage(),
+              ),
+              _HubRow(
+                icon: Icons.dashboard_customize_rounded,
+                tint: const Color(0xFFC08A5A),
+                title: context.tr('home_custom_title'),
+                page: const HomeCustomizeScreen(),
               ),
               if (AppIconService.supported) ...[
                 _HubRow(

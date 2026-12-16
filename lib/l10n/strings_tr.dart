@@ -993,4 +993,15 @@ const Map<String, String> kStringsTr = {
   'qibla_sky_low_moon': 'Ay ufka yakın, bu yüzden değer yaklaşıktır.',
   'qibla_sky_moves':
       'Güneş ve Ay hareket ettiği için her 30 saniyede güncellenir.',
+  'home_custom_title': 'Ana sayfayı düzenle',
+  'home_custom_hint':
+      'Ana sayfada neyin hangi sırayla görüneceğini seçin. Sıralamak için tutamağı sürükleyin; anahtar gizler ya da gösterir.',
+  'home_custom_cols': 'Satır başına kutu',
+  'home_custom_cards': 'Kartlar',
+  'home_custom_tiles': 'Bölümler',
+  'home_custom_reset': 'Ana sayfayı varsayılana döndür',
+  'home_custom_reset_q': 'Tüm bölümler ve kartlar ilk sıralarına dönsün mü?',
+  'home_card_prayers': 'Bugünün namaz vakitleri',
+  'home_card_continue': 'Kaldığın yerden devam et',
+  'home_card_dua': 'Günün duası',
 };

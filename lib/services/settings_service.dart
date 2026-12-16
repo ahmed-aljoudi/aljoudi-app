@@ -303,6 +303,15 @@ class SettingsService extends ChangeNotifier {
   /// وحدة المسافة إلى الكعبة: km أو mi أو both
   String qiblaUnit = 'both';
 
+  /// ترتيب أقسام الرئيسية (فاضي = الترتيب الأصلي)
+  List<String> homeOrder = [];
+
+  /// الأقسام والبطاقات اللي أخفاها من الرئيسية
+  Set<String> homeHidden = {};
+
+  /// كم مربع بالسطر بالرئيسية (٢ أو ٣ أو ٤)
+  int homeCols = 3;
+
   /// شرحنا للمستخدم ليش نحتاج الموقع قبل طلب الإذن
   bool locationExplained = false;
 
@@ -496,6 +505,9 @@ class SettingsService extends ChangeNotifier {
     qiblaVibrate = _prefs.getBool('qiblaVibrate') ?? true;
     qiblaStyle = _prefs.getInt('qiblaStyle') ?? 0;
     qiblaUnit = _prefs.getString('qiblaUnit') ?? 'both';
+    homeOrder = _prefs.getStringList('homeOrder') ?? [];
+    homeHidden = (_prefs.getStringList('homeHidden') ?? const []).toSet();
+    homeCols = (_prefs.getInt('homeCols') ?? 3).clamp(2, 4);
     locationExplained = _prefs.getBool('locationExplained') ?? false;
     final fr = _prefs.getStringList('fastReminders');
     if (fr != null) fastReminders = fr.toSet();
@@ -527,6 +539,35 @@ class SettingsService extends ChangeNotifier {
   Future<void> setQiblaUnit(String v) async {
     qiblaUnit = v;
     await _prefs.setString('qiblaUnit', v);
+    notifyListeners();
+  }
+
+  Future<void> setHomeOrder(List<String> v) async {
+    homeOrder = List.of(v);
+    await _prefs.setStringList('homeOrder', homeOrder);
+    notifyListeners();
+  }
+
+  Future<void> toggleHomeHidden(String id) async {
+    if (!homeHidden.remove(id)) homeHidden.add(id);
+    await _prefs.setStringList('homeHidden', homeHidden.toList());
+    notifyListeners();
+  }
+
+  Future<void> setHomeCols(int v) async {
+    homeCols = v.clamp(2, 4);
+    await _prefs.setInt('homeCols', homeCols);
+    notifyListeners();
+  }
+
+  /// يرجّع الرئيسية مثل ما جانت
+  Future<void> resetHome() async {
+    homeOrder = [];
+    homeHidden = {};
+    homeCols = 3;
+    await _prefs.remove('homeOrder');
+    await _prefs.remove('homeHidden');
+    await _prefs.remove('homeCols');
     notifyListeners();
   }
 

@@ -19,7 +19,7 @@ workflows:
         script: flutter pub get
       - name: تنزيل الأذان اللي داخل التطبيق
         # تسجيلات رخصتها CC0 (مسموح نوزّعها). تنحط داخل التطبيق حتى الأذان
-        # يشتغل من أول تشغيل بدون نت. إذا ما نزلت، البناء يوگف ويبين السبب.
+        # يشتغل من أول تشغيل بدون نت. إذا ما نزلت، البناء يكمل ويكتب تنبيه.
         script: |
           RAW="$CM_BUILD_DIR/android/app/src/main/res/raw"
           get() {
@@ -30,7 +30,10 @@ workflows:
               fi
               sleep $((i * 5))
             done
-            echo "ما نزل الأذان $1 من $2"; exit 1
+            # ما نوگف البناء: التطبيق يرجع لصوت الموبايل إذا الملف ناقص
+            rm -f "$RAW/$1"
+            echo "تنبيه: ما نزل الأذان $1 من $2 (التطبيق يستخدم صوت الموبايل بداله)"
+            return 0
           }
           get adhan_builtin.ogg "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg" 500000
           get adhan_fajr.mp3 "https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3" 2000000
@@ -52,7 +55,7 @@ workflows:
         script: flutter pub get
       - name: تنزيل الأذان اللي داخل التطبيق
         # تسجيلات رخصتها CC0 (مسموح نوزّعها). تنحط داخل التطبيق حتى الأذان
-        # يشتغل من أول تشغيل بدون نت. إذا ما نزلت، البناء يوگف ويبين السبب.
+        # يشتغل من أول تشغيل بدون نت. إذا ما نزلت، البناء يكمل ويكتب تنبيه.
         script: |
           RAW="$CM_BUILD_DIR/android/app/src/main/res/raw"
           get() {
@@ -63,7 +66,10 @@ workflows:
               fi
               sleep $((i * 5))
             done
-            echo "ما نزل الأذان $1 من $2"; exit 1
+            # ما نوگف البناء: التطبيق يرجع لصوت الموبايل إذا الملف ناقص
+            rm -f "$RAW/$1"
+            echo "تنبيه: ما نزل الأذان $1 من $2 (التطبيق يستخدم صوت الموبايل بداله)"
+            return 0
           }
           get adhan_builtin.ogg "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg" 500000
           get adhan_fajr.mp3 "https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3" 2000000

@@ -922,4 +922,16 @@ const Map<String, String> kStringsEn = {
       'The moon is low near the horizon, so this is approximate.',
   'qibla_sky_moves':
       'This updates every 30 seconds because the sun and moon move.',
+  'home_custom_title': 'Customize home',
+  'home_custom_hint':
+      'Choose what shows on the home screen and in what order. Drag the handle to reorder; the switch hides or shows.',
+  'home_custom_cols': 'Tiles per row',
+  'home_custom_cards': 'Cards',
+  'home_custom_tiles': 'Sections',
+  'home_custom_reset': 'Restore default home',
+  'home_custom_reset_q':
+      'Bring back all sections and cards in their original order?',
+  'home_card_prayers': 'Today\'s prayer times',
+  'home_card_continue': 'Continue where you left off',
+  'home_card_dua': 'Dua of the day',
 };

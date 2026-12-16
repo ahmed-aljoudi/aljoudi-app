@@ -20,6 +20,8 @@ import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/scenes.dart';
 import 'settings/reliability_screen.dart';
+import 'settings/home_customize_screen.dart';
+import '../data/home_tiles.dart';
 import '../utils/arabic.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
@@ -64,6 +66,51 @@ class _HomeScreenState extends State<HomeScreen> {
   void _push(Widget page) =>
       Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
 
+  void _openTile(String id) {
+    switch (id) {
+      case 'quran':
+        widget.onOpenTab(1);
+      case 'hadith':
+        _push(const HadithHomeScreen());
+      case 'library':
+        _push(const LibraryScreen());
+      case 'tajweed':
+        _push(const TajweedScreen());
+      case 'adhkar':
+        widget.onOpenTab(2);
+      case 'tasbeeh':
+        _push(const TasbeehScreen());
+      case 'goals':
+        _push(const GoalsScreen());
+      case 'fajr':
+        AdhkarMenuScreen.open(context, 'fajr');
+      case 'car':
+        AdhkarMenuScreen.open(context, 'travel');
+      case 'qibla':
+        widget.onOpenTab(4);
+      case 'listen':
+        widget.onOpenTab(3);
+      case 'live':
+        _push(const LiveScreen());
+      case 'ramadan':
+        _push(const RamadanScreen());
+      case 'fasting':
+        _push(const FastingScreen());
+      case 'week':
+        _push(const PrayerTimesScreen());
+      case 'share':
+        _push(const ShareAppScreen());
+      case 'contact':
+        _push(const ContactScreen());
+      case 'settings':
+        _push(const SettingsScreen());
+      case 'guide':
+        _push(const GuideScreen());
+      case 'about':
+        _push(const AboutScreen());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
@@ -97,131 +144,52 @@ class _HomeScreenState extends State<HomeScreen> {
             next: next,
             remaining: remaining,
           ),
-          _PrayerList(
-            today: today,
-            next: next,
-            onTap: () => _push(const PrayerTimesScreen()),
-          ),
+          if (!s.homeHidden.contains('card_prayers'))
+            _PrayerList(
+              today: today,
+              next: next,
+              onTap: () => _push(const PrayerTimesScreen()),
+            ),
           const ReliabilityNudge(),
-          _ContinueCards(
-            onOpenReader: (page) => _push(QuranReaderScreen(initialPage: page)),
-          ),
-          SectionTitle(context.tr('home_daily_dua'), icon: Icons.auto_awesome),
-          _DailyDuaCard(date: now),
+          if (!s.homeHidden.contains('card_continue'))
+            _ContinueCards(
+              onOpenReader: (page) =>
+                  _push(QuranReaderScreen(initialPage: page)),
+            ),
+          if (!s.homeHidden.contains('card_dua')) ...[
+            SectionTitle(
+              context.tr('home_daily_dua'),
+              icon: Icons.auto_awesome,
+            ),
+            _DailyDuaCard(date: now),
+          ],
           SectionTitle(
             context.tr('home_sections'),
             icon: Icons.grid_view_rounded,
+            trailing: IconButton(
+              key: const ValueKey('home_customize'),
+              tooltip: context.tr('home_custom_title'),
+              icon: Icon(Icons.edit_rounded, color: AppColors.primaryMid),
+              onPressed: () => _push(const HomeCustomizeScreen()),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
             child: GridView.count(
-              crossAxisCount: 3,
+              crossAxisCount: s.homeCols,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               mainAxisSpacing: 10,
               crossAxisSpacing: 10,
-              childAspectRatio: 0.95,
+              childAspectRatio: s.homeCols == 4 ? 0.82 : 0.95,
               children: [
-                BigTile(
-                  icon: Icons.menu_book_rounded,
-                  label: context.tr('home_quran'),
-                  onTap: () => widget.onOpenTab(1),
-                ),
-                BigTile(
-                  icon: Icons.auto_stories_rounded,
-                  label: context.tr('home_hadith'),
-                  onTap: () => _push(const HadithHomeScreen()),
-                ),
-                BigTile(
-                  icon: Icons.local_library_rounded,
-                  label: context.tr('home_library'),
-                  onTap: () => _push(const LibraryScreen()),
-                ),
-                BigTile(
-                  icon: Icons.palette_rounded,
-                  label: context.tr('home_tajweed'),
-                  onTap: () => _push(const TajweedScreen()),
-                ),
-                BigTile(
-                  icon: Icons.wb_twilight_rounded,
-                  label: context.tr('home_adhkar'),
-                  onTap: () => widget.onOpenTab(2),
-                ),
-                BigTile(
-                  icon: Icons.radio_button_checked,
-                  label: context.tr('home_tasbeeh'),
-                  onTap: () => _push(const TasbeehScreen()),
-                ),
-                BigTile(
-                  icon: Icons.task_alt_rounded,
-                  label: context.tr('home_goals'),
-                  onTap: () => _push(const GoalsScreen()),
-                ),
-                BigTile(
-                  icon: Icons.wb_twilight_rounded,
-                  label: context.tr('home_fajr'),
-                  onTap: () => AdhkarMenuScreen.open(context, 'fajr'),
-                ),
-                BigTile(
-                  icon: Icons.directions_car_rounded,
-                  label: context.tr('home_car'),
-                  onTap: () => AdhkarMenuScreen.open(context, 'travel'),
-                ),
-                BigTile(
-                  icon: Icons.explore_rounded,
-                  label: context.tr('home_qibla'),
-                  onTap: () => widget.onOpenTab(4),
-                ),
-                BigTile(
-                  icon: Icons.headphones_rounded,
-                  label: context.tr('tab_listen'),
-                  onTap: () => widget.onOpenTab(3),
-                ),
-                BigTile(
-                  icon: Icons.radio_rounded,
-                  label: context.tr('live_title'),
-                  onTap: () => _push(const LiveScreen()),
-                ),
-                BigTile(
-                  icon: Icons.nights_stay_rounded,
-                  label: context.tr('ramadan_title'),
-                  onTap: () => _push(const RamadanScreen()),
-                ),
-                BigTile(
-                  icon: Icons.event_available_rounded,
-                  label: context.tr('fasting_title'),
-                  onTap: () => _push(const FastingScreen()),
-                ),
-                BigTile(
-                  icon: Icons.access_time_filled,
-                  label: context.tr('home_week_times'),
-                  onTap: () => _push(const PrayerTimesScreen()),
-                ),
-                BigTile(
-                  icon: Icons.volunteer_activism,
-                  label: context.tr('home_share_app'),
-                  onTap: () => _push(const ShareAppScreen()),
-                ),
-                BigTile(
-                  icon: Icons.forum_rounded,
-                  label: context.tr('home_contact'),
-                  onTap: () => _push(const ContactScreen()),
-                ),
-                BigTile(
-                  icon: Icons.settings,
-                  label: context.tr('home_settings'),
-                  onTap: () => _push(const SettingsScreen()),
-                ),
-                BigTile(
-                  icon: Icons.help_outline_rounded,
-                  label: context.tr('home_guide'),
-                  onTap: () => _push(const GuideScreen()),
-                ),
-                BigTile(
-                  icon: Icons.info_outline,
-                  label: context.tr('home_about'),
-                  onTap: () => _push(const AboutScreen()),
-                ),
+                for (final t in orderedHomeTiles(s.homeOrder))
+                  if (!s.homeHidden.contains(t.id))
+                    BigTile(
+                      icon: t.icon,
+                      label: context.tr(t.labelKey),
+                      onTap: () => _openTile(t.id),
+                    ),
               ],
             ),
           ),

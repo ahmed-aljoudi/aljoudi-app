@@ -93,6 +93,10 @@ class MainActivity : AudioServiceActivity() {
                             Feel.vibrate(this, call.argument<String>("level") ?: "light")
                         )
                         "beadClick" -> result.success(Feel.click(this))
+                        // هل صوت الأذان المحفوظ داخل التطبيق موجود فعلاً بـ res/raw؟
+                        "hasRaw" -> result.success(
+                            hasRawSound(call.argument<String>("name") ?: "")
+                        )
                         "dndAccess" -> result.success(SilentScheduler.dndAccess(this))
                         "openDndSettings" -> result.success(
                             tryStart(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) ||
@@ -105,6 +109,10 @@ class MainActivity : AudioServiceActivity() {
                 }
             }
     }
+
+    @Suppress("DiscouragedApi")
+    private fun hasRawSound(name: String): Boolean =
+        name.isNotEmpty() && resources.getIdentifier(name, "raw", packageName) != 0
 
     // أذان نزّلناه داخل التطبيق: نجهّزه مثل ملف المستخدم (بداية هادئة إذا اختار)
     private fun importAdhanFile(path: String, name: String, fade: Boolean, r: MethodChannel.Result) {

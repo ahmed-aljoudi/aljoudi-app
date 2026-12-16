@@ -67,10 +67,31 @@ class AlertSounds {
     null,
   );
 
+  /// أذانات داخل التطبيق ما لكيناها بالجهاز (إذا ما نزلت وقت البناء).
+  /// نخفيها حتى التنبيه يرجع لصوت الجهاز بدل ما يطلع ساكت.
+  static Set<String> missingBuiltIn = {};
+
+  /// نتأكد إن ملفات الأذان اللي داخل التطبيق موجودة فعلاً
+  static Future<void> checkBuiltIn() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    const ch = MethodChannel('aljoodi/system');
+    final missing = <String>{};
+    for (final v in MediaConfig.adhanVoices) {
+      if (v.file == null) continue;
+      try {
+        final ok = await ch.invokeMethod<bool>('hasRaw', {'name': v.file});
+        if (ok == false) missing.add(v.file!);
+      } catch (_) {
+        // ما نعرف: نخليه مثل ما هو
+      }
+    }
+    missingBuiltIn = missing;
+  }
+
   /// أصوات المؤذنين من ملف الإعدادات (إذا أضفنا تسجيلات)
   static List<AlertSound> get adhanVoices => [
     for (final v in MediaConfig.adhanVoices)
-      if (v.file != null)
+      if (v.file != null && !missingBuiltIn.contains(v.file))
         AlertSound(
           'adhan_${v.id}',
           'أذان: ${v.nameAr}',

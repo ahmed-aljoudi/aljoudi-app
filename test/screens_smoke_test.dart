@@ -1,3 +1,4 @@
+import 'package:aljoodi/screens/settings/home_customize_screen.dart';
 import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
 import 'package:aljoodi/screens/adhkar/adhkar_list_screen.dart';
 import 'package:aljoodi/data/adhkar_data.dart';
@@ -54,6 +55,7 @@ void main() {
                 .id;
         for (final entry in {
           'home': (BuildContext c) => HomeScreen(onOpenTab: (_) {}),
+          'home_custom': (BuildContext c) => const HomeCustomizeScreen(),
           'settings': (BuildContext c) => const SettingsScreen(),
           'tajweed': (BuildContext c) => const TajweedScreen(),
           'surahs': (BuildContext c) => const SurahListScreen(),

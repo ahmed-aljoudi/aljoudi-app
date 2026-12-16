@@ -26,9 +26,10 @@ class GoldDivider extends StatelessWidget {
 
 /// عنوان قسم
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key, this.icon});
+  const SectionTitle(this.text, {super.key, this.icon, this.trailing});
   final String text;
   final IconData? icon;
+  final Widget? trailing;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -47,6 +48,7 @@ class SectionTitle extends StatelessWidget {
               ).textTheme.titleLarge?.copyWith(color: AppColors.primary),
             ),
           ),
+          ?trailing,
         ],
       ),
     );

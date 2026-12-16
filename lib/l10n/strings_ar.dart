@@ -888,4 +888,15 @@ const Map<String, String> kStringsAr = {
   'qibla_sky_low_moon': 'القمر واطي قريب من الأفق، فالقراءة تقريبية.',
   'qibla_sky_moves':
       'الاتجاه يتحدّث وحده كل نص دقيقة، لأن الشمس والقمر يتحركون.',
+  'home_custom_title': 'تخصيص الرئيسية',
+  'home_custom_hint':
+      'اختار شنو يطلع بالرئيسية وبأي ترتيب. اسحب من الخطوط حتى ترتّب، والمفتاح يخفي أو يرجّع.',
+  'home_custom_cols': 'كم مربع بالسطر',
+  'home_custom_cards': 'البطاقات',
+  'home_custom_tiles': 'الأقسام',
+  'home_custom_reset': 'رجّع الرئيسية مثل ما جانت',
+  'home_custom_reset_q': 'ترجع كل الأقسام والبطاقات بترتيبها الأصلي؟',
+  'home_card_prayers': 'أوقات الصلاة اليوم',
+  'home_card_continue': 'كمّل من وين وقفت',
+  'home_card_dua': 'دعاء اليوم',
 };
