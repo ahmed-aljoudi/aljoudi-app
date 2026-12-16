@@ -153,6 +153,35 @@ class _SurahListScreenState extends State<SurahListScreen> {
               ),
             ),
           ),
+          if (s.hasStopMark && _query.isEmpty)
+            Card(
+              color: AppColors.accent.withValues(alpha: 0.18),
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
+                leading: Icon(
+                  Icons.bookmark_added,
+                  color: AppColors.primary,
+                  size: 32,
+                ),
+                title: Text(
+                  context.tr('stop_mark_continue'),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                subtitle: Text(
+                  '${_surahLabel(context, s.stopSurah)} • ${context.tr('ayah_n', {'n': context.num(s.stopAyah)})}',
+                  style: const TextStyle(fontSize: 16),
+                ),
+                trailing: const GoChevron(),
+                onTap: () =>
+                    _open(QuranService.pageOf(s.stopSurah, s.stopAyah)),
+              ),
+            ),
           if (s.lastQuranPage > 0 && _query.isEmpty)
             Card(
               color: AppColors.primary,

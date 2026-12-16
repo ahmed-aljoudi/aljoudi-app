@@ -10,6 +10,7 @@ import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../prayer_tasbeeh_screen.dart';
 
 /// قائمة أذكار قسم واحد، كل ذكر بيه عداد.
 /// اضغط على البطاقة حتى تعدّ، والعداد ينحفظ لحد نهاية اليوم.
@@ -76,6 +77,11 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
   @override
   Widget build(BuildContext context) {
     final items = widget.category.items;
+    final more = widget.category.more;
+    final guided = const {
+      'after_prayer',
+      'after_fajr_maghrib',
+    }.contains(widget.category.id);
     final finished = [
       for (var i = 0; i < items.length; i++)
         if ((_progress[i] ?? 0) >= items[i].count) i,
@@ -106,9 +112,35 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
       ),
       body: ListView.builder(
         padding: const EdgeInsets.symmetric(vertical: 10),
-        itemCount: items.length,
-        itemBuilder: (context, i) {
-          final d = items[i];
+        itemCount:
+            items.length +
+            (more.isEmpty ? 0 : more.length + 1) +
+            (guided ? 1 : 0),
+        itemBuilder: (context, row) {
+          // زر التسبيح خطوة خطوة بأول أذكار بعد الصلاة
+          if (guided) {
+            if (row == 0) {
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
+                child: FilledButton.tonalIcon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const PrayerTasbeehScreen(),
+                    ),
+                  ),
+                  icon: const Icon(Icons.touch_app_rounded),
+                  label: Text(context.tr('ptas_open')),
+                ),
+              );
+            }
+            row -= 1;
+          }
+          // بعد الأذكار الأساسية: عنوان "المزيد" وتحته الأذكار الإضافية
+          if (more.isNotEmpty && row == items.length) {
+            return _MoreHeader(count: more.length);
+          }
+          final i = row < items.length ? row : row - 1;
+          final d = i < items.length ? items[i] : more[i - items.length];
           final count = _progress[i] ?? 0;
           final done = count >= d.count;
           final text = _textOf(d);
@@ -227,6 +259,34 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _MoreHeader extends StatelessWidget {
+  const _MoreHeader({required this.count});
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
+      child: Row(
+        children: [
+          Icon(Icons.add_circle_outline, color: AppColors.accent),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              context.tr('adhkar_more', {'n': context.num(count)}),
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -179,6 +179,15 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
+          if (s.hasStopMark &&
+              QuranService.pageOf(s.stopSurah, s.stopAyah) != _page)
+            IconButton(
+              tooltip: context.tr('stop_mark_go'),
+              icon: const Icon(Icons.bookmark_added),
+              onPressed: () => _controller.jumpToPage(
+                QuranService.pageOf(s.stopSurah, s.stopAyah) - 1,
+              ),
+            ),
           IconButton(
             tooltip: context.tr('listen'),
             icon: const Icon(Icons.headphones),
@@ -528,7 +537,9 @@ class _MushafPageState extends State<_MushafPage> {
         // الآية اللي تنقرى هسه تتلوّن، وآخر آية وقفت عندها عليها لون خفيف
         final isPlaying =
             playing != null && playing.$1 == seg.surah && playing.$2 == a;
-        final isLast = s.lastQuranSurah == seg.surah && s.lastQuranAyah == a;
+        final isLast =
+            s.isStopMark(seg.surah, a) ||
+            (s.lastQuranSurah == seg.surah && s.lastQuranAyah == a);
         final bg = isPlaying
             ? pal.frame.withValues(alpha: 0.28)
             : isLast
@@ -568,6 +579,30 @@ class _MushafPageState extends State<_MushafPage> {
             recognizer: r,
           ),
         );
+        // علامة التوقف: شارة صغيرة بعد رقم الآية
+        if (s.isStopMark(seg.surah, a)) {
+          spans.add(
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: Semantics(
+                label: context.tr('stop_mark'),
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 2),
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: pal.frame,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.bookmark,
+                    size: widget.fontSize * 0.7,
+                    color: pal.page,
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
       }
       children.add(
         Text.rich(

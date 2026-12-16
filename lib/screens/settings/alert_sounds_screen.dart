@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/media_config.dart';
 import '../../l10n/strings.dart';
+import '../../services/adhan_downloads.dart';
 import '../../services/alert_sounds.dart';
 import '../../services/notification_service.dart';
 import '../../services/prayer_service.dart';
@@ -35,25 +37,28 @@ class AlertSoundsScreen extends StatelessWidget {
   }
 
   /// يسأل عن البداية الهادئة، بعدين يفتح ملفات الموبايل ويحفظ الصوت
+  /// يسأل: تريد بداية الأذان هادئة تعلى تدريجي؟ (null = لغى)
+  static Future<bool?> askFade(BuildContext context) => showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(ctx.tr('custom_adhan_fade_title')),
+      content: Text(ctx.tr('custom_adhan_fade_msg')),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text(ctx.tr('custom_adhan_fade_no')),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(ctx, true),
+          child: Text(ctx.tr('custom_adhan_fade_yes')),
+        ),
+      ],
+    ),
+  );
+
   static Future<String?> importAdhan(BuildContext context) async {
     final s = AppScope.read(context);
-    final fade = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(ctx.tr('custom_adhan_fade_title')),
-        content: Text(ctx.tr('custom_adhan_fade_msg')),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(ctx.tr('custom_adhan_fade_no')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(ctx.tr('custom_adhan_fade_yes')),
-          ),
-        ],
-      ),
-    );
+    final fade = await askFade(context);
     if (fade == null || !context.mounted) return null;
     final nav = Navigator.of(context);
     var loading = false;
@@ -274,26 +279,29 @@ class AlertSoundsScreen extends StatelessWidget {
                     subtitle: Text(context.tr('custom_adhan_intro')),
                   ),
                   for (final x in AlertSounds.custom)
-                    ListTile(
-                      leading: const Icon(Icons.music_note),
-                      title: Text(context.isAr ? x.nameAr : x.nameEn),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            tooltip: context.tr('preview_sound'),
-                            icon: const Icon(Icons.play_circle_outline),
-                            onPressed: () =>
-                                NotificationService.showTest(s, soundId: x.id),
-                          ),
-                          IconButton(
-                            tooltip: context.tr('custom_adhan_delete_title'),
-                            icon: const Icon(Icons.delete_outline),
-                            onPressed: () => deleteCustom(context, x),
-                          ),
-                        ],
+                    if (!x.id.startsWith('dl_'))
+                      ListTile(
+                        leading: const Icon(Icons.music_note),
+                        title: Text(context.isAr ? x.nameAr : x.nameEn),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: context.tr('preview_sound'),
+                              icon: const Icon(Icons.play_circle_outline),
+                              onPressed: () => NotificationService.showTest(
+                                s,
+                                soundId: x.id,
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: context.tr('custom_adhan_delete_title'),
+                              icon: const Icon(Icons.delete_outline),
+                              onPressed: () => deleteCustom(context, x),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
                   Padding(
                     padding: const EdgeInsets.all(12),
                     child: OutlinedButton.icon(
@@ -305,7 +313,9 @@ class AlertSoundsScreen extends StatelessWidget {
                 ],
               ),
             ),
-          if (AlertSounds.adhanVoices.isEmpty)
+          if (SystemService.android) const _DownloadableAdhans(),
+          if (AlertSounds.adhanVoices.isEmpty &&
+              MediaConfig.downloadableAdhans.isEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
               child: Text(
@@ -315,6 +325,135 @@ class AlertSoundsScreen extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// أذانات تنزل بضغطة: اسمعها، نزّل اللي يعجبك، وبعدها تشتغل بدون نت
+class _DownloadableAdhans extends StatelessWidget {
+  const _DownloadableAdhans();
+
+  Future<void> _download(BuildContext context, DownloadableAdhan a) async {
+    final s = AppScope.read(context);
+    final fade = await AlertSoundsScreen.askFade(context);
+    if (fade == null || !context.mounted) return;
+    final ok = await AdhanDownloads.download(s, a, fade: fade);
+    if (!context.mounted) return;
+    showSnack(context, context.tr(ok ? 'dl_adhan_done' : 'dl_adhan_failed'));
+  }
+
+  void _info(BuildContext context, DownloadableAdhan a) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(a.title(ctx.isAr)),
+        content: SelectableText(
+          '${ctx.tr('dl_adhan_credit')}: ${a.credit}\n'
+          '${ctx.tr('dl_adhan_license')}: ${a.license}\n'
+          '${ctx.tr('dl_adhan_source')}: ${a.sourcePage}\n\n'
+          '${ctx.tr('dl_adhan_changes')}',
+          style: const TextStyle(fontSize: 15, height: 1.6),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(ctx.tr('dl_adhan_close')),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return Card(
+      child: ValueListenableBuilder<Map<String, double>>(
+        valueListenable: AdhanDownloads.progress,
+        builder: (context, prog, _) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ListTile(
+              leading: Icon(
+                Icons.download_for_offline,
+                color: AppColors.primary,
+              ),
+              title: Text(
+                context.tr('dl_adhan_title'),
+                style: const TextStyle(fontSize: 19),
+              ),
+              subtitle: Text(context.tr('dl_adhan_intro')),
+            ),
+            for (final a in MediaConfig.downloadableAdhans)
+              _row(context, s, a, prog[a.id]),
+            const SizedBox(height: 6),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _row(
+    BuildContext context,
+    SettingsService s,
+    DownloadableAdhan a,
+    double? p,
+  ) {
+    final done = AdhanDownloads.isDownloaded(s, a);
+    final size = context.tr('dl_adhan_size', {
+      'n': context.num(a.sizeMb.toStringAsFixed(1)),
+    });
+    Widget trailing;
+    if (p != null) {
+      trailing = SizedBox(
+        width: 30,
+        height: 30,
+        child: CircularProgressIndicator(
+          strokeWidth: 3,
+          value: p < 0 ? null : p,
+        ),
+      );
+    } else if (done) {
+      final snd = AlertSounds.byId(a.soundId);
+      trailing = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: context.tr('preview_sound'),
+            icon: const Icon(Icons.play_circle_outline),
+            onPressed: () =>
+                NotificationService.showTest(s, soundId: a.soundId),
+          ),
+          IconButton(
+            tooltip: context.tr('custom_adhan_delete_title'),
+            icon: const Icon(Icons.delete_outline),
+            onPressed: () => AlertSoundsScreen.deleteCustom(context, snd),
+          ),
+        ],
+      );
+    } else {
+      trailing = FilledButton.tonalIcon(
+        onPressed: () => _download(context, a),
+        icon: const Icon(Icons.download),
+        label: Text(context.tr('dl_adhan_get')),
+      );
+    }
+    return ListTile(
+      leading: Icon(
+        done ? Icons.check_circle : Icons.mosque,
+        color: done ? AppColors.accent : AppColors.primaryMid,
+      ),
+      title: Text(a.title(context.isAr)),
+      subtitle: Text(
+        p == null
+            ? '${context.num(a.minutes)} • $size${done ? ' • ${context.tr('dl_adhan_ready')}' : ''}'
+            : context.tr(p < 0 ? 'custom_adhan_working' : 'dl_adhan_loading', {
+                'n': context.num((p * 100).round()),
+              }),
+      ),
+      trailing: trailing,
+      onLongPress: () => _info(context, a),
+      onTap: () => _info(context, a),
     );
   }
 }

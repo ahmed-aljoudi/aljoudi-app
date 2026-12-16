@@ -1,3 +1,6 @@
+import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
+import 'package:aljoodi/screens/adhkar/adhkar_list_screen.dart';
+import 'package:aljoodi/data/adhkar_data.dart';
 import 'package:aljoodi/config/library_config.dart';
 import 'package:aljoodi/screens/library/library_screen.dart';
 import 'package:aljoodi/l10n/strings.dart';
@@ -59,6 +62,13 @@ void main() {
           'prayers': (BuildContext c) => const PrayerTimesScreen(),
           'qibla': (BuildContext c) => const QiblaScreen(active: false),
           'tasbeeh': (BuildContext c) => const TasbeehScreen(),
+          'prayer_tasbeeh': (BuildContext c) => const PrayerTasbeehScreen(),
+          'adhkar_night': (BuildContext c) => AdhkarListScreen(
+            category: kAdhkar.firstWhere((x) => x.id == 'night'),
+          ),
+          'adhkar_after_prayer': (BuildContext c) => AdhkarListScreen(
+            category: kAdhkar.firstWhere((x) => x.id == 'after_prayer'),
+          ),
           'fasting': (BuildContext c) => const FastingScreen(),
           'ramadan': (BuildContext c) => const RamadanScreen(),
           'khatma': (BuildContext c) => KhatmaScreen(onOpen: (_) async {}),

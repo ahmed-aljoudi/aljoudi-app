@@ -28,6 +28,7 @@ import 'fasting/fasting_screen.dart';
 import 'hadith/hadith_screens.dart';
 import 'fasting/ramadan_screen.dart';
 import 'contact_screen.dart';
+import 'adhkar/adhkar_menu_screen.dart';
 import 'prayer_times_screen.dart';
 import 'settings_screen.dart';
 import 'share_app_screen.dart';
@@ -148,6 +149,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   icon: Icons.radio_button_checked,
                   label: context.tr('home_tasbeeh'),
                   onTap: () => _push(const TasbeehScreen()),
+                ),
+                BigTile(
+                  icon: Icons.wb_twilight_rounded,
+                  label: context.tr('home_fajr'),
+                  onTap: () => AdhkarMenuScreen.open(context, 'fajr'),
+                ),
+                BigTile(
+                  icon: Icons.directions_car_rounded,
+                  label: context.tr('home_car'),
+                  onTap: () => AdhkarMenuScreen.open(context, 'travel'),
                 ),
                 BigTile(
                   icon: Icons.explore_rounded,
@@ -549,7 +560,8 @@ class _ContinueCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final hasRead = s.lastQuranPage > 0;
+    final stop = s.hasStopMark;
+    final hasRead = s.lastQuranPage > 0 || stop;
     final hasHeard = s.lastHeardSurah > 0;
     if (!hasRead && !hasHeard) return const SizedBox.shrink();
     String where(int surah, int ayah) =>
@@ -560,18 +572,33 @@ class _ContinueCards extends StatelessWidget {
         children: [
           if (hasRead)
             Expanded(
-              child: _ContinueTile(
-                icon: Icons.menu_book_rounded,
-                title: context.tr('continue_reading'),
-                subtitle: s.lastQuranSurah > 0
-                    ? where(s.lastQuranSurah, s.lastQuranAyah)
-                    : context.tr('page_n', {'n': context.num(s.lastQuranPage)}),
-                onTap: () => onOpenReader(
-                  s.lastQuranSurah > 0
-                      ? QuranService.pageOf(s.lastQuranSurah, s.lastQuranAyah)
-                      : s.lastQuranPage,
-                ),
-              ),
+              // علامة التوقف اللي اختارها تتقدّم على آخر مكان فتحه
+              child: stop
+                  ? _ContinueTile(
+                      icon: Icons.bookmark_rounded,
+                      title: context.tr('stop_mark_continue'),
+                      subtitle: where(s.stopSurah, s.stopAyah),
+                      onTap: () => onOpenReader(
+                        QuranService.pageOf(s.stopSurah, s.stopAyah),
+                      ),
+                    )
+                  : _ContinueTile(
+                      icon: Icons.menu_book_rounded,
+                      title: context.tr('continue_reading'),
+                      subtitle: s.lastQuranSurah > 0
+                          ? where(s.lastQuranSurah, s.lastQuranAyah)
+                          : context.tr('page_n', {
+                              'n': context.num(s.lastQuranPage),
+                            }),
+                      onTap: () => onOpenReader(
+                        s.lastQuranSurah > 0
+                            ? QuranService.pageOf(
+                                s.lastQuranSurah,
+                                s.lastQuranAyah,
+                              )
+                            : s.lastQuranPage,
+                      ),
+                    ),
             ),
           if (hasRead && hasHeard) const SizedBox(width: 10),
           if (hasHeard)

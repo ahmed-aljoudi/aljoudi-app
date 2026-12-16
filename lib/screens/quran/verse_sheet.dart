@@ -60,6 +60,8 @@ class _VerseSheetState extends State<VerseSheet> {
                 color: AppColors.primary,
               ),
             ),
+            const SizedBox(height: 6),
+            _StopMarkButton(surah: widget.surah, ayah: widget.ayah),
             const SizedBox(height: 8),
             SegmentedButton<_Tab>(
               showSelectedIcon: false,
@@ -472,6 +474,38 @@ class _RangeSheetState extends State<_RangeSheet> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// "خليها علامة توقف": يحفظ الآية حتى يرجعلها من الرئيسية أو قائمة السور
+class _StopMarkButton extends StatelessWidget {
+  const _StopMarkButton({required this.surah, required this.ayah});
+  final int surah;
+  final int ayah;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final here = s.isStopMark(surah, ayah);
+    final messenger = ScaffoldMessenger.of(context);
+    return FilledButton.tonalIcon(
+      onPressed: () async {
+        final msg = here
+            ? context.tr('stop_mark_removed')
+            : context.tr('stop_mark_set', {'n': context.num(ayah)});
+        if (here) {
+          await s.clearStopMark();
+        } else {
+          await s.setStopMark(surah, ayah);
+        }
+        if (context.mounted) Navigator.pop(context);
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(msg)));
+      },
+      icon: Icon(here ? Icons.bookmark_remove : Icons.bookmark_add),
+      label: Text(context.tr(here ? 'stop_mark_remove' : 'stop_mark_make')),
     );
   }
 }

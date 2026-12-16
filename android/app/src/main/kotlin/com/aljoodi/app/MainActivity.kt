@@ -79,6 +79,12 @@ class MainActivity : AudioServiceActivity() {
                             result.success(true)
                         }
                         "importAdhan" -> startAdhanImport(call.argument<Boolean>("fade") ?: false, result)
+                        "importAdhanFile" -> importAdhanFile(
+                            call.argument<String>("path") ?: "",
+                            call.argument<String>("name") ?: "adhan",
+                            call.argument<Boolean>("fade") ?: false,
+                            result
+                        )
                         "deleteSound" -> {
                             AdhanImporter.delete(this, call.argument<String>("uri") ?: "")
                             result.success(true)
@@ -98,6 +104,23 @@ class MainActivity : AudioServiceActivity() {
                     result.error("system", e.message, null)
                 }
             }
+    }
+
+    // أذان نزّلناه داخل التطبيق: نجهّزه مثل ملف المستخدم (بداية هادئة إذا اختار)
+    private fun importAdhanFile(path: String, name: String, fade: Boolean, r: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            r.error("old_android", "needs Android 10", null)
+            return
+        }
+        Thread {
+            try {
+                val src = Uri.fromFile(java.io.File(path))
+                val (uri, n) = AdhanImporter.importFile(applicationContext, src, fade, name)
+                runOnUiThread { r.success(mapOf("uri" to uri, "name" to n)) }
+            } catch (e: Exception) {
+                runOnUiThread { r.error("failed", e.message, null) }
+            }
+        }.start()
     }
 
     // يفتح اختيار ملف صوت، والنتيجة ترجع بـ onActivityResult

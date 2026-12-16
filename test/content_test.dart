@@ -99,12 +99,30 @@ void main() {
       expect(identical(a, b), isFalse);
     });
 
+    test('أقسام الأذكار بدون تكرار بالمعرّف', () {
+      final ids = kAdhkar.map((c) => c.id).toList();
+      expect(ids.toSet().length, ids.length);
+    });
+
+    test('التسبيح بعد الصلاة مقسّم خطوات: 33 ثم 33 ثم 33 ثم تمام المئة', () {
+      for (final id in ['after_prayer', 'after_fajr_maghrib']) {
+        final c = kAdhkar.firstWhere((c) => c.id == id);
+        final counts = c.items.map((d) => d.count).toList();
+        final i = counts.indexOf(33);
+        expect(i, greaterThanOrEqualTo(0), reason: id);
+        expect(counts.sublist(i, i + 3), [33, 33, 33], reason: id);
+        expect(c.items[i + 3].count, 1, reason: id);
+      }
+    });
+
     test('كل الأذكار سليمة (نص أو آية، وعدد صحيح)', () {
       expect(kAdhkar.length, greaterThanOrEqualTo(4));
       for (final c in kAdhkar) {
         expect(c.items, isNotEmpty, reason: c.title);
-        for (final d in c.items) {
+        for (final d in [...c.items, ...c.more]) {
           expect(d.text != null || d.quran != null, isTrue);
+          // كل ذكر لازم يبين مصدره
+          expect(d.source, isNotNull, reason: d.text ?? c.title);
           expect(d.count, greaterThanOrEqualTo(1));
           final q = d.quran;
           if (q != null) {

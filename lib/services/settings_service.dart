@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/app_config.dart';
+import '../config/media_config.dart';
 import '../theme/app_theme.dart';
 import '../models/city.dart';
 import 'alert_sounds.dart';
@@ -121,6 +122,8 @@ class SettingsService extends ChangeNotifier {
   int lastQuranPage = 0; // 0 = بعد ما قرى
   int lastQuranSurah = 0; // آخر آية وقف عندها (0 = ما اكو)
   int lastQuranAyah = 0;
+  int stopSurah = 0; // علامة التوقف اللي يختارها هو بنفسه (0 = ما اكو)
+  int stopAyah = 0;
   int lastHeardSurah = 0; // آخر آية سمعها بالتلاوة آية بآية
   int lastHeardAyah = 0;
   String ayahReciter = 'ar.alafasy';
@@ -159,7 +162,7 @@ class SettingsService extends ChangeNotifier {
   String appTheme = 'system';
 
   /// مجموعة ألوان التطبيق (kPalettes)، الافتراضية الدافئة
-  String colorTheme = 'warm';
+  String colorTheme = 'teal'; // أول تنصيب: ألوان هادئة
 
   /// درجة الألوان: light فاتح، mid وسط (الافتراضي)، deep غامق
   String colorShade = 'mid';
@@ -311,6 +314,8 @@ class SettingsService extends ChangeNotifier {
     lastQuranPage = _prefs.getInt('lastQuranPage') ?? 0;
     lastQuranSurah = _prefs.getInt('lastQuranSurah') ?? 0;
     lastQuranAyah = _prefs.getInt('lastQuranAyah') ?? 0;
+    stopSurah = _prefs.getInt('stopSurah') ?? 0;
+    stopAyah = _prefs.getInt('stopAyah') ?? 0;
     lastHeardSurah = _prefs.getInt('lastHeardSurah') ?? 0;
     lastHeardAyah = _prefs.getInt('lastHeardAyah') ?? 0;
     ayahReciter = _prefs.getString('ayahReciter') ?? 'ar.alafasy';
@@ -336,7 +341,7 @@ class SettingsService extends ChangeNotifier {
     mushafColor = _prefs.getInt('mushafColor') ?? 0;
     nightMode = _prefs.getBool('nightMode') ?? false;
     appTheme = _prefs.getString('appTheme') ?? 'system';
-    colorTheme = _prefs.getString('colorTheme') ?? 'warm';
+    colorTheme = _prefs.getString('colorTheme') ?? 'teal';
     colorShade = _prefs.getString('colorShade') ?? 'mid';
     uiStyle = _prefs.getString('uiStyle') ?? 'flat';
     homeScene = _prefs.getString('homeScene') ?? 'none';
@@ -726,13 +731,23 @@ class SettingsService extends ChangeNotifier {
   void _syncCustomSounds() {
     AlertSounds.custom = [
       for (final c in customSounds)
-        AlertSound(
-          c['id']!,
-          'صوت من موبايلك: ${c['name']}',
-          'From your phone: ${c['name']}',
-          null,
-          uri: c['uri'],
-        ),
+        if (MediaConfig.downloadableAdhan(c['id']!.replaceFirst('dl_', ''))
+            case final d? when c['id']!.startsWith('dl_'))
+          AlertSound(
+            c['id']!,
+            'أذان: ${d.title(true)}',
+            'Adhan: ${d.title(false)}',
+            null,
+            uri: c['uri'],
+          )
+        else
+          AlertSound(
+            c['id']!,
+            'صوت من موبايلك: ${c['name']}',
+            'From your phone: ${c['name']}',
+            null,
+            uri: c['uri'],
+          ),
     ];
   }
 
@@ -1080,6 +1095,28 @@ class SettingsService extends ChangeNotifier {
     await _prefs.setInt('lastQuranSurah', surah);
     await _prefs.setInt('lastQuranAyah', ayah);
     if (notify) notifyListeners();
+  }
+
+  /// علامة التوقف: الآية اللي اختارها حتى يرجعلها بسهولة
+  bool get hasStopMark => stopSurah > 0 && stopAyah > 0;
+
+  bool isStopMark(int surah, int ayah) =>
+      stopSurah == surah && stopAyah == ayah;
+
+  Future<void> setStopMark(int surah, int ayah) async {
+    stopSurah = surah;
+    stopAyah = ayah;
+    await _prefs.setInt('stopSurah', surah);
+    await _prefs.setInt('stopAyah', ayah);
+    notifyListeners();
+  }
+
+  Future<void> clearStopMark() async {
+    stopSurah = 0;
+    stopAyah = 0;
+    await _prefs.remove('stopSurah');
+    await _prefs.remove('stopAyah');
+    notifyListeners();
   }
 
   /// آخر آية سمعها (حتى يكمل الاستماع من نفس المكان)

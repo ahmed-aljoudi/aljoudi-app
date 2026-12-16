@@ -23,6 +23,7 @@ import 'settings/silent_screen.dart';
 import 'settings/location_screen.dart';
 import 'settings/reliability_screen.dart';
 import 'settings/reminders_screen.dart';
+import 'about_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -30,204 +31,620 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final today = PrayerService.today(s);
     final lang = kLanguages.firstWhere(
       (l) => l.code == s.language,
       orElse: () => kLanguages.first,
     );
+    final android = defaultTargetPlatform == TargetPlatform.android;
+    final palette = paletteById(s.colorTheme);
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('settings_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [
-          // ---------------- شكل التطبيق ----------------
-          SectionTitle(context.tr('st_appearance'), icon: Icons.contrast),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(
-                    value: 'system',
-                    icon: const Icon(Icons.phone_android),
-                    label: _oneLine(context.tr('theme_system')),
-                  ),
-                  ButtonSegment(
-                    value: 'light',
-                    icon: const Icon(Icons.light_mode),
-                    label: _oneLine(context.tr('theme_light')),
-                  ),
-                  ButtonSegment(
-                    value: 'dark',
-                    icon: const Icon(Icons.dark_mode),
-                    label: _oneLine(context.tr('theme_dark')),
-                  ),
-                ],
-                selected: {s.appTheme},
-                onSelectionChanged: (v) => s.setAppTheme(v.first),
-              ),
-            ),
-          ),
-          Card(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 4),
-                  child: Text(
-                    context.tr('st_colors'),
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                const PaletteChooser(),
-                const Divider(height: 1),
-                _subTitle(context, 'ui_style_title'),
-                const UiStyleChooser(),
-                const Divider(height: 1),
-                _subTitle(context, 'scene_title'),
-                const SceneChooser(),
-                if (AppIconService.supported) ...[
-                  const Divider(height: 1),
-                  _NavTile(
-                    icon: Icons.apps_rounded,
-                    title: context.tr('icon_title'),
-                    subtitle: context.tr('icon_hint'),
-                    page: const AppIconScreen(),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: Icon(
-                      Icons.widgets_rounded,
-                      color: AppColors.primary,
-                      size: 28,
-                    ),
-                    title: Text(
-                      context.tr('widget_title'),
-                      style: const TextStyle(fontSize: 19),
-                    ),
-                    subtitle: Text(
-                      context.tr('widget_hint'),
-                      style: const TextStyle(fontSize: 15),
-                    ),
-                    trailing: Icon(
-                      Icons.add_circle_outline_rounded,
-                      color: AppColors.primary,
-                    ),
-                    onTap: () async {
-                      final manual = context.tr('widget_manual');
-                      await WidgetService.update(s);
-                      final ok = await WidgetService.pin();
-                      if (!ok && context.mounted) showSnack(context, manual);
-                    },
-                  ),
-                ],
-              ],
-            ),
-          ),
-          // ---------------- اللغة ----------------
-          SectionTitle(context.tr('st_language'), icon: Icons.translate),
-          Card(
-            child: _PickerTile(
-              icon: Icons.language,
-              title: context.tr('st_language'),
-              value: lang.nativeName,
-              onTap: () async {
-                final i = await pickOption(context, context.tr('st_language'), [
-                  for (final l in kLanguages) l.nativeName,
-                ], kLanguages.indexOf(lang));
-                if (i != null) {
-                  await s.setLanguage(kLanguages[i].code);
-                  await NotificationService.reschedule(s);
-                }
-              },
-            ),
-          ),
-          if (defaultTargetPlatform == TargetPlatform.android)
-            Card(
-              child: SwitchListTile(
-                secondary: Icon(
-                  Icons.system_update_rounded,
-                  color: AppColors.primary,
-                  size: 28,
-                ),
-                title: Text(
-                  context.tr('update_switch'),
-                  style: const TextStyle(fontSize: 19),
-                ),
-                subtitle: Text(
-                  context.tr('update_switch_hint'),
-                  style: const TextStyle(fontSize: 15),
-                ),
-                value: s.updatePromptOn,
-                onChanged: s.setUpdatePromptOn,
-              ),
-            ),
+          // ---------------- نهاري / ليلي ----------------
+          const _ThemeCard(),
 
-          // ---------------- المكان وطريقة الحساب ----------------
-          SectionTitle(
-            context.tr('st_place_method'),
-            icon: Icons.location_city,
-          ),
-          Card(
-            child: Column(
-              children: [
-                _PickerTile(
-                  icon: Icons.location_on,
-                  title: context.tr('st_place'),
-                  value: s.city.localName(s.language),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const LocationScreen()),
-                  ),
+          // ---------------- الألوان والشكل ----------------
+          _Group(
+            title: context.tr('st_g_look'),
+            children: [
+              _HubRow(
+                icon: Icons.palette_rounded,
+                tint: const Color(0xFF7E6BC4),
+                title: context.tr('st_g_look_row'),
+                value: context.isAr ? palette.nameAr : palette.nameEn,
+                page: const _LookPage(),
+              ),
+              if (AppIconService.supported) ...[
+                _HubRow(
+                  icon: Icons.apps_rounded,
+                  tint: const Color(0xFF4E8FBF),
+                  title: context.tr('icon_title'),
+                  page: const AppIconScreen(),
                 ),
-                const Divider(height: 1),
-                _PickerTile(
-                  icon: Icons.calculate,
-                  title: context.tr('st_method'),
-                  value: context.tr('prayers_method_${s.methodKey}'),
+                _HubRow(
+                  icon: Icons.widgets_rounded,
+                  tint: const Color(0xFF5A9E8C),
+                  title: context.tr('widget_title'),
+                  value: context.tr('st_add'),
                   onTap: () async {
-                    final i = await pickOption(
-                      context,
-                      context.tr('st_method'),
-                      [
-                        for (final m in kCalcMethods)
-                          context.tr('prayers_method_${m.key}'),
-                      ],
-                      kCalcMethods.indexWhere((m) => m.key == s.methodKey),
-                    );
-                    if (i != null) s.setMethod(kCalcMethods[i].key);
+                    final manual = context.tr('widget_manual');
+                    await WidgetService.update(s);
+                    final ok = await WidgetService.pin();
+                    if (!ok && context.mounted) showSnack(context, manual);
                   },
                 ),
-                const Divider(height: 1),
-                SwitchListTile(
-                  secondary: Icon(
-                    Icons.wb_sunny_outlined,
-                    color: AppColors.primary,
-                    size: 28,
-                  ),
-                  title: Text(
-                    context.tr('st_asr_later'),
-                    style: const TextStyle(fontSize: 19),
-                  ),
-                  subtitle: Text(
-                    context.tr('st_asr_later_hint'),
-                    style: const TextStyle(fontSize: 15),
-                  ),
-                  value: s.hanafiAsr,
-                  onChanged: s.setHanafiAsr,
-                ),
               ],
-            ),
+            ],
           ),
 
-          // ---------------- تعديل الدقائق ----------------
-          SectionTitle(context.tr('st_offsets'), icon: Icons.tune),
+          // ---------------- المواقيت والموقع ----------------
+          _Group(
+            title: context.tr('st_place_method'),
+            children: [
+              _HubRow(
+                icon: Icons.location_on_rounded,
+                tint: const Color(0xFFD9785F),
+                title: context.tr('st_place'),
+                value: s.city.localName(s.language),
+                page: const LocationScreen(),
+              ),
+              _HubRow(
+                icon: Icons.calculate_rounded,
+                tint: const Color(0xFF4E8FBF),
+                title: context.tr('st_method'),
+                value: context.tr('prayers_method_${s.methodKey}'),
+                onTap: () async {
+                  final i = await pickOption(context, context.tr('st_method'), [
+                    for (final m in kCalcMethods)
+                      context.tr('prayers_method_${m.key}'),
+                  ], kCalcMethods.indexWhere((m) => m.key == s.methodKey));
+                  if (i != null) s.setMethod(kCalcMethods[i].key);
+                },
+              ),
+              _HubSwitch(
+                icon: Icons.wb_sunny_rounded,
+                tint: const Color(0xFFD4A24C),
+                title: context.tr('st_asr_later'),
+                subtitle: context.tr('st_asr_later_hint'),
+                value: s.hanafiAsr,
+                onChanged: s.setHanafiAsr,
+              ),
+              _HubRow(
+                icon: Icons.tune_rounded,
+                tint: const Color(0xFF6F8A9E),
+                title: context.tr('st_offsets'),
+                value: s.offsets.values.any((v) => v != 0)
+                    ? context.tr('st_offsets_changed')
+                    : null,
+                page: const _OffsetsPage(),
+              ),
+            ],
+          ),
+
+          // ---------------- الأذان والتنبيهات ----------------
+          _Group(
+            title: context.tr('st_notifications'),
+            children: [
+              _HubSwitch(
+                icon: Icons.campaign_rounded,
+                tint: const Color(0xFF3F8F7A),
+                title: context.tr('st_notify_at_adhan'),
+                value: s.notifyAtAdhan,
+                onChanged: s.setNotifyAtAdhan,
+              ),
+              _HubRow(
+                icon: Icons.music_note_rounded,
+                tint: const Color(0xFFC2668A),
+                title: context.tr('st_alert_sounds'),
+                page: const AlertSoundsScreen(),
+              ),
+              _HubSwitch(
+                icon: Icons.alarm_rounded,
+                tint: const Color(0xFFD4A24C),
+                title: context.tr('st_notify_before'),
+                subtitle: context.tr('st_before_n', {
+                  'n': context.num(s.minutesBefore),
+                }),
+                value: s.notifyBefore,
+                onChanged: s.setNotifyBefore,
+              ),
+              if (s.notifyBefore)
+                _HubRow(
+                  icon: Icons.timer_rounded,
+                  tint: const Color(0xFFD4A24C),
+                  title: context.tr('st_minutes_before'),
+                  value: context.tr('minutes_n', {
+                    'n': context.num(s.minutesBefore),
+                  }),
+                  onTap: () async {
+                    const options = [5, 10, 15, 20, 30];
+                    final i = await pickOption(
+                      context,
+                      context.tr('st_minutes_before'),
+                      [
+                        for (final o in options)
+                          context.tr('minutes_n', {'n': context.num(o)}),
+                      ],
+                      options.indexOf(s.minutesBefore),
+                    );
+                    if (i != null) s.setMinutesBefore(options[i]);
+                  },
+                ),
+              _HubRow(
+                icon: Icons.groups_rounded,
+                tint: const Color(0xFF4E8FBF),
+                title: context.tr('iqama_title'),
+                value: context.tr(s.iqamaOn ? 'st_on' : 'st_off'),
+                page: const IqamaScreen(),
+              ),
+              if (android)
+                _HubRow(
+                  icon: Icons.notifications_paused_rounded,
+                  tint: const Color(0xFF6F8A9E),
+                  title: context.tr('silent_title'),
+                  value: context.tr(s.silentOn ? 'st_on' : 'st_off'),
+                  page: const SilentScreen(),
+                ),
+              _HubRow(
+                icon: Icons.verified_rounded,
+                tint: const Color(0xFF3F8F7A),
+                title: context.tr('reliability_title'),
+                page: const ReliabilityScreen(),
+              ),
+              if (!kIsWeb) ...[
+                _HubRow(
+                  icon: Icons.verified_user_rounded,
+                  tint: const Color(0xFF5A9E8C),
+                  title: context.tr('st_allow_notifs'),
+                  onTap: () async {
+                    final ok = await NotificationService.requestPermissions();
+                    await NotificationService.reschedule(s);
+                    if (context.mounted) {
+                      showSnack(
+                        context,
+                        context.tr(ok ? 'st_notifs_on' : 'st_notifs_off'),
+                      );
+                    }
+                  },
+                ),
+                _HubRow(
+                  icon: Icons.notifications_rounded,
+                  tint: const Color(0xFF7E6BC4),
+                  title: context.tr('st_test_notif'),
+                  onTap: () => NotificationService.showTest(s),
+                ),
+              ],
+            ],
+          ),
+
+          // ---------------- الأذكار والتذكيرات ----------------
+          _Group(
+            title: context.tr('st_g_adhkar'),
+            children: [
+              _HubRow(
+                icon: Icons.nightlight_round,
+                tint: const Color(0xFF7E6BC4),
+                title: context.tr('st_reminders'),
+                subtitle: context.tr('st_reminders_hint'),
+                page: const RemindersScreen(),
+              ),
+            ],
+          ),
+
+          // ---------------- القرآن والتلاوة ----------------
+          _Group(
+            title: context.tr('st_quran'),
+            children: [
+              _HubRow(
+                icon: Icons.headphones_rounded,
+                tint: const Color(0xFF3F8F7A),
+                title: context.tr('st_reciter'),
+                value: s.reciterName.isEmpty
+                    ? context.tr('st_reciter_none')
+                    : s.reciterName,
+                page: const ListenScreen(),
+              ),
+              _HubRow(
+                icon: Icons.record_voice_over_rounded,
+                tint: const Color(0xFF4E8FBF),
+                title: context.tr('ayah_reciter'),
+                value: ayahReciterById(s.ayahReciter).name(s.language),
+                onTap: () => pickAyahReciter(context),
+              ),
+              _HubRow(
+                icon: Icons.g_translate_rounded,
+                tint: const Color(0xFF5A9E8C),
+                title: context.tr('st_translation'),
+                value: _editionLabel(
+                  context,
+                  QuranTextApi.edition(s.translationId),
+                ),
+                onTap: () async {
+                  final id = await pickEdition(
+                    context,
+                    'translation',
+                    s.translationId,
+                  );
+                  if (id != null) s.setTranslationId(id);
+                },
+              ),
+              _HubRow(
+                icon: Icons.auto_stories_rounded,
+                tint: const Color(0xFFD4A24C),
+                title: context.tr('st_tafsir'),
+                value: _editionLabel(context, QuranTextApi.edition(s.tafsirId)),
+                onTap: () async {
+                  final id = await pickEdition(context, 'tafsir', s.tafsirId);
+                  if (id != null) s.setTafsirId(id);
+                },
+              ),
+              _HubSwitch(
+                icon: Icons.menu_book_rounded,
+                tint: const Color(0xFF6F8A9E),
+                title: context.tr('follow_audio'),
+                subtitle: context.tr('follow_audio_hint'),
+                value: s.followAudio,
+                onChanged: s.setFollowAudio,
+              ),
+              _HubSwitch(
+                icon: Icons.data_saver_on_rounded,
+                tint: const Color(0xFF6F8A9E),
+                title: context.tr('ayah_save_data'),
+                subtitle: context.tr('ayah_save_data_hint'),
+                value: s.ayahSaveData,
+                onChanged: s.setAyahSaveData,
+              ),
+              _OfflineTile(ids: [s.translationId, s.tafsirId]),
+              const _AudioDownloadsTile(),
+            ],
+          ),
+
+          // ---------------- اللغة والخط ----------------
+          _Group(
+            title: context.tr('st_g_lang'),
+            children: [
+              _HubRow(
+                icon: Icons.translate_rounded,
+                tint: const Color(0xFF4E8FBF),
+                title: context.tr('st_language'),
+                value: lang.nativeName,
+                onTap: () async {
+                  final i = await pickOption(
+                    context,
+                    context.tr('st_language'),
+                    [for (final l in kLanguages) l.nativeName],
+                    kLanguages.indexOf(lang),
+                  );
+                  if (i != null) {
+                    await s.setLanguage(kLanguages[i].code);
+                    await NotificationService.reschedule(s);
+                  }
+                },
+              ),
+              _HubRow(
+                icon: Icons.format_size_rounded,
+                tint: const Color(0xFFC2668A),
+                title: context.tr('st_font'),
+                page: const _FontPage(),
+              ),
+              if (android)
+                _HubSwitch(
+                  icon: Icons.system_update_rounded,
+                  tint: const Color(0xFF3F8F7A),
+                  title: context.tr('update_switch'),
+                  subtitle: context.tr('update_switch_hint'),
+                  value: s.updatePromptOn,
+                  onChanged: s.setUpdatePromptOn,
+                ),
+            ],
+          ),
+
+          // ---------------- عن التطبيق ----------------
+          _Group(
+            title: context.tr('about_title'),
+            children: [
+              _HubRow(
+                icon: Icons.info_rounded,
+                tint: const Color(0xFF6F8A9E),
+                title: context.tr('about_title'),
+                page: const AboutScreen(),
+              ),
+            ],
+          ),
+          const SourceNote(textKey: 'source_alquran_cloud'),
+        ],
+      ),
+    );
+  }
+
+  static String _editionLabel(BuildContext context, TextEdition e) {
+    final name = context.isAr ? e.nameAr : e.nameEn;
+    return '${langName(e.lang)} · $name';
+  }
+}
+
+/// مجموعة إعدادات: عنوان صغير رمادي، وتحته بطاقة بيها الأسطر (مثل إعدادات الموبايل)
+class _Group extends StatelessWidget {
+  const _Group({required this.title, required this.children});
+  final String title;
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) {
+        rows.add(const Divider(height: 1, indent: 64, endIndent: 16));
+      }
+      rows.add(children[i]);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(26, 20, 26, 6),
+          child: Text(
+            title,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textSoft,
+            ),
+          ),
+        ),
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: Column(children: rows),
+        ),
+      ],
+    );
+  }
+}
+
+/// أيقونة صغيرة بمربع ملوّن ناعم
+class _HubIcon extends StatelessWidget {
+  const _HubIcon(this.icon, this.tint);
+  final IconData icon;
+  final Color tint;
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 38,
+    height: 38,
+    decoration: BoxDecoration(
+      color: tint.withValues(alpha: AppColors.dark ? .30 : .16),
+      borderRadius: BorderRadius.circular(11),
+    ),
+    child: Icon(icon, color: tint, size: 23),
+  );
+}
+
+/// سطر بالإعدادات: أيقونة، اسم، القيمة الحالية، وسهم يفتح صفحته
+class _HubRow extends StatelessWidget {
+  const _HubRow({
+    required this.icon,
+    required this.tint,
+    required this.title,
+    this.subtitle,
+    this.value,
+    this.page,
+    this.onTap,
+  });
+  final IconData icon;
+  final Color tint;
+  final String title;
+  final String? subtitle;
+  final String? value;
+  final Widget? page;
+  final VoidCallback? onTap;
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: const EdgeInsetsDirectional.fromSTEB(14, 4, 8, 4),
+      leading: _HubIcon(icon, tint),
+      title: Text(title, style: const TextStyle(fontSize: 18)),
+      subtitle: subtitle == null && value == null
+          ? null
+          : Text(
+              value ?? subtitle!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 15,
+                color: value != null
+                    ? AppColors.primaryMid
+                    : AppColors.textSoft,
+                fontWeight: value != null ? FontWeight.w700 : null,
+              ),
+            ),
+      trailing: GoChevron(color: AppColors.textSoft),
+      onTap:
+          onTap ??
+          () =>
+              Navigator.push(context, MaterialPageRoute(builder: (_) => page!)),
+    );
+  }
+}
+
+/// سطر بيه مفتاح تشغيل/إطفاء
+class _HubSwitch extends StatelessWidget {
+  const _HubSwitch({
+    required this.icon,
+    required this.tint,
+    required this.title,
+    this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+  final IconData icon;
+  final Color tint;
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  @override
+  Widget build(BuildContext context) {
+    return SwitchListTile(
+      contentPadding: const EdgeInsetsDirectional.fromSTEB(14, 4, 12, 4),
+      secondary: _HubIcon(icon, tint),
+      title: Text(title, style: const TextStyle(fontSize: 18)),
+      subtitle: subtitle == null
+          ? null
+          : Text(
+              subtitle!,
+              style: TextStyle(fontSize: 15, color: AppColors.textSoft),
+            ),
+      value: value,
+      onChanged: onChanged,
+    );
+  }
+}
+
+/// بالأعلى: صورتين صغيرة نهاري وليلي تختار منها، وتحتها "تلقائي مثل الموبايل"
+class _ThemeCard extends StatelessWidget {
+  const _ThemeCard();
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final auto = s.appTheme == 'system';
+    final shownDark = auto
+        ? MediaQuery.platformBrightnessOf(context) == Brightness.dark
+        : s.appTheme == 'dark';
+    Widget preview(bool dark) {
+      final selected = shownDark == dark;
+      final bg = dark ? const Color(0xFF1E2430) : const Color(0xFFF3F5F7);
+      final card = dark ? const Color(0xFF2C3442) : Colors.white;
+      final line = dark ? const Color(0xFF465062) : const Color(0xFFDDE3E8);
+      return Expanded(
+        child: GestureDetector(
+          onTap: () => s.setAppTheme(dark ? 'dark' : 'light'),
+          child: Column(
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                height: 150,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: bg,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: selected ? AppColors.primary : line,
+                    width: selected ? 3 : 1,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      height: 44,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [AppColors.primary, AppColors.primaryMid],
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    for (var i = 0; i < 3; i++)
+                      Container(
+                        height: 14,
+                        margin: const EdgeInsets.only(bottom: 7),
+                        decoration: BoxDecoration(
+                          color: card,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                context.tr(dark ? 'theme_dark' : 'theme_light'),
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                  color: selected ? AppColors.primary : null,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Card(
+      margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                preview(false),
+                const SizedBox(width: 18),
+                preview(true),
+              ],
+            ),
+            const SizedBox(height: 4),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                context.tr('st_auto_theme'),
+                style: const TextStyle(fontSize: 18),
+              ),
+              value: auto,
+              onChanged: (v) =>
+                  s.setAppTheme(v ? 'system' : (shownDark ? 'dark' : 'light')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// صفحة الألوان والشكل: الألوان، شكل الواجهة، وخلفية بطاقة الصلاة
+class _LookPage extends StatelessWidget {
+  const _LookPage();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(context.tr('st_g_look_row'))),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 30),
+        children: [
+          _Group(
+            title: context.tr('st_colors'),
+            children: const [PaletteChooser()],
+          ),
+          _Group(
+            title: context.tr('ui_style_title'),
+            children: const [UiStyleChooser()],
+          ),
+          _Group(
+            title: context.tr('scene_title'),
+            children: const [SceneChooser()],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// صفحة تعديل المواقيت بالدقائق
+class _OffsetsPage extends StatelessWidget {
+  const _OffsetsPage();
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final today = PrayerService.today(s);
+    return Scaffold(
+      appBar: AppBar(title: Text(context.tr('st_offsets'))),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 30),
+        children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.fromLTRB(22, 16, 22, 4),
             child: Text(
               context.tr('st_offsets_hint'),
               style: TextStyle(fontSize: 16, color: AppColors.textSoft),
@@ -271,227 +688,25 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
 
-          // ---------------- التنبيهات ----------------
-          SectionTitle(
-            context.tr('st_notifications'),
-            icon: Icons.notifications_active,
-          ),
+/// صفحة حجم الخط: خط التطبيق وخط المصحف
+class _FontPage extends StatelessWidget {
+  const _FontPage();
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(context.tr('st_font'))),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 30),
+        children: [
           Card(
-            child: Column(
-              children: [
-                SwitchListTile(
-                  secondary: Icon(
-                    Icons.alarm,
-                    color: AppColors.primary,
-                    size: 28,
-                  ),
-                  title: Text(
-                    context.tr('st_notify_before'),
-                    style: const TextStyle(fontSize: 19),
-                  ),
-                  subtitle: Text(
-                    context.tr('st_before_n', {
-                      'n': context.num(s.minutesBefore),
-                    }),
-                    style: const TextStyle(fontSize: 15),
-                  ),
-                  value: s.notifyBefore,
-                  onChanged: s.setNotifyBefore,
-                ),
-                const Divider(height: 1),
-                _PickerTile(
-                  icon: Icons.timer,
-                  title: context.tr('st_minutes_before'),
-                  value: context.tr('minutes_n', {
-                    'n': context.num(s.minutesBefore),
-                  }),
-                  onTap: () async {
-                    const options = [5, 10, 15, 20, 30];
-                    final i = await pickOption(
-                      context,
-                      context.tr('st_minutes_before'),
-                      [
-                        for (final o in options)
-                          context.tr('minutes_n', {'n': context.num(o)}),
-                      ],
-                      options.indexOf(s.minutesBefore),
-                    );
-                    if (i != null) s.setMinutesBefore(options[i]);
-                  },
-                ),
-                const Divider(height: 1),
-                SwitchListTile(
-                  secondary: Icon(
-                    Icons.campaign,
-                    color: AppColors.primary,
-                    size: 28,
-                  ),
-                  title: Text(
-                    context.tr('st_notify_at_adhan'),
-                    style: const TextStyle(fontSize: 19),
-                  ),
-                  value: s.notifyAtAdhan,
-                  onChanged: s.setNotifyAtAdhan,
-                ),
-                const Divider(height: 1),
-                _NavTile(
-                  icon: Icons.groups_rounded,
-                  title: context.tr('iqama_title'),
-                  subtitle: s.iqamaOn
-                      ? context.tr('iqama_on_hint')
-                      : context.tr('iqama_off_hint'),
-                  page: const IqamaScreen(),
-                ),
-                if (defaultTargetPlatform == TargetPlatform.android) ...[
-                  const Divider(height: 1),
-                  _NavTile(
-                    icon: Icons.notifications_paused_rounded,
-                    title: context.tr('silent_title'),
-                    subtitle: s.silentOn
-                        ? context.tr('silent_on_hint')
-                        : context.tr('silent_off_hint'),
-                    page: const SilentScreen(),
-                  ),
-                ],
-                const Divider(height: 1),
-                _NavTile(
-                  icon: Icons.music_note_rounded,
-                  title: context.tr('st_alert_sounds'),
-                  subtitle: context.tr('st_alert_sounds_hint'),
-                  page: const AlertSoundsScreen(),
-                ),
-                const Divider(height: 1),
-                _NavTile(
-                  icon: Icons.nightlight_round,
-                  title: context.tr('st_reminders'),
-                  subtitle: context.tr('st_reminders_hint'),
-                  page: const RemindersScreen(),
-                ),
-                const Divider(height: 1),
-                _NavTile(
-                  icon: Icons.verified_rounded,
-                  title: context.tr('reliability_title'),
-                  subtitle: context.tr('reliability_hint'),
-                  page: const ReliabilityScreen(),
-                ),
-                if (!kIsWeb)
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        FilledButton.icon(
-                          onPressed: () async {
-                            final ok =
-                                await NotificationService.requestPermissions();
-                            await NotificationService.reschedule(s);
-                            if (context.mounted) {
-                              showSnack(
-                                context,
-                                context.tr(
-                                  ok ? 'st_notifs_on' : 'st_notifs_off',
-                                ),
-                              );
-                            }
-                          },
-                          icon: const Icon(Icons.verified_user),
-                          label: Text(context.tr('st_allow_notifs')),
-                        ),
-                        const SizedBox(height: 8),
-                        OutlinedButton.icon(
-                          onPressed: () => NotificationService.showTest(s),
-                          icon: const Icon(Icons.notifications),
-                          label: Text(context.tr('st_test_notif')),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-
-          // ---------------- القرآن ----------------
-          SectionTitle(context.tr('st_quran'), icon: Icons.menu_book_rounded),
-          Card(
-            child: Column(
-              children: [
-                _PickerTile(
-                  icon: Icons.headphones_rounded,
-                  title: context.tr('st_reciter'),
-                  value: s.reciterName.isEmpty
-                      ? context.tr('st_reciter_none')
-                      : s.reciterName,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const ListenScreen()),
-                  ),
-                ),
-                const Divider(height: 1),
-                _PickerTile(
-                  icon: Icons.record_voice_over,
-                  title: context.tr('ayah_reciter'),
-                  value: ayahReciterById(s.ayahReciter).name(s.language),
-                  onTap: () => pickAyahReciter(context),
-                ),
-                SwitchListTile(
-                  secondary: Icon(
-                    Icons.data_saver_on,
-                    color: AppColors.primary,
-                  ),
-                  title: Text(context.tr('ayah_save_data')),
-                  subtitle: Text(context.tr('ayah_save_data_hint')),
-                  value: s.ayahSaveData,
-                  onChanged: s.setAyahSaveData,
-                ),
-                SwitchListTile(
-                  secondary: Icon(Icons.auto_stories, color: AppColors.primary),
-                  title: Text(context.tr('follow_audio')),
-                  subtitle: Text(context.tr('follow_audio_hint')),
-                  value: s.followAudio,
-                  onChanged: s.setFollowAudio,
-                ),
-                const Divider(height: 1),
-                _PickerTile(
-                  icon: Icons.g_translate_rounded,
-                  title: context.tr('st_translation'),
-                  value: _editionLabel(
-                    context,
-                    QuranTextApi.edition(s.translationId),
-                  ),
-                  onTap: () async {
-                    final id = await pickEdition(
-                      context,
-                      'translation',
-                      s.translationId,
-                    );
-                    if (id != null) s.setTranslationId(id);
-                  },
-                ),
-                const Divider(height: 1),
-                _PickerTile(
-                  icon: Icons.auto_stories_rounded,
-                  title: context.tr('st_tafsir'),
-                  value: _editionLabel(
-                    context,
-                    QuranTextApi.edition(s.tafsirId),
-                  ),
-                  onTap: () async {
-                    final id = await pickEdition(context, 'tafsir', s.tafsirId);
-                    if (id != null) s.setTafsirId(id);
-                  },
-                ),
-                const Divider(height: 1),
-                _OfflineTile(ids: [s.translationId, s.tafsirId]),
-                const Divider(height: 1),
-                const _AudioDownloadsTile(),
-              ],
-            ),
-          ),
-
-          // ---------------- حجم الخط ----------------
-          SectionTitle(context.tr('st_font'), icon: Icons.format_size),
-          Card(
+            margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(
@@ -512,13 +727,7 @@ class SettingsScreen extends StatelessWidget {
                         (1.15, 'st_font_large'),
                         (1.3, 'st_font_xlarge'),
                       ])
-                        ButtonSegment(
-                          value: v,
-                          label: Text(
-                            context.tr(k),
-                            style: const TextStyle(fontSize: 17),
-                          ),
-                        ),
+                        ButtonSegment(value: v, label: _oneLine(context.tr(k))),
                     ],
                     selected: {s.textScale},
                     onSelectionChanged: (v) => s.setTextScale(v.first),
@@ -555,15 +764,9 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SourceNote(textKey: 'source_alquran_cloud'),
         ],
       ),
     );
-  }
-
-  static String _editionLabel(BuildContext context, TextEdition e) {
-    final name = context.isAr ? e.nameAr : e.nameEn;
-    return '${langName(e.lang)} · $name';
   }
 }
 
@@ -873,73 +1076,11 @@ class _AudioDownloadsTile extends StatelessWidget {
   }
 }
 
-Widget _subTitle(BuildContext context, String key) => Padding(
-  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 4),
-  child: Text(
-    context.tr(key),
-    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-  ),
-);
-
 /// كلمة وحدة بسطر واحد: تصغر شوي إذا الشاشة ضيّقة بدل ما تنكسر الكلمة
 Widget _oneLine(String text) => FittedBox(
   fit: BoxFit.scaleDown,
   child: Text(text, maxLines: 1, softWrap: false),
 );
-
-class _NavTile extends StatelessWidget {
-  const _NavTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.page,
-  });
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final Widget page;
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(icon, color: AppColors.primary, size: 28),
-      title: Text(title, style: const TextStyle(fontSize: 19)),
-      subtitle: Text(subtitle, style: const TextStyle(fontSize: 15)),
-      trailing: const GoChevron(),
-      onTap: () =>
-          Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
-    );
-  }
-}
-
-class _PickerTile extends StatelessWidget {
-  const _PickerTile({
-    required this.icon,
-    required this.title,
-    required this.value,
-    required this.onTap,
-  });
-  final IconData icon;
-  final String title;
-  final String value;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(icon, color: AppColors.primary, size: 28),
-      title: Text(title, style: const TextStyle(fontSize: 19)),
-      subtitle: Text(
-        value,
-        style: TextStyle(
-          fontSize: 17,
-          color: AppColors.primaryMid,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      trailing: const GoChevron(),
-      onTap: onTap,
-    );
-  }
-}
 
 class _OffsetRow extends StatelessWidget {
   const _OffsetRow({

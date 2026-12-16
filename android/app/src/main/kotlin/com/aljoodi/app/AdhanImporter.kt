@@ -29,8 +29,8 @@ object AdhanImporter {
 
     private class Pcm(var data: ShortArray, var size: Int, val rate: Int)
 
-    fun importFile(ctx: Context, src: Uri, fade: Boolean): Pair<String, String> {
-        val name = displayName(ctx, src)
+    fun importFile(ctx: Context, src: Uri, fade: Boolean, nameOverride: String? = null): Pair<String, String> {
+        val name = nameOverride ?: displayName(ctx, src)
         val safe = name.replace(Regex("[^\\p{L}\\p{N} _-]"), "").trim().ifEmpty { "adhan" }
         val stamp = System.currentTimeMillis()
         val pcm = try {
@@ -42,9 +42,16 @@ object AdhanImporter {
             if (fade) applyFade(pcm)
             insert(ctx, "${safe}_$stamp.wav", "audio/wav") { writeWav(it, pcm) }
         } else {
-            val mime = ctx.contentResolver.getType(src) ?: "audio/mpeg"
+            val mime = ctx.contentResolver.getType(src)
+                ?: when (src.path?.substringAfterLast('.', "")?.lowercase()) {
+                    "webm" -> "audio/webm"
+                    "ogg", "oga" -> "audio/ogg"
+                    "wav" -> "audio/wav"
+                    else -> "audio/mpeg"
+                }
             val ext = when {
                 mime.contains("ogg") -> "ogg"
+                mime.contains("webm") -> "webm"
                 mime.contains("wav") -> "wav"
                 mime.contains("mp4") || mime.contains("aac") || mime.contains("m4a") -> "m4a"
                 else -> "mp3"

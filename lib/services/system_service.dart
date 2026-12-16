@@ -104,6 +104,21 @@ class SystemService {
     return (uri: r['uri'] as String, name: r['name'] as String);
   }
 
+  /// أذان نزّلناه داخل التطبيق: نجهّزه حتى يشتغل بالإشعار
+  static Future<String> importAdhanFile({
+    required String path,
+    required String name,
+    required bool fade,
+  }) async {
+    if (!android) throw 'unsupported';
+    final r = await _channel.invokeMethod<Map>('importAdhanFile', {
+      'path': path,
+      'name': name,
+      'fade': fade,
+    });
+    return r!['uri'] as String;
+  }
+
   static Future<void> deleteSound(String uri) async {
     if (!android) return;
     try {

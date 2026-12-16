@@ -1,3 +1,4 @@
+import 'adhkar_more.dart';
 import 'daily_duas.dart';
 
 /// ذكر واحد. إذا [quran] موجود، النص ينسحب من المصحف مباشرة.
@@ -27,6 +28,9 @@ class Dhikr {
   String? titleFor(bool isAr) => isAr ? title : (titleEn ?? title);
 }
 
+/// مجموعات الأقسام بقائمة الأذكار
+enum AdhkarGroup { day, prayer, life, duas }
+
 class AdhkarCategory {
   final String id;
   final String title;
@@ -34,6 +38,10 @@ class AdhkarCategory {
   final List<Dhikr> items;
   final String titleEn; // اسم القسم بالإنكليزي
   final String subtitleEn; // الوصف بالإنكليزي
+
+  /// فقرة "المزيد": أذكار صحيحة إضافية لنفس الوقت، تنعرض تحت الأساسية
+  final List<Dhikr> more;
+  final AdhkarGroup group;
   const AdhkarCategory(
     this.id,
     this.title,
@@ -41,6 +49,8 @@ class AdhkarCategory {
     this.items, {
     required this.titleEn,
     required this.subtitleEn,
+    this.more = const [],
+    this.group = AdhkarGroup.day,
   });
 
   String titleFor(bool isAr) => isAr ? title : titleEn;
@@ -601,10 +611,15 @@ const List<Dhikr> _afterFajrMaghrib = [
         'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',
     source: 'رواه ابن ماجه',
   ),
+  Dhikr(text: 'سُبْحَانَ اللَّهِ.', count: 33, source: 'رواه مسلم'),
+  Dhikr(text: 'الْحَمْدُ لِلَّهِ.', count: 33, source: 'رواه مسلم'),
+  Dhikr(text: 'اللَّهُ أَكْبَرُ.', count: 33, source: 'رواه مسلم'),
   Dhikr(
+    title: 'تمام المائة',
+    titleEn: 'Completing the hundred',
     text:
-        'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين لكل واحدة).',
-    instruction: 'وبعدها تكمل المائة بلا إله إلا الله وحده لا شريك له.',
+        'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
+    virtue: 'غُفرت خطاياه وإن كانت مثل زبد البحر.',
     source: 'رواه مسلم',
   ),
 ];
@@ -652,6 +667,7 @@ const List<Dhikr> _travel = [
 ];
 
 const List<AdhkarCategory> kAdhkar = [
+  // ---------------- أذكار اليوم والليلة ----------------
   AdhkarCategory(
     'morning',
     'أذكار الصباح',
@@ -669,20 +685,13 @@ const List<AdhkarCategory> kAdhkar = [
     subtitleEn: 'From after Asr until Maghrib',
   ),
   AdhkarCategory(
-    'after_prayer',
-    'أذكار بعد الصلاة',
-    'بعد السلام من الصلاة المفروضة',
-    _afterPrayer,
-    titleEn: 'After-Prayer Adhkar',
-    subtitleEn: 'After finishing an obligatory prayer',
-  ),
-  AdhkarCategory(
-    'after_fajr_maghrib',
-    'أذكار بعد الفجر والمغرب',
-    'أذكار خاصة بعد صلاتي الفجر والمغرب',
-    _afterFajrMaghrib,
-    titleEn: 'After Fajr & Maghrib',
-    subtitleEn: 'Special adhkar after the Fajr and Maghrib prayers',
+    'waking',
+    'أذكار الاستيقاظ',
+    'لما تصحى من النوم',
+    kWaking,
+    more: kWakingMore,
+    titleEn: 'On Waking Up',
+    subtitleEn: 'When you wake up',
   ),
   AdhkarCategory(
     'sleep',
@@ -692,12 +701,201 @@ const List<AdhkarCategory> kAdhkar = [
     titleEn: 'Bedtime Adhkar',
     subtitleEn: 'Before going to sleep',
   ),
+  // ---------------- الصلاة ----------------
+  AdhkarCategory(
+    'fajr',
+    'صلاة الفجر',
+    'فضلها العظيم وأذكارها',
+    kFajr,
+    group: AdhkarGroup.prayer,
+    titleEn: 'The Fajr Prayer',
+    subtitleEn: 'Its great reward and its adhkar',
+  ),
+  AdhkarCategory(
+    'adhan',
+    'الأذان',
+    'ما يقال عند سماع الأذان وبعده',
+    kAdhan,
+    group: AdhkarGroup.prayer,
+    titleEn: 'The Adhan',
+    subtitleEn: 'What to say during and after the adhan',
+  ),
+  AdhkarCategory(
+    'wudu',
+    'الوضوء والخلاء',
+    'قبل الوضوء وبعده',
+    kWudu,
+    more: kWuduMore,
+    group: AdhkarGroup.prayer,
+    titleEn: 'Wudu & Washroom',
+    subtitleEn: 'Before and after wudu',
+  ),
+  AdhkarCategory(
+    'mosque',
+    'المسجد',
+    'الطريق والدخول والخروج',
+    kMosque,
+    more: kMosqueMore,
+    group: AdhkarGroup.prayer,
+    titleEn: 'The Mosque',
+    subtitleEn: 'Going, entering and leaving',
+  ),
+  AdhkarCategory(
+    'in_prayer',
+    'أذكار داخل الصلاة',
+    'الاستفتاح والركوع والسجود والتشهد',
+    kInPrayer,
+    more: kInPrayerMore,
+    group: AdhkarGroup.prayer,
+    titleEn: 'Within the Prayer',
+    subtitleEn: 'Opening, ruku, sujud and tashahhud',
+  ),
+  AdhkarCategory(
+    'after_prayer',
+    'أذكار بعد الصلاة',
+    'بعد السلام من الصلاة المفروضة',
+    _afterPrayer,
+    more: kAfterPrayerMore,
+    group: AdhkarGroup.prayer,
+    titleEn: 'After-Prayer Adhkar',
+    subtitleEn: 'After finishing an obligatory prayer',
+  ),
+  AdhkarCategory(
+    'after_fajr_maghrib',
+    'أذكار بعد الفجر والمغرب',
+    'أذكار خاصة بعد صلاتي الفجر والمغرب',
+    _afterFajrMaghrib,
+    group: AdhkarGroup.prayer,
+    titleEn: 'After Fajr & Maghrib',
+    subtitleEn: 'Special adhkar after the Fajr and Maghrib prayers',
+  ),
+  AdhkarCategory(
+    'duha',
+    'صلاة الضحى',
+    'من بعد الشروق لحد قبل الظهر',
+    kDuha,
+    group: AdhkarGroup.prayer,
+    titleEn: 'The Duha Prayer',
+    subtitleEn: 'From after sunrise until before Dhuhr',
+  ),
+  AdhkarCategory(
+    'night',
+    'قيام الليل والثلث الأخير',
+    'التهجد والوتر وأدعيتها',
+    kNight,
+    more: kNightMore,
+    group: AdhkarGroup.prayer,
+    titleEn: 'Night Prayer & Last Third',
+    subtitleEn: 'Tahajjud, witr and their supplications',
+  ),
+  // ---------------- مناسبات اليوم ----------------
   AdhkarCategory(
     'travel',
     'أذكار الركوب والسفر',
     'لما تركب السيارة أو تسافر',
     _travel,
+    group: AdhkarGroup.life,
     titleEn: 'Riding & Travel',
     subtitleEn: 'When you get in a car or set off on a journey',
+  ),
+  AdhkarCategory(
+    'home',
+    'البيت',
+    'الخروج من البيت والدخول إليه',
+    kHome,
+    more: kHomeMore,
+    group: AdhkarGroup.life,
+    titleEn: 'Home',
+    subtitleEn: 'Leaving and entering the home',
+  ),
+  AdhkarCategory(
+    'food',
+    'الطعام واللباس',
+    'قبل الأكل وبعده، والإفطار، ولبس الثوب',
+    kFood,
+    more: kFoodMore,
+    group: AdhkarGroup.life,
+    titleEn: 'Food & Clothing',
+    subtitleEn: 'Before and after eating, breaking the fast, dressing',
+  ),
+  AdhkarCategory(
+    'weather',
+    'المطر والريح والرعد',
+    'أذكار الجو',
+    kWeather,
+    more: kWeatherMore,
+    group: AdhkarGroup.life,
+    titleEn: 'Rain, Wind & Thunder',
+    subtitleEn: 'Weather adhkar',
+  ),
+  AdhkarCategory(
+    'sick',
+    'المريض والوجع والمصيبة',
+    'زيارة المريض والرقية والصبر',
+    kSick,
+    more: kSickMore,
+    group: AdhkarGroup.life,
+    titleEn: 'Sickness, Pain & Hardship',
+    subtitleEn: 'Visiting the sick, ruqyah and patience',
+  ),
+  AdhkarCategory(
+    'occasions',
+    'مناسبات اليوم',
+    'الغضب والعطاس والمجلس والأخبار',
+    kOccasions,
+    more: kOccasionsMore,
+    group: AdhkarGroup.life,
+    titleEn: 'Daily Occasions',
+    subtitleEn: 'Anger, sneezing, gatherings and news',
+  ),
+  // ---------------- أدعية وأذكار ----------------
+  AdhkarCategory(
+    'distress',
+    'الهم والكرب',
+    'أدعية تفرّج الهم والضيق',
+    kDistress,
+    more: kDistressMore,
+    group: AdhkarGroup.duas,
+    titleEn: 'Worry & Distress',
+    subtitleEn: 'Supplications for relief',
+  ),
+  AdhkarCategory(
+    'istighfar',
+    'الاستغفار والتوبة',
+    'بكل وقت',
+    kIstighfar,
+    more: kIstighfarMore,
+    group: AdhkarGroup.duas,
+    titleEn: 'Seeking Forgiveness',
+    subtitleEn: 'At any time',
+  ),
+  AdhkarCategory(
+    'tasbih',
+    'فضل التسبيح والتهليل',
+    'أذكار عظيمة الأجر',
+    kTasbih,
+    more: kTasbihMore,
+    group: AdhkarGroup.duas,
+    titleEn: 'Tasbih & Tahlil',
+    subtitleEn: 'Dhikr with great reward',
+  ),
+  AdhkarCategory(
+    'salawat',
+    'الصلاة على النبي ﷺ',
+    'صيغها وفضلها',
+    kSalawat,
+    more: kSalawatMore,
+    group: AdhkarGroup.duas,
+    titleEn: 'Blessings on the Prophet ﷺ',
+    subtitleEn: 'Its wordings and reward',
+  ),
+  AdhkarCategory(
+    'istikhara',
+    'الاستخارة',
+    'لما تحتار بأمر',
+    kIstikhara,
+    group: AdhkarGroup.duas,
+    titleEn: 'Istikhara',
+    subtitleEn: 'When you need to decide',
   ),
 ];
