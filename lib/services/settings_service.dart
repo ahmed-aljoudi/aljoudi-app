@@ -146,6 +146,9 @@ class SettingsService extends ChangeNotifier {
 
   /// مجموعة ألوان التطبيق (kPalettes)، الافتراضية الدافئة
   String colorTheme = 'warm';
+
+  /// درجة الألوان: light فاتح، mid وسط (الافتراضي)، deep غامق
+  String colorShade = 'mid';
   bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
   bool keepScreenOn = true;
   bool showTranslation = false;
@@ -300,6 +303,7 @@ class SettingsService extends ChangeNotifier {
     nightMode = _prefs.getBool('nightMode') ?? false;
     appTheme = _prefs.getString('appTheme') ?? 'system';
     colorTheme = _prefs.getString('colorTheme') ?? 'warm';
+    colorShade = _prefs.getString('colorShade') ?? 'mid';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
@@ -529,6 +533,12 @@ class SettingsService extends ChangeNotifier {
   Future<void> setNightMode(bool v) async {
     nightMode = v;
     await _prefs.setBool('nightMode', v);
+    notifyListeners();
+  }
+
+  Future<void> setColorShade(String v) async {
+    colorShade = const {'light', 'mid', 'deep'}.contains(v) ? v : 'mid';
+    await _prefs.setString('colorShade', colorShade);
     notifyListeners();
   }
 

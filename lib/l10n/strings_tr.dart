@@ -645,18 +645,21 @@ const Map<String, String> kStringsTr = {
       'Ses Aljoodi\'den ve alarm klasöründen kaldırılacak; onu kullanan namazlar cihaz sesine döner. Emin misiniz?',
   'library_title': 'Kütüphane',
   'home_library': 'Kütüphane',
-  'library_hint': 'Siyer, hadis kitapları ve tefsirler. Her kitap ilk seferde internetten açılır ve telefonunuza kaydedilir. İsterseniz tek dokunuşla tamamını indirip internetsiz okuyabilirsiniz.',
+  'library_hint':
+      'Siyer, hadis kitapları ve tefsirler. Her kitap ilk seferde internetten açılır ve telefonunuza kaydedilir. İsterseniz tek dokunuşla tamamını indirip internetsiz okuyabilirsiniz.',
   'lib_seerah': 'Siyer-i Nebi',
   'lib_books': 'Hadis, rekâik ve zikir kitapları',
   'lib_tafsirs': 'Meşhur ve nadir tefsirler',
-  'lib_tafsirs_hint': 'Bir tefsir, sonra bir sure seçin. Herhangi bir tefsiri ayete dokununca görünen tefsir yapabilirsiniz.',
+  'lib_tafsirs_hint':
+      'Bir tefsir, sonra bir sure seçin. Herhangi bir tefsiri ayete dokununca görünen tefsir yapabilirsiniz.',
   'lib_download': 'İnternetsiz okumak için indir',
   'lib_downloading': 'İndiriliyor… {n} / {m}',
   'lib_saved': 'Telefonunuzda kayıtlı: {mb} MB',
   'lib_offline_ready': 'Tamamı indirildi, internetsiz çalışır ({mb} MB)',
   'lib_not_saved': 'Henüz indirilmedi, internetten okunur',
   'lib_downloaded_all': 'İndirildi, artık internetsiz çalışır',
-  'lib_download_failed': 'İndirme tamamlanmadı. Bağlantınızı kontrol edip tekrar deneyin; inen kısım kayıtlı kalır.',
+  'lib_download_failed':
+      'İndirme tamamlanmadı. Bağlantınızı kontrol edip tekrar deneyin; inen kısım kayıtlı kalır.',
   'lib_delete': 'Telefondan sil',
   'lib_delete_title': '"{name}" telefonunuzdan silinsin mi?',
   'lib_delete_msg': 'İstediğiniz zaman tekrar indirebilirsiniz.',
@@ -664,31 +667,38 @@ const Map<String, String> kStringsTr = {
   'lib_stop': 'Durdur',
   'lib_chapters': 'Bölümler',
   'lib_open_failed': 'Bu sayfa açılmadı. İlk seferde internet gerekir.',
-  'lib_big': 'Büyük bir tefsir: her sure açtığınızda iner, ya da tamamını bir kerede indirin (zaman ve yer kaplar).',
+  'lib_big':
+      'Büyük bir tefsir: her sure açtığınızda iner, ya da tamamını bir kerede indirin (zaman ve yer kaplar).',
   'lib_use_as_tafsir': 'Ayete dokununca bunu göster',
   'lib_used_as_tafsir': 'Ayete dokununca gösterilen tefsir bu',
   'lib_pick_surah': 'Bir sure seçin',
   'lib_with_prev': 'Yukarıdaki {n}. ayetle birlikte açıklanmıştır',
   'lib_text_size': 'Yazı boyutu',
   'lib_source_books': 'Kaynak: Vikikaynak, özgür lisanslı metinler.',
-  'lib_sources': 'Kitaplar Vikikaynak\'tan, ek tefsirler tafsir_api projesi aracılığıyla QUL kütüphanesinden gelir. Hepsi serbestçe paylaşılabilen eski metinlerdir.',
+  'lib_sources':
+      'Kitaplar Vikikaynak\'tan, ek tefsirler tafsir_api projesi aracılığıyla QUL kütüphanesinden gelir. Hepsi serbestçe paylaşılabilen eski metinlerdir.',
   'more_editions': 'Daha fazla',
 
   'qibla_your_heading': 'Telefonunuz şu an kuzeyden {deg}°',
   'qibla_offset_on': 'Elle düzeltme açık: {deg}°',
-  'qibla_interference': 'Pusulayı bozan bir şey var; genelde metal, hoparlör, klima ya da kılıftaki mıknatıs. Biraz uzaklaşın ve 8 hareketini yapın.',
+  'qibla_interference':
+      'Pusulayı bozan bir şey var; genelde metal, hoparlör, klima ya da kılıftaki mıknatıs. Biraz uzaklaşın ve 8 hareketini yapın.',
   'qibla_tilt': 'Doğru ölçüm için telefonu düz tutun.',
   'qibla_calibrate': 'Pusulayı kalibre et',
   'qibla_calibrate_title': '8 hareketiyle kalibrasyon',
-  'qibla_calibrate_steps': '1. Kılıfta mıknatıs varsa çıkarın.\n2. Metal, hoparlör ve elektrikli cihazlardan uzaklaşın.\n3. Telefonu havada üç kez 8 (∞) şeklinde, çevirerek hareket ettirin.\n4. Tekrar düz tutun ve yönü kontrol edin.\n\nAynı yerde hâlâ yanlışsa aşağıdaki elle düzeltmeyi kullanabilirsiniz.',
+  'qibla_calibrate_steps':
+      '1. Kılıfta mıknatıs varsa çıkarın.\n2. Metal, hoparlör ve elektrikli cihazlardan uzaklaşın.\n3. Telefonu havada üç kez 8 (∞) şeklinde, çevirerek hareket ettirin.\n4. Tekrar düz tutun ve yönü kontrol edin.\n\nAynı yerde hâlâ yanlışsa aşağıdaki elle düzeltmeyi kullanabilirsiniz.',
   'qibla_manual_title': 'Elle düzeltme (isteğe bağlı)',
-  'qibla_manual_hint': 'Doğru kıbleyi biliyorsanız (örneğin cami mihrabı) ya da güneş görünüyorsa pusulayı düzeltebilirsiniz. Düzeltme yapıldığı yer içindir; yer değiştirirseniz yeniden yapın ya da silin.',
+  'qibla_manual_hint':
+      'Doğru kıbleyi biliyorsanız (örneğin cami mihrabı) ya da güneş görünüyorsa pusulayı düzeltebilirsiniz. Düzeltme yapıldığı yer içindir; yer değiştirirseniz yeniden yapın ya da silin.',
   'qibla_mosque_btn': 'Cami kıblesine göre ayarla',
   'qibla_mosque_title': 'Cami kıblesine göre ayarla',
-  'qibla_mosque_msg': 'Telefonu düz tutup üst kısmını tam mihraba çevirin, sonra "Ayarla"ya basın. Pusula bu yönü kıble kabul edecek.',
+  'qibla_mosque_msg':
+      'Telefonu düz tutup üst kısmını tam mihraba çevirin, sonra "Ayarla"ya basın. Pusula bu yönü kıble kabul edecek.',
   'qibla_sun_btn': 'Güneşle kalibre et',
   'qibla_sun_title': 'Güneşle kalibrasyon',
-  'qibla_sun_msg': 'Güneş şu an kuzeyden {deg}°. Telefonu düz tutup üst kısmını güneşe çevirin (güneşe doğrudan bakmayın), sonra "Ayarla"ya basın.',
+  'qibla_sun_msg':
+      'Güneş şu an kuzeyden {deg}°. Telefonu düz tutup üst kısmını güneşe çevirin (güneşe doğrudan bakmayın), sonra "Ayarla"ya basın.',
   'qibla_sun_night': 'Güneşle kalibrasyon yalnızca güneş varken çalışır.',
   'qibla_set': 'Ayarla',
   'qibla_cancel': 'Geri',
@@ -698,5 +708,11 @@ const Map<String, String> kStringsTr = {
   'qibla_offset_clear_msg': 'Pusula yalnızca telefonun ölçümüne geri döner.',
   'qibla_offset_cleared': 'Düzeltme silindi',
   'qibla_no_offset': 'Düzeltme yok',
-  'qibla_tech': 'Burada manyetik ve gerçek kuzey farkı: {dec}°, hesaba katıldı. Manyetik sensör: {f} µT (burada normali yaklaşık {e}).',
+  'qibla_tech':
+      'Burada manyetik ve gerçek kuzey farkı: {dec}°, hesaba katıldı. Manyetik sensör: {f} µT (burada normali yaklaşık {e}).',
+  'color_shade_title': 'Renk tonu',
+  'color_shade_light': 'Açık',
+  'color_shade_mid': 'Orta',
+  'color_shade_deep': 'Koyu',
+  'palette_night_hint': 'Bu renk karanlık modda daha güzel görünür.',
 };

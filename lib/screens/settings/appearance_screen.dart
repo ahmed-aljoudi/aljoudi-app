@@ -15,58 +15,93 @@ class PaletteChooser extends StatelessWidget {
     final s = AppScope.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-      child: Wrap(
-        spacing: 10,
-        runSpacing: 12,
-        alignment: WrapAlignment.center,
+      child: Column(
         children: [
-          for (final p in kPalettes)
-            Semantics(
-              button: true,
-              selected: p.id == s.colorTheme,
-              label: context.isAr ? p.nameAr : p.nameEn,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(16),
-                onTap: () => s.setColorTheme(p.id),
-                child: SizedBox(
-                  width: 92,
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 52,
-                        height: 52,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: p.gradient,
-                          ),
-                          border: Border.all(
-                            color: p.id == s.colorTheme
-                                ? AppColors.text
-                                : Colors.transparent,
-                            width: 3,
-                          ),
-                        ),
-                        child: p.id == s.colorTheme
-                            ? const Icon(Icons.check, color: Colors.white)
-                            : null,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        (context.isAr ? p.nameAr : p.nameEn).split(' (').first,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        style: const TextStyle(fontSize: 14),
-                      ),
-                    ],
-                  ),
+          _paletteWrap(context, s),
+          const SizedBox(height: 12),
+          Text(
+            context.tr('color_shade_title'),
+            style: TextStyle(fontSize: 15, color: AppColors.textSoft),
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final sh in const ['light', 'mid', 'deep'])
+                ChoiceChip(
+                  label: Text(context.tr('color_shade_$sh')),
+                  selected: s.colorShade == sh,
+                  onSelected: (_) => s.setColorShade(sh),
                 ),
+            ],
+          ),
+          if (paletteById(s.colorTheme).nightBg != null && !AppColors.dark)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                context.tr('palette_night_hint'),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: AppColors.textSoft),
               ),
             ),
         ],
       ),
+    );
+  }
+
+  Widget _paletteWrap(BuildContext context, SettingsService s) {
+    return Wrap(
+      spacing: 10,
+      runSpacing: 12,
+      alignment: WrapAlignment.center,
+      children: [
+        for (final p in kPalettes)
+          Semantics(
+            button: true,
+            selected: p.id == s.colorTheme,
+            label: context.isAr ? p.nameAr : p.nameEn,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () => s.setColorTheme(p.id),
+              child: SizedBox(
+                width: 92,
+                child: Column(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: p.gradient,
+                        ),
+                        border: Border.all(
+                          color: p.id == s.colorTheme
+                              ? AppColors.text
+                              : Colors.transparent,
+                          width: 3,
+                        ),
+                      ),
+                      child: p.id == s.colorTheme
+                          ? const Icon(Icons.check, color: Colors.white)
+                          : null,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      (context.isAr ? p.nameAr : p.nameEn).split(' (').first,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      style: const TextStyle(fontSize: 14),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

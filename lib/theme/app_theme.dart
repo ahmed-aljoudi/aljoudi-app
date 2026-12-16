@@ -15,6 +15,12 @@ class AppPalette {
   final Color pinkSoft;
   final Color cream; // خلفية الشاشات بالنهار
   final List<Color> gradient; // تدرّج العناوين
+  /// خلفية وبطاقات خاصة بالوضع الليلي (للألوان الليلية)، وإلا الافتراضية.
+  final Color? nightBg;
+  final Color? nightSurface;
+
+  /// من مجموعة الألوان الهادئة
+  final bool calm;
   const AppPalette({
     required this.id,
     required this.nameAr,
@@ -29,12 +35,277 @@ class AppPalette {
     required this.pinkSoft,
     required this.cream,
     required this.gradient,
+    this.nightBg,
+    this.nightSurface,
+    this.calm = false,
   });
+
+  /// لون هادئ من ثلاث ألوان بس: الأساسي والمساعد والخلفية.
+  /// الأساسي يتغمّق وحده لحد ما الكتابة البيضاء تبين عليه.
+  factory AppPalette.calm(
+    String id,
+    String nameAr,
+    String nameEn, {
+    required int base,
+    required int accent,
+    required int cream,
+    int? nightBg,
+  }) {
+    final b = Color(base);
+    final a = Color(accent);
+    final c = Color(cream);
+    final night = nightBg == null ? null : Color(nightBg);
+    final primary = ensureWhiteContrast(b, 4.5);
+    return AppPalette(
+      id: id,
+      nameAr: nameAr,
+      nameEn: nameEn,
+      primary: primary,
+      primaryDark: ensureWhiteContrast(
+        Color.lerp(b, Colors.white, night == null ? .12 : .0)!,
+        3.2,
+      ),
+      primaryMid: Color.lerp(b, Colors.white, .1)!,
+      primarySoft: Color.lerp(b, Colors.white, .84)!,
+      accent: a,
+      accentSoft: Color.lerp(a, Colors.white, .72)!,
+      pink: const Color(0xFFD8A7B1),
+      pinkSoft: const Color(0xFFF8E9EC),
+      cream: c,
+      gradient: [
+        Color.lerp(primary, Colors.black, .08)!,
+        Color.lerp(b, Colors.white, .12)!,
+        Color.lerp(a, Colors.white, .2)!,
+      ],
+      nightBg: night,
+      nightSurface: night == null ? null : Color.lerp(night, Colors.white, .07),
+      calm: true,
+    );
+  }
+
+  /// نسخة فاتحة أو غامقة من نفس الألوان (اختيار المستخدم).
+  AppPalette shaded(String shade) {
+    if (shade == 'light') {
+      Color l(Color c, double t) => Color.lerp(c, Colors.white, t)!;
+      return AppPalette(
+        id: id,
+        nameAr: nameAr,
+        nameEn: nameEn,
+        primary: ensureWhiteContrast(l(primary, .22), 3.4),
+        primaryDark: ensureWhiteContrast(l(primaryDark, .15), 3.0),
+        primaryMid: l(primaryMid, .15),
+        primarySoft: l(primarySoft, .35),
+        accent: accent,
+        accentSoft: l(accentSoft, .3),
+        pink: pink,
+        pinkSoft: pinkSoft,
+        cream: l(cream, .4),
+        gradient: [for (final c in gradient) l(c, .18)],
+        nightBg: nightBg,
+        nightSurface: nightSurface,
+        calm: calm,
+      );
+    }
+    if (shade == 'deep') {
+      Color k(Color c, double t) => Color.lerp(c, Colors.black, t)!;
+      return AppPalette(
+        id: id,
+        nameAr: nameAr,
+        nameEn: nameEn,
+        primary: k(primary, .22),
+        primaryDark: k(primaryDark, .12),
+        primaryMid: k(primaryMid, .18),
+        primarySoft: Color.lerp(primarySoft, primary, .08)!,
+        accent: k(accent, .08),
+        accentSoft: accentSoft,
+        pink: pink,
+        pinkSoft: pinkSoft,
+        cream: Color.lerp(cream, primary, .03)!,
+        gradient: [for (final c in gradient) k(c, .16)],
+        nightBg: nightBg,
+        nightSurface: nightSurface,
+        calm: calm,
+      );
+    }
+    return this;
+  }
+}
+
+/// نسبة التباين بين لونين (معيار WCAG).
+double contrastRatio(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  final hi = la > lb ? la : lb;
+  final lo = la > lb ? lb : la;
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/// يغمّق اللون شوية شوية لحد ما الكتابة البيضاء تبين عليه بوضوح.
+Color ensureWhiteContrast(Color c, double ratio) {
+  var out = c;
+  for (var i = 0; i < 40 && contrastRatio(out, Colors.white) < ratio; i++) {
+    out = Color.lerp(out, Colors.black, .04)!;
+  }
+  return out;
 }
 
 /// كل مجموعات الألوان. أول وحدة هي الافتراضية.
-/// حتى تضيف مجموعة: انسخ وحدة وغيّر ألوانها (تأكد الكتابة البيضاء تبين على primary).
-const List<AppPalette> kPalettes = [
+/// حتى تضيف لون هادئ: زيد سطر بـ [_calmPalettes] (الأساسي والمساعد والخلفية بس).
+final List<AppPalette> kPalettes = [..._classicPalettes, ..._calmPalettes];
+
+/// الألوان الهادئة: ١٤ نهاري و٤ ليلي. كلها اختيارية من الإعدادات.
+final List<AppPalette> _calmPalettes = [
+  AppPalette.calm(
+    'olive',
+    'زيتوني هادئ',
+    'Soft olive',
+    base: 0xFF5F7A61,
+    accent: 0xFFC9A96E,
+    cream: 0xFFF6F3EC,
+  ),
+  AppPalette.calm(
+    'green_gold',
+    'أخضر وذهبي',
+    'Green and gold',
+    base: 0xFF2F5D50,
+    accent: 0xFFC8A24A,
+    cream: 0xFFFAF6EC,
+  ),
+  AppPalette.calm(
+    'mint',
+    'نعناعي',
+    'Mint',
+    base: 0xFF5E9A8A,
+    accent: 0xFFE2C39A,
+    cream: 0xFFF2F8F5,
+  ),
+  AppPalette.calm(
+    'teal',
+    'تركوازي هادئ',
+    'Soft teal',
+    base: 0xFF4E8C8A,
+    accent: 0xFFD6B37E,
+    cream: 0xFFEFF7F6,
+  ),
+  AppPalette.calm(
+    'sky',
+    'أزرق سماوي',
+    'Sky blue',
+    base: 0xFF5B86A8,
+    accent: 0xFFD8B48A,
+    cream: 0xFFF1F5F9,
+  ),
+  AppPalette.calm(
+    'slate',
+    'أزرق رمادي',
+    'Slate',
+    base: 0xFF5E6B78,
+    accent: 0xFFB89F7A,
+    cream: 0xFFF3F4F6,
+  ),
+  AppPalette.calm(
+    'lavender',
+    'خزامى',
+    'Lavender',
+    base: 0xFF8C7BAE,
+    accent: 0xFFD7B98E,
+    cream: 0xFFF6F3FA,
+  ),
+  AppPalette.calm(
+    'mauve',
+    'بنفسجي رمادي',
+    'Mauve',
+    base: 0xFF8E7184,
+    accent: 0xFFCBA882,
+    cream: 0xFFF8F3F6,
+  ),
+  AppPalette.calm(
+    'dusty_rose',
+    'وردي هادئ',
+    'Dusty rose',
+    base: 0xFFB07A84,
+    accent: 0xFFD9B48F,
+    cream: 0xFFFBF3F3,
+  ),
+  AppPalette.calm(
+    'peach',
+    'خوخي',
+    'Peach',
+    base: 0xFFC98B6B,
+    accent: 0xFFE6C08F,
+    cream: 0xFFFFF5EE,
+  ),
+  AppPalette.calm(
+    'soft_orange',
+    'برتقالي دافئ',
+    'Soft orange',
+    base: 0xFFC2874E,
+    accent: 0xFFE3BE7E,
+    cream: 0xFFFFF7EC,
+  ),
+  AppPalette.calm(
+    'sand',
+    'رملي',
+    'Sand',
+    base: 0xFFA08460,
+    accent: 0xFFCDB58C,
+    cream: 0xFFF8F3EA,
+  ),
+  AppPalette.calm(
+    'soft_gold',
+    'ذهبي هادئ',
+    'Soft gold',
+    base: 0xFFA98B52,
+    accent: 0xFF7A6A4F,
+    cream: 0xFFFBF7EE,
+  ),
+  AppPalette.calm(
+    'coffee',
+    'قهوة',
+    'Coffee',
+    base: 0xFF7A5C48,
+    accent: 0xFFC9A27A,
+    cream: 0xFFF7F1EB,
+  ),
+  AppPalette.calm(
+    'night_blue',
+    'ليلي أزرق',
+    'Night blue',
+    base: 0xFF8FA8D0,
+    accent: 0xFFD4B47C,
+    cream: 0xFFF1F4FA,
+    nightBg: 0xFF141B2D,
+  ),
+  AppPalette.calm(
+    'night_green',
+    'ليلي أخضر',
+    'Night green',
+    base: 0xFF7FA89B,
+    accent: 0xFFC9A96E,
+    cream: 0xFFF2F7F5,
+    nightBg: 0xFF151B19,
+  ),
+  AppPalette.calm(
+    'night_violet',
+    'ليلي بنفسجي',
+    'Night violet',
+    base: 0xFFA898C8,
+    accent: 0xFFD2B58A,
+    cream: 0xFFF6F4FA,
+    nightBg: 0xFF1A1724,
+  ),
+  AppPalette.calm(
+    'night_grey',
+    'داكن رمادي',
+    'Dark grey',
+    base: 0xFF9AA6B2,
+    accent: 0xFFC9A96E,
+    cream: 0xFFF4F5F6,
+    nightBg: 0xFF16181B,
+  ),
+];
+
+const List<AppPalette> _classicPalettes = [
   AppPalette(
     id: 'warm',
     nameAr: 'دافئ (برتقالي وأصفر ووردي)',
@@ -141,7 +412,8 @@ class AppColors {
   /// مجموعة الألوان الحالية. تتغيّر من [AppTheme.applyPalette] بس.
   static AppPalette palette = kPalettes.first;
 
-  static const Color _darkBg = Color(0xFF17110D);
+  static const Color _defaultDarkBg = Color(0xFF17110D);
+  static Color get _darkBg => palette.nightBg ?? _defaultDarkBg;
   static Color _mixDark(Color c, double t) => Color.lerp(_darkBg, c, t)!;
 
   // اللون الأساسي (للأشرطة والأزرار، والكتابة البيضاء تبين عليه)
@@ -162,8 +434,9 @@ class AppColors {
   // خلفية الشاشات
   static Color get cream => dark ? _darkBg : palette.cream;
   // خلفية البطاقات والحقول والنوافذ
-  static Color get surface =>
-      dark ? const Color(0xFF241C17) : const Color(0xFFFFFFFF);
+  static Color get surface => dark
+      ? (palette.nightSurface ?? const Color(0xFF241C17))
+      : const Color(0xFFFFFFFF);
   // أبيض دائماً (للكتابة على الأشرطة والأزرار الملوّنة)
   static Color get white => const Color(0xFFFFFFFF);
   // كريمي فاتح دائماً (كتابة ثانوية على الخلفيات الملوّنة)
@@ -199,11 +472,15 @@ class AppTheme {
   static String? fontFor(String lang) =>
       lang == 'ar' || lang == 'en' ? uiFont : null;
 
-  /// يغيّر مجموعة ألوان التطبيق. يرجّع true إذا تغيّر شي.
-  static bool applyPalette(String id) {
-    final p = paletteById(id);
-    if (identical(AppColors.palette, p)) return false;
-    AppColors.palette = p;
+  static String _paletteKey = '';
+
+  /// يغيّر مجموعة ألوان التطبيق ودرجتها (light / mid / deep).
+  /// يرجّع true إذا تغيّر شي.
+  static bool applyPalette(String id, [String shade = 'mid']) {
+    final key = '$id/$shade';
+    if (key == _paletteKey) return false;
+    _paletteKey = key;
+    AppColors.palette = paletteById(id).shaded(shade);
     return true;
   }
 

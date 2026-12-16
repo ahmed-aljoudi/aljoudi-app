@@ -63,7 +63,10 @@ class _AljoodiAppState extends State<AljoodiApp> with WidgetsBindingObserver {
         builder: (context) {
           final s = AppScope.of(context);
           final darkChanged = AppTheme.applyDark(_wantDark(s));
-          final paletteChanged = AppTheme.applyPalette(s.colorTheme);
+          final paletteChanged = AppTheme.applyPalette(
+            s.colorTheme,
+            s.colorShade,
+          );
           if (darkChanged || paletteChanged) _repaintAll(context);
           return MaterialApp(
             title: isArabicBase(s.language)
