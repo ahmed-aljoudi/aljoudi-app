@@ -827,4 +827,9 @@ const Map<String, String> kStringsEn = {
       'The last hour of Friday is a time when prayers are answered. Please remember the maker of this app, his parents and family in your prayers.',
   'dua_us_notif': 'Weekly reminder to pray for us',
   'dua_us_notif_hint': 'Once a week, Friday after Asr. You can turn it off.',
+  'qfont_title': 'Quran font',
+  'qfont_amiri_quran': 'Amiri Quran (default)',
+  'qfont_scheherazade': 'Scheherazade',
+  'qfont_naskh': 'Clear Naskh',
+  'qfont_lateef': 'Lateef',
 };

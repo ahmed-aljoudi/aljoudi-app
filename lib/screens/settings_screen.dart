@@ -13,6 +13,7 @@ import '../services/quran_text_api.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../widgets/quran_font_picker.dart';
 import 'audio/listen_screen.dart';
 import 'settings/alert_sounds_screen.dart';
 import '../services/app_icon_service.dart';
@@ -760,6 +761,8 @@ class _FontPage extends StatelessWidget {
                       fontSize: s.quranFontSize,
                     ),
                   ),
+                  const SizedBox(height: 18),
+                  const QuranFontPicker(),
                 ],
               ),
             ),

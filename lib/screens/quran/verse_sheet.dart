@@ -91,7 +91,7 @@ class _VerseSheetState extends State<VerseSheet> {
                     widget.text,
                     textAlign: TextAlign.center,
                     textDirection: TextDirection.rtl,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTheme.quranFont,
                       fontSize: 24,
                       height: 2,

@@ -797,4 +797,9 @@ const Map<String, String> kStringsAr = {
       'ساعة الجمعة الأخيرة ساعة إجابة. لا تنسَ صاحب هذا التطبيق ووالديه وأهله من صالح دعائك.',
   'dua_us_notif': 'تذكير بالدعاء لنا كل جمعة',
   'dua_us_notif_hint': 'مرة بالأسبوع، الجمعة بعد العصر. تكدر تطفيه.',
+  'qfont_title': 'خط المصحف',
+  'qfont_amiri_quran': 'أميري قرآن (الأصلي)',
+  'qfont_scheherazade': 'شهرزاد',
+  'qfont_naskh': 'نسخ واضح',
+  'qfont_lateef': 'لطيف',
 };

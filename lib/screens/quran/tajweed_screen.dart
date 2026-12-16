@@ -147,7 +147,7 @@ class _RuleCardState extends State<_RuleCard> {
                         ),
                     ],
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTheme.quranFont,
                     fontSize: 24,
                     height: 1.9,

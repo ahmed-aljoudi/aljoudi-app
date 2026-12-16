@@ -29,6 +29,14 @@ class AppInfo {
         'assets/fonts/OFL-Tajawal.txt',
       );
       yield LicenseEntryWithLineBreaks(['خط تجوال - Tajawal font'], tajawal);
+      for (final (name, file) in const [
+        ('خط شهرزاد - Scheherazade New font', 'ScheherazadeNew'),
+        ('خط نسخ نوتو - Noto Naskh Arabic font', 'NotoNaskhArabic'),
+        ('خط لطيف - Lateef font', 'Lateef'),
+      ]) {
+        final text = await rootBundle.loadString('assets/fonts/OFL-$file.txt');
+        yield LicenseEntryWithLineBreaks([name], text);
+      }
       yield const LicenseEntryWithLineBreaks(
         ['نص القرآن الكريم - Tanzil Quran Text'],
         'Quran text: Tanzil Quran Text (Simple), Tanzil Project - https://tanzil.net\n'

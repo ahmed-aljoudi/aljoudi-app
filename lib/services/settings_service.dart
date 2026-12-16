@@ -128,6 +128,7 @@ class SettingsService extends ChangeNotifier {
   int minutesBefore = 10;
   double textScale = 1.0;
   double quranFontSize = 28;
+  String quranFontId = 'amiri_quran'; // خط المصحف
   int lastQuranPage = 0; // 0 = بعد ما قرى
   int lastQuranSurah = 0; // آخر آية وقف عندها (0 = ما اكو)
   int lastQuranAyah = 0;
@@ -328,6 +329,7 @@ class SettingsService extends ChangeNotifier {
     minutesBefore = _prefs.getInt('minutesBefore') ?? 10;
     textScale = _prefs.getDouble('textScale') ?? 1.0;
     quranFontSize = _prefs.getDouble('quranFontSize') ?? 28;
+    quranFontId = _prefs.getString('quranFontId') ?? 'amiri_quran';
     lastQuranPage = _prefs.getInt('lastQuranPage') ?? 0;
     lastQuranSurah = _prefs.getInt('lastQuranSurah') ?? 0;
     lastQuranAyah = _prefs.getInt('lastQuranAyah') ?? 0;
@@ -1061,6 +1063,12 @@ class SettingsService extends ChangeNotifier {
   Future<void> setTextScale(double v) async {
     textScale = v;
     await _prefs.setDouble('textScale', v);
+    notifyListeners();
+  }
+
+  Future<void> setQuranFontId(String id) async {
+    quranFontId = id;
+    await _prefs.setString('quranFontId', id);
     notifyListeners();
   }
 

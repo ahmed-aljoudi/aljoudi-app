@@ -463,7 +463,30 @@ class AppTheme {
 
   static const String uiFont = 'Tajawal';
   static const String duaFont = 'Amiri';
-  static const String quranFont = 'AmiriQuran';
+
+  /// خط القرآن المختار (يتغيّر من الإعدادات). الافتراضي أميري قرآن.
+  static String quranFont = 'AmiriQuran';
+
+  /// خطوط القرآن المتوفرة: كلها مجانية برخصة OFL ومحفوظة داخل التطبيق.
+  /// (المعرّف، اسم الخط، مفتاح الاسم الظاهر)
+  static const List<(String, String, String)> quranFonts = [
+    ('amiri_quran', 'AmiriQuran', 'qfont_amiri_quran'),
+    ('scheherazade', 'ScheherazadeNew', 'qfont_scheherazade'),
+    ('naskh', 'NotoNaskhArabic', 'qfont_naskh'),
+    ('lateef', 'Lateef', 'qfont_lateef'),
+  ];
+
+  static String quranFamilyFor(String id) => quranFonts
+      .firstWhere((f) => f.$1 == id, orElse: () => quranFonts.first)
+      .$2;
+
+  /// يغيّر خط القرآن. يرجّع true إذا تغيّر.
+  static bool applyQuranFont(String id) {
+    final family = quranFamilyFor(id);
+    if (quranFont == family) return false;
+    quranFont = family;
+    return true;
+  }
 
   /// خط Tajawal ما بيه حروف الكردية (ڕ ێ ۆ ڵ ە)، فللكردية نستعمل خط
   /// النظام (Noto) اللي يدعمها كاملة.

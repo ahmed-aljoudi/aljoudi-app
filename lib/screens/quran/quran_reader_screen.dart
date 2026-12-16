@@ -17,6 +17,7 @@ import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/arabic.dart';
 import '../../widgets/common.dart';
+import '../../widgets/quran_font_picker.dart';
 import '../audio/listen_screen.dart';
 import 'verse_sheet.dart';
 
@@ -390,6 +391,8 @@ class _ViewSettingsSheet extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 12),
+            const QuranFontPicker(),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(context.tr('night_mode')),

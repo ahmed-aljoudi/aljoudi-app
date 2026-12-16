@@ -52,6 +52,11 @@ flutter:
     - assets/data/
     - assets/images/
     - assets/sounds/
+    - assets/fonts/OFL-Amiri.txt
+    - assets/fonts/OFL-Tajawal.txt
+    - assets/fonts/OFL-ScheherazadeNew.txt
+    - assets/fonts/OFL-NotoNaskhArabic.txt
+    - assets/fonts/OFL-Lateef.txt
 
   fonts:
     - family: Tajawal
@@ -69,6 +74,15 @@ flutter:
     - family: AmiriQuran
       fonts:
         - asset: assets/fonts/AmiriQuran-Regular.ttf
+    - family: ScheherazadeNew
+      fonts:
+        - asset: assets/fonts/ScheherazadeNew-Regular.ttf
+    - family: NotoNaskhArabic
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic-Regular.ttf
+    - family: Lateef
+      fonts:
+        - asset: assets/fonts/Lateef-Regular.ttf
 
 # أيقونات أندرويد مرسومة يدوياً بـ android/app/src/main/res (القبة ويا الاسم
 # أساسية، والبقية خيارات من الإعدادات)، فهنا بس آيفون حتى ما تنمسح.

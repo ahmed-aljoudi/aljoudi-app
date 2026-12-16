@@ -21,6 +21,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:aljoodi/screens/adhkar/adhkar_menu_screen.dart';
 import 'package:aljoodi/screens/settings/reminders_screen.dart';
+import 'package:aljoodi/widgets/quran_font_picker.dart';
+import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/screens/settings/reliability_screen.dart';
 import 'package:aljoodi/screens/about_screen.dart';
 import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
@@ -54,6 +56,13 @@ void main() {
       'assets/fonts/Amiri-Bold.ttf',
     ]);
     await _loadFont('AmiriQuran', ['assets/fonts/AmiriQuran-Regular.ttf']);
+    await _loadFont('ScheherazadeNew', [
+      'assets/fonts/ScheherazadeNew-Regular.ttf',
+    ]);
+    await _loadFont('NotoNaskhArabic', [
+      'assets/fonts/NotoNaskhArabic-Regular.ttf',
+    ]);
+    await _loadFont('Lateef', ['assets/fonts/Lateef-Regular.ttf']);
     final flutterRoot =
         Platform.environment['FLUTTER_ROOT'] ?? '/opt/sdk/flutter';
     await _loadFont('MaterialIcons', [
@@ -184,6 +193,25 @@ void main() {
       const GoalsScreen(),
     ),
     '21_guide': ({'colorTheme': 'teal'}, const GuideScreen(openFirst: true)),
+    '23_quran_fonts': (
+      {'colorTheme': 'teal', 'quranFontId': 'scheherazade'},
+      const Scaffold(
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: QuranFontPicker(),
+          ),
+        ),
+      ),
+    ),
+    '24_mushaf_scheherazade': (
+      {'colorTheme': 'teal', 'quranFontId': 'scheherazade'},
+      const QuranReaderScreen(initialPage: 293),
+    ),
+    '25_mushaf_naskh': (
+      {'colorTheme': 'teal', 'quranFontId': 'naskh'},
+      const QuranReaderScreen(initialPage: 293),
+    ),
     '17_fajr_adhkar': (
       {'colorTheme': 'teal'},
       AdhkarListScreen(

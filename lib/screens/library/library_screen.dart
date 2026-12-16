@@ -606,7 +606,7 @@ class _TafsirSurahScreenState extends State<TafsirSurahScreen> {
                         '${su.verses[i]} ﴿${context.num(n)}﴾',
                         textDirection: TextDirection.rtl,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: AppTheme.quranFont,
                           fontSize: 22,
                           height: 2,

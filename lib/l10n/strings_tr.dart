@@ -902,4 +902,9 @@ const Map<String, String> kStringsTr = {
       'Cuma gününün son saati duaların kabul edildiği bir vakittir. Bu uygulamanın sahibini, anne babasını ve ailesini hayır dualarınızda unutmayın.',
   'dua_us_notif': 'Her cuma bize dua hatırlatması',
   'dua_us_notif_hint': 'Haftada bir, cuma ikindiden sonra. Kapatabilirsiniz.',
+  'qfont_title': 'Kur\'an yazı tipi',
+  'qfont_amiri_quran': 'Amiri Quran (varsayılan)',
+  'qfont_scheherazade': 'Scheherazade',
+  'qfont_naskh': 'Sade Nesih',
+  'qfont_lateef': 'Lateef',
 };
