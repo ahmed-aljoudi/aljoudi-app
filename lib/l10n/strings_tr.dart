@@ -835,6 +835,6 @@ const Map<String, String> kStringsTr = {
   'stop_mark_go': 'Okuma işaretine git',
   'sadaqa_title': 'Allah rızası için sadaka-i câriye',
   'sadaqa_text':
-      'Bu uygulama Allah rızası için bir sadaka-i câriyedir;\nannem ve babam, eşim, çocuklarım, kardeşlerim ve tüm ailem için.\n\nAllah\'ım, bizden kabul et ve onların sevap terazisine koy.',
+      'Bu uygulama Allah rızası için bir sadaka-i câriyedir;\nannem, babam ve tüm ailem için.\n\nAllah\'ım, bizden kabul et ve onların sevap terazisine koy.',
   'sadaqa_dua': 'Lütfen onları dualarınızda unutmayın',
 };

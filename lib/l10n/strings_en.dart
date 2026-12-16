@@ -758,6 +758,6 @@ const Map<String, String> kStringsEn = {
   'stop_mark_go': 'Go to reading mark',
   'sadaqa_title': 'An ongoing charity for the sake of Allah',
   'sadaqa_text':
-      'This app is an ongoing charity (sadaqah jariyah) for the sake of Allah,\nfor my father and mother, my wife, my children, my brothers and sisters, and all my family.\n\nO Allah, accept it from us and place it in the scale of their good deeds.',
+      'This app is an ongoing charity (sadaqah jariyah) for the sake of Allah,\nfor my father, my mother and all my family.\n\nO Allah, accept it from us and place it in the scale of their good deeds.',
   'sadaqa_dua': 'Please remember them in your prayers',
 };
