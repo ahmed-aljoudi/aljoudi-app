@@ -676,4 +676,10 @@ const Map<String, String> kStringsEn = {
       'On Fridays, extra reminders between the usual ones, since sending many prayers upon the Prophet ﷺ on Friday is recommended.',
   'salawat_sound': 'Reminder sound',
   'notif_salawat_title': 'Send prayers upon the Prophet ﷺ',
+  'ui_style_title': 'Interface style',
+  'ui_style_flat': 'Flat',
+  'ui_style_3d': '3D',
+  'ui_style_soft': 'Soft raised',
+  'scene_title': 'Prayer card background',
+  'scene_none': 'None',
 };

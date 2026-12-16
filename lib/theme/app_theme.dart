@@ -484,6 +484,15 @@ class AppTheme {
     return true;
   }
 
+  /// يغيّر شكل الواجهة: flat مسطّح، 3d مجسّم، soft ناعم بارز.
+  static bool applyStyle(String style) {
+    if (AppDeco.style == style) return false;
+    AppDeco.style = const {'flat', '3d', 'soft'}.contains(style)
+        ? style
+        : 'flat';
+    return true;
+  }
+
   /// يغيّر ألوان التطبيق كله لليلي أو النهاري. يرجّع true إذا تغيّر شي.
   static bool applyDark(bool dark) {
     if (AppColors.dark == dark) return false;
@@ -545,12 +554,24 @@ class AppTheme {
         actionsIconTheme: IconThemeData(color: AppColors.accent, size: 28),
       ),
       cardTheme: CardThemeData(
-        color: AppColors.surface,
-        elevation: 1.5,
+        color: AppDeco.soft ? AppColors.cream : AppColors.surface,
+        elevation: switch (AppDeco.style) {
+          '3d' => 5,
+          'soft' => 4,
+          _ => 1.5,
+        },
+        shadowColor: AppDeco.soft
+            ? AppDeco.shadeOf(AppColors.cream, .5)
+            : AppDeco.depth
+            ? const Color(0x66000000)
+            : null,
+        surfaceTintColor: Colors.transparent,
         margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: AppColors.accentSoft, width: 1),
+          borderRadius: BorderRadius.circular(AppDeco.soft ? 22 : 18),
+          side: AppDeco.soft
+              ? BorderSide(color: AppDeco.lightOf(AppColors.cream), width: 1.2)
+              : BorderSide(color: AppColors.accentSoft, width: 1),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
@@ -711,3 +732,184 @@ const MushafPalette kMushafNight = MushafPalette(
   banner: Color(0xFF3A2A1E),
   bannerText: Color(0xFFF2B33D),
 );
+
+/// زخرفة البطاقات والأزرار حسب شكل الواجهة اللي اختاره المستخدم:
+/// مسطّح (الافتراضي)، مجسّم (عمق وضوء من فوق)، أو ناعم بارز (نيومورفك).
+/// كل الأشكال تحافظ على وضوح الكتابة.
+class AppDeco {
+  AppDeco._();
+  static String style = 'flat';
+  static bool get soft => style == 'soft';
+  static bool get depth => style == '3d';
+
+  static Color lightOf(Color c) => AppColors.dark
+      ? Color.lerp(c, Colors.white, .07)!
+      : Color.lerp(c, Colors.white, .75)!;
+
+  static Color shadeOf(Color c, [double t = .2]) =>
+      Color.lerp(c, Colors.black, AppColors.dark ? .45 : t)!;
+
+  /// ظلال البروز للشكل الناعم (ضوء من فوق اليسار وظل من تحت اليمين)
+  static List<BoxShadow> softShadows(Color base, {double d = 6}) => [
+    BoxShadow(
+      color: lightOf(base).withValues(alpha: AppColors.dark ? .9 : .95),
+      offset: Offset(-d * .8, -d * .8),
+      blurRadius: d * 2,
+    ),
+    BoxShadow(
+      color: shadeOf(base).withValues(alpha: AppColors.dark ? .8 : .55),
+      offset: Offset(d * .8, d * .8),
+      blurRadius: d * 2,
+    ),
+  ];
+
+  /// بطاقة عادية (سطح فاتح)
+  static BoxDecoration surface({double radius = 18, bool pressed = false}) {
+    if (soft) {
+      final base = AppColors.cream;
+      return BoxDecoration(
+        color: base,
+        borderRadius: BorderRadius.circular(radius + 4),
+        gradient: pressed
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [shadeOf(base, .08), lightOf(base)],
+              )
+            : null,
+        boxShadow: pressed ? null : softShadows(base),
+      );
+    }
+    if (depth) {
+      return BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(AppColors.surface, Colors.white, .5)!,
+            Color.lerp(AppColors.surface, AppColors.primarySoft, .55)!,
+          ],
+        ),
+        // حواف مدوّرة تحتاج لون حافة واحد، فالبروز يجي من التدرّج والظل
+        border: Border.all(color: Colors.white.withValues(alpha: .55)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x40000000),
+            blurRadius: 14,
+            offset: Offset(0, 7),
+          ),
+          BoxShadow(
+            color: Color(0x1A000000),
+            blurRadius: 3,
+            offset: Offset(0, 2),
+          ),
+        ],
+      );
+    }
+    return BoxDecoration(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(color: AppColors.accentSoft),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x1F000000),
+          blurRadius: 3,
+          offset: Offset(0, 1),
+        ),
+      ],
+    );
+  }
+
+  /// بطاقة ملوّنة (مثل بطاقة الصلاة القادمة)، والكتابة عليها بيضاء
+  static BoxDecoration colored({double radius = 22}) {
+    final g = [AppColors.primary, AppColors.primaryMid];
+    if (soft) {
+      return BoxDecoration(
+        borderRadius: BorderRadius.circular(radius + 4),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color.lerp(g[1], Colors.white, .08)!, g[0]],
+        ),
+        boxShadow: softShadows(AppColors.cream, d: 8),
+      );
+    }
+    if (depth) {
+      return BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(g[1], Colors.white, .12)!,
+            g[0],
+            shadeOf(g[0], .18),
+          ],
+        ),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: .28),
+          width: 1.2,
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x55000000),
+            blurRadius: 18,
+            offset: Offset(0, 9),
+          ),
+        ],
+      );
+    }
+    return BoxDecoration(
+      borderRadius: BorderRadius.circular(radius),
+      gradient: LinearGradient(
+        begin: Alignment.topRight,
+        end: Alignment.bottomLeft,
+        colors: g,
+      ),
+      border: Border.all(color: AppColors.accent, width: 1.2),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x33000000),
+          blurRadius: 10,
+          offset: Offset(0, 4),
+        ),
+      ],
+    );
+  }
+
+  /// خلفية الأيقونة داخل الزر (دائرة)
+  static BoxDecoration iconBadge() {
+    if (soft) {
+      final base = AppColors.cream;
+      return BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [shadeOf(base, .07), lightOf(base)],
+        ),
+      );
+    }
+    if (depth) {
+      return BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: RadialGradient(
+          center: const Alignment(-.3, -.4),
+          colors: [
+            Color.lerp(AppColors.primarySoft, Colors.white, .6)!,
+            AppColors.primarySoft,
+          ],
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33000000),
+            blurRadius: 4,
+            offset: Offset(0, 2),
+          ),
+        ],
+      );
+    }
+    return BoxDecoration(shape: BoxShape.circle, color: AppColors.primarySoft);
+  }
+}

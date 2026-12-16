@@ -20,22 +20,35 @@ void main() {
       final mid = p.shaded('mid');
       final light = p.shaded('light');
       final deep = p.shaded('deep');
-      expect(contrastRatio(mid.primary, Colors.white), greaterThanOrEqualTo(4.5),
-          reason: p.id);
-      expect(contrastRatio(light.primary, Colors.white),
-          greaterThanOrEqualTo(3.4),
-          reason: '${p.id} light');
-      expect(contrastRatio(deep.primary, Colors.white),
-          greaterThan(contrastRatio(mid.primary, Colors.white)),
-          reason: '${p.id} deep');
-      expect(contrastRatio(mid.primaryDark, Colors.white),
-          greaterThanOrEqualTo(3.0),
-          reason: '${p.id} dark mode');
+      expect(
+        contrastRatio(mid.primary, Colors.white),
+        greaterThanOrEqualTo(4.5),
+        reason: p.id,
+      );
+      expect(
+        contrastRatio(light.primary, Colors.white),
+        greaterThanOrEqualTo(3.4),
+        reason: '${p.id} light',
+      );
+      expect(
+        contrastRatio(deep.primary, Colors.white),
+        greaterThan(contrastRatio(mid.primary, Colors.white)),
+        reason: '${p.id} deep',
+      );
+      expect(
+        contrastRatio(mid.primaryDark, Colors.white),
+        greaterThanOrEqualTo(3.0),
+        reason: '${p.id} dark mode',
+      );
       // الفاتح أفتح والغامق أغمق
-      expect(light.primary.computeLuminance(),
-          greaterThan(mid.primary.computeLuminance()));
-      expect(deep.primary.computeLuminance(),
-          lessThan(mid.primary.computeLuminance()));
+      expect(
+        light.primary.computeLuminance(),
+        greaterThan(mid.primary.computeLuminance()),
+      );
+      expect(
+        deep.primary.computeLuminance(),
+        lessThan(mid.primary.computeLuminance()),
+      );
     }
   });
 

@@ -18,6 +18,7 @@ import '../services/quran_service.dart';
 import '../services/settings_service.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
+import '../theme/scenes.dart';
 import '../utils/arabic.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
@@ -247,25 +248,11 @@ class _Header extends StatelessWidget {
           : Arabic.hijriMonthEn(hijri.hMonth),
       'y': context.num(hijri.hYear),
     });
-    return Container(
-      margin: const EdgeInsets.fromLTRB(14, 14, 14, 6),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        gradient: LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [AppColors.primary, AppColors.primaryMid],
-        ),
-        border: Border.all(color: AppColors.accent, width: 1.2),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x33000000),
-            blurRadius: 10,
-            offset: Offset(0, 4),
-          ),
-        ],
-      ),
+    final scene = sceneById(AppScope.of(context).homeScene);
+    final deco = AppDeco.colored();
+    final radius = deco.borderRadius as BorderRadius;
+    final content = Padding(
+      padding: EdgeInsets.fromLTRB(18, scene == null ? 16 : 120, 18, 20),
       child: Column(
         children: [
           Row(
@@ -337,6 +324,45 @@ class _Header extends StatelessWidget {
           ),
         ],
       ),
+    );
+    return Container(
+      margin: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+      decoration: deco,
+      child: scene == null
+          ? content
+          : ClipRRect(
+              borderRadius: radius,
+              child: Stack(
+                children: [
+                  Positioned.fill(child: SceneView(scene)),
+                  // تعتيم خفيف من الجوّا حتى الكتابة تبين بوضوح
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.black.withValues(alpha: .05),
+                            Colors.black.withValues(alpha: .45),
+                            Colors.black.withValues(alpha: .72),
+                          ],
+                          stops: const [0, .45, 1],
+                        ),
+                      ),
+                    ),
+                  ),
+                  DefaultTextStyle.merge(
+                    style: const TextStyle(
+                      shadows: [
+                        Shadow(color: Color(0xAA000000), blurRadius: 6),
+                      ],
+                    ),
+                    child: content,
+                  ),
+                ],
+              ),
+            ),
     );
   }
 }

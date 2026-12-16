@@ -753,4 +753,10 @@ const Map<String, String> kStringsTr = {
       'Cuma günü araya ek hatırlatmalar eklenir; Cuma günü çok salavat getirmek müstehaptır.',
   'salawat_sound': 'Hatırlatma sesi',
   'notif_salawat_title': 'Peygamber\'e ﷺ salavat getirin',
+  'ui_style_title': 'Arayüz stili',
+  'ui_style_flat': 'Düz',
+  'ui_style_3d': '3B',
+  'ui_style_soft': 'Yumuşak kabartma',
+  'scene_title': 'Namaz kartı arka planı',
+  'scene_none': 'Yok',
 };

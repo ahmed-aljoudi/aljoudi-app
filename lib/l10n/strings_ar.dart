@@ -650,4 +650,10 @@ const Map<String, String> kStringsAr = {
       'يوم الجمعة يزيد التذكير بين الأوقات، لأن الإكثار من الصلاة على النبي ﷺ بيه مستحب.',
   'salawat_sound': 'صوت التذكير',
   'notif_salawat_title': 'صلِّ على النبي ﷺ',
+  'ui_style_title': 'شكل الواجهة',
+  'ui_style_flat': 'مسطّح',
+  'ui_style_3d': 'مجسّم',
+  'ui_style_soft': 'ناعم بارز',
+  'scene_title': 'خلفية بطاقة الصلاة',
+  'scene_none': 'بدون',
 };

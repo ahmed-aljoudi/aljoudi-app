@@ -161,6 +161,12 @@ class SettingsService extends ChangeNotifier {
 
   /// درجة الألوان: light فاتح، mid وسط (الافتراضي)، deep غامق
   String colorShade = 'mid';
+
+  /// شكل الواجهة: flat مسطّح (الافتراضي)، 3d مجسّم، soft ناعم بارز
+  String uiStyle = 'flat';
+
+  /// خلفية بطاقة الصلاة بالرئيسية (مشهد جامع مرسوم)، none بدون
+  String homeScene = 'none';
   bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
   bool keepScreenOn = true;
   bool showTranslation = false;
@@ -329,6 +335,8 @@ class SettingsService extends ChangeNotifier {
     appTheme = _prefs.getString('appTheme') ?? 'system';
     colorTheme = _prefs.getString('colorTheme') ?? 'warm';
     colorShade = _prefs.getString('colorShade') ?? 'mid';
+    uiStyle = _prefs.getString('uiStyle') ?? 'flat';
+    homeScene = _prefs.getString('homeScene') ?? 'none';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
@@ -565,6 +573,18 @@ class SettingsService extends ChangeNotifier {
   Future<void> setNightMode(bool v) async {
     nightMode = v;
     await _prefs.setBool('nightMode', v);
+    notifyListeners();
+  }
+
+  Future<void> setUiStyle(String v) async {
+    uiStyle = const {'flat', '3d', 'soft'}.contains(v) ? v : 'flat';
+    await _prefs.setString('uiStyle', uiStyle);
+    notifyListeners();
+  }
+
+  Future<void> setHomeScene(String v) async {
+    homeScene = v;
+    await _prefs.setString('homeScene', v);
     notifyListeners();
   }
 

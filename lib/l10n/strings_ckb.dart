@@ -762,4 +762,10 @@ const Map<String, String> kStringsCkb = {
   'salawat_friday_hint': 'ڕۆژی هەینی بیرخستنەوەی زیاتر لە نێوان کاتەکاندا.',
   'salawat_sound': 'دەنگی بیرخستنەوە',
   'notif_salawat_title': 'صەڵەوات بدە لەسەر پێغەمبەر ﷺ',
+  'ui_style_title': 'شێوەی ڕووکار',
+  'ui_style_flat': 'تەخت',
+  'ui_style_3d': 'سێ ڕەهەندی',
+  'ui_style_soft': 'نەرمی بەرز',
+  'scene_title': 'باکگراوندی کارتی نوێژ',
+  'scene_none': 'هیچ',
 };

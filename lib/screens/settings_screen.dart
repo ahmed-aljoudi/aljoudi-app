@@ -84,6 +84,12 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const PaletteChooser(),
+                const Divider(height: 1),
+                _subTitle(context, 'ui_style_title'),
+                const UiStyleChooser(),
+                const Divider(height: 1),
+                _subTitle(context, 'scene_title'),
+                const SceneChooser(),
                 if (AppIconService.supported) ...[
                   const Divider(height: 1),
                   _NavTile(
@@ -866,6 +872,14 @@ class _AudioDownloadsTile extends StatelessWidget {
     );
   }
 }
+
+Widget _subTitle(BuildContext context, String key) => Padding(
+  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 4),
+  child: Text(
+    context.tr(key),
+    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+  ),
+);
 
 class _NavTile extends StatelessWidget {
   const _NavTile({

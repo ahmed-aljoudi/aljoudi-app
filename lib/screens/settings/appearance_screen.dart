@@ -4,6 +4,7 @@ import '../../l10n/strings.dart';
 import '../../services/app_icon_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/scenes.dart';
 import '../../widgets/common.dart';
 
 /// اختيار مجموعة ألوان التطبيق: دوائر ملوّنة، الضغط عليها يغيّر الألوان فوراً
@@ -102,6 +103,169 @@ class PaletteChooser extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// شكل الواجهة: مسطّح أو مجسّم أو ناعم بارز. كل خيار بمعاينة صغيرة.
+class UiStyleChooser extends StatelessWidget {
+  const UiStyleChooser({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 14),
+      child: Row(
+        children: [
+          for (final st in const ['flat', '3d', 'soft'])
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Semantics(
+                  button: true,
+                  selected: s.uiStyle == st,
+                  label: context.tr('ui_style_$st'),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => s.setUiStyle(st),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(6, 10, 6, 8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: s.uiStyle == st
+                              ? AppColors.primary
+                              : AppColors.accentSoft,
+                          width: s.uiStyle == st ? 2.5 : 1,
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          _StylePreview(st),
+                          const SizedBox(height: 6),
+                          Text(
+                            context.tr('ui_style_$st'),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 15),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// معاينة صغيرة لكل شكل (بدون ما نغيّر الشكل الحالي)
+class _StylePreview extends StatelessWidget {
+  final String style;
+  const _StylePreview(this.style);
+  @override
+  Widget build(BuildContext context) {
+    final old = AppDeco.style;
+    AppDeco.style = style;
+    final box = AppDeco.surface(radius: 10);
+    final colored = AppDeco.colored(radius: 10);
+    final badge = AppDeco.iconBadge();
+    AppDeco.style = old;
+    return Container(
+      height: 74,
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: AppColors.cream,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        children: [
+          Expanded(child: Container(decoration: colored)),
+          const SizedBox(height: 7),
+          Expanded(
+            child: Container(
+              decoration: box,
+              alignment: Alignment.center,
+              child: Container(width: 16, height: 16, decoration: badge),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// خلفية بطاقة الصلاة بالرئيسية: مشاهد جوامع مرسومة (بدون أو وحدة منها)
+class SceneChooser extends StatelessWidget {
+  const SceneChooser({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    Widget tile(String id, String name, Widget child) {
+      final selected = s.homeScene == id;
+      return Semantics(
+        button: true,
+        selected: selected,
+        label: name,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => s.setHomeScene(id),
+          child: SizedBox(
+            width: 96,
+            child: Column(
+              children: [
+                Container(
+                  width: 84,
+                  height: 116,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: selected
+                          ? AppColors.primary
+                          : AppColors.accentSoft,
+                      width: selected ? 3 : 1,
+                    ),
+                  ),
+                  child: child,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  name,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 14),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 10,
+        alignment: WrapAlignment.center,
+        children: [
+          tile(
+            'none',
+            context.tr('scene_none'),
+            Container(
+              color: AppColors.primarySoft,
+              child: Icon(Icons.block, color: AppColors.primary),
+            ),
+          ),
+          for (final sc in kScenes)
+            tile(sc.id, context.isAr ? sc.nameAr : sc.nameEn, SceneView(sc)),
+        ],
+      ),
     );
   }
 }
