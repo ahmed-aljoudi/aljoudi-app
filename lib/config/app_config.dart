@@ -58,7 +58,8 @@ class AppConfig {
 
   // ---------------- سياسة الخصوصية ----------------
   // بعد ما تنشر صفحة سياسة الخصوصية (موجودة بملف الشرح) حط رابطها هنا
-  static const String privacyPolicyUrl = 'PUT_PRIVACY_POLICY_LINK_HERE';
+  static const String privacyPolicyUrl =
+      'https://sites.google.com/view/aljoodi-privacy';
 
   /// يرجع true إذا الرابط بعده ما متعبّي
   static bool isPlaceholder(String value) =>
