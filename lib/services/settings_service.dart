@@ -226,6 +226,9 @@ class SettingsService extends ChangeNotifier {
   /// تعديل التاريخ الهجري بالأيام (-٢ لحد +٢) حسب إعلان بلدك
   int hijriOffset = 0;
 
+  /// تصحيح يدوي اختياري للبوصلة بالدرجات (صفر = بدون تصحيح).
+  double qiblaOffset = 0;
+
   /// شرحنا للمستخدم ليش نحتاج الموقع قبل طلب الإذن
   bool locationExplained = false;
 
@@ -379,6 +382,7 @@ class SettingsService extends ChangeNotifier {
     khatmaRemindOn = _prefs.getBool('khatmaRemindOn') ?? false;
     khatmaRemindMinute = _prefs.getInt('khatmaRemindMinute') ?? 20 * 60;
     hijriOffset = _prefs.getInt('hijriOffset') ?? 0;
+    qiblaOffset = _prefs.getDouble('qiblaOffset') ?? 0;
     locationExplained = _prefs.getBool('locationExplained') ?? false;
     final fr = _prefs.getStringList('fastReminders');
     if (fr != null) fastReminders = fr.toSet();
@@ -395,6 +399,14 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ---------- الصيام ورمضان ----------
+  Future<void> setQiblaOffset(double v) async {
+    var d = v % 360;
+    if (d > 180) d -= 360;
+    qiblaOffset = double.parse(d.toStringAsFixed(1));
+    await _prefs.setDouble('qiblaOffset', qiblaOffset);
+    notifyListeners();
+  }
+
   Future<void> setHijriOffset(int v) async {
     hijriOffset = v.clamp(-2, 2);
     await _prefs.setInt('hijriOffset', hijriOffset);
