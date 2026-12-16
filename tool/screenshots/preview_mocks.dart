@@ -172,8 +172,9 @@ class _Dial extends CustomPainter {
         half * (hl ? 0.075 : 0.05),
         Paint()..color = hl ? Colors.white : cream,
       );
-      if (hl)
+      if (hl) {
         c.drawCircle(p, half * 0.035, Paint()..color = const Color(0xFFC2622F));
+      }
       final lr = ringR + half * 0.12;
       final tp = TextPainter(
         text: TextSpan(
