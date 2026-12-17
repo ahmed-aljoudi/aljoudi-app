@@ -10,6 +10,7 @@ import '../models/city.dart';
 import '../data/adhkar_data.dart';
 import '../l10n/strings.dart';
 import 'alert_sounds.dart';
+import 'quran_service.dart';
 import 'tajweed.dart';
 
 /// طرق حساب مواقيت الصلاة المتاحة بالإعدادات
@@ -1525,6 +1526,12 @@ class SettingsService extends ChangeNotifier {
   }
 
   Future<void> setQuranFontId(String id) async {
+    // خط مصحف المدينة يحتاج نصّه العثماني، نحمّله قبل ما نبدّل
+    if (id == AppTheme.madinahFontId) {
+      try {
+        await QuranService.loadHafs();
+      } catch (_) {}
+    }
     quranFontId = id;
     await _prefs.setString('quranFontId', id);
     notifyListeners();

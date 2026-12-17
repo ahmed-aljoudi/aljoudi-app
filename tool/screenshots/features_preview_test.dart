@@ -82,6 +82,11 @@ void main() {
       'assets/fonts/NotoNaskhArabic-Regular.ttf',
     ]);
     await _loadFont('Lateef', ['assets/fonts/Lateef-Regular.ttf']);
+    await _loadFont('UthmanicHafs', ['assets/fonts/UthmanicHafs.ttf']);
+    await _loadFont('Harmattan', ['assets/fonts/Harmattan-Regular.ttf']);
+    await _loadFont('NotoKufiArabic', ['assets/fonts/NotoKufiArabic.ttf']);
+    await _loadFont('NotoSansArabic', ['assets/fonts/NotoSansArabic.ttf']);
+    await QuranService.loadHafs();
     final flutterRoot =
         Platform.environment['FLUTTER_ROOT'] ?? '/opt/sdk/flutter';
     await _loadFont('MaterialIcons', [
@@ -191,7 +196,7 @@ void main() {
     '14_after_prayer_adhkar': (
       {'colorTheme': 'teal'},
       AdhkarListScreen(
-        category: kAdhkar.firstWhere((c) => c.id == 'after_prayer'),
+        category: kAdhkar.firstWhere((c) => c.id == 'after_dhuhr'),
       ),
     ),
     '15_prayer_tasbeeh_steps': (
@@ -285,6 +290,25 @@ void main() {
       },
       const QuranReaderScreen(initialPage: 293),
     ),
+    '60_mushaf_madinah': (
+      {'colorTheme': 'teal', 'quranFontId': 'madinah', 'mushafColor': 4},
+      const QuranReaderScreen(initialPage: 293),
+    ),
+    '61_mushaf_madinah_fatiha': (
+      {'colorTheme': 'teal', 'quranFontId': 'madinah', 'mushafColor': 4},
+      const QuranReaderScreen(initialPage: 2),
+    ),
+    '62_quran_fonts_madinah': (
+      {'colorTheme': 'teal', 'quranFontId': 'madinah'},
+      const Scaffold(
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: QuranFontPicker(),
+          ),
+        ),
+      ),
+    ),
     '25_mushaf_naskh': (
       {'colorTheme': 'teal', 'quranFontId': 'naskh'},
       const QuranReaderScreen(initialPage: 293),
@@ -292,7 +316,7 @@ void main() {
     '17_fajr_adhkar': (
       {'colorTheme': 'teal'},
       AdhkarListScreen(
-        category: kAdhkar.firstWhere((c) => c.id == 'after_fajr_maghrib'),
+        category: kAdhkar.firstWhere((c) => c.id == 'after_fajr'),
       ),
     ),
   };

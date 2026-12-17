@@ -12,6 +12,7 @@ import 'services/player_service.dart';
 import 'services/quran_service.dart';
 import 'services/settings_service.dart';
 import 'services/widget_service.dart';
+import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,6 +26,13 @@ Future<void> main() async {
 
   await AppInfo.init();
   await QuranService.load();
+  if (settings.quranFontId == AppTheme.madinahFontId) {
+    try {
+      await QuranService.loadHafs();
+    } catch (_) {
+      // إذا ما تحمّل، يبقى المصحف بالنص العادي
+    }
+  }
   await NotificationService.init();
   // مشغّل التلاوة والإذاعة (يشتغل بالخلفية ويظهر بشاشة القفل)
   try {

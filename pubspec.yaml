@@ -59,6 +59,10 @@ flutter:
     - assets/fonts/OFL-ScheherazadeNew.txt
     - assets/fonts/OFL-NotoNaskhArabic.txt
     - assets/fonts/OFL-Lateef.txt
+    - assets/fonts/OFL-Harmattan.txt
+    - assets/fonts/OFL-NotoKufiArabic.txt
+    - assets/fonts/OFL-NotoSansArabic.txt
+    - assets/fonts/KFGQPC-UthmanicHafs-LICENSE.txt
 
   fonts:
     - family: Tajawal
@@ -85,6 +89,19 @@ flutter:
     - family: Lateef
       fonts:
         - asset: assets/fonts/Lateef-Regular.ttf
+    # خط مصحف المدينة: لمجمع الملك فهد، مجاني بشرط ما ينباع ولا يتعدّل
+    - family: UthmanicHafs
+      fonts:
+        - asset: assets/fonts/UthmanicHafs.ttf
+    - family: Harmattan
+      fonts:
+        - asset: assets/fonts/Harmattan-Regular.ttf
+    - family: NotoKufiArabic
+      fonts:
+        - asset: assets/fonts/NotoKufiArabic.ttf
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic.ttf
 
 # أيقونات أندرويد مرسومة يدوياً بـ android/app/src/main/res (القبة ويا الاسم
 # أساسية، والبقية خيارات من الإعدادات)، فهنا بس آيفون حتى ما تنمسح.

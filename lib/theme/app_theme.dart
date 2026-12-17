@@ -503,17 +503,33 @@ class AppTheme {
   /// خط القرآن المختار (يتغيّر من الإعدادات). الافتراضي أميري قرآن.
   static String quranFont = 'AmiriQuran';
 
-  /// خطوط القرآن المتوفرة: كلها مجانية برخصة OFL ومحفوظة داخل التطبيق.
+  /// خطوط القرآن المتوفرة، كلها محفوظة داخل التطبيق (تشتغل بدون نت):
+  /// خط مصحف المدينة لمجمع الملك فهد (مجاني بشرط ما ينباع ولا يتعدّل)،
+  /// والباقي مجانية برخصة OFL.
   /// (المعرّف، اسم الخط، مفتاح الاسم الظاهر)
   static const List<(String, String, String)> quranFonts = [
+    ('madinah', 'UthmanicHafs', 'qfont_madinah'),
     ('amiri_quran', 'AmiriQuran', 'qfont_amiri_quran'),
+    ('amiri', 'Amiri', 'qfont_amiri'),
     ('scheherazade', 'ScheherazadeNew', 'qfont_scheherazade'),
     ('naskh', 'NotoNaskhArabic', 'qfont_naskh'),
     ('lateef', 'Lateef', 'qfont_lateef'),
+    ('harmattan', 'Harmattan', 'qfont_harmattan'),
+    ('kufi', 'NotoKufiArabic', 'qfont_kufi'),
+    ('sans', 'NotoSansArabic', 'qfont_sans'),
   ];
 
+  /// خط المصحف الافتراضي
+  static const String defaultQuranFontId = 'amiri_quran';
+
+  /// خط مصحف المدينة يحتاج النص بالرسم العثماني حتى يطلع مثل المطبوع
+  static const String madinahFontId = 'madinah';
+
   static String quranFamilyFor(String id) => quranFonts
-      .firstWhere((f) => f.$1 == id, orElse: () => quranFonts.first)
+      .firstWhere(
+        (f) => f.$1 == id,
+        orElse: () => quranFonts.firstWhere((f) => f.$1 == defaultQuranFontId),
+      )
       .$2;
 
   /// يغيّر خط القرآن. يرجّع true إذا تغيّر.

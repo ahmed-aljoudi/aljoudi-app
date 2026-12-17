@@ -10,6 +10,9 @@ class QuranFontPicker extends StatelessWidget {
 
   static const _sample = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 
+  /// نفس البسملة بالرسم العثماني (مثل مصحف المدينة المطبوع)
+  static const _sampleUthmani = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
@@ -27,6 +30,7 @@ class QuranFontPicker extends StatelessWidget {
             child: _FontOption(
               label: context.tr(key),
               family: family,
+              sample: id == AppTheme.madinahFontId ? _sampleUthmani : _sample,
               selected: s.quranFontId == id,
               onTap: () => s.setQuranFontId(id),
             ),
@@ -40,12 +44,14 @@ class _FontOption extends StatelessWidget {
   const _FontOption({
     required this.label,
     required this.family,
+    required this.sample,
     required this.selected,
     required this.onTap,
   });
 
   final String label;
   final String family;
+  final String sample;
   final bool selected;
   final VoidCallback onTap;
 
@@ -79,7 +85,7 @@ class _FontOption extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      QuranFontPicker._sample,
+                      sample,
                       textDirection: TextDirection.rtl,
                       style: TextStyle(
                         fontFamily: family,

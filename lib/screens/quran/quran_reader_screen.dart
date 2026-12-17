@@ -1182,7 +1182,7 @@ class _MushafPageState extends State<_MushafPage> {
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(
-                QuranService.basmala,
+                QuranService.displayBasmala,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: AppTheme.quranFont,
@@ -1247,7 +1247,7 @@ class _MushafPageState extends State<_MushafPage> {
         } else {
           spans.add(
             TextSpan(
-              text: QuranService.verse(seg.surah, a, stripBasmala: true),
+              text: QuranService.display(seg.surah, a, stripBasmala: true),
               recognizer: r,
               style: bg == null ? null : TextStyle(backgroundColor: bg),
             ),

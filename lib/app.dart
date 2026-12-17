@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'config/app_config.dart';
 import 'l10n/strings.dart';
 import 'screens/shell.dart';
+import 'services/quran_service.dart';
 import 'services/settings_service.dart';
 import 'theme/app_theme.dart';
 
@@ -69,6 +70,7 @@ class _AljoodiAppState extends State<AljoodiApp> with WidgetsBindingObserver {
             s.customColor,
           );
           final styleChanged = AppTheme.applyStyle(s.uiStyle);
+          QuranService.useUthmani = s.quranFontId == AppTheme.madinahFontId;
           final fontChanged = AppTheme.applyQuranFont(s.quranFontId);
           if (darkChanged || paletteChanged || styleChanged || fontChanged) {
             _repaintAll(context);

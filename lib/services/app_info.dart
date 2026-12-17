@@ -33,10 +33,26 @@ class AppInfo {
         ('خط شهرزاد - Scheherazade New font', 'ScheherazadeNew'),
         ('خط نسخ نوتو - Noto Naskh Arabic font', 'NotoNaskhArabic'),
         ('خط لطيف - Lateef font', 'Lateef'),
+        ('خط هرمتان - Harmattan font', 'Harmattan'),
+        ('خط كوفي نوتو - Noto Kufi Arabic font', 'NotoKufiArabic'),
+        ('خط نوتو البسيط - Noto Sans Arabic font', 'NotoSansArabic'),
       ]) {
         final text = await rootBundle.loadString('assets/fonts/OFL-$file.txt');
         yield LicenseEntryWithLineBreaks([name], text);
       }
+      final hafsFont = await rootBundle.loadString(
+        'assets/fonts/KFGQPC-UthmanicHafs-LICENSE.txt',
+      );
+      yield LicenseEntryWithLineBreaks([
+        'خط مصحف المدينة - KFGQPC HAFS Uthmanic Script',
+      ], hafsFont);
+      yield const LicenseEntryWithLineBreaks(
+        ['نص مصحف المدينة - KFGQPC Uthmani Hafs text'],
+        'Uthmani Hafs text: King Fahd Glorious Quran Printing Complex (KFGQPC), '
+        'Madinah - https://qurancomplex.gov.sa\n'
+        'Used with the KFGQPC HAFS Uthmanic Script font, free of cost, '
+        'unmodified, in a free app.',
+      );
       yield const LicenseEntryWithLineBreaks(
         ['الأذان داخل التطبيق - Built-in adhan recordings'],
         'Calm adhan: "Beautiful adhan" by Adam-synagda, Wikimedia Commons, CC0 1.0.\n'

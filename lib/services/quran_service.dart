@@ -63,6 +63,48 @@ class QuranService {
 
   static List<Surah> get surahs => _surahs!;
 
+  // ── نص مصحف المدينة (الرسم العثماني، رواية حفص) ──
+  // المصدر: نص مجمع الملك فهد لطباعة المصحف الشريف (KFGQPC Hafs).
+  // يتحمّل بس إذا اختار الشخص خط «مصحف المدينة»، حتى ما يثقل التطبيق.
+
+  static List<String>? _hafs;
+  static List<int>? _offsets;
+
+  /// يشتغل لما يكون الخط المختار «مصحف المدينة» ونصّه محمّل.
+  static bool useUthmani = false;
+
+  static bool get isHafsLoaded => _hafs != null;
+
+  static Future<void> loadHafs() async {
+    if (_hafs != null) return;
+    await load();
+    final raw = await rootBundle.loadString('assets/data/quran_hafs.txt');
+    final lines = const LineSplitter().convert(raw);
+    final offsets = <int>[];
+    var total = 0;
+    for (final s in _surahs!) {
+      offsets.add(total);
+      total += s.verses.length;
+    }
+    // إذا عدد الآيات ما يطابق، نبقى على النص العادي حتى ما يصير خلط
+    if (lines.length < total) return;
+    _offsets = offsets;
+    _hafs = lines;
+  }
+
+  static bool get _uthmaniOn => useUthmani && _hafs != null;
+
+  /// نص الآية للعرض بالمصحف: بالرسم العثماني إذا الخط «مصحف المدينة»،
+  /// وإلا النص العادي. (النسخ والمشاركة والبحث يبقون على النص العادي.)
+  static String display(int surahNo, int ayah, {bool stripBasmala = false}) {
+    if (!_uthmaniOn) return verse(surahNo, ayah, stripBasmala: stripBasmala);
+    // بنص حفص البسملة مو جزء من أول آية (غير الفاتحة)، فما نحتاج نشيلها
+    return _hafs![_offsets![surahNo - 1] + ayah - 1];
+  }
+
+  /// البسملة كعنوان فوق السورة، بنفس رسم النص المعروض
+  static String get displayBasmala => _uthmaniOn ? _hafs![0] : basmala;
+
   static Surah surah(int n) => _surahs![n - 1];
 
   static List<PageSegment> page(int page) => _pages![page - 1];
