@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -21,6 +22,16 @@ enum SceneKind {
 
   /// أروقة بأقواس متتالية
   arcade,
+
+  /// جامع كبير بقبّة وقباب صغيرة وأربع منارات، مضوي من جوّا، على سما
+  /// الغروب أو الليل
+  grand,
+
+  /// داخل جامع: محراب وشبابيك طويلة وحلقة القبّة وسجاد
+  interior,
+
+  /// سجادة صلاة على عشب أخضر وقت الغروب
+  meadow,
 }
 
 class MosqueScene {
@@ -40,6 +51,21 @@ class MosqueScene {
 
   /// نجوم وهلال (لليل والمغرب)
   final bool stars;
+
+  /// لون وسط السما (للغروب والفجر: ثلاث درجات)
+  final Color? skyMid;
+
+  /// شمس قريبة من الأفق وغيوم خفيفة
+  final bool sun;
+
+  /// لون القبّة إذا يختلف عن الجدار
+  final Color? domeColor;
+
+  /// لون السجاد (داخل الجامع والعشب)
+  final Color? carpet;
+
+  /// لمسة واقعية: أرض رخام لمّاعة بانعكاس وتظليل أطراف
+  final bool lit;
   const MosqueScene({
     required this.id,
     required this.nameAr,
@@ -51,10 +77,107 @@ class MosqueScene {
     required this.wallShade,
     this.glow = const Color(0xFFFFE2A6),
     this.stars = false,
+    this.skyMid,
+    this.sun = false,
+    this.domeColor,
+    this.carpet,
+    this.lit = false,
   });
 }
 
 const List<MosqueScene> kScenes = [
+  // ---- الجديدة: بجو صور أحمد (رسم بالكود، مو صور) ----
+  MosqueScene(
+    id: 'mosque_sunset',
+    nameAr: 'جامع الغروب',
+    nameEn: 'Mosque at sunset',
+    kind: SceneKind.grand,
+    skyTop: Color(0xFF3E4F7A),
+    skyMid: Color(0xFFE59A6B),
+    skyBottom: Color(0xFFF7D2A4),
+    wall: Color(0xFFF3EBE0),
+    wallShade: Color(0xFFC2AE99),
+    glow: Color(0xFFFFD9A0),
+    sun: true,
+  ),
+  MosqueScene(
+    id: 'mosque_night',
+    nameAr: 'جامع الليل والهلال',
+    nameEn: 'Mosque under the crescent',
+    kind: SceneKind.grand,
+    skyTop: Color(0xFF0E1830),
+    skyMid: Color(0xFF1E3157),
+    skyBottom: Color(0xFF3D5784),
+    wall: Color(0xFFE6DDCF),
+    wallShade: Color(0xFF8F8270),
+    glow: Color(0xFFFFC978),
+    stars: true,
+  ),
+  MosqueScene(
+    id: 'mosque_green_dawn',
+    nameAr: 'قبّة خضراء بالفجر',
+    nameEn: 'Green dome at dawn',
+    kind: SceneKind.grand,
+    skyTop: Color(0xFF6E86B0),
+    skyMid: Color(0xFFF0B998),
+    skyBottom: Color(0xFFF9E3C7),
+    wall: Color(0xFFF1E8DC),
+    wallShade: Color(0xFFBFAE98),
+    glow: Color(0xFFFFE0A8),
+    domeColor: Color(0xFF2F8A55),
+    sun: true,
+  ),
+  MosqueScene(
+    id: 'interior_red',
+    nameAr: 'داخل الجامع: سجاد أحمر',
+    nameEn: 'Inside the mosque: red carpet',
+    kind: SceneKind.interior,
+    skyTop: Color(0xFFFFFFFF),
+    skyBottom: Color(0xFFF3EEE7),
+    wall: Color(0xFFF8F4EE),
+    wallShade: Color(0xFFD6CBBC),
+    glow: Color(0xFFFFE6B8),
+    carpet: Color(0xFF8E2433),
+  ),
+  MosqueScene(
+    id: 'interior_teal',
+    nameAr: 'داخل الجامع: تركواز',
+    nameEn: 'Inside the mosque: teal',
+    kind: SceneKind.interior,
+    skyTop: Color(0xFFFFFFFF),
+    skyBottom: Color(0xFFEEF5F3),
+    wall: Color(0xFFF6F8F7),
+    wallShade: Color(0xFFC6D4D0),
+    glow: Color(0xFFC4F2E6),
+    carpet: Color(0xFF2B9384),
+  ),
+  MosqueScene(
+    id: 'meadow_rug',
+    nameAr: 'سجادة على العشب',
+    nameEn: 'Prayer rug on the grass',
+    kind: SceneKind.meadow,
+    skyTop: Color(0xFF55699A),
+    skyMid: Color(0xFFE7A07A),
+    skyBottom: Color(0xFFF5CFA5),
+    wall: Color(0xFF5A9A42),
+    wallShade: Color(0xFF2E5E24),
+    glow: Color(0xFFFFD7A0),
+    carpet: Color(0xFFB0303A),
+    sun: true,
+  ),
+  MosqueScene(
+    id: 'portal_white_gold',
+    nameAr: 'قوس أبيض وذهب',
+    nameEn: 'White arch with gold',
+    kind: SceneKind.portal,
+    skyTop: Color(0xFF6F89B3),
+    skyBottom: Color(0xFFDDE6F1),
+    wall: Color(0xFFF6F3EE),
+    wallShade: Color(0xFFC9BFB0),
+    glow: Color(0xFFFFD58A),
+    lit: true,
+  ),
+  // ---- القديمة ----
   MosqueScene(
     id: 'portal_dusk',
     nameAr: 'بوابة المغرب',
@@ -228,15 +351,34 @@ class ScenePainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [sc.skyTop, sc.skyBottom],
+          colors: [sc.skyTop, ?sc.skyMid, sc.skyBottom],
+          stops: sc.skyMid == null ? null : const [0, .62, 1],
         ).createShader(Offset.zero & size),
     );
-    if (sc.stars) _stars(canvas, size);
+    final real =
+        sc.kind == SceneKind.grand ||
+        sc.kind == SceneKind.interior ||
+        sc.kind == SceneKind.meadow;
+    if (sc.stars) real ? _nightSky(canvas, size) : _stars(canvas, size);
+    if (sc.sun) {
+      _sunAndClouds(
+        canvas,
+        size,
+        sc.kind == SceneKind.meadow
+            ? Offset(w * .68, h * .57)
+            : Offset(w * (sc.domeColor == null ? .2 : .8), h * .6),
+      );
+    }
 
     final ground = h * 0.86;
     switch (sc.kind) {
       case SceneKind.portal:
         _portal(canvas, size, ground);
+        if (sc.lit) {
+          _marble(canvas, size, ground, () => _portal(canvas, size, ground));
+          _finish(canvas, size);
+          return;
+        }
       case SceneKind.dome:
         _dome(canvas, size, ground);
       case SceneKind.windows:
@@ -245,6 +387,18 @@ class ScenePainter extends CustomPainter {
         _skyline(canvas, size, ground);
       case SceneKind.arcade:
         _arcade(canvas, size, ground);
+      case SceneKind.grand:
+        _grand(canvas, size, ground);
+        _finish(canvas, size);
+        return;
+      case SceneKind.interior:
+        _interior(canvas, size);
+        _finish(canvas, size);
+        return;
+      case SceneKind.meadow:
+        _meadow(canvas, size);
+        _finish(canvas, size);
+        return;
     }
     _floor(canvas, size, ground, w);
   }
@@ -801,6 +955,1232 @@ class ScenePainter extends CustomPainter {
     // شريط زخرفي فوق
     final band = Rect.fromLTRB(0, h * .21, w, h * .27);
     _lattice(c, Path()..addRect(band), band, cell: math.max(6, w / 40));
+  }
+
+  // ---------- المشاهد الجديدة: أقرب للواقع (ضوء وظل وضباب وانعكاس) ----------
+
+  static const _gold = Color(0xFFE2B866);
+
+  bool get _night => scene.stars;
+
+  /// توهج ناعم يضيف ضوء فوك اللي تحته (مثل ضوء الكاميرا)
+  void _bloom(Canvas c, Offset at, double radius, Color color, double a) {
+    c.drawCircle(
+      at,
+      radius,
+      Paint()
+        ..blendMode = BlendMode.screen
+        ..shader = RadialGradient(
+          colors: [
+            color.withValues(alpha: a),
+            color.withValues(alpha: a * .3),
+            color.withValues(alpha: 0),
+          ],
+          stops: const [0, .3, 1],
+        ).createShader(Rect.fromCircle(center: at, radius: radius)),
+    );
+  }
+
+  /// لمسة أخيرة: تغميق خفيف للأطراف وحبيبات ناعمة حتى تبين مثل صورة
+  void _finish(Canvas c, Size size) {
+    final r = Offset.zero & size;
+    c.drawRect(
+      r,
+      Paint()
+        ..shader = RadialGradient(
+          radius: .9,
+          colors: [
+            Colors.black.withValues(alpha: 0),
+            Colors.black.withValues(alpha: .3),
+          ],
+          stops: const [.5, 1],
+        ).createShader(r),
+    );
+    final rnd = math.Random(scene.id.hashCode ^ 99);
+    final n = (size.width * size.height / 60).clamp(300, 12000).toInt();
+    final a = <Offset>[], b = <Offset>[];
+    for (var i = 0; i < n; i++) {
+      (i.isEven ? a : b).add(
+        Offset(rnd.nextDouble() * size.width, rnd.nextDouble() * size.height),
+      );
+    }
+    c.drawPoints(
+      ui.PointMode.points,
+      a,
+      Paint()
+        ..color = Colors.white.withValues(alpha: .05)
+        ..strokeWidth = 1,
+    );
+    c.drawPoints(
+      ui.PointMode.points,
+      b,
+      Paint()
+        ..color = Colors.black.withValues(alpha: .07)
+        ..strokeWidth = 1,
+    );
+  }
+
+  /// غيمة من عدة طبقات: جسمها أغمق وحافتها اللي جهة الشمس مضوية
+  void _cloud(Canvas c, Offset at, double width, math.Random rnd, Offset sun) {
+    final body = Color.lerp(scene.skyTop, scene.skyMid ?? scene.skyBottom, .6)!;
+    final lit = Color.lerp(scene.glow, Colors.white, .25)!;
+    final toSun = (sun - at);
+    final dir = toSun / math.max(1, toSun.distance);
+    for (var k = 0; k < 6; k++) {
+      final o = at.translate(
+        (rnd.nextDouble() - .5) * width * .8,
+        (rnd.nextDouble() - .5) * width * .08,
+      );
+      final cw = width * (.35 + rnd.nextDouble() * .4);
+      final r = Rect.fromCenter(center: o, width: cw, height: cw * .22);
+      c.drawOval(
+        r,
+        Paint()
+          ..color = body.withValues(alpha: .42)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, cw * .07),
+      );
+      c.drawOval(
+        r.shift(dir * cw * .05).deflate(cw * .03),
+        Paint()
+          ..blendMode = BlendMode.screen
+          ..color = lit.withValues(alpha: .5)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, cw * .05),
+      );
+    }
+  }
+
+  /// شمس قريبة من الأفق: قرص وتوهج كبير وأشعة خفيفة وغيوم مضوية
+  void _sunAndClouds(Canvas c, Size size, Offset sun) {
+    final w = size.width, h = size.height;
+    final warm = const Color(0xFFFFC98A);
+    _bloom(c, sun, w * 1.1, warm, .55);
+    _bloom(c, sun, w * .32, const Color(0xFFFFE7BF), .8);
+    // أشعة
+    c.save();
+    c.translate(sun.dx, sun.dy);
+    for (var i = 0; i < 9; i++) {
+      c.rotate(math.pi * 2 / 9);
+      final ray = Path()
+        ..moveTo(0, 0)
+        ..lineTo(w * 1.2, -w * .045)
+        ..lineTo(w * 1.2, w * .045)
+        ..close();
+      c.drawPath(
+        ray,
+        Paint()
+          ..blendMode = BlendMode.screen
+          ..shader = RadialGradient(
+            colors: [
+              Colors.white.withValues(alpha: .12),
+              Colors.white.withValues(alpha: 0),
+            ],
+          ).createShader(Rect.fromCircle(center: Offset.zero, radius: w * 1.2))
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * .02),
+      );
+    }
+    c.restore();
+    c.drawCircle(sun, w * .055, Paint()..color = const Color(0xFFFFF4DC));
+    final rnd = math.Random(scene.id.hashCode ^ 7);
+    for (var i = 0; i < 6; i++) {
+      _cloud(
+        c,
+        Offset(w * rnd.nextDouble(), h * (.07 + rnd.nextDouble() * .32)),
+        w * (.45 + rnd.nextDouble() * .4),
+        rnd,
+        sun,
+      );
+    }
+    // ضباب الأفق
+    final haze = Rect.fromLTRB(0, h * .45, w, h * .72);
+    c.drawRect(
+      haze,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            scene.skyBottom.withValues(alpha: 0),
+            Color.lerp(
+              scene.skyBottom,
+              Colors.white,
+              .3,
+            )!.withValues(alpha: .45),
+            scene.skyBottom.withValues(alpha: 0),
+          ],
+        ).createShader(haze),
+    );
+  }
+
+  /// سما الليل: نجوم كثيرة بأحجام، مجرّة خفيفة، وهلال بضوء الأرض وهالة
+  void _nightSky(Canvas c, Size size) {
+    final w = size.width, h = size.height;
+    final rnd = math.Random(scene.id.hashCode);
+    // درب التبانة
+    c.save();
+    c.translate(w * .45, h * .22);
+    c.rotate(-.5);
+    c.drawOval(
+      Rect.fromCenter(center: Offset.zero, width: w * 1.6, height: h * .12),
+      Paint()
+        ..color = const Color(0xFFBFC9E8).withValues(alpha: .08)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * .05),
+    );
+    c.restore();
+    for (var i = 0; i < 220; i++) {
+      final o = Offset(rnd.nextDouble() * w, rnd.nextDouble() * h * .62);
+      final fade = 1 - o.dy / (h * .62);
+      final big = rnd.nextDouble() < .06;
+      final r = big ? 1.1 + rnd.nextDouble() : .35 + rnd.nextDouble() * .6;
+      final col = Color.lerp(
+        Colors.white,
+        rnd.nextBool() ? const Color(0xFFBFD3FF) : const Color(0xFFFFE6C2),
+        rnd.nextDouble() * .6,
+      )!;
+      c.drawCircle(
+        o,
+        r,
+        Paint()
+          ..color = col.withValues(
+            alpha: (.35 + rnd.nextDouble() * .65) * fade,
+          ),
+      );
+      if (big) _bloom(c, o, r * 6, col, .35 * fade);
+    }
+    // الهلال
+    final m = Offset(w * .78, h * .12);
+    final r = w * .075;
+    _bloom(c, m, r * 7, const Color(0xFFDDE6FF), .28);
+    _bloom(c, m, r * 2.4, const Color(0xFFFFF3D6), .35);
+    // ضوء الأرض على باقي القرص
+    c.drawCircle(
+      m,
+      r,
+      Paint()..color = const Color(0xFF8E9BB8).withValues(alpha: .22),
+    );
+    c.saveLayer(Rect.fromCircle(center: m, radius: r * 1.2), Paint());
+    c.drawCircle(
+      m,
+      r,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(-.4, -.2),
+          colors: const [Color(0xFFFFFBEF), Color(0xFFF1E2BE)],
+        ).createShader(Rect.fromCircle(center: m, radius: r)),
+    );
+    // بقع خفيفة على سطح القمر
+    for (final s in const [
+      [-.45, .15, .22],
+      [-.6, -.35, .14],
+      [-.2, .55, .12],
+    ]) {
+      c.drawCircle(
+        m.translate(s[0] * r, s[1] * r),
+        s[2] * r,
+        Paint()
+          ..color = const Color(0xFFCDBE9C).withValues(alpha: .55)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * .06),
+      );
+    }
+    c.drawCircle(
+      m.translate(r * .42, -r * .12),
+      r * .9,
+      Paint()
+        ..blendMode = BlendMode.dstOut
+        ..color = Colors.black
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * .04),
+    );
+    c.restore();
+  }
+
+  /// قبّة بصلية من قاعدة عرضها [width]
+  Path _onion(double cx, double base, double width, double height) {
+    final l = cx - width / 2, r = cx + width / 2;
+    return Path()
+      ..moveTo(l, base)
+      ..cubicTo(
+        l - width * .06,
+        base - height * .55,
+        cx - width * .16,
+        base - height * .78,
+        cx,
+        base - height,
+      )
+      ..cubicTo(
+        cx + width * .16,
+        base - height * .78,
+        r + width * .06,
+        base - height * .55,
+        r,
+        base,
+      )
+      ..close();
+  }
+
+  /// قبّة مجسّمة: ضوء من جهة وظل من الثانية وحافة مضوية وأضلاع خفيفة
+  void _domeAt(Canvas c, double cx, double base, double width, double height) {
+    final dc = scene.domeColor ?? scene.wall;
+    final path = _onion(cx, base, width, height);
+    final rect = Rect.fromLTRB(
+      cx - width * .56,
+      base - height,
+      cx + width * .56,
+      base,
+    );
+    final shade = Color.lerp(dc, const Color(0xFF2A2230), _night ? .55 : .38)!;
+    c.drawPath(
+      path,
+      Paint()
+        ..shader = RadialGradient(
+          center: _night ? const Alignment(0, .9) : const Alignment(-.45, -.35),
+          radius: 1.05,
+          colors: [Color.lerp(dc, Colors.white, .55)!, dc, shade],
+          stops: const [0, .45, 1],
+        ).createShader(rect),
+    );
+    c.save();
+    c.clipPath(path);
+    // أضلاع
+    final rib = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(.6, width * .008)
+      ..color = shade.withValues(alpha: .25);
+    for (final f in const [-.6, -.3, 0.0, .3, .6]) {
+      c.drawPath(
+        Path()
+          ..moveTo(cx + f * width * .5, base)
+          ..quadraticBezierTo(
+            cx + f * width * .62,
+            base - height * .55,
+            cx,
+            base - height,
+          ),
+        rib,
+      );
+    }
+    // ضوء من تحت (الكشافات) وحافة مضوية
+    c.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
+          colors: [
+            scene.glow.withValues(alpha: _night ? .55 : .3),
+            scene.glow.withValues(alpha: 0),
+          ],
+          stops: const [0, .6],
+        ).createShader(rect),
+    );
+    c.drawPath(
+      path.shift(Offset(-width * .03, 0)),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width * .04
+        ..color = Color.lerp(
+          scene.glow,
+          Colors.white,
+          .4,
+        )!.withValues(alpha: .35)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, width * .02),
+    );
+    c.restore();
+    // ظل تحت القبّة على الطبلة
+    c.drawRect(
+      Rect.fromLTRB(
+        cx - width * .5,
+        base,
+        cx + width * .5,
+        base + height * .05,
+      ),
+      Paint()
+        ..color = Colors.black.withValues(alpha: .18)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, height * .02),
+    );
+    // هلال ذهبي فوك القبّة
+    final top = base - height;
+    final gold = Paint()
+      ..color = _gold
+      ..strokeWidth = math.max(1, width * .022);
+    c.drawLine(
+      Offset(cx, top + height * .02),
+      Offset(cx, top - height * .2),
+      gold,
+    );
+    c.drawCircle(Offset(cx, top - height * .04), width * .028, gold);
+    c.drawCircle(Offset(cx, top - height * .11), width * .02, gold);
+    _bloom(c, Offset(cx, top - height * .1), width * .12, _gold, .35);
+  }
+
+  /// جدار مجسّم: إضاءة دافية من تحت ويخفت لفوك
+  Paint _litWall(Rect r) => Paint()
+    ..shader = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: _night
+          ? [
+              Color.lerp(scene.wall, scene.wallShade, .6)!,
+              Color.lerp(scene.wall, scene.glow, .25)!,
+            ]
+          : [
+              Color.lerp(scene.wall, Colors.white, .15)!,
+              Color.lerp(scene.wall, scene.wallShade, .45)!,
+            ],
+    ).createShader(r);
+
+  /// منارة اسطوانية: ظل وضوء جانبي، شرفات مضوية، راس بصلي
+  void _minaret(Canvas c, double x, double top, double ground, double mw) {
+    final body = Rect.fromLTRB(x - mw / 2, top, x + mw / 2, ground);
+    final dc = scene.domeColor ?? scene.wall;
+    c.drawRect(body, _litWall(body));
+    c.drawRect(
+      body,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            Colors.white.withValues(alpha: .25),
+            Colors.white.withValues(alpha: 0),
+            Colors.black.withValues(alpha: .28),
+          ],
+          stops: const [0, .4, 1],
+        ).createShader(body),
+    );
+    for (final f in const [.2, .46]) {
+      final y = top + (ground - top) * f;
+      final band = Rect.fromLTRB(x - mw * .85, y, x + mw * .85, y + mw * .38);
+      c.drawRect(
+        band,
+        Paint()
+          ..shader = LinearGradient(
+            colors: [
+              Color.lerp(scene.wall, Colors.white, .2)!,
+              Color.lerp(scene.wallShade, Colors.black, .3)!,
+            ],
+          ).createShader(band),
+      );
+      c.drawRect(
+        Rect.fromLTRB(
+          band.left,
+          band.bottom,
+          band.right,
+          band.bottom + mw * .2,
+        ),
+        Paint()..color = Colors.black.withValues(alpha: .2),
+      );
+      final lamp = Rect.fromLTRB(
+        x - mw * .6,
+        band.top - mw * .28,
+        x + mw * .6,
+        band.top,
+      );
+      c.drawRect(
+        lamp,
+        Paint()..color = Color.lerp(scene.glow, Colors.white, .45)!,
+      );
+      _bloom(
+        c,
+        lamp.center,
+        mw * (_night ? 2.4 : 1.4),
+        scene.glow,
+        _night ? .7 : .4,
+      );
+    }
+    final cap = _onion(x, top, mw * 1.05, mw * 1.7);
+    final capR = Rect.fromLTRB(x - mw * .6, top - mw * 1.7, x + mw * .6, top);
+    c.drawPath(
+      cap,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            Color.lerp(dc, Colors.white, .4)!,
+            Color.lerp(dc, const Color(0xFF2A2230), .45)!,
+          ],
+        ).createShader(capR),
+    );
+    c.drawLine(
+      Offset(x, top - mw * 1.65),
+      Offset(x, top - mw * 2.4),
+      Paint()
+        ..color = _gold
+        ..strokeWidth = math.max(1, mw * .12),
+    );
+  }
+
+  /// مدينة بعيدة بالضباب تعطي عمق
+  void _farCity(Canvas c, Size size, double ground) {
+    final w = size.width, h = size.height;
+    final rnd = math.Random(scene.id.hashCode ^ 3);
+    final col = Color.lerp(
+      scene.skyBottom,
+      scene.wallShade,
+      _night ? .55 : .35,
+    )!;
+    final p = Path()..moveTo(0, ground);
+    var x = 0.0;
+    while (x < w) {
+      final bw = w * (.03 + rnd.nextDouble() * .06);
+      final bh = h * (.02 + rnd.nextDouble() * .07);
+      p
+        ..lineTo(x, ground - bh)
+        ..lineTo(x + bw, ground - bh);
+      x += bw;
+    }
+    p
+      ..lineTo(w, ground)
+      ..close();
+    c.drawPath(p, Paint()..color = col.withValues(alpha: .75));
+    if (_night) {
+      final win = Paint()..color = scene.glow.withValues(alpha: .7);
+      for (var i = 0; i < 40; i++) {
+        c.drawRect(
+          Rect.fromLTWH(
+            rnd.nextDouble() * w,
+            ground - rnd.nextDouble() * h * .06,
+            1.2,
+            1.2,
+          ),
+          win,
+        );
+      }
+    }
+    // نخلتين
+    for (final px in [w * .04, w * .97]) {
+      final base = Offset(px, ground);
+      final top = base.translate(w * .01, -h * .14);
+      c.drawLine(
+        base,
+        top,
+        Paint()
+          ..color = Color.lerp(col, Colors.black, .35)!
+          ..strokeWidth = w * .008,
+      );
+      for (var k = 0; k < 7; k++) {
+        final ang = -math.pi / 2 + (k - 3) * .42;
+        final tip = top.translate(
+          math.cos(ang) * w * .06,
+          math.sin(ang) * w * .03 + w * .02,
+        );
+        c.drawPath(
+          Path()
+            ..moveTo(top.dx, top.dy)
+            ..quadraticBezierTo(
+              (top.dx + tip.dx) / 2,
+              top.dy - w * .02,
+              tip.dx,
+              tip.dy,
+            ),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = w * .012
+            ..strokeCap = StrokeCap.round
+            ..color = Color.lerp(col, Colors.black, .35)!,
+        );
+      }
+    }
+  }
+
+  /// طبقة ضباب بلون السما تبعّد اللي وراها
+  void _haze(Canvas c, Rect r, double a) {
+    c.drawRect(
+      r,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            scene.skyBottom.withValues(alpha: 0),
+            scene.skyBottom.withValues(alpha: a),
+          ],
+        ).createShader(r),
+    );
+  }
+
+  /// جامع كبير: قبّة وقباب ومنارات، أروقة مضوية (بدون الأرض)
+  void _grandBuilding(Canvas c, Size size, double ground) {
+    final w = size.width, h = size.height;
+    // منارات خلفية بالضباب
+    _minaret(c, w * .22, h * .34, ground, w * .033);
+    _minaret(c, w * .78, h * .34, ground, w * .033);
+    _haze(c, Rect.fromLTRB(0, h * .3, w, ground), _night ? .25 : .35);
+    // منارات قدّام
+    _minaret(c, w * .07, h * .2, ground, w * .047);
+    _minaret(c, w * .93, h * .2, ground, w * .047);
+    // الجسم
+    final body = Rect.fromLTRB(w * .12, h * .62, w * .88, ground);
+    c.drawRect(body, _litWall(body));
+    // الطبلة
+    final drum = Rect.fromLTRB(w * .32, h * .545, w * .68, h * .62);
+    c.drawRect(drum, _litWall(drum));
+    c.drawRect(
+      drum,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            Colors.white.withValues(alpha: .18),
+            Colors.white.withValues(alpha: 0),
+            Colors.black.withValues(alpha: .22),
+          ],
+        ).createShader(drum),
+    );
+    for (var i = 0; i < 7; i++) {
+      final x = drum.left + drum.width * (i + .5) / 7;
+      final r = Rect.fromCenter(
+        center: Offset(x, drum.center.dy + drum.height * .05),
+        width: drum.width * .055,
+        height: drum.height * .6,
+      );
+      c.drawPath(
+        arch(r, point: .8),
+        Paint()..color = Color.lerp(scene.glow, Colors.white, .35)!,
+      );
+      _bloom(c, r.center, r.width * 2.2, scene.glow, _night ? .55 : .3);
+    }
+    _domeAt(c, w / 2, h * .548, w * .42, h * .215);
+    _domeAt(c, w * .245, h * .622, w * .17, h * .085);
+    _domeAt(c, w * .755, h * .622, w * .17, h * .085);
+    // كورنيش ذهبي مع ظله
+    final band = Rect.fromLTRB(
+      body.left - w * .01,
+      body.top,
+      body.right + w * .01,
+      body.top + h * .014,
+    );
+    c.drawRect(
+      band,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFF3D99A), Color(0xFFB98D45)],
+        ).createShader(band),
+    );
+    c.drawRect(
+      Rect.fromLTRB(body.left, band.bottom, body.right, band.bottom + h * .012),
+      Paint()
+        ..shader =
+            LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.black.withValues(alpha: .22),
+                Colors.black.withValues(alpha: 0),
+              ],
+            ).createShader(
+              Rect.fromLTRB(
+                body.left,
+                band.bottom,
+                body.right,
+                band.bottom + h * .012,
+              ),
+            ),
+    );
+    // أروقة مضوية
+    const n = 7;
+    for (var i = 0; i < n; i++) {
+      final x = body.left + body.width * (i + .5) / n;
+      final big = i == n ~/ 2;
+      final aw = body.width / n * (big ? .72 : .56);
+      final r = Rect.fromLTRB(
+        x - aw / 2,
+        body.top + body.height * (big ? .17 : .3),
+        x + aw / 2,
+        ground,
+      );
+      final a = arch(r, point: .62);
+      // عمق: حافة القوس أغمق
+      c.drawPath(
+        arch(r.inflate(aw * .07), point: .62),
+        Paint()..color = Color.lerp(scene.wallShade, Colors.black, .15)!,
+      );
+      if (big) {
+        _lattice(c, a, r, cell: math.max(5, w / 62));
+      } else {
+        c.drawPath(
+          a,
+          Paint()
+            ..shader = RadialGradient(
+              center: const Alignment(0, .5),
+              radius: .9,
+              colors: [
+                Color.lerp(scene.glow, Colors.white, .55)!,
+                scene.glow,
+                Color.lerp(scene.glow, const Color(0xFF7A4A22), .45)!,
+              ],
+              stops: const [0, .45, 1],
+            ).createShader(r),
+        );
+        // فانوس معلّق
+        final l = Offset(x, r.top + r.height * .42);
+        c.drawCircle(l, aw * .09, Paint()..color = const Color(0xFFFFF4D8));
+      }
+      _bloom(
+        c,
+        r.center.translate(0, r.height * .1),
+        aw * 1.25,
+        scene.glow,
+        _night ? .55 : .3,
+      );
+    }
+    // ضوء على الأرض قدّام الأبواب
+    _bloom(c, Offset(w / 2, ground), w * .5, scene.glow, _night ? .45 : .25);
+  }
+
+  /// أرض رخام لمّاعة: انعكاس الجامع عليها وخطوط بلاط بالمنظور
+  void _marble(Canvas c, Size size, double ground, void Function() reflect) {
+    final w = size.width, h = size.height;
+    final fr = Rect.fromLTRB(0, ground, w, h);
+    final top = Color.lerp(scene.wallShade, Colors.black, _night ? .45 : .2)!;
+    final bottom = Color.lerp(scene.wallShade, Colors.black, _night ? .7 : .5)!;
+    c.drawRect(
+      fr,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [top, bottom],
+        ).createShader(fr),
+    );
+    c.save();
+    c.clipRect(fr);
+    c.saveLayer(
+      fr,
+      Paint()
+        ..color = Colors.white.withValues(alpha: _night ? .4 : .32)
+        ..imageFilter = ui.ImageFilter.blur(sigmaX: w * .004, sigmaY: w * .012),
+    );
+    c.translate(0, ground * 2);
+    c.scale(1, -1);
+    reflect();
+    c.restore();
+    // يخفت الانعكاس كل ما نبعد
+    c.drawRect(
+      fr,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [bottom.withValues(alpha: 0), bottom.withValues(alpha: .9)],
+        ).createShader(fr),
+    );
+    final tile = Paint()
+      ..color = Colors.white.withValues(alpha: .07)
+      ..strokeWidth = .7;
+    for (var x = -w; x < w * 2; x += w / 8) {
+      c.drawLine(Offset(w / 2 + (x - w / 2) * .45, ground), Offset(x, h), tile);
+    }
+    var y = ground + h * .012;
+    var g = h * .012;
+    while (y < h) {
+      c.drawLine(Offset(0, y), Offset(w, y), tile);
+      g *= 1.45;
+      y += g;
+    }
+    // لمعة
+    c.drawRect(
+      Rect.fromLTRB(0, ground, w, ground + h * .006),
+      Paint()..color = Colors.white.withValues(alpha: .12),
+    );
+    c.restore();
+  }
+
+  void _grand(Canvas c, Size size, double ground) {
+    _farCity(c, size, ground);
+    _grandBuilding(c, size, ground);
+    _marble(c, size, ground, () => _grandBuilding(c, size, ground));
+  }
+
+  /// داخل الجامع: أعمدة، ثريا، شبابيك يدخل منها ضوء، محراب، سجاد بالمنظور
+  void _interior(Canvas c, Size size) {
+    final w = size.width, h = size.height;
+    final carpet = scene.carpet ?? const Color(0xFF8E2433);
+    final floorTop = h * .74;
+    final vp = Offset(w / 2, h * .48);
+    // الجدار مع ظل بالزوايا
+    final wall = Rect.fromLTRB(0, 0, w, floorTop);
+    c.drawRect(
+      wall,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(scene.wallShade, Colors.black, .1)!,
+            scene.wall,
+            Color.lerp(scene.wall, scene.wallShade, .3)!,
+          ],
+          stops: const [0, .45, 1],
+        ).createShader(wall),
+    );
+    // حلقة القبّة
+    final ring = Rect.fromCenter(
+      center: Offset(w / 2, -h * .04),
+      width: w * 1.15,
+      height: h * .34,
+    );
+    c.drawOval(
+      ring,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = h * .04
+        ..shader = LinearGradient(
+          colors: [
+            Color.lerp(carpet, Colors.black, .35)!,
+            carpet,
+            Color.lerp(carpet, Colors.black, .35)!,
+          ],
+        ).createShader(ring),
+    );
+    c.drawOval(
+      ring.deflate(h * .032),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..color = _gold,
+    );
+    for (var i = 0; i < 28; i++) {
+      final t = math.pi * (i + .5) / 28;
+      c.drawCircle(
+        Offset(
+          ring.center.dx + math.cos(t) * ring.width / 2,
+          ring.center.dy + math.sin(t) * ring.height / 2,
+        ),
+        h * .0045,
+        Paint()..color = const Color(0xFFF6E7C3),
+      );
+    }
+    // الشبابيك والضوء الداخل منها
+    for (final x in [w * .2, w * .32, w * .68, w * .8]) {
+      final r = Rect.fromCenter(
+        center: Offset(x, h * .4),
+        width: w * .065,
+        height: h * .3,
+      );
+      final shaft = Path()
+        ..moveTo(r.left, r.top + r.height * .3)
+        ..lineTo(r.right, r.top + r.height * .3)
+        ..lineTo(x + (x - w / 2) * .25 + w * .09, floorTop + h * .1)
+        ..lineTo(x + (x - w / 2) * .25 - w * .02, floorTop + h * .1)
+        ..close();
+      c.drawPath(
+        shaft,
+        Paint()
+          ..blendMode = BlendMode.screen
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.white.withValues(alpha: .55),
+              Colors.white.withValues(alpha: .06),
+            ],
+          ).createShader(shaft.getBounds())
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * .012),
+      );
+      final a = arch(r, point: .5);
+      c.drawPath(
+        arch(r.inflate(w * .008), point: .5),
+        Paint()..color = Color.lerp(scene.wallShade, Colors.black, .2)!,
+      );
+      c.drawPath(
+        a,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.white, Color.lerp(scene.glow, Colors.white, .4)!],
+          ).createShader(r),
+      );
+      // قضبان الشباك
+      final bar = Paint()
+        ..color = Color.lerp(
+          scene.wallShade,
+          Colors.black,
+          .2,
+        )!.withValues(alpha: .5)
+        ..strokeWidth = .8;
+      c.drawLine(Offset(x, r.top + r.height * .2), Offset(x, r.bottom), bar);
+      c.drawLine(
+        Offset(r.left, r.center.dy),
+        Offset(r.right, r.center.dy),
+        bar,
+      );
+      _bloom(c, r.center, w * .14, Colors.white, .55);
+    }
+    // المحراب بعمق
+    final outer = Rect.fromLTRB(w * .38, h * .3, w * .62, floorTop);
+    c.drawPath(
+      arch(outer.inflate(w * .03), point: .55),
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            Color.lerp(carpet, Colors.white, .1)!,
+            Color.lerp(carpet, Colors.black, .3)!,
+          ],
+        ).createShader(outer),
+    );
+    c.drawPath(
+      arch(outer.inflate(w * .012), point: .55),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..color = _gold,
+    );
+    final niche = arch(outer, point: .55);
+    _lattice(c, niche, outer, cell: math.max(5, w / 60));
+    // ظل داخلي يعطي عمق
+    c.save();
+    c.clipPath(niche);
+    c.drawRect(
+      outer,
+      Paint()
+        ..shader = RadialGradient(
+          radius: .75,
+          colors: [
+            Colors.black.withValues(alpha: 0),
+            Colors.black.withValues(alpha: .35),
+          ],
+        ).createShader(outer),
+    );
+    c.restore();
+    _bloom(c, Offset(w / 2, h * .55), w * .3, scene.glow, .45);
+    // الأعمدة على الجانبين (قريبة من الكاميرا)
+    for (final left in [true, false]) {
+      final col = left
+          ? Rect.fromLTRB(0, 0, w * .11, h)
+          : Rect.fromLTRB(w * .89, 0, w, h);
+      c.drawRect(
+        col,
+        Paint()
+          ..shader = LinearGradient(
+            colors: [
+              Color.lerp(scene.wallShade, Colors.black, .35)!,
+              Color.lerp(scene.wall, Colors.white, .3)!,
+              Color.lerp(scene.wallShade, Colors.black, .45)!,
+            ],
+            stops: const [0, .4, 1],
+          ).createShader(col),
+      );
+      for (final y in [h * .16, h * .82]) {
+        final cap = Rect.fromLTRB(col.left, y, col.right, y + h * .02);
+        c.drawRect(
+          cap,
+          Paint()
+            ..shader = const LinearGradient(
+              colors: [Color(0xFF9C7434), Color(0xFFF3D99A), Color(0xFF8A6530)],
+              stops: [0, .4, 1],
+            ).createShader(cap),
+        );
+      }
+    }
+    // الثريا
+    final chand = Offset(w / 2, h * .2);
+    c.drawLine(
+      Offset(w / 2, 0),
+      chand,
+      Paint()
+        ..color = const Color(0xFF7A5A34)
+        ..strokeWidth = 1,
+    );
+    final cr = Rect.fromCenter(center: chand, width: w * .34, height: h * .045);
+    c.drawOval(
+      cr,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..color = _gold,
+    );
+    for (var i = 0; i < 14; i++) {
+      final t = math.pi * 2 * i / 14;
+      final p = Offset(
+        cr.center.dx + math.cos(t) * cr.width / 2,
+        cr.center.dy + math.sin(t) * cr.height / 2,
+      );
+      c.drawCircle(p, w * .008, Paint()..color = const Color(0xFFFFF6DE));
+      _bloom(c, p, w * .05, scene.glow, .5);
+    }
+    // السجاد بالمنظور
+    final fl = Rect.fromLTRB(0, floorTop, w, h);
+    c.drawRect(
+      fl,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(carpet, Colors.black, .15)!,
+            Color.lerp(carpet, Colors.white, .06)!,
+            Color.lerp(carpet, Colors.black, .35)!,
+          ],
+          stops: const [0, .35, 1],
+        ).createShader(fl),
+    );
+    double xAt(double xb, double y) =>
+        vp.dx + (xb - vp.dx) * (y - vp.dy) / (h - vp.dy);
+    final gold = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .9
+      ..color = _gold.withValues(alpha: .45);
+    final rows = <double>[floorTop];
+    var gap = h * .018;
+    while (rows.last < h) {
+      rows.add(rows.last + gap);
+      gap *= 1.32;
+    }
+    for (var ri = 0; ri < rows.length - 1; ri++) {
+      final y0 = rows[ri], y1 = rows[ri + 1];
+      c.drawLine(Offset(0, y0), Offset(w, y0), gold);
+      for (var xb = -w * 1.5; xb < w * 2.5; xb += w / 5) {
+        final l0 = xAt(xb, y0), r0 = xAt(xb + w / 5, y0);
+        final l1 = xAt(xb, y1), r1 = xAt(xb + w / 5, y1);
+        final cell = Rect.fromLTRB(
+          (l0 + l1) / 2 + (r0 - l0) * .18,
+          y0 + (y1 - y0) * .12,
+          (r0 + r1) / 2 - (r0 - l0) * .18,
+          y1,
+        );
+        if (cell.right < 0 || cell.left > w) continue;
+        c.drawPath(arch(cell, point: .65), gold);
+      }
+    }
+    // بقع الضوء من الشبابيك على السجاد
+    for (final x in [w * .18, w * .32, w * .68, w * .84]) {
+      c.drawOval(
+        Rect.fromCenter(
+          center: Offset(x + (x - w / 2) * .3, floorTop + h * .09),
+          width: w * .16,
+          height: h * .035,
+        ),
+        Paint()
+          ..blendMode = BlendMode.screen
+          ..color = Colors.white.withValues(alpha: .22)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * .02),
+      );
+    }
+    // ظل الأعمدة على الأرض والحافة
+    c.drawRect(
+      Rect.fromLTRB(0, floorTop - h * .004, w, floorTop + h * .01),
+      Paint()
+        ..color = Colors.black.withValues(alpha: .18)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, h * .006),
+    );
+  }
+
+  /// سجادة صلاة على عشب أخضر وقت الغروب، وجامع بعيد بالضباب
+  void _meadow(Canvas c, Size size) {
+    final w = size.width, h = size.height;
+    final horizon = h * .6;
+    final rnd = math.Random(5);
+    Path hills(double base, double amp, int seed) {
+      final r = math.Random(seed);
+      final p = Path()..moveTo(0, h);
+      p.lineTo(0, base);
+      var x = 0.0;
+      while (x < w) {
+        final step = w * (.18 + r.nextDouble() * .2);
+        p.quadraticBezierTo(
+          x + step / 2,
+          base - amp * (.4 + r.nextDouble()),
+          x + step,
+          base,
+        );
+        x += step;
+      }
+      return p
+        ..lineTo(w, h)
+        ..close();
+    }
+
+    // تلال بعيدة بالضباب
+    c.drawPath(
+      hills(horizon - h * .02, h * .04, 1),
+      Paint()..color = Color.lerp(scene.skyBottom, scene.wallShade, .3)!,
+    );
+    // جامع صغير بعيد
+    final mc = Offset(w * .3, horizon - h * .035);
+    final far = Paint()
+      ..color = Color.lerp(scene.skyBottom, scene.wallShade, .5)!;
+    c.drawPath(_onion(mc.dx, mc.dy, w * .09, h * .05), far);
+    c.drawRect(
+      Rect.fromLTRB(mc.dx - w * .07, mc.dy, mc.dx + w * .07, horizon),
+      far,
+    );
+    for (final dx in [-w * .085, w * .085]) {
+      c.drawRect(
+        Rect.fromLTRB(
+          mc.dx + dx - w * .006,
+          mc.dy - h * .07,
+          mc.dx + dx + w * .006,
+          horizon,
+        ),
+        far,
+      );
+      c.drawPath(_onion(mc.dx + dx, mc.dy - h * .07, w * .014, h * .014), far);
+    }
+    _haze(c, Rect.fromLTRB(0, horizon - h * .15, w, horizon + h * .02), .35);
+    // صف أشجار
+    final trees = Path()..moveTo(0, horizon + h * .01);
+    var x = 0.0;
+    while (x < w) {
+      final tw = w * (.04 + rnd.nextDouble() * .06);
+      trees.quadraticBezierTo(
+        x + tw / 2,
+        horizon - h * (.015 + rnd.nextDouble() * .035),
+        x + tw,
+        horizon + h * .01,
+      );
+      x += tw;
+    }
+    trees
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    c.drawPath(
+      trees,
+      Paint()..color = Color.lerp(scene.wallShade, scene.skyBottom, .25)!,
+    );
+    // العشب: أغمق قدّام، ومضوي من ورا (الشمس وراه)
+    final grass = Rect.fromLTRB(0, horizon + h * .008, w, h);
+    c.drawRect(
+      grass,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(scene.wall, scene.glow, .35)!,
+            scene.wall,
+            Color.lerp(scene.wall, scene.wallShade, .75)!,
+          ],
+          stops: const [0, .35, 1],
+        ).createShader(grass),
+    );
+    _bloom(c, Offset(w * .68, horizon), w * .7, scene.glow, .35);
+    // أعشاب بأطراف مضوية
+    final tip = Color.lerp(scene.glow, Colors.white, .2)!;
+    for (var i = 0; i < 900; i++) {
+      final by =
+          horizon + h * .01 + math.pow(rnd.nextDouble(), .7) * (h - horizon);
+      final bx = rnd.nextDouble() * w;
+      final d = (by - horizon) / (h - horizon);
+      final len = 1.5 + d * h * .03;
+      final lean = (rnd.nextDouble() - .5) * len * .5;
+      c.drawLine(
+        Offset(bx, by),
+        Offset(bx + lean, by - len),
+        Paint()
+          ..strokeWidth = .5 + d * 1.1
+          ..shader = LinearGradient(
+            begin: Alignment.bottomCenter,
+            end: Alignment.topCenter,
+            colors: [
+              Color.lerp(
+                scene.wallShade,
+                Colors.black,
+                .2,
+              )!.withValues(alpha: .6),
+              tip.withValues(alpha: .55 * (1 - d * .5)),
+            ],
+          ).createShader(Rect.fromLTRB(bx - 2, by - len, bx + 2, by)),
+      );
+    }
+    // السجادة بالمنظور
+    final carpet = scene.carpet ?? const Color(0xFFB0303A);
+    final far0 = h * .72, near = h * .96;
+    Path quad(double inset) {
+      final fl = w * .37 + inset, fr = w * .63 - inset;
+      final nl = w * .17 + inset * 1.7, nr = w * .83 - inset * 1.7;
+      return Path()
+        ..moveTo(fl, far0 + inset * .6)
+        ..lineTo(fr, far0 + inset * .6)
+        ..lineTo(nr, near - inset)
+        ..lineTo(nl, near - inset)
+        ..close();
+    }
+
+    // ظل طويل جهة الكاميرا
+    c.drawPath(
+      quad(0).shift(Offset(0, h * .018)),
+      Paint()
+        ..color = Colors.black.withValues(alpha: .35)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * .02),
+    );
+    final rugR = Rect.fromLTRB(w * .17, far0, w * .83, near);
+    c.drawPath(
+      quad(0),
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(carpet, scene.glow, .35)!,
+            carpet,
+            Color.lerp(carpet, Colors.black, .3)!,
+          ],
+        ).createShader(rugR),
+    );
+    c.drawPath(
+      quad(w * .022),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * .012
+        ..color = _gold,
+    );
+    c.drawPath(
+      quad(w * .036),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = _gold.withValues(alpha: .7),
+    );
+    final mr = Rect.fromLTRB(
+      w * .44,
+      far0 + h * .015,
+      w * .56,
+      far0 + h * .095,
+    );
+    c.drawPath(
+      arch(mr, point: .55),
+      Paint()..color = Color.lerp(carpet, Colors.black, .3)!,
+    );
+    c.drawPath(
+      arch(mr, point: .55),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
+        ..color = _gold,
+    );
+    final diamond = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = _gold.withValues(alpha: .85);
+    for (final f in const [.48, .66, .84]) {
+      final cy = far0 + (near - far0) * f;
+      final dw = w * (.04 + f * .07);
+      c.drawPath(
+        Path()
+          ..moveTo(w / 2, cy - dw * .45)
+          ..lineTo(w / 2 + dw, cy)
+          ..lineTo(w / 2, cy + dw * .45)
+          ..lineTo(w / 2 - dw, cy)
+          ..close(),
+        diamond,
+      );
+    }
+    // نسيج السجادة
+    c.save();
+    c.clipPath(quad(0));
+    final weave = Paint()
+      ..color = Colors.black.withValues(alpha: .06)
+      ..strokeWidth = .6;
+    for (var y = far0; y < near; y += 2.2) {
+      c.drawLine(Offset(0, y), Offset(w, y), weave);
+    }
+    c.restore();
+    final fringe = Paint()
+      ..color = const Color(0xFFF3E6CC)
+      ..strokeWidth = 1;
+    for (var i = 0; i <= 34; i++) {
+      final fx = w * .17 + w * .66 * i / 34;
+      c.drawLine(Offset(fx, near), Offset(fx, near + h * .014), fringe);
+    }
   }
 }
 
