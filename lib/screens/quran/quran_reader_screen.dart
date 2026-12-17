@@ -53,6 +53,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       s.setLastQuranPage(_page);
       s.recordKhatmaPage(_page);
       _syncLastAyah(s);
+      _applyOrientation(s.quranOrientation);
       setState(() => _readSecs = s.quranReadToday());
     });
     PlayerService.playingAyah.addListener(_followAudio);
@@ -189,8 +190,25 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     }
   }
 
+  /// اتجاه الشاشة بالمصحف بس؛ باقي التطبيق يبقى عمودي
+  static void _applyOrientation(String mode) {
+    SystemChrome.setPreferredOrientations(switch (mode) {
+      'portrait' => [DeviceOrientation.portraitUp],
+      'landscape' => [
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+      ],
+      _ => [
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+      ],
+    });
+  }
+
   @override
   void dispose() {
+    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     _readTimer?.cancel();
     _auto?.cancel();
     if (_wakeOn || _auto != null) WakelockPlus.disable().catchError((_) {});
@@ -532,6 +550,35 @@ class _ViewSettingsSheet extends StatelessWidget {
               secondary: const Icon(Icons.light_mode),
               value: s.keepScreenOn,
               onChanged: s.setKeepScreenOn,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              context.tr('quran_rotation'),
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final m in const ['auto', 'portrait', 'landscape'])
+                  ChoiceChip(
+                    avatar: Icon(
+                      m == 'auto'
+                          ? Icons.screen_rotation
+                          : m == 'portrait'
+                          ? Icons.stay_current_portrait
+                          : Icons.stay_current_landscape,
+                      size: 18,
+                    ),
+                    label: Text(context.tr('rot_$m')),
+                    selected: s.quranOrientation == m,
+                    onSelected: (_) {
+                      s.setQuranOrientation(m);
+                      _QuranReaderScreenState._applyOrientation(m);
+                    },
+                  ),
+              ],
             ),
             const SizedBox(height: 6),
             Text(

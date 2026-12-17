@@ -202,6 +202,9 @@ class SettingsService extends ChangeNotifier {
       'frame'; // شكل رقم الآية: frame / maroon / bronze / classic
   bool quranLargePrint = false; // خط كبير وكلمات أقل بالسطر
   bool keepScreenOn = true;
+
+  /// اتجاه شاشة المصحف: auto (يدور ويا الموبايل)، portrait، landscape
+  String quranOrientation = 'auto';
   bool showTranslation = false;
   String translationId = 'en.sahih';
   String tafsirId = 'ar.muyassar';
@@ -419,6 +422,7 @@ class SettingsService extends ChangeNotifier {
     ayahMarker = _prefs.getString('ayahMarker') ?? 'frame';
     quranLargePrint = _prefs.getBool('quranLargePrint') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
+    quranOrientation = _prefs.getString('quranOrientation') ?? 'auto';
     showTranslation = _prefs.getBool('showTranslation') ?? false;
     translationId =
         _prefs.getString('translationId') ??
@@ -823,6 +827,12 @@ class SettingsService extends ChangeNotifier {
     tajweedCalm = v;
     Tajweed.calm = v;
     await _prefs.setBool('tajweedCalm', v);
+    notifyListeners();
+  }
+
+  Future<void> setQuranOrientation(String v) async {
+    quranOrientation = v;
+    await _prefs.setString('quranOrientation', v);
     notifyListeners();
   }
 
