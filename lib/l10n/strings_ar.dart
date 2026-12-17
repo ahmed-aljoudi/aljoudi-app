@@ -535,6 +535,8 @@ const Map<String, String> kStringsAr = {
   'custom_adhan_fade_yes': 'نعم، تبدي هادئة',
   'custom_adhan_fade_no': 'لا، مثل ما هو',
   'custom_adhan_working': 'جاري تجهيز الصوت...',
+  'custom_adhan_added_low':
+      'انضاف الصوت، بس جودة الملف واطية فممكن يطلع صوته مو واضح. إذا عندك نسخة أوضح من نفس الأذان، ضيفها بداله.',
   'custom_adhan_added': 'انضاف الصوت. اختاره لأي صلاة من القائمة.',
   'custom_adhan_failed': 'ما كدرنا نضيف هذا الملف. جرّب ملف صوت ثاني.',
   'custom_adhan_old_android': 'هاي الميزة تحتاج أندرويد ١٠ أو أحدث.',

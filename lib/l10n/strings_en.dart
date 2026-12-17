@@ -558,6 +558,8 @@ const Map<String, String> kStringsEn = {
   'custom_adhan_fade_yes': 'Yes, start gently',
   'custom_adhan_fade_no': 'No, keep it as is',
   'custom_adhan_working': 'Preparing the sound...',
+  'custom_adhan_added_low':
+      'Sound added, but this file is low quality, so it may sound unclear. If you have a clearer copy of the same adhan, add that instead.',
   'custom_adhan_added': 'Sound added. Choose it for any prayer from the list.',
   'custom_adhan_failed': 'Couldn\'t add this file. Try another audio file.',
   'custom_adhan_old_android': 'This needs Android 10 or newer.',

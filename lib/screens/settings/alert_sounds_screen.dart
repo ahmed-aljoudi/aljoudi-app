@@ -100,7 +100,12 @@ class AlertSoundsScreen extends StatelessWidget {
       if (r == null) return null;
       final id = 'custom_${DateTime.now().millisecondsSinceEpoch}';
       await s.addCustomSound(id, r.name, r.uri);
-      if (context.mounted) showSnack(context, context.tr('custom_adhan_added'));
+      if (context.mounted) {
+        showSnack(
+          context,
+          context.tr(r.low ? 'custom_adhan_added_low' : 'custom_adhan_added'),
+        );
+      }
       return id;
     } catch (e) {
       if (loading) nav.pop();

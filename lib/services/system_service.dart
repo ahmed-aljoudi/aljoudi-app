@@ -121,14 +121,19 @@ class SystemService {
 
   /// يفتح اختيار ملف صوت، ويحفظه بمجلد المنبّهات بالموبايل.
   /// [fade]: يخلي أول ٨ ثواني تبدي هادئة وتعلى تدريجي.
-  /// يرجّع (uri, name)، أو null إذا لغى، أو يرمي 'old_android' / 'failed'.
-  static Future<({String uri, String name})?> importAdhan({
+  /// يرجّع (uri, name, low)، أو null إذا لغى، أو يرمي 'old_android' / 'failed'.
+  /// [low]: جودة الملف واطية (صوته ممكن يطلع مو واضح).
+  static Future<({String uri, String name, bool low})?> importAdhan({
     required bool fade,
   }) async {
     if (!android) throw 'unsupported';
     final r = await _channel.invokeMethod<Map>('importAdhan', {'fade': fade});
     if (r == null) return null;
-    return (uri: r['uri'] as String, name: r['name'] as String);
+    return (
+      uri: r['uri'] as String,
+      name: r['name'] as String,
+      low: r['low'] == true,
+    );
   }
 
   /// أذان نزّلناه داخل التطبيق: نجهّزه حتى يشتغل بالإشعار

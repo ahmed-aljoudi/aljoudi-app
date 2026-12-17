@@ -67,6 +67,42 @@ object AdhanImporter {
         return Pair(out.toString(), name)
     }
 
+    /**
+     * ملف جودته واطية (تردد أقل من ٢٢ ألف، أو أقل من ٤٨ كيلوبت بالثانية):
+     * صوته يطلع مو واضح مهما سوينا، فنبّه المستخدم.
+     */
+    fun isLowQuality(ctx: Context, src: Uri): Boolean {
+        val ex = MediaExtractor()
+        var low = false
+        try {
+            ex.setDataSource(ctx, src, null)
+            for (i in 0 until ex.trackCount) {
+                val f = ex.getTrackFormat(i)
+                if (!(f.getString(MediaFormat.KEY_MIME) ?: "").startsWith("audio/")) continue
+                val rate = if (f.containsKey(MediaFormat.KEY_SAMPLE_RATE)) f.getInteger(MediaFormat.KEY_SAMPLE_RATE) else 0
+                var bits = if (f.containsKey(MediaFormat.KEY_BIT_RATE)) f.getInteger(MediaFormat.KEY_BIT_RATE) else 0
+                if (bits <= 0 && f.containsKey(MediaFormat.KEY_DURATION)) {
+                    val us = f.getLong(MediaFormat.KEY_DURATION)
+                    val size = fileSize(ctx, src)
+                    if (us > 0 && size > 0) bits = (size * 8_000_000L / us).toInt()
+                }
+                low = (rate in 1 until 22050) || (bits in 1 until 48000)
+                break
+            }
+        } catch (e: Exception) {
+            low = false
+        } finally {
+            ex.release()
+        }
+        return low
+    }
+
+    private fun fileSize(ctx: Context, src: Uri): Long = try {
+        ctx.contentResolver.openAssetFileDescriptor(src, "r")?.use { it.length } ?: -1L
+    } catch (e: Exception) {
+        -1L
+    }
+
     fun delete(ctx: Context, uri: String) {
         try {
             ctx.contentResolver.delete(Uri.parse(uri), null, null)

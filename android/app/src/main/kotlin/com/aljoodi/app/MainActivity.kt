@@ -194,8 +194,9 @@ class MainActivity : AudioServiceActivity() {
         val fade = pendingFade
         Thread {
             try {
+                val low = AdhanImporter.isLowQuality(applicationContext, src)
                 val (uri, name) = AdhanImporter.importFile(applicationContext, src, fade)
-                runOnUiThread { r.success(mapOf("uri" to uri, "name" to name)) }
+                runOnUiThread { r.success(mapOf("uri" to uri, "name" to name, "low" to low)) }
             } catch (e: Exception) {
                 runOnUiThread { r.error("failed", e.message, null) }
             }

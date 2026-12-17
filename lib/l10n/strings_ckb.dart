@@ -642,6 +642,8 @@ const Map<String, String> kStringsCkb = {
   'custom_adhan_fade_yes': 'بەڵێ، بە هێمنی',
   'custom_adhan_fade_no': 'نەخێر، وەک خۆی',
   'custom_adhan_working': 'دەنگەکە ئامادە دەکرێت...',
+  'custom_adhan_added_low':
+      'دەنگەکە زیادکرا، بەڵام کوالیتی فایلەکە نزمە، لەوانەیە ڕوون نەبێت. ئەگەر کۆپییەکی ڕوونتری هەمان بانگت هەیە، ئەوە زیاد بکە.',
   'custom_adhan_added': 'دەنگەکە زیادکرا. بۆ هەر نوێژێک هەڵیبژێرە.',
   'custom_adhan_failed':
       'نەتوانرا ئەم فایلە زیاد بکرێت. فایلێکی تر تاقی بکەرەوە.',
