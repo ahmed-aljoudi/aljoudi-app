@@ -887,6 +887,15 @@ final List<AdhkarCategory> kAdhkar = [
     subtitleEn: 'Dhikr with great reward',
   ),
   AdhkarCategory(
+    'great_counts',
+    'أذكار بأعداد عظيمة',
+    'الصيغ اللي ثبتت بلفظها بس',
+    kGreatCounts,
+    group: AdhkarGroup.duas,
+    titleEn: 'Dhikr of Immense Number',
+    subtitleEn: 'Only wordings authentically reported',
+  ),
+  AdhkarCategory(
     'salawat',
     'الصلاة على النبي ﷺ',
     'صيغها وفضلها',

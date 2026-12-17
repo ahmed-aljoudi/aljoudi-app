@@ -349,6 +349,7 @@ class SettingsService extends ChangeNotifier {
   int fajrWakeMinutes = 30; // كم دقيقة قبل الفجر
   bool tahajjudOn = false; // قيام الليل بالثلث الأخير
   bool duhaOn = false; // صلاة الضحى
+  bool forbiddenOn = false; // أوقات النهي عن النافلة بصفحة المواقيت (اختياري)
   bool witrOn = false; // الوتر
   int witrMinute = 22 * 60 + 30;
   bool rawatibOn = false; // تذكير بالسنن الرواتب ويا تنبيه الأذان
@@ -604,6 +605,7 @@ class SettingsService extends ChangeNotifier {
     fajrWakeMinutes = _prefs.getInt('fajrWakeMinutes') ?? 30;
     tahajjudOn = _prefs.getBool('tahajjudOn') ?? false;
     duhaOn = _prefs.getBool('duhaOn') ?? false;
+    forbiddenOn = _prefs.getBool('forbiddenOn') ?? false;
     witrOn = _prefs.getBool('witrOn') ?? false;
     witrMinute = _prefs.getInt('witrMinute') ?? 22 * 60 + 30;
     rawatibOn = _prefs.getBool('rawatibOn') ?? false;
@@ -784,6 +786,12 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ---------- الصلوات المستحبة ----------
+  Future<void> setForbidden(bool v) async {
+    forbiddenOn = v;
+    await _prefs.setBool('forbiddenOn', v);
+    notifyListeners();
+  }
+
   Future<void> setExtras({
     bool? fajrWake,
     int? fajrWakeMin,
@@ -886,7 +894,7 @@ class SettingsService extends ChangeNotifier {
   }
 
   Future<void> setUiStyle(String v) async {
-    uiStyle = const {'flat', '3d', 'soft'}.contains(v) ? v : 'flat';
+    uiStyle = const {'flat', '3d', 'soft', 'glass'}.contains(v) ? v : 'flat';
     await _prefs.setString('uiStyle', uiStyle);
     notifyListeners();
   }

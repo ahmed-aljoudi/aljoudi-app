@@ -552,7 +552,7 @@ class AppTheme {
   /// يغيّر شكل الواجهة: flat مسطّح، 3d مجسّم، soft ناعم بارز.
   static bool applyStyle(String style) {
     if (AppDeco.style == style) return false;
-    AppDeco.style = const {'flat', '3d', 'soft'}.contains(style)
+    AppDeco.style = const {'flat', '3d', 'soft', 'glass'}.contains(style)
         ? style
         : 'flat';
     return true;
@@ -600,7 +600,10 @@ class AppTheme {
       fontFamily: font,
       // تجوال ما بيه حرف ﷺ، فناخذه من نسخ (موجود بالتطبيق) بدل مربع فارغ
       fontFamilyFallback: font == null ? null : uiFallback,
-      scaffoldBackgroundColor: AppColors.cream,
+      // الزجاجي: كل صفحة ترسم خلفيتها المتدرجة بنفسها (GlassBackdrop)
+      scaffoldBackgroundColor: AppDeco.glass
+          ? Colors.transparent
+          : AppColors.cream,
       textTheme: base.apply(
         bodyColor: AppColors.text,
         displayColor: AppColors.text,
@@ -621,11 +624,28 @@ class AppTheme {
         iconTheme: IconThemeData(color: AppColors.accent, size: 28),
         actionsIconTheme: IconThemeData(color: AppColors.accent, size: 28),
       ),
+      pageTransitionsTheme: AppDeco.glass
+          ? const PageTransitionsTheme(
+              builders: {
+                TargetPlatform.android: GlassPageTransitions(),
+                TargetPlatform.iOS: GlassPageTransitions(),
+                TargetPlatform.linux: GlassPageTransitions(),
+                TargetPlatform.macOS: GlassPageTransitions(),
+                TargetPlatform.windows: GlassPageTransitions(),
+                TargetPlatform.fuchsia: GlassPageTransitions(),
+              },
+            )
+          : null,
       cardTheme: CardThemeData(
-        color: AppDeco.soft ? AppColors.cream : AppColors.surface,
+        color: AppDeco.glass
+            ? AppDeco.glassFill
+            : AppDeco.soft
+            ? AppColors.cream
+            : AppColors.surface,
         elevation: switch (AppDeco.style) {
           '3d' => 5,
           'soft' => 4,
+          'glass' => 0,
           _ => 1.5,
         },
         shadowColor: AppDeco.soft
@@ -636,8 +656,12 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDeco.soft ? 22 : 18),
-          side: AppDeco.soft
+          borderRadius: BorderRadius.circular(
+            AppDeco.soft || AppDeco.glass ? 22 : 18,
+          ),
+          side: AppDeco.glass
+              ? BorderSide(color: AppDeco.glassEdge, width: 1.2)
+              : AppDeco.soft
               ? BorderSide(color: AppDeco.lightOf(AppColors.cream), width: 1.2)
               : BorderSide(color: AppColors.accentSoft, width: 1),
         ),
@@ -847,6 +871,23 @@ class AppDeco {
   static bool get soft => style == 'soft';
   static bool get depth => style == '3d';
 
+  /// «زجاجي»: بطاقات شبه شفافة بإطار فاتح وتوهج ناعم فوق خلفية متدرجة.
+  /// بدون تغبيش حي (BackdropFilter) حتى ما يثقل على الموبايلات الضعيفة.
+  static bool get glass => style == 'glass';
+
+  /// لون البطاقة الزجاجية: نفس سطح الثيم بشفافية، فالكتابة تبقى واضحة
+  static Color get glassFill =>
+      AppColors.surface.withValues(alpha: AppColors.dark ? .58 : .62);
+  static Color get glassEdge =>
+      Colors.white.withValues(alpha: AppColors.dark ? .16 : .75);
+  static List<BoxShadow> get glassGlow => [
+    BoxShadow(
+      color: AppColors.primary.withValues(alpha: AppColors.dark ? .22 : .13),
+      blurRadius: 24,
+      offset: const Offset(0, 10),
+    ),
+  ];
+
   static Color lightOf(Color c) => AppColors.dark
       ? Color.lerp(c, Colors.white, .07)!
       : Color.lerp(c, Colors.white, .75)!;
@@ -870,6 +911,21 @@ class AppDeco {
 
   /// بطاقة عادية (سطح فاتح)
   static BoxDecoration surface({double radius = 18, bool pressed = false}) {
+    if (glass) {
+      return BoxDecoration(
+        borderRadius: BorderRadius.circular(radius + 4),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            glassFill.withValues(alpha: pressed ? .45 : .78),
+            glassFill.withValues(alpha: pressed ? .35 : .5),
+          ],
+        ),
+        border: Border.all(color: glassEdge, width: 1.2),
+        boxShadow: pressed ? null : glassGlow,
+      );
+    }
     if (soft) {
       final base = AppColors.cream;
       return BoxDecoration(
@@ -929,6 +985,27 @@ class AppDeco {
   /// بطاقة ملوّنة (مثل بطاقة الصلاة القادمة)، والكتابة عليها بيضاء
   static BoxDecoration colored({double radius = 22}) {
     final g = [AppColors.primary, AppColors.primaryMid];
+    if (glass) {
+      return BoxDecoration(
+        borderRadius: BorderRadius.circular(radius + 4),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [g[1].withValues(alpha: .9), g[0].withValues(alpha: .94)],
+        ),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: .45),
+          width: 1.2,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: g[0].withValues(alpha: .35),
+            blurRadius: 26,
+            offset: const Offset(0, 12),
+          ),
+        ],
+      );
+    }
     if (soft) {
       return BoxDecoration(
         borderRadius: BorderRadius.circular(radius + 4),
@@ -985,6 +1062,13 @@ class AppDeco {
 
   /// خلفية الأيقونة داخل الزر (دائرة)
   static BoxDecoration iconBadge() {
+    if (glass) {
+      return BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.white.withValues(alpha: AppColors.dark ? .14 : .6),
+        border: Border.all(color: glassEdge),
+      );
+    }
     if (soft) {
       final base = AppColors.cream;
       return BoxDecoration(
@@ -1016,5 +1100,89 @@ class AppDeco {
       );
     }
     return BoxDecoration(shape: BoxShape.circle, color: AppColors.primarySoft);
+  }
+}
+
+/// خلفية الثيم الزجاجي: تدرّج هادئ من ألوان الثيم وثلاث بقع ضوء ناعمة.
+/// ترسم مرة وحدة بدون تغبيش حي، فخفيفة على الموبايل.
+class GlassBackdrop extends StatelessWidget {
+  const GlassBackdrop({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(painter: const _GlassPainter(), child: child);
+  }
+}
+
+class _GlassPainter extends CustomPainter {
+  const _GlassPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = Offset.zero & size;
+    final base = AppColors.cream;
+    canvas.drawRect(
+      r,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(base, AppColors.primarySoft, .25)!,
+            base,
+            Color.lerp(base, AppColors.accentSoft, .45)!,
+          ],
+        ).createShader(r),
+    );
+    void glow(Offset c, double radius, Color color, double a) {
+      canvas.drawCircle(
+        c,
+        radius,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              color.withValues(alpha: a),
+              color.withValues(alpha: 0),
+            ],
+          ).createShader(Rect.fromCircle(center: c, radius: radius)),
+      );
+    }
+
+    final w = size.width, h = size.height;
+    final k = AppColors.dark ? .5 : 1.0;
+    glow(Offset(w * .9, h * .12), w * .8, AppColors.primary, .32 * k);
+    glow(Offset(w * .05, h * .5), w * .75, AppColors.accent, .34 * k);
+    glow(
+      Offset(w * .8, h * .9),
+      w * .8,
+      Color.lerp(AppColors.primary, AppColors.accent, .5)!,
+      .3 * k,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GlassPainter oldDelegate) => true;
+}
+
+/// انتقال الصفحات بالثيم الزجاجي: نفس الانتقال العادي، وكل صفحة فوق خلفيتها
+class GlassPageTransitions extends PageTransitionsBuilder {
+  const GlassPageTransitions();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    return const ZoomPageTransitionsBuilder().buildTransitions(
+      route,
+      context,
+      animation,
+      secondaryAnimation,
+      GlassBackdrop(child: child),
+    );
   }
 }

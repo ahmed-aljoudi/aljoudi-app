@@ -6,6 +6,7 @@ import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/arabic.dart';
 import 'adhkar/adhkar_menu_screen.dart';
+import 'prayers/forbidden_times_screen.dart';
 import 'settings/reminders_screen.dart';
 import 'settings_screen.dart';
 import 'share_reminder_screen.dart';
@@ -68,6 +69,32 @@ class PrayerTimesScreen extends StatelessWidget {
             ),
           ),
           _SunnahCard(window: PrayerService.sunnahFor(now, s)),
+          if (s.forbiddenOn)
+            Card(
+              key: const ValueKey('forbidden_card'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ListTile(
+                    title: Text(
+                      context.tr('fb_title'),
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    trailing: const Icon(Icons.info_outline_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const ForbiddenTimesScreen(),
+                      ),
+                    ),
+                  ),
+                  ...forbiddenRows(context, ForbiddenWindows.today(s)),
+                ],
+              ),
+            ),
           for (var i = 0; i < days.length; i++)
             _DayCard(day: days[i], isToday: i == 0),
         ],

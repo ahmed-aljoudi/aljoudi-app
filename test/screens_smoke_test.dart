@@ -35,6 +35,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:aljoodi/screens/friday/friday_screen.dart';
 import 'package:aljoodi/screens/places/places_screen.dart';
+import 'package:aljoodi/screens/prayers/forbidden_times_screen.dart';
+import 'package:aljoodi/screens/prayers/prayer_types_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
@@ -80,6 +82,8 @@ void main() {
               BookmarksScreen(onOpen: (_) async {}),
           'friday': (BuildContext c) => const FridayScreen(),
           'places': (BuildContext c) => const PlacesScreen(),
+          'prayer_types': (BuildContext c) => const PrayerTypesScreen(),
+          'forbidden': (BuildContext c) => const ForbiddenTimesScreen(),
           'about': (BuildContext c) => const AboutScreen(),
           'contact': (BuildContext c) => const ContactScreen(),
           'share': (BuildContext c) => const ShareAppScreen(),

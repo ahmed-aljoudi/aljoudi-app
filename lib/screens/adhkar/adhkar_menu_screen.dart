@@ -43,6 +43,7 @@ class AdhkarMenuScreen extends StatefulWidget {
     'chosen_duas': Icons.volunteer_activism_rounded,
     'istighfar': Icons.spa_rounded,
     'tasbih': Icons.auto_awesome_rounded,
+    'great_counts': Icons.all_inclusive_rounded,
     'salawat': Icons.brightness_7_rounded,
     'istikhara': Icons.alt_route_rounded,
   };

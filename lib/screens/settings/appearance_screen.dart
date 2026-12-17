@@ -219,7 +219,7 @@ class UiStyleChooser extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 14),
       child: Row(
         children: [
-          for (final st in const ['flat', '3d', 'soft'])
+          for (final st in const ['flat', '3d', 'soft', 'glass'])
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -279,7 +279,14 @@ class _StylePreview extends StatelessWidget {
       height: 74,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.cream,
+        color: style == 'glass' ? null : AppColors.cream,
+        gradient: style == 'glass'
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.primarySoft, AppColors.accentSoft],
+              )
+            : null,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(

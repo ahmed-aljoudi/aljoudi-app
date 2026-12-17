@@ -19,6 +19,7 @@ const List<HomeTileDef> kHomeTiles = [
   HomeTileDef('goals', Icons.task_alt_rounded, 'home_goals'),
   HomeTileDef('fajr', Icons.wb_twilight_rounded, 'home_fajr'),
   HomeTileDef('friday', Icons.event_note_rounded, 'home_friday'),
+  HomeTileDef('prayers', Icons.self_improvement_rounded, 'home_prayers'),
   HomeTileDef('car', Icons.place_rounded, 'home_places'),
   HomeTileDef('qibla', Icons.explore_rounded, 'home_qibla'),
   HomeTileDef('listen', Icons.headphones_rounded, 'tab_listen'),
