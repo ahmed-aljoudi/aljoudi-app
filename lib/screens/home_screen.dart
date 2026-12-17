@@ -29,6 +29,7 @@ import 'about_screen.dart';
 import 'goals/goals_screen.dart';
 import 'friday/friday_screen.dart';
 import 'places/places_screen.dart';
+import 'kids/kids_screen.dart';
 import 'prayers/prayer_types_screen.dart';
 import 'guide_screen.dart';
 import 'audio/live_screen.dart';
@@ -90,6 +91,8 @@ class _HomeScreenState extends State<HomeScreen> {
         AdhkarMenuScreen.open(context, 'fajr');
       case 'friday':
         _push(const FridayScreen());
+      case 'kids':
+        _push(const KidsScreen());
       case 'prayers':
         _push(const PrayerTypesScreen());
       case 'car':

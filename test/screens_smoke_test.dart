@@ -34,6 +34,7 @@ import 'package:aljoodi/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:aljoodi/screens/friday/friday_screen.dart';
+import 'package:aljoodi/screens/kids/kids_screen.dart';
 import 'package:aljoodi/screens/places/places_screen.dart';
 import 'package:aljoodi/screens/prayers/forbidden_times_screen.dart';
 import 'package:aljoodi/screens/prayers/prayer_types_screen.dart';
@@ -82,6 +83,16 @@ void main() {
               BookmarksScreen(onOpen: (_) async {}),
           'friday': (BuildContext c) => const FridayScreen(),
           'places': (BuildContext c) => const PlacesScreen(),
+          'kids': (BuildContext c) => const KidsScreen(),
+          'kids_wudu': (BuildContext c) => KidsScreen.screenFor('wudu'),
+          'kids_prayer': (BuildContext c) => KidsScreen.screenFor('prayer'),
+          'kids_surahs': (BuildContext c) => KidsScreen.screenFor('surahs'),
+          'kids_surah': (BuildContext c) =>
+              const KidSurahScreen(surah: 112, color: Color(0xFF5DADE2)),
+          'kids_pillars': (BuildContext c) => KidsScreen.screenFor('pillars'),
+          'kids_duas': (BuildContext c) => KidsScreen.screenFor('duas'),
+          'kids_prophets': (BuildContext c) => KidsScreen.screenFor('prophets'),
+          'kids_stars': (BuildContext c) => KidsScreen.screenFor('stars'),
           'prayer_types': (BuildContext c) => const PrayerTypesScreen(),
           'forbidden': (BuildContext c) => const ForbiddenTimesScreen(),
           'about': (BuildContext c) => const AboutScreen(),

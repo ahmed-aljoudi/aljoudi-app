@@ -142,50 +142,67 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     } catch (_) {}
   }
 
-  /// إذا نزل تحديث بـ Google Play نعرض سطر صغير يا زر "حدّث" (اختياري).
-  /// التحديث ينزل بالخلفية وهو يستعمل التطبيق، وبعدين يثبّته بضغطة.
+  /// إذا نزل تحديث بـ Google Play نسأله بهدوء: «حدّث» أو «بعدين» (اختياري،
+  /// ينطفي من الإعدادات). التحديث ينزل بالخلفية وهو يستعمل التطبيق،
+  /// وبعدين يثبّته بضغطة. إذا التطبيق مو منزّل من المتجر ما يطلع شي.
   Future<void> _maybeCheckUpdate(SettingsService s) async {
     if (defaultTargetPlatform != TargetPlatform.android) return;
     if (!s.shouldCheckUpdate) return;
     try {
       await s.markUpdateChecked();
       final info = await InAppUpdate.checkForUpdate();
-      if (info.updateAvailability != UpdateAvailability.updateAvailable ||
-          !info.flexibleUpdateAllowed ||
-          !mounted) {
+      if (!mounted) return;
+      // نزل قبل وما ثبّته: نذكّره بس بالتثبيت
+      if (info.installStatus == InstallStatus.downloaded) {
+        _showInstallReady();
         return;
       }
-      final messenger = ScaffoldMessenger.of(context);
-      final readyText = context.tr('update_ready');
-      final installText = context.tr('update_install');
-      messenger.showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 12),
-          content: Text(context.tr('update_available')),
-          action: SnackBarAction(
-            label: context.tr('update_now'),
-            onPressed: () async {
-              try {
-                final r = await InAppUpdate.startFlexibleUpdate();
-                if (r != AppUpdateResult.success) return;
-                messenger.showSnackBar(
-                  SnackBar(
-                    duration: const Duration(seconds: 30),
-                    content: Text(readyText),
-                    action: SnackBarAction(
-                      label: installText,
-                      onPressed: InAppUpdate.completeFlexibleUpdate,
-                    ),
-                  ),
-                );
-              } catch (_) {}
-            },
-          ),
+      if (info.updateAvailability != UpdateAvailability.updateAvailable ||
+          !info.flexibleUpdateAllowed) {
+        return;
+      }
+      final yes = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          icon: const Icon(Icons.system_update_rounded, size: 36),
+          title: Text(c.tr('update_available')),
+          content: Text(c.tr('update_body')),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(c.tr('update_later')),
+            ),
+            FilledButton(
+              key: const Key('update_now'),
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(c.tr('update_now')),
+            ),
+          ],
         ),
       );
+      if (yes != true || !mounted) return;
+      final r = await InAppUpdate.startFlexibleUpdate();
+      if (r == AppUpdateResult.success && mounted) _showInstallReady();
     } catch (_) {
       // مو منزّل من المتجر أو ماكو Google Play: ما نسوي شي
     }
+  }
+
+  void _showInstallReady() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 30),
+        content: Text(context.tr('update_ready')),
+        action: SnackBarAction(
+          label: context.tr('update_install'),
+          onPressed: () async {
+            try {
+              await InAppUpdate.completeFlexibleUpdate();
+            } catch (_) {}
+          },
+        ),
+      ),
+    );
   }
 
   bool _travelWarned = false;

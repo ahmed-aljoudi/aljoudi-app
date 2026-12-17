@@ -142,6 +142,8 @@ class SettingsService extends ChangeNotifier {
   List<String> goalsFullDays = []; // الأيام اللي كمّل بيها كل أهدافه
   String fridayKey = ''; // تاريخ الجمعة اللي علاماته محفوظة
   List<String> fridayDone = []; // سنن الجمعة اللي أشّر عليها
+  String kidsKey = ''; // يوم نجوم ركن الأطفال
+  List<String> kidsDone = []; // النجوم اللي أخذها الطفل اليوم
   int autoTurnSecs = 60; // التصفح التلقائي للمصحف: كل كم ثانية يقلب صفحة
   int stopSurah = 0; // علامة التوقف اللي يختارها هو بنفسه (0 = ما اكو)
   int stopAyah = 0;
@@ -466,6 +468,8 @@ class SettingsService extends ChangeNotifier {
     goalsFullDays = _prefs.getStringList('goalsFullDays') ?? [];
     fridayKey = _prefs.getString('fridayKey') ?? '';
     fridayDone = _prefs.getStringList('fridayDone') ?? [];
+    kidsKey = _prefs.getString('kidsKey') ?? '';
+    kidsDone = _prefs.getStringList('kidsDone') ?? [];
     autoTurnSecs = _prefs.getInt('autoTurnSecs') ?? 60;
     stopSurah = _prefs.getInt('stopSurah') ?? 0;
     stopAyah = _prefs.getInt('stopAyah') ?? 0;
@@ -1621,6 +1625,20 @@ class SettingsService extends ChangeNotifier {
     fridayDone = done;
     await _prefs.setString('fridayKey', key);
     await _prefs.setStringList('fridayDone', done);
+    notifyListeners();
+  }
+
+  // ---------------- نجوم ركن الأطفال ----------------
+  /// النجوم اللي أخذها اليوم (يوم جديد = ترجع فاضية)
+  List<String> kidsDoneFor(String key) => kidsKey == key ? kidsDone : const [];
+
+  Future<void> toggleKids(String key, String id) async {
+    final done = List.of(kidsDoneFor(key));
+    done.contains(id) ? done.remove(id) : done.add(id);
+    kidsKey = key;
+    kidsDone = done;
+    await _prefs.setString('kidsKey', key);
+    await _prefs.setStringList('kidsDone', done);
     notifyListeners();
   }
 

@@ -101,10 +101,12 @@ workflows:
           flutter test
       # رقم النسخة (versionCode) يزيد وحده: كل بناء بـ Codemagic ياخذ رقم أكبر
       # من اللي قبله، فما تحتاج تغيّر pubspec.yaml كل مرة ترفع نسخة.
+      # نزيده ١٠٠ حتى نسخة المتجر دائماً أكبر من نسخ التجربة (اللي تاخذ رقم
+      # pubspec، أقل من ١٠٠)، فاللي نزّل نسخة تجربة يوصله تحديث المتجر عادي.
       - name: بناء ملف المتجر AAB
-        script: flutter build appbundle --release --build-number=${BUILD_NUMBER:-1}
+        script: flutter build appbundle --release --build-number=$(( ${BUILD_NUMBER:-1} + 100 ))
       - name: بناء ملف APK للتجربة على الموبايل
-        script: flutter build apk --release --build-number=${BUILD_NUMBER:-1}
+        script: flutter build apk --release --build-number=$(( ${BUILD_NUMBER:-1} + 100 ))
     artifacts:
       - build/app/outputs/bundle/release/*.aab
       - build/app/outputs/flutter-apk/*.apk
