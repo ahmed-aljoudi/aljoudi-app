@@ -102,122 +102,25 @@ class MediaConfig {
   ];
 
   // ---------------- أصوات الأذان ----------------
-  /// أصوات المؤذنين للتنبيه. أول واحد هو صوت تنبيه الجهاز العادي.
-  /// حتى نضيف صوت مؤذن نحتاج تسجيل مسموح استخدامه واسم المؤذن مؤكد،
-  /// ونحط الملف بـ android/app/src/main/res/raw/ بنفس الاسم [file].
+  /// أصوات الأذان الجاهزة داخل التطبيق.
+  /// ١٧ كانون الأول ٢٠٢٦: المهندس أحمد طلب نشيل المؤذنين القدام كلهم
+  /// ونخلي بس الأصوات اللي اختارها هو. تسجيلاته من إسلام ويب (حقوقها محفوظة)،
+  /// فتنضاف هنا بس بعد ما توصل موافقتهم. لحد ذاك الوقت: صوت الجهاز والنغمات،
+  /// والمستخدم يكدر يضيف أذان من ملف بموبايله.
+  /// لإضافة صوت: الملف بـ android/app/src/main/res/raw/ بنفس الاسم [file].
   static const List<AdhanVoice> adhanVoices = [
     AdhanVoice('default', 'صوت تنبيه الجهاز', 'Device sound', null),
-    // أذانات محفوظة داخل التطبيق: تشتغل من أول تشغيل بدون تنزيل.
-    // الملفات تنزل من مصدرها وقت البناء بـ Codemagic (codemagic.yaml)
-    // وتنحط بـ res/raw. رخصتها CC0 (تأكدنا من صفحة كل واحد).
-    AdhanVoice(
-      'calm',
-      'أذان هادئ (داخل التطبيق)',
-      'Calm adhan (built in)',
-      'adhan_builtin',
-    ),
-    AdhanVoice(
-      'fajr',
-      'أذان الفجر، الحرم المكي (داخل التطبيق)',
-      'Fajr adhan, Makkah (built in)',
-      'adhan_fajr',
-    ),
   ];
 
-  /// الصوت الافتراضي للأذان: فجر بأذان الفجر، والباقي بالأذان الهادئ
-  static String defaultPrayerSound(String prayerKey) =>
-      prayerKey == 'fajr' ? 'adhan_fajr' : 'adhan_calm';
+  /// الصوت الافتراضي للأذان: صوت تنبيه الجهاز
+  static String defaultPrayerSound(String prayerKey) => 'default';
 
   // ---------------- أذانات تنزل بضغطة ----------------
-  /// تسجيلات أذان رخصتها تسمح نستخدمها ونوزّعها (تأكدنا من صفحة كل واحد).
-  /// تنزل من مصدرها مرة وحدة وتشتغل بعدها بدون نت.
-  /// لإضافة أذان: سطر جديد بنفس الشكل، بس بعد ما نتأكد من رخصته.
+  /// تسجيلات أذان تنزل من مصدرها مرة وحدة وتشتغل بعدها بدون نت.
+  /// فارغة هسه حسب طلب المهندس أحمد (نشلنا المؤذنين القدام).
+  /// لإضافة أذان: سطر DownloadableAdhan بس بعد ما نتأكد من رخصته،
   /// الاسم والبلد بس، بدون أي ذكر لمذهب.
-  static const List<DownloadableAdhan> downloadableAdhans = [
-    DownloadableAdhan(
-      id: 'makkah_mp3',
-      nameAr: 'أذان الحرم المكي',
-      nameEn: 'Masjid al-Haram, Makkah',
-      countryAr: 'السعودية',
-      countryEn: 'Saudi Arabia',
-      url:
-          'https://archive.org/download/MakkahAzan-ramadan/MakkahAzan-ramadan.mp3',
-      sizeMb: 4.5,
-      minutes: '4:43',
-      credit: 'haramainstaff / Internet Archive',
-      license: 'CC0 1.0',
-      sourcePage: 'https://archive.org/details/MakkahAzan-ramadan',
-    ),
-    DownloadableAdhan(
-      id: 'makkah_fajr',
-      nameAr: 'أذان الفجر، الحرم المكي',
-      nameEn: 'Fajr adhan, Masjid al-Haram',
-      countryAr: 'السعودية',
-      countryEn: 'Saudi Arabia',
-      url:
-          'https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3',
-      sizeMb: 4.7,
-      minutes: '4:54',
-      credit: 'forrecordings / Internet Archive',
-      license: 'CC0 1.0',
-      sourcePage: 'https://archive.org/details/28MayFajrAdhanMakkah',
-    ),
-    DownloadableAdhan(
-      id: 'klcc',
-      nameAr: 'أذان جامع KLCC',
-      nameEn: 'KLCC Mosque',
-      countryAr: 'ماليزيا',
-      countryEn: 'Malaysia',
-      url: 'https://archive.org/download/AzanZhurMasjidKlcc/CallToPrayer.mp3',
-      sizeMb: 1.8,
-      minutes: '3:07',
-      credit: 'bryceroni / Internet Archive',
-      license: 'CC0 1.0',
-      sourcePage: 'https://archive.org/details/AzanZhurMasjidKlcc',
-    ),
-    DownloadableAdhan(
-      id: 'asim_javed',
-      nameAr: 'أذان عاصم جاويد',
-      nameEn: 'Asim Javed',
-      countryAr: null,
-      countryEn: null,
-      url:
-          'https://archive.org/download/icr-friday-prayer-1st-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed/ICR_Friday_Prayer_1st_Adhan_17th_May_2024_9th_Dhul_Qadah_1445_by_Asim_Javed.mp3',
-      sizeMb: 2.1,
-      minutes: '3:40',
-      credit: 'Asim Javed / Internet Archive',
-      license: 'CC0 1.0',
-      sourcePage:
-          'https://archive.org/details/icr-friday-prayer-1st-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed',
-    ),
-    DownloadableAdhan(
-      id: 'commons_calm',
-      nameAr: 'أذان بصوت هادئ',
-      nameEn: 'Calm adhan',
-      countryAr: null,
-      countryEn: null,
-      url:
-          'https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg',
-      sizeMb: 1.2,
-      minutes: '2:34',
-      credit: 'Adam-synagda / Wikimedia Commons',
-      license: 'CC0 1.0',
-      sourcePage: 'https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg',
-    ),
-    DownloadableAdhan(
-      id: 'commons_azan',
-      nameAr: 'أذان كامل',
-      nameEn: 'Full adhan',
-      countryAr: null,
-      countryEn: null,
-      url: 'https://upload.wikimedia.org/wikipedia/commons/8/86/Azan.ogg',
-      sizeMb: 1.5,
-      minutes: '3:03',
-      credit: 'Andrewler / Wikimedia Commons',
-      license: 'CC BY-SA 4.0',
-      sourcePage: 'https://commons.wikimedia.org/wiki/File:Azan.ogg',
-    ),
-  ];
+  static const List<DownloadableAdhan> downloadableAdhans = [];
 
   static DownloadableAdhan? downloadableAdhan(String id) {
     for (final a in downloadableAdhans) {

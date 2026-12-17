@@ -340,8 +340,11 @@ class AlertSoundsScreen extends StatelessWidget {
                     ),
                     subtitle: Text(context.tr('custom_adhan_intro')),
                   ),
+                  // أصوات المستخدم، وأي أذان منزّل قديم انشال من القائمة (حتى يكدر يمسحه)
                   for (final x in AlertSounds.custom)
-                    if (!x.id.startsWith('dl_'))
+                    if (!x.id.startsWith('dl_') ||
+                        MediaConfig.downloadableAdhan(x.id.substring(3)) ==
+                            null)
                       ListTile(
                         leading: const Icon(Icons.music_note),
                         title: Text(context.isAr ? x.nameAr : x.nameEn),
@@ -398,7 +401,9 @@ class AlertSoundsScreen extends StatelessWidget {
                 ],
               ),
             ),
-          if (SystemService.android) const _DownloadableAdhans(),
+          if (SystemService.android &&
+              MediaConfig.downloadableAdhans.isNotEmpty)
+            const _DownloadableAdhans(),
           if (AlertSounds.adhanVoices.isEmpty &&
               MediaConfig.downloadableAdhans.isEmpty)
             Padding(
