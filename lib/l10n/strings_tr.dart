@@ -869,6 +869,15 @@ const Map<String, String> kStringsTr = {
   'sunnah_reminders': 'Kuşluk ve gece namazı hatırlatmaları',
   'home_fajr': 'Sabah',
   'home_car': 'Binek duası',
+  'home_places': 'Yer hatırlatıcıları',
+  'places_title': 'Yer hatırlatıcıları',
+  'places_note':
+      'Tek dokunuşla dua açılır. Ev ve cami için konum ve izin gerekmez; araç isterseniz Bluetooth ile kendiliğinden hatırlatır.',
+  'places_car': 'Araç',
+  'places_car_open': 'Binek duası ve Bluetooth hatırlatıcı',
+  'places_car_sub': 'Telefon araca bağlanınca hatırlatır',
+  'places_home': 'Ev',
+  'places_mosque': 'Cami',
   'dl_adhan_title': 'İndirilebilir ezan sesleri',
   'dl_adhan_intro':
       'Beğendiğin ezanı bir kez indir, sonra internetsiz çalışır. Kaynağını görmek için isme dokun.',

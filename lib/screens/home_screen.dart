@@ -21,8 +21,6 @@ import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/scenes.dart';
 import 'settings/reliability_screen.dart';
-import 'settings/car_dua_screen.dart';
-import '../services/system_service.dart';
 import 'settings/home_customize_screen.dart';
 import '../data/home_tiles.dart';
 import '../utils/arabic.dart';
@@ -30,6 +28,7 @@ import '../widgets/common.dart';
 import 'about_screen.dart';
 import 'goals/goals_screen.dart';
 import 'friday/friday_screen.dart';
+import 'places/places_screen.dart';
 import 'guide_screen.dart';
 import 'audio/live_screen.dart';
 import 'fasting/fasting_screen.dart';
@@ -91,12 +90,8 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'friday':
         _push(const FridayScreen());
       case 'car':
-        // بأندرويد: صفحة السيارة (الدعاء وتذكير البلوتوث)، وبغيره أدعية السفر
-        if (SystemService.android) {
-          _push(const CarDuaScreen());
-        } else {
-          AdhkarMenuScreen.open(context, 'travel');
-        }
+        // «تذكير بالأماكن»: السيارة والبيت والمسجد بمكان واحد
+        _push(const PlacesScreen());
       case 'qibla':
         widget.onOpenTab(4);
       case 'listen':

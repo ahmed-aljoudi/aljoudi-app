@@ -794,6 +794,15 @@ const Map<String, String> kStringsEn = {
   'sunnah_reminders': 'Duha and night prayer reminders',
   'home_fajr': 'Fajr',
   'home_car': 'Riding dua',
+  'home_places': 'Place reminders',
+  'places_title': 'Place reminders',
+  'places_note':
+      'One tap shows the dua. Home and mosque need no location and no permission; the car can remind you by itself over Bluetooth if you like.',
+  'places_car': 'Car',
+  'places_car_open': 'Riding dua and Bluetooth reminder',
+  'places_car_sub': 'Reminds you when your phone connects to the car',
+  'places_home': 'Home',
+  'places_mosque': 'Mosque',
   'dl_adhan_title': 'Adhan voices to download',
   'dl_adhan_intro':
       'Pick an adhan you like and download it once; it then works offline. Tap a name to see its source.',
