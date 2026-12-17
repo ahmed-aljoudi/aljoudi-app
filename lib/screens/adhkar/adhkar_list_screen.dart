@@ -56,6 +56,21 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
     if (s.tasbeehClick) FeelService.click();
     setState(() => _progress[i] = done + 1);
     AppScope.read(context).saveAdhkarProgress(widget.category.id, _progress);
+    // علامة الإنجاز: لما يكمل كل أذكار القسم الأساسية نهنّيه مرة وحدة
+    final items = widget.category.items;
+    if (done + 1 == d.count &&
+        i < items.length &&
+        [
+          for (var k = 0; k < items.length; k++)
+            (_progress[k] ?? 0) >= items[k].count,
+        ].every((x) => x)) {
+      showSnack(
+        context,
+        context.tr('adhkar_all_done', {
+          'name': widget.category.titleFor(context.isAr),
+        }),
+      );
+    }
   }
 
   Future<void> _resetAll() async {
@@ -159,6 +174,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
           final text = _textOf(d);
           final isQuran = d.quran != null;
           return Card(
+            key: Key('dhikr_card_$i'),
             color: done ? AppColors.primarySoft : AppColors.surface,
             child: InkWell(
               borderRadius: BorderRadius.circular(18),
@@ -168,6 +184,30 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (done)
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Row(
+                          key: Key('dhikr_done_$i'),
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.check_circle_rounded,
+                              color: AppColors.accent,
+                              size: 22,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              context.tr('adhkar_item_done'),
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.accent,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     if (d.title != null)
                       Text(
                         d.titleFor(context.isAr)!,

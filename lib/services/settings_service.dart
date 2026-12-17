@@ -165,6 +165,9 @@ class SettingsService extends ChangeNotifier {
 
   /// العدّ بأزرار الصوت داخل وضع العدّ بدون نظر
   bool tasbeehVolumeKeys = false;
+
+  /// تسبيحات يكتبها المستخدم بنفسه، كل وحدة بهدفها (اختياري بالكامل)
+  List<CustomTasbeeh> tasbeehCustom = [];
   bool onboardingDone = false;
   // بطاقة "خلي الأذان يرن دائماً" بالرئيسية: ما تطلع قبل هذا الوقت (0 = تطلع، -1 = أبداً)
   int reliabilityNudgeAfter = 0;
@@ -482,6 +485,7 @@ class SettingsService extends ChangeNotifier {
     tasbeehClick = _prefs.getBool('tasbeehClick') ?? false;
     tasbeehTarget = _prefs.getInt('tasbeehTarget') ?? 33;
     tasbeehVolumeKeys = _prefs.getBool('tasbeehVolumeKeys') ?? false;
+    tasbeehCustom = CustomTasbeeh.decode(_prefs.getString('tasbeehCustom'));
     final t = _prefs.getString('tasbeeh');
     if (t != null) {
       tasbeeh = Map<String, dynamic>.from(
@@ -1724,6 +1728,38 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// أكثر عدد للتسبيحات الخاصة، حتى تبقى القائمة مرتبة
+  static const int maxCustomTasbeeh = 20;
+
+  /// يضيف تسبيحة من عند المستخدم ويرجّع مفتاح عدّها، أو null إذا امتلأت
+  Future<String?> addCustomTasbeeh(String text, int target) async {
+    final clean = text.trim();
+    if (clean.isEmpty || tasbeehCustom.length >= maxCustomTasbeeh) return null;
+    final id = DateTime.now().microsecondsSinceEpoch.toString();
+    tasbeehCustom = [
+      ...tasbeehCustom,
+      CustomTasbeeh(id: id, text: clean, target: target.clamp(1, 100000)),
+    ];
+    await _prefs.setString(
+      'tasbeehCustom',
+      CustomTasbeeh.encode(tasbeehCustom),
+    );
+    notifyListeners();
+    return CustomTasbeeh.keyOf(id);
+  }
+
+  /// يحذف التسبيحة الخاصة وعدّها ويا بعض
+  Future<void> removeCustomTasbeeh(String id) async {
+    tasbeehCustom = tasbeehCustom.where((c) => c.id != id).toList();
+    tasbeeh.remove(CustomTasbeeh.keyOf(id));
+    await _prefs.setString(
+      'tasbeehCustom',
+      CustomTasbeeh.encode(tasbeehCustom),
+    );
+    await _prefs.setString('tasbeeh', jsonEncode(tasbeeh));
+    notifyListeners();
+  }
+
   Future<void> setTasbeehFeel({
     String? haptic,
     bool? click,
@@ -1822,4 +1858,44 @@ class AppScope extends InheritedNotifier<SettingsService> {
 
   static SettingsService read(BuildContext context) =>
       context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+}
+
+/// تسبيحة كتبها المستخدم بنفسه: النص والعدد اللي يريده
+class CustomTasbeeh {
+  final String id;
+  final String text;
+  final int target;
+  const CustomTasbeeh({
+    required this.id,
+    required this.text,
+    required this.target,
+  });
+
+  /// مفتاح عدّها بخريطة المسبحة
+  static String keyOf(String id) => 'custom_$id';
+  String get key => keyOf(id);
+
+  Map<String, Object> toJson() => {'id': id, 'text': text, 'target': target};
+
+  static String encode(List<CustomTasbeeh> list) =>
+      jsonEncode(list.map((c) => c.toJson()).toList());
+
+  static List<CustomTasbeeh> decode(String? raw) {
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final out = <CustomTasbeeh>[];
+      for (final e in jsonDecode(raw) as List) {
+        final m = Map<String, dynamic>.from(e as Map);
+        final id = m['id'];
+        final text = m['text'];
+        final target = m['target'];
+        if (id is String && text is String && target is num && target > 0) {
+          out.add(CustomTasbeeh(id: id, text: text, target: target.toInt()));
+        }
+      }
+      return out;
+    } catch (_) {
+      return [];
+    }
+  }
 }

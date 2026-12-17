@@ -66,6 +66,8 @@ void main() {
           'surahs': (BuildContext c) => const SurahListScreen(),
           'reader': (BuildContext c) => const QuranReaderScreen(initialPage: 3),
           'adhkar': (BuildContext c) => const AdhkarMenuScreen(),
+          'adhkar_group': (BuildContext c) =>
+              const AdhkarGroupScreen(group: AdhkarGroup.life),
           'prayers': (BuildContext c) => const PrayerTimesScreen(),
           'qibla': (BuildContext c) => const QiblaScreen(active: false),
           'tasbeeh': (BuildContext c) => const TasbeehScreen(),

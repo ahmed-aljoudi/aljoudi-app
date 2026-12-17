@@ -6,9 +6,9 @@ import '../../theme/app_theme.dart';
 import '../../services/settings_service.dart';
 import '../../widgets/common.dart';
 import '../../widgets/scene_art.dart';
-import '../prayer_tasbeeh_screen.dart';
 import '../tasbeeh_screen.dart';
 import 'adhkar_list_screen.dart';
+import 'after_prayer_hub_screen.dart';
 
 /// قائمة أقسام الأذكار، مقسّمة مجموعات: اليوم والليلة، الصلاة، المناسبات، الأدعية.
 /// شكلين يختار بيناتهم: بطاقات بمناظر هادئة (الافتراضي) أو قائمة.
@@ -136,11 +136,12 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
             ..._results(context)
           else if (cards) ...[
             _QuickTiles(last: s.lastAdhkarId),
-            for (final g in AdhkarGroup.values) ..._cardsGroup(context, g),
+            for (final g in kAdhkarGroupOrder) ..._cardsGroup(context, g),
           ] else
-            for (final g in AdhkarGroup.values) ...[
+            for (final g in kAdhkarGroupOrder) ...[
               _groupTitle(context, g),
-              for (final c in kAdhkar.where((c) => c.group == g))
+              if (g == AdhkarGroup.prayer) const _HubListTile(),
+              for (final c in cardsOf(g))
                 _CategoryCard(category: c, icon: AdhkarMenuScreen._icons[c.id]),
             ],
         ],
@@ -148,32 +149,73 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
     );
   }
 
-  Widget _groupTitle(BuildContext context, AdhkarGroup g) => Padding(
-    padding: const EdgeInsets.fromLTRB(22, 18, 22, 8),
-    child: Text(
-      context.tr(AdhkarMenuScreen._groupKeys[g]!),
-      style: TextStyle(
-        fontSize: 19,
-        fontWeight: FontWeight.w700,
-        color: AppColors.primary,
-      ),
-    ),
-  );
+  Widget _groupTitle(BuildContext context, AdhkarGroup g, {int? count}) =>
+      Padding(
+        padding: const EdgeInsets.fromLTRB(22, 18, 12, 8),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 3,
+              child: Text(
+                context.tr(AdhkarMenuScreen._groupKeys[g]!),
+                style: TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+            // «عرض الكل»: يفتح كل أقسام المجموعة بصفحة وحدة، حتى اللي ما يعرف
+            // يسحب الصف يلكاها
+            if (count != null)
+              Flexible(
+                flex: 2,
+                child: TextButton.icon(
+                  key: Key('see_all_${g.name}'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => AdhkarGroupScreen(group: g),
+                    ),
+                  ),
+                  iconAlignment: IconAlignment.end,
+                  icon: const GoChevron(),
+                  label: Text(
+                    context.tr('adhkar_see_all', {'n': context.num(count)}),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
 
   List<Widget> _cardsGroup(BuildContext context, AdhkarGroup g) {
-    final list = kAdhkar.where((c) => c.group == g).toList();
+    final list = cardsOf(g);
+    final hub = g == AdhkarGroup.prayer;
     final big = g == AdhkarGroup.duas;
+    // عرض البطاقة محسوب حتى تبين بطاقتين ونص: النص الباين يكول للناس
+    // اكو بعد بالصف
+    final screenW = MediaQuery.sizeOf(context).width;
+    final w = cardWidthFor(screenW, big: big);
     return [
-      _groupTitle(context, g),
+      _groupTitle(context, g, count: list.length + (hub ? 1 : 0)),
       SizedBox(
-        height: big ? 300 : 186,
+        height: big ? 300 : w + 60,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          itemCount: list.length,
+          itemCount: list.length + (hub ? 1 : 0),
           separatorBuilder: (_, _) => const SizedBox(width: 12),
-          itemBuilder: (_, i) =>
-              big ? _DuaCard(category: list[i]) : _SceneCard(category: list[i]),
+          itemBuilder: (_, i) {
+            // أول بطاقة بالصلاة: «أذكار بعد الصلاة» تجمع التسبيح والخمس صلوات
+            if (hub && i == 0) return _HubCard(width: w);
+            final c = list[i - (hub ? 1 : 0)];
+            return big
+                ? _DuaCard(category: c, width: w)
+                : _SceneCard(category: c, width: w);
+          },
         ),
       ),
     ];
@@ -230,7 +272,8 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
   }
 }
 
-/// صف الاختصارات: المسبحة، التسبيح بعد الصلاة، وآخر قسم فتحته
+/// صف الاختصارات: المسبحة، وآخر قسم فتحته
+/// (التسبيح بعد الصلاة صار داخل «أذكار بعد الصلاة»)
 class _QuickTiles extends StatelessWidget {
   const _QuickTiles({required this.last});
   final String last;
@@ -276,13 +319,6 @@ class _QuickTiles extends StatelessWidget {
             ).push(MaterialPageRoute(builder: (_) => const TasbeehScreen())),
           ),
           tile(
-            Icons.mosque_rounded,
-            context.tr('adhkar_quick_after_prayer'),
-            () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const PrayerTasbeehScreen()),
-            ),
-          ),
-          tile(
             Icons.bookmark_rounded,
             lastCat.isEmpty
                 ? context.tr('adhkar_quick_morning')
@@ -300,15 +336,16 @@ class _QuickTiles extends StatelessWidget {
 
 /// بطاقة قسم: منظر هادئ مرسوم، واسم القسم، وعدد الأذكار
 class _SceneCard extends StatelessWidget {
-  const _SceneCard({required this.category});
+  const _SceneCard({required this.category, this.width = 170});
   final AdhkarCategory category;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
     final c = category;
     final n = c.items.length + c.more.length;
     return SizedBox(
-      width: 170,
+      width: width,
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: () => AdhkarMenuScreen.open(context, c.id),
@@ -316,7 +353,7 @@ class _SceneCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: SizedBox(width: 170, child: SceneArt(sceneFor(c.id))),
+              child: SizedBox(width: width, child: SceneArt(sceneFor(c.id))),
             ),
             const SizedBox(height: 6),
             Text(
@@ -339,14 +376,15 @@ class _SceneCard extends StatelessWidget {
 
 /// بطاقة دعاء كبيرة: منظر، اسم، سطر قصير عنه، وزر "اقرأ"
 class _DuaCard extends StatelessWidget {
-  const _DuaCard({required this.category});
+  const _DuaCard({required this.category, this.width = 250});
   final AdhkarCategory category;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
     final c = category;
     return SizedBox(
-      width: 250,
+      width: width,
       child: Card(
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
@@ -355,7 +393,7 @@ class _DuaCard extends StatelessWidget {
           children: [
             SizedBox(
               height: 120,
-              width: 250,
+              width: width,
               child: SceneArt(sceneFor(c.id), radius: 0),
             ),
             Expanded(
@@ -466,3 +504,151 @@ class _CategoryCard extends StatelessWidget {
     );
   }
 }
+
+/// عرض بطاقة الصف الأفقي حسب عرض الشاشة: بطاقتين ونص (أو بطاقة ونص للأدعية)
+/// حتى طرف البطاقة الجاية يبين ويعرف الشخص إن الصف يتسحب.
+double cardWidthFor(double screenW, {bool big = false}) {
+  const pad = 16.0, gap = 12.0;
+  final visible = big ? 1.4 : 2.4;
+  final w = (screenW - pad - gap * (visible.floor())) / visible;
+  return w.clamp(big ? 200.0 : 120.0, big ? 300.0 : 190.0);
+}
+
+/// كل أقسام مجموعة وحدة بشبكة، بلا سحب ولا تدوير
+class AdhkarGroupScreen extends StatelessWidget {
+  const AdhkarGroupScreen({super.key, required this.group});
+  final AdhkarGroup group;
+
+  @override
+  Widget build(BuildContext context) {
+    final list = cardsOf(group);
+    final hub = group == AdhkarGroup.prayer;
+    final cards = AppScope.of(context).adhkarCards;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(context.tr(AdhkarMenuScreen._groupKeys[group]!)),
+      ),
+      body: cards
+          ? GridView.builder(
+              padding: const EdgeInsets.all(16),
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 220,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 12,
+                childAspectRatio: 0.78,
+              ),
+              itemCount: list.length + (hub ? 1 : 0),
+              itemBuilder: (_, i) => LayoutBuilder(
+                builder: (_, box) => hub && i == 0
+                    ? _HubCard(width: box.maxWidth)
+                    : _SceneCard(
+                        category: list[i - (hub ? 1 : 0)],
+                        width: box.maxWidth,
+                      ),
+              ),
+            )
+          : ListView(
+              padding: const EdgeInsets.only(bottom: 20, top: 8),
+              children: [
+                if (hub) const _HubListTile(),
+                for (final c in list)
+                  _CategoryCard(
+                    category: c,
+                    icon: AdhkarMenuScreen._icons[c.id],
+                  ),
+              ],
+            ),
+    );
+  }
+}
+
+/// بطاقات المجموعة. بالصلاة: أذكار بعد الصلوات الخمس تنجمع ببطاقة وحدة
+/// «أذكار بعد الصلاة» بدل خمس بطاقات متفرقة.
+List<AdhkarCategory> cardsOf(AdhkarGroup g) => [
+  for (final c in kAdhkar)
+    if (c.group == g &&
+        !(g == AdhkarGroup.prayer && kAfterPrayerIds.contains(c.id)))
+      c,
+];
+
+void _openHub(BuildContext context) => Navigator.of(
+  context,
+).push(MaterialPageRoute(builder: (_) => const AfterPrayerHubScreen()));
+
+class _HubCard extends StatelessWidget {
+  const _HubCard({required this.width});
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: width,
+      child: InkWell(
+        key: const Key('hub_card'),
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => _openHub(context),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: SizedBox(
+                width: width,
+                child: SceneArt(sceneFor('after_dhuhr')),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              context.tr('adhkar_hub_title'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            ),
+            Text(
+              context.tr('adhkar_hub_sub'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HubListTile extends StatelessWidget {
+  const _HubListTile();
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        leading: CircleAvatar(
+          radius: 26,
+          backgroundColor: AppColors.primary,
+          child: Icon(Icons.mosque_rounded, color: AppColors.accent, size: 28),
+        ),
+        title: Text(
+          context.tr('adhkar_hub_title'),
+          style: TextStyle(
+            fontSize: 21,
+            fontWeight: FontWeight.w700,
+            color: AppColors.primary,
+          ),
+        ),
+        subtitle: Text(context.tr('adhkar_hub_sub')),
+        trailing: GoChevron(color: AppColors.accent),
+        onTap: () => _openHub(context),
+      ),
+    );
+  }
+}
+
+/// ترتيب المجموعات بالشاشة: أذكار الصلاة أولاً ثم اليوم والليلة
+const List<AdhkarGroup> kAdhkarGroupOrder = [
+  AdhkarGroup.prayer,
+  AdhkarGroup.day,
+  AdhkarGroup.life,
+  AdhkarGroup.duas,
+];
