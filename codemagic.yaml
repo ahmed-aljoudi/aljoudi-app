@@ -9,11 +9,15 @@
 
 workflows:
   android-test:
-    name: الجودي - أندرويد (تجربة APK بدون توقيع)
+    name: الجودي - أندرويد (تجربة APK)
+    # نسخة التجربة تتوقع بنفس مفتاح النشر، حتى كل نسخة تجربة جديدة تنزل
+    # "تحديث" فوك اللي قبلها بالموبايل بدون ما تنمسح.
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
       flutter: stable
+      android_signing:
+        - aljoodi_keystore
     scripts:
       - name: تحميل المكتبات
         script: flutter pub get
@@ -37,6 +41,15 @@ workflows:
           }
           get adhan_builtin.ogg "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg" 500000
           get adhan_fajr.mp3 "https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3" 2000000
+      - name: تجهيز ملف التوقيع
+        script: |
+          cat > "$CM_BUILD_DIR/android/key.properties" <<EOF
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          storeFile=$CM_KEYSTORE_PATH
+          EOF
+          if [ -z "$CM_KEYSTORE_PATH" ]; then echo "مفتاح التوقيع aljoodi_keystore مو مرفوع بـ Codemagic"; exit 1; fi
       - name: بناء ملف APK للتجربة على الموبايل
         script: flutter build apk --release
     artifacts:
