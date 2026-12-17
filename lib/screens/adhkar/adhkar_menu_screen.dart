@@ -37,6 +37,7 @@ class AdhkarMenuScreen extends StatefulWidget {
     'sick': Icons.healing_rounded,
     'occasions': Icons.people_alt_rounded,
     'distress': Icons.favorite_rounded,
+    'chosen_duas': Icons.volunteer_activism_rounded,
     'istighfar': Icons.spa_rounded,
     'tasbih': Icons.auto_awesome_rounded,
     'salawat': Icons.brightness_7_rounded,

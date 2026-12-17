@@ -41,6 +41,8 @@ import 'package:aljoodi/services/tajweed.dart';
 
 import 'package:aljoodi/screens/settings/home_customize_screen.dart';
 
+import 'package:aljoodi/data/chosen_duas.dart';
+
 import 'preview_mocks.dart';
 
 Future<void> _loadFont(String family, List<String> files) async {
@@ -389,4 +391,37 @@ void main() {
       'colorTheme': 'teal',
     }, const QiblaScreen(active: false, initialTab: 1));
   });
+
+  // الأدعية المختارة: البداية، والسنة، والضعيف والمتداول
+  AdhkarCategory part(int from, [int? to]) {
+    final c = kAdhkar.firstWhere((c) => c.id == 'chosen_duas');
+    return AdhkarCategory(
+      c.id,
+      c.title,
+      c.subtitle,
+      kChosenDuas.sublist(from, to),
+      titleEn: c.titleEn,
+      subtitleEn: c.subtitleEn,
+      group: c.group,
+    );
+  }
+
+  testWidgets(
+    '46_chosen_duas',
+    (t) => shot(t, '46_chosen_duas', {
+      'colorTheme': 'teal',
+    }, AdhkarListScreen(category: part(0))),
+  );
+  testWidgets(
+    '47_chosen_duas_sunnah',
+    (t) => shot(t, '47_chosen_duas_sunnah', {
+      'colorTheme': 'teal',
+    }, AdhkarListScreen(category: part(13))),
+  );
+  testWidgets(
+    '48_chosen_duas_notes',
+    (t) => shot(t, '48_chosen_duas_notes', {
+      'colorTheme': 'teal',
+    }, AdhkarListScreen(category: part(20))),
+  );
 }

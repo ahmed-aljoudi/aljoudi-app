@@ -1,3 +1,4 @@
+import 'chosen_duas.dart';
 import 'adhkar_more.dart';
 import 'daily_duas.dart';
 
@@ -858,6 +859,15 @@ const List<AdhkarCategory> kAdhkar = [
     group: AdhkarGroup.duas,
     titleEn: 'Worry & Distress',
     subtitleEn: 'Supplications for relief',
+  ),
+  AdhkarCategory(
+    'chosen_duas',
+    'أدعية مختارة',
+    'من القرآن والسنة، وكل دعاء بمصدره ودرجته',
+    kChosenDuas,
+    group: AdhkarGroup.duas,
+    titleEn: 'Selected Supplications',
+    subtitleEn: 'Each with its source and grade',
   ),
   AdhkarCategory(
     'istighfar',

@@ -462,6 +462,7 @@ class AppTheme {
   AppTheme._();
 
   static const String uiFont = 'Tajawal';
+  static const List<String> uiFallback = ['NotoNaskhArabic'];
   static const String duaFont = 'Amiri';
 
   /// خط القرآن المختار (يتغيّر من الإعدادات). الافتراضي أميري قرآن.
@@ -556,11 +557,14 @@ class AppTheme {
       brightness: AppColors.dark ? Brightness.dark : Brightness.light,
       colorScheme: scheme,
       fontFamily: font,
+      // تجوال ما بيه حرف ﷺ، فناخذه من نسخ (موجود بالتطبيق) بدل مربع فارغ
+      fontFamilyFallback: font == null ? null : uiFallback,
       scaffoldBackgroundColor: AppColors.cream,
       textTheme: base.apply(
         bodyColor: AppColors.text,
         displayColor: AppColors.text,
         fontFamily: font,
+        fontFamilyFallback: font == null ? null : uiFallback,
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.primary,
