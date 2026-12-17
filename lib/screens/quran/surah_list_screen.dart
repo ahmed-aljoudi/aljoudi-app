@@ -26,9 +26,11 @@ class _SurahListScreenState extends State<SurahListScreen> {
     super.dispose();
   }
 
-  Future<void> _open(int page) async {
+  Future<void> _open(int page, {int? surah}) async {
     await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => QuranReaderScreen(initialPage: page)),
+      MaterialPageRoute(
+        builder: (_) => QuranReaderScreen(initialPage: page, surah: surah),
+      ),
     );
     if (mounted) AppScope.read(context).refreshLastPage();
   }
@@ -336,7 +338,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                             color: AppColors.textSoft,
                           ),
                         ),
-                        onTap: () => _open(page),
+                        onTap: () => _open(page, surah: surah.number),
                       );
                     },
                   ),

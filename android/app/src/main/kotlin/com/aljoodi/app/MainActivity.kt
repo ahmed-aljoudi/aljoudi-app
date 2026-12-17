@@ -172,6 +172,8 @@ class MainActivity : AudioServiceActivity() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
             .setType("audio/*")
+            // يكدر يختار أكثر من ملف مرة وحدة
+            .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         try {
             startActivityForResult(intent, adhanRequest)
         } catch (e: Exception) {
@@ -186,27 +188,40 @@ class MainActivity : AudioServiceActivity() {
         if (requestCode != adhanRequest) return
         val r = pendingAdhan ?: return
         pendingAdhan = null
-        val src = data?.data
-        if (resultCode != android.app.Activity.RESULT_OK || src == null) {
+        // ملف واحد يرجع بـ data، وأكثر من ملف يرجعون بـ clipData
+        val picked = mutableListOf<Uri>()
+        val clip = data?.clipData
+        if (clip != null) {
+            for (i in 0 until clip.itemCount) clip.getItemAt(i).uri?.let { picked.add(it) }
+        } else {
+            data?.data?.let { picked.add(it) }
+        }
+        if (resultCode != android.app.Activity.RESULT_OK || picked.isEmpty()) {
             r.success(null)
             return
         }
         val fade = pendingFade
         Thread {
-            try {
-                val low = AdhanImporter.isLowQuality(applicationContext, src)
-                val tags = AdhanImporter.tags(applicationContext, src)
-                val (uri, name) = AdhanImporter.importFile(applicationContext, src, fade)
-                runOnUiThread {
-                    r.success(
+            val items = mutableListOf<Map<String, Any>>()
+            var failed = 0
+            for (src in picked) {
+                try {
+                    val low = AdhanImporter.isLowQuality(applicationContext, src)
+                    val tags = AdhanImporter.tags(applicationContext, src)
+                    val (uri, name) = AdhanImporter.importFile(applicationContext, src, fade)
+                    items.add(
                         mapOf(
                             "uri" to uri, "name" to name, "low" to low,
                             "title" to (tags["title"] ?: ""), "artist" to (tags["artist"] ?: "")
                         )
                     )
+                } catch (e: Exception) {
+                    failed++
                 }
-            } catch (e: Exception) {
-                runOnUiThread { r.error("failed", e.message, null) }
+            }
+            runOnUiThread {
+                if (items.isEmpty()) r.error("failed", "no file imported", null)
+                else r.success(mapOf("items" to items, "failed" to failed))
             }
         }.start()
     }

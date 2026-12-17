@@ -220,6 +220,13 @@ const Map<String, String> kStringsEn = {
   'font_smaller': 'Smaller',
   'night_mode': 'Night mode',
   'quran_rotation': 'Screen direction',
+  'quran_full_screen': 'Full screen',
+  'quran_full_screen_sub':
+      'The mushaf fills the screen; tap the screen to show the buttons',
+  'surah_alone': 'Surah on its own',
+  'surah_alone_sub':
+      'A surah opened from the list shows alone, without the other surahs on its page',
+  'next_surah': 'Next surah: {name}',
   'rot_auto': 'Turn with the phone',
   'rot_portrait': 'Portrait',
   'rot_landscape': 'Landscape',
@@ -555,7 +562,7 @@ const Map<String, String> kStringsEn = {
       'Pick an audio file saved on your phone: an adhan by any muezzin you like, a takbeer, or istighfar, and it becomes one of your alert sounds. The file stays on your phone and goes nowhere else.',
   'custom_adhan_add': 'Adhan from a file on your phone',
   'custom_adhan_add_hint':
-      'An adhan, takbeer or istighfar (mp3 or other audio file)',
+      'An adhan, takbeer or istighfar (mp3 or other audio). You can pick several files at once.',
   'custom_adhan_fade_title': 'Start it gently?',
   'custom_adhan_fade_msg':
       'The first 8 seconds start quiet and rise little by little, so nobody is startled. You can choose without it.',
@@ -568,6 +575,9 @@ const Map<String, String> kStringsEn = {
   'custom_adhan_rename': 'Rename',
   'custom_adhan_fajr_saved':
       'This is a Fajr adhan, so it shows only in the Fajr list. You can change this from the sound menu.',
+  'custom_adhan_added_many':
+      '{n} sounds added. Choose any for a prayer; Fajr adhans show for Fajr only.',
+  'custom_adhan_some_failed': ' {f} files could not be added.',
   'custom_adhan_added': 'Sound added. Choose it for any prayer from the list.',
   'custom_adhan_failed': 'Couldn\'t add this file. Try another audio file.',
   'custom_adhan_old_android': 'This needs Android 10 or newer.',

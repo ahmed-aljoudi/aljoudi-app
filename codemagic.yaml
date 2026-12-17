@@ -17,6 +17,26 @@ workflows:
     scripts:
       - name: تحميل المكتبات
         script: flutter pub get
+      - name: تنزيل الأذان اللي داخل التطبيق
+        # تسجيلات رخصتها CC0 (مسموح نوزّعها). تنحط داخل التطبيق حتى الأذان
+        # يشتغل من أول تشغيل بدون نت. إذا ما نزلت، البناء يكمل ويكتب تنبيه.
+        script: |
+          RAW="$CM_BUILD_DIR/android/app/src/main/res/raw"
+          get() {
+            for i in 1 2 3 4; do
+              if curl -fsSL -A "AljoodiAppBuild/1.0" -o "$RAW/$1" "$2"; then
+                SIZE=$(wc -c < "$RAW/$1")
+                if [ "$SIZE" -gt "$3" ]; then echo "$1: $SIZE bytes"; return 0; fi
+              fi
+              sleep $((i * 5))
+            done
+            # ما نوگف البناء: التطبيق يرجع لصوت الموبايل إذا الملف ناقص
+            rm -f "$RAW/$1"
+            echo "تنبيه: ما نزل الأذان $1 من $2 (التطبيق يستخدم صوت الموبايل بداله)"
+            return 0
+          }
+          get adhan_builtin.ogg "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg" 500000
+          get adhan_fajr.mp3 "https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3" 2000000
       - name: بناء ملف APK للتجربة على الموبايل
         script: flutter build apk --release
     artifacts:
@@ -33,6 +53,26 @@ workflows:
     scripts:
       - name: تحميل المكتبات
         script: flutter pub get
+      - name: تنزيل الأذان اللي داخل التطبيق
+        # تسجيلات رخصتها CC0 (مسموح نوزّعها). تنحط داخل التطبيق حتى الأذان
+        # يشتغل من أول تشغيل بدون نت. إذا ما نزلت، البناء يكمل ويكتب تنبيه.
+        script: |
+          RAW="$CM_BUILD_DIR/android/app/src/main/res/raw"
+          get() {
+            for i in 1 2 3 4; do
+              if curl -fsSL -A "AljoodiAppBuild/1.0" -o "$RAW/$1" "$2"; then
+                SIZE=$(wc -c < "$RAW/$1")
+                if [ "$SIZE" -gt "$3" ]; then echo "$1: $SIZE bytes"; return 0; fi
+              fi
+              sleep $((i * 5))
+            done
+            # ما نوگف البناء: التطبيق يرجع لصوت الموبايل إذا الملف ناقص
+            rm -f "$RAW/$1"
+            echo "تنبيه: ما نزل الأذان $1 من $2 (التطبيق يستخدم صوت الموبايل بداله)"
+            return 0
+          }
+          get adhan_builtin.ogg "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg" 500000
+          get adhan_fajr.mp3 "https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3" 2000000
       - name: تجهيز ملف التوقيع
         script: |
           cat > "$CM_BUILD_DIR/android/key.properties" <<EOF

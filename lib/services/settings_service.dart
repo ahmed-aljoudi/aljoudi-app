@@ -205,6 +205,12 @@ class SettingsService extends ChangeNotifier {
 
   /// اتجاه شاشة المصحف: auto (يدور ويا الموبايل)، portrait، landscape
   String quranOrientation = 'auto';
+
+  /// السورة تنفتح لوحدها من قائمة السور (بدون السور اللي وياها بنفس الصفحة)
+  bool quranSurahAlone = true;
+
+  /// المصحف ياخذ الشاشة كلها، والأزرار تطلع بدكّة على الشاشة
+  bool quranFullScreen = true;
   bool showTranslation = false;
   String translationId = 'en.sahih';
   String tafsirId = 'ar.muyassar';
@@ -423,6 +429,8 @@ class SettingsService extends ChangeNotifier {
     quranLargePrint = _prefs.getBool('quranLargePrint') ?? false;
     keepScreenOn = _prefs.getBool('keepScreenOn') ?? true;
     quranOrientation = _prefs.getString('quranOrientation') ?? 'auto';
+    quranSurahAlone = _prefs.getBool('quranSurahAlone') ?? true;
+    quranFullScreen = _prefs.getBool('quranFullScreen') ?? true;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
     translationId =
         _prefs.getString('translationId') ??
@@ -827,6 +835,18 @@ class SettingsService extends ChangeNotifier {
     tajweedCalm = v;
     Tajweed.calm = v;
     await _prefs.setBool('tajweedCalm', v);
+    notifyListeners();
+  }
+
+  Future<void> setQuranFullScreen(bool v) async {
+    quranFullScreen = v;
+    await _prefs.setBool('quranFullScreen', v);
+    notifyListeners();
+  }
+
+  Future<void> setQuranSurahAlone(bool v) async {
+    quranSurahAlone = v;
+    await _prefs.setBool('quranSurahAlone', v);
     notifyListeners();
   }
 

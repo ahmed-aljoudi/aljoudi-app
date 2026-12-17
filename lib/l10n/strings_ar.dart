@@ -213,6 +213,13 @@ const Map<String, String> kStringsAr = {
   'font_smaller': 'صغّر',
   'night_mode': 'الوضع الليلي',
   'quran_rotation': 'اتجاه الشاشة',
+  'quran_full_screen': 'الشاشة كاملة',
+  'quran_full_screen_sub':
+      'المصحف ياخذ الشاشة كلها، ودكّة على الشاشة تطلع الأزرار',
+  'surah_alone': 'السورة لوحدها',
+  'surah_alone_sub':
+      'من تفتح سورة من القائمة تطلع هي بس، بدون السور اللي وياها بالصفحة',
+  'next_surah': 'السورة اللي بعدها: {name}',
   'rot_auto': 'يدور ويا الموبايل',
   'rot_portrait': 'عمودي',
   'rot_landscape': 'أفقي',
@@ -532,7 +539,8 @@ const Map<String, String> kStringsAr = {
   'custom_adhan_intro':
       'اختار ملف صوت محفوظ بموبايلك: أذان بصوت أي مؤذن تحبه، أو تكبير، أو استغفار، ويصير من ضمن أصوات التنبيه. الملف يبقى عندك بالموبايل وما يطلع لأي مكان.',
   'custom_adhan_add': 'أذان من ملف بموبايلك',
-  'custom_adhan_add_hint': 'أذان أو تكبير أو استغفار (ملف mp3 أو غيره)',
+  'custom_adhan_add_hint':
+      'أذان أو تكبير أو استغفار (mp3 أو غيره). تكدر تختار أكثر من ملف مرة وحدة.',
   'custom_adhan_fade_title': 'تريد البداية هادئة؟',
   'custom_adhan_fade_msg':
       'نخلي أول ٨ ثواني من الأذان تبدي بصوت واطي وتعلى شوية شوية، حتى ما يفزّ أحد. تكدر تختار بدونها.',
@@ -545,6 +553,9 @@ const Map<String, String> kStringsAr = {
   'custom_adhan_rename': 'تغيير الاسم',
   'custom_adhan_fajr_saved':
       'هذا أذان فجر، فيطلع بس بقائمة الفجر. تكدر تغيّرها من قائمة الصوت.',
+  'custom_adhan_added_many':
+      'انضافت {n} أصوات. اختار أي واحد لأي صلاة، وأذانات الفجر تطلع بالفجر بس.',
+  'custom_adhan_some_failed': ' وفيه {f} ملفات ما انضافت.',
   'custom_adhan_added': 'انضاف الصوت. اختاره لأي صلاة من القائمة.',
   'custom_adhan_failed': 'ما كدرنا نضيف هذا الملف. جرّب ملف صوت ثاني.',
   'custom_adhan_old_android': 'هاي الميزة تحتاج أندرويد ١٠ أو أحدث.',

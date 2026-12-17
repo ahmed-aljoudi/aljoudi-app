@@ -315,6 +315,13 @@ const Map<String, String> kStringsTr = {
   'font_smaller': 'Küçült',
   'night_mode': 'Gece modu',
   'quran_rotation': 'Ekran yönü',
+  'quran_full_screen': 'Tam ekran',
+  'quran_full_screen_sub':
+      'Mushaf tüm ekranı kaplar; düğmeler için ekrana dokunun',
+  'surah_alone': 'Sure tek başına',
+  'surah_alone_sub':
+      'Listeden açılan sure, aynı sayfadaki diğer sureler olmadan tek başına gösterilir',
+  'next_surah': 'Sonraki sure: {name}',
   'rot_auto': 'Telefonla birlikte dönsün',
   'rot_portrait': 'Dikey',
   'rot_landscape': 'Yatay',
@@ -631,7 +638,7 @@ const Map<String, String> kStringsTr = {
       'Telefonunuzda kayıtlı bir ses dosyası seçin: sevdiğiniz herhangi bir müezzinden ezan, tekbir veya istiğfar; uyarı seslerinizden biri olsun. Dosya telefonunuzda kalır, başka hiçbir yere gitmez.',
   'custom_adhan_add': 'Telefonunuzdaki bir dosyadan ezan',
   'custom_adhan_add_hint':
-      'Ezan, tekbir veya istiğfar (mp3 veya başka ses dosyası)',
+      'Ezan, tekbir veya istiğfar (mp3 veya başka ses). Birden fazla dosyayı aynı anda seçebilirsiniz.',
   'custom_adhan_fade_title': 'Yavaşça başlasın mı?',
   'custom_adhan_fade_msg':
       'İlk 8 saniye kısık başlar ve yavaş yavaş yükselir, kimse irkilmesin diye. Bunsuz da seçebilirsiniz.',
@@ -644,6 +651,9 @@ const Map<String, String> kStringsTr = {
   'custom_adhan_rename': 'Yeniden adlandır',
   'custom_adhan_fajr_saved':
       'Bu bir sabah ezanı, bu yüzden yalnızca sabah listesinde görünür. Bunu sesin menüsünden değiştirebilirsiniz.',
+  'custom_adhan_added_many':
+      '{n} ses eklendi. Herhangi birini bir namaz için seçin; sabah ezanları yalnızca sabah için görünür.',
+  'custom_adhan_some_failed': ' {f} dosya eklenemedi.',
   'custom_adhan_added': 'Ses eklendi. Listeden istediğiniz namaz için seçin.',
   'custom_adhan_failed': 'Bu dosya eklenemedi. Başka bir ses dosyası deneyin.',
   'custom_adhan_old_android':

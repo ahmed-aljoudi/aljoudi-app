@@ -91,6 +91,10 @@ class QuranService {
     return 1;
   }
 
+  /// آخر صفحة للسورة
+  static int lastPageOf(int surahNo) =>
+      pageOf(surahNo, _surahs![surahNo - 1].verses.length);
+
   static int pageOf(int surahNo, int ayah) {
     for (var i = 0; i < _pages!.length; i++) {
       for (final seg in _pages![i]) {

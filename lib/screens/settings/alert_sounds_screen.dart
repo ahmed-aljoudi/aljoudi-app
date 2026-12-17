@@ -114,22 +114,44 @@ class AlertSoundsScreen extends StatelessWidget {
         nav.pop();
         loading = false;
       }
-      if (r == null) return null;
-      final id = 'custom_${DateTime.now().millisecondsSinceEpoch}';
-      // الاسم من المكتوب داخل الملف (اسم المؤذن)، وأذان الفجر يتعلّم للفجر بس
-      final tag = AlertSounds.nameFromTags(
-        title: r.title,
-        artist: r.artist,
-        fileName: r.name,
-      );
-      await s.addCustomSound(id, tag.name, r.uri, fajrOnly: tag.fajr);
+      if (r == null || r.items.isEmpty) return null;
+      final stamp = DateTime.now().millisecondsSinceEpoch;
+      String? first;
+      String? firstAny;
+      var low = false;
+      for (var i = 0; i < r.items.length; i++) {
+        final x = r.items[i];
+        final id = 'custom_${stamp + i}';
+        // الاسم من المكتوب داخل الملف (اسم المؤذن)، وأذان الفجر يتعلّم للفجر بس
+        final tag = AlertSounds.nameFromTags(
+          title: x.title,
+          artist: x.artist,
+          fileName: x.name,
+        );
+        await s.addCustomSound(id, tag.name, x.uri, fajrOnly: tag.fajr);
+        firstAny ??= id;
+        if (!tag.fajr) first ??= id;
+        low = low || x.low;
+      }
       if (context.mounted) {
+        final n = r.items.length;
         showSnack(
           context,
-          context.tr(r.low ? 'custom_adhan_added_low' : 'custom_adhan_added'),
+          (n > 1
+                  ? context
+                        .tr('custom_adhan_added_many')
+                        .replaceAll('{n}', '$n')
+                  : context.tr(
+                      low ? 'custom_adhan_added_low' : 'custom_adhan_added',
+                    )) +
+              (r.failed > 0
+                  ? context
+                        .tr('custom_adhan_some_failed')
+                        .replaceAll('{f}', '${r.failed}')
+                  : ''),
         );
       }
-      return id;
+      return first ?? firstAny;
     } catch (e) {
       if (loading) nav.pop();
       if (context.mounted) {

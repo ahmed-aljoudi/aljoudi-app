@@ -27,7 +27,7 @@ void main() {
 
     await s2.removeCustomSound('custom_1');
     expect(s2.customSounds, isEmpty);
-    expect(s2.prayerSound('fajr'), 'default');
+    expect(s2.prayerSound('fajr'), 'adhan_fajr');
     expect(s2.iqamaSound, 'tone_short');
     expect(AlertSounds.all.any((x) => x.id == 'custom_1'), isFalse);
   });

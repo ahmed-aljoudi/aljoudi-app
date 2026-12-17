@@ -119,24 +119,36 @@ class SystemService {
 
   // ---------- أذان من ملف بموبايل المستخدم ----------
 
-  /// يفتح اختيار ملف صوت، ويحفظه بمجلد المنبّهات بالموبايل.
+  /// يفتح اختيار ملف صوت (أو أكثر من ملف مرة وحدة)، ويحفظها بمجلد المنبّهات بالموبايل.
   /// [fade]: يخلي أول ٨ ثواني تبدي هادئة وتعلى تدريجي.
-  /// يرجّع (uri, name, low)، أو null إذا لغى، أو يرمي 'old_android' / 'failed'.
+  /// يرجّع قائمة (uri, name, low, title, artist)، أو null إذا لغى،
+  /// أو يرمي 'old_android' / 'failed'. [failed]: عدد الملفات اللي ما انضافت.
   /// [low]: جودة الملف واطية (صوته ممكن يطلع مو واضح).
   /// [title] و[artist]: المكتوب داخل الملف (نطلع منه اسم المؤذن).
   static Future<
-    ({String uri, String name, bool low, String title, String artist})?
+    ({
+      List<({String uri, String name, bool low, String title, String artist})>
+      items,
+      int failed,
+    })?
   >
   importAdhan({required bool fade}) async {
     if (!android) throw 'unsupported';
     final r = await _channel.invokeMethod<Map>('importAdhan', {'fade': fade});
     if (r == null) return null;
+    final list = (r['items'] as List?) ?? [r];
     return (
-      uri: r['uri'] as String,
-      name: r['name'] as String,
-      low: r['low'] == true,
-      title: (r['title'] as String?) ?? '',
-      artist: (r['artist'] as String?) ?? '',
+      items: [
+        for (final m in list.cast<Map>())
+          (
+            uri: m['uri'] as String,
+            name: m['name'] as String,
+            low: m['low'] == true,
+            title: (m['title'] as String?) ?? '',
+            artist: (m['artist'] as String?) ?? '',
+          ),
+      ],
+      failed: (r['failed'] as int?) ?? 0,
     );
   }
 
