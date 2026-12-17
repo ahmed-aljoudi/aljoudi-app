@@ -309,6 +309,10 @@ void main() {
         ),
       ),
     ),
+    '63_home_seaside': (
+      {'colorTheme': 'sky', 'homeScene': 'seaside_white_gold'},
+      null,
+    ),
     '25_mushaf_naskh': (
       {'colorTheme': 'teal', 'quranFontId': 'naskh'},
       const QuranReaderScreen(initialPage: 293),
