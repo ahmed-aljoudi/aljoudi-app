@@ -52,6 +52,13 @@ android {
         }
     }
 
+    // فحص lint وقت بناء النشر نطفيه: أداة الفحص نفسها تنهار على مكتبة اختيار الصور
+    // (image_picker) وتوقف البناء، وهذا خلل بالأداة مو بكودنا. فحص الكود يصير قبل بخطوة flutter analyze.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     buildTypes {
         release {
             signingConfig = if (keystorePropertiesFile.exists()) {
