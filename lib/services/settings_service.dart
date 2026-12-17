@@ -198,6 +198,9 @@ class SettingsService extends ChangeNotifier {
 
   /// خلفية بطاقة الصلاة بالرئيسية (مشهد جامع مرسوم)، none بدون
   String homeScene = 'none';
+
+  /// مسار صورة الخلفية اللي اختارها المستخدم من موبايله ('' = ماكو)
+  String userBgPath = '';
   bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
   bool tajweedCalm = true; // ألوان التجويد هادئة (أو زاهية)
   int quranGoalMin = 5; // هدف القراءة اليومي بالدقائق (0 = مطفي)
@@ -495,6 +498,7 @@ class SettingsService extends ChangeNotifier {
     }
     uiStyle = _prefs.getString('uiStyle') ?? 'flat';
     homeScene = _prefs.getString('homeScene') ?? 'none';
+    userBgPath = _prefs.getString('userBgPath') ?? '';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
     tajweedCalm = _prefs.getBool('tajweedCalm') ?? true;
     quranGoalMin = _prefs.getInt('quranGoalMin') ?? 5;
@@ -886,6 +890,20 @@ class SettingsService extends ChangeNotifier {
   Future<void> setHomeScene(String v) async {
     homeScene = v;
     await _prefs.setString('homeScene', v);
+    notifyListeners();
+  }
+
+  /// صورة خلفية من موبايل المستخدم. فارغ = شيلها ورجّع بدون خلفية.
+  Future<void> setUserBg(String path) async {
+    userBgPath = path;
+    await _prefs.setString('userBgPath', path);
+    if (path.isEmpty && homeScene == 'photo') {
+      homeScene = 'none';
+      await _prefs.setString('homeScene', homeScene);
+    } else if (path.isNotEmpty) {
+      homeScene = 'photo';
+      await _prefs.setString('homeScene', homeScene);
+    }
     notifyListeners();
   }
 

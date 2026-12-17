@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../config/app_config.dart';
 import '../data/ayah_reciters.dart';
 import '../data/daily_duas.dart';
+import '../services/user_background.dart';
 import '../services/player_service.dart';
 import 'quran/quran_reader_screen.dart';
 import 'quran/tajweed_screen.dart';
@@ -233,10 +234,14 @@ class _Header extends StatelessWidget {
       'y': context.num(hijri.hYear),
     });
     final scene = sceneById(AppScope.of(context).homeScene);
+    final photo = AppScope.of(context).homeScene == UserBackground.sceneId
+        ? UserBackground.file(AppScope.of(context))
+        : null;
+    final hasBg = scene != null || photo != null;
     final deco = AppDeco.colored();
     final radius = deco.borderRadius as BorderRadius;
     final content = Padding(
-      padding: EdgeInsets.fromLTRB(18, scene == null ? 16 : 56, 18, 20),
+      padding: EdgeInsets.fromLTRB(18, hasBg ? 56 : 16, 18, 20),
       child: Column(
         children: [
           Row(
@@ -312,13 +317,24 @@ class _Header extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.fromLTRB(14, 14, 14, 6),
       decoration: deco,
-      child: scene == null
+      child: !hasBg
           ? content
           : ClipRRect(
               borderRadius: radius,
               child: Stack(
                 children: [
-                  Positioned.fill(child: SceneView(scene)),
+                  Positioned.fill(
+                    child: photo != null
+                        ? Image.file(
+                            photo,
+                            key: ValueKey(photo.path),
+                            fit: BoxFit.cover,
+                            cacheWidth: 1080,
+                            errorBuilder: (_, _, _) =>
+                                ColoredBox(color: AppColors.primary),
+                          )
+                        : SceneView(scene!),
+                  ),
                   // تعتيم خفيف من الجوّا حتى الكتابة تبين بوضوح
                   Positioned.fill(
                     child: DecoratedBox(

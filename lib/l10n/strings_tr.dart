@@ -815,6 +815,10 @@ const Map<String, String> kStringsTr = {
   'ui_style_soft': 'Yumuşak kabartma',
   'scene_title': 'Namaz kartı arka planı',
   'scene_none': 'Yok',
+  'my_photo': 'Fotoğraflarından arka plan seç',
+  'my_photo_change': 'Fotoğrafın (değiştirmek için dokun)',
+  'my_photo_remove': 'Fotoğrafımı kaldır',
+  'my_photo_done': 'Fotoğrafın artık arka plan. Sadece telefonunda kalır',
   'notif_test_later_body':
       'Bu bir dakikalık denemedir. Uygulama kapalıyken çaldıysa ezan vaktinde gelecektir ✅',
   'rel_test_title': 'Uygulama kapalıyken dene',

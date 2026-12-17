@@ -712,6 +712,10 @@ const Map<String, String> kStringsAr = {
   'ui_style_soft': 'ناعم بارز',
   'scene_title': 'خلفية بطاقة الصلاة',
   'scene_none': 'بدون',
+  'my_photo': 'اختر خلفية من صورك',
+  'my_photo_change': 'صورتك (دكّة تبدّلها)',
+  'my_photo_remove': 'شيل صورتي',
+  'my_photo_done': 'صارت صورتك خلفية. تبقى على موبايلك بس',
   'notif_test_later_body':
       'هذا تنبيه التجربة بعد دقيقة. إذا رن والتطبيق مسكّر، فالأذان راح يوصلك بوقته ✅',
   'rel_test_title': 'جرّب والتطبيق مسكّر',

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/strings.dart';
 import '../../services/app_icon_service.dart';
 import '../../services/settings_service.dart';
+import '../../services/user_background.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/scenes.dart';
 import '../../widgets/common.dart';
@@ -362,9 +363,94 @@ class SceneChooser extends StatelessWidget {
               child: Icon(Icons.block, color: AppColors.primary),
             ),
           ),
+          _MyPhotoTile(s: s),
           for (final sc in kScenes)
             tile(sc.id, context.isAr ? sc.nameAr : sc.nameEn, SceneView(sc)),
         ],
+      ),
+    );
+  }
+}
+
+/// "اختر خلفية من صورك": صورة من موبايل المستخدم، تبقى على موبايله بس.
+class _MyPhotoTile extends StatelessWidget {
+  const _MyPhotoTile({required this.s});
+  final SettingsService s;
+
+  @override
+  Widget build(BuildContext context) {
+    final file = UserBackground.file(s);
+    final selected = s.homeScene == UserBackground.sceneId && file != null;
+    Future<void> pick() async {
+      final ok = await UserBackground.pick(s);
+      if (ok && context.mounted) {
+        showSnack(context, context.tr('my_photo_done'));
+      }
+    }
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: context.tr('my_photo'),
+      child: SizedBox(
+        width: 96,
+        child: Column(
+          children: [
+            InkWell(
+              key: const Key('my_photo_tile'),
+              borderRadius: BorderRadius.circular(14),
+              onTap: file == null || selected
+                  ? pick
+                  : () => s.setHomeScene(UserBackground.sceneId),
+              child: Container(
+                width: 84,
+                height: 116,
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  color: AppColors.primarySoft,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: selected ? AppColors.primary : AppColors.accentSoft,
+                    width: selected ? 3 : 1,
+                  ),
+                ),
+                child: file == null
+                    ? Icon(
+                        Icons.add_photo_alternate_outlined,
+                        size: 34,
+                        color: AppColors.primary,
+                      )
+                    : Image.file(
+                        file,
+                        key: ValueKey(file.path),
+                        fit: BoxFit.cover,
+                        cacheWidth: 240,
+                        errorBuilder: (_, _, _) =>
+                            Icon(Icons.broken_image, color: AppColors.primary),
+                      ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              context.tr(file == null ? 'my_photo' : 'my_photo_change'),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: const TextStyle(fontSize: 14),
+            ),
+            if (file != null)
+              InkWell(
+                key: const Key('my_photo_remove'),
+                onTap: () => UserBackground.remove(s),
+                child: Padding(
+                  padding: const EdgeInsets.all(2),
+                  child: Text(
+                    context.tr('my_photo_remove'),
+                    style: TextStyle(fontSize: 13, color: AppColors.danger),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

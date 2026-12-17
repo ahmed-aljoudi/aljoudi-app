@@ -739,6 +739,11 @@ const Map<String, String> kStringsEn = {
   'ui_style_soft': 'Soft raised',
   'scene_title': 'Prayer card background',
   'scene_none': 'None',
+  'my_photo': 'Pick a background from your photos',
+  'my_photo_change': 'Your photo (tap to change)',
+  'my_photo_remove': 'Remove my photo',
+  'my_photo_done':
+      'Your photo is now the background. It stays on your phone only',
   'notif_test_later_body':
       'This is the one-minute test. If it rang with the app closed, the adhan will reach you on time ✅',
   'rel_test_title': 'Test with the app closed',
