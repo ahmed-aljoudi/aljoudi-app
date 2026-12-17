@@ -21,10 +21,15 @@ enum Scene {
 /// المنظر المناسب لكل قسم أذكار
 Scene sceneFor(String id) => switch (id) {
   'morning' || 'duha' => Scene.morning,
-  'evening' || 'after_fajr_maghrib' => Scene.evening,
+  'evening' || 'after_maghrib' => Scene.evening,
   'sleep' || 'night' || 'waking' => Scene.night,
-  'fajr' => Scene.dawn,
-  'adhan' || 'mosque' || 'after_prayer' || 'in_prayer' => Scene.mosque,
+  'fajr' || 'after_fajr' => Scene.dawn,
+  'adhan' ||
+  'mosque' ||
+  'after_dhuhr' ||
+  'after_asr' ||
+  'after_isha' ||
+  'in_prayer' => Scene.mosque,
   'wudu' => Scene.water,
   'travel' => Scene.travel,
   'home' => Scene.home,

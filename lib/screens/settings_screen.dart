@@ -25,6 +25,8 @@ import 'settings/silent_screen.dart';
 import 'settings/location_screen.dart';
 import 'settings/reliability_screen.dart';
 import 'settings/reminders_screen.dart';
+import 'settings/car_dua_screen.dart';
+import '../services/system_service.dart';
 import 'about_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -238,6 +240,15 @@ class SettingsScreen extends StatelessWidget {
                 subtitle: context.tr('st_reminders_hint'),
                 page: const RemindersScreen(),
               ),
+              if (SystemService.android)
+                _HubRow(
+                  key: const ValueKey('hub_car_dua'),
+                  icon: Icons.directions_car_rounded,
+                  tint: const Color(0xFF4E8FBF),
+                  title: context.tr('car_dua_notif'),
+                  value: context.tr(s.carDuaOn ? 'st_on' : 'st_off'),
+                  page: const CarDuaScreen(),
+                ),
             ],
           ),
 
@@ -430,6 +441,7 @@ class _HubIcon extends StatelessWidget {
 /// سطر بالإعدادات: أيقونة، اسم، القيمة الحالية، وسهم يفتح صفحته
 class _HubRow extends StatelessWidget {
   const _HubRow({
+    super.key,
     required this.icon,
     required this.tint,
     required this.title,

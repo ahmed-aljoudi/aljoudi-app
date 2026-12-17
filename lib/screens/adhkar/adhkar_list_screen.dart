@@ -5,7 +5,10 @@ import '../../data/adhkar_data.dart';
 import '../../data/daily_duas.dart';
 import '../../l10n/strings.dart';
 import '../../services/quran_service.dart';
+import '../../services/dhikr_voice.dart';
 import '../../services/feel_service.dart';
+import '../../services/player_service.dart';
+import '../../data/ayah_reciters.dart';
 import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
@@ -75,13 +78,16 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
   }
 
   @override
+  void dispose() {
+    DhikrVoice.stop();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final items = widget.category.items;
     final more = widget.category.more;
-    final guided = const {
-      'after_prayer',
-      'after_fajr_maghrib',
-    }.contains(widget.category.id);
+    final guided = kAfterPrayerIds.contains(widget.category.id);
     final finished = [
       for (var i = 0; i < items.length; i++)
         if ((_progress[i] ?? 0) >= items[i].count) i,
@@ -122,14 +128,21 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
             if (row == 0) {
               return Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
-                child: FilledButton.tonalIcon(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const PrayerTasbeehScreen(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _PrayerSwitch(current: widget.category.id),
+                    const SizedBox(height: 6),
+                    FilledButton.tonalIcon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const PrayerTasbeehScreen(),
+                        ),
+                      ),
+                      icon: const Icon(Icons.touch_app_rounded),
+                      label: Text(context.tr('ptas_open')),
                     ),
-                  ),
-                  icon: const Icon(Icons.touch_app_rounded),
-                  label: Text(context.tr('ptas_open')),
+                  ],
                 ),
               );
             }
@@ -249,8 +262,21 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                             }
                           },
                         ),
-                        const Spacer(),
-                        _Counter(count: count, total: d.count, done: done),
+                        if (AppScope.of(context).adhkarAudioOn)
+                          _ListenButton(dhikr: d, text: text),
+                        Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: _Counter(
+                                count: count,
+                                total: d.count,
+                                done: done,
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -329,6 +355,107 @@ class _Counter extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// تبويبات الصلوات الخمس فوك أذكار بعد الصلاة: كل صلاة وأذكارها
+class _PrayerSwitch extends StatelessWidget {
+  const _PrayerSwitch({required this.current});
+  final String current;
+
+  static const _names = {
+    'after_fajr': 'prayer_fajr',
+    'after_dhuhr': 'prayer_dhuhr',
+    'after_asr': 'prayer_asr',
+    'after_maghrib': 'prayer_maghrib',
+    'after_isha': 'prayer_isha',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final id in kAfterPrayerIds)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 6),
+              child: ChoiceChip(
+                key: ValueKey('prayer_tab_$id'),
+                label: Text(context.tr(_names[id]!)),
+                selected: id == current,
+                onSelected: id == current
+                    ? null
+                    : (_) {
+                        final c = adhkarById(id);
+                        if (c == null) return;
+                        AppScope.read(context).setLastAdhkarId(id);
+                        Navigator.of(context).pushReplacement(
+                          PageRouteBuilder(
+                            pageBuilder: (_, _, _) =>
+                                AdhkarListScreen(category: c),
+                            transitionDuration: Duration.zero,
+                          ),
+                        );
+                      },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// زر الصوت: الآيات بصوت القارئ المختار، وباقي الأذكار بصوت قارئ الموبايل
+class _ListenButton extends StatelessWidget {
+  const _ListenButton({required this.dhikr, required this.text});
+  final Dhikr dhikr;
+  final String text;
+
+  Future<void> _play(BuildContext context) async {
+    final q = dhikr.quran;
+    if (q != null) {
+      final s = AppScope.read(context);
+      try {
+        await PlayerService.playAyahs(
+          ayahReciterById(s.ayahReciter),
+          q.surah,
+          q.from,
+          q.to,
+          saveData: s.ayahSaveData,
+        );
+      } catch (_) {
+        if (context.mounted) showSnack(context, context.tr('net_error'));
+      }
+      return;
+    }
+    if (DhikrVoice.playing.value == text) {
+      await DhikrVoice.stop();
+      return;
+    }
+    final ok = await DhikrVoice.speak(text);
+    if (!ok && context.mounted) {
+      showSnack(context, context.tr('dhikr_tts_missing'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<String?>(
+      valueListenable: DhikrVoice.playing,
+      builder: (context, now, _) {
+        final on = dhikr.quran == null && now == text;
+        return IconButton(
+          key: const ValueKey('dhikr_listen'),
+          tooltip: context.tr(on ? 'dhikr_stop' : 'dhikr_play'),
+          icon: Icon(
+            on ? Icons.stop_circle_outlined : Icons.volume_up_rounded,
+            color: AppColors.primary,
+          ),
+          onPressed: () => _play(context),
+        );
+      },
     );
   }
 }

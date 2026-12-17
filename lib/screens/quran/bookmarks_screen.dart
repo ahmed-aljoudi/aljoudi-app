@@ -15,6 +15,7 @@ class BookmarksScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final list = [...s.bookmarks]..sort((a, b) => b.date.compareTo(a.date));
+    final favs = [...s.favAyahs]..sort((a, b) => b.date.compareTo(a.date));
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr('bookmarks')),
@@ -34,7 +35,7 @@ class BookmarksScreen extends StatelessWidget {
             ),
         ],
       ),
-      body: list.isEmpty
+      body: list.isEmpty && favs.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(28),
@@ -86,6 +87,55 @@ class BookmarksScreen extends StatelessWidget {
                         },
                       ),
                       onTap: () => onOpen(b.page),
+                    ),
+                  ),
+                if (favs.isNotEmpty)
+                  SectionTitle(
+                    context.tr('fav_ayahs'),
+                    icon: Icons.favorite_rounded,
+                  ),
+                for (final f in favs)
+                  Card(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 4,
+                    ),
+                    child: ListTile(
+                      leading: const Icon(
+                        Icons.favorite,
+                        color: Color(0xFFC0546A),
+                        size: 30,
+                      ),
+                      title: Text(
+                        QuranService.verse(f.surah, f.ayah, stripBasmala: true),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(
+                          fontFamily: AppTheme.quranFont,
+                          fontSize: 19,
+                          height: 1.7,
+                        ),
+                      ),
+                      subtitle: Text(
+                        '${context.surahName(f.surah, QuranService.surah(f.surah).name)} · ${context.tr('ayah_n', {'n': context.num(f.ayah)})}',
+                      ),
+                      trailing: IconButton(
+                        tooltip: context.tr('fav_ayah_remove'),
+                        icon: const Icon(Icons.close),
+                        onPressed: () async {
+                          final ok = await confirmDanger(
+                            context,
+                            titleKey: 'fav_ayah_remove',
+                            messageKey: 'fav_ayah_remove_msg',
+                          );
+                          if (ok) await s.removeFavAyah(f.surah, f.ayah);
+                        },
+                      ),
+                      onTap: () {
+                        s.setLastAyah(f.surah, f.ayah);
+                        onOpen(f.page);
+                      },
                     ),
                   ),
               ],

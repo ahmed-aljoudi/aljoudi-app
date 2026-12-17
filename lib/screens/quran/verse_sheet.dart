@@ -61,7 +61,18 @@ class _VerseSheetState extends State<VerseSheet> {
               ),
             ),
             const SizedBox(height: 6),
-            _StopMarkButton(surah: widget.surah, ayah: widget.ayah),
+            Row(
+              children: [
+                Expanded(
+                  child: _StopMarkButton(
+                    surah: widget.surah,
+                    ayah: widget.ayah,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                _FavAyahButton(surah: widget.surah, ayah: widget.ayah),
+              ],
+            ),
             const SizedBox(height: 8),
             SegmentedButton<_Tab>(
               showSelectedIcon: false,
@@ -506,6 +517,35 @@ class _StopMarkButton extends StatelessWidget {
       },
       icon: Icon(here ? Icons.bookmark_remove : Icons.bookmark_add),
       label: Text(context.tr(here ? 'stop_mark_remove' : 'stop_mark_make')),
+    );
+  }
+}
+
+/// المفضلة: يحفظ الآية لوحدها حتى يرجعلها من «العلامات والمفضلة»
+class _FavAyahButton extends StatelessWidget {
+  const _FavAyahButton({required this.surah, required this.ayah});
+  final int surah;
+  final int ayah;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final fav = s.isFavAyah(surah, ayah);
+    return IconButton.filledTonal(
+      key: const ValueKey('fav_ayah_btn'),
+      tooltip: context.tr(fav ? 'fav_ayah_remove' : 'fav_ayah_add'),
+      icon: Icon(fav ? Icons.favorite : Icons.favorite_border),
+      color: fav ? const Color(0xFFC0546A) : null,
+      onPressed: () async {
+        final added = context.tr('fav_ayah_added');
+        final removed = context.tr('fav_ayah_removed');
+        final now = await s.toggleFavAyah(
+          surah,
+          ayah,
+          page: QuranService.pageOf(surah, ayah),
+        );
+        if (context.mounted) showSnack(context, now ? added : removed);
+      },
     );
   }
 }

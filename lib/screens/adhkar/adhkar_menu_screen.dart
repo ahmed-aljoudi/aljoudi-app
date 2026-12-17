@@ -26,8 +26,11 @@ class AdhkarMenuScreen extends StatefulWidget {
     'wudu': Icons.water_drop_rounded,
     'mosque': Icons.mosque_rounded,
     'in_prayer': Icons.self_improvement_rounded,
-    'after_prayer': Icons.mosque_rounded,
-    'after_fajr_maghrib': Icons.brightness_6_rounded,
+    'after_fajr': Icons.wb_twilight_rounded,
+    'after_dhuhr': Icons.wb_sunny_rounded,
+    'after_asr': Icons.light_mode_outlined,
+    'after_maghrib': Icons.brightness_6_rounded,
+    'after_isha': Icons.nights_stay_outlined,
     'duha': Icons.light_mode_rounded,
     'night': Icons.dark_mode_rounded,
     'travel': Icons.directions_car_rounded,
@@ -52,12 +55,12 @@ class AdhkarMenuScreen extends StatefulWidget {
   };
 
   static void open(BuildContext context, String id) {
-    final c = kAdhkar.where((c) => c.id == id);
-    if (c.isEmpty) return;
-    AppScope.read(context).setLastAdhkarId(id);
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => AdhkarListScreen(category: c.first)),
-    );
+    final c = adhkarById(id);
+    if (c == null) return;
+    AppScope.read(context).setLastAdhkarId(c.id);
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => AdhkarListScreen(category: c)));
   }
 
   @override
@@ -233,7 +236,8 @@ class _QuickTiles extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lastCat = kAdhkar.where((c) => c.id == last);
+    final found = last.isEmpty ? null : adhkarById(last);
+    final lastCat = [?found];
     Widget tile(IconData icon, String label, VoidCallback onTap) => Expanded(
       child: InkWell(
         borderRadius: BorderRadius.circular(16),

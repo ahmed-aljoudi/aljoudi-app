@@ -1,0 +1,132 @@
+import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
+import 'package:aljoodi/screens/settings/car_dua_screen.dart';
+import 'package:aljoodi/services/quran_service.dart';
+import 'package:aljoodi/services/settings_service.dart';
+import 'package:aljoodi/theme/app_theme.dart';
+import 'package:aljoodi/widgets/ayah_marker.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+/// علامة «وصلت هنا» برقم الآية، المفضلة، والقراءة بالتمرير
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    tzdata.initializeTimeZones();
+    await QuranService.load();
+  });
+
+  Future<SettingsService> pump(
+    WidgetTester tester,
+    Widget home, {
+    Map<String, Object> prefs = const {},
+  }) async {
+    SharedPreferences.setMockInitialValues({
+      'language': 'ar',
+      'onboardingDone': true,
+      'quranFullScreen': false,
+      ...prefs,
+    });
+    final s = SettingsService(await SharedPreferences.getInstance());
+    await tester.binding.setSurfaceSize(const Size(412, 900));
+    await tester.pumpWidget(
+      AppScope(
+        settings: s,
+        child: MaterialApp(
+          theme: AppTheme.light(font: AppTheme.fontFor('ar')),
+          home: Directionality(textDirection: TextDirection.rtl, child: home),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+    return s;
+  }
+
+  Future<void> finish(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  }
+
+  testWidgets('دكّة على رقم الآية تحط علامة التوقف ودكّة ثانية تشيلها', (
+    tester,
+  ) async {
+    final s = await pump(
+      tester,
+      const QuranReaderScreen(initialPage: 604, surah: 112),
+    );
+    expect(s.hasStopMark, isFalse);
+    final marker = find.byWidgetPredicate(
+      (w) => w is AyahMarker && w.number == 2,
+    );
+    expect(marker, findsOneWidget);
+    await tester.tap(marker);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(s.isStopMark(112, 2), isTrue);
+    expect(find.textContaining('وصلت هنا: الآية'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.tap(marker);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(s.hasStopMark, isFalse);
+    await finish(tester);
+  });
+
+  testWidgets('الخيار مطفي: الدكّة على الرقم تفتح قائمة الآية', (tester) async {
+    final s = await pump(
+      tester,
+      const QuranReaderScreen(initialPage: 604, surah: 112),
+      prefs: {'quranTapNumberStop': false},
+    );
+    await tester.tap(
+      find.byWidgetPredicate((w) => w is AyahMarker && w.number == 1),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(s.hasStopMark, isFalse);
+    expect(find.byKey(const ValueKey('fav_ayah_btn')), findsOneWidget);
+    // المفضلة
+    await tester.tap(find.byKey(const ValueKey('fav_ayah_btn')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(s.isFavAyah(112, 1), isTrue);
+    expect(s.favAyahs.single.page, 604);
+    await finish(tester);
+  });
+
+  testWidgets('وضع التمرير: الصفحات تنزل وحدة ورا الثانية', (tester) async {
+    final s = await pump(
+      tester,
+      const QuranReaderScreen(initialPage: 1),
+      prefs: {'quranScroll': true},
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(ListView), findsWidgets);
+    expect(find.byType(PageView), findsNothing);
+    // ننزل لتحت فتتغير الصفحة الحالية
+    for (var i = 0; i < 6; i++) {
+      await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(s.lastQuranPage, greaterThan(1));
+    await finish(tester);
+  });
+
+  testWidgets('وضع التمرير يفتح على صفحة بالنص', (tester) async {
+    final s = await pump(
+      tester,
+      const QuranReaderScreen(initialPage: 300),
+      prefs: {'quranScroll': true},
+    );
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(s.lastQuranPage, 300);
+    final n = find.text('صفحة ٣٠٠');
+    expect(n, findsWidgets);
+    await finish(tester);
+  });
+
+  testWidgets('صفحة السيارة تطلع وبيها الدعاء', (tester) async {
+    await pump(tester, const CarDuaScreen());
+    expect(find.textContaining('سُبْحَانَ الَّذِي سَخَّرَ'), findsOneWidget);
+    await finish(tester);
+  });
+}

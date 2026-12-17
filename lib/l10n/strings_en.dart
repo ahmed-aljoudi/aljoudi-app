@@ -193,6 +193,17 @@ const Map<String, String> kStringsEn = {
   'notif_after_fajr_title': 'Adhkar after Fajr',
   'notif_after_maghrib_title': 'Adhkar after Maghrib',
   'notif_after_fm_body': 'Open and read the adhkar for this time',
+  'notif_after_prayer_title': 'Adhkar after {prayer}',
+  'after_others': 'Adhkar after Dhuhr, Asr and Isha',
+  'after_others_hint':
+      'A reminder 20 minutes after the adhan that opens that prayer\'s adhkar',
+  'dhikr_play': 'Listen',
+  'dhikr_stop': 'Stop',
+  'dhikr_tts_missing':
+      'Your phone has no Arabic reading voice. Add one in the phone\'s text-to-speech settings',
+  'adhkar_audio': 'Listen button in adhkar',
+  'adhkar_audio_hint':
+      'Verses play in your chosen reciter\'s voice, other adhkar in the phone\'s reading voice',
   'notif_tahajjud_title': 'The last third of the night',
   'notif_tahajjud_body': 'A time for night prayer and dua. Fajr is at {fajr}',
   'notif_test_title': 'Aljoodi test alert',
@@ -213,6 +224,21 @@ const Map<String, String> kStringsEn = {
   'page_n': 'Page {n}',
   'juz_n': 'Juz {n}',
   'tap_verse_hint': 'Tap any verse to see its tafsir and translation',
+  'stop_mark_here': 'Stopped here: verse ({n}). Tap the number again to remove',
+  'tap_verse_hint2':
+      'Tap a verse for tafsir and translation, or its number to mark where you stopped',
+  'reading_mode': 'Reading mode',
+  'reading_mode_pages': 'Turn pages',
+  'reading_mode_scroll': 'Scroll down',
+  'tap_number_stop': 'Tap verse number = "stopped here"',
+  'tap_number_stop_sub':
+      'Tapping the number sets the stop mark; tap again to remove it',
+  'fav_ayah_add': 'Add to favorites',
+  'fav_ayah_remove': 'Remove from favorites',
+  'fav_ayah_added': 'Verse added to favorites',
+  'fav_ayah_removed': 'Verse removed from favorites',
+  'fav_ayahs': 'Favorite verses',
+  'fav_ayah_remove_msg': 'Remove this verse from favorites?',
   'listen': 'Listen',
   'view_settings': 'Display settings',
   'font_size': 'Font size',
@@ -966,4 +992,16 @@ const Map<String, String> kStringsEn = {
   'car_dua_no_devices':
       'No paired Bluetooth devices found. Pair your phone with the car once, then come back.',
   'car_dua_looks_car': 'Looks like a car device',
+  'car_off_title': 'When stopping at a place',
+  'car_off_notif': 'Reminder when you get out of the car',
+  'car_off_notif_hint':
+      'When the car\'s Bluetooth disconnects, you get the dua for stopping at a place (narrated by Muslim).',
+  'car_dua_how':
+      'Turn on the switch below and pick your car from the list. Then whenever your phone connects to the car\'s Bluetooth, a calm notification shows the riding dua. Your phone must have been paired with the car at least once.',
+  'car_dua_android_only':
+      'The car reminder works on Android phones only. The dua is below.',
+  'car_dua_test': 'Try the notification now',
+  'car_dua_test_done':
+      'Notification sent. If you don\'t see it, allow notifications for the app.',
+  'car_dua_more': 'All travel duas',
 };

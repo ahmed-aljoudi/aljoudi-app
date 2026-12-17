@@ -230,7 +230,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       icon: const Icon(Icons.bookmarks_outlined),
                       label: Text(
                         context.tr('bookmarks_n', {
-                          'n': context.num(s.bookmarks.length),
+                          'n': context.num(
+                            s.bookmarks.length + s.favAyahs.length,
+                          ),
                         }),
                       ),
                     ),

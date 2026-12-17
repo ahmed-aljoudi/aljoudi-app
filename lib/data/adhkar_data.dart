@@ -200,7 +200,7 @@ const List<Dhikr> _morning = [
     text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.',
     count: 100,
     virtue: 'حُطّت خطاياه وإن كانت مثل زبد البحر.',
-    source: 'رواه البخاري ومسلم',
+    source: 'رواه مسلم',
   ),
   Dhikr(
     text:
@@ -384,21 +384,27 @@ const List<Dhikr> _evening = [
 // ============================================================
 //  أذكار بعد الصلاة
 // ============================================================
-const List<Dhikr> _afterPrayer = [
+/// الأذكار المشتركة بعد كل صلاة مفروضة (بترتيب حصن المسلم)
+const List<Dhikr> _afterCoreStart = [
+  Dhikr(
+    text: 'أَسْتَغْفِرُ اللَّهَ.',
+    count: 3,
+    source: 'رواه مسلم عن ثوبان رضي الله عنه',
+  ),
   Dhikr(
     text:
-        'أَسْتَغْفِرُ اللَّهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.',
+        'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.',
     source: 'رواه مسلم',
   ),
   Dhikr(
     text:
         'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.',
-    source: 'رواه البخاري ومسلم',
+    source: 'رواه البخاري ومسلم عن المغيرة رضي الله عنه',
   ),
   Dhikr(
     text:
         'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، لَا إِلَهَ إِلَّا اللَّهُ، وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلَّا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ.',
-    source: 'رواه مسلم',
+    source: 'رواه مسلم عن ابن الزبير رضي الله عنهما',
   ),
   Dhikr(text: 'سُبْحَانَ اللَّهِ.', count: 33, source: 'رواه مسلم'),
   Dhikr(text: 'الْحَمْدُ لِلَّهِ.', count: 33, source: 'رواه مسلم'),
@@ -417,52 +423,78 @@ const List<Dhikr> _afterPrayer = [
     prefix: _isti,
     quran: QuranRef(2, 255),
     virtue: 'من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت.',
-    source: 'رواه النسائي',
+    source: 'رواه النسائي في الكبرى',
   ),
+];
+
+const String _muSource = 'رواه أبو داود والترمذي والنسائي عن عقبة بن عامر';
+
+/// المعوذات: مرة بعد كل صلاة، وثلاث مرات بعد الفجر والمغرب
+List<Dhikr> _mu(int n) => [
   Dhikr(
     title: 'سورة الإخلاص',
     titleEn: 'Surah Al-Ikhlas',
     prefix: _basmala,
-    quran: QuranRef(112, 1, 4),
-    virtue: 'مرة بعد كل صلاة، وثلاث مرات بعد صلاتي الفجر والمغرب.',
-    source: 'رواه أبو داود والترمذي',
+    quran: const QuranRef(112, 1, 4),
+    count: n,
+    source: _muSource,
   ),
   Dhikr(
     title: 'سورة الفلق',
     titleEn: 'Surah Al-Falaq',
     prefix: _basmala,
-    quran: QuranRef(113, 1, 5),
-    virtue: 'مرة بعد كل صلاة، وثلاث مرات بعد صلاتي الفجر والمغرب.',
-    source: 'رواه أبو داود والترمذي',
+    quran: const QuranRef(113, 1, 5),
+    count: n,
+    source: _muSource,
   ),
   Dhikr(
     title: 'سورة الناس',
     titleEn: 'Surah An-Nas',
     prefix: _basmala,
-    quran: QuranRef(114, 1, 6),
-    virtue: 'مرة بعد كل صلاة، وثلاث مرات بعد صلاتي الفجر والمغرب.',
-    source: 'رواه أبو داود والترمذي',
+    quran: const QuranRef(114, 1, 6),
+    count: n,
+    source: _muSource,
   ),
-  Dhikr(
-    text:
-        'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ.',
-    source: 'رواه أبو داود والنسائي',
-  ),
-  Dhikr(
-    title: 'بعد صلاتي الفجر والمغرب',
-    titleEn: 'After the Fajr and Maghrib prayers',
-    text:
-        'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
-    count: 10,
-    source: 'رواه الترمذي',
-  ),
-  Dhikr(
-    title: 'بعد صلاة الفجر',
-    titleEn: 'After the Fajr prayer',
-    text:
-        'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',
-    source: 'رواه ابن ماجه',
-  ),
+];
+
+const Dhikr _aeinni = Dhikr(
+  text: 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ.',
+  source: 'رواه أبو داود والنسائي عن معاذ رضي الله عنه',
+);
+
+const Dhikr _tahlil10 = Dhikr(
+  title: 'خاص بالفجر والمغرب',
+  titleEn: 'For Fajr and Maghrib',
+  text:
+      'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
+  count: 10,
+  instruction: 'قبل ما يتكلم، وهو جالس بمكانه.',
+  source: 'رواه الترمذي وأحمد',
+);
+
+const Dhikr _ilmNafi = Dhikr(
+  title: 'خاص بالفجر',
+  titleEn: 'For Fajr',
+  text:
+      'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',
+  instruction: 'بعد ما يسلّم من صلاة الصبح.',
+  source: 'رواه ابن ماجه عن أم سلمة رضي الله عنها',
+);
+
+/// أذكار بعد الظهر والعصر والعشاء (نفس الأذكار)
+final List<Dhikr> _afterRegular = [..._afterCoreStart, ..._mu(1), _aeinni];
+final List<Dhikr> _afterFajr = [
+  ..._afterCoreStart,
+  ..._mu(3),
+  _aeinni,
+  _tahlil10,
+  _ilmNafi,
+];
+final List<Dhikr> _afterMaghrib = [
+  ..._afterCoreStart,
+  ..._mu(3),
+  _aeinni,
+  _tahlil10,
 ];
 
 // ============================================================
@@ -558,73 +590,6 @@ const List<Dhikr> _sleep = [
   ),
 ];
 
-/// أذكار خاصة بعد صلاتي الفجر والمغرب
-const List<Dhikr> _afterFajrMaghrib = [
-  Dhikr(
-    text:
-        'أَسْتَغْفِرُ اللَّهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.',
-    source: 'رواه مسلم',
-  ),
-  Dhikr(
-    title: 'بعد صلاتي الفجر والمغرب',
-    titleEn: 'After the Fajr and Maghrib prayers',
-    text:
-        'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
-    count: 10,
-    source: 'رواه الترمذي',
-  ),
-  Dhikr(
-    title: 'آية الكرسي',
-    titleEn: 'Ayat al-Kursi',
-    prefix: _isti,
-    quran: QuranRef(2, 255),
-    virtue: 'من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت.',
-    source: 'رواه النسائي',
-  ),
-  Dhikr(
-    title: 'سورة الإخلاص',
-    titleEn: 'Surah Al-Ikhlas',
-    prefix: _basmala,
-    quran: QuranRef(112, 1, 4),
-    count: 3,
-    source: 'رواه أبو داود والترمذي',
-  ),
-  Dhikr(
-    title: 'سورة الفلق',
-    titleEn: 'Surah Al-Falaq',
-    prefix: _basmala,
-    quran: QuranRef(113, 1, 5),
-    count: 3,
-    source: 'رواه أبو داود والترمذي',
-  ),
-  Dhikr(
-    title: 'سورة الناس',
-    titleEn: 'Surah An-Nas',
-    prefix: _basmala,
-    quran: QuranRef(114, 1, 6),
-    count: 3,
-    source: 'رواه أبو داود والترمذي',
-  ),
-  Dhikr(
-    title: 'بعد صلاة الفجر',
-    titleEn: 'After the Fajr prayer',
-    text:
-        'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',
-    source: 'رواه ابن ماجه',
-  ),
-  Dhikr(text: 'سُبْحَانَ اللَّهِ.', count: 33, source: 'رواه مسلم'),
-  Dhikr(text: 'الْحَمْدُ لِلَّهِ.', count: 33, source: 'رواه مسلم'),
-  Dhikr(text: 'اللَّهُ أَكْبَرُ.', count: 33, source: 'رواه مسلم'),
-  Dhikr(
-    title: 'تمام المائة',
-    titleEn: 'Completing the hundred',
-    text:
-        'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
-    virtue: 'غُفرت خطاياه وإن كانت مثل زبد البحر.',
-    source: 'رواه مسلم',
-  ),
-];
-
 // ============================================================
 //  أذكار الركوب والسفر
 // ============================================================
@@ -667,7 +632,7 @@ const List<Dhikr> _travel = [
   ),
 ];
 
-const List<AdhkarCategory> kAdhkar = [
+final List<AdhkarCategory> kAdhkar = [
   // ---------------- أذكار اليوم والليلة ----------------
   AdhkarCategory(
     'morning',
@@ -752,23 +717,55 @@ const List<AdhkarCategory> kAdhkar = [
     subtitleEn: 'Opening, ruku, sujud and tashahhud',
   ),
   AdhkarCategory(
-    'after_prayer',
-    'أذكار بعد الصلاة',
-    'بعد السلام من الصلاة المفروضة',
-    _afterPrayer,
+    'after_fajr',
+    'أذكار بعد الفجر',
+    'المعوذات ٣ مرات، والتهليل ١٠، ودعاء «علماً نافعاً»',
+    _afterFajr,
     more: kAfterPrayerMore,
     group: AdhkarGroup.prayer,
-    titleEn: 'After-Prayer Adhkar',
-    subtitleEn: 'After finishing an obligatory prayer',
+    titleEn: 'After Fajr',
+    subtitleEn:
+        'Al-Mu\'awwidhat 3 times, tahlil 10, and the dua for beneficial knowledge',
   ),
   AdhkarCategory(
-    'after_fajr_maghrib',
-    'أذكار بعد الفجر والمغرب',
-    'أذكار خاصة بعد صلاتي الفجر والمغرب',
-    _afterFajrMaghrib,
+    'after_dhuhr',
+    'أذكار بعد الظهر',
+    'بعد السلام من صلاة الظهر',
+    _afterRegular,
+    more: kAfterPrayerMore,
     group: AdhkarGroup.prayer,
-    titleEn: 'After Fajr & Maghrib',
-    subtitleEn: 'Special adhkar after the Fajr and Maghrib prayers',
+    titleEn: 'After Dhuhr',
+    subtitleEn: 'After finishing the Dhuhr prayer',
+  ),
+  AdhkarCategory(
+    'after_asr',
+    'أذكار بعد العصر',
+    'بعد السلام من صلاة العصر',
+    _afterRegular,
+    more: kAfterPrayerMore,
+    group: AdhkarGroup.prayer,
+    titleEn: 'After Asr',
+    subtitleEn: 'After finishing the Asr prayer',
+  ),
+  AdhkarCategory(
+    'after_maghrib',
+    'أذكار بعد المغرب',
+    'المعوذات ٣ مرات، والتهليل ١٠ مرات',
+    _afterMaghrib,
+    more: kAfterPrayerMore,
+    group: AdhkarGroup.prayer,
+    titleEn: 'After Maghrib',
+    subtitleEn: 'Al-Mu\'awwidhat 3 times and tahlil 10 times',
+  ),
+  AdhkarCategory(
+    'after_isha',
+    'أذكار بعد العشاء',
+    'بعد السلام من صلاة العشاء',
+    _afterRegular,
+    more: kAfterPrayerMore,
+    group: AdhkarGroup.prayer,
+    titleEn: 'After Isha',
+    subtitleEn: 'After finishing the Isha prayer',
   ),
   AdhkarCategory(
     'duha',
@@ -909,3 +906,26 @@ const List<AdhkarCategory> kAdhkar = [
     subtitleEn: 'When you need to decide',
   ),
 ];
+
+/// أذكار بعد كل صلاة بالترتيب: الفجر، الظهر، العصر، المغرب، العشاء
+const List<String> kAfterPrayerIds = [
+  'after_fajr',
+  'after_dhuhr',
+  'after_asr',
+  'after_maghrib',
+  'after_isha',
+];
+
+/// يلكى القسم بمعرّفه. المعرّفات القديمة (قبل تقسيم أذكار الصلاة)
+/// تتحول للقسم الجديد حتى الإشعارات والاختيارات المحفوظة تبقى تشتغل.
+AdhkarCategory? adhkarById(String id, {DateTime? now}) {
+  var key = id;
+  if (id == 'after_prayer') key = 'after_dhuhr';
+  if (id == 'after_fajr_maghrib') {
+    key = (now ?? DateTime.now()).hour < 12 ? 'after_fajr' : 'after_maghrib';
+  }
+  for (final c in kAdhkar) {
+    if (c.id == key) return c;
+  }
+  return null;
+}

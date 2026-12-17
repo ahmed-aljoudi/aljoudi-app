@@ -100,6 +100,7 @@ class MainActivity : AudioServiceActivity() {
                         "carAllowed" -> result.success(CarDua.allowed(this))
                         "carPaired" -> result.success(CarDua.paired(this))
                         "carRequest" -> requestCarPermission(result)
+                        "carTest" -> result.success(CarDua.preview(this))
                         // هل صوت الأذان المحفوظ داخل التطبيق موجود فعلاً بـ res/raw؟
                         "hasRaw" -> result.success(
                             hasRawSound(call.argument<String>("name") ?: "")

@@ -77,6 +77,9 @@ class SystemService {
   /// يطلب الإذن (يرجّع true إذا انسمح)
   static Future<bool> carRequest() => _call('carRequest');
 
+  /// يطلع إشعار دعاء الركوب هسه للتجربة
+  static Future<bool> carTest() => _call('carTest');
+
   /// أجهزة البلوتوث المقترنة: name, address, car
   static Future<List<Map<String, Object?>>> carPaired() async {
     if (!android) return const [];

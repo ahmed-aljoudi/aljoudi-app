@@ -38,6 +38,7 @@ dependencies:
   in_app_update: ^5.0.0
   geomag: ^0.3.0
   sensors_plus: ^7.1.1
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:

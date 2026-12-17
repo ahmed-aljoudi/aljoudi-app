@@ -211,10 +211,71 @@ class SettingsService extends ChangeNotifier {
 
   /// المصحف ياخذ الشاشة كلها، والأزرار تطلع بدكّة على الشاشة
   bool quranFullScreen = true;
+
+  /// دكّة على رقم الآية تحط علامة «وصلت هنا» (أو تشيلها)
+  bool quranTapNumberStop = true;
+
+  /// القراءة بالتمرير العمودي بدل قلب الصفحات
+  bool quranScroll = false;
+
+  /// الآيات المفضلة (كل آية لوحدها)
+  List<QuranBookmark> favAyahs = [];
   bool showTranslation = false;
   String translationId = 'en.sahih';
   String tafsirId = 'ar.muyassar';
   List<QuranBookmark> bookmarks = [];
+
+  // ---------- الآيات المفضلة ----------
+  bool isFavAyah(int surah, int ayah) =>
+      favAyahs.any((b) => b.surah == surah && b.ayah == ayah);
+
+  Future<void> _saveFavAyahs() async {
+    await _prefs.setString(
+      'favAyahs',
+      jsonEncode(favAyahs.map((b) => b.toJson()).toList()),
+    );
+    notifyListeners();
+  }
+
+  /// يضيف الآية للمفضلة أو يشيلها؛ يرجّع true إذا صارت مفضلة
+  Future<bool> toggleFavAyah(int surah, int ayah, {int page = 1}) async {
+    if (isFavAyah(surah, ayah)) {
+      await removeFavAyah(surah, ayah);
+      return false;
+    }
+    favAyahs.insert(0, QuranBookmark(page, surah, ayah, DateTime.now()));
+    await _saveFavAyahs();
+    return true;
+  }
+
+  Future<void> removeFavAyah(int surah, int ayah) async {
+    favAyahs.removeWhere((b) => b.surah == surah && b.ayah == ayah);
+    await _saveFavAyahs();
+  }
+
+  Future<void> setQuranTapNumberStop(bool v) async {
+    quranTapNumberStop = v;
+    await _prefs.setBool('quranTapNumberStop', v);
+    notifyListeners();
+  }
+
+  Future<void> setAdhkarAudio(bool v) async {
+    adhkarAudioOn = v;
+    await _prefs.setBool('adhkarAudioOn', v);
+    notifyListeners();
+  }
+
+  Future<void> setAfterOthers(bool v) async {
+    afterOthersOn = v;
+    await _prefs.setBool('afterOthersOn', v);
+    notifyListeners();
+  }
+
+  Future<void> setQuranScroll(bool v) async {
+    quranScroll = v;
+    await _prefs.setBool('quranScroll', v);
+    notifyListeners();
+  }
 
   // ---------- الختمة ----------
   DateTime? khatmaStart; // null = ماكو ختمة
@@ -280,6 +341,8 @@ class SettingsService extends ChangeNotifier {
   int witrMinute = 22 * 60 + 30;
   bool rawatibOn = false; // تذكير بالسنن الرواتب ويا تنبيه الأذان
   bool afterFajrMaghribOn = true; // أذكار بعد صلاة الفجر والمغرب
+  bool afterOthersOn = false; // أذكار بعد الظهر والعصر والعشاء (اختياري)
+  bool adhkarAudioOn = true; // زر الصوت جنب كل ذكر
   bool dailyHadithOn = false; // حديث ونصيحة اليوم
   int dailyHadithMinute = 9 * 60;
   // طلب التقييم: مرة وحدة بس، بعد استعمال حقيقي (مو أول ما يفتح التطبيق)
@@ -316,6 +379,9 @@ class SettingsService extends ChangeNotifier {
 
   /// تذكير دعاء الركوب لما يرتبط بلوتوث السيارة (مطفي بالأساس)
   bool carDuaOn = false;
+
+  /// تذكير لما ينزل من السيارة (ينقطع البلوتوث)
+  bool carOffOn = false;
 
   /// عناوين أجهزة السيارة اللي اختارها (فاضي = أي جهاز يبين سيارة)
   List<String> carDevices = [];
@@ -431,6 +497,8 @@ class SettingsService extends ChangeNotifier {
     quranOrientation = _prefs.getString('quranOrientation') ?? 'auto';
     quranSurahAlone = _prefs.getBool('quranSurahAlone') ?? true;
     quranFullScreen = _prefs.getBool('quranFullScreen') ?? true;
+    quranTapNumberStop = _prefs.getBool('quranTapNumberStop') ?? true;
+    quranScroll = _prefs.getBool('quranScroll') ?? false;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
     translationId =
         _prefs.getString('translationId') ??
@@ -444,6 +512,19 @@ class SettingsService extends ChangeNotifier {
             (e) => QuranBookmark.fromJson(Map<String, dynamic>.from(e as Map)),
           )
           .toList();
+    }
+    final fa = _prefs.getString('favAyahs');
+    if (fa != null) {
+      try {
+        favAyahs = (jsonDecode(fa) as List)
+            .map(
+              (e) =>
+                  QuranBookmark.fromJson(Map<String, dynamic>.from(e as Map)),
+            )
+            .toList();
+      } catch (_) {
+        favAyahs = [];
+      }
     }
     final ks = _prefs.getString('khatmaStart');
     khatmaStart = ks == null ? null : DateTime.tryParse(ks);
@@ -507,6 +588,8 @@ class SettingsService extends ChangeNotifier {
     witrMinute = _prefs.getInt('witrMinute') ?? 22 * 60 + 30;
     rawatibOn = _prefs.getBool('rawatibOn') ?? false;
     afterFajrMaghribOn = _prefs.getBool('afterFajrMaghribOn') ?? true;
+    afterOthersOn = _prefs.getBool('afterOthersOn') ?? false;
+    adhkarAudioOn = _prefs.getBool('adhkarAudioOn') ?? true;
     dailyHadithOn = _prefs.getBool('dailyHadithOn') ?? false;
     dailyHadithMinute = _prefs.getInt('dailyHadithMinute') ?? 9 * 60;
     usedDays = (_prefs.getStringList('usedDays') ?? const []).toSet();
@@ -526,6 +609,7 @@ class SettingsService extends ChangeNotifier {
     qiblaStyle = _prefs.getInt('qiblaStyle') ?? 0;
     qiblaUnit = _prefs.getString('qiblaUnit') ?? 'both';
     carDuaOn = _prefs.getBool('carDuaOn') ?? false;
+    carOffOn = _prefs.getBool('carOffOn') ?? false;
     carDevices = (_prefs.getString('carDevices') ?? '')
         .split(',')
         .where((e) => e.isNotEmpty)
@@ -574,6 +658,13 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setCarOffOn(bool v) async {
+    carOffOn = v;
+    await _prefs.setBool('carOffOn', v);
+    await _saveCarText();
+    notifyListeners();
+  }
+
   Future<void> toggleCarDevice(String address) async {
     if (!carDevices.remove(address)) carDevices.add(address);
     await _prefs.setString('carDevices', carDevices.join(','));
@@ -581,6 +672,8 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// نص الإشعار بلغة التطبيق (الجزء الأصلي بأندرويد يقراه من هنا)
+  Future<void> saveCarText() => _saveCarText();
+
   Future<void> _saveCarText() async {
     final d = kAdhkar.firstWhere((c) => c.id == 'travel').items.first;
     await _prefs.setString(
@@ -588,6 +681,16 @@ class SettingsService extends ChangeNotifier {
       Strings.get(language, 'car_dua_title'),
     );
     await _prefs.setString('carDuaText', d.text ?? '');
+    // دعاء النزول بمكان (رواه مسلم)
+    final off = kAdhkar
+        .firstWhere((c) => c.id == 'travel')
+        .items
+        .firstWhere((x) => x.title == 'لما ينزل بمكان', orElse: () => d);
+    await _prefs.setString(
+      'carOffTitle',
+      Strings.get(language, 'car_off_title'),
+    );
+    await _prefs.setString('carOffText', off.text ?? '');
   }
 
   Future<void> setHomeOrder(List<String> v) async {
@@ -1231,6 +1334,7 @@ class SettingsService extends ChangeNotifier {
     witrMinute,
     rawatibOn,
     afterFajrMaghribOn,
+    afterOthersOn,
     dailyHadithOn,
     dailyHadithMinute,
     kahfOn,

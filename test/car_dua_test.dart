@@ -25,4 +25,17 @@ void main() {
     expect(s2.carDuaOn, isTrue);
     expect(s2.carDevices, ['CC:DD']);
   });
+
+  test('car off: getting-off reminder saves its own text', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final s = SettingsService(prefs);
+    expect(s.carOffOn, isFalse);
+    await s.setCarDuaOn(true);
+    await s.setCarOffOn(true);
+    expect(prefs.getBool('carOffOn'), isTrue);
+    expect(prefs.getString('carOffTitle'), 'لما تنزل بمكان');
+    expect(prefs.getString('carOffText'), contains('بِكَلِمَاتِ اللَّهِ'));
+    expect(SettingsService(prefs).carOffOn, isTrue);
+  });
 }

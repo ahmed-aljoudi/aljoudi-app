@@ -289,6 +289,17 @@ const Map<String, String> kStringsTr = {
   'notif_after_fajr_title': 'Sabahtan sonraki zikirler',
   'notif_after_maghrib_title': 'Akşamdan sonraki zikirler',
   'notif_after_fm_body': 'Açıp bu vaktin zikirlerini okuyun',
+  'notif_after_prayer_title': '{prayer} sonrası zikirler',
+  'after_others': 'Öğle, ikindi ve yatsı sonrası zikirler',
+  'after_others_hint':
+      'Ezandan 20 dakika sonra o namazın zikirlerini açan hatırlatma',
+  'dhikr_play': 'Dinle',
+  'dhikr_stop': 'Durdur',
+  'dhikr_tts_missing':
+      'Telefonunuzda Arapça okuma sesi yok. Telefonun metin okuma ayarlarından ekleyin',
+  'adhkar_audio': 'Zikirlerde dinleme düğmesi',
+  'adhkar_audio_hint':
+      'Ayetler seçtiğiniz kârinin sesiyle, diğer zikirler telefonun okuma sesiyle',
   'notif_tahajjud_title': 'Gecenin son üçte biri',
   'notif_tahajjud_body': 'Gece namazı ve dua vakti. Sabah namazı {fajr}',
   'notif_test_title': 'Aljoodi deneme uyarısı',
@@ -308,6 +319,22 @@ const Map<String, String> kStringsTr = {
   'juz_n': '{n}. cüz',
   'tap_verse_hint':
       'Tefsirini ve mealini görmek için herhangi bir ayete dokunun',
+  'stop_mark_here':
+      'Burada kaldınız: ayet ({n}). Kaldırmak için numaraya tekrar dokunun',
+  'tap_verse_hint2':
+      'Tefsir ve meal için ayete, kaldığınız yeri işaretlemek için numarasına dokunun',
+  'reading_mode': 'Okuma şekli',
+  'reading_mode_pages': 'Sayfa çevir',
+  'reading_mode_scroll': 'Aşağı kaydır',
+  'tap_number_stop': 'Ayet numarasına dokun = "burada kaldım"',
+  'tap_number_stop_sub':
+      'Numaraya dokunmak durak işareti koyar, tekrar dokunmak kaldırır',
+  'fav_ayah_add': 'Favorilere ekle',
+  'fav_ayah_remove': 'Favorilerden çıkar',
+  'fav_ayah_added': 'Ayet favorilere eklendi',
+  'fav_ayah_removed': 'Ayet favorilerden çıkarıldı',
+  'fav_ayahs': 'Favori ayetler',
+  'fav_ayah_remove_msg': 'Bu ayet favorilerden çıkarılsın mı?',
   'listen': 'Dinle',
   'view_settings': 'Görünüm ayarları',
   'font_size': 'Yazı boyutu',
@@ -1036,4 +1063,16 @@ const Map<String, String> kStringsTr = {
   'car_dua_no_devices':
       'Eşlenmiş Bluetooth cihazı bulunamadı. Telefonu bir kez arabayla eşleyip geri gelin.',
   'car_dua_looks_car': 'Araba cihazına benziyor',
+  'car_off_title': 'Bir yere inince',
+  'car_off_notif': 'Arabadan inince hatırlat',
+  'car_off_notif_hint':
+      'Arabanın Bluetooth bağlantısı kesilince bir yere inme duası gelir (Müslim rivayeti).',
+  'car_dua_how':
+      'Aşağıdaki düğmeyi açın ve listeden arabanızı seçin. Telefonunuz arabanın Bluetooth\'una her bağlandığında binek duası sakin bir bildirimle gelir. Telefon arabayla en az bir kez eşleştirilmiş olmalı.',
+  'car_dua_android_only':
+      'Araba hatırlatıcısı yalnızca Android telefonlarda çalışır. Dua aşağıdadır.',
+  'car_dua_test': 'Bildirimi şimdi dene',
+  'car_dua_test_done':
+      'Bildirim gönderildi. Görmüyorsanız uygulamaya bildirim izni verin.',
+  'car_dua_more': 'Tüm yolculuk duaları',
 };

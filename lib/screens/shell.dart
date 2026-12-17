@@ -61,9 +61,9 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     Widget? page;
     if (payload.startsWith('adhkar:')) {
       final id = payload.substring(7);
-      final cat = kAdhkar.where((c) => c.id == id);
-      if (cat.isNotEmpty) {
-        page = AdhkarListScreen(category: cat.first);
+      final cat = adhkarById(id);
+      if (cat != null) {
+        page = AdhkarListScreen(category: cat);
       } else {
         setState(() => _index = 2);
       }

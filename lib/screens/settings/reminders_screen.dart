@@ -75,6 +75,8 @@ class RemindersScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [
+          // دعاء الركوب بالسيارة: بالأعلى حتى يبين
+          if (SystemService.android) const CarDuaCard(),
           // ---------- الفجر والصلوات المستحبة ----------
           SectionTitle(context.tr('sec_voluntary'), icon: Icons.nights_stay),
           Card(
@@ -157,6 +159,27 @@ class RemindersScreen extends StatelessWidget {
                   subtitle: Text(context.tr('after_fajr_maghrib_hint')),
                   value: s.afterFajrMaghribOn,
                   onChanged: (v) => s.setExtras(afterFajrMaghrib: v),
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  key: const ValueKey('after_others_switch'),
+                  secondary: Icon(Icons.mosque, color: AppColors.primary),
+                  title: Text(context.tr('after_others')),
+                  subtitle: Text(context.tr('after_others_hint')),
+                  value: s.afterOthersOn,
+                  onChanged: s.setAfterOthers,
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  key: const ValueKey('adhkar_audio_switch'),
+                  secondary: Icon(
+                    Icons.volume_up_rounded,
+                    color: AppColors.primary,
+                  ),
+                  title: Text(context.tr('adhkar_audio')),
+                  subtitle: Text(context.tr('adhkar_audio_hint')),
+                  value: s.adhkarAudioOn,
+                  onChanged: s.setAdhkarAudio,
                 ),
                 const Divider(height: 1),
                 _timeTile(
@@ -402,7 +425,6 @@ class RemindersScreen extends StatelessWidget {
               ],
             ),
           ),
-          if (SystemService.android) const CarDuaCard(),
           Card(
             child: SwitchListTile(
               secondary: const Icon(Icons.volunteer_activism_outlined),
@@ -478,6 +500,15 @@ class _CarDuaCardState extends State<CarDuaCard> {
             value: s.carDuaOn,
             onChanged: (v) => _toggle(s, v),
           ),
+          if (s.carDuaOn)
+            SwitchListTile(
+              key: const ValueKey('car_off_switch'),
+              secondary: const Icon(Icons.local_parking_rounded),
+              title: Text(context.tr('car_off_notif')),
+              subtitle: Text(context.tr('car_off_notif_hint')),
+              value: s.carOffOn,
+              onChanged: s.setCarOffOn,
+            ),
           if (s.carDuaOn && _loaded) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),

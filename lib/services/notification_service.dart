@@ -356,6 +356,7 @@ class NotificationService {
           (s.tahajjudOn ? 1 : 0) +
           (s.duhaOn ? 1 : 0) +
           (s.afterFajrMaghribOn ? 2 : 0) +
+          (s.afterOthersOn ? 3 : 0) +
           (s.dailyHadithOn ? 1 : 0) +
           (s.kahfOn ? 1 : 0) +
           (s.duaForUsOn ? 1 : 0) +
@@ -614,7 +615,23 @@ class NotificationService {
               ),
               t('notif_after_fm_body'),
               soft,
-              payload: 'adhkar:after_fajr_maghrib',
+              payload: p == PrayerName.fajr
+                  ? 'adhkar:after_fajr'
+                  : 'adhkar:after_maghrib',
+            );
+          }
+
+          // أذكار بعد الظهر والعصر والعشاء (اختياري، طافي بالأساس)
+          if (s.afterOthersOn &&
+              (p == PrayerName.dhuhr ||
+                  p == PrayerName.asr ||
+                  p == PrayerName.isha)) {
+            await at(
+              tm.add(const Duration(minutes: 20)),
+              t('notif_after_prayer_title', {'prayer': name}),
+              t('notif_after_fm_body'),
+              soft,
+              payload: 'adhkar:after_${p.key}',
             );
           }
         }

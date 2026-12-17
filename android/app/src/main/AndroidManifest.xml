@@ -144,6 +144,7 @@
         <receiver android:exported="true" android:name=".CarReceiver">
             <intent-filter>
                 <action android:name="android.bluetooth.device.action.ACL_CONNECTED"/>
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED"/>
             </intent-filter>
         </receiver>
         <!-- الصامت التلقائي وقت الصلاة: يرجع ينضبط بعد إعادة تشغيل الموبايل -->
@@ -185,6 +186,10 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- قارئ الموبايل (تحويل النص إلى كلام) لزر الصوت بالأذكار -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
         <!-- لفتح روابط التواصل (انستغرام، فيسبوك، واتساب) والمتجر -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>

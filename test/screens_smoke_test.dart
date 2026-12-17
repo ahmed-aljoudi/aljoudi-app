@@ -69,7 +69,7 @@ void main() {
             category: kAdhkar.firstWhere((x) => x.id == 'night'),
           ),
           'adhkar_after_prayer': (BuildContext c) => AdhkarListScreen(
-            category: kAdhkar.firstWhere((x) => x.id == 'after_prayer'),
+            category: kAdhkar.firstWhere((x) => x.id == 'after_dhuhr'),
           ),
           'fasting': (BuildContext c) => const FastingScreen(),
           'ramadan': (BuildContext c) => const RamadanScreen(),

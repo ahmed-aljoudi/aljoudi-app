@@ -105,7 +105,7 @@ void main() {
     });
 
     test('التسبيح بعد الصلاة مقسّم خطوات: 33 ثم 33 ثم 33 ثم تمام المئة', () {
-      for (final id in ['after_prayer', 'after_fajr_maghrib']) {
+      for (final id in kAfterPrayerIds) {
         final c = kAdhkar.firstWhere((c) => c.id == id);
         final counts = c.items.map((d) => d.count).toList();
         final i = counts.indexOf(33);
