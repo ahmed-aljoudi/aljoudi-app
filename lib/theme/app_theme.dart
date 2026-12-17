@@ -398,8 +398,43 @@ const List<AppPalette> _classicPalettes = [
   ),
 ];
 
-AppPalette paletteById(String id) =>
-    kPalettes.firstWhere((p) => p.id == id, orElse: () => kPalettes.first);
+AppPalette paletteById(String id) => id == kCustomPaletteId
+    ? customPalette(Color(AppTheme.customColor))
+    : kPalettes.firstWhere((p) => p.id == id, orElse: () => kPalettes.first);
+
+/// رقم مجموعة "لونك الخاص" اللي يختاره المستخدم من دائرة قوس قزح.
+const String kCustomPaletteId = 'custom';
+
+/// اللون اللي يرجعله زر «رجوع للأصلي».
+const String kDefaultPaletteId = 'teal';
+
+/// يبني مجموعة ألوان كاملة من لون واحد يختاره المستخدم.
+/// الأساسي يتغمّق وحده لحد ما الكتابة البيضاء تبين عليه، والمساعد من نفس
+/// العائلة بدرجة قريبة، والخلفية فاتحة جداً حتى الكتابة الغامقة تبين.
+AppPalette customPalette(Color c) {
+  final hsv = HSVColor.fromColor(c.withValues(alpha: 1));
+  final accent = hsv
+      .withHue((hsv.hue + 28) % 360)
+      .withSaturation((hsv.saturation * .9).clamp(.25, 1.0))
+      .withValue(hsv.value.clamp(.75, 1.0))
+      .toColor();
+  final cream = Color.lerp(c, Colors.white, .93)!;
+  return AppPalette.calm(
+    kCustomPaletteId,
+    'لونك الخاص',
+    'Your colour',
+    base: c.withValues(alpha: 1).toARGB32(),
+    accent: accent.toARGB32(),
+    cream: cream.toARGB32(),
+  );
+}
+
+/// لون كتابة يبين على أي خلفية: غامق على الفاتح، وفاتح على الغامق.
+Color readableOn(Color bg) =>
+    contrastRatio(bg, const Color(0xFF1F1A15)) >=
+        contrastRatio(bg, const Color(0xFFFFFBF3))
+    ? const Color(0xFF1F1A15)
+    : const Color(0xFFFFFBF3);
 
 /// ألوان الجودي: الافتراضية دافية ومريحة، برتقالي يميل للأصفر ولمسة وردي هادي.
 /// المستخدم يقدر يختار مجموعة ثانية من الإعدادات ([kPalettes]).
@@ -498,10 +533,16 @@ class AppTheme {
 
   static String _paletteKey = '';
 
+  /// لون "لونك الخاص" (ARGB). يُستعمل لما تكون المجموعة [kCustomPaletteId].
+  static int customColor = 0xFF3F7F8C;
+
   /// يغيّر مجموعة ألوان التطبيق ودرجتها (light / mid / deep).
   /// يرجّع true إذا تغيّر شي.
-  static bool applyPalette(String id, [String shade = 'mid']) {
-    final key = '$id/$shade';
+  static bool applyPalette(String id, [String shade = 'mid', int? custom]) {
+    if (custom != null && custom != 0) customColor = custom;
+    final key = id == kCustomPaletteId
+        ? '$id/$shade/$customColor'
+        : '$id/$shade';
     if (key == _paletteKey) return false;
     _paletteKey = key;
     AppColors.palette = paletteById(id).shaded(shade);
@@ -708,6 +749,33 @@ class MushafPalette {
     required this.banner,
     required this.bannerText,
   });
+}
+
+/// صفحة مصحف من لون يختاره المستخدم. الكتابة تصير غامقة أو فاتحة وحدها
+/// حسب اللون، حتى الآيات تبين دائماً.
+MushafPalette customMushafPalette(Color c) {
+  final page = c.withValues(alpha: 1);
+  final text = readableOn(page);
+  final lightPage = text != const Color(0xFFFFFBF3);
+  final hsv = HSVColor.fromColor(page);
+  final banner = ensureWhiteContrast(
+    hsv
+        .withSaturation((hsv.saturation + .25).clamp(0.0, 1.0))
+        .withValue((hsv.value * .7).clamp(0.0, 1.0))
+        .toColor(),
+    4.8,
+  );
+  return MushafPalette(
+    'mushaf_color_custom',
+    background: Color.lerp(page, lightPage ? Colors.black : Colors.white, .05)!,
+    page: page,
+    text: text,
+    frame: lightPage
+        ? Color.lerp(banner, page, .25)!
+        : Color.lerp(page, Colors.white, .45)!,
+    banner: banner,
+    bannerText: const Color(0xFFFFFBF3),
+  );
 }
 
 const List<MushafPalette> kMushafColors = [

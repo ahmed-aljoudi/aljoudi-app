@@ -186,6 +186,13 @@ class SettingsService extends ChangeNotifier {
   /// درجة الألوان: light فاتح، mid وسط (الافتراضي)، deep غامق
   String colorShade = 'mid';
 
+  /// "لونك الخاص" من دائرة قوس قزح (ARGB)، 0 = ما اختار بعد
+  int customColor = 0;
+
+  /// لون صفحة المصحف الخاص (ARGB)، 0 = ما اختار. يشتغل لما
+  /// [mushafColor] يساوي عدد الألوان الجاهزة.
+  int mushafCustomColor = 0;
+
   /// شكل الواجهة: flat مسطّح (الافتراضي)، 3d مجسّم، soft ناعم بارز
   String uiStyle = 'flat';
 
@@ -481,6 +488,11 @@ class SettingsService extends ChangeNotifier {
     appTheme = _prefs.getString('appTheme') ?? 'system';
     colorTheme = _prefs.getString('colorTheme') ?? 'teal';
     colorShade = _prefs.getString('colorShade') ?? 'mid';
+    customColor = _prefs.getInt('customColor') ?? 0;
+    mushafCustomColor = _prefs.getInt('mushafCustomColor') ?? 0;
+    if (colorTheme == kCustomPaletteId && customColor == 0) {
+      colorTheme = kDefaultPaletteId;
+    }
     uiStyle = _prefs.getString('uiStyle') ?? 'flat';
     homeScene = _prefs.getString('homeScene') ?? 'none';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
@@ -888,6 +900,40 @@ class SettingsService extends ChangeNotifier {
     await _prefs.setString('colorTheme', v);
     notifyListeners();
   }
+
+  /// يختار "لونك الخاص" من دائرة قوس قزح ويطبّقه على التطبيق كله.
+  Future<void> setCustomColor(int argb) async {
+    customColor = argb | 0xFF000000;
+    colorTheme = kCustomPaletteId;
+    await _prefs.setInt('customColor', customColor);
+    await _prefs.setString('colorTheme', colorTheme);
+    notifyListeners();
+  }
+
+  /// «رجوع للأصلي»: يرجّع ألوان التطبيق مثل أول تنصيب.
+  /// اللون الخاص يبقى محفوظ حتى يرجعله بضغطة إذا حب.
+  Future<void> resetColors() async {
+    colorTheme = kDefaultPaletteId;
+    colorShade = 'mid';
+    await _prefs.setString('colorTheme', colorTheme);
+    await _prefs.setString('colorShade', colorShade);
+    notifyListeners();
+  }
+
+  /// لون صفحة المصحف الخاص من دائرة قوس قزح.
+  Future<void> setMushafCustomColor(int argb) async {
+    mushafCustomColor = argb | 0xFF000000;
+    mushafColor = kMushafColors.length;
+    await _prefs.setInt('mushafCustomColor', mushafCustomColor);
+    await _prefs.setInt('mushafColor', mushafColor);
+    notifyListeners();
+  }
+
+  /// لون المصحف الحالي (جاهز أو خاص).
+  MushafPalette get mushafPalette =>
+      mushafColor >= kMushafColors.length && mushafCustomColor != 0
+      ? customMushafPalette(Color(mushafCustomColor))
+      : kMushafColors[mushafColor.clamp(0, kMushafColors.length - 1)];
 
   Future<void> setAppTheme(String v) async {
     appTheme = v;

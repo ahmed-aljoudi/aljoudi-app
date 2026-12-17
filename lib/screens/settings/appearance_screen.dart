@@ -6,6 +6,7 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/scenes.dart';
 import '../../widgets/common.dart';
+import '../../widgets/rainbow_picker.dart';
 
 /// اختيار مجموعة ألوان التطبيق: دوائر ملوّنة، الضغط عليها يغيّر الألوان فوراً
 class PaletteChooser extends StatelessWidget {
@@ -19,7 +20,22 @@ class PaletteChooser extends StatelessWidget {
       child: Column(
         children: [
           _paletteWrap(context, s),
-          const SizedBox(height: 12),
+          const SizedBox(height: 6),
+          TextButton.icon(
+            key: const Key('color_reset'),
+            onPressed:
+                s.colorTheme == kDefaultPaletteId && s.colorShade == 'mid'
+                ? null
+                : () async {
+                    await s.resetColors();
+                    if (context.mounted) {
+                      showSnack(context, context.tr('color_reset_done'));
+                    }
+                  },
+            icon: const Icon(Icons.restart_alt),
+            label: Text(context.tr('color_reset')),
+          ),
+          const SizedBox(height: 6),
           Text(
             context.tr('color_shade_title'),
             style: TextStyle(fontSize: 15, color: AppColors.textSoft),
@@ -57,6 +73,7 @@ class PaletteChooser extends StatelessWidget {
       runSpacing: 12,
       alignment: WrapAlignment.center,
       children: [
+        _CustomColorTile(s: s),
         for (final p in kPalettes)
           Semantics(
             button: true,
@@ -103,6 +120,89 @@ class PaletteChooser extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// "لونك الخاص": دائرة قوس قزح تفتح شريط كل الألوان.
+class _CustomColorTile extends StatelessWidget {
+  const _CustomColorTile({required this.s});
+  final SettingsService s;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = s.colorTheme == kCustomPaletteId;
+    final mine = s.customColor == 0 ? null : Color(s.customColor);
+    return Semantics(
+      button: true,
+      selected: on,
+      label: context.tr('custom_color'),
+      child: InkWell(
+        key: const Key('custom_color_tile'),
+        borderRadius: BorderRadius.circular(16),
+        onTap: () async {
+          final picked = await showRainbowPicker(
+            context,
+            initial: mine ?? AppColors.primary,
+            title: context.tr('custom_color_title'),
+          );
+          if (picked != null) await s.setCustomColor(picked.toARGB32());
+        },
+        child: SizedBox(
+          width: 92,
+          child: Column(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: const SweepGradient(
+                    colors: [
+                      Color(0xFFE53935),
+                      Color(0xFFFDD835),
+                      Color(0xFF43A047),
+                      Color(0xFF00ACC1),
+                      Color(0xFF1E88E5),
+                      Color(0xFF8E24AA),
+                      Color(0xFFE53935),
+                    ],
+                  ),
+                  border: Border.all(
+                    color: on ? AppColors.text : Colors.transparent,
+                    width: 3,
+                  ),
+                ),
+                child: Center(
+                  child: Container(
+                    width: 26,
+                    height: 26,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: mine ?? Colors.white,
+                      border: Border.all(color: Colors.white, width: 2),
+                    ),
+                    child: on
+                        ? Icon(
+                            Icons.check,
+                            size: 16,
+                            color: readableOn(mine ?? Colors.white),
+                          )
+                        : null,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                context.tr('custom_color'),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: const TextStyle(fontSize: 14),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

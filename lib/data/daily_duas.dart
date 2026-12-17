@@ -78,6 +78,7 @@ const List<QuranRef> kDailyDuas = [
   QuranRef(46, 15),
   QuranRef(59, 10),
   QuranRef(60, 5),
+  QuranRef(66, 11),
   QuranRef(71, 28),
 ];
 

@@ -16,6 +16,7 @@ import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/arabic.dart';
+import '../../widgets/rainbow_picker.dart';
 import '../../widgets/ayah_marker.dart';
 import '../../widgets/common.dart';
 import '../../widgets/quran_font_picker.dart';
@@ -522,9 +523,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final pal = s.mushafNight
-        ? kMushafNight
-        : kMushafColors[s.mushafColor.clamp(0, kMushafColors.length - 1)];
+    final pal = s.mushafNight ? kMushafNight : s.mushafPalette;
     final first = _firstSeg;
     final stopIndex = _indexOf(QuranService.pageOf(s.stopSurah, s.stopAyah));
     final surahName = QuranService.surah(first.surah).name;
@@ -918,8 +917,41 @@ class _ViewSettingsSheet extends StatelessWidget {
                       if (s.nightMode) s.setNightMode(false);
                     },
                   ),
+                _ColorDot(
+                  key: const Key('mushaf_custom_dot'),
+                  palette: s.mushafCustomColor == 0
+                      ? customMushafPalette(const Color(0xFFFFFFFF))
+                      : customMushafPalette(Color(s.mushafCustomColor)),
+                  rainbow: true,
+                  selected:
+                      !s.mushafNight &&
+                      s.mushafColor >= kMushafColors.length &&
+                      s.mushafCustomColor != 0,
+                  onTap: () async {
+                    final picked = await showRainbowPicker(
+                      context,
+                      initial: s.mushafCustomColor == 0
+                          ? kMushafColors.first.page
+                          : Color(s.mushafCustomColor),
+                      title: context.tr('mushaf_custom_title'),
+                    );
+                    if (picked == null) return;
+                    await s.setMushafCustomColor(picked.toARGB32());
+                    if (s.nightMode) await s.setNightMode(false);
+                  },
+                ),
               ],
             ),
+            if (s.mushafColor != 0)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const Key('mushaf_color_reset'),
+                  onPressed: () => s.setMushafColor(0),
+                  icon: const Icon(Icons.restart_alt),
+                  label: Text(context.tr('color_reset')),
+                ),
+              ),
             const SizedBox(height: 6),
             Text(
               context.tr('tap_verse_hint'),
@@ -934,13 +966,18 @@ class _ViewSettingsSheet extends StatelessWidget {
 
 class _ColorDot extends StatelessWidget {
   const _ColorDot({
+    super.key,
     required this.palette,
     required this.selected,
     required this.onTap,
+    this.rainbow = false,
   });
   final MushafPalette palette;
   final bool selected;
   final VoidCallback onTap;
+
+  /// دائرة "لونك": حلقة قوس قزح حواليها
+  final bool rainbow;
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -955,13 +992,30 @@ class _ColorDot extends StatelessWidget {
             decoration: BoxDecoration(
               color: palette.page,
               shape: BoxShape.circle,
-              border: Border.all(
-                color: selected ? AppColors.primary : palette.frame,
-                width: selected ? 4 : 2,
-              ),
+              border: rainbow && !selected
+                  ? null
+                  : Border.all(
+                      color: selected ? AppColors.primary : palette.frame,
+                      width: selected ? 4 : 2,
+                    ),
+              gradient: rainbow && !selected
+                  ? const SweepGradient(
+                      colors: [
+                        Color(0xFFE53935),
+                        Color(0xFFFDD835),
+                        Color(0xFF43A047),
+                        Color(0xFF00ACC1),
+                        Color(0xFF1E88E5),
+                        Color(0xFF8E24AA),
+                        Color(0xFFE53935),
+                      ],
+                    )
+                  : null,
             ),
             child: selected
                 ? Icon(Icons.check, color: AppColors.primary)
+                : rainbow
+                ? const Icon(Icons.palette_outlined, color: Colors.white)
                 : null,
           ),
           const SizedBox(height: 4),

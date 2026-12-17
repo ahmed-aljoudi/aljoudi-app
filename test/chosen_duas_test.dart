@@ -29,6 +29,7 @@ void main() {
     'إبراهيم': 14,
     'التوبة': 9,
     'البقرة': 2,
+    'التحريم': 66,
   };
 
   test('كل دعاء له نص ومصدر', () {
@@ -41,7 +42,7 @@ void main() {
 
   test('الآيات مطابقة لنص المصحف حرفياً', () {
     final ayat = kChosenDuas.where((d) => d.source!.startsWith('سورة'));
-    expect(ayat.length, 10);
+    expect(ayat.length, 11);
     for (final d in ayat) {
       final m = RegExp(
         r'سورة (\S+): ([٠-٩]+)(?:-([٠-٩]+))?',
