@@ -7,6 +7,7 @@ import android.media.AudioFormat
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
@@ -95,6 +96,24 @@ object AdhanImporter {
             ex.release()
         }
         return low
+    }
+
+    /** اسم الأغنية والمؤدي المكتوبين داخل الملف (إذا موجودين) */
+    fun tags(ctx: Context, src: Uri): Map<String, String> {
+        val r = MediaMetadataRetriever()
+        val out = mutableMapOf<String, String>()
+        try {
+            r.setDataSource(ctx, src)
+            r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)?.let { out["title"] = it }
+            r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)?.let { out["artist"] = it }
+        } catch (e: Exception) {
+        } finally {
+            try {
+                r.release()
+            } catch (e: Exception) {
+            }
+        }
+        return out
     }
 
     private fun fileSize(ctx: Context, src: Uri): Long = try {

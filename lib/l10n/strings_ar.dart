@@ -537,6 +537,10 @@ const Map<String, String> kStringsAr = {
   'custom_adhan_working': 'جاري تجهيز الصوت...',
   'custom_adhan_added_low':
       'انضاف الصوت، بس جودة الملف واطية فممكن يطلع صوته مو واضح. إذا عندك نسخة أوضح من نفس الأذان، ضيفها بداله.',
+  'custom_adhan_fajr_only': 'للفجر بس',
+  'custom_adhan_rename': 'تغيير الاسم',
+  'custom_adhan_fajr_saved':
+      'هذا أذان فجر، فيطلع بس بقائمة الفجر. تكدر تغيّرها من قائمة الصوت.',
   'custom_adhan_added': 'انضاف الصوت. اختاره لأي صلاة من القائمة.',
   'custom_adhan_failed': 'ما كدرنا نضيف هذا الملف. جرّب ملف صوت ثاني.',
   'custom_adhan_old_android': 'هاي الميزة تحتاج أندرويد ١٠ أو أحدث.',

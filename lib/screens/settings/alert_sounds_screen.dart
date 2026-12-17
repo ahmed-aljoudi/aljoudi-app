@@ -25,15 +25,32 @@ class AlertSoundsScreen extends StatelessWidget {
   static const _importKey = '__import__';
 
   /// يختار صوت. إذا اختار "أذان من ملف بموبايلك" نضيفه ونرجّع رقمه الجديد.
+  /// [forPrayer]: 'fajr' يبيّن أذانات الفجر، وغيره (أو null) يخفيها.
   static Future<String?> pickSound(
     BuildContext context,
     String current, {
     bool allowSilent = true,
+    String? forPrayer,
   }) async {
-    final id = await _sheet(context, current, allowSilent: allowSilent);
+    final id = await _sheet(
+      context,
+      current,
+      allowSilent: allowSilent,
+      fajr: forPrayer == 'fajr',
+    );
     if (id != _importKey) return id;
     if (!context.mounted) return null;
-    return importAdhan(context);
+    final added = await importAdhan(context);
+    // أذان فجر انضاف من مكان مو للفجر: ينحفظ للفجر بس
+    if (added != null &&
+        forPrayer != 'fajr' &&
+        AlertSounds.byId(added).fajrOnly) {
+      if (context.mounted) {
+        showSnack(context, context.tr('custom_adhan_fajr_saved'));
+      }
+      return null;
+    }
+    return added;
   }
 
   /// يسأل عن البداية الهادئة، بعدين يفتح ملفات الموبايل ويحفظ الصوت
@@ -99,7 +116,13 @@ class AlertSoundsScreen extends StatelessWidget {
       }
       if (r == null) return null;
       final id = 'custom_${DateTime.now().millisecondsSinceEpoch}';
-      await s.addCustomSound(id, r.name, r.uri);
+      // الاسم من المكتوب داخل الملف (اسم المؤذن)، وأذان الفجر يتعلّم للفجر بس
+      final tag = AlertSounds.nameFromTags(
+        title: r.title,
+        artist: r.artist,
+        fileName: r.name,
+      );
+      await s.addCustomSound(id, tag.name, r.uri, fajrOnly: tag.fajr);
       if (context.mounted) {
         showSnack(
           context,
@@ -123,6 +146,37 @@ class AlertSoundsScreen extends StatelessWidget {
     }
   }
 
+  /// يغيّر اسم الصوت (إذا الاسم المكتوب بالملف مو صحيح)
+  static Future<void> _rename(BuildContext context, AlertSound x) async {
+    final s = AppScope.read(context);
+    final c = s.customSounds.firstWhere(
+      (m) => m['id'] == x.id,
+      orElse: () => const {},
+    );
+    final ctl = TextEditingController(text: c['name'] ?? '');
+    final name = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.tr('custom_adhan_rename')),
+        content: TextField(controller: ctl, autofocus: true, maxLength: 40),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(ctx.tr('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, ctl.text),
+            child: Text(ctx.tr('save')),
+          ),
+        ],
+      ),
+    );
+    ctl.dispose();
+    if (name != null && name.trim().isNotEmpty) {
+      await s.renameCustomSound(x.id, name);
+    }
+  }
+
   static Future<void> deleteCustom(BuildContext context, AlertSound x) async {
     final s = AppScope.read(context);
     final ok = await confirmDanger(
@@ -139,12 +193,13 @@ class AlertSoundsScreen extends StatelessWidget {
     BuildContext context,
     String current, {
     bool allowSilent = true,
+    bool fajr = false,
   }) {
     final s = AppScope.read(context);
     final canImport = SystemService.android;
     final options = [
       for (final x in AlertSounds.all)
-        if (allowSilent || !x.isSilent) x,
+        if ((allowSilent || !x.isSilent) && (fajr || !x.fajrOnly)) x,
     ];
     return showModalBottomSheet<String>(
       context: context,
@@ -231,6 +286,7 @@ class AlertSoundsScreen extends StatelessWidget {
                         final id = await pickSound(
                           context,
                           s.prayerSound(p.key),
+                          forPrayer: p.key,
                         );
                         if (id != null) await s.setPrayerSound(p.key, id);
                       },
@@ -241,7 +297,8 @@ class AlertSoundsScreen extends StatelessWidget {
                     onPressed: () async {
                       final id = await pickSound(
                         context,
-                        s.prayerSound('fajr'),
+                        s.prayerSound('dhuhr'),
+                        forPrayer: 'all',
                       );
                       if (id != null) await s.setAllPrayerSounds(id);
                     },
@@ -299,10 +356,33 @@ class AlertSoundsScreen extends StatelessWidget {
                                 soundId: x.id,
                               ),
                             ),
-                            IconButton(
-                              tooltip: context.tr('custom_adhan_delete_title'),
-                              icon: const Icon(Icons.delete_outline),
-                              onPressed: () => deleteCustom(context, x),
+                            PopupMenuButton<String>(
+                              onSelected: (v) async {
+                                if (v == 'fajr') {
+                                  await s.setCustomFajrOnly(x.id, !x.fajrOnly);
+                                } else if (v == 'rename') {
+                                  await _rename(context, x);
+                                } else if (v == 'delete') {
+                                  await deleteCustom(context, x);
+                                }
+                              },
+                              itemBuilder: (ctx) => [
+                                CheckedPopupMenuItem(
+                                  value: 'fajr',
+                                  checked: x.fajrOnly,
+                                  child: Text(ctx.tr('custom_adhan_fajr_only')),
+                                ),
+                                PopupMenuItem(
+                                  value: 'rename',
+                                  child: Text(ctx.tr('custom_adhan_rename')),
+                                ),
+                                PopupMenuItem(
+                                  value: 'delete',
+                                  child: Text(
+                                    ctx.tr('custom_adhan_delete_title'),
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),

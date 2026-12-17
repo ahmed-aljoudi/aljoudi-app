@@ -195,8 +195,16 @@ class MainActivity : AudioServiceActivity() {
         Thread {
             try {
                 val low = AdhanImporter.isLowQuality(applicationContext, src)
+                val tags = AdhanImporter.tags(applicationContext, src)
                 val (uri, name) = AdhanImporter.importFile(applicationContext, src, fade)
-                runOnUiThread { r.success(mapOf("uri" to uri, "name" to name, "low" to low)) }
+                runOnUiThread {
+                    r.success(
+                        mapOf(
+                            "uri" to uri, "name" to name, "low" to low,
+                            "title" to (tags["title"] ?: ""), "artist" to (tags["artist"] ?: "")
+                        )
+                    )
+                }
             } catch (e: Exception) {
                 runOnUiThread { r.error("failed", e.message, null) }
             }

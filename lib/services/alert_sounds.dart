@@ -18,7 +18,17 @@ class AlertSound {
 
   /// صوت اختاره المستخدم من ملف بموبايله (أندرويد): عنوانه بالموبايل
   final String? uri;
-  const AlertSound(this.id, this.nameAr, this.nameEn, this.file, {this.uri});
+
+  /// أذان فجر (بيه «الصلاة خير من النوم»): يطلع بس بقائمة الفجر
+  final bool fajrOnly;
+  const AlertSound(
+    this.id,
+    this.nameAr,
+    this.nameEn,
+    this.file, {
+    this.uri,
+    this.fajrOnly = false,
+  });
 
   bool get isCustom => uri != null;
 
@@ -97,8 +107,55 @@ class AlertSounds {
           'أذان: ${v.nameAr}',
           'Adhan: ${v.nameEn}',
           v.file,
+          fajrOnly: isFajrText(v.id),
         ),
   ];
+
+  /// النص يدل على أذان الفجر؟
+  static bool isFajrText(String s) {
+    final t = s.toLowerCase();
+    return t.contains('فجر') || t.contains('fajr') || t.contains('subuh');
+  }
+
+  /// اسم واضح للصوت من المكتوب داخل الملف:
+  /// "أذان الفجر -بصوت محمد ناجى" ← "محمد ناجى"، وإذا ماكو "بصوت" ناخذ المؤدي
+  /// (إذا مو اسم موقع)، وإلا العنوان، وإلا اسم الملف.
+  /// [fajr]: إذا العنوان أو اسم الملف يدل على أذان الفجر.
+  static ({String name, bool fajr}) nameFromTags({
+    String title = '',
+    String artist = '',
+    required String fileName,
+  }) {
+    String clean(String s) => s
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .replaceAll(RegExp(r'^[\s\-.,،:_]+|[\s\-.,،:_]+$'), '')
+        .trim();
+    bool usable(String s) {
+      if (s.isEmpty) return false;
+      if (s.contains('\uFFFD')) return false; // ترميز مخربط
+      final low = s.toLowerCase();
+      if (low.contains('www') || low.contains('.net') || low.contains('.com')) {
+        return false; // اسم موقع مو مؤذن
+      }
+      // حروف لاتينية غريبة (Ã ¿ Ç...) تعني عربي مقروء بترميز غلط
+      final odd = RegExp(r'[\u00C0-\u00FF]').allMatches(s).length;
+      return odd * 3 < s.length;
+    }
+
+    final t = clean(title);
+    final a = clean(artist);
+    final f = clean(fileName.replaceAll('_', ' '));
+    String? name;
+    final m = RegExp(r'بصوت\s*(.+)$').firstMatch(t);
+    if (m != null && usable(clean(m.group(1)!))) name = clean(m.group(1)!);
+    name ??= usable(a) ? a : null;
+    name ??= usable(t) ? t : null;
+    name ??= f.isEmpty ? 'adhan' : f;
+    if (name.length > 40) name = name.substring(0, 40).trim();
+    final fajr =
+        (usable(t) && isFajrText(t)) || isFajrText(f) || isFajrText(name);
+    return (name: name, fajr: fajr);
+  }
 
   /// أصوات المستخدم نفسه (أذان من ملف بموبايله)، تنملي من الإعدادات
   static List<AlertSound> custom = [];

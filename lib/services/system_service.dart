@@ -123,9 +123,11 @@ class SystemService {
   /// [fade]: يخلي أول ٨ ثواني تبدي هادئة وتعلى تدريجي.
   /// يرجّع (uri, name, low)، أو null إذا لغى، أو يرمي 'old_android' / 'failed'.
   /// [low]: جودة الملف واطية (صوته ممكن يطلع مو واضح).
-  static Future<({String uri, String name, bool low})?> importAdhan({
-    required bool fade,
-  }) async {
+  /// [title] و[artist]: المكتوب داخل الملف (نطلع منه اسم المؤذن).
+  static Future<
+    ({String uri, String name, bool low, String title, String artist})?
+  >
+  importAdhan({required bool fade}) async {
     if (!android) throw 'unsupported';
     final r = await _channel.invokeMethod<Map>('importAdhan', {'fade': fade});
     if (r == null) return null;
@@ -133,6 +135,8 @@ class SystemService {
       uri: r['uri'] as String,
       name: r['name'] as String,
       low: r['low'] == true,
+      title: (r['title'] as String?) ?? '',
+      artist: (r['artist'] as String?) ?? '',
     );
   }
 

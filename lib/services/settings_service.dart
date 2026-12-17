@@ -915,8 +915,15 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ---------- أصوات التنبيه ----------
-  String prayerSound(String prayerKey) =>
-      prayerSounds[prayerKey] ?? MediaConfig.defaultPrayerSound(prayerKey);
+  /// صوت الصلاة. أذان الفجر ما ينطبق على غير الفجر (يرجع للافتراضي).
+  String prayerSound(String prayerKey) {
+    final id = prayerSounds[prayerKey];
+    if (id == null) return MediaConfig.defaultPrayerSound(prayerKey);
+    if (prayerKey != 'fajr' && AlertSounds.byId(id).fajrOnly) {
+      return MediaConfig.defaultPrayerSound(prayerKey);
+    }
+    return id;
+  }
 
   Future<void> setPrayerSound(String prayerKey, String sound) async {
     prayerSounds[prayerKey] = sound;
@@ -925,7 +932,9 @@ class SettingsService extends ChangeNotifier {
   }
 
   Future<void> setAllPrayerSounds(String sound) async {
+    final fajrOnly = AlertSounds.byId(sound).fajrOnly;
     for (final k in kPrayerKeys) {
+      if (fajrOnly && k != 'fajr') continue;
       prayerSounds[k] = sound;
     }
     await _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
@@ -943,20 +952,62 @@ class SettingsService extends ChangeNotifier {
             'Adhan: ${d.title(false)}',
             null,
             uri: c['uri'],
+            fajrOnly: AlertSounds.isFajrText(d.id),
           )
         else
           AlertSound(
             c['id']!,
-            'صوت من موبايلك: ${c['name']}',
-            'From your phone: ${c['name']}',
+            c['fajr'] == '1'
+                ? 'أذان الفجر: ${c['name']}'
+                : 'من موبايلك: ${c['name']}',
+            c['fajr'] == '1'
+                ? 'Fajr adhan: ${c['name']}'
+                : 'From your phone: ${c['name']}',
             null,
             uri: c['uri'],
+            fajrOnly: c['fajr'] == '1',
           ),
     ];
   }
 
-  Future<void> addCustomSound(String id, String name, String uri) async {
-    customSounds.add({'id': id, 'name': name, 'uri': uri});
+  /// يغيّر اسم صوت من موبايل المستخدم
+  Future<void> renameCustomSound(String id, String name) async {
+    final n = name.trim();
+    if (n.isEmpty) return;
+    for (final c in customSounds) {
+      if (c['id'] == id) c['name'] = n.length > 40 ? n.substring(0, 40) : n;
+    }
+    _syncCustomSounds();
+    await _prefs.setString('customSounds', jsonEncode(customSounds));
+    notifyListeners();
+  }
+
+  /// للفجر بس أو لكل الصلوات (المستخدم يغيّرها إذا تخمينا غلط)
+  Future<void> setCustomFajrOnly(String id, bool fajrOnly) async {
+    for (final c in customSounds) {
+      if (c['id'] == id) c['fajr'] = fajrOnly ? '1' : '0';
+    }
+    _syncCustomSounds();
+    await _prefs.setString('customSounds', jsonEncode(customSounds));
+    if (fajrOnly) {
+      prayerSounds.removeWhere((k, v) => k != 'fajr' && v == id);
+      await _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
+    }
+    notifyListeners();
+  }
+
+  Future<void> addCustomSound(
+    String id,
+    String name,
+    String uri, {
+    bool fajrOnly = false,
+  }) async {
+    customSounds.add({
+      'id': id,
+      'name': name,
+      'uri': uri,
+      if (fajrOnly) 'fajr': '1',
+    });
     _syncCustomSounds();
     await _prefs.setString('customSounds', jsonEncode(customSounds));
     notifyListeners();

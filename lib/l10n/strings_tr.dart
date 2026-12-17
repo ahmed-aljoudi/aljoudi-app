@@ -636,6 +636,10 @@ const Map<String, String> kStringsTr = {
   'custom_adhan_working': 'Ses hazırlanıyor...',
   'custom_adhan_added_low':
       'Ses eklendi, ancak dosyanın kalitesi düşük, bu yüzden net duyulmayabilir. Aynı ezanın daha net bir kopyası varsa onu ekleyin.',
+  'custom_adhan_fajr_only': 'Yalnızca sabah namazı',
+  'custom_adhan_rename': 'Yeniden adlandır',
+  'custom_adhan_fajr_saved':
+      'Bu bir sabah ezanı, bu yüzden yalnızca sabah listesinde görünür. Bunu sesin menüsünden değiştirebilirsiniz.',
   'custom_adhan_added': 'Ses eklendi. Listeden istediğiniz namaz için seçin.',
   'custom_adhan_failed': 'Bu dosya eklenemedi. Başka bir ses dosyası deneyin.',
   'custom_adhan_old_android':

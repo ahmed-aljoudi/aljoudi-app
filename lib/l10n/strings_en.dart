@@ -560,6 +560,10 @@ const Map<String, String> kStringsEn = {
   'custom_adhan_working': 'Preparing the sound...',
   'custom_adhan_added_low':
       'Sound added, but this file is low quality, so it may sound unclear. If you have a clearer copy of the same adhan, add that instead.',
+  'custom_adhan_fajr_only': 'Fajr only',
+  'custom_adhan_rename': 'Rename',
+  'custom_adhan_fajr_saved':
+      'This is a Fajr adhan, so it shows only in the Fajr list. You can change this from the sound menu.',
   'custom_adhan_added': 'Sound added. Choose it for any prayer from the list.',
   'custom_adhan_failed': 'Couldn\'t add this file. Try another audio file.',
   'custom_adhan_old_android': 'This needs Android 10 or newer.',
