@@ -17,7 +17,8 @@ import java.nio.ByteOrder
 
 /**
  * أذان من ملف بموبايل المستخدم (أندرويد ١٠ وأحدث):
- * نفك الصوت، نخليه قناة وحدة بحجم أصغر، ونخلي بدايته هادئة تعلى تدريجي إذا اختار،
+ * إذا اختار بداية هادئة: نفك الصوت بتردده الأصلي (بدون تنزيل الجودة)، نخليه قناة وحدة،
+ * ونخلي بدايته هادئة تعلى تدريجي. إذا ما اختارها: نحفظ الملف الأصلي مثل ما هو.
  * وبعدين نحفظه بمجلد المنبّهات (Alarms/Aljoodi) حتى يقدر الإشعار يشغّله.
  * إذا ما نكدر نفك الملف، ننسخه مثل ما هو.
  */
@@ -33,7 +34,10 @@ object AdhanImporter {
         val name = nameOverride ?: displayName(ctx, src)
         val safe = name.replace(Regex("[^\\p{L}\\p{N} _-]"), "").trim().ifEmpty { "adhan" }
         val stamp = System.currentTimeMillis()
-        val pcm = try {
+        // بدون بداية هادئة: نحفظ الملف الأصلي مثل ما هو (أوضح صوت وأصغر حجم).
+        // نفكّه بس إذا يحتاج بداية هادئة، أو إذا أطول من الحد أو ما نعرف طوله.
+        val keepOriginal = !fade && shortEnough(ctx, src)
+        val pcm = if (keepOriginal) null else try {
             decode(ctx, src)
         } catch (e: Exception) {
             null
@@ -110,7 +114,6 @@ object AdhanImporter {
                 val info = MediaCodec.BufferInfo()
                 var inputDone = false
                 var outputDone = false
-                var leftover = -1 // عيّنة تنتظر شريكها لما ننزّل التردد للنص
 
                 while (!outputDone) {
                     if (!inputDone) {
@@ -135,12 +138,8 @@ object AdhanImporter {
                         isFloat = of.containsKey(MediaFormat.KEY_PCM_ENCODING) &&
                             of.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
                     } else if (oi >= 0) {
-                        val half = rate >= 32000
-                        val p: Pcm = pcm ?: Pcm(
-                            ShortArray((if (half) rate / 2 else rate) * 30),
-                            0,
-                            if (half) rate / 2 else rate
-                        ).also { pcm = it }
+                        // نبقي التردد الأصلي (ما ننزّله) حتى الصوت يبقى واضح بدون تشويش
+                        val p: Pcm = pcm ?: Pcm(ShortArray(rate * 30), 0, rate).also { pcm = it }
                         val buf: ByteBuffer = codec.getOutputBuffer(oi)!!
                         buf.position(info.offset)
                         buf.limit(info.offset + info.size)
@@ -152,7 +151,7 @@ object AdhanImporter {
                                 var sum = 0f
                                 for (c in 0 until ch) sum += fb.get()
                                 val v = (sum / ch * 32767f).coerceIn(-32768f, 32767f).toInt()
-                                leftover = push(p, v, half, leftover)
+                                push(p, v)
                             }
                         } else {
                             val sb = buf.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
@@ -160,7 +159,7 @@ object AdhanImporter {
                             for (f in 0 until frames) {
                                 var sum = 0
                                 for (c in 0 until ch) sum += sb.get().toInt()
-                                leftover = push(p, sum / ch, half, leftover)
+                                push(p, sum / ch)
                             }
                         }
                         codec.releaseOutputBuffer(oi, false)
@@ -179,13 +178,30 @@ object AdhanImporter {
         }
     }
 
-    // نضيف عيّنة؛ إذا ننزّل التردد للنص، نجمع كل عيّنتين بوحدة
-    private fun push(p: Pcm, v: Int, half: Boolean, leftover: Int): Int {
-        if (half && leftover == -1) return v and 0xFFFF
-        val value = if (half) (v + leftover.toShort().toInt()) / 2 else v
+    private fun push(p: Pcm, v: Int) {
         if (p.size == p.data.size) p.data = p.data.copyOf(p.data.size * 2)
-        p.data[p.size++] = value.coerceIn(-32768, 32767).toShort()
-        return -1
+        p.data[p.size++] = v.coerceIn(-32768, 32767).toShort()
+    }
+
+    /** طول الصوت معروف وما يتجاوز الحد؟ (إذا ما نعرف، نفكّه ونقصّه احتياط) */
+    private fun shortEnough(ctx: Context, src: Uri): Boolean {
+        val ex = MediaExtractor()
+        return try {
+            ex.setDataSource(ctx, src, null)
+            var us = -1L
+            for (i in 0 until ex.trackCount) {
+                val f = ex.getTrackFormat(i)
+                if ((f.getString(MediaFormat.KEY_MIME) ?: "").startsWith("audio/")) {
+                    if (f.containsKey(MediaFormat.KEY_DURATION)) us = f.getLong(MediaFormat.KEY_DURATION)
+                    break
+                }
+            }
+            us in 1L..(MAX_SECONDS * 1_000_000L)
+        } catch (e: Exception) {
+            false
+        } finally {
+            ex.release()
+        }
     }
 
     private fun applyFade(p: Pcm) {
