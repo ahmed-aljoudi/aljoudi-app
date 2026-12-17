@@ -33,6 +33,7 @@ import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:aljoodi/screens/friday/friday_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
@@ -76,6 +77,7 @@ void main() {
           'khatma': (BuildContext c) => KhatmaScreen(onOpen: (_) async {}),
           'bookmarks': (BuildContext c) =>
               BookmarksScreen(onOpen: (_) async {}),
+          'friday': (BuildContext c) => const FridayScreen(),
           'about': (BuildContext c) => const AboutScreen(),
           'contact': (BuildContext c) => const ContactScreen(),
           'share': (BuildContext c) => const ShareAppScreen(),

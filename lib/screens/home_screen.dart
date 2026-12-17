@@ -29,6 +29,7 @@ import '../utils/arabic.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
 import 'goals/goals_screen.dart';
+import 'friday/friday_screen.dart';
 import 'guide_screen.dart';
 import 'audio/live_screen.dart';
 import 'fasting/fasting_screen.dart';
@@ -87,6 +88,8 @@ class _HomeScreenState extends State<HomeScreen> {
         _push(const GoalsScreen());
       case 'fajr':
         AdhkarMenuScreen.open(context, 'fajr');
+      case 'friday':
+        _push(const FridayScreen());
       case 'car':
         // بأندرويد: صفحة السيارة (الدعاء وتذكير البلوتوث)، وبغيره أدعية السفر
         if (SystemService.android) {

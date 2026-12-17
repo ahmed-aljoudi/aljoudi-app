@@ -140,6 +140,8 @@ class SettingsService extends ChangeNotifier {
   String goalsDay = '';
   List<String> goalsDone = [];
   List<String> goalsFullDays = []; // الأيام اللي كمّل بيها كل أهدافه
+  String fridayKey = ''; // تاريخ الجمعة اللي علاماته محفوظة
+  List<String> fridayDone = []; // سنن الجمعة اللي أشّر عليها
   int autoTurnSecs = 60; // التصفح التلقائي للمصحف: كل كم ثانية يقلب صفحة
   int stopSurah = 0; // علامة التوقف اللي يختارها هو بنفسه (0 = ما اكو)
   int stopAyah = 0;
@@ -461,6 +463,8 @@ class SettingsService extends ChangeNotifier {
     goalsDay = _prefs.getString('goalsDay') ?? '';
     goalsDone = _prefs.getStringList('goalsDone') ?? [];
     goalsFullDays = _prefs.getStringList('goalsFullDays') ?? [];
+    fridayKey = _prefs.getString('fridayKey') ?? '';
+    fridayDone = _prefs.getStringList('fridayDone') ?? [];
     autoTurnSecs = _prefs.getInt('autoTurnSecs') ?? 60;
     stopSurah = _prefs.getInt('stopSurah') ?? 0;
     stopAyah = _prefs.getInt('stopAyah') ?? 0;
@@ -1594,6 +1598,21 @@ class SettingsService extends ChangeNotifier {
     await _prefs.setString('goalsDay', today);
     await _prefs.setStringList('goalsDone', done);
     await _prefs.setStringList('goalsFullDays', days);
+    notifyListeners();
+  }
+
+  // ---------------- سنن الجمعة ----------------
+  /// السنن اللي أشّر عليها بهاي الجمعة (جمعة جديدة = ترجع فاضية)
+  List<String> fridayDoneFor(String key) =>
+      fridayKey == key ? fridayDone : const [];
+
+  Future<void> toggleFriday(String key, String id) async {
+    final done = List.of(fridayDoneFor(key));
+    done.contains(id) ? done.remove(id) : done.add(id);
+    fridayKey = key;
+    fridayDone = done;
+    await _prefs.setString('fridayKey', key);
+    await _prefs.setStringList('fridayDone', done);
     notifyListeners();
   }
 
