@@ -105,6 +105,15 @@ const Map<String, int> kIqamaDefaults = {
   'isha': 15,
 };
 
+/// الصامت التلقائي: كم دقيقة يبقى هزاز بعد الإقامة (الفجر أطول)
+const Map<String, int> kSilentAfterIqamaDefaults = {
+  'fajr': 30,
+  'dhuhr': 10,
+  'asr': 10,
+  'maghrib': 10,
+  'isha': 10,
+};
+
 /// كل إعدادات التطبيق ومحفوظاته بمكان واحد.
 /// تنحفظ على الجهاز نفسه فقط، وما تطلع لأي مكان.
 /// الأهداف اللي تنختار أول مرة (يكدر يغيّرها)
@@ -322,9 +331,8 @@ class SettingsService extends ChangeNotifier {
   bool silentOn = false;
   Set<String> silentPrayers = {'fajr', 'dhuhr', 'asr', 'maghrib', 'isha'};
 
-  /// يبدي بعد كم دقيقة من الأذان، ويبقى كم دقيقة
-  int silentAfter = 5;
-  int silentFor = 20;
+  /// يبدي وية الأذان، ويبقى لحد ما تمر هاي الدقايق بعد الإقامة (لكل صلاة)
+  Map<String, int> silentAfterIqama = Map.of(kSilentAfterIqamaDefaults);
 
   /// 'vibrate' اهتزاز، أو 'silent' صامت تام (يحتاج إذن "عدم الإزعاج")
   String silentMode = 'vibrate';
@@ -574,8 +582,14 @@ class SettingsService extends ChangeNotifier {
     silentPrayers =
         (_prefs.getStringList('silentPrayers') ?? silentPrayers.toList())
             .toSet();
-    silentAfter = _prefs.getInt('silentAfter') ?? 5;
-    silentFor = _prefs.getInt('silentFor') ?? 20;
+    final sa = _prefs.getString('silentAfterIqama');
+    if (sa != null) {
+      final m = Map<String, dynamic>.from(jsonDecode(sa) as Map);
+      for (final k in kSilentAfterIqamaDefaults.keys) {
+        silentAfterIqama[k] =
+            (m[k] as num?)?.toInt() ?? kSilentAfterIqamaDefaults[k]!;
+      }
+    }
     silentMode = _prefs.getString('silentMode') ?? 'vibrate';
     iqamaSound = _prefs.getString('iqamaSound') ?? 'tone_short';
     try {
@@ -1282,15 +1296,16 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setSilentAfter(int v) async {
-    silentAfter = v;
-    await _prefs.setInt('silentAfter', v);
-    notifyListeners();
-  }
+  int silentExtra(String prayerKey) =>
+      silentAfterIqama[prayerKey] ?? kSilentAfterIqamaDefaults[prayerKey] ?? 10;
 
-  Future<void> setSilentFor(int v) async {
-    silentFor = v;
-    await _prefs.setInt('silentFor', v);
+  /// مدة الهزاز كلها من الأذان: وقت الإقامة + الدقايق اللي بعدها
+  int silentTotal(String prayerKey) =>
+      iqamaAfter(prayerKey) + silentExtra(prayerKey);
+
+  Future<void> setSilentAfterIqama(String prayerKey, int minutes) async {
+    silentAfterIqama[prayerKey] = minutes;
+    await _prefs.setString('silentAfterIqama', jsonEncode(silentAfterIqama));
     notifyListeners();
   }
 
@@ -1391,8 +1406,7 @@ class SettingsService extends ChangeNotifier {
     customSounds.map((c) => c['id']).join(','),
     silentOn,
     (silentPrayers.toList()..sort()).join(','),
-    silentAfter,
-    silentFor,
+    silentAfterIqama.toString(),
     silentMode,
     morningAdhkarOn,
     morningAdhkarMinute,

@@ -535,11 +535,12 @@ const Map<String, String> kStringsEn = {
   'ayat_found_n': 'Verses with your words: {n}',
   'silent_title': 'Silent at prayer time',
   'silent_intro':
-      'If you like, your phone switches to vibrate or silent a little after the adhan so it won\'t ring in the mosque, then goes back by itself. The adhan sound itself is not affected.',
+      'If you like, your phone switches to vibrate at the adhan so it won\'t ring in the mosque, stays that way until a little after the iqama, then goes back by itself. The adhan plays on the alarm sound so it isn\'t cut off.',
   'silent_switch': 'Turn on auto silent',
   'silent_which': 'For which prayers?',
-  'silent_after': 'Starts after the adhan by',
-  'silent_for': 'Stays silent for',
+  'silent_after_iqama': 'Stays on vibrate after the iqama',
+  'silent_window':
+      'Iqama {iq} min after the adhan, then {n} min more ({total} min in all)',
   'silent_mode': 'Silent type',
   'silent_vibrate': 'Vibrate',
   'silent_full': 'Fully silent',
@@ -548,7 +549,8 @@ const Map<String, String> kStringsEn = {
   'silent_dnd_open': 'Open Do Not Disturb access',
   'silent_note':
       'If you change the sound yourself while it is silent, we won\'t switch it back. If it was already silent, we leave it alone.',
-  'silent_on_hint': 'On: silent after the adhan, back by itself',
+  'silent_on_hint':
+      'On: vibrate from the adhan until after the iqama, back by itself',
   'silent_off_hint': 'Off: optional, so the phone won\'t ring in the mosque',
   'remind_title': 'Remind someone to pray',
   'remind_intro':

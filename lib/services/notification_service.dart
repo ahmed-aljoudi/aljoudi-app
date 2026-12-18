@@ -199,8 +199,9 @@ class NotificationService {
         final times = PrayerService.forDate(day, s);
         for (final p in PrayerName.values) {
           if (!p.isPrayer || !s.silentPrayers.contains(p.key)) continue;
-          final start = times.times[p]!.add(Duration(minutes: s.silentAfter));
-          final end = start.add(Duration(minutes: s.silentFor));
+          // من الأذان لحد ما تمر دقايق بعد الإقامة (الإقامة من إعداداتها)
+          final start = times.times[p]!;
+          final end = start.add(Duration(minutes: s.silentTotal(p.key)));
           if (end.isAfter(now)) {
             windows
               ..add(start.millisecondsSinceEpoch)
@@ -576,7 +577,15 @@ class NotificationService {
                   ? t('notif_iftar_title')
                   : t('notif_adhan_title', {'prayer': name}),
               body,
-              details(sound, lang: lang, loud: s.loudAlerts),
+              // إذا الصامت يبدي وية الأذان، الأذان يطلع على صوت المنبّه
+              // حتى الهزاز ما يقطعه
+              details(
+                sound,
+                lang: lang,
+                loud:
+                    s.loudAlerts ||
+                    (s.silentOn && s.silentPrayers.contains(p.key)),
+              ),
               payload: iftarNow ? 'fasting' : 'prayers',
               scheduleMode: adhanMode,
             );

@@ -19,8 +19,7 @@ class SilentScreen extends StatefulWidget {
 
 class _SilentScreenState extends State<SilentScreen>
     with WidgetsBindingObserver {
-  static const List<int> _afterChoices = [2, 5, 10, 15];
-  static const List<int> _forChoices = [15, 20, 30, 45, 60];
+  static const List<int> _extraChoices = [5, 10, 15, 20, 30, 45, 60];
   bool _dnd = false;
 
   @override
@@ -108,52 +107,55 @@ class _SilentScreenState extends State<SilentScreen>
                 ),
               ),
             ),
+            // كل صلاة: هزاز من الأذان لحد ما تمر هاي الدقايق بعد الإقامة
             Card(
               child: Column(
                 children: [
-                  ListTile(
-                    leading: Icon(
-                      Icons.schedule_rounded,
-                      color: AppColors.primaryMid,
-                    ),
-                    title: Text(
-                      context.tr('silent_after'),
-                      style: const TextStyle(fontSize: 19),
-                    ),
-                    subtitle: Text(mins(s.silentAfter)),
-                    trailing: const GoChevron(),
-                    onTap: () async {
-                      final i = await pickOption(
-                        context,
-                        context.tr('silent_after'),
-                        [for (final o in _afterChoices) mins(o)],
-                        _afterChoices.indexOf(s.silentAfter),
-                      );
-                      if (i != null) await s.setSilentAfter(_afterChoices[i]);
-                    },
-                  ),
-                  const Divider(height: 1),
                   ListTile(
                     leading: Icon(
                       Icons.timelapse_rounded,
                       color: AppColors.primaryMid,
                     ),
                     title: Text(
-                      context.tr('silent_for'),
-                      style: const TextStyle(fontSize: 19),
+                      context.tr('silent_after_iqama'),
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                    subtitle: Text(mins(s.silentFor)),
-                    trailing: const GoChevron(),
-                    onTap: () async {
-                      final i = await pickOption(
-                        context,
-                        context.tr('silent_for'),
-                        [for (final o in _forChoices) mins(o)],
-                        _forChoices.indexOf(s.silentFor),
-                      );
-                      if (i != null) await s.setSilentFor(_forChoices[i]);
-                    },
                   ),
+                  for (final p in PrayerName.values)
+                    if (p.isPrayer && s.silentPrayers.contains(p.key)) ...[
+                      const Divider(height: 1),
+                      ListTile(
+                        key: Key('silent_extra_${p.key}'),
+                        title: Text(
+                          context.prayer(p),
+                          style: const TextStyle(fontSize: 19),
+                        ),
+                        subtitle: Text(
+                          context.tr('silent_window', {
+                            'n': context.num(s.silentExtra(p.key)),
+                            'iq': context.num(s.iqamaAfter(p.key)),
+                            'total': context.num(s.silentTotal(p.key)),
+                          }),
+                        ),
+                        trailing: const GoChevron(),
+                        onTap: () async {
+                          final cur = s.silentExtra(p.key);
+                          final opts = {..._extraChoices, cur}.toList()..sort();
+                          final i = await pickOption(
+                            context,
+                            '${context.tr('silent_after_iqama')}: ${context.prayer(p)}',
+                            [for (final o in opts) mins(o)],
+                            opts.indexOf(cur),
+                          );
+                          if (i != null) {
+                            await s.setSilentAfterIqama(p.key, opts[i]);
+                          }
+                        },
+                      ),
+                    ],
                 ],
               ),
             ),

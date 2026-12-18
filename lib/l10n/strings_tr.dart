@@ -614,11 +614,12 @@ const Map<String, String> kStringsTr = {
   'ayat_found_n': 'Kelimelerinizi içeren ayetler: {n}',
   'silent_title': 'Namaz vaktinde sessiz',
   'silent_intro':
-      'İsterseniz telefonunuz ezandan biraz sonra titreşime veya sessize geçer, böylece camide çalmaz; sonra kendiliğinden geri döner. Ezan sesinin kendisi etkilenmez.',
+      'İsterseniz telefonunuz ezanla birlikte titreşime geçer, böylece camide çalmaz; kametten biraz sonrasına kadar böyle kalır, sonra kendiliğinden geri döner. Ezan kesilmesin diye alarm sesinden çalar.',
   'silent_switch': 'Otomatik sessizi aç',
   'silent_which': 'Hangi namazlar için?',
-  'silent_after': 'Ezandan ne kadar sonra başlasın',
-  'silent_for': 'Ne kadar sessiz kalsın',
+  'silent_after_iqama': 'Kametten sonra titreşimde kalma süresi',
+  'silent_window':
+      'Kamet ezandan {iq} dk sonra, ardından {n} dk daha (toplam {total} dk)',
   'silent_mode': 'Sessiz türü',
   'silent_vibrate': 'Titreşim',
   'silent_full': 'Tamamen sessiz',
@@ -627,7 +628,8 @@ const Map<String, String> kStringsTr = {
   'silent_dnd_open': 'Rahatsız Etmeyin erişimini aç',
   'silent_note':
       'Sessizdeyken sesi kendiniz değiştirirseniz geri çevirmeyiz. Zaten sessizdeyse ona dokunmayız.',
-  'silent_on_hint': 'Açık: ezandan sonra sessiz, kendiliğinden geri döner',
+  'silent_on_hint':
+      'Açık: ezandan kametten sonrasına kadar titreşim, kendiliğinden geri döner',
   'silent_off_hint': 'Kapalı: isteğe bağlı, telefon camide çalmasın diye',
   'remind_title': 'Birine namazı hatırlat',
   'remind_intro':
