@@ -12,7 +12,46 @@ class SalawatPlan {
 }
 
 /// الفترات المسموحة (بالدقائق)
-const List<int> kSalawatEvery = [15, 30, 60, 120, 180];
+const List<int> kSalawatEvery = [15, 30, 60, 120, 180, 240];
+
+/// فترات تذكير الاستغفار والذكر (نص ساعة لحد ٤ ساعات)
+const List<int> kDhikrEvery = [30, 60, 120, 180, 240];
+
+/// أقرب فترة مسموحة للاستغفار
+int nearestDhikrEvery(int minutes) {
+  var best = kDhikrEvery.first;
+  for (final m in kDhikrEvery) {
+    if ((m - minutes).abs() < (best - minutes).abs()) best = m;
+  }
+  return best;
+}
+
+/// وقت الصحوة (دقيقة من نص الليل): بعد إقامة الفجر بـ [afterFajr] دقيقة.
+/// [fajrMinute] وقت أذان الفجر و[iqamaAfter] دقائق الإقامة بعده.
+int sleepWakeMinute({
+  required int fajrMinute,
+  required int iqamaAfter,
+  required int afterFajr,
+}) => (fajrMinute + iqamaAfter + afterFajr) % 1440;
+
+/// الوقت اللي تشتغل بيه التذكيرات الدورية (من الصحوة لحد النوم).
+/// إذا وقت النوم مطفي ترجع كل اليوم.
+({int from, int to}) awakeWindow({
+  required bool sleepOn,
+  required int sleepFrom,
+  required int wake,
+}) {
+  if (!sleepOn) return (from: 0, to: 1439);
+  // التذكير الأخير قبل النوم بدقيقة، حتى ما يطلع بالضبط وقت النوم
+  return (from: wake % 1440, to: (sleepFrom - 1) % 1440);
+}
+
+/// هل الدقيقة [m] بوقت النوم؟ (من [from] لحد [to]، ويلف على نص الليل)
+bool inSleepWindow(int m, int from, int to) {
+  m %= 1440;
+  if (from == to) return false;
+  return from < to ? (m >= from && m < to) : (m >= from || m < to);
+}
 
 SalawatPlan salawatPlan({
   required int every,

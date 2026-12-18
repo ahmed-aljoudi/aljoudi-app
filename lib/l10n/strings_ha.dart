@@ -83,7 +83,7 @@ const Map<String, String> kStringsHa = {
   'about_version': "Siga {v}",
   'about_privacy': "Manufar Sirri",
   'about_privacy_text':
-      "Aljoodi ba ta tattara wani bayanin kai. Ba ta buƙatar asusu ko shiga, kuma ba ta da talla ko bibiya.\n\n• Rubutun Alƙur'ani, azkar da lokutan sallah suna ajiye a cikin manhajar kuma suna aiki ba tare da intanet ba.\n• Ana amfani da intanet ne kawai idan ka nema: karatuttuka da rediyo, tafsirai da fassarori, hadisai da sharhinsu, littattafan laburare, da Mushafi mai launuka. Suna zuwa ne daga buɗaɗɗun ayyukan Musulunci, kuma ba mu aika musu da komai game da kai.\n• Wuri (GPS) zaɓi ne: ana amfani da shi sau ɗaya don lissafa lokutan sallah da Alƙibla kuma yana zama a wayarka. Za ka iya zaɓar garinka daga jeri maimakon haka.\n• Ana amfani da kamfas ne kawai don nuna hanyar Alƙibla, kuma ba a ajiye komai.\n• Idan ka kunna tunatarwar addu'ar hawa, manhajar tana lura ne kawai idan wayarka ta haɗu da Bluetooth na mota don ta nuna addu'ar. Sunan na'urar yana zama a wayarka kuma ba a taɓa aika shi ko'ina ba.\n• Saitunanka, alamominka, khatmarka da abubuwan da ka sauke ana ajiye su a wayarka kawai.\n• Tunatarwa, yin shiru lokacin sallah da widget na allon gida duk suna aiki a wayarka.\n• Idan ka zaɓi kiran sallah daga fayil a wayarka, ana ajiye kwafinsa ne kawai a jakar ƙararrawa ta wayarka (Alarms/Aljoodi), kuma yana nan har sai ka goge shi a Aljoodi.\n• Idan \"Sanar da ni idan sabuntawa ta fito\" yana kunne, manhajar tana tambayar Google Play ne kawai ko akwai sabuwar siga.\n\nIdan ka goge manhajar, duk bayananta za su goge daga wayarka.",
+      "Aljoodi ba ta tattara wani bayanin kai. Ba ta buƙatar asusu ko shiga, kuma ba ta da talla ko bibiya.\n\n• Rubutun Alƙur'ani, azkar da lokutan sallah suna ajiye a cikin manhajar kuma suna aiki ba tare da intanet ba.\n• Ana amfani da intanet ne kawai idan ka nema: karatuttuka da rediyo, tafsirai da fassarori, hadisai da sharhinsu, littattafan laburare, da Mushafi mai launuka. Suna zuwa ne daga buɗaɗɗun ayyukan Musulunci, kuma ba mu aika musu da komai game da kai.\n• Wuri (GPS) zaɓi ne: ana amfani da shi sau ɗaya don lissafa lokutan sallah da Alƙibla kuma yana zama a wayarka. Za ka iya zaɓar garinka daga jeri maimakon haka.\n• Ana amfani da kamfas ne kawai don nuna hanyar Alƙibla, kuma ba a ajiye komai.\n• Idan ka kunna tunatarwar addu'ar hawa, manhajar tana lura ne kawai idan wayarka ta haɗu da Bluetooth na mota don ta nuna addu'ar. Sunan na'urar yana zama a wayarka kuma ba a taɓa aika shi ko'ina ba.\n• Saitunanka, alamominka, khatmarka da abubuwan da ka sauke ana ajiye su a wayarka kawai.\n• Tunatarwa, yin shiru lokacin sallah da widget na allon gida duk suna aiki a wayarka.\n• Idan ka zaɓi kiran sallah daga fayil a wayarka, ana ajiye kwafinsa ne kawai a jakar ƙararrawa ta wayarka (Alarms/Aljoodi), kuma yana nan har sai ka goge shi a Aljoodi.\n• Duba haddace da murya (zaɓi): ana neman makirufo ne kawai idan ka danna maɓallin karatu. Sabis na gane magana na wayarka (kamar Google) yana mayar da muryarka kalmomi; Aljoodi ba ta naɗa murya, ba ta ajiye ta, kuma ba ta aika ta ko'ina.\n• Idan \"Sanar da ni idan sabuntawa ta fito\" yana kunne, manhajar tana tambayar Google Play ne kawai ko akwai sabuwar siga.\n\nIdan ka goge manhajar, duk bayananta za su goge daga wayarka.",
   'about_privacy_full': "Cikakkiyar Manufar Sirri",
   'about_sources': "Majiyoyi",
   'about_sources_text':
@@ -1443,4 +1443,36 @@ const Map<String, String> kStringsHa = {
   'hifz_review_list': "Sake duba ayoyin nan: {list}",
   'hifz_redo_wrong': "Maimaita waɗanda na yi kuskure",
   'hifz_new': "Wani kashi",
+  "hifz_voice_start": "Karanta da murya (wayar tana saurare)",
+  "hifz_self_start": "Karanta shiru (bayyana da kanka)",
+  "hifz_voice_hint":
+      "Shafin babu komai, kuma kowace kalma da ka karanta daidai za a rubuta ta. Kalmar da ba daidai ba ba za a rubuta ba kuma za a ce ka maimaita. Yana duba kalmomi, ba tajwidi ko wasula ba. Yana bukatar intanet, ko Larabci ba tare da intanet ba daga saitunan Google.",
+  "hifz_listening": "Ina saurare, karanta daga haddace",
+  "hifz_paused": "Taɓa makirufo ka ci gaba",
+  "hifz_repeat": "Bai dace ba. Maimaita daga bayan kalmar karshe da aka rubuta",
+  "hifz_voice_none":
+      "Gane murya ba ya cikin wannan wayar. Kana iya karanta shiru.",
+  "hifz_voice_no_ar":
+      "Wannan wayar ba ta da gane muryar Larabci. Kara shi daga saitunan Google.",
+  "hifz_voice_net":
+      "Gane murya yana bukatar intanet, ko sauke Larabci ba tare da intanet ba daga saitunan Google.",
+  "hifz_voice_perm":
+      "Don ya ji ka, manhajar tana bukatar makirufo. Ba da izini a saitunan waya.",
+  "hifz_mic_start": "Taɓa don in saurare",
+  "hifz_mic_stop": "Taɓa don tsayawa",
+  "sec_sleep_quiet": "Lokacin barci",
+  "sleep_quiet": "Kashe tunatarwa lokacin barci",
+  "sleep_quiet_hint":
+      "Tunatarwar istigfari da salati za ta yi shiru a wannan lokaci. Kiran salla da sanarwar salla suna aiki.",
+  "sleep_from": "Shiru daga",
+  "sleep_until": "Sai ta dawo",
+  "sleep_until_fajr": "Minti {n} bayan ikamar Asuba",
+  "sleep_until_time": "A lokacin da na zaɓa",
+  "sleep_today": "Yau: shiru daga {from}, ta dawo {t}",
+  "salawat_e240": "Kowane awa 4",
+  "dl_adhan_use_all":
+      "An sauke kiran salla. A yi amfani da shi ga dukan salloli? (Kana iya canza shi kowane lokaci.)",
+  "dl_adhan_use_later": "Daga baya",
+  "dl_adhan_use_all_yes": "Eh, dukan salloli",
+  "dl_adhan_set_all": "Wannan kiran salla yanzu na dukan salloli ne.",
 };

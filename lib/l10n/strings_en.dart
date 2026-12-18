@@ -1351,4 +1351,36 @@ const Map<String, String> kStringsEn = {
   'hifz_review_list': "Review these ayahs: {list}",
   'hifz_redo_wrong': "Redo the ones I missed",
   'hifz_new': "Another range",
+  "hifz_voice_start": "Recite aloud (the phone listens)",
+  "hifz_self_start": "Recite silently (reveal it yourself)",
+  "hifz_voice_hint":
+      "The page starts blank, and every word you recite correctly is written. A wrong word is not written and you are asked to repeat it. It checks the words, not tajweed or vowel marks. Needs internet, or Arabic offline speech from Google settings on your phone.",
+  "hifz_listening": "Listening. Recite from memory",
+  "hifz_paused": "Tap the microphone and continue",
+  "hifz_repeat": "That did not match. Repeat from after the last written word",
+  "hifz_voice_none":
+      "Speech recognition is not available on this phone. You can recite silently instead.",
+  "hifz_voice_no_ar":
+      "This phone has no Arabic speech recognition. Add it from Google settings on your phone.",
+  "hifz_voice_net":
+      "Speech recognition needs internet, or download Arabic offline speech from Google settings.",
+  "hifz_voice_perm":
+      "To hear you, the app needs microphone permission. You can allow it in the phone settings for the app.",
+  "hifz_mic_start": "Tap so I can listen",
+  "hifz_mic_stop": "Tap to stop",
+  "sec_sleep_quiet": "Sleep time",
+  "sleep_quiet": "Silence reminders while I sleep",
+  "sleep_quiet_hint":
+      "Istighfar and salawat reminders stay quiet during this time. The adhan and prayer alerts keep working.",
+  "sleep_from": "Quiet from",
+  "sleep_until": "And resume",
+  "sleep_until_fajr": "{n} min after Fajr iqama",
+  "sleep_until_time": "At a time I choose",
+  "sleep_today": "Today: quiet from {from}, resumes at {t}",
+  "salawat_e240": "Every 4 hours",
+  "dl_adhan_use_all":
+      "The adhan is downloaded. Use it for all prayers? (You can change it any time.)",
+  "dl_adhan_use_later": "Later",
+  "dl_adhan_use_all_yes": "Yes, all prayers",
+  "dl_adhan_set_all": "This adhan is now set for all prayers.",
 };

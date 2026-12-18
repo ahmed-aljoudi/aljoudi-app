@@ -83,7 +83,7 @@ const Map<String, String> kStringsEs = {
   'about_version': "Versión {v}",
   'about_privacy': "Política de privacidad",
   'about_privacy_text':
-      "Aljoodi no recoge ningún dato personal. No necesita cuenta ni inicio de sesión, y no tiene anuncios ni rastreo.\n\n• El texto del Corán, los adhkar y los horarios de salat se guardan dentro de la app y funcionan sin conexión.\n• Internet solo se usa cuando tú lo pides: recitaciones y radio, tafsires y traducciones, hadices con explicación, libros de la biblioteca y el mushaf con colores de tajwid. Vienen de servicios islámicos abiertos, y no les enviamos nada sobre ti.\n• La ubicación (GPS) es opcional: se usa una vez para calcular los horarios de salat y la qibla y se queda en tu dispositivo. También puedes elegir tu ciudad de la lista.\n• La brújula solo se usa para mostrar la dirección de la qibla, y no se guarda nada.\n• Si activas el recordatorio de la dua del viaje, la app solo detecta cuando tu teléfono se conecta al Bluetooth del coche para mostrar la dua. El nombre del dispositivo se queda en tu teléfono y nunca se envía a ningún sitio.\n• Tus ajustes, marcadores, jatma y descargas se guardan solo en tu dispositivo.\n• Los recordatorios, el modo silencio en el salat y el widget de la pantalla de inicio funcionan en tu propio dispositivo.\n• Si eliges un adhan desde un archivo de tu teléfono, se guarda una copia solo en la carpeta de alarmas de tu teléfono (Alarms/Aljoodi), y se queda allí hasta que la borres en Aljoodi.\n• Si está activado \"Avísame cuando haya una actualización\", la app solo pregunta a Google Play si existe una versión nueva.\n\nSi borras la app, todos sus datos se eliminan de tu dispositivo.",
+      "Aljoodi no recoge ningún dato personal. No necesita cuenta ni inicio de sesión, y no tiene anuncios ni rastreo.\n\n• El texto del Corán, los adhkar y los horarios de salat se guardan dentro de la app y funcionan sin conexión.\n• Internet solo se usa cuando tú lo pides: recitaciones y radio, tafsires y traducciones, hadices con explicación, libros de la biblioteca y el mushaf con colores de tajwid. Vienen de servicios islámicos abiertos, y no les enviamos nada sobre ti.\n• La ubicación (GPS) es opcional: se usa una vez para calcular los horarios de salat y la qibla y se queda en tu dispositivo. También puedes elegir tu ciudad de la lista.\n• La brújula solo se usa para mostrar la dirección de la qibla, y no se guarda nada.\n• Si activas el recordatorio de la dua del viaje, la app solo detecta cuando tu teléfono se conecta al Bluetooth del coche para mostrar la dua. El nombre del dispositivo se queda en tu teléfono y nunca se envía a ningún sitio.\n• Tus ajustes, marcadores, jatma y descargas se guardan solo en tu dispositivo.\n• Los recordatorios, el modo silencio en el salat y el widget de la pantalla de inicio funcionan en tu propio dispositivo.\n• Si eliges un adhan desde un archivo de tu teléfono, se guarda una copia solo en la carpeta de alarmas de tu teléfono (Alarms/Aljoodi), y se queda allí hasta que la borres en Aljoodi.\n• Repaso de memorización por voz (opcional): el micrófono solo se pide cuando tocas el botón de recitar. El servicio de reconocimiento de voz de tu teléfono (como Google) convierte tu voz en palabras; Aljoodi no graba, no guarda ni envía el audio a ningún sitio.\n• Si está activado \"Avísame cuando haya una actualización\", la app solo pregunta a Google Play si existe una versión nueva.\n\nSi borras la app, todos sus datos se eliminan de tu dispositivo.",
   'about_privacy_full': "Política de privacidad completa",
   'about_sources': "Fuentes",
   'about_sources_text':
@@ -1461,4 +1461,37 @@ const Map<String, String> kStringsEs = {
   'hifz_review_list': "Repasa estas aleyas: {list}",
   'hifz_redo_wrong': "Repetir las fallidas",
   'hifz_new': "Otro tramo",
+  "hifz_voice_start": "Recitar en voz alta (el móvil escucha)",
+  "hifz_self_start": "Recitar en silencio (descúbrelo tú)",
+  "hifz_voice_hint":
+      "La página empieza en blanco y cada palabra que recites bien se escribe. Una palabra equivocada no se escribe y se te pide repetirla. Comprueba las palabras, no el tayuid ni las vocales. Necesita internet o el árabe sin conexión de los ajustes de Google del móvil.",
+  "hifz_listening": "Escuchando, recita de memoria",
+  "hifz_paused": "Toca el micrófono y continúa",
+  "hifz_repeat":
+      "No coincide. Repite desde después de la última palabra escrita",
+  "hifz_voice_none":
+      "El reconocimiento de voz no está disponible en este móvil. Puedes recitar en silencio.",
+  "hifz_voice_no_ar":
+      "Este móvil no tiene reconocimiento de voz en árabe. Añádelo en los ajustes de Google.",
+  "hifz_voice_net":
+      "El reconocimiento de voz necesita internet, o descarga el árabe sin conexión en los ajustes de Google.",
+  "hifz_voice_perm":
+      "Para oírte, la app necesita el micrófono. Permítelo en los ajustes del móvil.",
+  "hifz_mic_start": "Toca para que escuche",
+  "hifz_mic_stop": "Toca para parar",
+  "sec_sleep_quiet": "Hora de dormir",
+  "sleep_quiet": "Silenciar recordatorios al dormir",
+  "sleep_quiet_hint":
+      "Los recordatorios de istigfar y salawat callan en este tiempo. El adhan y los avisos de oración siguen funcionando.",
+  "sleep_from": "En silencio desde",
+  "sleep_until": "Y vuelven",
+  "sleep_until_fajr": "{n} min tras la iqama del Fayr",
+  "sleep_until_time": "A la hora que elija",
+  "sleep_today": "Hoy: en silencio desde {from}, vuelven a las {t}",
+  "salawat_e240": "Cada 4 horas",
+  "dl_adhan_use_all":
+      "El adhan se ha descargado. ¿Usarlo para todas las oraciones? (Puedes cambiarlo cuando quieras.)",
+  "dl_adhan_use_later": "Luego",
+  "dl_adhan_use_all_yes": "Sí, todas las oraciones",
+  "dl_adhan_set_all": "Este adhan es ahora para todas las oraciones.",
 };

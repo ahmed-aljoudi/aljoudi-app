@@ -84,7 +84,7 @@ const Map<String, String> kStringsSo = {
   'about_version': "Nooca {v}",
   'about_privacy': "Siyaasadda Asturnaanta",
   'about_privacy_text':
-      "Aljoodi ma ururiyo wax macluumaad shakhsi ah. Uma baahna akoon ama gelid, mana leh xayeysiis ama dabagal.\n\n• Qoraalka Quraanka, adkaarta iyo waqtiyada salaadda waxay ku kaydsan yihiin app-ka gudihiisa, waxayna shaqeeyaan internet la'aan.\n• Internetka waxaa la isticmaalaa oo keliya marka aad codsato: akhrinta iyo raadiyaha, tafsiirrada iyo turjumaadaha, xadiisyada iyo sharraxaaddooda, buugaagta maktabadda, iyo mushafka midabaysan. Kuwaas waxay ka yimaadaan adeegyo Islaami ah oo furan, waxba kaama dirno iyaga.\n• Goobta (GPS) waa ikhtiyaari: hal mar ayaa loo isticmaalaa si loo xisaabiyo waqtiyada salaadda iyo qiblada, waxayna ku hartaa qalabkaaga. Waxaad kaloo liiska ka dooran kartaa magaaladaada.\n• Kambaaska waxaa loo isticmaalaa oo keliya in la muujiyo jihada qiblada, waxna lama kaydiyo.\n• Haddii aad shido xusuusinta ducada safarka/raacitaanka, app-ku wuxuu ogaadaa oo keliya marka taleefankaagu ku xirmo Bluetooth-ka gaariga si uu u muujiyo ducada. Magaca qalabku wuxuu ku hartaa taleefankaaga, meelna looma diro.\n• Dejintaada, calaamadaha, khatmigaaga iyo waxyaabaha aad soo dejisay waxay ku kaydsan yihiin qalabkaaga oo keliya.\n• Xusuusinnada, aamusnaanta xilliga salaadda iyo widget-ka shaashadda hore dhammaan waxay ka shaqeeyaan qalabkaaga.\n• Haddii aad aadaan ka doorato fayl ku jira taleefankaaga, nuqul ayaa lagu kaydiyaa oo keliya galka alaarmiyada taleefankaaga (Alarms/Aljoodi), wuxuuna halkaas joogayaa ilaa aad ka tirtirto Aljoodi.\n• Haddii \"Ii sheeg marka cusboonaysiin timaado\" uu shidan yahay, app-ku wuxuu kaliya weydiiyaa Google Play haddii nooc cusub jiro.\n\nHaddii aad tirtirto app-ka, dhammaan xogtiisa waa laga saarayaa qalabkaaga.",
+      "Aljoodi ma ururiyo wax macluumaad shakhsi ah. Uma baahna akoon ama gelid, mana leh xayeysiis ama dabagal.\n\n• Qoraalka Quraanka, adkaarta iyo waqtiyada salaadda waxay ku kaydsan yihiin app-ka gudihiisa, waxayna shaqeeyaan internet la'aan.\n• Internetka waxaa la isticmaalaa oo keliya marka aad codsato: akhrinta iyo raadiyaha, tafsiirrada iyo turjumaadaha, xadiisyada iyo sharraxaaddooda, buugaagta maktabadda, iyo mushafka midabaysan. Kuwaas waxay ka yimaadaan adeegyo Islaami ah oo furan, waxba kaama dirno iyaga.\n• Goobta (GPS) waa ikhtiyaari: hal mar ayaa loo isticmaalaa si loo xisaabiyo waqtiyada salaadda iyo qiblada, waxayna ku hartaa qalabkaaga. Waxaad kaloo liiska ka dooran kartaa magaaladaada.\n• Kambaaska waxaa loo isticmaalaa oo keliya in la muujiyo jihada qiblada, waxna lama kaydiyo.\n• Haddii aad shido xusuusinta ducada safarka/raacitaanka, app-ku wuxuu ogaadaa oo keliya marka taleefankaagu ku xirmo Bluetooth-ka gaariga si uu u muujiyo ducada. Magaca qalabku wuxuu ku hartaa taleefankaaga, meelna looma diro.\n• Dejintaada, calaamadaha, khatmigaaga iyo waxyaabaha aad soo dejisay waxay ku kaydsan yihiin qalabkaaga oo keliya.\n• Xusuusinnada, aamusnaanta xilliga salaadda iyo widget-ka shaashadda hore dhammaan waxay ka shaqeeyaan qalabkaaga.\n• Haddii aad aadaan ka doorato fayl ku jira taleefankaaga, nuqul ayaa lagu kaydiyaa oo keliya galka alaarmiyada taleefankaaga (Alarms/Aljoodi), wuxuuna halkaas joogayaa ilaa aad ka tirtirto Aljoodi.\n• Hubinta xifdiga codka (ikhtiyaari): makarafoonka waxaa la codsadaa oo keliya marka aad riixdo badhanka akhrinta. Adeegga aqoonsiga hadalka ee taleefankaaga (sida Google) ayaa codkaaga u beddela erayo; Aljoodi ma duubo, ma kaydiyo, meelna uma diro codka.\n• Haddii \"Ii sheeg marka cusboonaysiin timaado\" uu shidan yahay, app-ku wuxuu kaliya weydiiyaa Google Play haddii nooc cusub jiro.\n\nHaddii aad tirtirto app-ka, dhammaan xogtiisa waa laga saarayaa qalabkaaga.",
   'about_privacy_full': "Siyaasadda Asturnaanta oo dhammaystiran",
   'about_sources': "Ilaha",
   'about_sources_text':
@@ -1473,4 +1473,37 @@ const Map<String, String> kStringsSo = {
   'hifz_review_list': "Dib u eeg aayadahan: {list}",
   'hifz_redo_wrong': "Ku celi kuwii aan ku qaldamay",
   'hifz_new': "Qayb kale",
+  "hifz_voice_start": "Cod ku akhri (taleefanku wuu dhegeysanayaa)",
+  "hifz_self_start": "Aamus ku akhri (adigu fur)",
+  "hifz_voice_hint":
+      "Boggu waa bannaan yahay, eray kasta oo aad si sax ah u akhrido waa la qorayaa. Eray khaldan lama qorayo, waxaana lagu weydiinayaa inaad ku celiso. Wuxuu hubiyaa erayada, ma aha tajwiidka iyo shaqalka. Waxay u baahan tahay internet, ama Carabi offline ah oo laga helo goobaha Google.",
+  "hifz_listening": "Waan dhegeysanayaa, xifdigaaga ka akhri",
+  "hifz_paused": "Taabo makarafoonka oo sii wad",
+  "hifz_repeat":
+      "Ma waafaqsanayn. Ku celi kadib erayga ugu dambeeyay ee la qoray",
+  "hifz_voice_none":
+      "Aqoonsiga codka kuma jiro taleefankan. Waxaad ku akhrin kartaa aamus.",
+  "hifz_voice_no_ar":
+      "Taleefankan ma laha aqoonsiga codka Carabiga. Ku dar goobaha Google.",
+  "hifz_voice_net":
+      "Aqoonsiga codku wuxuu u baahan yahay internet, ama soo deji Carabiga offline-ka goobaha Google.",
+  "hifz_voice_perm":
+      "Si uu kuu maqlo, abka wuxuu u baahan yahay makarafoonka. Ka oggolow goobaha taleefanka.",
+  "hifz_mic_start": "Taabo si aan u dhegeysto",
+  "hifz_mic_stop": "Taabo si aad u joojiso",
+  "sec_sleep_quiet": "Waqtiga hurdada",
+  "sleep_quiet": "Xasuusiyeyaasha aamusi marka aan seexdo",
+  "sleep_quiet_hint":
+      "Xasuusinta istighfaarka iyo salawaadka way aamusaan waqtigan. Aadaanka iyo digniinaha salaadda way shaqeeyaan.",
+  "sleep_from": "Aamus laga bilaabo",
+  "sleep_until": "Oo dib u bilow",
+  "sleep_until_fajr": "{n} daqiiqo kadib iqaamada Subax",
+  "sleep_until_time": "Saacad aan doorto",
+  "sleep_today": "Maanta: aamus laga bilaabo {from}, dib u bilow {t}",
+  "salawat_e240": "4tii saacadoodba",
+  "dl_adhan_use_all":
+      "Aadaanka waa la soo dejiyay. Ma u isticmaalnaa salaadaha oo dhan? (Waad beddeli kartaa wakhti kasta.)",
+  "dl_adhan_use_later": "Mar dambe",
+  "dl_adhan_use_all_yes": "Haa, salaadaha oo dhan",
+  "dl_adhan_set_all": "Aadaankan hadda waa salaadaha oo dhan.",
 };

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/strings.dart';
+import '../../services/prayer_service.dart';
 import '../../services/salawat.dart';
 import '../../services/settings_service.dart';
 import '../../services/system_service.dart';
@@ -247,6 +248,10 @@ class RemindersScreen extends StatelessWidget {
             ),
           ),
 
+          // ---------- وقت النوم (يسكت الاستغفار والصلاة على النبي ﷺ) ----------
+          SectionTitle(context.tr('sec_sleep_quiet'), icon: Icons.bedtime),
+          const _SleepQuietCard(),
+
           // ---------- الاستغفار والذكر ----------
           SectionTitle(context.tr('sec_dhikr'), icon: Icons.favorite),
           Card(
@@ -268,14 +273,12 @@ class RemindersScreen extends StatelessWidget {
                     child: Wrap(
                       spacing: 8,
                       children: [
-                        for (final h in const [1, 2, 3, 4, 6])
+                        for (final m in kDhikrEvery)
                           ChoiceChip(
-                            label: Text(
-                              context.tr('every_hours', {'n': context.num(h)}),
-                            ),
-                            selected: s.dhikrEveryHours == h,
+                            label: Text(context.tr('salawat_e$m')),
+                            selected: s.dhikrEvery == m,
                             onSelected: (_) =>
-                                s.setDhikrReminder(everyHours: h),
+                                s.setDhikrReminder(everyMinutes: m),
                           ),
                       ],
                     ),
@@ -329,37 +332,6 @@ class RemindersScreen extends StatelessWidget {
                             onSelected: (_) => s.setSalawat(every: m),
                           ),
                       ],
-                    ),
-                  ),
-                  ListTile(
-                    leading: Icon(Icons.schedule, color: AppColors.primary),
-                    title: Text(context.tr('salawat_from')),
-                    trailing: TextButton(
-                      onPressed: () async {
-                        final m = await _pickTime(context, s.salawatFrom);
-                        if (m != null) await s.setSalawat(from: m);
-                      },
-                      child: Text(
-                        _time(context, s.salawatFrom),
-                        style: const TextStyle(fontSize: 18),
-                      ),
-                    ),
-                  ),
-                  ListTile(
-                    leading: Icon(
-                      Icons.bedtime_outlined,
-                      color: AppColors.primary,
-                    ),
-                    title: Text(context.tr('salawat_to')),
-                    trailing: TextButton(
-                      onPressed: () async {
-                        final m = await _pickTime(context, s.salawatTo);
-                        if (m != null) await s.setSalawat(to: m);
-                      },
-                      child: Text(
-                        _time(context, s.salawatTo),
-                        style: const TextStyle(fontSize: 18),
-                      ),
                     ),
                   ),
                   SwitchListTile(
@@ -536,6 +508,116 @@ class _CarDuaCardState extends State<CarDuaCard> {
                 value: s.carDevices.contains('${d['address']}'),
                 onChanged: (_) => s.toggleCarDevice('${d['address']}'),
               ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// وقت النوم: الاستغفار والصلاة على النبي ﷺ يسكتون من وقت النوم لحد ما
+/// تمر شوية بعد إقامة الفجر. الأذان وتنبيهات الصلاة يبقون مثل ما هم.
+class _SleepQuietCard extends StatelessWidget {
+  const _SleepQuietCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    String time(int m) =>
+        context.time(DateTime(2000, 1, 1, (m ~/ 60) % 24, m % 60));
+    Future<int?> pick(int m) async {
+      final t = await showTimePicker(
+        context: context,
+        initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+      );
+      return t == null ? null : t.hour * 60 + t.minute;
+    }
+
+    final fajr = PrayerService.forDate(
+      DateTime.now(),
+      s,
+    ).times[PrayerName.fajr]!;
+    final wake = s.sleepUntilFajr
+        ? sleepWakeMinute(
+            fajrMinute: fajr.hour * 60 + fajr.minute,
+            iqamaAfter: s.iqamaAfter('fajr'),
+            afterFajr: s.sleepAfterFajr,
+          )
+        : s.sleepTo;
+    return Card(
+      child: Column(
+        children: [
+          SwitchListTile(
+            key: const Key('sleep_quiet'),
+            secondary: Icon(Icons.bedtime_outlined, color: AppColors.primary),
+            title: Text(context.tr('sleep_quiet')),
+            subtitle: Text(context.tr('sleep_quiet_hint')),
+            value: s.sleepQuietOn,
+            onChanged: (v) => s.setSleepQuiet(on: v),
+          ),
+          if (s.sleepQuietOn) ...[
+            ListTile(
+              leading: Icon(Icons.nights_stay, color: AppColors.primary),
+              title: Text(context.tr('sleep_from')),
+              trailing: TextButton(
+                key: const Key('sleep_from'),
+                onPressed: () async {
+                  final m = await pick(s.sleepFrom);
+                  if (m != null) await s.setSleepQuiet(from: m);
+                },
+                child: Text(
+                  time(s.sleepFrom),
+                  style: const TextStyle(fontSize: 18),
+                ),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.wb_twilight, color: AppColors.primary),
+              title: Text(context.tr('sleep_until')),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  for (final m in const [15, 30, 45, 60])
+                    ChoiceChip(
+                      label: Text(
+                        context.tr('sleep_until_fajr', {'n': context.num(m)}),
+                      ),
+                      selected: s.sleepUntilFajr && s.sleepAfterFajr == m,
+                      onSelected: (_) =>
+                          s.setSleepQuiet(untilFajr: true, afterFajr: m),
+                    ),
+                  ChoiceChip(
+                    key: const Key('sleep_until_time'),
+                    label: Text(
+                      s.sleepUntilFajr
+                          ? context.tr('sleep_until_time')
+                          : time(s.sleepTo),
+                    ),
+                    selected: !s.sleepUntilFajr,
+                    onSelected: (_) async {
+                      final m = await pick(s.sleepTo);
+                      if (m != null) {
+                        await s.setSleepQuiet(untilFajr: false, to: m);
+                      }
+                    },
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Text(
+                context.tr('sleep_today', {
+                  'from': time(s.sleepFrom),
+                  't': time(wake),
+                }),
+                style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+              ),
+            ),
           ],
         ],
       ),

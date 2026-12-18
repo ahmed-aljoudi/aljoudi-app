@@ -84,7 +84,7 @@ const Map<String, String> kStringsSw = {
   'about_version': "Toleo {v}",
   'about_privacy': "Sera ya Faragha",
   'about_privacy_text':
-      "Aljoodi haikusanyi taarifa zozote binafsi. Haihitaji akaunti wala kuingia, na haina matangazo wala ufuatiliaji.\n\n• Maandishi ya Qur'ani, adhkari na nyakati za swala yamehifadhiwa ndani ya programu na yanafanya kazi bila intaneti.\n• Intaneti inatumika tu unapoiomba: visomo na redio, tafsir na tafsiri, hadithi pamoja na maelezo yake, vitabu vya maktaba, na msahafu wenye rangi za tajwidi. Hivi vinatoka kwenye huduma huria za Kiislamu, na hatuwatumii chochote kukuhusu.\n• Mahali (GPS) ni hiari: hutumika mara moja kukokotoa nyakati za swala na qibla na hubaki kwenye kifaa chako. Unaweza kuchagua mji wako kwenye orodha badala yake.\n• Dira hutumika tu kuonyesha mwelekeo wa qibla, na hakuna kinachohifadhiwa.\n• Ukiwasha kikumbusho cha dua ya kupanda chombo, programu hutambua tu simu yako inapounganishwa na Bluetooth ya gari ili ikuonyeshe dua. Jina la kifaa hubaki kwenye simu yako na halitumwi popote.\n• Mipangilio yako, alamisho, khitma na vipakuliwa vinahifadhiwa kwenye kifaa chako tu.\n• Vikumbusho, kimya wakati wa swala na wijeti ya skrini kuu vyote hufanya kazi kwenye kifaa chako mwenyewe.\n• Ukichagua adhana kutoka faili kwenye simu yako, nakala huhifadhiwa tu kwenye folda ya kengele ya simu yako (Alarms/Aljoodi), na hubaki hapo hadi uifute ndani ya Aljoodi.\n• Ikiwa \"Niambie toleo jipya likitoka\" limewashwa, programu huuliza Google Play tu kama kuna toleo jipya.\n\nUkifuta programu, data yake yote huondolewa kwenye kifaa chako.",
+      "Aljoodi haikusanyi taarifa zozote binafsi. Haihitaji akaunti wala kuingia, na haina matangazo wala ufuatiliaji.\n\n• Maandishi ya Qur'ani, adhkari na nyakati za swala yamehifadhiwa ndani ya programu na yanafanya kazi bila intaneti.\n• Intaneti inatumika tu unapoiomba: visomo na redio, tafsir na tafsiri, hadithi pamoja na maelezo yake, vitabu vya maktaba, na msahafu wenye rangi za tajwidi. Hivi vinatoka kwenye huduma huria za Kiislamu, na hatuwatumii chochote kukuhusu.\n• Mahali (GPS) ni hiari: hutumika mara moja kukokotoa nyakati za swala na qibla na hubaki kwenye kifaa chako. Unaweza kuchagua mji wako kwenye orodha badala yake.\n• Dira hutumika tu kuonyesha mwelekeo wa qibla, na hakuna kinachohifadhiwa.\n• Ukiwasha kikumbusho cha dua ya kupanda chombo, programu hutambua tu simu yako inapounganishwa na Bluetooth ya gari ili ikuonyeshe dua. Jina la kifaa hubaki kwenye simu yako na halitumwi popote.\n• Mipangilio yako, alamisho, khitma na vipakuliwa vinahifadhiwa kwenye kifaa chako tu.\n• Vikumbusho, kimya wakati wa swala na wijeti ya skrini kuu vyote hufanya kazi kwenye kifaa chako mwenyewe.\n• Ukichagua adhana kutoka faili kwenye simu yako, nakala huhifadhiwa tu kwenye folda ya kengele ya simu yako (Alarms/Aljoodi), na hubaki hapo hadi uifute ndani ya Aljoodi.\n• Kusikiliza hifdhi kwa sauti (hiari): kipaza sauti huombwa tu unapobonyeza kitufe cha kusoma. Huduma ya simu yako ya kutambua sauti (kama Google) hubadilisha sauti yako kuwa maneno; Aljoodi hairekodi, haihifadhi wala haitumi sauti popote.\n• Ikiwa \"Niambie toleo jipya likitoka\" limewashwa, programu huuliza Google Play tu kama kuna toleo jipya.\n\nUkifuta programu, data yake yote huondolewa kwenye kifaa chako.",
   'about_privacy_full': "Sera Kamili ya Faragha",
   'about_sources': "Vyanzo",
   'about_sources_text':
@@ -1450,4 +1450,37 @@ const Map<String, String> kStringsSw = {
   'hifz_review_list': "Rudia aya hizi: {list}",
   'hifz_redo_wrong': "Rudia nilizokosea",
   'hifz_new': "Sehemu nyingine",
+  "hifz_voice_start": "Soma kwa sauti (simu inasikiliza)",
+  "hifz_self_start": "Soma kimya (fichua mwenyewe)",
+  "hifz_voice_hint":
+      "Ukurasa unaanza mtupu, na kila neno unalosoma sawasawa linaandikwa. Neno lisilo sahihi haliandikwi na unaombwa kurudia. Inakagua maneno, si tajwidi wala harakati. Inahitaji intaneti, au Kiarabu nje ya mtandao kutoka mipangilio ya Google.",
+  "hifz_listening": "Ninasikiliza, soma kwa kuhifadhi",
+  "hifz_paused": "Gusa maikrofoni kisha endelea",
+  "hifz_repeat":
+      "Haikulingana. Rudia kuanzia baada ya neno la mwisho lililoandikwa",
+  "hifz_voice_none":
+      "Utambuzi wa sauti haupatikani kwenye simu hii. Unaweza kusoma kimya.",
+  "hifz_voice_no_ar":
+      "Simu hii haina utambuzi wa sauti wa Kiarabu. Ongeza kutoka mipangilio ya Google.",
+  "hifz_voice_net":
+      "Utambuzi wa sauti unahitaji intaneti, au pakua Kiarabu nje ya mtandao kwenye mipangilio ya Google.",
+  "hifz_voice_perm":
+      "Ili kukusikia, programu inahitaji maikrofoni. Ruhusu kwenye mipangilio ya simu.",
+  "hifz_mic_start": "Gusa ili nisikilize",
+  "hifz_mic_stop": "Gusa kusimamisha",
+  "sec_sleep_quiet": "Wakati wa kulala",
+  "sleep_quiet": "Nyamazisha vikumbusho wakati wa kulala",
+  "sleep_quiet_hint":
+      "Vikumbusho vya istighfar na salawat vinanyamaza wakati huu. Adhana na arifa za swala zinaendelea.",
+  "sleep_from": "Kimya kuanzia",
+  "sleep_until": "Na kuanza tena",
+  "sleep_until_fajr": "Dakika {n} baada ya iqama ya Alfajiri",
+  "sleep_until_time": "Saa ninayochagua",
+  "sleep_today": "Leo: kimya kuanzia {from}, kuanza tena {t}",
+  "salawat_e240": "Kila saa 4",
+  "dl_adhan_use_all":
+      "Adhana imepakuliwa. Itumike kwa swala zote? (Unaweza kubadilisha wakati wowote.)",
+  "dl_adhan_use_later": "Baadaye",
+  "dl_adhan_use_all_yes": "Ndiyo, swala zote",
+  "dl_adhan_set_all": "Adhana hii sasa ni ya swala zote.",
 };

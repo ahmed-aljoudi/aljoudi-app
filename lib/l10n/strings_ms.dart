@@ -83,7 +83,7 @@ const Map<String, String> kStringsMs = {
   'about_version': "Versi {v}",
   'about_privacy': "Dasar Privasi",
   'about_privacy_text':
-      "Aljoodi tidak mengumpul sebarang maklumat peribadi. Ia tidak memerlukan akaun atau log masuk, dan tiada iklan atau penjejakan.\n\n• Teks Al-Quran, zikir dan waktu solat disimpan dalam aplikasi dan berfungsi tanpa internet.\n• Internet hanya digunakan apabila anda memintanya: bacaan dan radio, tafsir dan terjemahan, hadis beserta huraian, buku perpustakaan, dan mushaf berwarna tajwid. Semua ini datang daripada perkhidmatan Islam terbuka, dan kami tidak menghantar apa-apa tentang anda kepada mereka.\n• Lokasi (GPS) adalah pilihan: ia digunakan sekali untuk mengira waktu solat dan arah kiblat, dan kekal dalam peranti anda. Anda boleh memilih bandar daripada senarai sebagai ganti.\n• Kompas hanya digunakan untuk menunjukkan arah kiblat, dan tiada apa-apa disimpan.\n• Jika anda menghidupkan peringatan doa menaiki kenderaan, aplikasi hanya mengesan apabila telefon anda bersambung ke Bluetooth kereta supaya doa dapat dipaparkan. Nama peranti kekal dalam telefon anda dan tidak dihantar ke mana-mana.\n• Tetapan, penanda, khatam dan muat turun anda disimpan dalam peranti anda sahaja.\n• Peringatan, senyap ketika solat dan widget skrin utama semuanya berjalan dalam peranti anda sendiri.\n• Jika anda memilih azan daripada fail dalam telefon, satu salinan disimpan hanya dalam folder penggera telefon anda (Alarms/Aljoodi), dan kekal di situ sehingga anda memadamnya dalam Aljoodi.\n• Jika \"Beritahu saya apabila ada kemas kini\" dihidupkan, aplikasi hanya bertanya kepada Google Play sama ada versi baharu tersedia.\n\nJika anda memadam aplikasi, semua datanya akan dibuang daripada peranti anda.",
+      "Aljoodi tidak mengumpul sebarang maklumat peribadi. Ia tidak memerlukan akaun atau log masuk, dan tiada iklan atau penjejakan.\n\n• Teks Al-Quran, zikir dan waktu solat disimpan dalam aplikasi dan berfungsi tanpa internet.\n• Internet hanya digunakan apabila anda memintanya: bacaan dan radio, tafsir dan terjemahan, hadis beserta huraian, buku perpustakaan, dan mushaf berwarna tajwid. Semua ini datang daripada perkhidmatan Islam terbuka, dan kami tidak menghantar apa-apa tentang anda kepada mereka.\n• Lokasi (GPS) adalah pilihan: ia digunakan sekali untuk mengira waktu solat dan arah kiblat, dan kekal dalam peranti anda. Anda boleh memilih bandar daripada senarai sebagai ganti.\n• Kompas hanya digunakan untuk menunjukkan arah kiblat, dan tiada apa-apa disimpan.\n• Jika anda menghidupkan peringatan doa menaiki kenderaan, aplikasi hanya mengesan apabila telefon anda bersambung ke Bluetooth kereta supaya doa dapat dipaparkan. Nama peranti kekal dalam telefon anda dan tidak dihantar ke mana-mana.\n• Tetapan, penanda, khatam dan muat turun anda disimpan dalam peranti anda sahaja.\n• Peringatan, senyap ketika solat dan widget skrin utama semuanya berjalan dalam peranti anda sendiri.\n• Jika anda memilih azan daripada fail dalam telefon, satu salinan disimpan hanya dalam folder penggera telefon anda (Alarms/Aljoodi), dan kekal di situ sehingga anda memadamnya dalam Aljoodi.\n• Semakan hafalan dengan suara (pilihan): mikrofon hanya diminta apabila anda menekan butang semakan. Perkhidmatan pengecaman suara telefon anda (seperti Google) menukar suara anda kepada perkataan; Aljoodi tidak merakam, menyimpan atau menghantar audio ke mana-mana.\n• Jika \"Beritahu saya apabila ada kemas kini\" dihidupkan, aplikasi hanya bertanya kepada Google Play sama ada versi baharu tersedia.\n\nJika anda memadam aplikasi, semua datanya akan dibuang daripada peranti anda.",
   'about_privacy_full': "Dasar Privasi Penuh",
   'about_sources': "Sumber",
   'about_sources_text':
@@ -1462,4 +1462,37 @@ const Map<String, String> kStringsMs = {
   'hifz_review_list': "Ulang kaji ayat ini: {list}",
   'hifz_redo_wrong': "Ulang yang silap",
   'hifz_new': "Bahagian lain",
+  "hifz_voice_start": "Tasmik dengan suara (telefon mendengar)",
+  "hifz_self_start": "Tasmik tanpa suara (buka sendiri)",
+  "hifz_voice_hint":
+      "Halaman bermula kosong, dan setiap perkataan yang anda baca dengan betul akan ditulis. Perkataan yang salah tidak ditulis dan anda diminta mengulang. Ia menyemak perkataan, bukan tajwid atau baris. Perlu internet, atau bahasa Arab luar talian daripada tetapan Google telefon.",
+  "hifz_listening": "Sedang mendengar, bacalah dari hafalan",
+  "hifz_paused": "Ketik mikrofon dan teruskan",
+  "hifz_repeat":
+      "Tidak sepadan. Ulang dari selepas perkataan terakhir yang ditulis",
+  "hifz_voice_none":
+      "Pengecaman suara tiada pada telefon ini. Anda boleh tasmik tanpa suara.",
+  "hifz_voice_no_ar":
+      "Telefon ini tiada pengecaman suara bahasa Arab. Tambah daripada tetapan Google.",
+  "hifz_voice_net":
+      "Pengecaman suara perlukan internet, atau muat turun bahasa Arab luar talian daripada tetapan Google.",
+  "hifz_voice_perm":
+      "Untuk mendengar, aplikasi perlukan kebenaran mikrofon. Benarkan dalam tetapan telefon.",
+  "hifz_mic_start": "Ketik supaya saya mendengar",
+  "hifz_mic_stop": "Ketik untuk berhenti",
+  "sec_sleep_quiet": "Waktu tidur",
+  "sleep_quiet": "Senyapkan peringatan semasa tidur",
+  "sleep_quiet_hint":
+      "Peringatan istighfar dan selawat senyap pada waktu ini. Azan dan makluman solat terus berfungsi.",
+  "sleep_from": "Senyap mulai jam",
+  "sleep_until": "Dan bermula semula",
+  "sleep_until_fajr": "{n} minit selepas iqamah Subuh",
+  "sleep_until_time": "Pada jam pilihan saya",
+  "sleep_today": "Hari ini: senyap dari {from}, bermula semula {t}",
+  "salawat_e240": "Setiap 4 jam",
+  "dl_adhan_use_all":
+      "Azan sudah dimuat turun. Guna untuk semua solat? (Boleh tukar bila-bila masa.)",
+  "dl_adhan_use_later": "Nanti",
+  "dl_adhan_use_all_yes": "Ya, semua solat",
+  "dl_adhan_set_all": "Azan ini kini untuk semua solat.",
 };

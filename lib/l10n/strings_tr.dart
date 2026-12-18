@@ -84,7 +84,7 @@ const Map<String, String> kStringsTr = {
   'about_version': 'Sürüm {v}',
   'about_privacy': 'Gizlilik Politikası',
   'about_privacy_text':
-      'Aljoodi hiçbir kişisel bilgi toplamaz. Hesap veya giriş gerektirmez; reklam ve takip içermez.\n\n• Kur\'an metni, zikirler ve namaz vakitleri uygulamanın içindedir ve internetsiz çalışır.\n• İnternet yalnızca siz istediğinizde kullanılır: tilavetler ve radyo, tefsirler ve mealler, hadisler ve şerhleri ve renkli tecvidli mushaf. Bunlar açık İslami hizmetlerden gelir ve onlara sizinle ilgili hiçbir bilgi göndermeyiz.\n• Konum (GPS) isteğe bağlıdır: namaz vakitlerini ve kıbleyi hesaplamak için bir kez kullanılır ve cihazınızda kalır. Bunun yerine listeden şehrinizi seçebilirsiniz.\n• Pusula yalnızca kıble yönünü göstermek için kullanılır ve hiçbir şey kaydedilmez.\n• Binek duası hatırlatıcısını açarsanız, uygulama yalnızca telefonunuz arabanın Bluetooth\'una bağlandığında duayı göstermek için bunu fark eder. Cihaz adı telefonunuzda kalır ve hiçbir yere gönderilmez.\n• Ayarlarınız, işaretleriniz, hatminiz ve indirdikleriniz yalnızca cihazınızda saklanır.\n• Hatırlatmalar, namaz vaktinde sessiz mod ve ana ekran widget\'ı tamamen kendi cihazınızda çalışır.\n• Telefonunuzdaki bir dosyadan ezan seçerseniz, bir kopyası yalnızca telefonunuzun alarm klasörüne (Alarms/Aljoodi) kaydedilir ve siz Aljoodi\'den silene kadar orada kalır.\n• "Güncelleme çıkınca haber ver" açıksa uygulama yalnızca Google Play\'e yeni sürüm olup olmadığını sorar.\n\nUygulamayı silerseniz tüm verileri cihazınızdan kaldırılır.',
+      'Aljoodi hiçbir kişisel bilgi toplamaz. Hesap veya giriş gerektirmez; reklam ve takip içermez.\n\n• Kur\'an metni, zikirler ve namaz vakitleri uygulamanın içindedir ve internetsiz çalışır.\n• İnternet yalnızca siz istediğinizde kullanılır: tilavetler ve radyo, tefsirler ve mealler, hadisler ve şerhleri ve renkli tecvidli mushaf. Bunlar açık İslami hizmetlerden gelir ve onlara sizinle ilgili hiçbir bilgi göndermeyiz.\n• Konum (GPS) isteğe bağlıdır: namaz vakitlerini ve kıbleyi hesaplamak için bir kez kullanılır ve cihazınızda kalır. Bunun yerine listeden şehrinizi seçebilirsiniz.\n• Pusula yalnızca kıble yönünü göstermek için kullanılır ve hiçbir şey kaydedilmez.\n• Binek duası hatırlatıcısını açarsanız, uygulama yalnızca telefonunuz arabanın Bluetooth\'una bağlandığında duayı göstermek için bunu fark eder. Cihaz adı telefonunuzda kalır ve hiçbir yere gönderilmez.\n• Ayarlarınız, işaretleriniz, hatminiz ve indirdikleriniz yalnızca cihazınızda saklanır.\n• Hatırlatmalar, namaz vaktinde sessiz mod ve ana ekran widget\'ı tamamen kendi cihazınızda çalışır.\n• Telefonunuzdaki bir dosyadan ezan seçerseniz, bir kopyası yalnızca telefonunuzun alarm klasörüne (Alarms/Aljoodi) kaydedilir ve siz Aljoodi\'den silene kadar orada kalır.\n• Sesli ezber kontrolü (isteğe bağlı): mikrofon yalnızca ezber düğmesine dokunduğunuzda istenir. Telefonunuzun konuşma tanıma hizmeti (ör. Google) sesinizi kelimelere çevirir; Aljoodi sesi kaydetmez, saklamaz ve hiçbir yere göndermez.\n• "Güncelleme çıkınca haber ver" açıksa uygulama yalnızca Google Play\'e yeni sürüm olup olmadığını sorar.\n\nUygulamayı silerseniz tüm verileri cihazınızdan kaldırılır.',
   'about_privacy_full': 'Gizlilik Politikasının Tamamı',
   'about_sources': 'Kaynaklar',
   'about_sources_text':
@@ -1417,4 +1417,35 @@ const Map<String, String> kStringsTr = {
   'hifz_review_list': "Bu ayetleri tekrar et: {list}",
   'hifz_redo_wrong': "Hatalıları tekrar et",
   'hifz_new': "Başka bölüm",
+  "hifz_voice_start": "Sesli oku (telefon dinler)",
+  "hifz_self_start": "Sessiz oku (kendin aç)",
+  "hifz_voice_hint":
+      "Sayfa boş başlar; doğru okuduğun her kelime yazılır. Yanlış kelime yazılmaz ve tekrar etmen istenir. Tecvid ve harekeleri değil, kelimeleri kontrol eder. İnternet ya da telefonun Google ayarlarından çevrimdışı Arapça gerekir.",
+  "hifz_listening": "Dinliyorum, ezberinden oku",
+  "hifz_paused": "Mikrofona dokun ve devam et",
+  "hifz_repeat": "Uyuşmadı. Son yazılan kelimeden sonrasını tekrar oku",
+  "hifz_voice_none": "Bu telefonda ses tanıma yok. Sessiz okuyabilirsin.",
+  "hifz_voice_no_ar":
+      "Bu telefonda Arapça ses tanıma yok. Google ayarlarından ekleyebilirsin.",
+  "hifz_voice_net":
+      "Ses tanıma internet ister ya da Google ayarlarından çevrimdışı Arapçayı indir.",
+  "hifz_voice_perm":
+      "Seni duyabilmesi için mikrofon izni gerekir. Telefon ayarlarından uygulamaya izin verebilirsin.",
+  "hifz_mic_start": "Dinlemem için dokun",
+  "hifz_mic_stop": "Durdurmak için dokun",
+  "sec_sleep_quiet": "Uyku vakti",
+  "sleep_quiet": "Uyurken hatırlatmaları sustur",
+  "sleep_quiet_hint":
+      "İstiğfar ve salavat hatırlatmaları bu sürede susar. Ezan ve namaz uyarıları çalışmaya devam eder.",
+  "sleep_from": "Şu saatten itibaren sessiz",
+  "sleep_until": "Ve tekrar başlasın",
+  "sleep_until_fajr": "Sabah kametinden {n} dk sonra",
+  "sleep_until_time": "Seçtiğim saatte",
+  "sleep_today": "Bugün: {from} itibarıyla sessiz, {t} saatinde başlar",
+  "salawat_e240": "Her 4 saatte",
+  "dl_adhan_use_all":
+      "Ezan indirildi. Tüm namazlar için kullanılsın mı? (İstediğin zaman değiştirebilirsin.)",
+  "dl_adhan_use_later": "Sonra",
+  "dl_adhan_use_all_yes": "Evet, tüm namazlar",
+  "dl_adhan_set_all": "Bu ezan artık tüm namazlar için ayarlandı.",
 };

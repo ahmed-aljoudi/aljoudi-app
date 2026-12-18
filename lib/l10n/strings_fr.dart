@@ -84,7 +84,7 @@ const Map<String, String> kStringsFr = {
   'about_version': "Version {v}",
   'about_privacy': "Politique de confidentialité",
   'about_privacy_text':
-      "Aljoodi ne collecte aucune information personnelle. Aucun compte ni connexion n’est nécessaire, et il n’y a ni publicité ni pistage.\n\n• Le texte du Coran, les adhkar et les horaires de prière sont enregistrés dans l’application et fonctionnent hors ligne.\n• Internet n’est utilisé que lorsque vous le demandez : récitations et radio, tafsirs et traductions, hadiths avec leurs explications, livres de la bibliothèque et le mushaf aux couleurs du tajwid. Ces contenus viennent de services islamiques ouverts, et nous ne leur envoyons rien sur vous.\n• La localisation (GPS) est facultative : elle sert une seule fois à calculer les horaires de prière et la qibla, et reste sur votre appareil. Vous pouvez aussi choisir votre ville dans la liste.\n• La boussole sert uniquement à afficher la direction de la qibla, et rien n’est enregistré.\n• Si vous activez le rappel de la doua du voyage, l’application remarque seulement quand votre téléphone se connecte au Bluetooth de la voiture pour afficher la doua. Le nom de l’appareil reste sur votre téléphone et n’est jamais envoyé.\n• Vos paramètres, signets, khatma et téléchargements sont enregistrés uniquement sur votre appareil.\n• Les rappels, le mode silencieux pendant la prière et le widget d’écran d’accueil fonctionnent tous sur votre propre appareil.\n• Si vous choisissez un adhan depuis un fichier de votre téléphone, une copie est enregistrée uniquement dans le dossier des alarmes de votre téléphone (Alarms/Aljoodi), et y reste jusqu’à ce que vous la supprimiez dans Aljoodi.\n• Si « Me prévenir d’une mise à jour » est activé, l’application demande seulement à Google Play si une nouvelle version existe.\n\nSi vous supprimez l’application, toutes ses données sont effacées de votre appareil.",
+      "Aljoodi ne collecte aucune information personnelle. Aucun compte ni connexion n’est nécessaire, et il n’y a ni publicité ni pistage.\n\n• Le texte du Coran, les adhkar et les horaires de prière sont enregistrés dans l’application et fonctionnent hors ligne.\n• Internet n’est utilisé que lorsque vous le demandez : récitations et radio, tafsirs et traductions, hadiths avec leurs explications, livres de la bibliothèque et le mushaf aux couleurs du tajwid. Ces contenus viennent de services islamiques ouverts, et nous ne leur envoyons rien sur vous.\n• La localisation (GPS) est facultative : elle sert une seule fois à calculer les horaires de prière et la qibla, et reste sur votre appareil. Vous pouvez aussi choisir votre ville dans la liste.\n• La boussole sert uniquement à afficher la direction de la qibla, et rien n’est enregistré.\n• Si vous activez le rappel de la doua du voyage, l’application remarque seulement quand votre téléphone se connecte au Bluetooth de la voiture pour afficher la doua. Le nom de l’appareil reste sur votre téléphone et n’est jamais envoyé.\n• Vos paramètres, signets, khatma et téléchargements sont enregistrés uniquement sur votre appareil.\n• Les rappels, le mode silencieux pendant la prière et le widget d’écran d’accueil fonctionnent tous sur votre propre appareil.\n• Si vous choisissez un adhan depuis un fichier de votre téléphone, une copie est enregistrée uniquement dans le dossier des alarmes de votre téléphone (Alarms/Aljoodi), et y reste jusqu’à ce que vous la supprimiez dans Aljoodi.\n• Récitation à voix haute (facultatif) : le micro n’est demandé que lorsque vous appuyez sur le bouton de récitation. Le service de reconnaissance vocale de votre téléphone (comme Google) transforme votre voix en mots ; Aljoodi n’enregistre, ne garde et n’envoie aucun son.\n• Si « Me prévenir d’une mise à jour » est activé, l’application demande seulement à Google Play si une nouvelle version existe.\n\nSi vous supprimez l’application, toutes ses données sont effacées de votre appareil.",
   'about_privacy_full': "Politique de confidentialité complète",
   'about_sources': "Sources",
   'about_sources_text':
@@ -1473,4 +1473,37 @@ const Map<String, String> kStringsFr = {
   'hifz_review_list': "Revoyez ces versets : {list}",
   'hifz_redo_wrong': "Refaire les erreurs",
   'hifz_new': "Autre passage",
+  "hifz_voice_start": "Réciter à voix haute (le téléphone écoute)",
+  "hifz_self_start": "Réciter en silence (révéler vous-même)",
+  "hifz_voice_hint":
+      "La page commence vide, et chaque mot récité correctement s'écrit. Un mot faux ne s'écrit pas et on vous demande de le répéter. Les mots sont vérifiés, pas le tajwid ni les voyelles. Il faut internet, ou l'arabe hors ligne dans les réglages Google du téléphone.",
+  "hifz_listening": "J'écoute, récitez de mémoire",
+  "hifz_paused": "Touchez le micro et continuez",
+  "hifz_repeat": "Ça ne correspond pas. Reprenez après le dernier mot écrit",
+  "hifz_voice_none":
+      "La reconnaissance vocale n'est pas disponible sur ce téléphone. Vous pouvez réciter en silence.",
+  "hifz_voice_no_ar":
+      "Ce téléphone n'a pas la reconnaissance vocale en arabe. Ajoutez-la dans les réglages Google.",
+  "hifz_voice_net":
+      "La reconnaissance vocale nécessite internet, ou téléchargez l'arabe hors ligne dans les réglages Google.",
+  "hifz_voice_perm":
+      "Pour vous entendre, l'application a besoin du micro. Autorisez-le dans les réglages du téléphone.",
+  "hifz_mic_start": "Touchez pour que j'écoute",
+  "hifz_mic_stop": "Touchez pour arrêter",
+  "sec_sleep_quiet": "Heure du sommeil",
+  "sleep_quiet": "Rappels en silence pendant le sommeil",
+  "sleep_quiet_hint":
+      "Les rappels d'istighfar et de salawat se taisent pendant ce temps. L'adhan et les alertes de prière continuent.",
+  "sleep_from": "Silence à partir de",
+  "sleep_until": "Et reprise",
+  "sleep_until_fajr": "{n} min après l'iqama du Fajr",
+  "sleep_until_time": "À l'heure que je choisis",
+  "sleep_today": "Aujourd'hui : silence dès {from}, reprise à {t}",
+  "salawat_e240": "Toutes les 4 heures",
+  "dl_adhan_use_all":
+      "L'adhan est téléchargé. L'utiliser pour toutes les prières ? (Modifiable à tout moment.)",
+  "dl_adhan_use_later": "Plus tard",
+  "dl_adhan_use_all_yes": "Oui, toutes les prières",
+  "dl_adhan_set_all":
+      "Cet adhan est maintenant utilisé pour toutes les prières.",
 };

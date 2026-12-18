@@ -86,7 +86,7 @@ const Map<String, String> kStringsDe = {
   'about_version': "Version {v}",
   'about_privacy': "Datenschutz",
   'about_privacy_text':
-      "Aljoodi sammelt keine persönlichen Daten. Die App braucht kein Konto und keine Anmeldung und hat keine Werbung und kein Tracking.\n\n• Der Korantext, die Adhkar und die Gebetszeiten sind in der App gespeichert und funktionieren offline.\n• Das Internet wird nur genutzt, wenn du es möchtest: Rezitationen und Radio, Tafsire und Übersetzungen, Hadithe mit Erläuterungen, Bücher der Bibliothek und der farbcodierte Mushaf. Diese kommen von offenen islamischen Diensten, und wir senden ihnen nichts über dich.\n• Der Standort (GPS) ist freiwillig: Er wird einmal genutzt, um Gebetszeiten und Qibla zu berechnen, und bleibt auf deinem Gerät. Du kannst stattdessen deine Stadt aus der Liste wählen.\n• Der Kompass wird nur genutzt, um die Qibla-Richtung anzuzeigen, und nichts wird gespeichert.\n• Wenn du die Erinnerung an das Reise-Dua einschaltest, merkt die App nur, wenn sich dein Handy mit dem Bluetooth des Autos verbindet, um das Dua anzuzeigen. Der Gerätename bleibt auf deinem Handy und wird nirgendwohin gesendet.\n• Deine Einstellungen, Lesezeichen, Khatma und Downloads werden nur auf deinem Gerät gespeichert.\n• Erinnerungen, Stumm beim Gebet und das Startbildschirm-Widget laufen alle auf deinem eigenen Gerät.\n• Wenn du einen Adhan aus einer Datei auf deinem Handy wählst, wird nur eine Kopie im Wecker-Ordner deines Handys gespeichert (Alarms/Aljoodi) und bleibt dort, bis du sie in Aljoodi löschst.\n• Wenn „Benachrichtigen, wenn ein Update da ist“ an ist, fragt die App nur bei Google Play nach, ob es eine neue Version gibt.\n\nWenn du die App löschst, werden alle ihre Daten von deinem Gerät entfernt.",
+      "Aljoodi sammelt keine persönlichen Daten. Die App braucht kein Konto und keine Anmeldung und hat keine Werbung und kein Tracking.\n\n• Der Korantext, die Adhkar und die Gebetszeiten sind in der App gespeichert und funktionieren offline.\n• Das Internet wird nur genutzt, wenn du es möchtest: Rezitationen und Radio, Tafsire und Übersetzungen, Hadithe mit Erläuterungen, Bücher der Bibliothek und der farbcodierte Mushaf. Diese kommen von offenen islamischen Diensten, und wir senden ihnen nichts über dich.\n• Der Standort (GPS) ist freiwillig: Er wird einmal genutzt, um Gebetszeiten und Qibla zu berechnen, und bleibt auf deinem Gerät. Du kannst stattdessen deine Stadt aus der Liste wählen.\n• Der Kompass wird nur genutzt, um die Qibla-Richtung anzuzeigen, und nichts wird gespeichert.\n• Wenn du die Erinnerung an das Reise-Dua einschaltest, merkt die App nur, wenn sich dein Handy mit dem Bluetooth des Autos verbindet, um das Dua anzuzeigen. Der Gerätename bleibt auf deinem Handy und wird nirgendwohin gesendet.\n• Deine Einstellungen, Lesezeichen, Khatma und Downloads werden nur auf deinem Gerät gespeichert.\n• Erinnerungen, Stumm beim Gebet und das Startbildschirm-Widget laufen alle auf deinem eigenen Gerät.\n• Wenn du einen Adhan aus einer Datei auf deinem Handy wählst, wird nur eine Kopie im Wecker-Ordner deines Handys gespeichert (Alarms/Aljoodi) und bleibt dort, bis du sie in Aljoodi löschst.\n• Rezitationsprüfung per Stimme (freiwillig): Das Mikrofon wird nur angefragt, wenn du auf die Rezitieren-Taste tippst. Der Spracherkennungsdienst deines Handys (z. B. Google) wandelt deine Stimme in Wörter um; Aljoodi nimmt den Ton nicht auf, speichert ihn nicht und sendet ihn nirgendwohin.\n• Wenn „Benachrichtigen, wenn ein Update da ist“ an ist, fragt die App nur bei Google Play nach, ob es eine neue Version gibt.\n\nWenn du die App löschst, werden alle ihre Daten von deinem Gerät entfernt.",
   'about_privacy_full': "Vollständige Datenschutzerklärung",
   'about_sources': "Quellen",
   'about_sources_text':
@@ -1473,4 +1473,37 @@ const Map<String, String> kStringsDe = {
   'hifz_review_list': "Wiederhole diese Verse: {list}",
   'hifz_redo_wrong': "Fehler wiederholen",
   'hifz_new': "Anderer Abschnitt",
+  "hifz_voice_start": "Laut rezitieren (das Handy hört zu)",
+  "hifz_self_start": "Still rezitieren (selbst aufdecken)",
+  "hifz_voice_hint":
+      "Die Seite ist leer, und jedes richtig rezitierte Wort wird geschrieben. Ein falsches Wort wird nicht geschrieben, und du wirst gebeten, es zu wiederholen. Geprüft werden die Wörter, nicht Tadschwid oder Vokalzeichen. Braucht Internet oder Arabisch offline aus den Google-Einstellungen des Handys.",
+  "hifz_listening": "Ich höre zu, rezitiere aus dem Gedächtnis",
+  "hifz_paused": "Tippe aufs Mikrofon und mach weiter",
+  "hifz_repeat":
+      "Das passte nicht. Wiederhole ab dem zuletzt geschriebenen Wort",
+  "hifz_voice_none":
+      "Spracherkennung ist auf diesem Handy nicht verfügbar. Du kannst still rezitieren.",
+  "hifz_voice_no_ar":
+      "Dieses Handy hat keine arabische Spracherkennung. Füge sie in den Google-Einstellungen hinzu.",
+  "hifz_voice_net":
+      "Spracherkennung braucht Internet, oder lade Arabisch offline in den Google-Einstellungen.",
+  "hifz_voice_perm":
+      "Um dich zu hören, braucht die App das Mikrofon. Erlaube es in den Handy-Einstellungen.",
+  "hifz_mic_start": "Tippen, damit ich zuhöre",
+  "hifz_mic_stop": "Tippen zum Anhalten",
+  "sec_sleep_quiet": "Schlafenszeit",
+  "sleep_quiet": "Erinnerungen im Schlaf stumm",
+  "sleep_quiet_hint":
+      "Istighfar- und Salawat-Erinnerungen schweigen in dieser Zeit. Adhan und Gebetshinweise laufen weiter.",
+  "sleep_from": "Stumm ab",
+  "sleep_until": "Und wieder an",
+  "sleep_until_fajr": "{n} Min. nach der Iqama des Fadschr",
+  "sleep_until_time": "Zu einer Uhrzeit meiner Wahl",
+  "sleep_today": "Heute: stumm ab {from}, wieder an um {t}",
+  "salawat_e240": "Alle 4 Stunden",
+  "dl_adhan_use_all":
+      "Der Adhan ist heruntergeladen. Für alle Gebete verwenden? (Jederzeit änderbar.)",
+  "dl_adhan_use_later": "Später",
+  "dl_adhan_use_all_yes": "Ja, alle Gebete",
+  "dl_adhan_set_all": "Dieser Adhan gilt jetzt für alle Gebete.",
 };
