@@ -73,11 +73,31 @@ class MainActivity : AudioServiceActivity() {
                             SilentScheduler.save(this, list, call.argument<String>("mode") ?: "vibrate")
                             result.success(true)
                         }
+                        "lockDials" -> {
+                            @Suppress("UNCHECKED_CAST")
+                            val specs = (call.argument<List<Map<String, Any?>>>("specs") ?: emptyList())
+                            val names = call.argument<List<String>>("names") ?: emptyList()
+                            val theme = call.argument<String>("theme")
+                            Thread {
+                                val paths = try {
+                                    if (specs.isEmpty()) {
+                                        LockDial.clear(applicationContext)
+                                        emptyList()
+                                    } else {
+                                        LockDial.render(applicationContext, specs, names, theme)
+                                    }
+                                } catch (e: Exception) {
+                                    emptyList<String>()
+                                }
+                                runOnUiThread { result.success(paths) }
+                            }.start()
+                        }
                         "updateWidget" -> {
                             PrayerWidget.save(this, call.argument<String>("data") ?: "")
                             result.success(true)
                         }
                         "pinWidget" -> result.success(PrayerWidget.requestPin(this))
+                        "pinClock" -> result.success(PrayerClockWidget.requestPin(this))
                         "scheduleRefresh" -> {
                             BackgroundRefresh.scheduleNext(this)
                             result.success(true)

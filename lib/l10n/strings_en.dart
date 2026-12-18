@@ -1304,4 +1304,26 @@ const Map<String, String> kStringsEn = {
   'dhikr_rec_title': 'Human recordings',
   'dhikr_rec_hint':
       '{n} supplications have a real recording that plays instead. The rest use the phone voice.',
+  'widget_screen_title': "Widget & lock screen",
+  'widget_what':
+      "A widget is a small box you place on your phone's home screen. It shows prayer times and the time left to the next prayer without opening the app.",
+  'widget_add_times': "Add prayer times widget",
+  'widget_add_clock': "Add clock widget",
+  'widget_colors': "Widget colours",
+  'widget_colors_hint':
+      "The same colour is used for the times widget, the clock and the lock screen picture.",
+  'wtheme_warm': "Warm orange",
+  'wtheme_night': "Navy",
+  'wtheme_green': "Green",
+  'wtheme_blue': "Blue",
+  'wtheme_rose': "Rose",
+  'wtheme_sand': "Light sand",
+  'wtheme_dark': "Black",
+  'lock_section': "Lock screen",
+  'lock_clock': "Prayer clock on the lock screen",
+  'lock_clock_hint':
+      "A clock picture beside the notification with the next prayer marked; it grows when you pull the notification down.",
+  'widget_lock_note':
+      "Most phones do not let apps change the lock screen clock itself, so the clock appears with the next-prayer notification on the lock screen.",
+  'lock_moved_hint': "Moved next to the widget in Settings, tap here",
 };

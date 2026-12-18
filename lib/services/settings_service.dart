@@ -288,6 +288,12 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setWidgetTheme(String key) async {
+    widgetTheme = key;
+    await _prefs.setString('widgetTheme', key);
+    notifyListeners();
+  }
+
   Future<void> setDhikrTts({
     String? voice,
     double? pitch,
@@ -412,6 +418,10 @@ class SettingsService extends ChangeNotifier {
   bool kahfOn = false; // تذكير سورة الكهف صباح الجمعة
   bool lockTimesOn = false; // أوقات الصلاة بقفل الشاشة (إشعار هادئ)
   bool lockCountdown = true; // عدّاد الوقت الباقي للصلاة الجاية
+  bool lockClock = true; // صورة ساعة الصلاة بإشعار قفل الشاشة
+
+  /// ألوان الويدجت وساعة الصلاة (المفاتيح بملف widget_themes.dart)
+  String widgetTheme = 'warm';
   bool duaForUsOn =
       true; // تذكير أسبوعي بالدعاء لصاحب التطبيق (الجمعة بعد العصر)
   int kahfMinute = 9 * 60;
@@ -678,6 +688,8 @@ class SettingsService extends ChangeNotifier {
     duaForUsOn = _prefs.getBool('duaForUsOn') ?? true;
     lockTimesOn = _prefs.getBool('lockTimesOn') ?? false;
     lockCountdown = _prefs.getBool('lockCountdown') ?? true;
+    lockClock = _prefs.getBool('lockClock') ?? true;
+    widgetTheme = _prefs.getString('widgetTheme') ?? 'warm';
     kahfMinute = _prefs.getInt('kahfMinute') ?? 9 * 60;
     khatmaRemindOn = _prefs.getBool('khatmaRemindOn') ?? false;
     khatmaRemindMinute = _prefs.getInt('khatmaRemindMinute') ?? 20 * 60;
@@ -864,6 +876,7 @@ class SettingsService extends ChangeNotifier {
     bool? duaForUs,
     bool? lockTimes,
     bool? lockCount,
+    bool? lockClockOn,
     bool? khatmaRemind,
     int? khatmaRemindAt,
   }) async {
@@ -871,6 +884,7 @@ class SettingsService extends ChangeNotifier {
     if (duaForUs != null) duaForUsOn = duaForUs;
     if (lockTimes != null) lockTimesOn = lockTimes;
     if (lockCount != null) lockCountdown = lockCount;
+    if (lockClockOn != null) lockClock = lockClockOn;
     if (kahfAt != null) kahfMinute = kahfAt;
     if (khatmaRemind != null) khatmaRemindOn = khatmaRemind;
     if (khatmaRemindAt != null) khatmaRemindMinute = khatmaRemindAt;
@@ -878,6 +892,7 @@ class SettingsService extends ChangeNotifier {
     await _prefs.setBool('duaForUsOn', duaForUsOn);
     await _prefs.setBool('lockTimesOn', lockTimesOn);
     await _prefs.setBool('lockCountdown', lockCountdown);
+    await _prefs.setBool('lockClock', lockClock);
     await _prefs.setInt('kahfMinute', kahfMinute);
     await _prefs.setBool('khatmaRemindOn', khatmaRemindOn);
     await _prefs.setInt('khatmaRemindMinute', khatmaRemindMinute);
@@ -1474,6 +1489,8 @@ class SettingsService extends ChangeNotifier {
     duaForUsOn,
     lockTimesOn,
     lockCountdown,
+    lockClock,
+    widgetTheme,
     khatmaRemindOn,
     khatmaRemindMinute,
     khatmaStart,

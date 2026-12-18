@@ -23,6 +23,7 @@ import 'package:aljoodi/screens/settings/silent_screen.dart';
 import 'package:aljoodi/screens/share_reminder_screen.dart';
 import 'package:aljoodi/screens/settings/location_screen.dart';
 import 'package:aljoodi/screens/settings/reminders_screen.dart';
+import 'package:aljoodi/screens/settings/widget_screen.dart';
 import 'package:aljoodi/screens/share_app_screen.dart';
 import 'package:aljoodi/screens/tasbeeh_screen.dart';
 import 'package:aljoodi/screens/home_screen.dart';
@@ -101,6 +102,7 @@ void main() {
           'contact': (BuildContext c) => const ContactScreen(),
           'share': (BuildContext c) => const ShareAppScreen(),
           'reminders': (BuildContext c) => const RemindersScreen(),
+          'widget_screen': (BuildContext c) => const WidgetScreen(),
           'sounds': (BuildContext c) => const AlertSoundsScreen(),
           'location': (BuildContext c) => const LocationScreen(),
           'iqama': (BuildContext c) => const IqamaScreen(),

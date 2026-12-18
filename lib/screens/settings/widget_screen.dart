@@ -1,0 +1,227 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../data/widget_themes.dart';
+import '../../l10n/strings.dart';
+import '../../services/settings_service.dart';
+import '../../services/system_service.dart';
+import '../../services/widget_service.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/common.dart';
+
+/// الويدجت وقفل الشاشة بمكان واحد: شنو الويدجت، إضافته، ألوانه،
+/// وأوقات الصلاة والساعة بقفل الشاشة. كلشي اختياري.
+class WidgetScreen extends StatelessWidget {
+  const WidgetScreen({super.key});
+
+  static String titleKey() =>
+      SystemService.android ? 'widget_screen_title' : 'lock_times';
+
+  Future<void> _pin(BuildContext context, {required bool clock}) async {
+    final s = AppScope.read(context);
+    final manual = context.tr('widget_manual');
+    await WidgetService.update(s);
+    final ok = clock
+        ? await WidgetService.pinClock()
+        : await WidgetService.pin();
+    if (!ok && context.mounted) showSnack(context, manual);
+  }
+
+  Future<void> _theme(BuildContext context, String key) async {
+    final s = AppScope.read(context);
+    await s.setWidgetTheme(key);
+    await WidgetService.update(s);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final android = SystemService.android;
+    return Scaffold(
+      appBar: AppBar(title: Text(context.tr(titleKey()))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+        children: [
+          if (android) ...[
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Text(
+                  context.tr('widget_what'),
+                  key: const ValueKey('widget_what'),
+                  style: const TextStyle(fontSize: 16, height: 1.5),
+                ),
+              ),
+            ),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    key: const ValueKey('widget_add_times'),
+                    leading: const Icon(Icons.view_week_rounded),
+                    title: Text(context.tr('widget_add_times')),
+                    trailing: const Icon(Icons.add_circle_outline),
+                    onTap: () => _pin(context, clock: false),
+                  ),
+                  ListTile(
+                    key: const ValueKey('widget_add_clock'),
+                    leading: const Icon(Icons.access_time_rounded),
+                    title: Text(context.tr('widget_add_clock')),
+                    trailing: const Icon(Icons.add_circle_outline),
+                    onTap: () => _pin(context, clock: true),
+                  ),
+                ],
+              ),
+            ),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('widget_colors'),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      context.tr('widget_colors_hint'),
+                      style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        for (final t in kWidgetThemes)
+                          _ThemeTile(
+                            option: t,
+                            selected: s.widgetTheme == t.key,
+                            onTap: () => _theme(context, t.key),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 14, 8, 4),
+            child: Text(
+              context.tr('lock_section'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  key: const ValueKey('lock_times_switch'),
+                  secondary: const Icon(Icons.screen_lock_portrait_outlined),
+                  title: Text(context.tr('lock_times')),
+                  subtitle: Text(context.tr('lock_times_hint')),
+                  value: s.lockTimesOn,
+                  onChanged: (v) => s.setExtras(lockTimes: v),
+                ),
+                if (s.lockTimesOn) ...[
+                  SwitchListTile(
+                    secondary: const Icon(Icons.timer_outlined),
+                    title: Text(context.tr('lock_countdown')),
+                    subtitle: Text(context.tr('lock_countdown_hint')),
+                    value: s.lockCountdown,
+                    onChanged: (v) => s.setExtras(lockCount: v),
+                  ),
+                  if (android)
+                    SwitchListTile(
+                      key: const ValueKey('lock_clock_switch'),
+                      secondary: const Icon(Icons.watch_later_outlined),
+                      title: Text(context.tr('lock_clock')),
+                      subtitle: Text(context.tr('lock_clock_hint')),
+                      value: s.lockClock,
+                      onChanged: (v) => s.setExtras(lockClockOn: v),
+                    ),
+                ],
+              ],
+            ),
+          ),
+          if (android)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
+              child: Text(
+                context.tr('widget_lock_note'),
+                style: TextStyle(fontSize: 13.5, color: AppColors.textSoft),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// مربع صغير يبين شكل الويدجت باللون، واسم اللون تحته
+class _ThemeTile extends StatelessWidget {
+  const _ThemeTile({
+    required this.option,
+    required this.selected,
+    required this.onTap,
+  });
+  final WidgetThemeOption option;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = context.tr('wtheme_${option.key}');
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: name,
+      child: InkWell(
+        key: ValueKey('wtheme_${option.key}'),
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: SizedBox(
+          width: 92,
+          child: Column(
+            children: [
+              Container(
+                height: 52,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  gradient: LinearGradient(
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
+                    colors: [option.from, option.to],
+                  ),
+                  border: Border.all(
+                    color: selected ? AppColors.primary : Colors.transparent,
+                    width: 3,
+                  ),
+                ),
+                child: Text(
+                  '٤:٥٢',
+                  style: TextStyle(
+                    color: option.text,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

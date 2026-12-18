@@ -1370,4 +1370,26 @@ const Map<String, String> kStringsTr = {
   'dhikr_rec_title': 'İnsan sesi kayıtları',
   'dhikr_rec_hint':
       '{n} duanın gerçek kaydı var ve onun yerine çalınır. Diğerleri telefon sesiyle okunur.',
+  'widget_screen_title': "Widget ve kilit ekranı",
+  'widget_what':
+      "Widget, telefonun ana ekranına koyduğun küçük bir kutudur. Uygulamayı açmadan namaz vakitlerini ve sonraki namaza kalan süreyi gösterir.",
+  'widget_add_times': "Namaz vakitleri widget'ı ekle",
+  'widget_add_clock': "Saat widget'ı ekle",
+  'widget_colors': "Widget renkleri",
+  'widget_colors_hint':
+      "Vakit widget'ı, saat ve kilit ekranı resmi için aynı renk kullanılır.",
+  'wtheme_warm': "Sıcak turuncu",
+  'wtheme_night': "Lacivert",
+  'wtheme_green': "Yeşil",
+  'wtheme_blue': "Mavi",
+  'wtheme_rose': "Pembe",
+  'wtheme_sand': "Açık kum",
+  'wtheme_dark': "Siyah",
+  'lock_section': "Kilit ekranı",
+  'lock_clock': "Kilit ekranında namaz saati",
+  'lock_clock_hint':
+      "Bildirimin yanında sonraki namazın işaretli olduğu bir saat resmi; bildirimi aşağı çekince büyür.",
+  'widget_lock_note':
+      "Çoğu telefon uygulamaların kilit ekranı saatini değiştirmesine izin vermez, bu yüzden saat kilit ekranında sonraki namaz bildirimiyle görünür.",
+  'lock_moved_hint': "Ayarlar'da widget'ın yanına taşındı, buraya dokun",
 };

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -14,6 +15,7 @@ import 'salawat.dart';
 import '../data/fasting_data.dart';
 import 'settings_service.dart';
 import 'system_service.dart';
+import 'widget_service.dart';
 
 /// التنبيهات كلها محلية على الجهاز:
 ///  - قبل الأذان بعدد دقائق، ووقت الأذان (بالصوت اللي يختاره المستخدم لكل صلاة)
@@ -412,7 +414,8 @@ class NotificationService {
         );
       }
 
-      if (s.lockTimesOn) await _showLockNow(s);
+      final dials = await _lockDials(s, now, days);
+      if (s.lockTimesOn) await _showLockNow(s, dial: dials['now']);
 
       for (var d = 0; d < days; d++) {
         final day = DateTime(now.year, now.month, now.day + d);
@@ -539,6 +542,9 @@ class NotificationService {
                 from,
                 nextTimes.times[next]!,
                 countdown: s.lockCountdown,
+                dial: dials[_dialId(day, i)],
+                title: title,
+                body: body,
               ),
               payload: 'prayers',
             );
@@ -782,32 +788,113 @@ class NotificationService {
     DateTime from,
     DateTime next, {
     required bool countdown,
-  }) => NotificationDetails(
-    android: AndroidNotificationDetails(
-      'aljoodi_lock_times',
-      Strings.get(lang, 'lock_times'),
-      channelDescription: Strings.get(lang, 'lock_times_hint'),
-      importance: Importance.defaultImportance,
-      priority: Priority.low,
-      playSound: false,
-      enableVibration: false,
-      onlyAlertOnce: true,
-      silent: true,
-      ongoing: true,
-      autoCancel: false,
-      visibility: NotificationVisibility.public,
-      category: AndroidNotificationCategory.status,
-      showWhen: countdown,
-      when: countdown ? next.millisecondsSinceEpoch : null,
-      usesChronometer: countdown,
-      chronometerCountDown: countdown,
-      timeoutAfter: next.difference(from).inMilliseconds + 30000,
-      styleInformation: const BigTextStyleInformation(''),
-    ),
-  );
+    String? dial,
+    String title = '',
+    String body = '',
+  }) {
+    // صورة الساعة: صغيرة جنب الإشعار، وتكبر لما ينسحب الإشعار لتحت
+    final pic = dial != null && dial.isNotEmpty && File(dial).existsSync()
+        ? FilePathAndroidBitmap(dial)
+        : null;
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        'aljoodi_lock_times',
+        Strings.get(lang, 'lock_times'),
+        channelDescription: Strings.get(lang, 'lock_times_hint'),
+        importance: Importance.defaultImportance,
+        priority: Priority.low,
+        playSound: false,
+        enableVibration: false,
+        onlyAlertOnce: true,
+        silent: true,
+        ongoing: true,
+        autoCancel: false,
+        visibility: NotificationVisibility.public,
+        category: AndroidNotificationCategory.status,
+        showWhen: countdown,
+        when: countdown ? next.millisecondsSinceEpoch : null,
+        usesChronometer: countdown,
+        chronometerCountDown: countdown,
+        timeoutAfter: next.difference(from).inMilliseconds + 30000,
+        largeIcon: pic,
+        styleInformation: pic == null
+            ? const BigTextStyleInformation('')
+            : BigPictureStyleInformation(
+                pic,
+                contentTitle: title,
+                summaryText: body,
+                hideExpandedLargeIcon: true,
+              ),
+      ),
+    );
+  }
+
+  static String _dialId(DateTime day, int i) =>
+      'd${day.year}${day.month.toString().padLeft(2, '0')}'
+      '${day.day.toString().padLeft(2, '0')}_$i';
+
+  /// يجهّز صور ساعة قفل الشاشة لكل فترة بين صلاتين (أندرويد بس).
+  /// إذا الساعة مطفية، يمسح الصور القديمة. يرجع id ← مسار الصورة.
+  static Future<Map<String, String>> _lockDials(
+    SettingsService s,
+    DateTime now,
+    int days,
+  ) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return const {};
+    final five = [
+      for (final p in PrayerName.values)
+        if (p.isPrayer) p,
+    ];
+    final lang = s.language;
+    final names = [for (final p in five) Strings.get(lang, 'prayer_${p.key}')];
+    if (!s.lockTimesOn || !s.lockClock) {
+      await WidgetService.lockDials(const [], names, s.widgetTheme);
+      return const {};
+    }
+    List<int> ms(DayTimes d) => [
+      for (final p in five) d.times[p]!.millisecondsSinceEpoch,
+    ];
+    final specs = <Map<String, Object>>[];
+    // الفترة اللي إحنا بيها هسه
+    for (var d = 0; d < 2 && specs.isEmpty; d++) {
+      final day = PrayerService.forDate(
+        DateTime(now.year, now.month, now.day + d),
+        s,
+      );
+      for (var i = 0; i < five.length; i++) {
+        if (day.times[five[i]]!.isAfter(now)) {
+          specs.add({'id': 'now', 't': ms(day), 'next': i});
+          break;
+        }
+      }
+    }
+    for (var d = 0; d < days; d++) {
+      final day = DateTime(now.year, now.month, now.day + d);
+      final times = PrayerService.forDate(day, s);
+      final tomorrow = PrayerService.forDate(
+        DateTime(day.year, day.month, day.day + 1),
+        s,
+      );
+      for (var i = 0; i < five.length; i++) {
+        if (!times.times[five[i]]!.isAfter(now)) continue;
+        final last = i == five.length - 1;
+        specs.add({
+          'id': _dialId(day, i),
+          't': ms(last ? tomorrow : times),
+          'next': last ? 0 : i + 1,
+        });
+      }
+    }
+    final paths = await WidgetService.lockDials(specs, names, s.widgetTheme);
+    if (paths == null || paths.length != specs.length) return const {};
+    return {
+      for (var i = 0; i < specs.length; i++)
+        if (paths[i].isNotEmpty) specs[i]['id']! as String: paths[i],
+    };
+  }
 
   /// يطلّع إشعار قفل الشاشة هسه (للفترة لحد الصلاة الجاية)
-  static Future<void> _showLockNow(SettingsService s) async {
+  static Future<void> _showLockNow(SettingsService s, {String? dial}) async {
     final lang = s.language;
     String t(String k, [Map<String, Object?>? a]) => Strings.get(lang, k, a);
     final now = PrayerService.now();
@@ -830,6 +917,9 @@ class NotificationService {
               now,
               tm,
               countdown: s.lockCountdown,
+              dial: dial,
+              title: title,
+              body: body,
             ),
             payload: 'prayers',
           );

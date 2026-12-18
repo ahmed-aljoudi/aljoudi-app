@@ -8,6 +8,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'alert_sounds_screen.dart';
 import 'dhikr_voice_sheet.dart';
+import 'widget_screen.dart';
 
 /// التذكيرات: الأذكار، الاستغفار، الفجر، قيام الليل، الضحى، الوتر، السنن، حديث اليوم
 class RemindersScreen extends StatelessWidget {
@@ -420,24 +421,15 @@ class RemindersScreen extends StatelessWidget {
             ),
           ),
           Card(
-            child: Column(
-              children: [
-                SwitchListTile(
-                  secondary: const Icon(Icons.screen_lock_portrait_outlined),
-                  title: Text(context.tr('lock_times')),
-                  subtitle: Text(context.tr('lock_times_hint')),
-                  value: s.lockTimesOn,
-                  onChanged: (v) => s.setExtras(lockTimes: v),
-                ),
-                if (s.lockTimesOn)
-                  SwitchListTile(
-                    secondary: const Icon(Icons.timer_outlined),
-                    title: Text(context.tr('lock_countdown')),
-                    subtitle: Text(context.tr('lock_countdown_hint')),
-                    value: s.lockCountdown,
-                    onChanged: (v) => s.setExtras(lockCount: v),
-                  ),
-              ],
+            child: ListTile(
+              key: const ValueKey('lock_moved'),
+              leading: const Icon(Icons.screen_lock_portrait_outlined),
+              title: Text(context.tr('lock_times')),
+              subtitle: Text(context.tr('lock_moved_hint')),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const WidgetScreen()),
+              ),
             ),
           ),
           Card(

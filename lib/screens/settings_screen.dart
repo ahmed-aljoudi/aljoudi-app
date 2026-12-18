@@ -18,13 +18,13 @@ import '../widgets/quran_font_picker.dart';
 import 'audio/listen_screen.dart';
 import 'settings/alert_sounds_screen.dart';
 import '../services/app_icon_service.dart';
-import '../services/widget_service.dart';
 import 'settings/appearance_screen.dart';
 import 'settings/iqama_screen.dart';
 import 'settings/silent_screen.dart';
 import 'settings/location_screen.dart';
 import 'settings/reliability_screen.dart';
 import 'settings/reminders_screen.dart';
+import 'settings/widget_screen.dart';
 import 'settings/car_dua_screen.dart';
 import '../services/system_service.dart';
 import 'about_screen.dart';
@@ -73,19 +73,16 @@ class SettingsScreen extends StatelessWidget {
                   title: context.tr('icon_title'),
                   page: const AppIconScreen(),
                 ),
-                _HubRow(
-                  icon: Icons.widgets_rounded,
-                  tint: const Color(0xFF5A9E8C),
-                  title: context.tr('widget_title'),
-                  value: context.tr('st_add'),
-                  onTap: () async {
-                    final manual = context.tr('widget_manual');
-                    await WidgetService.update(s);
-                    final ok = await WidgetService.pin();
-                    if (!ok && context.mounted) showSnack(context, manual);
-                  },
-                ),
               ],
+              _HubRow(
+                key: const ValueKey('widget_hub'),
+                icon: SystemService.android
+                    ? Icons.widgets_rounded
+                    : Icons.screen_lock_portrait_outlined,
+                tint: const Color(0xFF5A9E8C),
+                title: context.tr(WidgetScreen.titleKey()),
+                page: const WidgetScreen(),
+              ),
             ],
           ),
 

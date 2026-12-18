@@ -9,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.RectF
@@ -49,6 +48,14 @@ class PrayerClockWidget : AppWidgetProvider() {
         const val ACTION_REFRESH = "com.aljoodi.app.CLOCK_WIDGET_REFRESH"
         private const val SIZE = 420
 
+        /** يطلب من الموبايل يضيف ويدجت الساعة (أندرويد ٨ وفوق) */
+        fun requestPin(ctx: Context): Boolean {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+            val mgr = AppWidgetManager.getInstance(ctx)
+            if (!mgr.isRequestPinAppWidgetSupported) return false
+            return mgr.requestPinAppWidget(ComponentName(ctx, PrayerClockWidget::class.java), null, null)
+        }
+
         fun refreshAll(ctx: Context) {
             val mgr = AppWidgetManager.getInstance(ctx)
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, PrayerClockWidget::class.java))
@@ -74,6 +81,10 @@ class PrayerClockWidget : AppWidgetProvider() {
                 v.setOnClickPendingIntent(R.id.clock_root, pi)
             }
             val d = PrayerWidget.data(ctx)
+            val th = WidgetTheme.of(d?.optString("theme"))
+            v.setTextColor(R.id.clock_next, th.strong)
+            v.setTextColor(R.id.clock_count, th.strong)
+            v.setTextColor(R.id.clock_time, th.text)
             try {
                 val now = System.currentTimeMillis()
                 var day: org.json.JSONObject? = null
@@ -85,7 +96,7 @@ class PrayerClockWidget : AppWidgetProvider() {
                     }
                 }
                 if (d == null || day == null) {
-                    v.setImageViewBitmap(R.id.clock_dial, dial(LongArray(0), emptyList(), -1))
+                    v.setImageViewBitmap(R.id.clock_dial, dial(LongArray(0), emptyList(), -1, th))
                     v.setTextViewText(R.id.clock_next, d?.optString("open") ?: "")
                     v.setViewVisibility(R.id.clock_count, View.GONE)
                     v.setTextViewText(R.id.clock_time, "")
@@ -99,7 +110,7 @@ class PrayerClockWidget : AppWidgetProvider() {
                 val names = List(n) { labels.optString(it) }
                 var next = -1
                 for (i in 0 until n) if (times[i] > now) { next = i; break }
-                v.setImageViewBitmap(R.id.clock_dial, dial(times, names, next))
+                v.setImageViewBitmap(R.id.clock_dial, dial(times, names, next, th))
                 if (next >= 0) {
                     v.setTextViewText(R.id.clock_next, names[next])
                     v.setTextViewText(R.id.clock_time, sj.optString(next))
@@ -118,19 +129,25 @@ class PrayerClockWidget : AppWidgetProvider() {
             return v
         }
 
-        /** يرسم وجه الساعة كصورة */
-        private fun dial(times: LongArray, names: List<String>, next: Int): Bitmap {
-            val bmp = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
+        /** يرسم وجه الساعة كصورة (يستعمله الويدجت وصورة قفل الشاشة) */
+        fun dial(
+            times: LongArray,
+            names: List<String>,
+            next: Int,
+            th: WidgetTheme,
+            size: Int = SIZE,
+        ): Bitmap {
+            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
             val c = Canvas(bmp)
-            val half = SIZE / 2f
-            val cream = Color.parseColor("#FCEBC4")
-            val white = Color.WHITE
+            val half = size / 2f
+            val cream = th.text
+            val white = th.strong
 
             // الخلفية: دائرة بتدرّج دافي مثل ويدجت أوقات الصلاة
             val bg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = RadialGradient(
                     half, half * 0.8f, half,
-                    Color.parseColor("#E8A07A"), Color.parseColor("#C2622F"),
+                    th.dialLight, th.dialDark,
                     Shader.TileMode.CLAMP
                 )
             }
@@ -191,7 +208,7 @@ class PrayerClockWidget : AppWidgetProvider() {
                 val y = half - ringR * cos(a).toFloat()
                 c.drawCircle(x, y, half * (if (hl) 0.075f else 0.05f), dot)
                 if (hl) {
-                    dot.color = Color.parseColor("#C2622F")
+                    dot.color = th.dialDark
                     c.drawCircle(x, y, half * 0.035f, dot)
                 }
                 // الاسم يطلع لبرّه: باليمين يبدي من النقطة ويروح يمين، باليسار بالعكس

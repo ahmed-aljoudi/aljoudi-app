@@ -7,7 +7,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import android.os.Build
 import android.view.View
 import android.widget.RemoteViews
@@ -81,6 +80,11 @@ class PrayerWidget : AppWidgetProvider() {
                 v.setOnClickPendingIntent(R.id.widget_root, pi)
             }
             val d = data(ctx) ?: return v
+            val th = WidgetTheme.of(d.optString("theme"))
+            v.setInt(R.id.widget_root, "setBackgroundResource", th.bg)
+            v.setTextColor(R.id.hijri, th.text)
+            v.setTextColor(R.id.city, th.text)
+            v.setTextColor(R.id.next_line, th.strong)
             try {
                 val now = System.currentTimeMillis()
                 val days = d.getJSONArray("days")
@@ -102,15 +106,14 @@ class PrayerWidget : AppWidgetProvider() {
                 val s = day.getJSONArray("s")
                 var next = -1
                 for (i in 0 until t.length()) if (t.getLong(i) > now) { next = i; break }
-                val cream = Color.parseColor("#FCEBC4")
                 for (i in 0 until minOf(5, t.length())) {
                     v.setTextViewText(NAMES[i], labels.optString(i))
                     v.setTextViewText(TIMES[i], s.optString(i))
                     val hl = i == next
                     v.setInt(CELLS[i], "setBackgroundResource",
-                        if (hl) R.drawable.widget_cell_hl else R.drawable.widget_cell)
-                    v.setTextColor(NAMES[i], if (hl) Color.WHITE else cream)
-                    v.setTextColor(TIMES[i], if (hl) Color.WHITE else cream)
+                        if (hl) th.cellHl else R.drawable.widget_cell)
+                    v.setTextColor(NAMES[i], if (hl) th.strong else th.text)
+                    v.setTextColor(TIMES[i], if (hl) th.strong else th.text)
                 }
                 if (next >= 0) {
                     v.setTextViewText(R.id.next_line,

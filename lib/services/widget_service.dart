@@ -35,6 +35,37 @@ class WidgetService {
     }
   }
 
+  /// يطلب من الموبايل يضيف ويدجت الساعة
+  static Future<bool> pinClock() async {
+    if (!SystemService.android) return false;
+    try {
+      return await _channel.invokeMethod<bool>('pinClock') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// يرسم صور ساعة قفل الشاشة. [specs] كل وحدة: id و t (أوقات) و next.
+  /// ترجع مسار كل صورة بنفس الترتيب، أو null إذا ما اشتغل.
+  /// قائمة فارغة تمسح الصور القديمة.
+  static Future<List<String>?> lockDials(
+    List<Map<String, Object>> specs,
+    List<String> names,
+    String theme,
+  ) async {
+    if (!SystemService.android) return null;
+    try {
+      final r = await _channel.invokeMethod<List<Object?>>('lockDials', {
+        'specs': specs,
+        'names': names,
+        'theme': theme,
+      });
+      return r?.map((e) => '${e ?? ''}').toList();
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Map<String, Object> build(SettingsService s) {
     final lang = s.language;
     final ar = isArabicBase(lang);
@@ -70,6 +101,7 @@ class WidgetService {
       });
     }
     return {
+      'theme': s.widgetTheme,
       'city': s.city.localName(lang),
       'rtl': ar,
       'next': t('widget_next'),

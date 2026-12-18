@@ -79,6 +79,17 @@ object BackgroundRefresh {
                                             SilentScheduler.save(app, list, call.argument<String>("mode") ?: "vibrate")
                                             result.success(true)
                                         }
+                                        "lockDials" -> {
+                                            @Suppress("UNCHECKED_CAST")
+                                            val specs = (call.argument<List<Map<String, Any?>>>("specs") ?: emptyList())
+                                            val names = call.argument<List<String>>("names") ?: emptyList()
+                                            if (specs.isEmpty()) {
+                                                LockDial.clear(app)
+                                                result.success(emptyList<String>())
+                                            } else {
+                                                result.success(LockDial.render(app, specs, names, call.argument<String>("theme")))
+                                            }
+                                        }
                                         "updateWidget" -> {
                                             PrayerWidget.save(app, call.argument<String>("data") ?: "")
                                             result.success(true)
