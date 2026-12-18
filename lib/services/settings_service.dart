@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -544,7 +545,7 @@ class SettingsService extends ChangeNotifier {
     onboardingDone = _prefs.getBool('onboardingDone') ?? false;
     reliabilityNudgeAfter = _prefs.getInt('reliabilityNudgeAfter') ?? 0;
 
-    language = _prefs.getString('language') ?? 'ar';
+    language = _prefs.getString('language') ?? _deviceLanguage();
     reciterId = _prefs.getInt('reciterId');
     moshafId = _prefs.getInt('moshafId');
     reciterName = _prefs.getString('reciterName') ?? '';
@@ -938,7 +939,20 @@ class SettingsService extends ChangeNotifier {
     'en': 'en.sahih',
     'ckb': 'ku.asan',
     'tr': 'tr.diyanet',
+    'ur': 'ur.jalandhry',
+    'fr': 'fr.hamidullah',
+    'id': 'id.indonesian',
   };
+
+  /// لغة الواجهة أول مرة: لغة الجهاز إذا عدنا ترجمتها، وإلا العربي.
+  /// الإنكليزي يبقى عربي لأن هواية أجهزة العرب على الإنكليزي، وشاشة
+  /// الترحيب بيها زر تغيير اللغة.
+  static String _deviceLanguage() {
+    final code = ui.PlatformDispatcher.instance.locale.languageCode;
+    if (code == 'en' || code == 'ar') return 'ar';
+    if (code == 'ku') return 'ckb';
+    return kLanguages.any((l) => l.code == code) ? code : 'ar';
+  }
 
   // ---------- الاستماع ----------
   Future<void> setReciter(int id, int moshaf, String name) async {

@@ -120,13 +120,18 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(34),
           child: Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Text(
-              context.tr('adhkar_progress', {
-                'done': context.num(finished),
-                'total': context.num(items.length),
-              }),
-              style: TextStyle(color: AppColors.onColorSoft, fontSize: 17),
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+            // سطر واحد: باللغات الطويلة يصغر بدل ما ينكسر لسطرين
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                context.tr('adhkar_progress', {
+                  'done': context.num(finished),
+                  'total': context.num(items.length),
+                }),
+                maxLines: 1,
+                style: TextStyle(color: AppColors.onColorSoft, fontSize: 17),
+              ),
             ),
           ),
         ),

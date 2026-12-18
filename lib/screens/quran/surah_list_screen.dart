@@ -6,6 +6,7 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'bookmarks_screen.dart';
+import 'hifz_screen.dart';
 import 'khatma_screen.dart';
 import 'quran_reader_screen.dart';
 
@@ -251,6 +252,21 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     ),
                   ),
                 ],
+              ),
+            ),
+          if (_query.isEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 2, 14, 4),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.tonalIcon(
+                  key: const Key('hifz_open'),
+                  onPressed: () => Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (_) => const HifzScreen())),
+                  icon: const Icon(Icons.record_voice_over_outlined),
+                  label: Text(context.tr('hifz_open')),
+                ),
               ),
             ),
           Expanded(

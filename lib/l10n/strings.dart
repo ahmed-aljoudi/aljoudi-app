@@ -10,6 +10,19 @@ import 'strings_core_ar.dart';
 import 'strings_core_en.dart';
 import 'strings_en.dart';
 import 'strings_tr.dart';
+import 'strings_ur.dart';
+import 'strings_fa.dart';
+import 'strings_id.dart';
+import 'strings_ms.dart';
+import 'strings_bn.dart';
+import 'strings_hi.dart';
+import 'strings_fr.dart';
+import 'strings_de.dart';
+import 'strings_es.dart';
+import 'strings_ru.dart';
+import 'strings_so.dart';
+import 'strings_ha.dart';
+import 'strings_sw.dart';
 import 'surah_names_en.dart';
 
 export 'lang_base.dart';
@@ -35,6 +48,19 @@ const List<AppLanguage> kLanguages = [
   AppLanguage('en', 'English', rtl: false),
   AppLanguage('ckb', 'کوردی (سۆرانی)', rtl: true),
   AppLanguage('tr', 'Türkçe', rtl: false),
+  AppLanguage('ur', 'اردو', rtl: true),
+  AppLanguage('fa', 'فارسی', rtl: true),
+  AppLanguage('id', 'Bahasa Indonesia', rtl: false),
+  AppLanguage('ms', 'Bahasa Melayu', rtl: false),
+  AppLanguage('bn', 'বাংলা', rtl: false),
+  AppLanguage('hi', 'हिन्दी', rtl: false),
+  AppLanguage('fr', 'Français', rtl: false),
+  AppLanguage('de', 'Deutsch', rtl: false),
+  AppLanguage('es', 'Español', rtl: false),
+  AppLanguage('ru', 'Русский', rtl: false),
+  AppLanguage('so', 'Soomaali', rtl: false),
+  AppLanguage('ha', 'Hausa', rtl: false),
+  AppLanguage('sw', 'Kiswahili', rtl: false),
 ];
 
 /// نصوص الشاشات الأصلية (strings_core_*) + نصوص الإضافات الجديدة (strings_*)
@@ -43,6 +69,19 @@ const Map<String, Map<String, String>> _tables = {
   'en': {...kCoreStringsEn, ...kStringsEn},
   'ckb': kStringsCkb,
   'tr': kStringsTr,
+  'ur': kStringsUr,
+  'fa': kStringsFa,
+  'id': kStringsId,
+  'ms': kStringsMs,
+  'bn': kStringsBn,
+  'hi': kStringsHi,
+  'fr': kStringsFr,
+  'de': kStringsDe,
+  'es': kStringsEs,
+  'ru': kStringsRu,
+  'so': kStringsSo,
+  'ha': kStringsHa,
+  'sw': kStringsSw,
 };
 
 class Strings {

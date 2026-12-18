@@ -14,6 +14,7 @@ import 'package:aljoodi/screens/prayer_times_screen.dart';
 import 'package:aljoodi/screens/qibla_screen.dart';
 import 'package:aljoodi/screens/quran/bookmarks_screen.dart';
 import 'package:aljoodi/screens/quran/khatma_screen.dart';
+import 'package:aljoodi/screens/quran/hifz_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
@@ -82,6 +83,7 @@ void main() {
           'fasting': (BuildContext c) => const FastingScreen(),
           'ramadan': (BuildContext c) => const RamadanScreen(),
           'khatma': (BuildContext c) => KhatmaScreen(onOpen: (_) async {}),
+          'hifz': (BuildContext c) => const HifzScreen(surah: 112),
           'bookmarks': (BuildContext c) =>
               BookmarksScreen(onOpen: (_) async {}),
           'friday': (BuildContext c) => const FridayScreen(),

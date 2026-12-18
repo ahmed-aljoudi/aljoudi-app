@@ -1392,4 +1392,29 @@ const Map<String, String> kStringsTr = {
   'widget_lock_note':
       "Çoğu telefon uygulamaların kilit ekranı saatini değiştirmesine izin vermez, bu yüzden saat kilit ekranında sonraki namaz bildirimiyle görünür.",
   'lock_moved_hint': "Ayarlar'da widget'ın yanına taşındı, buraya dokun",
+  'hifz_open': "Ezber: ezberden oku",
+  'hifz_title': "Ezber",
+  'hifz_intro':
+      "Bir sure ve aralık seç. Ayet gizlenir: ezberden oku, sonra kelime kelime ya da tamamen aç ve nasıl okuduğuna bak.",
+  'hifz_surah': "Sure",
+  'hifz_from': "Ayetten",
+  'hifz_to': "–",
+  'hifz_play_after': "Açtıktan sonra kâri ayeti okusun",
+  'hifz_play_after_hint':
+      "Doğru okuyuşu dinleyip karşılaştır. İnternet gerekir",
+  'hifz_start': "Başla",
+  'hifz_voice_soon':
+      "Okuyuşu sesle kontrol etme yakında gelecek güncellemede, inşallah",
+  'hifz_progress': "{n} ayetten {i}.",
+  'hifz_recite_now': "Ayeti ezberden oku, sonra aç",
+  'hifz_next_word': "Bir kelime",
+  'hifz_show_ayah': "Ayeti göster",
+  'hifz_how_did_you_do': "Nasıl okudun?",
+  'hifz_ok': "Doğru okudum",
+  'hifz_wrong': "Hata yaptım",
+  'hifz_listen': "Ayeti dinle",
+  'hifz_result': "{n} ayetten {ok} doğru",
+  'hifz_review_list': "Bu ayetleri tekrar et: {list}",
+  'hifz_redo_wrong': "Hatalıları tekrar et",
+  'hifz_new': "Başka bölüm",
 };

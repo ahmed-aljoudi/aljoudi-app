@@ -1326,4 +1326,29 @@ const Map<String, String> kStringsEn = {
   'widget_lock_note':
       "Most phones do not let apps change the lock screen clock itself, so the clock appears with the next-prayer notification on the lock screen.",
   'lock_moved_hint': "Moved next to the widget in Settings, tap here",
+  'hifz_open': "Memorize: recite from memory",
+  'hifz_title': "Memorize",
+  'hifz_intro':
+      "Pick a surah and a range. Each ayah is hidden: recite it from memory, then reveal it word by word or all at once and see how you did.",
+  'hifz_surah': "Surah",
+  'hifz_from': "From ayah",
+  'hifz_to': "to",
+  'hifz_play_after': "Reciter reads the ayah after you reveal it",
+  'hifz_play_after_hint':
+      "Hear the correct recitation and compare. Needs internet",
+  'hifz_start': "Start",
+  'hifz_voice_soon':
+      "Checking your recitation by voice comes in a coming update, in sha Allah",
+  'hifz_progress': "Ayah {i} of {n}",
+  'hifz_recite_now': "Recite the ayah from memory, then reveal it",
+  'hifz_next_word': "Next word",
+  'hifz_show_ayah': "Show ayah",
+  'hifz_how_did_you_do': "How did you do?",
+  'hifz_ok': "Got it right",
+  'hifz_wrong': "Made a mistake",
+  'hifz_listen': "Listen to the ayah",
+  'hifz_result': "{ok} of {n} right",
+  'hifz_review_list': "Review these ayahs: {list}",
+  'hifz_redo_wrong': "Redo the ones I missed",
+  'hifz_new': "Another range",
 };
