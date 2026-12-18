@@ -108,4 +108,17 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
   });
+
+  // ملاحظة أحمد: صفة 33/33/34 وصفة 10/10/10 مو ضرورية، بطاقة التسبيح تكفي
+  test('صفتي التسبيح الإضافيتين انشالت من أذكار كل الصلوات', () {
+    for (final id in kAfterPrayerIds) {
+      final c = cat(id);
+      for (final d in [...c.items, ...c.more]) {
+        expect((d.title ?? '').contains('صفة ثانية للتسبيح'), isFalse);
+        expect((d.title ?? '').contains('صفة ثالثة للتسبيح'), isFalse);
+        expect((d.text ?? '').contains('(١٠)'), isFalse);
+        expect((d.text ?? '').contains('(٣٤)'), isFalse);
+      }
+    }
+  });
 }
