@@ -7,6 +7,7 @@ import '../../services/system_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'alert_sounds_screen.dart';
+import 'dhikr_voice_sheet.dart';
 
 /// التذكيرات: الأذكار، الاستغفار، الفجر، قيام الليل، الضحى، الوتر، السنن، حديث اليوم
 class RemindersScreen extends StatelessWidget {
@@ -181,6 +182,20 @@ class RemindersScreen extends StatelessWidget {
                   value: s.adhkarAudioOn,
                   onChanged: s.setAdhkarAudio,
                 ),
+                if (s.adhkarAudioOn) ...[
+                  const Divider(height: 1),
+                  ListTile(
+                    key: const ValueKey('dhikr_voice_tile'),
+                    leading: Icon(
+                      Icons.record_voice_over_rounded,
+                      color: AppColors.primary,
+                    ),
+                    title: Text(context.tr('dhikr_voice_pick')),
+                    subtitle: Text(dhikrVoiceLabel(context, s)),
+                    trailing: const Icon(Icons.chevron_left_rounded),
+                    onTap: () => showDhikrVoiceSheet(context),
+                  ),
+                ],
                 const Divider(height: 1),
                 _timeTile(
                   context,

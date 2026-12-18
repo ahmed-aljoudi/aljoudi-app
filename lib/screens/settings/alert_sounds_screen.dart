@@ -73,6 +73,43 @@ class AlertSoundsScreen extends StatelessWidget {
     ),
   );
 
+  static const takbeerId = 'custom_takbeer';
+
+  /// صوت قصير «الله أكبر الله أكبر» من الأذان الهادئ، ينضاف للأصوات مثل أي صوت
+  static Future<void> addTakbeer(BuildContext context) async {
+    final s = AppScope.read(context);
+    final nav = Navigator.of(context);
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => PopScope(
+        canPop: false,
+        child: AlertDialog(
+          content: Row(
+            children: [
+              const SizedBox(
+                width: 28,
+                height: 28,
+                child: CircularProgressIndicator(strokeWidth: 3),
+              ),
+              const SizedBox(width: 16),
+              Expanded(child: Text(ctx.tr('custom_adhan_working'))),
+            ],
+          ),
+        ),
+      ),
+    );
+    final uri = await SystemService.makeTakbeer();
+    nav.pop();
+    if (!context.mounted) return;
+    if (uri == null) {
+      showSnack(context, context.tr('takbeer_failed'));
+      return;
+    }
+    await s.addCustomSound(takbeerId, context.tr('takbeer_name'), uri);
+    if (context.mounted) showSnack(context, context.tr('takbeer_added'));
+  }
+
   static Future<String?> importAdhan(BuildContext context) async {
     final s = AppScope.read(context);
     final fade = await askFade(context);
@@ -420,6 +457,17 @@ class AlertSoundsScreen extends StatelessWidget {
                       label: Text(context.tr('custom_adhan_add')),
                     ),
                   ),
+                  if (!s.customSounds.any((c) => c['id'] == takbeerId) &&
+                      !AlertSounds.missingBuiltIn.contains('adhan_builtin'))
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                      child: OutlinedButton.icon(
+                        key: const ValueKey('takbeer_add'),
+                        onPressed: () => addTakbeer(context),
+                        icon: const Icon(Icons.campaign_outlined),
+                        label: Text(context.tr('takbeer_add')),
+                      ),
+                    ),
                 ],
               ),
             ),

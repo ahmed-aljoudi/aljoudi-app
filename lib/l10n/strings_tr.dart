@@ -1348,4 +1348,23 @@ const Map<String, String> kStringsTr = {
   'car_dua_test_done':
       'Bildirim gönderildi. Görmüyorsanız uygulamaya bildirim izni verin.',
   'car_dua_more': 'Tüm yolculuk duaları',
+  'dhikr_voice_pick': 'Zikir okuma sesi',
+  'dhikr_voice_hint':
+      'Sesler telefonunuzdan gelir ve internetsiz çalışır. Her birini dinleyip beğendiğinizi seçin.',
+  'dhikr_voice_default': 'Telefonun varsayılan sesi',
+  'dhikr_voice_chosen': 'Seçilen ses',
+  'dhikr_voice_n': 'Ses {n}',
+  'dhikr_voice_male': 'erkek',
+  'dhikr_voice_female': 'kadın',
+  'dhikr_voice_normal': 'Normal ton',
+  'dhikr_voice_deep': 'Daha kalın ton',
+  'dhikr_voice_sample':
+      'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
+  'dhikr_voice_more':
+      'Daha fazla ses mi istiyorsunuz? Telefon ayarlarında Metin okuma bölümünden başka Arapça sesler indirin.',
+  'takbeer_add': 'Sadece tekbir ekle (Allahu Ekber, Allahu Ekber)',
+  'takbeer_name': 'Tekbir: Allahu Ekber, Allahu Ekber',
+  'takbeer_added':
+      'Tekbir sesi eklendi. Herhangi bir namaz veya uyarı için seçebilirsiniz.',
+  'takbeer_failed': 'Bu telefonda tekbir sesi hazırlanamadı.',
 };

@@ -288,6 +288,18 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setDhikrTts({String? voice, double? pitch}) async {
+    if (voice != null) {
+      dhikrTtsVoice = voice;
+      await _prefs.setString('dhikrTtsVoice', voice);
+    }
+    if (pitch != null) {
+      dhikrTtsPitch = pitch.clamp(0.5, 1.5);
+      await _prefs.setDouble('dhikrTtsPitch', dhikrTtsPitch);
+    }
+    notifyListeners();
+  }
+
   Future<void> setAdhkarAudio(bool v) async {
     adhkarAudioOn = v;
     await _prefs.setBool('adhkarAudioOn', v);
@@ -372,6 +384,11 @@ class SettingsService extends ChangeNotifier {
   bool afterFajrMaghribOn = true; // أذكار بعد صلاة الفجر والمغرب
   bool afterOthersOn = false; // أذكار بعد الظهر والعصر والعشاء (اختياري)
   bool adhkarAudioOn = true; // زر الصوت جنب كل ذكر
+  /// صوت قارئ الأذكار (من أصوات الموبايل). فارغ = صوت الموبايل الافتراضي
+  String dhikrTtsVoice = '';
+
+  /// طبقة الصوت: ١ عادية، أقل = أعمق
+  double dhikrTtsPitch = 1.0;
   bool dailyHadithOn = false; // حديث ونصيحة اليوم
   int dailyHadithMinute = 9 * 60;
   // طلب التقييم: مرة وحدة بس، بعد استعمال حقيقي (مو أول ما يفتح التطبيق)
@@ -637,6 +654,8 @@ class SettingsService extends ChangeNotifier {
     afterFajrMaghribOn = _prefs.getBool('afterFajrMaghribOn') ?? true;
     afterOthersOn = _prefs.getBool('afterOthersOn') ?? false;
     adhkarAudioOn = _prefs.getBool('adhkarAudioOn') ?? true;
+    dhikrTtsVoice = _prefs.getString('dhikrTtsVoice') ?? '';
+    dhikrTtsPitch = (_prefs.getDouble('dhikrTtsPitch') ?? 1.0).clamp(0.5, 1.5);
     dailyHadithOn = _prefs.getBool('dailyHadithOn') ?? false;
     dailyHadithMinute = _prefs.getInt('dailyHadithMinute') ?? 9 * 60;
     usedDays = (_prefs.getStringList('usedDays') ?? const []).toSet();

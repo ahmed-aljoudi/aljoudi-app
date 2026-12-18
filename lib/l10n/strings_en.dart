@@ -1282,4 +1282,23 @@ const Map<String, String> kStringsEn = {
   'car_dua_test_done':
       'Notification sent. If you don\'t see it, allow notifications for the app.',
   'car_dua_more': 'All travel duas',
+  'dhikr_voice_pick': 'Adhkar reading voice',
+  'dhikr_voice_hint':
+      'Voices come from your phone and work offline. Listen to each and pick the one you like.',
+  'dhikr_voice_default': 'Phone default voice',
+  'dhikr_voice_chosen': 'Chosen voice',
+  'dhikr_voice_n': 'Voice {n}',
+  'dhikr_voice_male': 'male',
+  'dhikr_voice_female': 'female',
+  'dhikr_voice_normal': 'Normal pitch',
+  'dhikr_voice_deep': 'Deeper pitch',
+  'dhikr_voice_sample':
+      'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
+  'dhikr_voice_more':
+      'Want more voices? In phone settings, Text-to-speech, download more Arabic voices.',
+  'takbeer_add': 'Add takbeer only (Allahu Akbar, Allahu Akbar)',
+  'takbeer_name': 'Takbeer: Allahu Akbar, Allahu Akbar',
+  'takbeer_added':
+      'Takbeer sound added. Pick it for any prayer or alert, and play it to listen.',
+  'takbeer_failed': 'Could not prepare the takbeer sound on this phone.',
 };

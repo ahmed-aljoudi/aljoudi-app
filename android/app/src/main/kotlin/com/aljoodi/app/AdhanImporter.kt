@@ -69,6 +69,104 @@ object AdhanImporter {
     }
 
     /**
+     * «الله أكبر الله أكبر» بس: ناخذ أول جملة من الأذان الهادئ اللي داخل التطبيق
+     * (أول نَفَس، لحد أول سكتة)، ونحفظها صوت تنبيه قصير بمجلد المنبّهات.
+     * ترجع رابط الملف، أو null إذا الأذان مو موجود بالتطبيق.
+     */
+    fun makeTakbeer(ctx: Context, rawName: String): String? {
+        @Suppress("DiscouragedApi")
+        val id = ctx.resources.getIdentifier(rawName, "raw", ctx.packageName)
+        if (id == 0) return null
+        val pcm = decodeWith(TAKBEER_SCAN_SECONDS) { ex ->
+            ctx.resources.openRawResourceFd(id).use { fd ->
+                ex.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+            }
+        } ?: return null
+        val (from, to) = firstPhrase(pcm) ?: return null
+        val clip = Pcm(pcm.data.copyOfRange(from, to), to - from, pcm.rate)
+        fadeEdges(clip)
+        val stamp = System.currentTimeMillis()
+        return insert(ctx, "takbeer_$stamp.wav", "audio/wav") { writeWav(it, clip) }.toString()
+    }
+
+    private const val TAKBEER_SCAN_SECONDS = 25
+
+    /**
+     * نلكى أول جملة: من أول ما يبدأ الصوت، لحد أول سكتة (نَفَس) بعد ٣ ثواني على الأقل.
+     * السكتة = أوطى نقطة بالطاقة بعد ما تنزل تحت ١٥٪ من أعلى طاقة.
+     * إذا ما لكينا سكتة واضحة، ناخذ أوطى نقطة بين ٤ و١٢ ثانية.
+     */
+    private fun firstPhrase(p: Pcm): Pair<Int, Int>? {
+        val win = maxOf(1, p.rate / 20) // ٥٠ ملّي ثانية
+        val n = p.size / win
+        if (n < 40) return null
+        val rms = DoubleArray(n)
+        for (w in 0 until n) {
+            var sum = 0.0
+            val base = w * win
+            for (k in 0 until win) {
+                val v = p.data[base + k].toDouble()
+                sum += v * v
+            }
+            rms[w] = Math.sqrt(sum / win)
+        }
+        // تنعيم على ٠٫٤ ثانية حتى ما نوكف على سكتة صغيرة داخل الكلمة
+        val sm = DoubleArray(n)
+        val half = 4
+        for (w in 0 until n) {
+            var s = 0.0
+            var c = 0
+            for (k in maxOf(0, w - half)..minOf(n - 1, w + half)) {
+                s += rms[k]; c++
+            }
+            sm[w] = s / c
+        }
+        val peak = sm.maxOrNull() ?: return null
+        if (peak <= 0.0) return null
+        // بداية الصوت
+        var start = 0
+        while (start < n && rms[start] < peak * 0.10) start++
+        if (start >= n - 40) return null
+        val perSec = 20
+        val searchFrom = start + 3 * perSec
+        val searchTo = minOf(n - 1, start + 14 * perSec)
+        var cut = -1
+        var w = searchFrom
+        while (w <= searchTo) {
+            if (sm[w] < peak * 0.15) {
+                // ننزل لأوطى نقطة بهاي السكتة (خلال ثانية)
+                var best = w
+                for (k in w..minOf(searchTo, w + perSec)) if (sm[k] < sm[best]) best = k
+                cut = best
+                break
+            }
+            w++
+        }
+        if (cut < 0) {
+            val a = start + 4 * perSec
+            val b = minOf(n - 1, start + 12 * perSec)
+            if (a >= b) return null
+            var best = a
+            for (k in a..b) if (sm[k] < sm[best]) best = k
+            cut = best
+        }
+        val from = maxOf(0, start - 2) * win // نبدي قبل الصوت بعُشر ثانية
+        val to = minOf(p.size, (cut + 1) * win)
+        return if (to - from > p.rate * 2) Pair(from, to) else null
+    }
+
+    /** بداية ونهاية ناعمة حتى ما يطلع «طق» */
+    private fun fadeEdges(p: Pcm) {
+        val fin = minOf(p.size / 4, p.rate / 10)
+        for (i in 0 until fin) p.data[i] = (p.data[i] * (i.toFloat() / fin)).toInt().toShort()
+        val fout = minOf(p.size / 4, p.rate * 4 / 10)
+        for (i in 0 until fout) {
+            val idx = p.size - 1 - i
+            p.data[idx] = (p.data[idx] * (i.toFloat() / fout)).toInt().toShort()
+        }
+    }
+
+    /**
      * ملف جودته واطية (تردد أقل من ٢٢ ألف، أو أقل من ٤٨ كيلوبت بالثانية):
      * صوته يطلع مو واضح مهما سوينا، فنبّه المستخدم.
      */
@@ -141,10 +239,13 @@ object AdhanImporter {
         return n.take(40).ifEmpty { "adhan" }
     }
 
-    private fun decode(ctx: Context, src: Uri): Pcm? {
+    private fun decode(ctx: Context, src: Uri): Pcm? =
+        decodeWith(MAX_SECONDS) { it.setDataSource(ctx, src, null) }
+
+    private fun decodeWith(maxSeconds: Int, setup: (MediaExtractor) -> Unit): Pcm? {
         val ex = MediaExtractor()
         try {
-            ex.setDataSource(ctx, src, null)
+            setup(ex)
             var track = -1
             var format: MediaFormat? = null
             for (i in 0 until ex.trackCount) {
@@ -219,7 +320,7 @@ object AdhanImporter {
                         }
                         codec.releaseOutputBuffer(oi, false)
                         if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0 ||
-                            p.size >= p.rate * MAX_SECONDS
+                            p.size >= p.rate * maxSeconds
                         ) outputDone = true
                     }
                 }

@@ -89,6 +89,7 @@ class MainActivity : AudioServiceActivity() {
                             call.argument<Boolean>("fade") ?: false,
                             result
                         )
+                        "makeTakbeer" -> makeTakbeer(result)
                         "deleteSound" -> {
                             AdhanImporter.delete(this, call.argument<String>("uri") ?: "")
                             result.success(true)
@@ -143,6 +144,25 @@ class MainActivity : AudioServiceActivity() {
     @Suppress("DiscouragedApi")
     private fun hasRawSound(name: String): Boolean =
         name.isNotEmpty() && resources.getIdentifier(name, "raw", packageName) != 0
+
+    // «الله أكبر الله أكبر» بس، مقصوصة من الأذان الهادئ اللي داخل التطبيق
+    private fun makeTakbeer(r: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            r.error("old_android", "needs Android 10", null)
+            return
+        }
+        Thread {
+            try {
+                val uri = AdhanImporter.makeTakbeer(applicationContext, "adhan_builtin")
+                runOnUiThread {
+                    if (uri == null) r.error("missing", "no built-in adhan", null)
+                    else r.success(uri)
+                }
+            } catch (e: Exception) {
+                runOnUiThread { r.error("failed", e.message, null) }
+            }
+        }.start()
+    }
 
     // أذان نزّلناه داخل التطبيق: نجهّزه مثل ملف المستخدم (بداية هادئة إذا اختار)
     private fun importAdhanFile(path: String, name: String, fade: Boolean, r: MethodChannel.Result) {

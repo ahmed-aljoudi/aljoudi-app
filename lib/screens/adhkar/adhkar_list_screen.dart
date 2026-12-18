@@ -474,7 +474,12 @@ class _ListenButton extends StatelessWidget {
       await DhikrVoice.stop();
       return;
     }
-    final ok = await DhikrVoice.speak(text);
+    final s = AppScope.read(context);
+    final ok = await DhikrVoice.speak(
+      text,
+      voice: s.dhikrTtsVoice,
+      pitch: s.dhikrTtsPitch,
+    );
     if (!ok && context.mounted) {
       showSnack(context, context.tr('dhikr_tts_missing'));
     }

@@ -170,6 +170,17 @@ class SystemService {
     return r!['uri'] as String;
   }
 
+  /// «الله أكبر الله أكبر» بس، مقصوصة من الأذان الهادئ اللي داخل التطبيق.
+  /// ترجع رابط الصوت، أو null إذا ما صار.
+  static Future<String?> makeTakbeer() async {
+    if (!android) return null;
+    try {
+      return await _channel.invokeMethod<String>('makeTakbeer');
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<void> deleteSound(String uri) async {
     if (!android) return;
     try {
