@@ -30,6 +30,7 @@ const Map<String, String> kCoreStringsAr = {
   'prayers_asr_standard': 'مبكر',
   'prayers_asr_later': 'متأخر',
   'prayers_today_prefix': 'اليوم - ',
+  'prayers_method_iraq': 'التقويم الرسمي بالعراق',
   'prayers_method_mwl': 'رابطة العالم الإسلامي',
   'prayers_method_jafari': 'معهد ليفا - قم',
   'prayers_method_umm_al_qura': 'أم القرى (مكة المكرمة)',

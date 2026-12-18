@@ -16,9 +16,9 @@ class AppConfig {
 
   // ---------------- طريقة حساب المواقيت الافتراضية ----------------
   // المستخدم يكدر يغيّرها من الإعدادات. القيم المتاحة:
-  // mwl (رابطة العالم الإسلامي)، jafari (معهد ليفا - قم)، umm_al_qura، egyptian،
-  // karachi، kuwait، qatar، dubai، turkiye، tehran
-  static const String defaultCalcMethod = 'mwl';
+  // iraq (التقويم الرسمي بالعراق)، mwl (رابطة العالم الإسلامي)، jafari (معهد ليفا - قم)،
+  // umm_al_qura، egyptian، karachi، kuwait، qatar، dubai، turkiye، tehran
+  static const String defaultCalcMethod = 'iraq';
 
   // ---------------- روابط التواصل (عبّيها قبل النشر) ----------------
   // اكتب رابط حساب انستغرام الكامل، مثلاً: https://instagram.com/aljoodi.app

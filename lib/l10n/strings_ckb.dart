@@ -28,6 +28,7 @@ const Map<String, String> kStringsCkb = {
   'prayers_asr_standard': 'ئاسایی',
   'prayers_asr_later': 'دواتر',
   'prayers_today_prefix': 'ئەمڕۆ - ',
+  'prayers_method_iraq': 'کاتژمێری فەرمیی عێراق',
   'prayers_method_mwl': 'ڕابیتەی جیهانی ئیسلامی',
   'prayers_method_jafari': 'پەیمانگای لیڤا، قوم',
   'prayers_method_umm_al_qura': 'ئوم ئەلقورا (مەککە)',

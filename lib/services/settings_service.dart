@@ -21,6 +21,7 @@ class CalcMethodOption {
 }
 
 const List<CalcMethodOption> kCalcMethods = [
+  CalcMethodOption('iraq', 'التقويم الرسمي بالعراق'),
   CalcMethodOption('mwl', 'رابطة العالم الإسلامي'),
   CalcMethodOption('jafari', 'معهد ليفا - قم'),
   CalcMethodOption('umm_al_qura', 'أم القرى (مكة المكرمة)'),
@@ -47,6 +48,7 @@ const List<CalcMethodOption> kCalcMethods = [
 /// طريقة الحساب المناسبة لكل دولة (تنختار تلقائياً لما يختار مكان جديد،
 /// ويقدر يغيّرها بعدين). الدول اللي مو موجودة هنا: رابطة العالم الإسلامي.
 const Map<String, String> kCountryMethods = {
+  'IQ': 'iraq',
   'SA': 'umm_al_qura',
   'YE': 'umm_al_qura',
   'EG': 'egyptian',
@@ -447,7 +449,7 @@ class SettingsService extends ChangeNotifier {
         ? null
         : City.fromJson(Map<String, dynamic>.from(jsonDecode(cp) as Map));
     currentTimeZone = city.timeZone;
-    methodKey = _prefs.getString('methodKey') ?? AppConfig.defaultCalcMethod;
+    methodKey = _prefs.getString('methodKey') ?? defaultMethodFor(customPlace);
     hanafiAsr = _prefs.getBool('hanafiAsr') ?? false;
     final off = _prefs.getString('offsets');
     if (off != null) {
@@ -1459,8 +1461,22 @@ class SettingsService extends ChangeNotifier {
     if (autoMethod && place.country.toUpperCase() != 'IQ') {
       methodKey = m ?? 'mwl';
       await _prefs.setString('methodKey', methodKey);
+    } else if (autoMethod &&
+        !const {'iraq', 'mwl', 'jafari'}.contains(methodKey)) {
+      // رجع للعراق من بلد ثاني: نرجّعه للتقويم الرسمي بالعراق،
+      // بس ما نغيّر اختياره إذا كان على طريقة يستخدمها الناس بالعراق
+      methodKey = 'iraq';
+      await _prefs.setString('methodKey', methodKey);
     }
     notifyListeners();
+  }
+
+  /// الطريقة الأساسية لمكان معيّن لما المستخدم ما مختار طريقة بنفسه:
+  /// المدن العراقية (أو مكان بالعراق) على التقويم الرسمي بالعراق،
+  /// وباقي الدول على طريقتها المعروفة، وإلا رابطة العالم الإسلامي.
+  static String defaultMethodFor(City? place) {
+    if (place == null) return AppConfig.defaultCalcMethod;
+    return kCountryMethods[place.country.toUpperCase()] ?? 'mwl';
   }
 
   Future<void> setMethod(String key) async {

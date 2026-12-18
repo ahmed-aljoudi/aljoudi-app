@@ -31,6 +31,7 @@ const Map<String, String> kCoreStringsEn = {
   'prayers_asr_standard': 'Standard',
   'prayers_asr_later': 'Later',
   'prayers_today_prefix': 'Today - ',
+  'prayers_method_iraq': 'Official Iraq timetable',
   'prayers_method_mwl': 'Muslim World League',
   'prayers_method_jafari': 'Leva Institute, Qum',
   'prayers_method_umm_al_qura': 'Umm Al-Qura (Makkah)',

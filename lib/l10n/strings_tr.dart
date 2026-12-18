@@ -28,6 +28,7 @@ const Map<String, String> kStringsTr = {
   'prayers_asr_standard': 'Standart',
   'prayers_asr_later': 'Daha geç',
   'prayers_today_prefix': 'Bugün - ',
+  'prayers_method_iraq': 'Irak resmî takvimi',
   'prayers_method_mwl': 'Müslüman Dünya Birliği',
   'prayers_method_jafari': 'Leva Enstitüsü, Kum',
   'prayers_method_umm_al_qura': 'Ümmü\'l-Kura (Mekke)',

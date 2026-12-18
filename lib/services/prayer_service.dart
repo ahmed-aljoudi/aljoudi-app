@@ -78,6 +78,7 @@ class PrayerService {
     Map<String, int> offsets = const {},
   }) {
     final CalculationParameters p = switch (methodKey) {
+      'iraq' => iraqOfficial(),
       'jafari' => CalculationMethodParameters.jafari(),
       'umm_al_qura' => CalculationMethodParameters.ummAlQura(),
       'egyptian' => CalculationMethodParameters.egyptian(),
@@ -113,6 +114,15 @@ class PrayerService {
     p.adjustments[Prayer.asr] = offsets['asr'] ?? 0;
     p.adjustments[Prayer.maghrib] = offsets['maghrib'] ?? 0;
     p.adjustments[Prayer.isha] = offsets['isha'] ?? 0;
+    return p;
+  }
+
+  /// التقويم الرسمي بالعراق: نفس زوايا رابطة العالم الإسلامي (فجر ١٨° وعشاء ١٧°)
+  /// ويضيف دقائق ثابتة على وقت الأذان: الظهر +٥ عن الزوال (يعني +٤ عن حسابنا القديم)
+  /// والعصر +٣ والمغرب +٣. تطابق مواقيت بغداد المنشورة رسمياً يوم ١٨ كانون الأول ٢٠٢٦.
+  static CalculationParameters iraqOfficial() {
+    final p = CalculationMethodParameters.muslimWorldLeague();
+    p.methodAdjustments = {Prayer.dhuhr: 5, Prayer.asr: 3, Prayer.maghrib: 3};
     return p;
   }
 
