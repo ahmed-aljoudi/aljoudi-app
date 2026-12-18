@@ -184,7 +184,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     _open(QuranService.pageOf(s.stopSurah, s.stopAyah)),
               ),
             ),
-          if (s.lastQuranPage > 0 && _query.isEmpty)
+          // بطاقة وحدة تكفي: إذا اكو علامة توقف تطلع هي بس، وإلا «كمّل القراءة»
+          if (s.lastQuranPage > 0 && !s.hasStopMark && _query.isEmpty)
             Card(
               color: AppColors.primary,
               child: ListTile(
