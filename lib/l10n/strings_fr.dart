@@ -1473,4 +1473,37 @@ const Map<String, String> kStringsFr = {
   'hifz_review_list': "Revoyez ces versets : {list}",
   'hifz_redo_wrong': "Refaire les erreurs",
   'hifz_new': "Autre passage",
+  "hifz_voice_start": "Réciter à voix haute (le téléphone écoute)",
+  "hifz_self_start": "Réciter en silence (révéler vous-même)",
+  "hifz_voice_hint":
+      "La page commence vide, et chaque mot récité correctement s'écrit. Un mot faux ne s'écrit pas et on vous demande de le répéter. Les mots sont vérifiés, pas le tajwid ni les voyelles. Il faut internet, ou l'arabe hors ligne dans les réglages Google du téléphone.",
+  "hifz_listening": "J'écoute, récitez de mémoire",
+  "hifz_paused": "Touchez le micro et continuez",
+  "hifz_repeat": "Ça ne correspond pas. Reprenez après le dernier mot écrit",
+  "hifz_voice_none":
+      "La reconnaissance vocale n'est pas disponible sur ce téléphone. Vous pouvez réciter en silence.",
+  "hifz_voice_no_ar":
+      "Ce téléphone n'a pas la reconnaissance vocale en arabe. Ajoutez-la dans les réglages Google.",
+  "hifz_voice_net":
+      "La reconnaissance vocale nécessite internet, ou téléchargez l'arabe hors ligne dans les réglages Google.",
+  "hifz_voice_perm":
+      "Pour vous entendre, l'application a besoin du micro. Autorisez-le dans les réglages du téléphone.",
+  "hifz_mic_start": "Touchez pour que j'écoute",
+  "hifz_mic_stop": "Touchez pour arrêter",
+  "sec_sleep_quiet": "Heure du sommeil",
+  "sleep_quiet": "Rappels en silence pendant le sommeil",
+  "sleep_quiet_hint":
+      "Les rappels d'istighfar et de salawat se taisent pendant ce temps. L'adhan et les alertes de prière continuent.",
+  "sleep_from": "Silence à partir de",
+  "sleep_until": "Et reprise",
+  "sleep_until_fajr": "{n} min après l'iqama du Fajr",
+  "sleep_until_time": "À l'heure que je choisis",
+  "sleep_today": "Aujourd'hui : silence dès {from}, reprise à {t}",
+  "salawat_e240": "Toutes les 4 heures",
+  "dl_adhan_use_all":
+      "L'adhan est téléchargé. L'utiliser pour toutes les prières ? (Modifiable à tout moment.)",
+  "dl_adhan_use_later": "Plus tard",
+  "dl_adhan_use_all_yes": "Oui, toutes les prières",
+  "dl_adhan_set_all":
+      "Cet adhan est maintenant utilisé pour toutes les prières.",
 };

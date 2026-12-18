@@ -42,9 +42,6 @@ class NotificationService {
   // أندرويد يسمح بـ ٥٠٠ منبّه لكل تطبيق، نخلي هامش
   static const int _androidLimit = 400;
 
-  static const int _dhikrFromHour = 8; // تذكير الاستغفار من ٨ الصبح
-  static const int _dhikrToHour = 22; // لحد ١٠ بالليل
-
   static bool get _supported =>
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.android ||
@@ -253,18 +250,51 @@ class NotificationService {
         extras++;
       }
 
+      // ---------- وقت النوم: من النوم لحد بعد إقامة الفجر بشوية ----------
+      // الاستغفار والصلاة على النبي ﷺ يسكتون بهذا الوقت. الأذان والصلاة
+      // ما يتأثرون. وقت الفجر يتغيّر كل يوم شوية، فنحسبه من اليوم، ويتحدث
+      // كل ما ينفتح التطبيق.
+      final todayTimes = PrayerService.forDate(
+        DateTime(now.year, now.month, now.day),
+        s,
+      );
+      final fajr = todayTimes.times[PrayerName.fajr]!;
+      final wake = s.sleepUntilFajr
+          ? sleepWakeMinute(
+              fajrMinute: fajr.hour * 60 + fajr.minute,
+              iqamaAfter: s.iqamaAfter('fajr'),
+              afterFajr: s.sleepAfterFajr,
+            )
+          : s.sleepTo;
+      final awake = awakeWindow(
+        sleepOn: s.sleepQuietOn,
+        sleepFrom: s.sleepFrom,
+        wake: wake,
+      );
+      final prayerMinutes = [
+        for (final p in PrayerName.values)
+          if (p.isPrayer)
+            todayTimes.times[p]!.hour * 60 + todayTimes.times[p]!.minute,
+      ];
+
       // ---------- تذكير الاستغفار والذكر ----------
       if (s.dhikrReminderOn) {
         final dhikrSound = AlertSounds.byId(s.dhikrSound);
-        final every = s.dhikrEveryHours.clamp(1, 12);
+        final plan = salawatPlan(
+          every: s.dhikrEvery,
+          from: awake.from,
+          to: awake.to,
+          quietAtPrayers: false,
+          maxSlots: 48,
+        );
         var i = 0;
-        for (var h = _dhikrFromHour; h <= _dhikrToHour; h += every) {
+        for (final m in plan.daily) {
           final phrase = kDhikrPhrases[i % kDhikrPhrases.length];
           await _plugin.zonedSchedule(
             id: 600 + i,
             title: t('notif_dhikr_title'),
             body: phrase,
-            scheduledDate: _nextAt(now, h * 60),
+            scheduledDate: _nextAt(now, m),
             notificationDetails: details(dhikrSound, lang: lang, loud: false),
             androidScheduleMode: mode,
             matchDateTimeComponents: DateTimeComponents.time,
@@ -277,21 +307,13 @@ class NotificationService {
 
       // ---------- الصلاة على النبي ﷺ (اختياري) ----------
       if (s.salawatOn) {
-        final todayTimes = PrayerService.forDate(
-          DateTime(now.year, now.month, now.day),
-          s,
-        );
         final plan = salawatPlan(
           every: s.salawatEvery,
-          from: s.salawatFrom,
-          to: s.salawatTo,
+          from: awake.from,
+          to: awake.to,
           fridayMore: s.salawatFriday,
           quietAtPrayers: s.salawatQuietPrayers,
-          prayerMinutes: [
-            for (final p in PrayerName.values)
-              if (p.isPrayer)
-                todayTimes.times[p]!.hour * 60 + todayTimes.times[p]!.minute,
-          ],
+          prayerMinutes: prayerMinutes,
           maxSlots: defaultTargetPlatform == TargetPlatform.android ? 120 : 16,
         );
         final salSound = details(

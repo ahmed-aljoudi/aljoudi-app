@@ -1461,4 +1461,37 @@ const Map<String, String> kStringsEs = {
   'hifz_review_list': "Repasa estas aleyas: {list}",
   'hifz_redo_wrong': "Repetir las fallidas",
   'hifz_new': "Otro tramo",
+  "hifz_voice_start": "Recitar en voz alta (el móvil escucha)",
+  "hifz_self_start": "Recitar en silencio (descúbrelo tú)",
+  "hifz_voice_hint":
+      "La página empieza en blanco y cada palabra que recites bien se escribe. Una palabra equivocada no se escribe y se te pide repetirla. Comprueba las palabras, no el tayuid ni las vocales. Necesita internet o el árabe sin conexión de los ajustes de Google del móvil.",
+  "hifz_listening": "Escuchando, recita de memoria",
+  "hifz_paused": "Toca el micrófono y continúa",
+  "hifz_repeat":
+      "No coincide. Repite desde después de la última palabra escrita",
+  "hifz_voice_none":
+      "El reconocimiento de voz no está disponible en este móvil. Puedes recitar en silencio.",
+  "hifz_voice_no_ar":
+      "Este móvil no tiene reconocimiento de voz en árabe. Añádelo en los ajustes de Google.",
+  "hifz_voice_net":
+      "El reconocimiento de voz necesita internet, o descarga el árabe sin conexión en los ajustes de Google.",
+  "hifz_voice_perm":
+      "Para oírte, la app necesita el micrófono. Permítelo en los ajustes del móvil.",
+  "hifz_mic_start": "Toca para que escuche",
+  "hifz_mic_stop": "Toca para parar",
+  "sec_sleep_quiet": "Hora de dormir",
+  "sleep_quiet": "Silenciar recordatorios al dormir",
+  "sleep_quiet_hint":
+      "Los recordatorios de istigfar y salawat callan en este tiempo. El adhan y los avisos de oración siguen funcionando.",
+  "sleep_from": "En silencio desde",
+  "sleep_until": "Y vuelven",
+  "sleep_until_fajr": "{n} min tras la iqama del Fayr",
+  "sleep_until_time": "A la hora que elija",
+  "sleep_today": "Hoy: en silencio desde {from}, vuelven a las {t}",
+  "salawat_e240": "Cada 4 horas",
+  "dl_adhan_use_all":
+      "El adhan se ha descargado. ¿Usarlo para todas las oraciones? (Puedes cambiarlo cuando quieras.)",
+  "dl_adhan_use_later": "Luego",
+  "dl_adhan_use_all_yes": "Sí, todas las oraciones",
+  "dl_adhan_set_all": "Este adhan es ahora para todas las oraciones.",
 };

@@ -7,6 +7,7 @@ import '../../l10n/strings.dart';
 import '../../services/adhan_downloads.dart';
 import '../../services/alert_sounds.dart';
 import '../../services/notification_service.dart';
+import '../../services/player_service.dart';
 import '../../services/prayer_service.dart';
 import '../../services/settings_service.dart';
 import '../../services/system_service.dart';
@@ -493,13 +494,42 @@ class AlertSoundsScreen extends StatelessWidget {
 class _DownloadableAdhans extends StatelessWidget {
   const _DownloadableAdhans();
 
+  /// ضغطة وحدة: ينزل الأذان (بدايته هادئة وتعلى بالتدريج) ويتخزّن
+  /// بالموبايل، وبعدها نسأله إذا يريده لكل الصلوات.
   Future<void> _download(BuildContext context, DownloadableAdhan a) async {
     final s = AppScope.read(context);
-    final fade = await AlertSoundsScreen.askFade(context);
-    if (fade == null || !context.mounted) return;
-    final ok = await AdhanDownloads.download(s, a, fade: fade);
+    await PlayerService.stop();
+    final ok = await AdhanDownloads.download(s, a, fade: true);
     if (!context.mounted) return;
-    showSnack(context, context.tr(ok ? 'dl_adhan_done' : 'dl_adhan_failed'));
+    if (!ok) {
+      showSnack(context, context.tr('dl_adhan_failed'));
+      return;
+    }
+    final all = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(a.title(ctx.isAr)),
+        content: Text(ctx.tr('dl_adhan_use_all')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.tr('dl_adhan_use_later')),
+          ),
+          FilledButton(
+            key: const ValueKey('dl_adhan_use_all'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.tr('dl_adhan_use_all_yes')),
+          ),
+        ],
+      ),
+    );
+    if (!context.mounted) return;
+    if (all == true) {
+      await s.setAllPrayerSounds(a.soundId);
+      if (context.mounted) showSnack(context, context.tr('dl_adhan_set_all'));
+    } else {
+      showSnack(context, context.tr('dl_adhan_done'));
+    }
   }
 
   void _info(BuildContext context, DownloadableAdhan a) {
@@ -592,10 +622,22 @@ class _DownloadableAdhans extends StatelessWidget {
         ],
       );
     } else {
-      trailing = FilledButton.tonalIcon(
-        onPressed: () => _download(context, a),
-        icon: const Icon(Icons.download),
-        label: Text(context.tr('dl_adhan_get')),
+      trailing = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // اسمعه قبل ما تنزله (يحتاج نت)
+          IconButton(
+            tooltip: context.tr('preview_sound'),
+            icon: const Icon(Icons.play_circle_outline),
+            onPressed: () =>
+                PlayerService.playUrl(a.url, a.title(context.isAr)),
+          ),
+          FilledButton.tonalIcon(
+            onPressed: () => _download(context, a),
+            icon: const Icon(Icons.download),
+            label: Text(context.tr('dl_adhan_get')),
+          ),
+        ],
       );
     }
     return ListTile(

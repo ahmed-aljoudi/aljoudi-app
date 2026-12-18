@@ -59,6 +59,15 @@ class AppInfo {
         'Fajr adhan, Masjid al-Haram: by forrecordings, Internet Archive, CC0 1.0.',
       );
       yield const LicenseEntryWithLineBreaks(
+        ['أذانات تنزل بضغطة - Downloadable adhan recordings'],
+        'Adhan by Aaqib Azeez: Wikimedia Commons, CC0 1.0 - '
+        'https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3\n'
+        'Long adhan ("Azan.ogg"): by Andrewler, Wikimedia Commons, '
+        'CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Azan.ogg\n'
+        'Changes: converted to one channel, with a soft fade-in at the start. '
+        'The files are downloaded to the phone from their source.',
+      );
+      yield const LicenseEntryWithLineBreaks(
         ['نص القرآن الكريم - Tanzil Quran Text'],
         'Quran text: Tanzil Quran Text (Simple), Tanzil Project - https://tanzil.net\n'
         'License: Creative Commons Attribution 3.0 (CC BY 3.0).\n'

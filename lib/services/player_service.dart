@@ -223,6 +223,24 @@ class PlayerService {
     unawaited(player.play());
   }
 
+  /// يسمّع ملف صوت من النت مرة وحدة (مثلاً تجربة أذان قبل تنزيله)
+  static Future<void> playUrl(String url, String title) async {
+    await init();
+    _reciter = null;
+    _queueSurahs = const [];
+    _queueAyahs = const [];
+    playingAyah.value = null;
+    now.value = null;
+    await player.setLoopMode(LoopMode.off);
+    await player.setAudioSource(
+      AudioSource.uri(
+        Uri.parse(url),
+        tag: MediaItem(id: 'url_$url', title: title, artist: 'الجودي'),
+      ),
+    );
+    unawaited(player.play());
+  }
+
   static Future<void> toggle() async {
     if (player.playing) {
       await player.pause();

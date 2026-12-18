@@ -1450,4 +1450,37 @@ const Map<String, String> kStringsSw = {
   'hifz_review_list': "Rudia aya hizi: {list}",
   'hifz_redo_wrong': "Rudia nilizokosea",
   'hifz_new': "Sehemu nyingine",
+  "hifz_voice_start": "Soma kwa sauti (simu inasikiliza)",
+  "hifz_self_start": "Soma kimya (fichua mwenyewe)",
+  "hifz_voice_hint":
+      "Ukurasa unaanza mtupu, na kila neno unalosoma sawasawa linaandikwa. Neno lisilo sahihi haliandikwi na unaombwa kurudia. Inakagua maneno, si tajwidi wala harakati. Inahitaji intaneti, au Kiarabu nje ya mtandao kutoka mipangilio ya Google.",
+  "hifz_listening": "Ninasikiliza, soma kwa kuhifadhi",
+  "hifz_paused": "Gusa maikrofoni kisha endelea",
+  "hifz_repeat":
+      "Haikulingana. Rudia kuanzia baada ya neno la mwisho lililoandikwa",
+  "hifz_voice_none":
+      "Utambuzi wa sauti haupatikani kwenye simu hii. Unaweza kusoma kimya.",
+  "hifz_voice_no_ar":
+      "Simu hii haina utambuzi wa sauti wa Kiarabu. Ongeza kutoka mipangilio ya Google.",
+  "hifz_voice_net":
+      "Utambuzi wa sauti unahitaji intaneti, au pakua Kiarabu nje ya mtandao kwenye mipangilio ya Google.",
+  "hifz_voice_perm":
+      "Ili kukusikia, programu inahitaji maikrofoni. Ruhusu kwenye mipangilio ya simu.",
+  "hifz_mic_start": "Gusa ili nisikilize",
+  "hifz_mic_stop": "Gusa kusimamisha",
+  "sec_sleep_quiet": "Wakati wa kulala",
+  "sleep_quiet": "Nyamazisha vikumbusho wakati wa kulala",
+  "sleep_quiet_hint":
+      "Vikumbusho vya istighfar na salawat vinanyamaza wakati huu. Adhana na arifa za swala zinaendelea.",
+  "sleep_from": "Kimya kuanzia",
+  "sleep_until": "Na kuanza tena",
+  "sleep_until_fajr": "Dakika {n} baada ya iqama ya Alfajiri",
+  "sleep_until_time": "Saa ninayochagua",
+  "sleep_today": "Leo: kimya kuanzia {from}, kuanza tena {t}",
+  "salawat_e240": "Kila saa 4",
+  "dl_adhan_use_all":
+      "Adhana imepakuliwa. Itumike kwa swala zote? (Unaweza kubadilisha wakati wowote.)",
+  "dl_adhan_use_later": "Baadaye",
+  "dl_adhan_use_all_yes": "Ndiyo, swala zote",
+  "dl_adhan_set_all": "Adhana hii sasa ni ya swala zote.",
 };

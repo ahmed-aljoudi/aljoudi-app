@@ -1473,4 +1473,37 @@ const Map<String, String> kStringsDe = {
   'hifz_review_list': "Wiederhole diese Verse: {list}",
   'hifz_redo_wrong': "Fehler wiederholen",
   'hifz_new': "Anderer Abschnitt",
+  "hifz_voice_start": "Laut rezitieren (das Handy hört zu)",
+  "hifz_self_start": "Still rezitieren (selbst aufdecken)",
+  "hifz_voice_hint":
+      "Die Seite ist leer, und jedes richtig rezitierte Wort wird geschrieben. Ein falsches Wort wird nicht geschrieben, und du wirst gebeten, es zu wiederholen. Geprüft werden die Wörter, nicht Tadschwid oder Vokalzeichen. Braucht Internet oder Arabisch offline aus den Google-Einstellungen des Handys.",
+  "hifz_listening": "Ich höre zu, rezitiere aus dem Gedächtnis",
+  "hifz_paused": "Tippe aufs Mikrofon und mach weiter",
+  "hifz_repeat":
+      "Das passte nicht. Wiederhole ab dem zuletzt geschriebenen Wort",
+  "hifz_voice_none":
+      "Spracherkennung ist auf diesem Handy nicht verfügbar. Du kannst still rezitieren.",
+  "hifz_voice_no_ar":
+      "Dieses Handy hat keine arabische Spracherkennung. Füge sie in den Google-Einstellungen hinzu.",
+  "hifz_voice_net":
+      "Spracherkennung braucht Internet, oder lade Arabisch offline in den Google-Einstellungen.",
+  "hifz_voice_perm":
+      "Um dich zu hören, braucht die App das Mikrofon. Erlaube es in den Handy-Einstellungen.",
+  "hifz_mic_start": "Tippen, damit ich zuhöre",
+  "hifz_mic_stop": "Tippen zum Anhalten",
+  "sec_sleep_quiet": "Schlafenszeit",
+  "sleep_quiet": "Erinnerungen im Schlaf stumm",
+  "sleep_quiet_hint":
+      "Istighfar- und Salawat-Erinnerungen schweigen in dieser Zeit. Adhan und Gebetshinweise laufen weiter.",
+  "sleep_from": "Stumm ab",
+  "sleep_until": "Und wieder an",
+  "sleep_until_fajr": "{n} Min. nach der Iqama des Fadschr",
+  "sleep_until_time": "Zu einer Uhrzeit meiner Wahl",
+  "sleep_today": "Heute: stumm ab {from}, wieder an um {t}",
+  "salawat_e240": "Alle 4 Stunden",
+  "dl_adhan_use_all":
+      "Der Adhan ist heruntergeladen. Für alle Gebete verwenden? (Jederzeit änderbar.)",
+  "dl_adhan_use_later": "Später",
+  "dl_adhan_use_all_yes": "Ja, alle Gebete",
+  "dl_adhan_set_all": "Dieser Adhan gilt jetzt für alle Gebete.",
 };

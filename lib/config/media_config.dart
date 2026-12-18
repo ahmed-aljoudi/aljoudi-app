@@ -130,10 +130,42 @@ class MediaConfig {
 
   // ---------------- أذانات تنزل بضغطة ----------------
   /// تسجيلات أذان تنزل من مصدرها مرة وحدة وتشتغل بعدها بدون نت.
-  /// فارغة هسه حسب طلب المهندس أحمد (نشلنا المؤذنين القدام).
-  /// لإضافة أذان: سطر DownloadableAdhan بس بعد ما نتأكد من رخصته،
+  /// ما نخلي ملف الصوت بالمستودع: الموبايل ينزله من مصدره وقت يختاره.
+  /// لإضافة أذان: سطر DownloadableAdhan بس بعد ما نتأكد من رخصته بصفحته،
   /// الاسم والبلد بس، بدون أي ذكر لمذهب.
-  static const List<DownloadableAdhan> downloadableAdhans = [];
+  /// ١٨ كانون الأول ٢٠٢٦: تأكدنا من رخصة هذول بصفحة كل ملف بويكيميديا.
+  /// ماكو أذان عراقي برخصة مفتوحة لحد هسه (ينتظر موافقة إسلام ويب أو
+  /// مؤذن يوقّع موافقة).
+  static const List<DownloadableAdhan> downloadableAdhans = [
+    DownloadableAdhan(
+      id: 'aaqib_azeez',
+      nameAr: 'أذان عاقب عزيز',
+      nameEn: 'Adhan by Aaqib Azeez',
+      countryAr: null,
+      countryEn: null,
+      url:
+          'https://upload.wikimedia.org/wikipedia/commons/7/7d/The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3',
+      sizeMb: 1.4,
+      minutes: '1:27',
+      credit: 'Aaqib Azeez (uploaded by Atcovi)',
+      license: 'CC0 1.0',
+      sourcePage:
+          'https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3',
+    ),
+    DownloadableAdhan(
+      id: 'azan_long',
+      nameAr: 'أذان طويل',
+      nameEn: 'Long adhan',
+      countryAr: null,
+      countryEn: null,
+      url: 'https://upload.wikimedia.org/wikipedia/commons/8/86/Azan.ogg',
+      sizeMb: 1.4,
+      minutes: '3:03',
+      credit: 'Andrewler, Wikimedia Commons',
+      license: 'CC BY-SA 4.0',
+      sourcePage: 'https://commons.wikimedia.org/wiki/File:Azan.ogg',
+    ),
+  ];
 
   static DownloadableAdhan? downloadableAdhan(String id) {
     for (final a in downloadableAdhans) {

@@ -1462,4 +1462,37 @@ const Map<String, String> kStringsMs = {
   'hifz_review_list': "Ulang kaji ayat ini: {list}",
   'hifz_redo_wrong': "Ulang yang silap",
   'hifz_new': "Bahagian lain",
+  "hifz_voice_start": "Tasmik dengan suara (telefon mendengar)",
+  "hifz_self_start": "Tasmik tanpa suara (buka sendiri)",
+  "hifz_voice_hint":
+      "Halaman bermula kosong, dan setiap perkataan yang anda baca dengan betul akan ditulis. Perkataan yang salah tidak ditulis dan anda diminta mengulang. Ia menyemak perkataan, bukan tajwid atau baris. Perlu internet, atau bahasa Arab luar talian daripada tetapan Google telefon.",
+  "hifz_listening": "Sedang mendengar, bacalah dari hafalan",
+  "hifz_paused": "Ketik mikrofon dan teruskan",
+  "hifz_repeat":
+      "Tidak sepadan. Ulang dari selepas perkataan terakhir yang ditulis",
+  "hifz_voice_none":
+      "Pengecaman suara tiada pada telefon ini. Anda boleh tasmik tanpa suara.",
+  "hifz_voice_no_ar":
+      "Telefon ini tiada pengecaman suara bahasa Arab. Tambah daripada tetapan Google.",
+  "hifz_voice_net":
+      "Pengecaman suara perlukan internet, atau muat turun bahasa Arab luar talian daripada tetapan Google.",
+  "hifz_voice_perm":
+      "Untuk mendengar, aplikasi perlukan kebenaran mikrofon. Benarkan dalam tetapan telefon.",
+  "hifz_mic_start": "Ketik supaya saya mendengar",
+  "hifz_mic_stop": "Ketik untuk berhenti",
+  "sec_sleep_quiet": "Waktu tidur",
+  "sleep_quiet": "Senyapkan peringatan semasa tidur",
+  "sleep_quiet_hint":
+      "Peringatan istighfar dan selawat senyap pada waktu ini. Azan dan makluman solat terus berfungsi.",
+  "sleep_from": "Senyap mulai jam",
+  "sleep_until": "Dan bermula semula",
+  "sleep_until_fajr": "{n} minit selepas iqamah Subuh",
+  "sleep_until_time": "Pada jam pilihan saya",
+  "sleep_today": "Hari ini: senyap dari {from}, bermula semula {t}",
+  "salawat_e240": "Setiap 4 jam",
+  "dl_adhan_use_all":
+      "Azan sudah dimuat turun. Guna untuk semua solat? (Boleh tukar bila-bila masa.)",
+  "dl_adhan_use_later": "Nanti",
+  "dl_adhan_use_all_yes": "Ya, semua solat",
+  "dl_adhan_set_all": "Azan ini kini untuk semua solat.",
 };

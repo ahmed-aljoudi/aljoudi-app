@@ -1473,4 +1473,37 @@ const Map<String, String> kStringsSo = {
   'hifz_review_list': "Dib u eeg aayadahan: {list}",
   'hifz_redo_wrong': "Ku celi kuwii aan ku qaldamay",
   'hifz_new': "Qayb kale",
+  "hifz_voice_start": "Cod ku akhri (taleefanku wuu dhegeysanayaa)",
+  "hifz_self_start": "Aamus ku akhri (adigu fur)",
+  "hifz_voice_hint":
+      "Boggu waa bannaan yahay, eray kasta oo aad si sax ah u akhrido waa la qorayaa. Eray khaldan lama qorayo, waxaana lagu weydiinayaa inaad ku celiso. Wuxuu hubiyaa erayada, ma aha tajwiidka iyo shaqalka. Waxay u baahan tahay internet, ama Carabi offline ah oo laga helo goobaha Google.",
+  "hifz_listening": "Waan dhegeysanayaa, xifdigaaga ka akhri",
+  "hifz_paused": "Taabo makarafoonka oo sii wad",
+  "hifz_repeat":
+      "Ma waafaqsanayn. Ku celi kadib erayga ugu dambeeyay ee la qoray",
+  "hifz_voice_none":
+      "Aqoonsiga codka kuma jiro taleefankan. Waxaad ku akhrin kartaa aamus.",
+  "hifz_voice_no_ar":
+      "Taleefankan ma laha aqoonsiga codka Carabiga. Ku dar goobaha Google.",
+  "hifz_voice_net":
+      "Aqoonsiga codku wuxuu u baahan yahay internet, ama soo deji Carabiga offline-ka goobaha Google.",
+  "hifz_voice_perm":
+      "Si uu kuu maqlo, abka wuxuu u baahan yahay makarafoonka. Ka oggolow goobaha taleefanka.",
+  "hifz_mic_start": "Taabo si aan u dhegeysto",
+  "hifz_mic_stop": "Taabo si aad u joojiso",
+  "sec_sleep_quiet": "Waqtiga hurdada",
+  "sleep_quiet": "Xasuusiyeyaasha aamusi marka aan seexdo",
+  "sleep_quiet_hint":
+      "Xasuusinta istighfaarka iyo salawaadka way aamusaan waqtigan. Aadaanka iyo digniinaha salaadda way shaqeeyaan.",
+  "sleep_from": "Aamus laga bilaabo",
+  "sleep_until": "Oo dib u bilow",
+  "sleep_until_fajr": "{n} daqiiqo kadib iqaamada Subax",
+  "sleep_until_time": "Saacad aan doorto",
+  "sleep_today": "Maanta: aamus laga bilaabo {from}, dib u bilow {t}",
+  "salawat_e240": "4tii saacadoodba",
+  "dl_adhan_use_all":
+      "Aadaanka waa la soo dejiyay. Ma u isticmaalnaa salaadaha oo dhan? (Waad beddeli kartaa wakhti kasta.)",
+  "dl_adhan_use_later": "Mar dambe",
+  "dl_adhan_use_all_yes": "Haa, salaadaha oo dhan",
+  "dl_adhan_set_all": "Aadaankan hadda waa salaadaha oo dhan.",
 };

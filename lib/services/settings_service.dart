@@ -12,6 +12,7 @@ import '../data/adhkar_data.dart';
 import '../l10n/strings.dart';
 import 'alert_sounds.dart';
 import 'quran_service.dart';
+import 'salawat.dart' show nearestDhikrEvery;
 import 'tajweed.dart';
 
 /// طرق حساب مواقيت الصلاة المتاحة بالإعدادات
@@ -384,8 +385,20 @@ class SettingsService extends ChangeNotifier {
   bool salawatQuietPrayers = true; // يسكت قرب أوقات الصلاة
   bool salawatFriday = true; // أكثر يوم الجمعة
   String salawatSound = 'tone_soft';
-  int dhikrEveryHours = 3;
+
+  /// كل كم دقيقة تذكير الاستغفار والذكر (من kDhikrEvery)
+  int dhikrEvery = 180;
   String dhikrSound = 'tone_short';
+
+  // ---------- وقت النوم: تسكت التذكيرات الدورية ----------
+  /// الصلاة على النبي ﷺ والاستغفار يسكتون من [sleepFrom] لحد ما تمر
+  /// [sleepAfterFajr] دقيقة بعد إقامة الفجر (أو لحد [sleepTo] إذا
+  /// [sleepUntilFajr] مطفي). الأذان وتنبيهات الصلاة ما يتأثرون.
+  bool sleepQuietOn = true;
+  int sleepFrom = 22 * 60;
+  bool sleepUntilFajr = true;
+  int sleepAfterFajr = 30;
+  int sleepTo = 6 * 60;
 
   // ---------- الصلوات المستحبة والتذكيرات الإضافية ----------
   bool fajrWakeOn = false; // منبّه قبل الفجر
@@ -663,7 +676,16 @@ class SettingsService extends ChangeNotifier {
     salawatQuietPrayers = _prefs.getBool('salawatQuietPrayers') ?? true;
     salawatFriday = _prefs.getBool('salawatFriday') ?? true;
     salawatSound = _prefs.getString('salawatSound') ?? 'tone_soft';
-    dhikrEveryHours = _prefs.getInt('dhikrEveryHours') ?? 3;
+    // كانت بالساعات قبل، هسه بالدقائق (٣٠ دقيقة لحد ٤ ساعات)
+    final oldHours = _prefs.getInt('dhikrEveryHours');
+    dhikrEvery = nearestDhikrEvery(
+      _prefs.getInt('dhikrEveryMin') ?? (oldHours ?? 3) * 60,
+    );
+    sleepQuietOn = _prefs.getBool('sleepQuietOn') ?? true;
+    sleepFrom = _prefs.getInt('sleepFrom') ?? 22 * 60;
+    sleepUntilFajr = _prefs.getBool('sleepUntilFajr') ?? true;
+    sleepAfterFajr = _prefs.getInt('sleepAfterFajr') ?? 30;
+    sleepTo = _prefs.getInt('sleepTo') ?? 6 * 60;
     dhikrSound = _prefs.getString('dhikrSound') ?? 'tone_short';
     fajrWakeOn = _prefs.getBool('fajrWakeOn') ?? false;
     fajrWakeMinutes = _prefs.getInt('fajrWakeMinutes') ?? 30;
@@ -1411,15 +1433,36 @@ class SettingsService extends ChangeNotifier {
 
   Future<void> setDhikrReminder({
     bool? on,
-    int? everyHours,
+    int? everyMinutes,
     String? sound,
   }) async {
     if (on != null) dhikrReminderOn = on;
-    if (everyHours != null) dhikrEveryHours = everyHours;
+    if (everyMinutes != null) dhikrEvery = nearestDhikrEvery(everyMinutes);
     if (sound != null) dhikrSound = sound;
     await _prefs.setBool('dhikrReminderOn', dhikrReminderOn);
-    await _prefs.setInt('dhikrEveryHours', dhikrEveryHours);
+    await _prefs.setInt('dhikrEveryMin', dhikrEvery);
     await _prefs.setString('dhikrSound', dhikrSound);
+    notifyListeners();
+  }
+
+  /// وقت النوم للتذكيرات الدورية (كله اختياري)
+  Future<void> setSleepQuiet({
+    bool? on,
+    int? from,
+    bool? untilFajr,
+    int? afterFajr,
+    int? to,
+  }) async {
+    if (on != null) sleepQuietOn = on;
+    if (from != null) sleepFrom = from % 1440;
+    if (untilFajr != null) sleepUntilFajr = untilFajr;
+    if (afterFajr != null) sleepAfterFajr = afterFajr.clamp(0, 180);
+    if (to != null) sleepTo = to % 1440;
+    await _prefs.setBool('sleepQuietOn', sleepQuietOn);
+    await _prefs.setInt('sleepFrom', sleepFrom);
+    await _prefs.setBool('sleepUntilFajr', sleepUntilFajr);
+    await _prefs.setInt('sleepAfterFajr', sleepAfterFajr);
+    await _prefs.setInt('sleepTo', sleepTo);
     notifyListeners();
   }
 
@@ -1476,8 +1519,13 @@ class SettingsService extends ChangeNotifier {
     sleepAdhkarMinute,
     adhkarSound,
     dhikrReminderOn,
-    dhikrEveryHours,
+    dhikrEvery,
     dhikrSound,
+    sleepQuietOn,
+    sleepFrom,
+    sleepUntilFajr,
+    sleepAfterFajr,
+    sleepTo,
     salawatOn,
     salawatEvery,
     salawatFrom,

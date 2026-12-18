@@ -1457,4 +1457,36 @@ const Map<String, String> kStringsId = {
   'hifz_review_list': "Ulangi ayat ini: {list}",
   'hifz_redo_wrong': "Ulangi yang salah",
   'hifz_new': "Bagian lain",
+  "hifz_voice_start": "Setor dengan suara (ponsel mendengarkan)",
+  "hifz_self_start": "Setor tanpa suara (buka sendiri)",
+  "hifz_voice_hint":
+      "Halaman dimulai kosong, dan setiap kata yang Anda baca dengan benar akan tertulis. Kata yang salah tidak ditulis dan Anda diminta mengulang. Yang diperiksa kata-katanya, bukan tajwid atau harakat. Perlu internet, atau bahasa Arab offline dari pengaturan Google di ponsel.",
+  "hifz_listening": "Mendengarkan, bacalah dari hafalan",
+  "hifz_paused": "Ketuk mikrofon lalu lanjutkan",
+  "hifz_repeat": "Tidak cocok. Ulangi dari setelah kata terakhir yang tertulis",
+  "hifz_voice_none":
+      "Pengenalan suara tidak tersedia di ponsel ini. Anda bisa setor tanpa suara.",
+  "hifz_voice_no_ar":
+      "Ponsel ini tidak punya pengenalan suara bahasa Arab. Tambahkan dari pengaturan Google.",
+  "hifz_voice_net":
+      "Pengenalan suara perlu internet, atau unduh bahasa Arab offline dari pengaturan Google.",
+  "hifz_voice_perm":
+      "Agar bisa mendengar, aplikasi perlu izin mikrofon. Izinkan dari pengaturan ponsel.",
+  "hifz_mic_start": "Ketuk agar saya mendengar",
+  "hifz_mic_stop": "Ketuk untuk berhenti",
+  "sec_sleep_quiet": "Waktu tidur",
+  "sleep_quiet": "Senyapkan pengingat saat tidur",
+  "sleep_quiet_hint":
+      "Pengingat istighfar dan shalawat senyap pada waktu ini. Azan dan pemberitahuan salat tetap berjalan.",
+  "sleep_from": "Senyap mulai pukul",
+  "sleep_until": "Dan aktif lagi",
+  "sleep_until_fajr": "{n} menit setelah iqamah Subuh",
+  "sleep_until_time": "Pada jam pilihan saya",
+  "sleep_today": "Hari ini: senyap dari {from}, aktif lagi {t}",
+  "salawat_e240": "Setiap 4 jam",
+  "dl_adhan_use_all":
+      "Azan sudah diunduh. Pakai untuk semua salat? (Bisa diubah kapan saja.)",
+  "dl_adhan_use_later": "Nanti",
+  "dl_adhan_use_all_yes": "Ya, semua salat",
+  "dl_adhan_set_all": "Azan ini sekarang untuk semua salat.",
 };
