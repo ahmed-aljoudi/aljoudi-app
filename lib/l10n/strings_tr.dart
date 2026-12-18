@@ -1367,4 +1367,7 @@ const Map<String, String> kStringsTr = {
   'takbeer_added':
       'Tekbir sesi eklendi. Herhangi bir namaz veya uyarı için seçebilirsiniz.',
   'takbeer_failed': 'Bu telefonda tekbir sesi hazırlanamadı.',
+  'dhikr_rec_title': 'İnsan sesi kayıtları',
+  'dhikr_rec_hint':
+      '{n} duanın gerçek kaydı var ve onun yerine çalınır. Diğerleri telefon sesiyle okunur.',
 };

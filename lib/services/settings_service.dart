@@ -288,7 +288,15 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setDhikrTts({String? voice, double? pitch}) async {
+  Future<void> setDhikrTts({
+    String? voice,
+    double? pitch,
+    bool? recordings,
+  }) async {
+    if (recordings != null) {
+      dhikrRecordings = recordings;
+      await _prefs.setBool('dhikrRecordings', recordings);
+    }
     if (voice != null) {
       dhikrTtsVoice = voice;
       await _prefs.setString('dhikrTtsVoice', voice);
@@ -389,6 +397,9 @@ class SettingsService extends ChangeNotifier {
 
   /// طبقة الصوت: ١ عادية، أقل = أعمق
   double dhikrTtsPitch = 1.0;
+
+  /// الدعاء اللي إله تسجيل حقيقي يشتغل بالتسجيل بدل صوت الموبايل
+  bool dhikrRecordings = true;
   bool dailyHadithOn = false; // حديث ونصيحة اليوم
   int dailyHadithMinute = 9 * 60;
   // طلب التقييم: مرة وحدة بس، بعد استعمال حقيقي (مو أول ما يفتح التطبيق)
@@ -656,6 +667,7 @@ class SettingsService extends ChangeNotifier {
     adhkarAudioOn = _prefs.getBool('adhkarAudioOn') ?? true;
     dhikrTtsVoice = _prefs.getString('dhikrTtsVoice') ?? '';
     dhikrTtsPitch = (_prefs.getDouble('dhikrTtsPitch') ?? 1.0).clamp(0.5, 1.5);
+    dhikrRecordings = _prefs.getBool('dhikrRecordings') ?? true;
     dailyHadithOn = _prefs.getBool('dailyHadithOn') ?? false;
     dailyHadithMinute = _prefs.getInt('dailyHadithMinute') ?? 9 * 60;
     usedDays = (_prefs.getStringList('usedDays') ?? const []).toSet();

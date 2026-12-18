@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/adhkar_data.dart';
 import '../../l10n/strings.dart';
 import '../../services/dhikr_voice.dart';
 import '../../services/settings_service.dart';
@@ -96,6 +97,16 @@ class _DhikrVoiceSheetState extends State<_DhikrVoiceSheet> {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
+            if (recordedDuaCount() > 0)
+              SwitchListTile(
+                key: const ValueKey('dhikr_recordings'),
+                title: Text(context.tr('dhikr_rec_title')),
+                subtitle: Text(
+                  context.tr('dhikr_rec_hint', {'n': recordedDuaCount()}),
+                ),
+                value: s.dhikrRecordings,
+                onChanged: (v) => s.setDhikrTts(recordings: v),
+              ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: SegmentedButton<bool>(

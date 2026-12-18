@@ -205,6 +205,24 @@ class PlayerService {
     unawaited(player.play());
   }
 
+  /// يشغّل مقطع قصير مرة وحدة من ملفات التطبيق (مثل تسجيل دعاء)
+  static Future<void> playClip(String asset, String title) async {
+    await init();
+    _reciter = null;
+    _queueSurahs = const [];
+    _queueAyahs = const [];
+    playingAyah.value = null;
+    now.value = null;
+    await player.setLoopMode(LoopMode.off);
+    await player.setAudioSource(
+      AudioSource.asset(
+        asset,
+        tag: MediaItem(id: 'clip_$asset', title: title, artist: 'الجودي'),
+      ),
+    );
+    unawaited(player.play());
+  }
+
   static Future<void> toggle() async {
     if (player.playing) {
       await player.pause();

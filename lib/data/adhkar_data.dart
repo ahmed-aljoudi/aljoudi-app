@@ -13,6 +13,10 @@ class Dhikr {
   final int count;
   final String? virtue; // فضل الذكر
   final String? source; // المصدر
+
+  /// تسجيل حقيقي لصوت إنسان (اسم ملف داخل assets/duas). إذا موجود يشتغل
+  /// بدل صوت قارئ الموبايل، وإذا لا يبقى صوت الموبايل.
+  final String? audio;
   const Dhikr({
     this.text,
     this.quran,
@@ -23,7 +27,11 @@ class Dhikr {
     this.count = 1,
     this.virtue,
     this.source,
+    this.audio,
   });
+
+  /// مسار ملف التسجيل داخل التطبيق
+  String? get audioAsset => audio == null ? null : 'assets/duas/$audio';
 
   /// العنوان حسب لغة الواجهة. نص الذكر نفسه يبقى عربي دائماً.
   String? titleFor(bool isAr) => isAr ? title : (titleEn ?? title);
@@ -937,4 +945,16 @@ AdhkarCategory? adhkarById(String id, {DateTime? now}) {
     if (c.id == key) return c;
   }
   return null;
+}
+
+/// كم دعاء إله تسجيل حقيقي بصوت إنسان داخل التطبيق
+int recordedDuaCount() {
+  final seen = <String>{};
+  for (final c in kAdhkar) {
+    for (final d in [...c.items, ...c.more]) {
+      final a = d.audio;
+      if (a != null) seen.add(a);
+    }
+  }
+  return seen.length;
 }

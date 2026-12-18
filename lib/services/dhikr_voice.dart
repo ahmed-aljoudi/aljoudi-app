@@ -1,5 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'dart:async';
+
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:just_audio/just_audio.dart';
+
+import 'player_service.dart';
 
 /// صوت عربي من أصوات قارئ الموبايل
 class TtsVoice {
@@ -103,10 +108,48 @@ class DhikrVoice {
     }
   }
 
+  static StreamSubscription<ProcessingState>? _clipSub;
+  static bool _clip = false;
+
+  /// يشغّل تسجيل حقيقي لدعاء (ملف داخل التطبيق). [key] نص الذكر
+  /// حتى الزر يعرف شنو شغّال. ترجع false إذا الملف ما اشتغل.
+  static Future<bool> playRecording(
+    String asset,
+    String key, {
+    String title = '',
+  }) async {
+    try {
+      await stop();
+      _clip = true;
+      playing.value = key;
+      await _clipSub?.cancel();
+      _clipSub = PlayerService.player.processingStateStream.listen((st) {
+        if (st == ProcessingState.completed && playing.value == key) {
+          playing.value = null;
+          _clip = false;
+        }
+      });
+      await PlayerService.playClip(asset, title);
+      return true;
+    } catch (_) {
+      playing.value = null;
+      _clip = false;
+      return false;
+    }
+  }
+
   static Future<void> stop() async {
     playing.value = null;
     try {
       await _tts?.stop();
     } catch (_) {}
+    if (_clip) {
+      _clip = false;
+      await _clipSub?.cancel();
+      _clipSub = null;
+      try {
+        await PlayerService.stop();
+      } catch (_) {}
+    }
   }
 }

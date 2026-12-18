@@ -1301,4 +1301,7 @@ const Map<String, String> kStringsEn = {
   'takbeer_added':
       'Takbeer sound added. Pick it for any prayer or alert, and play it to listen.',
   'takbeer_failed': 'Could not prepare the takbeer sound on this phone.',
+  'dhikr_rec_title': 'Human recordings',
+  'dhikr_rec_hint':
+      '{n} supplications have a real recording that plays instead. The rest use the phone voice.',
 };

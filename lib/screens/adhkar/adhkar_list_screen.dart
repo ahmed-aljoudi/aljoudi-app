@@ -475,6 +475,17 @@ class _ListenButton extends StatelessWidget {
       return;
     }
     final s = AppScope.read(context);
+    // تسجيل حقيقي إذا موجود ومختار، وإلا صوت الموبايل
+    final rec = dhikr.audioAsset;
+    if (rec != null && s.dhikrRecordings) {
+      final isAr = isArabicBase(s.language);
+      final played = await DhikrVoice.playRecording(
+        rec,
+        text,
+        title: dhikr.titleFor(isAr) ?? '',
+      );
+      if (played) return;
+    }
     final ok = await DhikrVoice.speak(
       text,
       voice: s.dhikrTtsVoice,
