@@ -1,3 +1,4 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 // معاينة اللغات الجديدة (الأحرف اللاتينية بس، لأن جهاز الاختبار ما بيه خطوط
 // الصيني والتاميل والمليالم؛ الموبايل يستعمل خطوط النظام).
 //   flutter test tool/screenshots/languages_preview_test.dart --update-goldens
