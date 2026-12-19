@@ -1494,4 +1494,44 @@ const Map<String, String> kStringsUz = {
   'recite_silent': 'Hozir ovoz chiqarib oʻqiy olmayman',
   'recite_voice': 'Ovozga qaytish',
   'recite_silent_hint': 'Kuzatib boring: soʻz yoki oyatni oching',
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Qiroatni ovoz orqali tekshirish',
+  'tarteel_intro':
+      'Mushaf sahifasida o\'qiyotganingizda ilova sizni qanday tinglashini tanlang.',
+  'tarteel_engine_google': 'Telefonning nutq xizmati (Google)',
+  'tarteel_engine_google_hint':
+      'Standart. So\'zlar siz o\'qiganingiz sari chiqadi; odatda internet kerak.',
+  'tarteel_engine_tarteel': 'Telefonda Tarteel (oflayn)',
+  'tarteel_engine_tarteel_hint':
+      'Qur\'on qiroatida o\'qitilgan model telefoningizda ishlaydi va ovozingiz hech qachon qurilmadan chiqmaydi. So\'zlar har bir to\'xtashdan keyin chiqadi.',
+  'tarteel_not_ready':
+      'Quyidagi ikki fayldan birini yuklab oling. Ungacha telefon xizmati ishlatiladi.',
+  'tarteel_models': 'Model fayli',
+  'tarteel_tiny': 'Yengil ({mb} MB)',
+  'tarteel_tiny_hint': 'Tezroq, ko\'pchilik telefonlarga mos.',
+  'tarteel_base': 'Aniqroq ({mb} MB)',
+  'tarteel_base_hint':
+      'Kamroq xato qiladi, lekin sekinroq va kuchliroq telefon talab qiladi.',
+  'tarteel_download': 'Yuklab olish ({mb} MB)',
+  'tarteel_downloading': 'Yuklanmoqda… {p}%',
+  'tarteel_cancel': 'Bekor qilish',
+  'tarteel_use': 'Shuni ishlatish',
+  'tarteel_in_use': 'Hozir ishlatilmoqda',
+  'tarteel_delete_title': 'Model faylini o\'chirish',
+  'tarteel_delete_msg':
+      'Fayl telefoningizdan o\'chiriladi, uni istalgan vaqtda qayta yuklab olishingiz mumkin. Ishonchingiz komilmi?',
+  'tarteel_err_net':
+      'Yuklab olish tugamadi. Internetni tekshirib, qayta urinib ko\'ring.',
+  'tarteel_err_check':
+      'Fayl to\'liq emas yoki o\'zgargan holda keldi, shuning uchun ishlatilmadi. Iltimos, qayta yuklab oling.',
+  'tarteel_wifi': 'Faqat bir marta yuklanadi; Wi-Fi orqali yaxshiroq.',
+  'tarteel_credit':
+      'Qiroatni tanish modeli: Tarteel AI, Apache-2.0 litsenziyasi ostida, whisper.cpp formatiga o\'tkazilgan. OpenAI Whisper asosida (MIT litsenziyasi).',
+  'tarteel_fallback':
+      'Tarteel bu telefonda ishga tushmadi, shuning uchun telefon xizmatiga o\'tdik.',
+  'recite_engine_google': 'Tinglash: telefon xizmati',
+  'recite_engine_offline': 'Tinglash: Tarteel, oflayn',
+  'about_privacy_tarteel':
+      '• Agar qiroatni tekshirish uchun oflayn Tarteel rejimini tanlasangiz, ovozingiz aynan telefoningizning o\'zida so\'zlarga aylantiriladi va undan hech qachon chiqmaydi, Aljoodi esa uni saqlamaydi. Model fayli bir marta GitHub saytidagi Aljoodi sahifasidan yuklab olinadi.',
 };

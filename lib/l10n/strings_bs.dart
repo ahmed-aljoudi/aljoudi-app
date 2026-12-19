@@ -1478,4 +1478,43 @@ const Map<String, String> kStringsBs = {
   'recite_silent': 'Ne mogu sada učiti naglas',
   'recite_voice': 'Nazad na glas',
   'recite_silent_hint': 'Prati: otkrij riječ ili ajet',
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Provjera učenja glasom',
+  'tarteel_intro':
+      'Odaberite kako vas aplikacija sluša dok učite na stranici mushafa.',
+  'tarteel_engine_google': 'Glasovna usluga telefona (Google)',
+  'tarteel_engine_google_hint':
+      'Zadano. Riječi se pojavljuju dok učite; obično treba internet.',
+  'tarteel_engine_tarteel': 'Tarteel na telefonu (bez interneta)',
+  'tarteel_engine_tarteel_hint':
+      'Model treniran na učenju Kur\'ana radi na vašem telefonu, a vaš glas nikad ne napušta uređaj. Riječi se pojavljuju nakon svake pauze.',
+  'tarteel_not_ready':
+      'Preuzmite jedan od dva fajla ispod. Do tada se koristi usluga telefona.',
+  'tarteel_models': 'Fajl modela',
+  'tarteel_tiny': 'Lagani ({mb} MB)',
+  'tarteel_tiny_hint': 'Brži i odgovara većini telefona.',
+  'tarteel_base': 'Precizniji ({mb} MB)',
+  'tarteel_base_hint': 'Griješi manje, ali je sporiji i treba jači telefon.',
+  'tarteel_download': 'Preuzmi ({mb} MB)',
+  'tarteel_downloading': 'Preuzimanje… {p}%',
+  'tarteel_cancel': 'Otkaži',
+  'tarteel_use': 'Koristi ovaj',
+  'tarteel_in_use': 'Trenutno u upotrebi',
+  'tarteel_delete_title': 'Izbriši fajl modela',
+  'tarteel_delete_msg':
+      'Fajl će biti uklonjen s vašeg telefona, a možete ga ponovo preuzeti bilo kada. Jeste li sigurni?',
+  'tarteel_err_net':
+      'Preuzimanje nije završeno. Provjerite vezu i pokušajte ponovo.',
+  'tarteel_err_check':
+      'Fajl je stigao nepotpun ili izmijenjen, pa nije korišten. Molimo preuzmite ga ponovo.',
+  'tarteel_wifi': 'Preuzima se samo jednom; najbolje preko Wi-Fi mreže.',
+  'tarteel_credit':
+      'Model za prepoznavanje učenja: Tarteel AI, pod licencom Apache-2.0, pretvoren u format whisper.cpp. Zasnovan na OpenAI Whisper (MIT licenca).',
+  'tarteel_fallback':
+      'Tarteel se nije pokrenuo na ovom telefonu, pa smo prešli na uslugu telefona.',
+  'recite_engine_google': 'Slušanje: usluga telefona',
+  'recite_engine_offline': 'Slušanje: Tarteel, bez interneta',
+  'about_privacy_tarteel':
+      '• Ako za provjeru učenja odaberete Tarteel bez interneta, vaš glas se pretvara u riječi na samom vašem telefonu i nikad ga ne napušta, a Aljoodi ga ne čuva. Fajl modela se preuzima jednom sa stranice Aljoodi na platformi GitHub.',
 };

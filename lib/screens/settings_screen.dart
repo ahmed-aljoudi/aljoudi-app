@@ -15,6 +15,7 @@ import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/quran_font_picker.dart';
+import 'quran/recite_engine_screen.dart';
 import 'audio/listen_screen.dart';
 import 'settings/alert_sounds_screen.dart';
 import '../services/app_icon_service.dart';
@@ -311,6 +312,18 @@ class SettingsScreen extends StatelessWidget {
                 subtitle: context.tr('ayah_save_data_hint'),
                 value: s.ayahSaveData,
                 onChanged: s.setAyahSaveData,
+              ),
+              _HubRow(
+                key: const ValueKey('recite_engine_hub'),
+                icon: Icons.mic_rounded,
+                tint: const Color(0xFF43A047),
+                title: context.tr('tarteel_title'),
+                value: context.tr(
+                  s.reciteEngine == 'tarteel'
+                      ? 'recite_engine_offline'
+                      : 'recite_engine_google',
+                ),
+                page: const ReciteEngineScreen(),
               ),
               _OfflineTile(ids: [s.translationId, s.tafsirId]),
               const _AudioDownloadsTile(),

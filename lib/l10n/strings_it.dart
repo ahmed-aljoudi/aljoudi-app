@@ -1509,4 +1509,44 @@ const Map<String, String> kStringsIt = {
   'recite_silent': 'Non posso recitare ad alta voce ora',
   'recite_voice': 'Torna alla voce',
   'recite_silent_hint': 'Segui: scopri una parola o un versetto',
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Verifica della recitazione con la voce',
+  'tarteel_intro':
+      'Scegli come l\'app ti ascolta mentre reciti sulla pagina del mushaf.',
+  'tarteel_engine_google': 'Servizio vocale del telefono (Google)',
+  'tarteel_engine_google_hint':
+      'Predefinito. Le parole compaiono mentre reciti; di solito serve internet.',
+  'tarteel_engine_tarteel': 'Tarteel sul telefono (offline)',
+  'tarteel_engine_tarteel_hint':
+      'Un modello addestrato sulla recitazione del Corano funziona sul tuo telefono, e la tua voce non lascia mai il dispositivo. Le parole compaiono dopo ogni pausa.',
+  'tarteel_not_ready':
+      'Scarica uno dei due file qui sotto. Fino ad allora si usa il servizio del telefono.',
+  'tarteel_models': 'File del modello',
+  'tarteel_tiny': 'Leggero ({mb} MB)',
+  'tarteel_tiny_hint': 'Più veloce, adatto alla maggior parte dei telefoni.',
+  'tarteel_base': 'Più preciso ({mb} MB)',
+  'tarteel_base_hint':
+      'Sbaglia meno, ma è più lento e richiede un telefono più potente.',
+  'tarteel_download': 'Scarica ({mb} MB)',
+  'tarteel_downloading': 'Download in corso… {p}%',
+  'tarteel_cancel': 'Annulla',
+  'tarteel_use': 'Usa questo',
+  'tarteel_in_use': 'In uso ora',
+  'tarteel_delete_title': 'Elimina il file del modello',
+  'tarteel_delete_msg':
+      'Il file verrà rimosso dal tuo telefono e potrai scaricarlo di nuovo in qualsiasi momento. Sei sicuro?',
+  'tarteel_err_net':
+      'Il download non è stato completato. Controlla la connessione e riprova.',
+  'tarteel_err_check':
+      'Il file è arrivato incompleto o modificato, quindi non è stato usato. Scaricalo di nuovo.',
+  'tarteel_wifi': 'Si scarica una sola volta; meglio con il Wi-Fi.',
+  'tarteel_credit':
+      'Modello di riconoscimento della recitazione: Tarteel AI, con licenza Apache-2.0, convertito nel formato whisper.cpp. Basato su OpenAI Whisper (licenza MIT).',
+  'tarteel_fallback':
+      'Tarteel non si è avviato su questo telefono, quindi siamo passati al servizio del telefono.',
+  'recite_engine_google': 'Ascolto: servizio del telefono',
+  'recite_engine_offline': 'Ascolto: Tarteel, offline',
+  'about_privacy_tarteel':
+      '• Se scegli Tarteel offline per la verifica della recitazione, la tua voce viene trasformata in parole sul tuo stesso telefono e non lo lascia mai, e Aljoodi non la conserva. Il file del modello si scarica una volta dalla pagina di Aljoodi su GitHub.',
 };

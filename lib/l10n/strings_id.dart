@@ -1503,4 +1503,44 @@ const Map<String, String> kStringsId = {
   "recite_silent": "Tidak bisa membaca bersuara sekarang",
   "recite_voice": "Kembali ke suara",
   "recite_silent_hint": "Ikuti sendiri: buka kata atau ayat",
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Cek bacaan dengan suara',
+  'tarteel_intro':
+      'Pilih cara aplikasi mendengarkan saat Anda membaca di halaman mushaf.',
+  'tarteel_engine_google': 'Layanan suara ponsel (Google)',
+  'tarteel_engine_google_hint':
+      'Bawaan. Kata-kata muncul saat Anda membaca; biasanya perlu internet.',
+  'tarteel_engine_tarteel': 'Tarteel di ponsel (offline)',
+  'tarteel_engine_tarteel_hint':
+      'Model yang dilatih dengan bacaan Al-Qur\'an berjalan di ponsel Anda, dan suara Anda tidak pernah keluar dari perangkat. Kata-kata muncul setelah setiap jeda.',
+  'tarteel_not_ready':
+      'Unduh salah satu dari dua file di bawah. Sampai saat itu, layanan ponsel yang dipakai.',
+  'tarteel_models': 'File model',
+  'tarteel_tiny': 'Ringan ({mb} MB)',
+  'tarteel_tiny_hint': 'Lebih cepat dan cocok untuk kebanyakan ponsel.',
+  'tarteel_base': 'Lebih akurat ({mb} MB)',
+  'tarteel_base_hint':
+      'Lebih sedikit salah, tetapi lebih lambat dan butuh ponsel yang lebih kuat.',
+  'tarteel_download': 'Unduh ({mb} MB)',
+  'tarteel_downloading': 'Mengunduh… {p}%',
+  'tarteel_cancel': 'Batal',
+  'tarteel_use': 'Pakai ini',
+  'tarteel_in_use': 'Sedang dipakai',
+  'tarteel_delete_title': 'Hapus file model',
+  'tarteel_delete_msg':
+      'File akan dihapus dari ponsel Anda, dan Anda bisa mengunduhnya lagi kapan saja. Yakin?',
+  'tarteel_err_net':
+      'Unduhan tidak selesai. Periksa koneksi Anda dan coba lagi.',
+  'tarteel_err_check':
+      'File yang diterima tidak lengkap atau berubah, jadi tidak dipakai. Silakan unduh lagi.',
+  'tarteel_wifi': 'Hanya diunduh sekali; sebaiknya pakai Wi-Fi.',
+  'tarteel_credit':
+      'Model pengenalan bacaan: Tarteel AI, berlisensi Apache-2.0, dikonversi ke format whisper.cpp. Berbasis OpenAI Whisper (lisensi MIT).',
+  'tarteel_fallback':
+      'Tarteel tidak dapat dimulai di ponsel ini, jadi kami beralih ke layanan ponsel.',
+  'recite_engine_google': 'Mendengar: layanan ponsel',
+  'recite_engine_offline': 'Mendengar: Tarteel, offline',
+  'about_privacy_tarteel':
+      '• Jika Anda memilih Tarteel offline untuk cek bacaan, suara Anda diubah menjadi kata-kata di ponsel Anda sendiri dan tidak pernah keluar darinya, dan Aljoodi tidak menyimpannya. File model diunduh sekali dari halaman Aljoodi di GitHub.',
 };

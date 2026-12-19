@@ -61,7 +61,8 @@ class AboutScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                context.tr('about_privacy_text'),
+                '${context.tr('about_privacy_text')}\n\n'
+                '${context.tr('about_privacy_tarteel')}',
                 style: const TextStyle(fontSize: 17, height: 1.7),
               ),
             ),
@@ -81,7 +82,8 @@ class AboutScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                context.tr('about_sources_text'),
+                '${context.tr('about_sources_text')}\n'
+                '• ${context.tr('tarteel_credit')}',
                 style: const TextStyle(fontSize: 16, height: 1.7),
               ),
             ),

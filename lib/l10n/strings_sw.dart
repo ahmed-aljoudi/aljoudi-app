@@ -1496,4 +1496,44 @@ const Map<String, String> kStringsSw = {
   "recite_silent": "Siwezi kusoma kwa sauti sasa",
   "recite_voice": "Rudi kwa sauti",
   "recite_silent_hint": "Fuata mwenyewe: fungua neno au aya",
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Kukagua kisomo kwa sauti',
+  'tarteel_intro':
+      'Chagua jinsi programu inavyokusikiliza unaposoma kwenye ukurasa wa msahafu.',
+  'tarteel_engine_google': 'Huduma ya sauti ya simu (Google)',
+  'tarteel_engine_google_hint':
+      'Chaguo-msingi. Maneno yanaonekana unaposoma; kwa kawaida inahitaji intaneti.',
+  'tarteel_engine_tarteel': 'Tarteel kwenye simu (bila intaneti)',
+  'tarteel_engine_tarteel_hint':
+      'Modeli iliyofunzwa kwa kisomo cha Qur\'ani inafanya kazi kwenye simu yako, na sauti yako haitoki kamwe kwenye kifaa. Maneno yanaonekana baada ya kila kituo.',
+  'tarteel_not_ready':
+      'Pakua moja ya faili mbili zilizo hapa chini. Hadi hapo, huduma ya simu inatumika.',
+  'tarteel_models': 'Faili ya modeli',
+  'tarteel_tiny': 'Nyepesi ({mb} MB)',
+  'tarteel_tiny_hint': 'Haraka zaidi, na inafaa simu nyingi.',
+  'tarteel_base': 'Sahihi zaidi ({mb} MB)',
+  'tarteel_base_hint':
+      'Inakosea kidogo, lakini ni polepole zaidi na inahitaji simu yenye nguvu zaidi.',
+  'tarteel_download': 'Pakua ({mb} MB)',
+  'tarteel_downloading': 'Inapakua… {p}%',
+  'tarteel_cancel': 'Ghairi',
+  'tarteel_use': 'Tumia hii',
+  'tarteel_in_use': 'Inatumika sasa',
+  'tarteel_delete_title': 'Futa faili ya modeli',
+  'tarteel_delete_msg':
+      'Faili itaondolewa kwenye simu yako, na unaweza kuipakua tena wakati wowote. Una uhakika?',
+  'tarteel_err_net':
+      'Upakuaji haukukamilika. Angalia muunganisho wako kisha ujaribu tena.',
+  'tarteel_err_check':
+      'Faili ilifika ikiwa pungufu au imebadilika, kwa hivyo haikutumika. Tafadhali ipakue tena.',
+  'tarteel_wifi': 'Inapakuliwa mara moja tu; ni bora kwa Wi-Fi.',
+  'tarteel_credit':
+      'Modeli ya kutambua kisomo: Tarteel AI, chini ya leseni ya Apache-2.0, imegeuzwa kuwa muundo wa whisper.cpp. Inatokana na OpenAI Whisper (leseni ya MIT).',
+  'tarteel_fallback':
+      'Tarteel haikuanza kwenye simu hii, kwa hivyo tumehamia huduma ya simu.',
+  'recite_engine_google': 'Kusikiliza: huduma ya simu',
+  'recite_engine_offline': 'Kusikiliza: Tarteel, bila intaneti',
+  'about_privacy_tarteel':
+      '• Ukichagua Tarteel bila intaneti kwa kukagua kisomo, sauti yako hubadilishwa kuwa maneno kwenye simu yako yenyewe na haitoki kamwe, na Aljoodi haiihifadhi. Faili ya modeli hupakuliwa mara moja kutoka ukurasa wa Aljoodi kwenye GitHub.',
 };

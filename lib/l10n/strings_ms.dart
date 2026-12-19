@@ -1509,4 +1509,44 @@ const Map<String, String> kStringsMs = {
   "recite_silent": "Tidak boleh membaca dengan suara sekarang",
   "recite_voice": "Kembali ke suara",
   "recite_silent_hint": "Ikut sendiri: buka perkataan atau ayat",
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Semak bacaan dengan suara',
+  'tarteel_intro':
+      'Pilih cara aplikasi mendengar semasa anda membaca di halaman mushaf.',
+  'tarteel_engine_google': 'Perkhidmatan suara telefon (Google)',
+  'tarteel_engine_google_hint':
+      'Lalai. Perkataan muncul semasa anda membaca; biasanya perlukan internet.',
+  'tarteel_engine_tarteel': 'Tarteel pada telefon (luar talian)',
+  'tarteel_engine_tarteel_hint':
+      'Model yang dilatih dengan bacaan al-Quran berjalan pada telefon anda, dan suara anda tidak pernah keluar dari peranti. Perkataan muncul selepas setiap jeda.',
+  'tarteel_not_ready':
+      'Muat turun salah satu daripada dua fail di bawah. Sehingga itu, perkhidmatan telefon digunakan.',
+  'tarteel_models': 'Fail model',
+  'tarteel_tiny': 'Ringan ({mb} MB)',
+  'tarteel_tiny_hint': 'Lebih pantas dan sesuai untuk kebanyakan telefon.',
+  'tarteel_base': 'Lebih tepat ({mb} MB)',
+  'tarteel_base_hint':
+      'Kurang silap, tetapi lebih perlahan dan perlukan telefon yang lebih berkuasa.',
+  'tarteel_download': 'Muat turun ({mb} MB)',
+  'tarteel_downloading': 'Sedang dimuat turun… {p}%',
+  'tarteel_cancel': 'Batal',
+  'tarteel_use': 'Guna yang ini',
+  'tarteel_in_use': 'Sedang digunakan',
+  'tarteel_delete_title': 'Padam fail model',
+  'tarteel_delete_msg':
+      'Fail akan dibuang dari telefon anda, dan anda boleh memuat turunnya semula pada bila-bila masa. Pasti?',
+  'tarteel_err_net':
+      'Muat turun tidak selesai. Semak sambungan anda dan cuba lagi.',
+  'tarteel_err_check':
+      'Fail diterima tidak lengkap atau telah berubah, jadi ia tidak digunakan. Sila muat turun semula.',
+  'tarteel_wifi': 'Dimuat turun sekali sahaja; lebih baik guna Wi-Fi.',
+  'tarteel_credit':
+      'Model pengecaman bacaan: Tarteel AI, berlesen Apache-2.0, ditukar ke format whisper.cpp. Berdasarkan OpenAI Whisper (lesen MIT).',
+  'tarteel_fallback':
+      'Tarteel tidak dapat bermula pada telefon ini, jadi kami beralih ke perkhidmatan telefon.',
+  'recite_engine_google': 'Mendengar: perkhidmatan telefon',
+  'recite_engine_offline': 'Mendengar: Tarteel, luar talian',
+  'about_privacy_tarteel':
+      '• Jika anda memilih Tarteel luar talian untuk semakan bacaan, suara anda ditukar menjadi perkataan pada telefon anda sendiri dan tidak pernah keluar darinya, dan Aljoodi tidak menyimpannya. Fail model dimuat turun sekali dari halaman Aljoodi di GitHub.',
 };

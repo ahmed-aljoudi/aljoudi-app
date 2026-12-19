@@ -1489,4 +1489,45 @@ const Map<String, String> kStringsSq = {
   'recite_silent': 'Nuk mund të lexoj me zë tani',
   'recite_voice': 'Kthehu te zëri',
   'recite_silent_hint': 'Ndiqni: zbuloni një fjalë ose një ajet',
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Kontrolli i leximit me zë',
+  'tarteel_intro':
+      'Zgjidhni si t\'ju dëgjojë aplikacioni ndërsa lexoni në faqen e mushafit.',
+  'tarteel_engine_google': 'Shërbimi i të folurit i telefonit (Google)',
+  'tarteel_engine_google_hint':
+      'Parazgjedhja. Fjalët shfaqen ndërsa lexoni; zakonisht kërkon internet.',
+  'tarteel_engine_tarteel': 'Tarteel në telefon (pa internet)',
+  'tarteel_engine_tarteel_hint':
+      'Një model i trajnuar me leximin e Kuranit punon në telefonin tuaj dhe zëri juaj nuk largohet kurrë nga pajisja. Fjalët shfaqen pas çdo pushimi.',
+  'tarteel_not_ready':
+      'Shkarkoni njërin nga dy skedarët më poshtë. Deri atëherë përdoret shërbimi i telefonit.',
+  'tarteel_models': 'Skedari i modelit',
+  'tarteel_tiny': 'I lehtë ({mb} MB)',
+  'tarteel_tiny_hint':
+      'Më i shpejtë dhe i përshtatshëm për shumicën e telefonave.',
+  'tarteel_base': 'Më i saktë ({mb} MB)',
+  'tarteel_base_hint':
+      'Gabon më pak, por është më i ngadaltë dhe kërkon telefon më të fuqishëm.',
+  'tarteel_download': 'Shkarko ({mb} MB)',
+  'tarteel_downloading': 'Po shkarkohet… {p}%',
+  'tarteel_cancel': 'Anulo',
+  'tarteel_use': 'Përdore këtë',
+  'tarteel_in_use': 'Në përdorim tani',
+  'tarteel_delete_title': 'Fshi skedarin e modelit',
+  'tarteel_delete_msg':
+      'Skedari do të hiqet nga telefoni juaj dhe mund ta shkarkoni sërish në çdo kohë. Jeni i sigurt?',
+  'tarteel_err_net':
+      'Shkarkimi nuk përfundoi. Kontrolloni lidhjen dhe provoni sërish.',
+  'tarteel_err_check':
+      'Skedari erdhi i paplotë ose i ndryshuar, prandaj nuk u përdor. Ju lutemi shkarkojeni sërish.',
+  'tarteel_wifi': 'Shkarkohet vetëm një herë; më mirë me Wi-Fi.',
+  'tarteel_credit':
+      'Modeli i njohjes së leximit: Tarteel AI, me licencë Apache-2.0, i konvertuar në formatin whisper.cpp. Bazuar në OpenAI Whisper (licenca MIT).',
+  'tarteel_fallback':
+      'Tarteel nuk u nis në këtë telefon, prandaj kaluam te shërbimi i telefonit.',
+  'recite_engine_google': 'Dëgjimi: shërbimi i telefonit',
+  'recite_engine_offline': 'Dëgjimi: Tarteel, pa internet',
+  'about_privacy_tarteel':
+      '• Nëse zgjidhni Tarteel pa internet për kontrollin e leximit, zëri juaj kthehet në fjalë në vetë telefonin tuaj dhe nuk largohet kurrë prej tij, dhe Aljoodi nuk e ruan. Skedari i modelit shkarkohet një herë nga faqja e Aljoodi në GitHub.',
 };

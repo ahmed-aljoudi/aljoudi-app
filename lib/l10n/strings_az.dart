@@ -1477,4 +1477,44 @@ const Map<String, String> kStringsAz = {
   'recite_silent': 'İndi ucadan oxuya bilmirəm',
   'recite_voice': 'Səsə qayıt',
   'recite_silent_hint': 'İzləyin: söz və ya ayə açın',
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Səslə qiraət yoxlaması',
+  'tarteel_intro':
+      'Mushaf səhifəsində oxuyarkən tətbiqin sizi necə dinləyəcəyini seçin.',
+  'tarteel_engine_google': 'Telefonun nitq xidməti (Google)',
+  'tarteel_engine_google_hint':
+      'Standart. Sözlər siz oxuduqca görünür; adətən internet lazımdır.',
+  'tarteel_engine_tarteel': 'Telefonda Tarteel (oflayn)',
+  'tarteel_engine_tarteel_hint':
+      'Quran qiraətinə görə öyrədilmiş model telefonunuzda işləyir və səsiniz cihazdan heç vaxt çıxmır. Sözlər hər fasilədən sonra görünür.',
+  'tarteel_not_ready':
+      'Aşağıdakı iki fayldan birini yükləyin. O vaxta qədər telefon xidmətindən istifadə olunur.',
+  'tarteel_models': 'Model faylı',
+  'tarteel_tiny': 'Yüngül ({mb} MB)',
+  'tarteel_tiny_hint': 'Daha sürətli, əksər telefonlara uyğundur.',
+  'tarteel_base': 'Daha dəqiq ({mb} MB)',
+  'tarteel_base_hint':
+      'Daha az səhv edir, amma daha yavaşdır və daha güclü telefon tələb edir.',
+  'tarteel_download': 'Yüklə ({mb} MB)',
+  'tarteel_downloading': 'Yüklənir… {p}%',
+  'tarteel_cancel': 'Ləğv et',
+  'tarteel_use': 'Bunu istifadə et',
+  'tarteel_in_use': 'Hazırda istifadədədir',
+  'tarteel_delete_title': 'Model faylını sil',
+  'tarteel_delete_msg':
+      'Fayl telefonunuzdan silinəcək və onu istənilən vaxt yenidən yükləyə bilərsiniz. Əminsiniz?',
+  'tarteel_err_net':
+      'Yükləmə başa çatmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.',
+  'tarteel_err_check':
+      'Fayl natamam və ya dəyişmiş gəldi, ona görə istifadə olunmadı. Zəhmət olmasa, yenidən yükləyin.',
+  'tarteel_wifi': 'Yalnız bir dəfə yüklənir; ən yaxşısı Wi-Fi ilə.',
+  'tarteel_credit':
+      'Qiraəti tanıma modeli: Tarteel AI, Apache-2.0 lisenziyası ilə, whisper.cpp formatına çevrilib. OpenAI Whisper əsasında hazırlanıb (MIT lisenziyası).',
+  'tarteel_fallback':
+      'Tarteel bu telefonda işə düşmədi, ona görə telefon xidmətinə keçdik.',
+  'recite_engine_google': 'Dinləmə: telefon xidməti',
+  'recite_engine_offline': 'Dinləmə: Tarteel, oflayn',
+  'about_privacy_tarteel':
+      '• Qiraət yoxlaması üçün oflayn Tarteel seçsəniz, səsiniz elə telefonunuzun özündə sözlərə çevrilir və oradan heç vaxt çıxmır, Aljoodi də onu saxlamır. Model faylı bir dəfə GitHub-dakı Aljoodi səhifəsindən yüklənir.',
 };

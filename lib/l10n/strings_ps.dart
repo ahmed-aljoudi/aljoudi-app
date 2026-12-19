@@ -1455,4 +1455,42 @@ const Map<String, String> kStringsPs = {
   'recite_silent': 'اوس په لوړ غږ تلاوت نه شم کولی',
   'recite_voice': 'بېرته غږ ته',
   'recite_silent_hint': 'ورسره لاړ شئ: یوه کلمه یا آیت ښکاره کړئ',
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'د غږ له لارې د تلاوت ازموینه',
+  'tarteel_intro':
+      'وټاکئ چې اپلیکیشن څنګه تاسو ته غوږ ونیسي کله چې د مصحف په پاڼه تلاوت کوئ.',
+  'tarteel_engine_google': 'د موبایل د خبرو خدمت (Google)',
+  'tarteel_engine_google_hint':
+      'اصلي. کلمې ستاسو د تلاوت سره سم ښکاري؛ معمولاً انټرنیټ ته اړتیا لري.',
+  'tarteel_engine_tarteel': 'Tarteel په موبایل کې (بې انټرنیټه)',
+  'tarteel_engine_tarteel_hint':
+      'یو ماډل چې د قرآن په تلاوت روزل شوی ستاسو په موبایل کې کار کوي، او ستاسو غږ هېڅکله له وسیلې نه وځي. کلمې د هر ځنډ وروسته ښکاري.',
+  'tarteel_not_ready':
+      'لاندې دوو فایلونو څخه یو ډاونلوډ کړئ. تر هغه وخته د موبایل خدمت کارول کېږي.',
+  'tarteel_models': 'د ماډل فایل',
+  'tarteel_tiny': 'سپک ({mb} MB)',
+  'tarteel_tiny_hint': 'چټک، او د ډېرو موبایلونو لپاره مناسب.',
+  'tarteel_base': 'ډېر دقیق ({mb} MB)',
+  'tarteel_base_hint': 'لږې تېروتنې کوي، خو ورو دی او قوي موبایل ته اړتیا لري.',
+  'tarteel_download': 'ډاونلوډ ({mb} MB)',
+  'tarteel_downloading': 'ډاونلوډ کېږي… {p}%',
+  'tarteel_cancel': 'لغوه',
+  'tarteel_use': 'دا وکاروئ',
+  'tarteel_in_use': 'اوس کارول کېږي',
+  'tarteel_delete_title': 'د ماډل فایل ړنګول',
+  'tarteel_delete_msg':
+      'فایل به ستاسو له موبایل څخه لرې شي، او هر وخت یې بیا ډاونلوډ کولی شئ. ډاډه یاست؟',
+  'tarteel_err_net': 'ډاونلوډ بشپړ نه شو. خپل انټرنیټ وګورئ او بیا هڅه وکړئ.',
+  'tarteel_err_check':
+      'فایل نیمګړی یا بدل شوی راورسېد، نو ونه کارول شو. مهرباني وکړئ بیا یې ډاونلوډ کړئ.',
+  'tarteel_wifi': 'یوازې یو ځل ډاونلوډ کېږي؛ په وای فای ښه دی.',
+  'tarteel_credit':
+      'د تلاوت پېژندنې ماډل: Tarteel AI، د Apache-2.0 جواز سره، د whisper.cpp بڼې ته اړول شوی. پر OpenAI Whisper ولاړ (د MIT جواز).',
+  'tarteel_fallback':
+      'Tarteel په دې موبایل کې پیل نه شو، نو د موبایل خدمت ته واوښتو.',
+  'recite_engine_google': 'اورېدل: د موبایل خدمت',
+  'recite_engine_offline': 'اورېدل: Tarteel، بې انټرنیټه',
+  'about_privacy_tarteel':
+      '• که تاسو د تلاوت ازموینې لپاره بې انټرنیټه Tarteel وټاکئ، ستاسو غږ همدلته ستاسو په موبایل کې په کلمو اوړي او هېڅکله ترې نه وځي، او Aljoodi یې نه ساتي. د ماډل فایل یو ځل په GitHub کې د Aljoodi له پاڼې ډاونلوډ کېږي.',
 };

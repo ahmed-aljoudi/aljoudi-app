@@ -1307,4 +1307,36 @@ const Map<String, String> kStringsZh = {
   'recite_silent': '现在不方便出声背诵',
   'recite_voice': '返回语音',
   'recite_silent_hint': '跟着读：显示一个词或一节经文',
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': '语音检查诵读',
+  'tarteel_intro': '选择你在古兰经页面上诵读时，应用如何聆听。',
+  'tarteel_engine_google': '手机语音服务（Google）',
+  'tarteel_engine_google_hint': '默认选项。你诵读时文字随之出现；通常需要联网。',
+  'tarteel_engine_tarteel': '手机上的 Tarteel（离线）',
+  'tarteel_engine_tarteel_hint':
+      '一个用古兰经诵读训练的模型在你的手机上运行，你的声音永远不会离开设备。每次停顿后文字才会出现。',
+  'tarteel_not_ready': '请下载下面两个文件之一。在此之前，将使用手机语音服务。',
+  'tarteel_models': '模型文件',
+  'tarteel_tiny': '轻量版（{mb} MB）',
+  'tarteel_tiny_hint': '更快，适合大多数手机。',
+  'tarteel_base': '更准确（{mb} MB）',
+  'tarteel_base_hint': '出错更少，但速度较慢，需要性能更强的手机。',
+  'tarteel_download': '下载（{mb} MB）',
+  'tarteel_downloading': '正在下载… {p}%',
+  'tarteel_cancel': '取消',
+  'tarteel_use': '使用这个',
+  'tarteel_in_use': '正在使用',
+  'tarteel_delete_title': '删除模型文件',
+  'tarteel_delete_msg': '该文件将从你的手机中删除，你可以随时重新下载。确定吗？',
+  'tarteel_err_net': '下载未完成。请检查网络连接后重试。',
+  'tarteel_err_check': '文件不完整或已被改动，因此未使用。请重新下载。',
+  'tarteel_wifi': '只需下载一次；最好使用 Wi-Fi。',
+  'tarteel_credit':
+      '诵读识别模型：Tarteel AI，采用 Apache-2.0 许可，已转换为 whisper.cpp 格式。基于 OpenAI Whisper（MIT 许可）。',
+  'tarteel_fallback': 'Tarteel 无法在这台手机上启动，已切换到手机语音服务。',
+  'recite_engine_google': '聆听：手机语音服务',
+  'recite_engine_offline': '聆听：Tarteel，离线',
+  'about_privacy_tarteel':
+      '• 如果你选择离线 Tarteel 来检查诵读，你的声音会在你自己的手机上转成文字，绝不会离开手机，Aljoodi 也不会保存。模型文件只需从 Aljoodi 在 GitHub 上的页面下载一次。',
 };

@@ -41,6 +41,10 @@ dependencies:
   flutter_tts: ^4.2.5
   image_picker: ^1.2.4
   speech_to_text: ^7.5.0
+  # التسميع بدون نت: نموذج ترتيل (whisper.cpp) يشتغل على الموبايل نفسه
+  whisper_ggml: ^2.14.1
+  record: ^7.2.0
+  crypto: ^3.0.6
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +68,7 @@ flutter:
     - assets/fonts/OFL-NotoKufiArabic.txt
     - assets/fonts/OFL-NotoSansArabic.txt
     - assets/fonts/KFGQPC-UthmanicHafs-LICENSE.txt
+    - assets/licenses/APACHE-2.0.txt
 
   fonts:
     - family: Tajawal
