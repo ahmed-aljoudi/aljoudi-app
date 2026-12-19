@@ -125,7 +125,7 @@ class _AyahCardScreenState extends State<AyahCardScreen> {
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 320),
                             child: Text(
-                              '﴿${widget.text}﴾',
+                              AppTheme.qt('﴿${widget.text}﴾'),
                               textAlign: TextAlign.center,
                               textDirection: TextDirection.rtl,
                               style: TextStyle(

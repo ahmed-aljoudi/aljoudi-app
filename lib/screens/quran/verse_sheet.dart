@@ -99,7 +99,14 @@ class _VerseSheetState extends State<VerseSheet> {
               child: SingleChildScrollView(
                 child: switch (_tab) {
                   _Tab.verse => Text(
-                    widget.text,
+                    // نفس كتابة الصفحة (العثماني إذا الخط مصحف المدينة)
+                    AppTheme.qt(
+                      QuranService.display(
+                        widget.surah,
+                        widget.ayah,
+                        stripBasmala: true,
+                      ),
+                    ),
                     textAlign: TextAlign.center,
                     textDirection: TextDirection.rtl,
                     style: TextStyle(
@@ -160,7 +167,11 @@ class _VerseSheetState extends State<VerseSheet> {
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => AyahCardScreen(
-                        text: widget.text,
+                        text: QuranService.display(
+                          widget.surah,
+                          widget.ayah,
+                          stripBasmala: true,
+                        ),
                         reference: widget.reference,
                       ),
                     ),

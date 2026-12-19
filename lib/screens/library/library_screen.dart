@@ -603,7 +603,7 @@ class _TafsirSurahScreenState extends State<TafsirSurahScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        '${su.verses[i]} ﴿${context.num(n)}﴾',
+                        AppTheme.qt('${su.verses[i]} ﴿${context.num(n)}﴾'),
                         textDirection: TextDirection.rtl,
                         textAlign: TextAlign.center,
                         style: TextStyle(

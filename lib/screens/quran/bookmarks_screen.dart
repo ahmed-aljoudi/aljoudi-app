@@ -107,7 +107,13 @@ class BookmarksScreen extends StatelessWidget {
                         size: 30,
                       ),
                       title: Text(
-                        QuranService.verse(f.surah, f.ayah, stripBasmala: true),
+                        AppTheme.qt(
+                          QuranService.verse(
+                            f.surah,
+                            f.ayah,
+                            stripBasmala: true,
+                          ),
+                        ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         textDirection: TextDirection.rtl,

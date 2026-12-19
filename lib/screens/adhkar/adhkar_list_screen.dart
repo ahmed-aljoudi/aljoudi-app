@@ -239,7 +239,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
                         child: Text(
-                          d.prefix!,
+                          AppTheme.qt(d.prefix!),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: AppTheme.quranFont,
@@ -250,7 +250,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                       ),
                     const SizedBox(height: 6),
                     Text(
-                      text,
+                      isQuran ? AppTheme.qt(text) : text,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: isQuran

@@ -546,14 +546,14 @@ class _HifzScreenState extends State<HifzScreen> {
                 children: [
                   for (var i = 0; i < words.length; i++)
                     i < _shown
-                        ? Text(words[i], style: style)
+                        ? Text(AppTheme.qt(words[i]), style: style)
                         : Container(
                             decoration: BoxDecoration(
                               color: AppColors.primary.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              words[i],
+                              AppTheme.qt(words[i]),
                               style: style.copyWith(color: Colors.transparent),
                             ),
                           ),
@@ -643,7 +643,7 @@ class _HifzScreenState extends State<HifzScreen> {
     // الكلمات اللي انكتبت، ورقم الآية بعد كل آية كملت
     final written = <Widget>[];
     for (var i = 0; i < _pos; i++) {
-      written.add(Text(_all[i], style: style));
+      written.add(Text(AppTheme.qt(_all[i]), style: style));
       final last = i + 1 >= _ayahOf.length || _ayahOf[i + 1] != _ayahOf[i];
       if (last) {
         written.add(

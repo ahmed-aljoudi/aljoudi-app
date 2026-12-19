@@ -1415,7 +1415,7 @@ class _MushafPageState extends State<_MushafPage> {
           for (var w = 0; w < words.length; w++) {
             spans.add(
               TextSpan(
-                text: w == 0 ? words[w] : ' ${words[w]}',
+                text: AppTheme.qt(w == 0 ? words[w] : ' ${words[w]}'),
                 style: _reciteStyle(r, k, pal),
               ),
             );
@@ -1445,7 +1445,7 @@ class _MushafPageState extends State<_MushafPage> {
             }
             spans.add(
               TextSpan(
-                text: p.text,
+                text: AppTheme.qt(p.text),
                 recognizer: rr ?? tap,
                 style: TextStyle(
                   color: p.rule?.colorOn(dark),
@@ -1457,7 +1457,9 @@ class _MushafPageState extends State<_MushafPage> {
         } else {
           spans.add(
             TextSpan(
-              text: QuranService.display(seg.surah, a, stripBasmala: true),
+              text: AppTheme.qt(
+                QuranService.display(seg.surah, a, stripBasmala: true),
+              ),
               recognizer: tap,
               style: bg == null ? null : TextStyle(backgroundColor: bg),
             ),

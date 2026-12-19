@@ -768,7 +768,9 @@ class _KidSurahScreenState extends State<KidSurahScreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              '${QuranService.verse(widget.surah, a, stripBasmala: true)} ﴿${context.num(a)}﴾',
+                              AppTheme.qt(
+                                '${QuranService.verse(widget.surah, a, stripBasmala: true)} ﴿${context.num(a)}﴾',
+                              ),
                               textAlign: TextAlign.center,
                               textDirection: TextDirection.rtl,
                               style: TextStyle(
