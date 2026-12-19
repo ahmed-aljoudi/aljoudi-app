@@ -40,9 +40,10 @@ class TarteelModel {
 class TarteelModels {
   TarteelModels._();
 
-  /// مكان الملفات: صفحة إصدار بمستودع الجودي على GitHub (مفتوحة للكل).
+  /// مكان الملفات: فرع tarteel-models بمستودع الجودي على GitHub (مفتوح
+  /// للكل، وبعيد عن main حتى ما يثقّل البناء). بيه الملفين وملف الرخصة.
   static const host =
-      'https://github.com/ahmed-aljoudi/aljoudi-app/releases/download/tarteel-models-1';
+      'https://raw.githubusercontent.com/ahmed-aljoudi/aljoudi-app/tarteel-models';
 
   static const tiny = TarteelModel(
     id: 'tiny',

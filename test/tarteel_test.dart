@@ -71,7 +71,10 @@ void main() {
         '5b0ebb9d2df64a0b2326c21d2f4a9ffbee4390302f50f474a5811eff7b018f7a',
       );
       for (final m in TarteelModels.all) {
-        expect(m.url, startsWith('https://github.com/ahmed-aljoudi/'));
+        expect(
+          m.url,
+          startsWith('https://raw.githubusercontent.com/ahmed-aljoudi/'),
+        );
         expect(m.url, endsWith(m.file));
       }
       expect(TarteelModels.byId('x'), TarteelModels.tiny);
