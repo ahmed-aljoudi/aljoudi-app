@@ -32,7 +32,13 @@ class ReciteChunk {
 /// والاستماع الحقيقي بـ [start] و[pause].
 class ReciteSession extends ChangeNotifier {
   ReciteSession(this.chunks)
-    : total = chunks.fold(0, (n, c) => n + c.words.length);
+    : total = chunks.fold(0, (n, c) => n + c.words.length) {
+    debugLast = this;
+  }
+
+  /// آخر جلسة انفتحت (للفحص وصور المعاينة بس)
+  @visibleForTesting
+  static ReciteSession? debugLast;
 
   final List<ReciteChunk> chunks;
   final int total;
