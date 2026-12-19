@@ -1495,4 +1495,18 @@ const Map<String, String> kStringsMs = {
   "dl_adhan_use_later": "Nanti",
   "dl_adhan_use_all_yes": "Ya, semua solat",
   "dl_adhan_set_all": "Azan ini kini untuk semua solat.",
+  "recite_start": "Semak halaman ini dengan suara",
+  "recite_hint":
+      "Baca dari hafalan; setiap perkataan yang betul muncul di tempatnya",
+  "recite_page_done": "Halaman selesai. Semoga Allah memberkati",
+  "recite_mistakes": "Ulangan: {n}",
+  "recite_again": "Ulang halaman",
+  "recite_next": "Halaman seterusnya",
+  "recite_close": "Tamatkan semakan",
+  "recite_faint": "Petunjuk samar",
+  "recite_heard": "Didengar: “{w}” (ayat {ref})",
+  "recite_today": "Hari ini: {n} halaman • {d} hari berturut-turut",
+  "recite_silent": "Tidak boleh membaca dengan suara sekarang",
+  "recite_voice": "Kembali ke suara",
+  "recite_silent_hint": "Ikut sendiri: buka perkataan atau ayat",
 };

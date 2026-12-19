@@ -10,6 +10,7 @@ import '../../services/media_api.dart';
 import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
 import '../../services/quran_text_api.dart';
+import '../../services/recite_session.dart';
 import '../../services/tajweed.dart';
 import 'tajweed_screen.dart';
 import '../../services/settings_service.dart';
@@ -21,7 +22,32 @@ import '../../widgets/ayah_marker.dart';
 import '../../widgets/common.dart';
 import '../../widgets/quran_font_picker.dart';
 import '../audio/listen_screen.dart';
+import 'hifz_screen.dart' show hifzWords;
 import 'verse_sheet.dart';
+
+/// قطع التسميع لصفحة: كلمات كل سورة بالصفحة ورا بعض، بنفس تقسيم العرض
+/// (حتى كل كلمة تطلع بمكانها بالضبط).
+List<ReciteChunk> reciteChunksFor(List<PageSegment> segments) => [
+  for (final seg in segments)
+    () {
+      final words = <String>[];
+      final ayahOf = <int>[];
+      for (var a = seg.start; a <= seg.end; a++) {
+        for (final w in hifzWords(
+          QuranService.display(seg.surah, a, stripBasmala: true),
+        )) {
+          words.add(w);
+          ayahOf.add(a);
+        }
+      }
+      return ReciteChunk(
+        surah: seg.surah,
+        words: words,
+        ayahOf: ayahOf,
+        allowBasmala: seg.start == 1 && seg.surah != 1 && seg.surah != 9,
+      );
+    }(),
+];
 
 /// قارئ المصحف: صفحة صفحة (٦٠٤ صفحة)، ويحفظ آخر صفحة تلقائياً.
 /// فيه: الوضع الليلي، لون الصفحة، إبقاء الشاشة شغالة، علامة، استماع، تفسير وترجمة.
@@ -54,6 +80,13 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   /// الأشرطة والأزرار ظاهرة؟ (بوضع الشاشة الكاملة تختفي، وتطلع بدكّة)
   bool _chrome = true;
   Timer? _hideTimer;
+
+  /// التسميع على الصفحة نفسها (null = مطفي)
+  ReciteSession? _recite;
+  int? _recitePage;
+
+  /// تلميح خفيف: الكلمات المخفية تبين باهتة شوية
+  bool _reciteFaint = false;
 
   /// السورة المعروضة لوحدها (null = المصحف كامل صفحة صفحة)
   int? _only;
@@ -412,17 +445,59 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     _auto?.cancel();
     if (_wakeOn || _auto != null) WakelockPlus.disable().catchError((_) {});
     PlayerService.playingAyah.removeListener(_followAudio);
+    _recite?.dispose();
     _controller.dispose();
     _scroll.dispose();
     super.dispose();
   }
 
   void _onPageChanged(int index) {
+    if (_recite != null && _recitePage != index + _base) _endRecite();
     setState(() => _page = index + _base);
     final s = AppScope.read(context);
     s.setLastQuranPage(_page);
     s.recordKhatmaPage(_page);
     _syncLastAyah(s);
+  }
+
+  /// قطع الصفحة الحالية (بالسورة المعروضة لوحدها إذا هيج)
+  List<PageSegment> _segmentsOf(int page) {
+    final all = QuranService.page(page);
+    if (_only == null) return all;
+    final mine = all.where((x) => x.surah == _only).toList();
+    return mine.isEmpty ? all : mine;
+  }
+
+  /// يبدي التسميع على الصفحة اللي قدامه: الكلمات تختفي وتطلع وهو يقرأ
+  void _startRecite() {
+    _auto?.cancel();
+    _auto = null;
+    _recite?.dispose();
+    final r = ReciteSession(reciteChunksFor(_segmentsOf(_page)));
+    final s = AppScope.read(context);
+    var recorded = false;
+    r.addListener(() {
+      if (r.done && !recorded) {
+        recorded = true;
+        s.recordRecitePage(DateTime.now());
+      }
+    });
+    setState(() {
+      _recite = r;
+      _recitePage = _page;
+    });
+    _setChrome(true);
+    r.start();
+  }
+
+  void _endRecite() {
+    final r = _recite;
+    if (r == null) return;
+    setState(() {
+      _recite = null;
+      _recitePage = null;
+    });
+    r.dispose();
   }
 
   Future<void> _toggleBookmark() async {
@@ -518,6 +593,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         : s.quranFontSize,
     palette: pal,
     tajweed: s.tajweedColors,
+    recite: _recitePage == index + _base ? _recite : null,
+    reciteFaint: _reciteFaint,
   );
 
   @override
@@ -528,7 +605,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     final stopIndex = _indexOf(QuranService.pageOf(s.stopSurah, s.stopAyah));
     final surahName = QuranService.surah(first.surah).name;
     final marked = s.isBookmarked(_page);
-    final showBars = !s.quranFullScreen || _chrome;
+    final showBars = !s.quranFullScreen || _chrome || _recite != null;
     return Scaffold(
       backgroundColor: pal.background,
       appBar: !showBars
@@ -610,6 +687,21 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       ),
       bottomNavigationBar: !showBars
           ? null
+          : _recite != null
+          ? _RecitePanel(
+              session: _recite!,
+              faint: _reciteFaint,
+              onFaint: () => setState(() => _reciteFaint = !_reciteFaint),
+              onClose: _endRecite,
+              onAgain: _startRecite,
+              onNext: _page < _base + _count - 1
+                  ? () {
+                      _endRecite();
+                      _goTo(_page + 1, animate: true);
+                    }
+                  : null,
+              color: s.mushafNight ? pal.banner : AppColors.primary,
+            )
           : Container(
               color: s.mushafNight ? pal.banner : AppColors.primary,
               padding: EdgeInsets.fromLTRB(
@@ -636,6 +728,17 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
+                  ),
+                  IconButton(
+                    key: const Key('recite_start'),
+                    tooltip: context.tr('recite_start'),
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(
+                      Icons.mic_rounded,
+                      color: AppColors.accent,
+                      size: 28,
+                    ),
+                    onPressed: _startRecite,
                   ),
                   IconButton(
                     tooltip: context.tr(
@@ -1039,8 +1142,14 @@ class _MushafPage extends StatefulWidget {
     this.onlySurah,
     this.onNextSurah,
     this.scroll = false,
+    this.recite,
+    this.reciteFaint = false,
   });
   final int page;
+
+  /// التسميع شغال على هاي الصفحة: الكلمات مخفية وتطلع وهو يقرأ
+  final ReciteSession? recite;
+  final bool reciteFaint;
 
   /// بوضع التمرير: الصفحة بطولها الكامل وبلا تمرير داخلي
   final bool scroll;
@@ -1156,10 +1265,39 @@ class _MushafPageState extends State<_MushafPage> {
   }
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<(int, int)?>(
-    valueListenable: PlayerService.playingAyah,
-    builder: (context, playing, _) => _buildPage(context, playing),
-  );
+  Widget build(BuildContext context) {
+    final r = widget.recite;
+    if (r != null) {
+      return ListenableBuilder(
+        listenable: r,
+        builder: (context, _) => _buildPage(context, null),
+      );
+    }
+    return ValueListenableBuilder<(int, int)?>(
+      valueListenable: PlayerService.playingAyah,
+      builder: (context, playing, _) => _buildPage(context, playing),
+    );
+  }
+
+  /// لون كلمة بالتسميع: الظاهرة بلون الصفحة، المخفية شفافة (أو باهتة)
+  TextStyle _reciteStyle(ReciteSession r, int k, MushafPalette pal) {
+    if (k < r.pos) {
+      return TextStyle(
+        color: r.helped.contains(k) ? AppColors.accent : pal.text,
+      );
+    }
+    final hidden = widget.reciteFaint
+        ? pal.text.withValues(alpha: 0.13)
+        : Colors.transparent;
+    if (r.wrongAt == k) {
+      // مكان الكلمة اللي لازم تنعاد: ينعلّم بلون بدون ما تنكشف
+      return TextStyle(
+        color: hidden,
+        backgroundColor: const Color(0xFFE53935).withValues(alpha: 0.28),
+      );
+    }
+    return TextStyle(color: hidden);
+  }
 
   Widget _buildPage(BuildContext context, (int, int)? playing) {
     for (final r in _recognizers) {
@@ -1172,7 +1310,16 @@ class _MushafPageState extends State<_MushafPage> {
 
     final segments = _segments;
     final children = <Widget>[];
-    for (final seg in segments) {
+    final r = widget.recite;
+    var k = 0; // رقم الكلمة بالصفحة (للتسميع)
+    for (var ci = 0; ci < segments.length; ci++) {
+      final seg = segments[ci];
+      // بالتسميع: البسملة تطلع لما يقرأها أو يبدي بالسورة
+      final basmalaShown =
+          r == null ||
+          (r.basmala[ci] ?? 0) > 0 ||
+          r.pos > k ||
+          (r.pos == k && r.done);
       if (seg.start == 1) {
         children.add(
           _SurahBanner(name: QuranService.surah(seg.surah).name, palette: pal),
@@ -1187,7 +1334,11 @@ class _MushafPageState extends State<_MushafPage> {
                 style: TextStyle(
                   fontFamily: AppTheme.quranFont,
                   fontSize: widget.fontSize,
-                  color: pal.text,
+                  color: basmalaShown
+                      ? pal.text
+                      : widget.reciteFaint
+                      ? pal.text.withValues(alpha: 0.13)
+                      : Colors.transparent,
                 ),
               ),
             ),
@@ -1196,9 +1347,9 @@ class _MushafPageState extends State<_MushafPage> {
       }
       final spans = <InlineSpan>[];
       for (var a = seg.start; a <= seg.end; a++) {
-        final r = TapGestureRecognizer()
+        final tap = TapGestureRecognizer()
           ..onTap = () => _verseActions(seg.surah, a);
-        _recognizers.add(r);
+        _recognizers.add(tap);
         // الآية اللي تنقرى هسه تتلوّن، وآخر آية وقفت عندها عليها لون خفيف
         final isPlaying =
             playing != null && playing.$1 == seg.surah && playing.$2 == a;
@@ -1211,7 +1362,21 @@ class _MushafPageState extends State<_MushafPage> {
             ? pal.frame.withValues(alpha: 0.10)
             : null;
         final tj = widget.tajweed ? _tajweed[seg.surah] : null;
-        if (tj != null && a - 1 < tj.length) {
+        if (r != null) {
+          // التسميع: كل كلمة لوحدها بمكانها، تطلع بس لما تنقرى صح
+          final words = hifzWords(
+            QuranService.display(seg.surah, a, stripBasmala: true),
+          );
+          for (var w = 0; w < words.length; w++) {
+            spans.add(
+              TextSpan(
+                text: w == 0 ? words[w] : ' ${words[w]}',
+                style: _reciteStyle(r, k, pal),
+              ),
+            );
+            k++;
+          }
+        } else if (tj != null && a - 1 < tj.length) {
           var pieces = Tajweed.parse(tj[a - 1]);
           if (a == 1 && seg.surah != 1 && Tajweed.startsWithBasmala(pieces)) {
             pieces = Tajweed.stripBasmala(pieces);
@@ -1236,7 +1401,7 @@ class _MushafPageState extends State<_MushafPage> {
             spans.add(
               TextSpan(
                 text: p.text,
-                recognizer: rr ?? r,
+                recognizer: rr ?? tap,
                 style: TextStyle(
                   color: p.rule?.colorOn(dark),
                   backgroundColor: bg,
@@ -1248,7 +1413,7 @@ class _MushafPageState extends State<_MushafPage> {
           spans.add(
             TextSpan(
               text: QuranService.display(seg.surah, a, stripBasmala: true),
-              recognizer: r,
+              recognizer: tap,
               style: bg == null ? null : TextStyle(backgroundColor: bg),
             ),
           );
@@ -1262,7 +1427,7 @@ class _MushafPageState extends State<_MushafPage> {
             TextSpan(
               text: ' ﴿${Arabic.digits(a)}﴾ ',
               style: TextStyle(color: pal.frame, fontWeight: FontWeight.w700),
-              recognizer: nr,
+              recognizer: r == null ? nr : null,
             ),
           );
         } else {
@@ -1278,7 +1443,7 @@ class _MushafPageState extends State<_MushafPage> {
             WidgetSpan(
               alignment: PlaceholderAlignment.middle,
               child: GestureDetector(
-                onTap: () => _numberTap(seg.surah, a),
+                onTap: r != null ? null : () => _numberTap(seg.surah, a),
                 child: Semantics(
                   label: stopHere ? context.tr('stop_mark') : Arabic.digits(a),
                   child: Padding(
@@ -1378,7 +1543,9 @@ class _MushafPageState extends State<_MushafPage> {
           ),
         const SizedBox(height: 10),
         Text(
-          widget.scroll
+          r != null
+              ? context.tr('recite_hint')
+              : widget.scroll
               ? context.tr('page_n', {'n': context.num(widget.page)})
               : context.tr(
                   s.quranTapNumberStop ? 'tap_verse_hint2' : 'tap_verse_hint',
@@ -1511,4 +1678,247 @@ class _ReadGoalBar extends StatelessWidget implements PreferredSizeWidget {
       ),
     );
   }
+}
+
+/// شريط التسميع تحت الصفحة: الرسالة، الميكروفون، مساعدة، تلميح، إنهاء
+class _RecitePanel extends StatelessWidget {
+  const _RecitePanel({
+    required this.session,
+    required this.faint,
+    required this.onFaint,
+    required this.onClose,
+    required this.onAgain,
+    required this.onNext,
+    required this.color,
+  });
+  final ReciteSession session;
+  final bool faint;
+  final VoidCallback onFaint;
+  final VoidCallback onClose;
+  final VoidCallback onAgain;
+  final VoidCallback? onNext;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: session,
+    builder: (context, _) {
+      final r = session;
+      final msg = r.msg;
+      final textStyle = TextStyle(color: AppColors.white, fontSize: 15);
+      return Container(
+        key: const Key('recite_panel'),
+        color: color,
+        padding: EdgeInsets.fromLTRB(
+          12,
+          8,
+          12,
+          8 + MediaQuery.of(context).padding.bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              msg == null ? context.tr('recite_hint') : context.tr(msg),
+              key: const Key('recite_msg'),
+              textAlign: TextAlign.center,
+              style: textStyle.copyWith(
+                color: r.msgWarn ? const Color(0xFFFFCDD2) : AppColors.white,
+                fontWeight: r.msgWarn ? FontWeight.w700 : FontWeight.w500,
+              ),
+            ),
+            if (!r.done && r.wrongAt != null && r.heardWrong != null)
+              Builder(
+                builder: (context) {
+                  final (ci, ayah) = r.ayahAt(r.wrongAt!);
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      context.tr('recite_heard', {
+                        'w': r.heardWrong!,
+                        'ref':
+                            '${context.num(r.chunks[ci].surah)}:${context.num(ayah)}',
+                      }),
+                      key: const Key('recite_heard'),
+                      textAlign: TextAlign.center,
+                      style: textStyle.copyWith(
+                        color: const Color(0xFFFFCDD2),
+                        fontSize: 14,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            if (r.done) ...[
+              const SizedBox(height: 4),
+              Text(
+                context.tr('recite_mistakes', {'n': context.num(r.mistakes)}),
+                textAlign: TextAlign.center,
+                style: textStyle.copyWith(color: const Color(0xFFFCEBC4)),
+              ),
+              Builder(
+                builder: (context) {
+                  final s = AppScope.of(context);
+                  final now = DateTime.now();
+                  return Text(
+                    context.tr('recite_today', {
+                      'n': context.num(s.recitePagesOn(now)),
+                      'd': context.num(s.reciteStreak(now)),
+                    }),
+                    key: const Key('recite_today'),
+                    textAlign: TextAlign.center,
+                    style: textStyle.copyWith(
+                      color: const Color(0xFFFCEBC4),
+                      fontSize: 14,
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: const Key('recite_again'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.white,
+                        side: BorderSide(color: AppColors.white),
+                      ),
+                      icon: const Icon(Icons.replay),
+                      label: Text(context.tr('recite_again')),
+                      onPressed: onAgain,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: onNext == null
+                        ? OutlinedButton.icon(
+                            key: const Key('recite_close'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.white,
+                              side: BorderSide(color: AppColors.white),
+                            ),
+                            icon: const Icon(Icons.close),
+                            label: Text(context.tr('recite_close')),
+                            onPressed: onClose,
+                          )
+                        : FilledButton.icon(
+                            key: const Key('recite_next'),
+                            icon: const Icon(Icons.arrow_back),
+                            label: Text(context.tr('recite_next')),
+                            onPressed: onNext,
+                          ),
+                  ),
+                ],
+              ),
+            ] else ...[
+              const SizedBox(height: 6),
+              Wrap(
+                alignment: WrapAlignment.spaceEvenly,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  IconButton(
+                    key: const Key('recite_close'),
+                    tooltip: context.tr('recite_close'),
+                    icon: Icon(Icons.close, color: AppColors.white),
+                    onPressed: onClose,
+                  ),
+                  IconButton(
+                    key: const Key('recite_faint'),
+                    tooltip: context.tr('recite_faint'),
+                    icon: Icon(
+                      faint ? Icons.visibility : Icons.visibility_off_outlined,
+                      color: AppColors.white,
+                    ),
+                    onPressed: onFaint,
+                  ),
+                  if (r.silent) ...[
+                    OutlinedButton(
+                      key: const Key('recite_word'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.white,
+                        side: BorderSide(color: AppColors.white),
+                      ),
+                      onPressed: r.reveal,
+                      child: Text(context.tr('hifz_next_word')),
+                    ),
+                    OutlinedButton(
+                      key: const Key('recite_ayah'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.white,
+                        side: BorderSide(color: AppColors.white),
+                      ),
+                      onPressed: () => r.reveal(toAyahEnd: true),
+                      child: Text(context.tr('hifz_show_ayah')),
+                    ),
+                  ] else
+                    // زر الميكروفون الكبير، يضوي وهو يسمع
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: r.listening
+                            ? [
+                                BoxShadow(
+                                  color: const Color(
+                                    0xFF66BB6A,
+                                  ).withValues(alpha: 0.7),
+                                  blurRadius: 18,
+                                  spreadRadius: 4,
+                                ),
+                              ]
+                            : const [],
+                      ),
+                      child: FloatingActionButton(
+                        key: const Key('recite_mic'),
+                        heroTag: 'recite_mic',
+                        backgroundColor: r.listening
+                            ? const Color(0xFF43A047)
+                            : AppColors.accent,
+                        tooltip: context.tr(
+                          r.listening ? 'hifz_mic_stop' : 'hifz_mic_start',
+                        ),
+                        onPressed: r.listening ? r.pause : r.start,
+                        child: Icon(
+                          r.listening ? Icons.mic : Icons.mic_none,
+                          color: AppColors.white,
+                          size: 30,
+                        ),
+                      ),
+                    ),
+                  if (!r.silent)
+                    IconButton(
+                      key: const Key('recite_help'),
+                      tooltip: context.tr('hifz_next_word'),
+                      icon: Icon(
+                        Icons.lightbulb_outline,
+                        color: AppColors.white,
+                      ),
+                      onPressed: r.help,
+                    ),
+                  IconButton(
+                    key: const Key('recite_silent'),
+                    tooltip: context.tr(
+                      r.silent ? 'recite_voice' : 'recite_silent',
+                    ),
+                    icon: Icon(
+                      r.silent ? Icons.mic_none : Icons.hearing_disabled,
+                      color: AppColors.white,
+                    ),
+                    onPressed: () => r.setSilent(!r.silent),
+                  ),
+                  Text(
+                    '${context.num(r.pos)}/${context.num(r.total)}',
+                    style: textStyle,
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      );
+    },
+  );
 }

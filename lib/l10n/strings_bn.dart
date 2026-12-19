@@ -1448,4 +1448,18 @@ const Map<String, String> kStringsBn = {
   "dl_adhan_use_later": "পরে",
   "dl_adhan_use_all_yes": "হ্যাঁ, সব নামাজ",
   "dl_adhan_set_all": "এই আজান এখন সব নামাজের জন্য।",
+  "recite_start": "এই পৃষ্ঠা কণ্ঠে শোনান",
+  "recite_hint":
+      "মুখস্থ থেকে পড়ুন; প্রতিটি সঠিক শব্দ নিজের জায়গায় দেখা যাবে",
+  "recite_page_done": "পৃষ্ঠা শেষ, আল্লাহ বরকত দিন",
+  "recite_mistakes": "পুনরাবৃত্তি: {n}",
+  "recite_again": "পৃষ্ঠা আবার",
+  "recite_next": "পরের পৃষ্ঠা",
+  "recite_close": "শোনানো শেষ",
+  "recite_faint": "হালকা ইঙ্গিত",
+  "recite_heard": "শুনেছি: “{w}” (আয়াত {ref})",
+  "recite_today": "আজ: {n} পৃষ্ঠা • টানা {d} দিন",
+  "recite_silent": "এখন জোরে পড়তে পারছি না",
+  "recite_voice": "কণ্ঠে ফিরুন",
+  "recite_silent_hint": "নিজে অনুসরণ করুন: শব্দ বা আয়াত খুলুন",
 };

@@ -1,0 +1,386 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:speech_to_text/speech_recognition_error.dart';
+import 'package:speech_to_text/speech_recognition_result.dart';
+import 'package:speech_to_text/speech_to_text.dart';
+
+import 'player_service.dart';
+import 'recite_matcher.dart';
+
+/// قطعة من الصفحة تنقرى ورا بعض: كلمات سورة وحدة من الصفحة.
+/// إذا القطعة تبدي من أول السورة (غير الفاتحة والتوبة) نقبل البسملة قبلها.
+class ReciteChunk {
+  const ReciteChunk({
+    required this.words,
+    required this.ayahOf,
+    this.allowBasmala = false,
+    this.surah = 0,
+  });
+  final int surah;
+  final List<String> words;
+  final List<int> ayahOf;
+  final bool allowBasmala;
+}
+
+/// التسميع بالصوت على صفحة المصحف نفسها.
+/// الصفحة تختفي، وكل كلمة يقرأها صح تطلع بمكانها. الكلمة الغلط ما تطلع،
+/// ومكانها ينعلّم حتى يعيدها.
+///
+/// المنطق (المطابقة والتقدم) بدالة [hear] حتى ينفحص بدون ميكروفون،
+/// والاستماع الحقيقي بـ [start] و[pause].
+class ReciteSession extends ChangeNotifier {
+  ReciteSession(this.chunks)
+    : total = chunks.fold(0, (n, c) => n + c.words.length);
+
+  final List<ReciteChunk> chunks;
+  final int total;
+
+  /// كم كلمة طلعت (طابقت) من أول الصفحة
+  int pos = 0;
+
+  /// البسملة اللي انقرت لكل قطعة (عدد كلماتها)
+  final Map<int, int> basmala = {};
+
+  /// مكان كلمة لازم تنعاد (null = ماكو)
+  int? wrongAt;
+
+  /// شنو سمع الموبايل بمكان الغلط (حتى يعرف شنو قرأ)
+  String? heardWrong;
+
+  /// بدون صوت: يتابع بنفسه ويكشف كلمة كلمة بدكّة (ما تنحسب غلط)
+  bool silent = false;
+
+  /// كم مرة طلب إعادة أو مساعدة
+  int mistakes = 0;
+
+  /// الكلمات اللي طلعت بالمساعدة (تنعرض بلون ثاني)
+  final Set<int> helped = {};
+
+  /// رسالة للمستخدم (مفتاح نص) وهل هي تنبيه
+  String? msg;
+  bool msgWarn = false;
+
+  bool listening = false;
+  bool get done => pos >= total;
+
+  // بداية جلسة الاستماع الحالية، لأن الموبايل يرجع كل الكلام من أولها
+  int _sessionStart = 0;
+  int _sessionBasmala = 0;
+
+  /// (رقم القطعة، أول كلمة بيها بالترتيب الكلي)
+  (int, int) _chunkAt(int p) {
+    var first = 0;
+    for (var i = 0; i < chunks.length; i++) {
+      final n = chunks[i].words.length;
+      if (p < first + n || i == chunks.length - 1) return (i, first);
+      first += n;
+    }
+    return (0, 0);
+  }
+
+  /// رقم الآية والقطعة للكلمة رقم [p]
+  (int, int) ayahAt(int p) {
+    final (ci, first) = _chunkAt(p.clamp(0, total == 0 ? 0 : total - 1));
+    final c = chunks[ci];
+    if (c.ayahOf.isEmpty) return (ci, 0);
+    return (ci, c.ayahOf[(p - first).clamp(0, c.ayahOf.length - 1)]);
+  }
+
+  /// كل كلمات الصفحة ورا بعض
+  late final List<String> _all = [for (final c in chunks) ...c.words];
+
+  /// أماكن بداية السور اللي نقبل قبلها البسملة
+  late final Set<int> _points = () {
+    final out = <int>{};
+    var first = 0;
+    for (final c in chunks) {
+      if (c.allowBasmala) out.add(first);
+      first += c.words.length;
+    }
+    return out;
+  }();
+
+  /// أول كلمة بالقطعة رقم [ci]
+  int chunkFirst(int ci) {
+    var first = 0;
+    for (var i = 0; i < ci; i++) {
+      first += chunks[i].words.length;
+    }
+    return first;
+  }
+
+  /// البسملة اللي انقرت قبل الكلمة [p] (إذا هي بداية سورة)
+  int _basmalaAt(int p) {
+    final (ci, first) = _chunkAt(p);
+    return first == p ? (basmala[ci] ?? 0) : 0;
+  }
+
+  /// كلام جديد سمعه الموبايل (من بداية الجلسة). [isFinal] = الجملة خلصت.
+  void hear(String heard, {bool isFinal = false}) {
+    if (done) return;
+    var changed = false;
+    final step = matchRecitation(
+      _all,
+      heard,
+      start: _sessionStart,
+      basmalaDone: _sessionBasmala,
+      allowBasmala: _points.contains(0),
+      basmalaPoints: _points,
+    );
+    if (step.basmala > 0 && _points.contains(step.matched)) {
+      final ci = _chunkAt(step.matched).$1;
+      if (step.basmala > (basmala[ci] ?? 0)) {
+        basmala[ci] = step.basmala;
+        changed = true;
+      }
+    }
+    if (step.matched > pos) {
+      final before = ayahAt(pos);
+      pos = step.matched;
+      wrongAt = null;
+      heardWrong = null;
+      msg = 'hifz_listening';
+      msgWarn = false;
+      changed = true;
+      if (done || ayahAt(pos) != before) _haptic(HapticFeedback.lightImpact);
+    }
+    // الكلمة الغلط ما تطلع. نطلب الإعادة بس لما الجملة تخلص، لأن
+    // الموبايل يصحح الكلام وهو بعده يسمع.
+    if (isFinal && step.wrong > 0 && !done) {
+      mistakes++;
+      wrongAt = pos;
+      heardWrong = step.wrongWord;
+      msg = 'hifz_repeat';
+      msgWarn = true;
+      changed = true;
+      _haptic(HapticFeedback.mediumImpact);
+    }
+    if (isFinal) {
+      _sessionStart = pos;
+      _sessionBasmala = _basmalaAt(pos);
+    }
+    if (done) {
+      msg = 'recite_page_done';
+      msgWarn = false;
+      _stopListening();
+    }
+    if (changed || done) notifyListeners();
+  }
+
+  /// بدون صوت: تكشف الكلمات بنفسك (ما تنحسب غلط). يرجع للصوت بدكّة ثانية.
+  Future<void> setSilent(bool v) async {
+    silent = v;
+    if (v) {
+      _wantListen = false;
+      if (_sttReady) await _stt!.stop();
+      listening = false;
+      _say('recite_silent_hint');
+    } else {
+      await start();
+    }
+  }
+
+  /// بدون صوت: تكشف [n] كلمات (أو لآخر الآية إذا [toAyahEnd])
+  void reveal({bool toAyahEnd = false}) {
+    if (done) return;
+    if (toAyahEnd) {
+      final a = ayahAt(pos);
+      while (!done && ayahAt(pos) == a) {
+        pos++;
+      }
+    } else {
+      pos++;
+    }
+    wrongAt = null;
+    heardWrong = null;
+    _sessionStart = pos;
+    _sessionBasmala = _basmalaAt(pos);
+    msg = done ? 'recite_page_done' : 'recite_silent_hint';
+    msgWarn = false;
+    notifyListeners();
+  }
+
+  /// مساعدة: تطلع الكلمة الجاية (وتنحسب)
+  void help() {
+    if (done) return;
+    helped.add(pos);
+    mistakes++;
+    pos++;
+    wrongAt = null;
+    heardWrong = null;
+    msg = done ? 'recite_page_done' : null;
+    msgWarn = false;
+    _sessionStart = pos;
+    _sessionBasmala = _basmalaAt(pos);
+    if (done) _stopListening();
+    notifyListeners();
+    if (!done && _wantListen && _stt != null && !_stt!.isListening) {
+      Future.delayed(const Duration(milliseconds: 300), _listen);
+    }
+  }
+
+  void _haptic(Future<void> Function() f) {
+    f().catchError((_) {});
+  }
+
+  // ---------- الاستماع ----------
+  SpeechToText? _stt;
+  bool _sttReady = false;
+  String? _localeId;
+  bool _wantListen = false;
+  int _idleSessions = 0;
+  bool _heard = false;
+  bool _disposed = false;
+
+  void _say(String key, {bool warn = false}) {
+    msg = key;
+    msgWarn = warn;
+    if (!_disposed) notifyListeners();
+  }
+
+  Future<void> start() async {
+    if (done) return;
+    silent = false;
+    _stt ??= SpeechToText();
+    if (!_sttReady) {
+      try {
+        _sttReady = await _stt!.initialize(
+          onStatus: _onStatus,
+          onError: _onError,
+        );
+      } catch (_) {
+        _sttReady = false;
+      }
+      if (_disposed) return;
+      if (!_sttReady) {
+        // رفض إذن الميكروفون يطلع هنا هم: نقول له شلون يوافق
+        var perm = true;
+        try {
+          perm = await _stt!.hasPermission;
+        } catch (_) {}
+        if (_disposed) return;
+        _say(perm ? 'hifz_voice_none' : 'hifz_voice_perm', warn: true);
+        return;
+      }
+      try {
+        final locales = await _stt!.locales();
+        String? pick(bool Function(String) f) {
+          for (final l in locales) {
+            if (f(l.localeId.toLowerCase())) return l.localeId;
+          }
+          return null;
+        }
+
+        _localeId =
+            pick((id) => id == 'ar_sa' || id == 'ar-sa') ??
+            pick((id) => id == 'ar_iq' || id == 'ar-iq') ??
+            pick((id) => id.startsWith('ar')) ??
+            (locales.isEmpty ? 'ar-SA' : null);
+      } catch (_) {
+        _localeId = 'ar-SA';
+      }
+      if (_localeId == null) {
+        _say('hifz_voice_no_ar', warn: true);
+        return;
+      }
+    }
+    await PlayerService.stop();
+    _wantListen = true;
+    _idleSessions = 0;
+    _say('hifz_listening');
+    await _listen();
+  }
+
+  Future<void> pause() async {
+    _wantListen = false;
+    if (_sttReady) await _stt!.stop();
+    listening = false;
+    _say('hifz_paused');
+  }
+
+  void _stopListening() {
+    _wantListen = false;
+    listening = false;
+    if (_sttReady) unawaited(_stt!.stop());
+  }
+
+  Future<void> _listen() async {
+    if (_disposed || !_wantListen || done || _stt!.isListening) return;
+    _sessionStart = pos;
+    _sessionBasmala = _basmalaAt(pos);
+    _heard = false;
+    // الميكروفون واحد للتطبيق كله: نرجّع السماع لهاي الشاشة
+    _stt!.statusListener = _onStatus;
+    _stt!.errorListener = _onError;
+    try {
+      await _stt!.listen(
+        onResult: _onResult,
+        listenOptions: SpeechListenOptions(
+          partialResults: true,
+          listenMode: ListenMode.dictation,
+          cancelOnError: false,
+          localeId: _localeId,
+          listenFor: const Duration(minutes: 1),
+          pauseFor: const Duration(seconds: 4),
+        ),
+      );
+    } catch (_) {
+      _wantListen = false;
+      _say('hifz_voice_none', warn: true);
+    }
+  }
+
+  void _onResult(SpeechRecognitionResult r) {
+    if (_disposed) return;
+    if (r.recognizedWords.trim().isNotEmpty) _heard = true;
+    hear(r.recognizedWords, isFinal: r.finalResult);
+  }
+
+  void _onStatus(String status) {
+    if (_disposed) return;
+    if (status == SpeechToText.listeningStatus) {
+      listening = true;
+      notifyListeners();
+    } else if (status == SpeechToText.doneStatus ||
+        status == SpeechToText.notListeningStatus) {
+      listening = false;
+      notifyListeners();
+      if (status != SpeechToText.doneStatus) return;
+      // سكت ٣ جلسات ورا بعض: نوقف حتى ما يبقى الميكروفون شغال على الفاضي
+      _idleSessions = _heard ? 0 : _idleSessions + 1;
+      if (_idleSessions >= 3) {
+        _wantListen = false;
+        _say('hifz_paused');
+        return;
+      }
+      if (_wantListen && !done) {
+        Future.delayed(const Duration(milliseconds: 300), _listen);
+      }
+    }
+  }
+
+  void _onError(SpeechRecognitionError e) {
+    if (_disposed) return;
+    final m = e.errorMsg;
+    if (m.contains('permission')) {
+      _wantListen = false;
+      _say('hifz_voice_perm', warn: true);
+    } else if (m.contains('network') || m.contains('server')) {
+      _wantListen = false;
+      _say('hifz_voice_net', warn: true);
+    } else if (m.contains('language')) {
+      _wantListen = false;
+      _say('hifz_voice_no_ar', warn: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _wantListen = false;
+    if (_sttReady) unawaited(_stt!.cancel());
+    super.dispose();
+  }
+}

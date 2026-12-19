@@ -1506,4 +1506,17 @@ const Map<String, String> kStringsFr = {
   "dl_adhan_use_all_yes": "Oui, toutes les prières",
   "dl_adhan_set_all":
       "Cet adhan est maintenant utilisé pour toutes les prières.",
+  "recite_start": "Réciter cette page à voix haute",
+  "recite_hint": "Récitez de mémoire ; chaque mot juste apparaît à sa place",
+  "recite_page_done": "Page terminée. Qu’Allah vous bénisse",
+  "recite_mistakes": "Répétitions : {n}",
+  "recite_again": "Recommencer la page",
+  "recite_next": "Page suivante",
+  "recite_close": "Terminer la récitation",
+  "recite_faint": "Indice léger",
+  "recite_heard": "Entendu : « {w} » (verset {ref})",
+  "recite_today": "Aujourd’hui : {n} pages • {d} jours de suite",
+  "recite_silent": "Je ne peux pas réciter à voix haute",
+  "recite_voice": "Revenir à la voix",
+  "recite_silent_hint": "Suivez vous-même : affichez un mot ou un verset",
 };

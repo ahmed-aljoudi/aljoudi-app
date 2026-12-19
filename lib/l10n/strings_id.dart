@@ -1489,4 +1489,18 @@ const Map<String, String> kStringsId = {
   "dl_adhan_use_later": "Nanti",
   "dl_adhan_use_all_yes": "Ya, semua salat",
   "dl_adhan_set_all": "Azan ini sekarang untuk semua salat.",
+  "recite_start": "Setorkan halaman ini dengan suara",
+  "recite_hint":
+      "Bacalah dari hafalan; setiap kata yang benar muncul di tempatnya",
+  "recite_page_done": "Halaman selesai. Semoga Allah memberkahi",
+  "recite_mistakes": "Pengulangan: {n}",
+  "recite_again": "Ulangi halaman",
+  "recite_next": "Halaman berikutnya",
+  "recite_close": "Akhiri setoran",
+  "recite_faint": "Petunjuk samar",
+  "recite_heard": "Terdengar: “{w}” (ayat {ref})",
+  "recite_today": "Hari ini: {n} halaman • {d} hari berturut-turut",
+  "recite_silent": "Tidak bisa membaca bersuara sekarang",
+  "recite_voice": "Kembali ke suara",
+  "recite_silent_hint": "Ikuti sendiri: buka kata atau ayat",
 };

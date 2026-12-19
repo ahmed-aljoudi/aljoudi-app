@@ -1466,4 +1466,18 @@ const Map<String, String> kStringsRu = {
   "dl_adhan_use_later": "Позже",
   "dl_adhan_use_all_yes": "Да, все молитвы",
   "dl_adhan_set_all": "Этот азан теперь для всех молитв.",
+  "recite_start": "Прочитать эту страницу вслух",
+  "recite_hint":
+      "Читайте наизусть; каждое верное слово появится на своём месте",
+  "recite_page_done": "Страница пройдена. Да благословит вас Аллах",
+  "recite_mistakes": "Повторов: {n}",
+  "recite_again": "Повторить страницу",
+  "recite_next": "Следующая страница",
+  "recite_close": "Завершить",
+  "recite_faint": "Лёгкая подсказка",
+  "recite_heard": "Услышано: «{w}» (аят {ref})",
+  "recite_today": "Сегодня: {n} стр. • {d} дн. подряд",
+  "recite_silent": "Сейчас не могу читать вслух",
+  "recite_voice": "Вернуться к голосу",
+  "recite_silent_hint": "Следите сами: откройте слово или аят",
 };
