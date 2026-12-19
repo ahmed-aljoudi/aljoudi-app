@@ -67,6 +67,21 @@ class AppInfo {
         'Changes: converted to one channel, with a soft fade-in at the start. '
         'The files are downloaded to the phone from their source.',
       );
+      final apache = await rootBundle.loadString(
+        'assets/licenses/APACHE-2.0.txt',
+      );
+      yield LicenseEntryWithLineBreaks(
+        ['نموذج ترتيل للتسميع - Tarteel Quran speech model'],
+        'Quran speech recognition models "whisper-tiny-ar-quran" and '
+        '"whisper-base-ar-quran" by Tarteel AI '
+        '(https://huggingface.co/tarteel-ai), licensed under the Apache '
+        'License 2.0.\n'
+        'Changes: converted to whisper.cpp (ggml) format and quantized to '
+        '8-bit. The files are downloaded to the phone only if the user '
+        'chooses them. Tarteel AI does not endorse this app.\n'
+        'Based on OpenAI Whisper (MIT License, Copyright (c) 2022 OpenAI).\n\n'
+        '$apache',
+      );
       yield const LicenseEntryWithLineBreaks(
         ['نص القرآن الكريم - Tanzil Quran Text'],
         'Quran text: Tanzil Quran Text (Simple), Tanzil Project - https://tanzil.net\n'

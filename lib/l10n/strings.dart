@@ -23,6 +23,16 @@ import 'strings_ru.dart';
 import 'strings_so.dart';
 import 'strings_ha.dart';
 import 'strings_sw.dart';
+import 'strings_pt.dart';
+import 'strings_zh.dart';
+import 'strings_uz.dart';
+import 'strings_ps.dart';
+import 'strings_az.dart';
+import 'strings_ml.dart';
+import 'strings_ta.dart';
+import 'strings_sq.dart';
+import 'strings_bs.dart';
+import 'strings_it.dart';
 import 'surah_names_en.dart';
 
 export 'lang_base.dart';
@@ -61,6 +71,16 @@ const List<AppLanguage> kLanguages = [
   AppLanguage('so', 'Soomaali', rtl: false),
   AppLanguage('ha', 'Hausa', rtl: false),
   AppLanguage('sw', 'Kiswahili', rtl: false),
+  AppLanguage('pt', 'Português', rtl: false),
+  AppLanguage('zh', '中文 (简体)', rtl: false),
+  AppLanguage('uz', 'Oʻzbekcha', rtl: false),
+  AppLanguage('ps', 'پښتو', rtl: true),
+  AppLanguage('az', 'Azərbaycanca', rtl: false),
+  AppLanguage('ml', 'മലയാളം', rtl: false),
+  AppLanguage('ta', 'தமிழ்', rtl: false),
+  AppLanguage('sq', 'Shqip', rtl: false),
+  AppLanguage('bs', 'Bosanski', rtl: false),
+  AppLanguage('it', 'Italiano', rtl: false),
 ];
 
 /// نصوص الشاشات الأصلية (strings_core_*) + نصوص الإضافات الجديدة (strings_*)
@@ -82,6 +102,16 @@ const Map<String, Map<String, String>> _tables = {
   'so': kStringsSo,
   'ha': kStringsHa,
   'sw': kStringsSw,
+  'pt': kStringsPt,
+  'zh': kStringsZh,
+  'uz': kStringsUz,
+  'ps': kStringsPs,
+  'az': kStringsAz,
+  'ml': kStringsMl,
+  'ta': kStringsTa,
+  'sq': kStringsSq,
+  'bs': kStringsBs,
+  'it': kStringsIt,
 };
 
 class Strings {

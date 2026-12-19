@@ -288,7 +288,7 @@ class _TajweedRuleCardState extends State<TajweedRuleCard> {
                     children: [
                       for (final p in _pieces!)
                         TextSpan(
-                          text: p.text,
+                          text: AppTheme.qt(p.text),
                           style: TextStyle(
                             color: p.rule == null
                                 ? base

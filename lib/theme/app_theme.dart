@@ -532,6 +532,30 @@ class AppTheme {
       )
       .$2;
 
+  /// خط «أميري قرآن» يكتب الهمزة المكسورة على الياء أو الواو (ئِ ؤِ) تحت مع
+  /// الكسرة مثل بعض المصاحف، فبالموبايل تبين مثل باء (طابركم، أوليك)،
+  /// وعلامات الوقف اللي قبلها فراغ تطيح بمكان ثاني. هنا نصحح النص قبل
+  /// الرسم بس: الياء بلا نقاط + كسرة + همزة فوگ (نفس الشكل المعتاد)،
+  /// وعلامة الوقف تلتصق بالكلمة اللي قبلها. النص الأصلي ما يتغيّر
+  /// (البحث والنسخ والتسميع يبقون عليه).
+  static String qt(String text) =>
+      quranFont == 'AmiriQuran' ? amiriQuranFix(text) : text;
+
+  static final RegExp _yehHamzaKasra = RegExp(
+    '([\u0626\u0624])([\u064B-\u0652]*[\u0650\u064D][\u064B-\u0652]*)',
+  );
+  static final RegExp _spaceWaqf = RegExp('(\\S) ([\u06D6-\u06DC])');
+
+  static String amiriQuranFix(String text) => text
+      .replaceAllMapped(
+        _yehHamzaKasra,
+        // الواو تحتاج فاصل (CGJ) حتى الخط ما يرجّع الهمزة تحت
+        (m) => m[1] == '\u0626'
+            ? '\u0649${m[2]}\u0654'
+            : '\u0648${m[2]}\u034F\u0654',
+      )
+      .replaceAllMapped(_spaceWaqf, (m) => '${m[1]}${m[2]}');
+
   /// يغيّر خط القرآن. يرجّع true إذا تغيّر.
   static bool applyQuranFont(String id) {
     final family = quranFamilyFor(id);

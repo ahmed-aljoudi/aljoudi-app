@@ -11,7 +11,10 @@ import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
 import '../../services/quran_text_api.dart';
 import '../../services/recite_session.dart';
+import '../../services/recite_voice.dart';
+import '../../services/tarteel_model.dart';
 import '../../services/tajweed.dart';
+import 'recite_engine_screen.dart';
 import 'tajweed_screen.dart';
 import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
@@ -446,6 +449,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     if (_wakeOn || _auto != null) WakelockPlus.disable().catchError((_) {});
     PlayerService.playingAyah.removeListener(_followAudio);
     _recite?.dispose();
+    unawaited(_voice?.dispose());
     _controller.dispose();
     _scroll.dispose();
     super.dispose();
@@ -469,11 +473,31 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   }
 
   /// يبدي التسميع على الصفحة اللي قدامه: الكلمات تختفي وتطلع وهو يقرأ
-  void _startRecite() {
+  /// نموذج ترتيل (بدون نت) إذا الشخص مختاره ونازل. واحد للشاشة كلها
+  /// حتى ما ينقرى الملف من جديد بكل صفحة.
+  ReciteVoice? _voice;
+  String? _voicePath;
+
+  Future<ReciteVoice?> _reciteVoice() async {
+    final s = AppScope.read(context);
+    if (s.reciteEngine != 'tarteel') return null;
+    final path = await TarteelModels.pathIfReady(
+      TarteelModels.byId(s.tarteelModel),
+    );
+    if (path == null) return null;
+    if (_voice != null && _voicePath == path) return _voice;
+    await _voice?.dispose();
+    _voicePath = path;
+    return _voice = (QuranReaderScreenDebug.voice ?? TarteelVoice.new)(path);
+  }
+
+  Future<void> _startRecite() async {
     _auto?.cancel();
     _auto = null;
     _recite?.dispose();
-    final r = ReciteSession(reciteChunksFor(_segmentsOf(_page)));
+    final voice = await _reciteVoice();
+    if (!mounted) return;
+    final r = ReciteSession(reciteChunksFor(_segmentsOf(_page)), voice: voice);
     final s = AppScope.read(context);
     var recorded = false;
     r.addListener(() {
@@ -487,7 +511,27 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       _recitePage = _page;
     });
     _setChrome(true);
-    r.start();
+    await r.start();
+    // النموذج ما اشتغل بهذا الموبايل: نرجع لخدمة الموبايل بالصفحات الجاية
+    if (voice != null && r.voice == null) {
+      _voice = null;
+      _voicePath = null;
+      unawaited(voice.dispose());
+    }
+  }
+
+  /// يغيّر طريقة السماع وسط التسميع، والكلمات اللي طلعت تبقى
+  Future<void> _changeEngine() async {
+    final r = _recite;
+    if (r == null) return;
+    await r.pause();
+    if (!mounted) return;
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const ReciteEngineScreen()));
+    if (!mounted || _recite != r) return;
+    r.voice = await _reciteVoice();
+    if (mounted) setState(() {});
   }
 
   void _endRecite() {
@@ -701,6 +745,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                     }
                   : null,
               color: s.mushafNight ? pal.banner : AppColors.primary,
+              onEngine: _changeEngine,
             )
           : Container(
               color: s.mushafNight ? pal.banner : AppColors.primary,
@@ -1370,7 +1415,7 @@ class _MushafPageState extends State<_MushafPage> {
           for (var w = 0; w < words.length; w++) {
             spans.add(
               TextSpan(
-                text: w == 0 ? words[w] : ' ${words[w]}',
+                text: AppTheme.qt(w == 0 ? words[w] : ' ${words[w]}'),
                 style: _reciteStyle(r, k, pal),
               ),
             );
@@ -1400,7 +1445,7 @@ class _MushafPageState extends State<_MushafPage> {
             }
             spans.add(
               TextSpan(
-                text: p.text,
+                text: AppTheme.qt(p.text),
                 recognizer: rr ?? tap,
                 style: TextStyle(
                   color: p.rule?.colorOn(dark),
@@ -1412,7 +1457,9 @@ class _MushafPageState extends State<_MushafPage> {
         } else {
           spans.add(
             TextSpan(
-              text: QuranService.display(seg.surah, a, stripBasmala: true),
+              text: AppTheme.qt(
+                QuranService.display(seg.surah, a, stripBasmala: true),
+              ),
               recognizer: tap,
               style: bg == null ? null : TextStyle(backgroundColor: bg),
             ),
@@ -1690,8 +1737,10 @@ class _RecitePanel extends StatelessWidget {
     required this.onAgain,
     required this.onNext,
     required this.color,
+    required this.onEngine,
   });
   final ReciteSession session;
+  final VoidCallback onEngine;
   final bool faint;
   final VoidCallback onFaint;
   final VoidCallback onClose;
@@ -1915,10 +1964,40 @@ class _RecitePanel extends StatelessWidget {
                   ),
                 ],
               ),
+              // طريقة السماع: خدمة الموبايل أو ترتيل بدون نت (تتغير من هنا)
+              TextButton.icon(
+                key: const Key('recite_engine'),
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFFFCEBC4),
+                  visualDensity: VisualDensity.compact,
+                ),
+                icon: Icon(
+                  r.offline
+                      ? Icons.offline_bolt_outlined
+                      : Icons.cloud_outlined,
+                  size: 18,
+                ),
+                label: Text(
+                  context.tr(
+                    r.offline
+                        ? 'recite_engine_offline'
+                        : 'recite_engine_google',
+                  ),
+                  style: const TextStyle(fontSize: 13),
+                ),
+                onPressed: onEngine,
+              ),
             ],
           ],
         ),
       );
     },
   );
+}
+
+/// للفحص بس: مصدر صوت بديل عن نموذج ترتيل الحقيقي
+@visibleForTesting
+class QuranReaderScreenDebug {
+  QuranReaderScreenDebug._();
+  static ReciteVoice Function(String path)? voice;
 }

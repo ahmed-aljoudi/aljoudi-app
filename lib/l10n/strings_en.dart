@@ -1396,4 +1396,44 @@ const Map<String, String> kStringsEn = {
   "recite_silent": "Can't recite aloud now",
   "recite_voice": "Back to voice",
   "recite_silent_hint": "Follow along: reveal a word or a verse",
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Recitation check by voice',
+  'tarteel_intro':
+      'Choose how the app listens while you recite on the mushaf page.',
+  'tarteel_engine_google': 'Phone speech service (Google)',
+  'tarteel_engine_google_hint':
+      'The default. Words appear as you recite; it usually needs internet.',
+  'tarteel_engine_tarteel': 'Tarteel on the phone (offline)',
+  'tarteel_engine_tarteel_hint':
+      'A model trained on Quran recitation runs on your phone, and your voice never leaves the device. Words appear after each pause.',
+  'tarteel_not_ready':
+      'Download one of the two files below. Until then, the phone service is used.',
+  'tarteel_models': 'Model file',
+  'tarteel_tiny': 'Light ({mb} MB)',
+  'tarteel_tiny_hint': 'Faster, and suits most phones.',
+  'tarteel_base': 'More accurate ({mb} MB)',
+  'tarteel_base_hint':
+      'Makes fewer mistakes, but it is slower and needs a stronger phone.',
+  'tarteel_download': 'Download ({mb} MB)',
+  'tarteel_downloading': 'Downloading… {p}%',
+  'tarteel_cancel': 'Cancel',
+  'tarteel_use': 'Use this one',
+  'tarteel_in_use': 'In use now',
+  'tarteel_delete_title': 'Delete the model file',
+  'tarteel_delete_msg':
+      'The file will be removed from your phone, and you can download it again at any time. Are you sure?',
+  'tarteel_err_net':
+      'The download didn\'t finish. Check your connection and try again.',
+  'tarteel_err_check':
+      'The file arrived incomplete or changed, so it wasn\'t used. Please download it again.',
+  'tarteel_wifi': 'It downloads only once; Wi‑Fi is best.',
+  'tarteel_credit':
+      'Recitation recognition model: Tarteel AI, licensed under Apache-2.0, converted to whisper.cpp format. Based on OpenAI Whisper (MIT licence).',
+  'tarteel_fallback':
+      'Tarteel didn\'t start on this phone, so we switched to the phone service.',
+  'recite_engine_google': 'Listening: phone service',
+  'recite_engine_offline': 'Listening: Tarteel, offline',
+  'about_privacy_tarteel':
+      '• If you choose Tarteel offline for recitation checks, your voice is turned into words on your phone itself and never leaves it, and Aljoodi doesn\'t keep it. The model file downloads once from Aljoodi\'s page on GitHub.',
 };

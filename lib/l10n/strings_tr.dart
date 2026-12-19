@@ -1461,4 +1461,44 @@ const Map<String, String> kStringsTr = {
   "recite_silent": "Şu an sesli okuyamıyorum",
   "recite_voice": "Sese dön",
   "recite_silent_hint": "Kendin takip et: kelime ya da ayet aç",
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Sesle okuma kontrolü',
+  'tarteel_intro':
+      'Mushaf sayfasında okurken uygulamanın sizi nasıl dinleyeceğini seçin.',
+  'tarteel_engine_google': 'Telefonun konuşma hizmeti (Google)',
+  'tarteel_engine_google_hint':
+      'Varsayılan. Kelimeler siz okudukça görünür; genellikle internet gerekir.',
+  'tarteel_engine_tarteel': 'Telefonda Tarteel (çevrimdışı)',
+  'tarteel_engine_tarteel_hint':
+      'Kur\'an tilavetiyle eğitilmiş bir model telefonunuzda çalışır ve sesiniz cihazdan asla çıkmaz. Kelimeler her duraklamadan sonra görünür.',
+  'tarteel_not_ready':
+      'Aşağıdaki iki dosyadan birini indirin. O zamana kadar telefon hizmeti kullanılır.',
+  'tarteel_models': 'Model dosyası',
+  'tarteel_tiny': 'Hafif ({mb} MB)',
+  'tarteel_tiny_hint': 'Daha hızlı, çoğu telefona uygun.',
+  'tarteel_base': 'Daha doğru ({mb} MB)',
+  'tarteel_base_hint':
+      'Daha az hata yapar, ama daha yavaştır ve daha güçlü bir telefon ister.',
+  'tarteel_download': 'İndir ({mb} MB)',
+  'tarteel_downloading': 'İndiriliyor… {p}%',
+  'tarteel_cancel': 'İptal',
+  'tarteel_use': 'Bunu kullan',
+  'tarteel_in_use': 'Şu an kullanılıyor',
+  'tarteel_delete_title': 'Model dosyasını sil',
+  'tarteel_delete_msg':
+      'Dosya telefonunuzdan silinecek ve istediğiniz zaman yeniden indirebilirsiniz. Emin misiniz?',
+  'tarteel_err_net':
+      'İndirme tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+  'tarteel_err_check':
+      'Dosya eksik veya değişmiş geldi, bu yüzden kullanılmadı. Lütfen yeniden indirin.',
+  'tarteel_wifi': 'Yalnızca bir kez indirilir; en iyisi Wi-Fi ile.',
+  'tarteel_credit':
+      'Tilavet tanıma modeli: Tarteel AI, Apache-2.0 lisanslı, whisper.cpp biçimine dönüştürüldü. OpenAI Whisper tabanlıdır (MIT lisansı).',
+  'tarteel_fallback':
+      'Tarteel bu telefonda başlamadı, bu yüzden telefon hizmetine geçtik.',
+  'recite_engine_google': 'Dinleme: telefon hizmeti',
+  'recite_engine_offline': 'Dinleme: Tarteel, çevrimdışı',
+  'about_privacy_tarteel':
+      '• Okuma kontrolü için çevrimdışı Tarteel seçeneğini seçerseniz sesiniz telefonunuzun kendisinde kelimelere dönüştürülür ve telefondan asla çıkmaz; Aljoodi de onu saklamaz. Model dosyası, GitHub üzerindeki Aljoodi sayfasından bir kez indirilir.',
 };

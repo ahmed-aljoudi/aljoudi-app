@@ -296,6 +296,16 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setReciteEngine(String engine, {String? model}) async {
+    reciteEngine = engine == 'tarteel' ? 'tarteel' : 'google';
+    await _prefs.setString('reciteEngine', reciteEngine);
+    if (model != null) {
+      tarteelModel = model == 'base' ? 'base' : 'tiny';
+      await _prefs.setString('tarteelModel', tarteelModel);
+    }
+    notifyListeners();
+  }
+
   Future<void> setDhikrTts({
     String? voice,
     double? pitch,
@@ -420,6 +430,13 @@ class SettingsService extends ChangeNotifier {
 
   /// الدعاء اللي إله تسجيل حقيقي يشتغل بالتسجيل بدل صوت الموبايل
   bool dhikrRecordings = true;
+
+  /// التسميع بالصوت: 'google' خدمة الموبايل (الأساس)، أو 'tarteel' نموذج
+  /// ترتيل على الجهاز بدون نت (إذا نزّله)
+  String reciteEngine = 'google';
+
+  /// نموذج ترتيل المختار: 'tiny' أخف، 'base' أدق
+  String tarteelModel = 'tiny';
   bool dailyHadithOn = false; // حديث ونصيحة اليوم
   int dailyHadithMinute = 9 * 60;
   // طلب التقييم: مرة وحدة بس، بعد استعمال حقيقي (مو أول ما يفتح التطبيق)
@@ -699,6 +716,8 @@ class SettingsService extends ChangeNotifier {
     afterOthersOn = _prefs.getBool('afterOthersOn') ?? false;
     adhkarAudioOn = _prefs.getBool('adhkarAudioOn') ?? true;
     dhikrTtsVoice = _prefs.getString('dhikrTtsVoice') ?? '';
+    reciteEngine = _prefs.getString('reciteEngine') ?? 'google';
+    tarteelModel = _prefs.getString('tarteelModel') ?? 'tiny';
     dhikrTtsPitch = (_prefs.getDouble('dhikrTtsPitch') ?? 1.0).clamp(0.5, 1.5);
     dhikrRecordings = _prefs.getBool('dhikrRecordings') ?? true;
     dailyHadithOn = _prefs.getBool('dailyHadithOn') ?? false;

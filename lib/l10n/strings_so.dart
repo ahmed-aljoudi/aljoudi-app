@@ -1520,4 +1520,46 @@ const Map<String, String> kStringsSo = {
   "recite_silent": "Hadda cod kuma akhrin karo",
   "recite_voice": "Ku noqo codka",
   "recite_silent_hint": "Adigu raac: fur eray ama aayad",
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Hubinta akhriska ee codka',
+  'tarteel_intro':
+      'Dooro sida barnaamijku kuu dhegaysanayo inta aad ku akhrinayso bogga Mushafka.',
+  'tarteel_engine_google': 'Adeegga codka ee taleefanka (Google)',
+  'tarteel_engine_google_hint':
+      'Caadiga. Ereyadu waxay soo baxaan inta aad akhrinayso; inta badan waxay u baahan tahay internet.',
+  'tarteel_engine_tarteel': 'Tarteel taleefanka (internet la\'aan)',
+  'tarteel_engine_tarteel_hint':
+      'Model loo tababaray akhriska Quraanka ayaa ka shaqeeya taleefankaaga, codkaaguna weligii kama baxo qalabka. Ereyadu waxay soo baxaan hakad kasta kadib.',
+  'tarteel_not_ready':
+      'Soo deji mid ka mid ah labada fayl ee hoose. Ilaa intaas, waxaa la isticmaalayaa adeegga taleefanka.',
+  'tarteel_models': 'Faylka modelka',
+  'tarteel_tiny': 'Fudud ({mb} MB)',
+  'tarteel_tiny_hint':
+      'Ka dhakhso badan, kuna habboon inta badan taleefannada.',
+  'tarteel_base': 'Ka sax badan ({mb} MB)',
+  'tarteel_base_hint':
+      'Khaladaad yar ayuu sameeyaa, laakiin wuu ka gaabis badan yahay wuxuuna u baahan yahay taleefan ka awood badan.',
+  'tarteel_download': 'Soo deji ({mb} MB)',
+  'tarteel_downloading': 'Waa la soo dejinayaa… {p}%',
+  'tarteel_cancel': 'Jooji',
+  'tarteel_use': 'Isticmaal kan',
+  'tarteel_in_use': 'Hadda la isticmaalayo',
+  'tarteel_delete_title': 'Tirtir faylka modelka',
+  'tarteel_delete_msg':
+      'Faylka waa laga saari doonaa taleefankaaga, waadna dib u soo dejisan kartaa wakhti kasta. Ma hubtaa?',
+  'tarteel_err_net':
+      'Soo dejintu ma dhammaan. Hubi xiriirkaaga oo isku day mar kale.',
+  'tarteel_err_check':
+      'Faylku wuxuu yimid isagoo dhiman ama is beddelay, sidaas darteed lama isticmaalin. Fadlan mar kale soo deji.',
+  'tarteel_wifi':
+      'Hal mar oo keliya ayaa la soo dejiyaa; Wi-Fi ayaa ugu wanaagsan.',
+  'tarteel_credit':
+      'Modelka aqoonsiga akhriska: Tarteel AI, shatiga Apache-2.0, loo beddelay qaabka whisper.cpp. Waxaa lagu dhisay OpenAI Whisper (shatiga MIT).',
+  'tarteel_fallback':
+      'Tarteel kuma shaqayn taleefankan, sidaas darteed waxaan u wareegnay adeegga taleefanka.',
+  'recite_engine_google': 'Dhegaysiga: adeegga taleefanka',
+  'recite_engine_offline': 'Dhegaysiga: Tarteel, internet la\'aan',
+  'about_privacy_tarteel':
+      '• Haddii aad doorato Tarteel internet la\'aan ah si loo hubiyo akhriskaaga, codkaaga waxaa loogu beddelaa erayo isla taleefankaaga dhexdiisa, weligiina kama baxo, Aljoodi-na ma kaydiyo codkaaga. Faylka modelka hal mar ayaa laga soo dejiyaa bogga Aljoodi ee GitHub.',
 };

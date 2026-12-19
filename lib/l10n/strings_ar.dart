@@ -1345,4 +1345,41 @@ const Map<String, String> kStringsAr = {
   "recite_silent": "ما أكدر أقرأ بصوت هسه",
   "recite_voice": "رجوع للصوت",
   "recite_silent_hint": "تابع بنفسك: اكشف كلمة أو آية",
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'التسميع بالصوت',
+  'tarteel_intro': 'اختار شلون يسمعك التطبيق وانت تسمّع على صفحة المصحف.',
+  'tarteel_engine_google': 'خدمة الموبايل (Google)',
+  'tarteel_engine_google_hint':
+      'الأساس. الكلمات تطلع وانت تقرأ، وغالباً تحتاج نت.',
+  'tarteel_engine_tarteel': 'ترتيل على الموبايل (بدون نت)',
+  'tarteel_engine_tarteel_hint':
+      'نموذج مدرّب على التلاوة يشتغل بموبايلك، وصوتك ما يطلع من الجهاز. الكلمات تطلع بعد كل وقفة.',
+  'tarteel_not_ready':
+      'نزّل واحد من الملفين تحت. لحد ما ينزل، التسميع يشتغل بخدمة الموبايل.',
+  'tarteel_models': 'ملف النموذج',
+  'tarteel_tiny': 'الخفيف ({mb} ميغا)',
+  'tarteel_tiny_hint': 'أسرع، ويناسب أغلب الموبايلات.',
+  'tarteel_base': 'الأدق ({mb} ميغا)',
+  'tarteel_base_hint': 'يغلط أقل، بس أبطأ ويحتاج موبايل أقوى.',
+  'tarteel_download': 'تنزيل ({mb} ميغا)',
+  'tarteel_downloading': 'دا ينزل… {p}%',
+  'tarteel_cancel': 'إلغاء',
+  'tarteel_use': 'استعمله',
+  'tarteel_in_use': 'هذا المستعمل هسه',
+  'tarteel_delete_title': 'مسح ملف النموذج',
+  'tarteel_delete_msg':
+      'الملف ينمسح من موبايلك، وتگدر تنزّله مرة ثانية بأي وقت. أكيد؟',
+  'tarteel_err_net': 'ما گدر ينزل. شيك على النت وجرّب مرة ثانية.',
+  'tarteel_err_check':
+      'الملف نزل ناقص أو متغيّر، فما استعملناه. جرّب تنزّله مرة ثانية.',
+  'tarteel_wifi': 'ينزل مرة وحدة بس، والأحسن على الواي فاي.',
+  'tarteel_credit':
+      'نموذج التعرّف على التلاوة: Tarteel AI، برخصة Apache-2.0، محوّل لصيغة whisper.cpp. مبني على OpenAI Whisper (رخصة MIT).',
+  'tarteel_fallback':
+      'نموذج ترتيل ما اشتغل بهذا الموبايل، فكمّلنا بخدمة الموبايل.',
+  'recite_engine_google': 'السماع: خدمة الموبايل',
+  'recite_engine_offline': 'السماع: ترتيل بدون نت',
+  'about_privacy_tarteel':
+      '• إذا اخترت ترتيل بدون نت للتسميع، صوتك يتحوّل لكلمات على موبايلك نفسه وما يطلع منه، والجودي ما يحفظه. ملف النموذج ينزل مرة وحدة من صفحة الجودي على GitHub.',
 };

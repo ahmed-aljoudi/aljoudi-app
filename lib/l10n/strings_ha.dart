@@ -1489,4 +1489,44 @@ const Map<String, String> kStringsHa = {
   "recite_silent": "Ba zan iya karatu da murya yanzu ba",
   "recite_voice": "Koma ga murya",
   "recite_silent_hint": "Bi da kanka: bude kalma ko aya",
+
+  // التسميع بنموذج ترتيل بدون نت
+  'tarteel_title': 'Duba karatu ta murya',
+  'tarteel_intro':
+      'Zaɓi yadda manhajar za ta saurare ka yayin da kake karatu a shafin Mushafi.',
+  'tarteel_engine_google': 'Sabis ɗin magana na waya (Google)',
+  'tarteel_engine_google_hint':
+      'Na asali. Kalmomi suna bayyana yayin da kake karatu; yawanci yana buƙatar intanet.',
+  'tarteel_engine_tarteel': 'Tarteel a cikin waya (ba tare da intanet ba)',
+  'tarteel_engine_tarteel_hint':
+      'Wani samfuri da aka horar a kan karatun Alƙur\'ani yana aiki a wayarka, kuma muryarka ba ta taɓa fita daga na\'urar ba. Kalmomi suna bayyana bayan kowane tsayawa.',
+  'tarteel_not_ready':
+      'Sauke ɗaya daga cikin fayiloli biyu da ke ƙasa. Kafin nan, ana amfani da sabis ɗin waya.',
+  'tarteel_models': 'Fayil ɗin samfuri',
+  'tarteel_tiny': 'Mai sauƙi ({mb} MB)',
+  'tarteel_tiny_hint': 'Ya fi sauri, kuma ya dace da yawancin wayoyi.',
+  'tarteel_base': 'Mafi daidai ({mb} MB)',
+  'tarteel_base_hint':
+      'Yana yin kuskure ƙasa, amma ya fi jinkiri kuma yana buƙatar waya mai ƙarfi.',
+  'tarteel_download': 'Sauke ({mb} MB)',
+  'tarteel_downloading': 'Ana saukewa… {p}%',
+  'tarteel_cancel': 'Soke',
+  'tarteel_use': 'Yi amfani da wannan',
+  'tarteel_in_use': 'Ana amfani da shi yanzu',
+  'tarteel_delete_title': 'Goge fayil ɗin samfuri',
+  'tarteel_delete_msg':
+      'Za a cire fayil ɗin daga wayarka, kuma za ka iya sake sauke shi a kowane lokaci. Ka tabbata?',
+  'tarteel_err_net':
+      'Saukewar ba ta kammala ba. Duba haɗin intanet ɗinka sannan ka sake gwadawa.',
+  'tarteel_err_check':
+      'Fayil ɗin ya iso ba cikakke ba ko an canza shi, don haka ba a yi amfani da shi ba. Da fatan za ka sake sauke shi.',
+  'tarteel_wifi': 'Ana sauke shi sau ɗaya kawai; ya fi kyau da Wi-Fi.',
+  'tarteel_credit':
+      'Samfurin gane karatu: Tarteel AI, ƙarƙashin lasisin Apache-2.0, an mayar da shi tsarin whisper.cpp. An gina shi bisa OpenAI Whisper (lasisin MIT).',
+  'tarteel_fallback':
+      'Tarteel bai fara aiki a wannan wayar ba, don haka mun koma sabis ɗin waya.',
+  'recite_engine_google': 'Sauraro: sabis ɗin waya',
+  'recite_engine_offline': 'Sauraro: Tarteel, ba tare da intanet ba',
+  'about_privacy_tarteel':
+      '• Idan ka zaɓi Tarteel ba tare da intanet ba don duba karatu, ana mayar da muryarka kalmomi a cikin wayarka kanta kuma ba ta taɓa fita daga cikinta ba, kuma Aljoodi ba ya adana ta. Ana sauke fayil ɗin samfuri sau ɗaya daga shafin Aljoodi a GitHub.',
 };

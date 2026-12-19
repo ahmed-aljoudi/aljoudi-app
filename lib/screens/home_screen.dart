@@ -477,7 +477,7 @@ class _DailyDuaCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              text,
+              AppTheme.qt(text),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: AppTheme.quranFont,

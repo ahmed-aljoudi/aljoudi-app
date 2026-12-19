@@ -8,6 +8,7 @@ import 'package:speech_to_text/speech_to_text.dart';
 
 import 'player_service.dart';
 import 'recite_matcher.dart';
+import 'recite_voice.dart';
 
 /// قطعة من الصفحة تنقرى ورا بعض: كلمات سورة وحدة من الصفحة.
 /// إذا القطعة تبدي من أول السورة (غير الفاتحة والتوبة) نقبل البسملة قبلها.
@@ -31,10 +32,18 @@ class ReciteChunk {
 /// المنطق (المطابقة والتقدم) بدالة [hear] حتى ينفحص بدون ميكروفون،
 /// والاستماع الحقيقي بـ [start] و[pause].
 class ReciteSession extends ChangeNotifier {
-  ReciteSession(this.chunks)
+  ReciteSession(this.chunks, {this.voice})
     : total = chunks.fold(0, (n, c) => n + c.words.length) {
     debugLast = this;
   }
+
+  /// مصدر صوت بديل عن خدمة الموبايل (نموذج ترتيل بدون نت). null = خدمة
+  /// الموبايل (Google). إذا ما اشتغل نرجع لخدمة الموبايل وحدها.
+  /// الجلسة ما تفضّيه: صاحبه يفضّيه.
+  ReciteVoice? voice;
+
+  /// صحيح لما التسميع دا يشتغل بنموذج ترتيل على الجهاز
+  bool get offline => voice != null;
 
   /// آخر جلسة انفتحت (للفحص وصور المعاينة بس)
   @visibleForTesting
@@ -180,6 +189,7 @@ class ReciteSession extends ChangeNotifier {
     silent = v;
     if (v) {
       _wantListen = false;
+      if (voice != null) await voice!.stop();
       if (_sttReady) await _stt!.stop();
       listening = false;
       _say('recite_silent_hint');
@@ -203,6 +213,7 @@ class ReciteSession extends ChangeNotifier {
     heardWrong = null;
     _sessionStart = pos;
     _sessionBasmala = _basmalaAt(pos);
+    voice?.skipHeard();
     msg = done ? 'recite_page_done' : 'recite_silent_hint';
     msgWarn = false;
     notifyListeners();
@@ -220,9 +231,14 @@ class ReciteSession extends ChangeNotifier {
     msgWarn = false;
     _sessionStart = pos;
     _sessionBasmala = _basmalaAt(pos);
+    voice?.skipHeard();
     if (done) _stopListening();
     notifyListeners();
-    if (!done && _wantListen && _stt != null && !_stt!.isListening) {
+    if (voice == null &&
+        !done &&
+        _wantListen &&
+        _stt != null &&
+        !_stt!.isListening) {
       Future.delayed(const Duration(milliseconds: 300), _listen);
     }
   }
@@ -239,6 +255,7 @@ class ReciteSession extends ChangeNotifier {
   int _idleSessions = 0;
   bool _heard = false;
   bool _disposed = false;
+  bool _fellBack = false;
 
   void _say(String key, {bool warn = false}) {
     msg = key;
@@ -249,6 +266,32 @@ class ReciteSession extends ChangeNotifier {
   Future<void> start() async {
     if (done) return;
     silent = false;
+    if (voice != null) {
+      // التلاوة لازم توقف قبل السماع (حتى المايك ما يسمعها)
+      await PlayerService.stop()
+          .timeout(const Duration(seconds: 1))
+          .catchError((_) {});
+      _wantListen = true;
+      _sessionStart = pos;
+      _sessionBasmala = _basmalaAt(pos);
+      final err = await voice!.start((text, isFinal) {
+        if (!_disposed) hear(text, isFinal: isFinal);
+      });
+      if (_disposed) return;
+      if (err == null) {
+        listening = true;
+        _say('hifz_listening');
+        return;
+      }
+      if (err != 'tarteel_failed') {
+        _wantListen = false;
+        _say(err, warn: true);
+        return;
+      }
+      // النموذج ما اشتغل بهذا الموبايل: نكمّل بخدمة الموبايل
+      voice = null;
+      _fellBack = true;
+    }
     _stt ??= SpeechToText();
     if (!_sttReady) {
       try {
@@ -295,12 +338,15 @@ class ReciteSession extends ChangeNotifier {
     await PlayerService.stop();
     _wantListen = true;
     _idleSessions = 0;
-    _say('hifz_listening');
+    // إذا ترتيل ما اشتغل نخبره إنّا كمّلنا بخدمة الموبايل
+    _say(_fellBack ? 'tarteel_fallback' : 'hifz_listening');
+    _fellBack = false;
     await _listen();
   }
 
   Future<void> pause() async {
     _wantListen = false;
+    if (voice != null) await voice!.stop();
     if (_sttReady) await _stt!.stop();
     listening = false;
     _say('hifz_paused');
@@ -309,6 +355,7 @@ class ReciteSession extends ChangeNotifier {
   void _stopListening() {
     _wantListen = false;
     listening = false;
+    if (voice != null) unawaited(voice!.stop());
     if (_sttReady) unawaited(_stt!.stop());
   }
 
@@ -386,6 +433,8 @@ class ReciteSession extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _wantListen = false;
+    // مصدر الصوت يبقى لصاحبه (شاشة المصحف) حتى ينعاد استعماله بالصفحة الجاية
+    if (voice != null) unawaited(voice!.stop());
     if (_sttReady) unawaited(_stt!.cancel());
     super.dispose();
   }
