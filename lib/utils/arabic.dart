@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 import '../l10n/lang_base.dart';
 
 /// أدوات بسيطة للنص العربي والأرقام والأوقات
@@ -139,7 +141,7 @@ class Arabic {
       ? weekday(d)
       : lang == 'tr'
       ? _weekdaysTr[d.weekday - 1]
-      : weekdayEn(d);
+      : _intl(lang, (l) => DateFormat.EEEE(l).format(d)) ?? weekdayEn(d);
 
   /// تاريخ ميلادي بالأسماء العراقية للأشهر
   static String gregorian(DateTime d) =>
@@ -154,7 +156,19 @@ class Arabic {
       ? gregorian(d)
       : lang == 'tr'
       ? '${d.day} ${_monthsTr[d.month - 1]} ${d.year}'
-      : gregorianEn(d);
+      : _intl(lang, (l) => DateFormat.yMMMMd(l).format(d)) ?? gregorianEn(d);
+
+  /// اسم اليوم والتاريخ بلغة الشخص من مكتبة intl (إذا عدها بيانات اللغة
+  /// ومحمّلة)، وإلا نرجع للإنكليزي.
+  static String? _intl(String lang, String Function(String) f) {
+    if (lang == 'en') return null;
+    try {
+      if (!DateFormat.localeExists(lang)) return null;
+      return f(lang);
+    } catch (_) {
+      return null;
+    }
+  }
 
   /// اسم الشهر الهجري بالإنكليزي، [month] من ١ إلى ١٢
   static String hijriMonthEn(int month) => hijriMonthsEn[(month - 1) % 12];

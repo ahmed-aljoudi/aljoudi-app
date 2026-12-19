@@ -3,7 +3,7 @@
 ///  - البيانات اللي عدها نسختين بس (عربي/إنكليزي) مثل أسماء القرّاء
 ///    والدول وعناوين الأذكار تنعرض بلغة الأساس
 /// اللغات اللي تنكتب بالحرف العربي أساسها العربي، والباقي الإنكليزي.
-const Set<String> kArabicBaseLanguages = {'ar', 'ckb', 'fa', 'ur'};
+const Set<String> kArabicBaseLanguages = {'ar', 'ckb', 'fa', 'ur', 'ps'};
 
 bool isArabicBase(String lang) => kArabicBaseLanguages.contains(lang);
 

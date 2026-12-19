@@ -17,7 +17,7 @@ import 'theme/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   tzdata.initializeTimeZones();
-  await initializeDateFormatting('ar');
+  await initializeDateFormatting();
   HijriCalendar.setLocal('ar');
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
@@ -51,7 +51,7 @@ Future<void> backgroundReschedule() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     tzdata.initializeTimeZones();
-    await initializeDateFormatting('ar');
+    await initializeDateFormatting();
     HijriCalendar.setLocal('ar');
     final prefs = await SharedPreferences.getInstance();
     final settings = SettingsService(prefs);
