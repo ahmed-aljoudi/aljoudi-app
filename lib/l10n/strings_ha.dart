@@ -1475,4 +1475,18 @@ const Map<String, String> kStringsHa = {
   "dl_adhan_use_later": "Daga baya",
   "dl_adhan_use_all_yes": "Eh, dukan salloli",
   "dl_adhan_set_all": "Wannan kiran salla yanzu na dukan salloli ne.",
+  "recite_start": "Karanta wannan shafi da murya",
+  "recite_hint":
+      "Karanta daga haddace; kowace kalma daidai za ta bayyana a wurinta",
+  "recite_page_done": "Shafi ya kammala, Allah ya albarkace ka",
+  "recite_mistakes": "Maimaitawa: {n}",
+  "recite_again": "Maimaita shafi",
+  "recite_next": "Shafi na gaba",
+  "recite_close": "Gama karatu",
+  "recite_faint": "Alama mara ƙarfi",
+  "recite_heard": "Na ji: “{w}” (aya {ref})",
+  "recite_today": "Yau: shafi {n} • kwana {d} a jere",
+  "recite_silent": "Ba zan iya karatu da murya yanzu ba",
+  "recite_voice": "Koma ga murya",
+  "recite_silent_hint": "Bi da kanka: bude kalma ko aya",
 };

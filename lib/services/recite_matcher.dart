@@ -111,7 +111,10 @@ class ReciteStep {
 
   /// كم كلمة من البسملة طابقت (٠ لحد ٤)
   final int basmala;
-  const ReciteStep(this.matched, this.wrong, this.basmala);
+
+  /// أول كلمة انسمعت غلط (مثل ما فهمها الموبايل)، أو null
+  final String? wrongWord;
+  const ReciteStep(this.matched, this.wrong, this.basmala, [this.wrongWord]);
 }
 
 /// الاستعاذة: إذا قالها قبل يبدي ما نحسبها غلط
@@ -130,46 +133,67 @@ bool _inList(String t, List<String> list) =>
 /// - إذا كرر كلمات طابقت قبل (رجع شوية) ما نحسبها غلط.
 /// - الاستعاذة والبسملة بالبداية، و"صدق الله العظيم" بالنهاية، ما تنحسب غلط.
 /// - أول كلمة ما تطابق: نوقف هنا، وكل اللي بعدها ما ينكتب.
+/// - [basmalaPoints]: أماكن ثانية بنص الكلمات تبدي بيها سورة جديدة (بصفحة
+///   المصحف)، نقبل قبلها البسملة والاستعاذة مثل البداية.
 ReciteStep matchRecitation(
   List<String> words,
   String heard, {
   int start = 0,
   int basmalaDone = 0,
   bool allowBasmala = true,
+  Set<int> basmalaPoints = const {},
 }) {
   final toks = reciteTokens(heard);
   var e = start;
   var b = basmalaDone;
   var wrong = 0;
+  String? wrongWord;
   var i = 0;
   while (i < toks.length) {
     final t = toks[i];
     if (e >= words.length) {
       // خلّص المقطع: "صدق الله العظيم" وأي تكرار ما نحسبه
-      if (!_inList(t, kSadaqa) && !_recent(words, e, t)) wrong++;
+      if (!_inList(t, kSadaqa) && !_recent(words, e, t)) {
+        wrong++;
+        wrongWord ??= t;
+      }
+      i++;
+      continue;
+    }
+    final atStart = e == 0 || basmalaPoints.contains(e);
+    // بنص البسملة: نكملها قبل (مثل «الرحمن» بسورة الرحمن، أولها نفس كلمة البسملة)
+    if (atStart &&
+        (allowBasmala || e != 0) &&
+        b > 0 &&
+        b < kBasmala.length &&
+        reciteWordMatches(t, kBasmala[b])) {
+      b++;
       i++;
       continue;
     }
     if (reciteWordMatches(t, words[e])) {
       e++;
       i++;
+      if (basmalaPoints.isNotEmpty) b = 0;
       continue;
     }
     // كلمتين مسموعات = كلمة وحدة بالمصحف
     if (i + 1 < toks.length && reciteWordMatches(t + toks[i + 1], words[e])) {
       e++;
       i += 2;
+      if (basmalaPoints.isNotEmpty) b = 0;
       continue;
     }
     // كلمة وحدة مسموعة = كلمتين بالمصحف (نادر، بس يصير)
     if (e + 1 < words.length && reciteWordMatches(t, words[e] + words[e + 1])) {
       e += 2;
       i++;
+      if (basmalaPoints.isNotEmpty) b = 0;
       continue;
     }
-    if (e == 0) {
-      // قبل ما يبدي: الاستعاذة والبسملة
-      if (allowBasmala &&
+    if (e == 0 || basmalaPoints.contains(e)) {
+      // قبل ما يبدي (أو قبل سورة جديدة بالصفحة): الاستعاذة والبسملة
+      if ((allowBasmala || e != 0) &&
           b < kBasmala.length &&
           reciteWordMatches(t, kBasmala[b])) {
         b++;
@@ -188,9 +212,10 @@ ReciteStep matchRecitation(
     }
     // كلمة غلط: ما نكمل بعدها
     wrong++;
+    wrongWord ??= t;
     break;
   }
-  return ReciteStep(e, wrong, b);
+  return ReciteStep(e, wrong, b, wrongWord);
 }
 
 /// هل الكلمة وحدة من آخر الكلمات اللي طابقت؟ (تكرار)

@@ -153,7 +153,13 @@ class _HifzScreenState extends State<HifzScreen> {
         _sttReady = false;
       }
       if (!_sttReady) {
-        _say('hifz_voice_none', warn: true);
+        // رفض إذن الميكروفون يطلع هنا هم: نقول له شلون يوافق
+        var perm = true;
+        try {
+          perm = await _stt.hasPermission;
+        } catch (_) {}
+        if (!mounted) return;
+        _say(perm ? 'hifz_voice_none' : 'hifz_voice_perm', warn: true);
         return;
       }
       try {
@@ -196,6 +202,9 @@ class _HifzScreenState extends State<HifzScreen> {
     _sessionStart = _pos;
     _sessionBasmala = _basmala;
     _heardThisSession = false;
+    // الميكروفون واحد للتطبيق كله: نرجّع السماع لهاي الشاشة
+    _stt.statusListener = _onStatus;
+    _stt.errorListener = _onError;
     try {
       await _stt.listen(
         onResult: _onResult,

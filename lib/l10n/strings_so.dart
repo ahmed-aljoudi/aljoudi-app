@@ -1506,4 +1506,18 @@ const Map<String, String> kStringsSo = {
   "dl_adhan_use_later": "Mar dambe",
   "dl_adhan_use_all_yes": "Haa, salaadaha oo dhan",
   "dl_adhan_set_all": "Aadaankan hadda waa salaadaha oo dhan.",
+  "recite_start": "Bogga cod ku akhri",
+  "recite_hint":
+      "Ka akhri xifdigaaga; eray kasta oo sax ah meeshiisa ayuu ka soo baxayaa",
+  "recite_page_done": "Boggii waa dhammaaday, Alle ha barakeeyo",
+  "recite_mistakes": "Ku celin: {n}",
+  "recite_again": "Bogga ku celi",
+  "recite_next": "Bogga xiga",
+  "recite_close": "Dhammee akhrinta",
+  "recite_faint": "Tilmaan khafiif ah",
+  "recite_heard": "Waxaan maqlay: «{w}» (aayad {ref})",
+  "recite_today": "Maanta: {n} bog • {d} maalmood oo xiriir ah",
+  "recite_silent": "Hadda cod kuma akhrin karo",
+  "recite_voice": "Ku noqo codka",
+  "recite_silent_hint": "Adigu raac: fur eray ama aayad",
 };

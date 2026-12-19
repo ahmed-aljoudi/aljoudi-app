@@ -1216,6 +1216,49 @@ class SettingsService extends ChangeNotifier {
     await _prefs.setInt('khatmaPage', page);
   }
 
+  // ---------- التسميع على المصحف: سجل بسيط على الجهاز ----------
+  /// كل سطر "yyyy-mm-dd:عدد الصفحات" (آخر ٦٠ يوم بس)
+  List<String> get _reciteLog => _prefs.getStringList('reciteLog') ?? const [];
+
+  static String _dayKey(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  Map<String, int> get _reciteMap => {
+    for (final l in _reciteLog)
+      if (l.contains(':'))
+        l.substring(0, l.indexOf(':')):
+            int.tryParse(l.substring(l.indexOf(':') + 1)) ?? 0,
+  };
+
+  /// كم صفحة سمّع اليوم
+  int recitePagesOn(DateTime day) => _reciteMap[_dayKey(day)] ?? 0;
+
+  /// كم يوم ورا بعض سمّع بيه (لحد اليوم، أو لحد أمس إذا اليوم بعده)
+  int reciteStreak(DateTime today) {
+    final m = _reciteMap;
+    var d = DateTime(today.year, today.month, today.day);
+    if ((m[_dayKey(d)] ?? 0) == 0) d = d.subtract(const Duration(days: 1));
+    var n = 0;
+    while ((m[_dayKey(d)] ?? 0) > 0) {
+      n++;
+      d = d.subtract(const Duration(days: 1));
+    }
+    return n;
+  }
+
+  /// صفحة خلص تسميعها
+  Future<void> recordRecitePage(DateTime now) async {
+    final m = _reciteMap;
+    final k = _dayKey(now);
+    m[k] = (m[k] ?? 0) + 1;
+    final keys = m.keys.toList()..sort();
+    final keep = keys.length > 60 ? keys.sublist(keys.length - 60) : keys;
+    await _prefs.setStringList('reciteLog', [
+      for (final key in keep) '$key:${m[key]}',
+    ]);
+    notifyListeners();
+  }
+
   Future<void> setKhatmaPage(int page) async {
     khatmaPage = page.clamp(0, 604);
     await _prefs.setInt('khatmaPage', khatmaPage);
