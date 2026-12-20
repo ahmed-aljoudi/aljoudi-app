@@ -58,6 +58,8 @@ class _LocationScreenState extends State<LocationScreen> {
   Future<void> _pick(City c) async {
     final s = AppScope.read(context);
     await s.setCustomPlace(c);
+    // اختار مكان بيده: التحديث التلقائي ينطفي حتى ما يغيّر اختياره
+    if (!_byDevice) await s.setAutoLocation(false);
     if (!mounted) return;
     showSnack(
       context,
@@ -66,7 +68,25 @@ class _LocationScreenState extends State<LocationScreen> {
     Navigator.pop(context);
   }
 
-  Future<void> _useDevice() async {
+  /// المكان جاي من موقع الجهاز (مو اختيار يدوي)
+  bool _byDevice = false;
+
+  /// يشغّل أو يطفي التحديث التلقائي. التشغيل يحتاج موقع الجهاز مرة.
+  Future<void> _toggleAuto(bool on) async {
+    final s = AppScope.read(context);
+    if (!on) {
+      await s.setAutoLocation(false);
+      return;
+    }
+    final before = s.city;
+    await _useDevice(stay: true);
+    if (!mounted) return;
+    // نشغّله بس إذا الموقع اشتغل فعلاً
+    final ok = s.city != before || await LocationService.hasPermission();
+    if (ok) await s.setAutoLocation(true);
+  }
+
+  Future<void> _useDevice({bool stay = false}) async {
     // نشرح السبب قبل ما الجهاز يطلب الإذن
     final s = AppScope.read(context);
     if (!s.locationExplained) {
@@ -89,7 +109,26 @@ class _LocationScreenState extends State<LocationScreen> {
     if (!mounted) return;
     setState(() => _locating = false);
     if (r.place != null) {
-      await _pick(r.place!);
+      final p = r.place!;
+      // قريب من مدينة عراقية معروفة: ناخذها باسمها
+      final known = LocationService.nearestKnownCity(p.lat, p.lng);
+      final place = known != null ? kCities[known] : p;
+      _byDevice = true;
+      if (stay) {
+        await s.applyAutoPlace(place);
+        if (mounted) {
+          showSnack(
+            context,
+            context.tr('place_set', {'name': s.city.localName(context.lang)}),
+          );
+        }
+      } else if (known != null) {
+        await s.setCity(known);
+        if (mounted) Navigator.pop(context);
+      } else {
+        await _pick(place);
+      }
+      _byDevice = false;
       return;
     }
     final key = switch (r.error!) {
@@ -134,10 +173,18 @@ class _LocationScreenState extends State<LocationScreen> {
               ),
             ),
           ),
+          SwitchListTile(
+            key: const Key('auto_location'),
+            secondary: Icon(Icons.travel_explore, color: AppColors.primary),
+            title: Text(context.tr('auto_loc_title')),
+            subtitle: Text(context.tr('auto_loc_sub')),
+            value: s.autoLocation,
+            onChanged: _locating ? null : _toggleAuto,
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
             child: FilledButton.icon(
-              onPressed: _locating ? null : _useDevice,
+              onPressed: _locating ? null : () => _useDevice(),
               icon: _locating
                   ? const SizedBox(
                       width: 18,
@@ -206,6 +253,7 @@ class _LocationScreenState extends State<LocationScreen> {
                     : null,
                 onTap: () async {
                   await s.setCity(i);
+                  await s.setAutoLocation(false);
                   if (context.mounted) Navigator.pop(context);
                 },
               ),

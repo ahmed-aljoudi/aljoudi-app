@@ -27,6 +27,8 @@ import '../utils/arabic.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
 import 'goals/goals_screen.dart';
+import 'goals/today_screen.dart';
+import '../services/day_summary.dart';
 import 'friday/friday_screen.dart';
 import 'places/places_screen.dart';
 import 'kids/kids_screen.dart';
@@ -168,12 +170,14 @@ class _HomeScreenState extends State<HomeScreen> {
               onOpenReader: (page) =>
                   _push(QuranReaderScreen(initialPage: page)),
             ),
+          if (!s.homeHidden.contains('card_today'))
+            _TodayCard(onTap: () => _push(const TodayScreen())),
           if (!s.homeHidden.contains('card_dua')) ...[
             SectionTitle(
               context.tr('home_daily_dua'),
               icon: Icons.auto_awesome,
             ),
-            _DailyDuaCard(date: now),
+            _DailyDuasCard(date: now),
           ],
           SectionTitle(
             context.tr('home_sections'),
@@ -491,13 +495,146 @@ class _PrayerList extends StatelessWidget {
   }
 }
 
-class _DailyDuaCard extends StatelessWidget {
-  const _DailyDuaCard({required this.date});
+/// دعاء اليوم: ٣ أدعية من القرآن، يقلّبها بالسحب، وتتغيّر كل يوم
+class _DailyDuasCard extends StatefulWidget {
+  const _DailyDuasCard({required this.date});
   final DateTime date;
 
   @override
+  State<_DailyDuasCard> createState() => _DailyDuasCardState();
+}
+
+class _DailyDuasCardState extends State<_DailyDuasCard> {
+  final _pager = PageController();
+  int _index = 0;
+
+  @override
+  void dispose() {
+    _pager.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final ref = duaForDate(date);
+    final refs = duasForDate(widget.date);
+    return Column(
+      children: [
+        // الكارت ياخذ طول أطول دعاء حتى ما يقفز وهو يقلّب
+        _PagerHeight(
+          controller: _pager,
+          onPage: (i) => setState(() => _index = i),
+          children: [for (final r in refs) _DuaCard(ref: r)],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (var i = 0; i < refs.length; i++)
+              GestureDetector(
+                onTap: () => _pager.animateToPage(
+                  i,
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeOut,
+                ),
+                child: Container(
+                  key: ValueKey('dua_dot_$i'),
+                  width: i == _index ? 22 : 9,
+                  height: 9,
+                  margin: const EdgeInsets.fromLTRB(3, 6, 3, 2),
+                  decoration: BoxDecoration(
+                    color: i == _index
+                        ? AppColors.primary
+                        : AppColors.primaryMid.withValues(alpha: 0.35),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// صفحات تتقلّب بالسحب وطولها حسب الصفحة الحالية
+class _PagerHeight extends StatefulWidget {
+  const _PagerHeight({
+    required this.children,
+    required this.controller,
+    required this.onPage,
+  });
+  final List<Widget> children;
+  final PageController controller;
+  final ValueChanged<int> onPage;
+
+  @override
+  State<_PagerHeight> createState() => _PagerHeightState();
+}
+
+class _PagerHeightState extends State<_PagerHeight> {
+  final _heights = <int, double>{};
+  int _page = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = _heights[_page] ?? 260;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      height: h,
+      child: PageView(
+        key: const ValueKey('daily_duas_pager'),
+        controller: widget.controller,
+        onPageChanged: (i) {
+          setState(() => _page = i);
+          widget.onPage(i);
+        },
+        children: [
+          for (var i = 0; i < widget.children.length; i++)
+            OverflowBox(
+              alignment: Alignment.topCenter,
+              minHeight: 0,
+              maxHeight: double.infinity,
+              child: _Measure(
+                onSize: (size) {
+                  if (_heights[i] != size.height) {
+                    setState(() => _heights[i] = size.height);
+                  }
+                },
+                child: widget.children[i],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Measure extends StatefulWidget {
+  const _Measure({required this.onSize, required this.child});
+  final ValueChanged<Size> onSize;
+  final Widget child;
+
+  @override
+  State<_Measure> createState() => _MeasureState();
+}
+
+class _MeasureState extends State<_Measure> {
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final size = context.size;
+      if (size != null) widget.onSize(size);
+    });
+    return widget.child;
+  }
+}
+
+class _DuaCard extends StatelessWidget {
+  const _DuaCard({required this.ref});
+  final QuranRef ref;
+
+  @override
+  Widget build(BuildContext context) {
     final text = QuranService.versesText(ref.surah, ref.from, ref.to);
     final reference = ref.label(context);
     return Card(
@@ -573,6 +710,98 @@ class _DailyDuaCard extends StatelessWidget {
   }
 }
 
+/// بطاقة «إنجاز اليوم» بالرئيسية: النسبة وكلمة تشجيع، والدكّة تفتح التفاصيل
+class _TodayCard extends StatelessWidget {
+  const _TodayCard({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final d = DaySummary.of(s);
+    // كل جزء بأيقونته، وعلامة صح صغيرة إذا خلص
+    Widget part(IconData icon, String text, bool done) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 18, color: AppColors.primaryMid),
+        const SizedBox(width: 4),
+        Text(text, style: const TextStyle(fontSize: 14)),
+        if (done) ...[
+          const SizedBox(width: 3),
+          Icon(Icons.check_circle_rounded, size: 16, color: AppColors.primary),
+        ],
+      ],
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+      child: Card(
+        margin: EdgeInsets.zero,
+        child: InkWell(
+          key: const ValueKey('home_today'),
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                TodayRing(percent: d.percent, size: 64),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.tr('today_title'),
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 4,
+                        children: [
+                          part(
+                            Icons.mosque_rounded,
+                            context.tr('today_count', {
+                              'done': context.num(d.prayed.length),
+                              'total': context.num(kDayPrayers.length),
+                            }),
+                            d.prayed.length == kDayPrayers.length,
+                          ),
+                          part(
+                            Icons.wb_sunny_rounded,
+                            context.tr('today_count', {
+                              'done': context.num(d.adhkarFull),
+                              'total': context.num(d.adhkar.length),
+                            }),
+                            d.adhkar.isNotEmpty &&
+                                d.adhkarFull == d.adhkar.length,
+                          ),
+                          part(
+                            Icons.menu_book_rounded,
+                            context.tr('minutes_n', {
+                              'n': context.num(d.quranSecs ~/ 60),
+                            }),
+                            d.quranDone,
+                          ),
+                          part(
+                            Icons.blur_circular_rounded,
+                            context.num(d.dhikr),
+                            d.dhikr >= kDayDhikrGoal,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// "كمّل القراءة" من آخر آية وقف عندها، و"كمّل الاستماع" من آخر آية سمعها
 class _ContinueCards extends StatelessWidget {
   const _ContinueCards({required this.onOpenReader});
@@ -585,6 +814,8 @@ class _ContinueCards extends StatelessWidget {
     final hasRead = s.lastQuranPage > 0 || stop;
     final hasHeard = s.lastHeardSurah > 0;
     if (!hasRead && !hasHeard) return const SizedBox.shrink();
+    // علامة إنجاز: خلص ورد القراءة اليوم
+    final readDone = DaySummary.of(s).quranDone;
     String where(int surah, int ayah) =>
         '${context.surahName(surah, QuranService.surah(surah).name)} • ${context.tr('ayah_n', {'n': context.num(ayah)})}';
     return Padding(
@@ -597,6 +828,7 @@ class _ContinueCards extends StatelessWidget {
               child: stop
                   ? _ContinueTile(
                       icon: Icons.bookmark_rounded,
+                      done: readDone,
                       title: context.tr('stop_mark_continue'),
                       subtitle: where(s.stopSurah, s.stopAyah),
                       onTap: () => onOpenReader(
@@ -605,6 +837,7 @@ class _ContinueCards extends StatelessWidget {
                     )
                   : _ContinueTile(
                       icon: Icons.menu_book_rounded,
+                      done: readDone,
                       title: context.tr('continue_reading'),
                       subtitle: s.lastQuranSurah > 0
                           ? where(s.lastQuranSurah, s.lastQuranAyah)
@@ -660,10 +893,12 @@ class _ContinueTile extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.done = false,
   });
   final IconData icon;
   final String title, subtitle;
   final VoidCallback onTap;
+  final bool done;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -702,6 +937,16 @@ class _ContinueTile extends StatelessWidget {
                 ],
               ),
             ),
+            if (done)
+              Tooltip(
+                message: context.tr('today_quran_done'),
+                child: Icon(
+                  Icons.check_circle_rounded,
+                  key: const ValueKey('read_done_mark'),
+                  color: AppColors.accent,
+                  size: 26,
+                ),
+              ),
           ],
         ),
       ),

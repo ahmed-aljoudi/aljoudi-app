@@ -1709,4 +1709,43 @@ const Map<String, String> kStringsUz = {
   "bell_muted_tip": "{prayer}: faqat tebranish. Ovoz uchun bosing",
   "bell_now_on": "{prayer} yana ovoz bilan chaladi",
   "bell_now_muted": "{prayer} endi faqat tebranadi",
+  "auto_loc_changed": "Joyingiz o‘zgardi; vaqtlar va qibla yangilandi: {name}",
+  "loc_first_title": "Avvalo: qayerdasiz?",
+  "loc_first_body":
+      "Namoz vaqtlari va qiblani aniq hisoblash uchun joylashuvingiz kerak. U sizni avtomatik kuzatishi mumkin yoki shaharni o‘zingiz tanlang. Joylashuvingiz telefonda qoladi.",
+  "loc_first_manual": "Shaharni o‘zim tanlayman",
+  "loc_first_auto": "Avtomatik, turgan joyimga ko‘ra",
+  "loc_first_failed": "Hozir joylashuv topilmadi. Ro‘yxatdan shaharni tanlang",
+  "auto_loc_title": "Joyni avtomatik yangilash",
+  "auto_loc_sub":
+      "Boshqa shahar yoki davlatga borsangiz, ilovani ochganingizda vaqtlar va qibla o‘zi yangilanadi",
+  "widget_size": "Vidjet va soat o‘lchami",
+  "widget_size_hint":
+      "Yozuvni oson o‘qilishi uchun kattalashtiring. Vidjetning o‘zini ham bosh ekranda uzoq bosib kattalashtirish mumkin",
+  "wsize_normal": "Oddiy",
+  "wsize_large": "Katta",
+  "wsize_xl": "Juda katta",
+  "home_card_today": "Bugungi natija",
+  "today_title": "Bugungi natija",
+  "today_prayers": "Namozlar",
+  "today_prayers_hint": "O‘qigan har bir namozni belgilang",
+  "today_count": "{total} dan {done}",
+  "today_adhkar": "Zikrlar",
+  "today_quran": "Qur’on o‘qish",
+  "today_quran_done": "Bugungi o‘qish tugadi",
+  "today_quran_min": "{goal} daqiqadan {done}",
+  "today_dhikr": "Tasbeh va zikr",
+  "today_dhikr_count": "Bugun {n} zikr, shundan {i} istig‘for",
+  "today_goals": "Maqsadlarim",
+  "today_week": "Oxirgi 7 kun",
+  "today_private":
+      "Bularning hammasi faqat telefoningizda qoladi va har kuni yangidan boshlanadi",
+  "today_open": "Ochish",
+  "today_msg_0":
+      "Har bir kichik qadamning savobi bor. Bitta zikr bilan boshlang",
+  "today_msg_1": "Yaxshi boshlanish, Alloh qabul qilsin. Davom eting",
+  "today_msg_2": "Mashaalloh, kuningiz yaxshi o‘tyapti",
+  "today_msg_3": "Mashaalloh, kuningizni tugatishga oz qoldi",
+  "today_msg_4":
+      "Tabarakalloh, bugun hammasini bajardingiz. Alloh qabul qilsin",
 };

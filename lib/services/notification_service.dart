@@ -890,7 +890,12 @@ class NotificationService {
     final lang = s.language;
     final names = [for (final p in five) Strings.get(lang, 'prayer_${p.key}')];
     if (!s.lockTimesOn || !s.lockClock) {
-      await WidgetService.lockDials(const [], names, s.widgetTheme);
+      await WidgetService.lockDials(
+        const [],
+        names,
+        s.widgetTheme,
+        size: s.widgetSize,
+      );
       return const {};
     }
     List<int> ms(DayTimes d) => [
@@ -927,7 +932,12 @@ class NotificationService {
         });
       }
     }
-    final paths = await WidgetService.lockDials(specs, names, s.widgetTheme);
+    final paths = await WidgetService.lockDials(
+      specs,
+      names,
+      s.widgetTheme,
+      size: s.widgetSize,
+    );
     if (paths == null || paths.length != specs.length) return const {};
     return {
       for (var i = 0; i < specs.length; i++)

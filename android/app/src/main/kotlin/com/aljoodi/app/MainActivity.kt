@@ -78,13 +78,14 @@ class MainActivity : AudioServiceActivity() {
                             val specs = (call.argument<List<Map<String, Any?>>>("specs") ?: emptyList())
                             val names = call.argument<List<String>>("names") ?: emptyList()
                             val theme = call.argument<String>("theme")
+                            val size = call.argument<String>("size")
                             Thread {
                                 val paths = try {
                                     if (specs.isEmpty()) {
                                         LockDial.clear(applicationContext)
                                         emptyList()
                                     } else {
-                                        LockDial.render(applicationContext, specs, names, theme)
+                                        LockDial.render(applicationContext, specs, names, theme, size)
                                     }
                                 } catch (e: Exception) {
                                     emptyList<String>()

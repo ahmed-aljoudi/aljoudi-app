@@ -8,6 +8,10 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.Bundle
+import android.os.SystemClock
+import android.util.SizeF
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONObject
@@ -20,9 +24,13 @@ import org.json.JSONObject
 class PrayerWidget : AppWidgetProvider() {
 
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
-        val views = build(ctx)
-        for (id in ids) mgr.updateAppWidget(id, views)
+        for (id in ids) mgr.updateAppWidget(id, viewsFor(ctx, mgr, id))
         scheduleNext(ctx)
+    }
+
+    /** المستخدم كبّر أو صغّر الويدجت: نختار الشكل والكتابة المناسبة للحجم الجديد */
+    override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, opts: Bundle) {
+        mgr.updateAppWidget(id, viewsFor(ctx, mgr, id))
     }
 
     override fun onReceive(ctx: Context, intent: Intent) {
@@ -52,10 +60,30 @@ class PrayerWidget : AppWidgetProvider() {
             val mgr = AppWidgetManager.getInstance(ctx)
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, PrayerWidget::class.java))
             if (ids.isEmpty()) return
-            val views = build(ctx)
-            for (id in ids) mgr.updateAppWidget(id, views)
+            for (id in ids) mgr.updateAppWidget(id, viewsFor(ctx, mgr, id))
             scheduleNext(ctx)
         }
+
+        /**
+         * الشكل حسب حجم الويدجت: قصير = الخمس صلوات بصف واحد، طويل = كل صلاة
+         * بسطر وكتابة أكبر. بأندرويد ١٢ وفوق الموبايل يختار وحده لما يتغيّر الحجم.
+         */
+        private fun viewsFor(ctx: Context, mgr: AppWidgetManager, id: Int): RemoteViews {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                return RemoteViews(
+                    mapOf(
+                        SizeF(110f, 100f) to build(ctx, R.layout.widget_prayer),
+                        SizeF(180f, 175f) to build(ctx, R.layout.widget_prayer_tall),
+                    )
+                )
+            }
+            val o = mgr.getAppWidgetOptions(id)
+            val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)
+            return build(ctx, if (h >= 175) R.layout.widget_prayer_tall else R.layout.widget_prayer)
+        }
+
+        private fun sp(v: RemoteViews, id: Int, size: Float) =
+            v.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_SP, size)
 
         /** يطلب من الموبايل يضيف الويدجت للشاشة (أندرويد ٨ وفوق) */
         fun requestPin(ctx: Context): Boolean {
@@ -71,8 +99,9 @@ class PrayerWidget : AppWidgetProvider() {
             null
         }
 
-        private fun build(ctx: Context): RemoteViews {
-            val v = RemoteViews(ctx.packageName, R.layout.widget_prayer)
+        private fun build(ctx: Context, layout: Int): RemoteViews {
+            val v = RemoteViews(ctx.packageName, layout)
+            val tall = layout == R.layout.widget_prayer_tall
             ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)?.let {
                 val pi = PendingIntent.getActivity(
                     ctx, 0, it, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
@@ -81,10 +110,22 @@ class PrayerWidget : AppWidgetProvider() {
             }
             val d = data(ctx) ?: return v
             val th = WidgetTheme.of(d.optString("theme"))
+            // الصف القصير ضيّق، فالكتابة تكبر بس شوية حتى ما تنقص الأوقات
+            val k = WidgetTheme.textScale(d.optString("size")).let { if (tall) it else minOf(it, 1.15f) }
+            sp(v, R.id.hijri, (if (tall) 14f else 13f) * k)
+            sp(v, R.id.city, (if (tall) 14f else 13f) * k)
+            sp(v, R.id.next_line, (if (tall) 20f else 18f) * k)
+            sp(v, R.id.next_count, (if (tall) 20f else 16f) * k)
+            // مربعات الصف القصير ضيقة: الأوقات تبقى بحجمها حتى ما تنقص
+            for (i in 0 until 5) {
+                sp(v, NAMES[i], if (tall) 16f * k else 12f)
+                sp(v, TIMES[i], if (tall) 18f * k else 13f)
+            }
             v.setInt(R.id.widget_root, "setBackgroundResource", th.bg)
             v.setTextColor(R.id.hijri, th.text)
             v.setTextColor(R.id.city, th.text)
             v.setTextColor(R.id.next_line, th.strong)
+            v.setTextColor(R.id.next_count, th.strong)
             try {
                 val now = System.currentTimeMillis()
                 val days = d.getJSONArray("days")
@@ -119,6 +160,15 @@ class PrayerWidget : AppWidgetProvider() {
                     v.setTextViewText(R.id.next_line,
                         "${d.optString("next")} ${labels.optString(next)} • ${s.optString(next)}")
                     v.setViewVisibility(R.id.next_line, View.VISIBLE)
+                    // عدّاد الوقت الباقي للصلاة الجاية (ينحسب بالموبايل نفسه بدون تحديث)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                        val base = SystemClock.elapsedRealtime() + (t.getLong(next) - now)
+                        v.setChronometer(R.id.next_count, base, null, true)
+                        v.setChronometerCountDown(R.id.next_count, true)
+                        v.setViewVisibility(R.id.next_count, View.VISIBLE)
+                    }
+                } else {
+                    v.setViewVisibility(R.id.next_count, View.GONE)
                 }
             } catch (e: Exception) {
                 // بيانات ناقصة: يبقى الشكل الافتراضي

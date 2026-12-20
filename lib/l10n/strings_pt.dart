@@ -1721,4 +1721,43 @@ const Map<String, String> kStringsPt = {
   "bell_muted_tip": "{prayer}: só vibração. Toque para tocar de novo",
   "bell_now_on": "{prayer} volta a tocar com som",
   "bell_now_muted": "{prayer} agora só vibra",
+  "auto_loc_changed":
+      "Sua localização mudou; horários e qibla atualizados: {name}",
+  "loc_first_title": "Primeiro: onde você está?",
+  "loc_first_body":
+      "Precisamos da sua localização para calcular bem os horários e a qibla. Pode seguir você automaticamente ou você escolhe a cidade. Sua localização fica no seu telefone.",
+  "loc_first_manual": "Escolher minha cidade",
+  "loc_first_auto": "Automático pelo meu local",
+  "loc_first_failed":
+      "Não encontramos sua localização agora. Escolha sua cidade na lista",
+  "auto_loc_title": "Atualizar local automaticamente",
+  "auto_loc_sub":
+      "Ao viajar para outra cidade ou país, horários e qibla se atualizam sozinhos quando você abre o app",
+  "widget_size": "Tamanho do widget e do relógio",
+  "widget_size_hint":
+      "Aumente o texto para ler com facilidade. Você também pode redimensionar o widget na tela inicial mantendo-o pressionado",
+  "wsize_normal": "Normal",
+  "wsize_large": "Grande",
+  "wsize_xl": "Muito grande",
+  "home_card_today": "Conquistas de hoje",
+  "today_title": "Conquistas de hoje",
+  "today_prayers": "Orações",
+  "today_prayers_hint": "Marque cada oração que você fez",
+  "today_count": "{done} de {total}",
+  "today_adhkar": "Adhkar",
+  "today_quran": "Leitura do Alcorão",
+  "today_quran_done": "Leitura de hoje concluída",
+  "today_quran_min": "{done} de {goal} min",
+  "today_dhikr": "Tasbih e dhikr",
+  "today_dhikr_count": "{n} dhikr hoje, {i} deles istighfar",
+  "today_goals": "Minhas metas",
+  "today_week": "Últimos 7 dias",
+  "today_private": "Tudo fica só no seu telefone e recomeça todo dia",
+  "today_open": "Abrir",
+  "today_msg_0": "Cada pequeno passo tem recompensa. Comece com um dhikr",
+  "today_msg_1": "Bom começo, que Allah aceite. Continue",
+  "today_msg_2": "Masha'Allah, seu dia vai bem",
+  "today_msg_3": "Masha'Allah, você quase completou o dia",
+  "today_msg_4":
+      "Tabarak Allah, você completou tudo hoje. Que Allah aceite de você",
 };

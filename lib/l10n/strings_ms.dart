@@ -1726,4 +1726,44 @@ const Map<String, String> kStringsMs = {
   "bell_muted_tip": "{prayer}: getar sahaja. Ketik supaya berbunyi semula",
   "bell_now_on": "{prayer} berbunyi semula",
   "bell_now_muted": "{prayer} kini getar sahaja",
+  "auto_loc_changed":
+      "Lokasi anda berubah; waktu solat dan kiblat dikemas kini: {name}",
+  "loc_first_title": "Mula-mula: anda di mana?",
+  "loc_first_body":
+      "Kami perlukan lokasi anda untuk mengira waktu solat dan kiblat dengan tepat. Boleh ikut secara automatik, atau pilih bandar sendiri. Lokasi anda kekal di telefon.",
+  "loc_first_manual": "Pilih bandar sendiri",
+  "loc_first_auto": "Automatik ikut lokasi saya",
+  "loc_first_failed":
+      "Lokasi anda tidak dapat dikesan sekarang. Pilih bandar dari senarai",
+  "auto_loc_title": "Kemas kini lokasi secara automatik",
+  "auto_loc_sub":
+      "Bila anda ke bandar atau negara lain, waktu solat dan kiblat dikemas kini sendiri apabila aplikasi dibuka",
+  "widget_size": "Saiz widget dan jam",
+  "widget_size_hint":
+      "Besarkan tulisan supaya mudah dibaca. Widget itu sendiri juga boleh dibesarkan di skrin utama dengan menekannya lama",
+  "wsize_normal": "Biasa",
+  "wsize_large": "Besar",
+  "wsize_xl": "Sangat besar",
+  "home_card_today": "Pencapaian hari ini",
+  "today_title": "Pencapaian hari ini",
+  "today_prayers": "Solat",
+  "today_prayers_hint": "Tanda setiap solat yang sudah ditunaikan",
+  "today_count": "{done} daripada {total}",
+  "today_adhkar": "Zikir",
+  "today_quran": "Bacaan al-Quran",
+  "today_quran_done": "Bacaan hari ini selesai",
+  "today_quran_min": "{done} daripada {goal} minit",
+  "today_dhikr": "Tasbih dan zikir",
+  "today_dhikr_count": "{n} zikir hari ini, {i} daripadanya istighfar",
+  "today_goals": "Matlamat saya",
+  "today_week": "7 hari lepas",
+  "today_private":
+      "Semua ini kekal di telefon anda sahaja dan bermula semula setiap hari",
+  "today_open": "Buka",
+  "today_msg_0": "Setiap langkah kecil ada pahala. Mulakan dengan satu zikir",
+  "today_msg_1": "Permulaan yang baik, semoga Allah terima. Teruskan",
+  "today_msg_2": "Masya-Allah, hari anda berjalan baik",
+  "today_msg_3": "Masya-Allah, hari anda hampir lengkap",
+  "today_msg_4":
+      "Tabarakallah, hari ini semuanya selesai. Semoga Allah menerimanya",
 };

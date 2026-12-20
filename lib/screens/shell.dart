@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../data/adhkar_data.dart';
 import '../data/fasting_data.dart';
 import '../l10n/strings.dart';
+import '../models/city.dart';
+import '../services/location_service.dart';
 import '../services/notification_service.dart';
 import '../services/player_service.dart';
 import '../services/settings_service.dart';
@@ -126,8 +128,94 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed && _settings != null) {
       _lastScheduleKey = '';
       _onSettingsChanged();
-      _checkTravel();
+      _autoLocate();
     }
+  }
+
+  /// المكان التلقائي (اختياري): إذا تحرّك لمدينة أو دولة ثانية تتحدث
+  /// المواقيت والقبلة وحدها، ويطلع سطر صغير يقول المكان الجديد.
+  /// بس لما التطبيق ينفتح أو يرجعله (ما نستعمل الموقع بالخلفية)،
+  /// ومرة كل ١٥ دقيقة بالأكثر. إذا مطفي نرجع للتنبيه القديم عن السفر.
+  DateTime? _lastAuto;
+  Future<void> _autoLocate() async {
+    final s = _settings;
+    if (s == null) return;
+    if (!s.autoLocation) {
+      await _checkTravel();
+      return;
+    }
+    final now = DateTime.now();
+    if (_lastAuto != null && now.difference(_lastAuto!).inMinutes < 15) {
+      return;
+    }
+    _lastAuto = now;
+    final place = await LocationService.autoPlace(
+      s.city,
+      nameAr: Strings.get('ar', 'my_location'),
+      nameEn: Strings.get('en', 'my_location'),
+    );
+    if (place == null || !mounted) return;
+    await s.applyAutoPlace(place);
+    if (!mounted) return;
+    showSnack(
+      context,
+      context.tr('auto_loc_changed', {'name': s.city.localName(context.lang)}),
+    );
+  }
+
+  /// أول ما ينزّل التطبيق: أول شي يختار مكانه، تلقائي حسب وين هو أو يدوي
+  Future<void> _askLocationFirst() async {
+    final s = AppScope.read(context);
+    final auto = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        icon: Icon(Icons.place_rounded, color: AppColors.accent, size: 44),
+        title: Text(ctx.tr('loc_first_title'), textAlign: TextAlign.center),
+        content: Text(ctx.tr('loc_first_body'), textAlign: TextAlign.center),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          OutlinedButton(
+            key: const Key('loc_first_manual'),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.tr('loc_first_manual')),
+          ),
+          FilledButton(
+            key: const Key('loc_first_auto'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.tr('loc_first_auto')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (auto == true) {
+      // الشرح صار بهاي النافذة نفسها قبل ما الجهاز يطلب الإذن
+      await s.setLocationExplained();
+      final r = await LocationService.fromDevice(
+        nameAr: Strings.get('ar', 'my_location'),
+        nameEn: Strings.get('en', 'my_location'),
+      );
+      if (!mounted) return;
+      final p = r.place;
+      if (p != null) {
+        final known = LocationService.nearestKnownCity(p.lat, p.lng);
+        await s.applyAutoPlace(known != null ? kCities[known] : p);
+        await s.setAutoLocation(true);
+        _lastAuto = DateTime.now();
+        if (mounted) {
+          showSnack(
+            context,
+            context.tr('place_set', {'name': s.city.localName(context.lang)}),
+          );
+        }
+        return;
+      }
+      showSnack(context, context.tr('loc_first_failed'));
+    }
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const LocationScreen()));
   }
 
   /// طلب التقييم من نافذة جوجل نفسها، بعد ٥ أيام استعمال، ومرة وحدة بس
@@ -251,7 +339,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   Future<void> _firstRun() async {
     final s = AppScope.read(context);
     _onSettingsChanged();
-    _checkTravel();
+    if (s.onboardingDone) _autoLocate();
     _maybeAskReview(s);
     _maybeCheckUpdate(s);
     final launch = NotificationService.launchPayload;
@@ -261,6 +349,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     }
     if (s.onboardingDone) return;
     await s.setOnboardingDone();
+    if (!mounted) return;
+    await _askLocationFirst();
     if (!mounted) return;
     final allow = await showDialog<bool>(
       context: context,

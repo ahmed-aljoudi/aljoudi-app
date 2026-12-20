@@ -35,5 +35,19 @@ data class WidgetTheme(
         )
 
         fun of(key: String?): WidgetTheme = ALL[key] ?: ALL.getValue("warm")
+
+        /** حجم الكتابة اللي اختاره المستخدم: عادي، كبير (الافتراضي)، كبير جداً */
+        fun textScale(size: String?): Float = when (size) {
+            "normal" -> 1.0f
+            "xl" -> 1.4f
+            else -> 1.2f
+        }
+
+        /** أسماء الصلوات على وجه الساعة (تتصغّر وحدها إذا ما وسعت) */
+        fun dialScale(size: String?): Float = when (size) {
+            "normal" -> 1.0f
+            "xl" -> 1.35f
+            else -> 1.18f
+        }
     }
 }

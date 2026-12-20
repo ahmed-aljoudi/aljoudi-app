@@ -83,8 +83,19 @@ const List<QuranRef> kDailyDuas = [
 ];
 
 /// دعاء اليوم: يتغيّر كل يوم حسب رقم اليوم بالسنة
-QuranRef duaForDate(DateTime d) {
+QuranRef duaForDate(DateTime d) => kDailyDuas[_dayIndex(d)];
+
+int _dayIndex(DateTime d) {
   final dayOfYear = d.difference(DateTime(d.year, 1, 1)).inDays;
-  final index = (d.year * 366 + dayOfYear) % kDailyDuas.length;
-  return kDailyDuas[index];
+  return (d.year * 366 + dayOfYear) % kDailyDuas.length;
+}
+
+/// أدعية اليوم: [n] أدعية مختلفة متباعدة بالقائمة، أولها نفس [duaForDate]
+List<QuranRef> duasForDate(DateTime d, {int n = 3}) {
+  final first = _dayIndex(d);
+  final step = kDailyDuas.length ~/ n;
+  return [
+    for (var i = 0; i < n; i++)
+      kDailyDuas[(first + i * step) % kDailyDuas.length],
+  ];
 }

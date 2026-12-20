@@ -1738,4 +1738,44 @@ const Map<String, String> kStringsDe = {
   "bell_muted_tip": "{prayer}: nur Vibration. Tippen zum Klingeln",
   "bell_now_on": "{prayer} klingelt wieder mit Ton",
   "bell_now_muted": "{prayer} vibriert jetzt nur",
+  "auto_loc_changed":
+      "Ort geändert; Gebetszeiten und Qibla aktualisiert: {name}",
+  "loc_first_title": "Zuerst: Wo bist du?",
+  "loc_first_body":
+      "Wir brauchen deinen Ort, um Gebetszeiten und Qibla genau zu berechnen. Lass ihn automatisch folgen oder wähle deine Stadt selbst. Dein Standort bleibt auf deinem Handy.",
+  "loc_first_manual": "Stadt selbst wählen",
+  "loc_first_auto": "Automatisch nach meinem Ort",
+  "loc_first_failed":
+      "Dein Standort wurde gerade nicht gefunden. Wähle deine Stadt aus der Liste",
+  "auto_loc_title": "Ort automatisch aktualisieren",
+  "auto_loc_sub":
+      "Reist du in eine andere Stadt oder ein anderes Land, aktualisieren sich Gebetszeiten und Qibla beim Öffnen der App",
+  "widget_size": "Größe von Widget und Uhr",
+  "widget_size_hint":
+      "Schrift größer machen, damit sie leicht lesbar ist. Das Widget selbst kannst du auf dem Startbildschirm durch langes Drücken vergrößern",
+  "wsize_normal": "Normal",
+  "wsize_large": "Groß",
+  "wsize_xl": "Sehr groß",
+  "home_card_today": "Heute geschafft",
+  "today_title": "Heute geschafft",
+  "today_prayers": "Gebete",
+  "today_prayers_hint": "Hake jedes verrichtete Gebet ab",
+  "today_count": "{done} von {total}",
+  "today_adhkar": "Adhkar",
+  "today_quran": "Koranlesen",
+  "today_quran_done": "Heutige Lesung geschafft",
+  "today_quran_min": "{done} von {goal} Min.",
+  "today_dhikr": "Tasbih und Dhikr",
+  "today_dhikr_count": "Heute {n} Dhikr, davon {i} Istighfar",
+  "today_goals": "Meine Ziele",
+  "today_week": "Letzte 7 Tage",
+  "today_private":
+      "Alles bleibt nur auf deinem Handy und beginnt jeden Tag neu",
+  "today_open": "Öffnen",
+  "today_msg_0": "Jeder kleine Schritt wird belohnt. Beginne mit einem Dhikr",
+  "today_msg_1": "Ein guter Anfang, möge Allah es annehmen. Weiter so",
+  "today_msg_2": "Masha'Allah, dein Tag läuft gut",
+  "today_msg_3": "Masha'Allah, du hast deinen Tag fast geschafft",
+  "today_msg_4":
+      "Tabarak Allah, heute alles geschafft. Möge Allah es von dir annehmen",
 };
