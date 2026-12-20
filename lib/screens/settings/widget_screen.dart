@@ -32,6 +32,12 @@ class WidgetScreen extends StatelessWidget {
     await WidgetService.update(s);
   }
 
+  Future<void> _size(BuildContext context, String key) async {
+    final s = AppScope.read(context);
+    await s.setWidgetSize(key);
+    await WidgetService.update(s);
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
@@ -70,6 +76,44 @@ class WidgetScreen extends StatelessWidget {
                     onTap: () => _pin(context, clock: true),
                   ),
                 ],
+              ),
+            ),
+            Card(
+              key: const ValueKey('widget_size_card'),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('widget_size'),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      context.tr('widget_size_hint'),
+                      style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        for (final k in SettingsService.widgetSizes)
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                              ),
+                              child: _SizeTile(
+                                sizeKey: k,
+                                selected: s.widgetSize == k,
+                                onTap: () => _size(context, k),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
             Card(
@@ -153,6 +197,75 @@ class WidgetScreen extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// زر حجم: حرف «أ» بحجمه الحقيقي تقريباً، واسم الحجم تحته
+class _SizeTile extends StatelessWidget {
+  const _SizeTile({
+    required this.sizeKey,
+    required this.selected,
+    required this.onTap,
+  });
+  final String sizeKey;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = context.tr('wsize_$sizeKey');
+    final glyph = switch (sizeKey) {
+      'normal' => 20.0,
+      'large' => 26.0,
+      _ => 32.0,
+    };
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: name,
+      child: InkWell(
+        key: ValueKey('wsize_$sizeKey'),
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Container(
+          height: 86,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            color: selected
+                ? AppColors.primary.withValues(alpha: 0.12)
+                : Colors.transparent,
+            border: Border.all(
+              color: selected ? AppColors.primary : AppColors.textSoft,
+              width: selected ? 2.5 : 1,
+            ),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                Directionality.of(context) == TextDirection.rtl ? 'أ' : 'A',
+                style: TextStyle(
+                  fontSize: glyph,
+                  fontWeight: FontWeight.bold,
+                  height: 1.1,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

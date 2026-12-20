@@ -87,7 +87,13 @@ object BackgroundRefresh {
                                                 LockDial.clear(app)
                                                 result.success(emptyList<String>())
                                             } else {
-                                                result.success(LockDial.render(app, specs, names, call.argument<String>("theme")))
+                                                result.success(
+                                                    LockDial.render(
+                                                        app, specs, names,
+                                                        call.argument<String>("theme"),
+                                                        call.argument<String>("size"),
+                                                    )
+                                                )
                                             }
                                         }
                                         "updateWidget" -> {

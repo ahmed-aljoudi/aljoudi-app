@@ -1737,4 +1737,50 @@ const Map<String, String> kStringsSo = {
   "tarteel_rec_delete_surah": "Tirtir suuraddan",
   "tarteel_rec_delete_surah_msg":
       "Codadka suuraddan ee qaarigan waa la tirtirayaa. Ma hubtaa?",
+  "bell_on_tip":
+      "{prayer}: cod ayuu ku dhawaaqayaa. Taabo si uu u gariiro oo keliya",
+  "bell_muted_tip": "{prayer}: gariir keliya. Taabo si uu u dhawaaqo",
+  "bell_now_on": "{prayer} mar kale cod ayuu ku dhawaaqi doonaa",
+  "bell_now_muted": "{prayer} hadda gariir keliya ayuu yahay",
+  "auto_loc_changed":
+      "Goobtaadu way beddelantay; waqtiyada iyo qiblada waa la cusbooneysiiyay: {name}",
+  "loc_first_title": "Marka hore: xaggee joogtaa?",
+  "loc_first_body":
+      "Waxaan u baahanahay goobtaada si aan si sax ah u xisaabino waqtiyada salaadda iyo qiblada. Si toos ah ayay kuu raaci kartaa, ama magaaladaada adigu dooro. Goobtaadu waxay ku jiraysaa taleefankaaga.",
+  "loc_first_manual": "Magaaladayda anigaa dooranaya",
+  "loc_first_auto": "Si toos ah, halkaan joogo",
+  "loc_first_failed":
+      "Hadda lama helin goobtaada. Ka dooro magaaladaada liiska",
+  "auto_loc_title": "Si toos ah u cusbooneysii goobta",
+  "auto_loc_sub":
+      "Haddii aad u safarto magaalo ama waddan kale, waqtiyada iyo qiblada way is cusbooneysiinayaan markaad furto barnaamijka",
+  "widget_size": "Cabbirka widget-ka iyo saacadda",
+  "widget_size_hint":
+      "Weyneey qoraalka si fudud loo akhriyo. Widget-ka laftiisa waxaad ku weynayn kartaa shaashadda hore adigoo muddo riixaya",
+  "wsize_normal": "Caadi",
+  "wsize_large": "Weyn",
+  "wsize_xl": "Aad u weyn",
+  "home_card_today": "Guusha maanta",
+  "today_title": "Guusha maanta",
+  "today_prayers": "Salaadaha",
+  "today_prayers_hint": "Calaamadee salaad kasta oo aad tukatay",
+  "today_count": "{done} ka mid ah {total}",
+  "today_adhkar": "Adkaar",
+  "today_quran": "Akhrinta Quraanka",
+  "today_quran_done": "Akhrinta maanta waa dhammaatay",
+  "today_quran_min": "{done} ka mid ah {goal} daqiiqo",
+  "today_dhikr": "Tasbiix iyo dikri",
+  "today_dhikr_count": "Maanta {n} dikri, {i} ka mid ah waa istiqfaar",
+  "today_goals": "Hadafyadayda",
+  "today_week": "7-dii maalmood ee la soo dhaafay",
+  "today_private":
+      "Dhammaan kuwan waxay ku jiraan taleefankaaga oo keliya, maalin walbana dib ayay u bilaabmaan",
+  "today_open": "Fur",
+  "today_msg_0": "Tallaabo kasta oo yar ajar bay leedahay. Ku bilow hal dikri",
+  "today_msg_1": "Bilow wanaagsan, Alle ha aqbalo. Sii wad",
+  "today_msg_2": "Maasha Allah, maalintaadu si fiican bay u socotaa",
+  "today_msg_3":
+      "Maasha Allah, waxaad ku dhowdahay inaad maalinta dhammaystirto",
+  "today_msg_4":
+      "Tabaarakallah, maanta wax walba waad dhammaystirtay. Alle ha kaa aqbalo",
 };

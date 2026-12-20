@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 // معاينة قسم الترتيل (الفيديو الأول والثاني).
 //   flutter test tool/screenshots/tarteel_section_preview_test.dart --update-goldens
+import 'dart:async';
 import 'dart:io';
 
 import 'package:aljoodi/app.dart';
@@ -8,6 +9,10 @@ import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'dart:convert';
 
 import 'package:aljoodi/data/ayah_reciters.dart';
+import 'package:aljoodi/screens/home_screen.dart';
+import 'package:aljoodi/screens/goals/today_screen.dart';
+import 'package:aljoodi/screens/settings/location_screen.dart';
+import 'package:aljoodi/screens/settings/widget_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
 import 'package:aljoodi/services/ayah_audio_store.dart';
@@ -303,4 +308,97 @@ void main() {
       await t.pump(const Duration(seconds: 1));
     });
   });
+
+  testWidgets(
+    '100_prayer_bell',
+    (t) => shot(
+      t,
+      '100_prayer_bell',
+      Scaffold(body: HomeScreen(onOpenTab: (_) {})),
+      () async {
+        unawaited(
+          Scrollable.ensureVisible(
+            t.element(find.byKey(const Key('bell_fajr'))),
+            alignment: 0.15,
+          ),
+        );
+        await t.pump(const Duration(milliseconds: 300));
+        await t.pump(const Duration(milliseconds: 400));
+      },
+      extra: {
+        'prayerMuted': ['dhuhr', 'asr'],
+      },
+    ),
+  );
+
+  Map<String, Object> dayData() {
+    final n = DateTime.now();
+    String k(DateTime d) =>
+        '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    final today = k(n);
+    final raw = '${n.year}-${n.month}-${n.day}';
+    return {
+      'prayedDay': today,
+      'prayedList': ['fajr', 'dhuhr', 'asr'],
+      'dhikrDay': today,
+      'dhikrCount': 133,
+      'istighfarCount': 100,
+      'quranReadDay': today,
+      'quranReadSecs': 360,
+      'adhkar_morning': jsonEncode({
+        'day': raw,
+        'p': {for (var i = 0; i < 40; i++) '$i': 100},
+      }),
+      'adhkar_after_fajr': jsonEncode({
+        'day': raw,
+        'p': {'0': 3, '1': 1},
+      }),
+      'dayPct': jsonEncode({
+        for (var i = 1; i < 7; i++)
+          k(DateTime(n.year, n.month, n.day - i)): [
+            40,
+            65,
+            80,
+            55,
+            100,
+            70,
+          ][i - 1],
+      }),
+    };
+  }
+
+  testWidgets(
+    '101_widget_size',
+    (t) => shot(t, '101_widget_size', const WidgetScreen(), null),
+  );
+
+  testWidgets(
+    '102_today',
+    (t) => shot(t, '102_today', const TodayScreen(), null, extra: dayData()),
+  );
+
+  testWidgets(
+    '103_home_today_duas',
+    (t) => shot(
+      t,
+      '103_home_today_duas',
+      Scaffold(body: HomeScreen(onOpenTab: (_) {})),
+      () async {
+        await t.drag(find.byType(Scrollable).last, const Offset(0, -560));
+        await t.pump(const Duration(milliseconds: 300));
+        final card = find.byKey(const ValueKey('home_today'));
+        if (card.evaluate().isNotEmpty) {
+          unawaited(Scrollable.ensureVisible(t.element(card), alignment: 0.05));
+        }
+        await t.pump(const Duration(milliseconds: 300));
+        await t.pump(const Duration(milliseconds: 400));
+      },
+      extra: {...dayData(), 'quranReadSecs': 400, 'lastQuranPage': 50},
+    ),
+  );
+
+  testWidgets(
+    '104_auto_location',
+    (t) => shot(t, '104_auto_location', const LocationScreen(), null),
+  );
 }

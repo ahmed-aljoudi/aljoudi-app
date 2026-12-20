@@ -11,6 +11,7 @@ import '../models/city.dart';
 import '../data/adhkar_data.dart';
 import '../l10n/strings.dart';
 import 'alert_sounds.dart';
+import 'day_summary.dart';
 import 'quran_service.dart';
 import 'salawat.dart' show nearestDhikrEvery;
 import 'tajweed.dart';
@@ -297,6 +298,16 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// حجم كتابة الويدجت وساعة الصلاة (وصورة قفل الشاشة)
+  static const widgetSizes = ['normal', 'large', 'xl'];
+
+  Future<void> setWidgetSize(String key) async {
+    if (!widgetSizes.contains(key)) return;
+    widgetSize = key;
+    await _prefs.setString('widgetSize', key);
+    notifyListeners();
+  }
+
   Future<void> setReciteEngine(String engine, {String? model}) async {
     reciteEngine = engine == 'tarteel' ? 'tarteel' : 'google';
     await _prefs.setString('reciteEngine', reciteEngine);
@@ -454,6 +465,9 @@ class SettingsService extends ChangeNotifier {
 
   /// ألوان الويدجت وساعة الصلاة (المفاتيح بملف widget_themes.dart)
   String widgetTheme = 'warm';
+
+  /// حجم الويدجت والساعة: عادي، كبير (الافتراضي حتى يقرون بسهولة)، كبير جداً
+  String widgetSize = 'large';
   bool duaForUsOn =
       true; // تذكير أسبوعي بالدعاء لصاحب التطبيق (الجمعة بعد العصر)
   int kahfMinute = 9 * 60;
@@ -743,6 +757,8 @@ class SettingsService extends ChangeNotifier {
     lockCountdown = _prefs.getBool('lockCountdown') ?? true;
     lockClock = _prefs.getBool('lockClock') ?? true;
     widgetTheme = _prefs.getString('widgetTheme') ?? 'warm';
+    widgetSize = _prefs.getString('widgetSize') ?? 'large';
+    if (!widgetSizes.contains(widgetSize)) widgetSize = 'large';
     kahfMinute = _prefs.getInt('kahfMinute') ?? 9 * 60;
     khatmaRemindOn = _prefs.getBool('khatmaRemindOn') ?? false;
     khatmaRemindMinute = _prefs.getInt('khatmaRemindMinute') ?? 20 * 60;
@@ -1133,6 +1149,7 @@ class SettingsService extends ChangeNotifier {
     quranReadSecs = secs;
     await _prefs.setString('quranReadDay', quranReadDay);
     await _prefs.setInt('quranReadSecs', secs);
+    snapshotDay(now);
   }
 
   Future<void> setLastAdhkarId(String id) async {
@@ -1361,6 +1378,20 @@ class SettingsService extends ChangeNotifier {
       return MediaConfig.defaultPrayerSound(prayerKey);
     }
     return id;
+  }
+
+  /// الصلوات اللي صاحبها خلاها صامتة من الجرس يمّ وقتها: إشعارها يطلع
+  /// هزاز بلا صوت. الباقي يدك بالصوت المختار إلها.
+  Set<String> get prayerMuted =>
+      (_prefs.getStringList('prayerMuted') ?? const []).toSet();
+
+  bool isPrayerMuted(String prayerKey) => prayerMuted.contains(prayerKey);
+
+  Future<void> setPrayerMuted(String prayerKey, bool muted) async {
+    final set = prayerMuted;
+    muted ? set.add(prayerKey) : set.remove(prayerKey);
+    await _prefs.setStringList('prayerMuted', set.toList()..sort());
+    notifyListeners();
   }
 
   Future<void> setPrayerSound(String prayerKey, String sound) async {
@@ -1624,6 +1655,7 @@ class SettingsService extends ChangeNotifier {
     notifyAtAdhan,
     minutesBefore,
     prayerSounds.toString(),
+    (prayerMuted.toList()..sort()).join(','),
     loudAlerts,
     iqamaOn,
     iqamaMinutes.toString(),
@@ -1675,6 +1707,7 @@ class SettingsService extends ChangeNotifier {
     lockCountdown,
     lockClock,
     widgetTheme,
+    widgetSize,
     khatmaRemindOn,
     khatmaRemindMinute,
     tarteelRemindOn,
@@ -1697,7 +1730,33 @@ class SettingsService extends ChangeNotifier {
     currentTimeZone = city.timeZone;
     await _prefs.setInt('cityIndex', i);
     await _prefs.remove('customPlace');
+    // رجع لمدينة عراقية من بلد ثاني: التقويم الرسمي بالعراق، بس ما نغيّر
+    // اختياره إذا كان على طريقة يستخدمها الناس بالعراق
+    if (!const {'iraq', 'mwl', 'jafari'}.contains(methodKey)) {
+      methodKey = 'iraq';
+      await _prefs.setString('methodKey', methodKey);
+    }
     notifyListeners();
+  }
+
+  /// المكان يتحدث تلقائياً حسب وين الموبايل (اختياري). يتفحص بس لما
+  /// التطبيق ينفتح أو يرجعله، بدون موقع بالخلفية.
+  bool get autoLocation => _prefs.getBool('autoLocation') ?? false;
+
+  Future<void> setAutoLocation(bool on) async {
+    await _prefs.setBool('autoLocation', on);
+    notifyListeners();
+  }
+
+  /// يحط المكان اللي لگاه التحديث التلقائي: مدينة من القائمة باسمها،
+  /// أو مكان من أي دولة (وطريقة الحساب تتغيّر ويا الدولة)
+  Future<void> applyAutoPlace(City place) async {
+    final i = kCities.indexOf(place);
+    if (i >= 0) {
+      await setCity(i);
+    } else {
+      await setCustomPlace(place);
+    }
   }
 
   /// مكان من أي دولة بالعالم. إذا الدولة إلها طريقة حساب معروفة نختارها تلقائياً.
@@ -1885,6 +1944,7 @@ class SettingsService extends ChangeNotifier {
     await _prefs.setString('goalsDay', today);
     await _prefs.setStringList('goalsDone', done);
     await _prefs.setStringList('goalsFullDays', days);
+    snapshotDay(now);
     notifyListeners();
   }
 
@@ -1994,9 +2054,80 @@ class SettingsService extends ChangeNotifier {
   int tasbeehCount(String key) => tasbeeh[key] ?? 0;
 
   Future<void> setTasbeehCount(String key, int value) async {
+    final before = tasbeeh[key] ?? 0;
     tasbeeh[key] = value;
     await _prefs.setString('tasbeeh', jsonEncode(tasbeeh));
+    // إنجاز اليوم: نحسب بس الزيادة (التصفير ما ينقص من اليوم)
+    if (value > before) await _addDhikr(value - before, _isIstighfar(key));
     notifyListeners();
+  }
+
+  bool _isIstighfar(String key) {
+    if (key == 'istighfar') return true;
+    for (final c in tasbeehCustom) {
+      if (c.key == key) return c.text.contains('ستغفر');
+    }
+    return false;
+  }
+
+  // ---------- إنجاز اليوم (على الجهاز بس، يبدي من جديد كل يوم) ----------
+  /// الصلوات اللي أشّر عليها اليوم بنفسه
+  List<String> prayedToday([DateTime? now]) =>
+      _prefs.getString('prayedDay') == dayKey(now ?? DateTime.now())
+      ? (_prefs.getStringList('prayedList') ?? const [])
+      : const [];
+
+  Future<void> togglePrayed(String prayerKey, [DateTime? now]) async {
+    final list = List.of(prayedToday(now));
+    list.contains(prayerKey) ? list.remove(prayerKey) : list.add(prayerKey);
+    await _prefs.setString('prayedDay', dayKey(now ?? DateTime.now()));
+    await _prefs.setStringList('prayedList', list);
+    snapshotDay(now);
+    notifyListeners();
+  }
+
+  bool get _dhikrIsToday =>
+      _prefs.getString('dhikrDay') == dayKey(DateTime.now());
+
+  /// كم ذكر سبّح اليوم بالمسبحة (كل الأذكار)، وكم منها استغفار
+  int get dhikrToday => _dhikrIsToday ? _prefs.getInt('dhikrCount') ?? 0 : 0;
+  int get istighfarToday =>
+      _dhikrIsToday ? _prefs.getInt('istighfarCount') ?? 0 : 0;
+
+  Future<void> _addDhikr(int n, bool istighfar) async {
+    final d = dhikrToday + n;
+    final i = istighfarToday + (istighfar ? n : 0);
+    await _prefs.setString('dhikrDay', dayKey(DateTime.now()));
+    await _prefs.setInt('dhikrCount', d);
+    await _prefs.setInt('istighfarCount', i);
+    snapshotDay();
+  }
+
+  /// نسبة كل يوم (آخر ٣٠ يوم) حتى يشوف أيامه السابقة
+  Map<String, int> get dayPercents {
+    final raw = _prefs.getString('dayPct');
+    if (raw == null) return {};
+    try {
+      return Map<String, dynamic>.from(
+        jsonDecode(raw) as Map,
+      ).map((k, v) => MapEntry(k, (v as num).toInt()));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  /// يحفظ نسبة اليوم بدون ما يعيد رسم الشاشة
+  void snapshotDay([DateTime? now]) {
+    final day = dayKey(now ?? DateTime.now());
+    final m = dayPercents;
+    final pct = DaySummary.of(this, now).percent;
+    if (m[day] == pct) return;
+    m[day] = pct;
+    final keys = m.keys.toList()..sort();
+    while (keys.length > 30) {
+      m.remove(keys.removeAt(0));
+    }
+    _prefs.setString('dayPct', jsonEncode(m));
   }
 
   /// أكثر عدد للتسبيحات الخاصة، حتى تبقى القائمة مرتبة
@@ -2076,6 +2207,7 @@ class SettingsService extends ChangeNotifier {
         'p': progress.map((k, v) => MapEntry(k.toString(), v)),
       }),
     );
+    snapshotDay();
   }
 
   /// [days] = بعد كم يوم ترجع البطاقة، أو null = لا تطلع بعد

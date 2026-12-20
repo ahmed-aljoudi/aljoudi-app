@@ -1708,4 +1708,47 @@ const Map<String, String> kStringsSw = {
   "tarteel_rec_delete_surah": "Futa sura hii",
   "tarteel_rec_delete_surah_msg":
       "Sauti za sura hii kwa msomaji huyu zitafutwa. Una uhakika?",
+  "bell_on_tip": "{prayer}: inalia kwa sauti. Gusa kwa mtetemo tu",
+  "bell_muted_tip": "{prayer}: mtetemo tu. Gusa ilie tena",
+  "bell_now_on": "{prayer} italia kwa sauti tena",
+  "bell_now_muted": "{prayer} sasa ni mtetemo tu",
+  "auto_loc_changed":
+      "Mahali pako pamebadilika; nyakati na kibla zimesasishwa: {name}",
+  "loc_first_title": "Kwanza: uko wapi?",
+  "loc_first_body":
+      "Tunahitaji mahali ulipo ili kuhesabu sawasawa nyakati za swala na kibla. Inaweza kukufuata yenyewe, au uchague mji wako. Mahali pako pabaki kwenye simu.",
+  "loc_first_manual": "Nitachagua mji wangu",
+  "loc_first_auto": "Kiotomatiki kulingana na nilipo",
+  "loc_first_failed":
+      "Hatukuweza kupata mahali ulipo sasa. Chagua mji kwenye orodha",
+  "auto_loc_title": "Sasisha mahali kiotomatiki",
+  "auto_loc_sub":
+      "Ukisafiri kwenda mji au nchi nyingine, nyakati na kibla zinajisasisha unapofungua programu",
+  "widget_size": "Ukubwa wa wijeti na saa",
+  "widget_size_hint":
+      "Kuza maandishi yasomeke kwa urahisi. Unaweza pia kukuza wijeti yenyewe kwenye skrini ya mwanzo kwa kuibonyeza kwa muda",
+  "wsize_normal": "Kawaida",
+  "wsize_large": "Kubwa",
+  "wsize_xl": "Kubwa sana",
+  "home_card_today": "Mafanikio ya leo",
+  "today_title": "Mafanikio ya leo",
+  "today_prayers": "Swala",
+  "today_prayers_hint": "Weka alama kwa kila swala uliyoswali",
+  "today_count": "{done} kati ya {total}",
+  "today_adhkar": "Adhkar",
+  "today_quran": "Kusoma Qur'ani",
+  "today_quran_done": "Usomaji wa leo umekamilika",
+  "today_quran_min": "Dakika {done} kati ya {goal}",
+  "today_dhikr": "Tasbihi na dhikri",
+  "today_dhikr_count": "Dhikri {n} leo, kati yake istighfar {i}",
+  "today_goals": "Malengo yangu",
+  "today_week": "Siku 7 zilizopita",
+  "today_private":
+      "Haya yote yanabaki kwenye simu yako tu na yanaanza upya kila siku",
+  "today_open": "Fungua",
+  "today_msg_0": "Kila hatua ndogo ina malipo. Anza na dhikri moja",
+  "today_msg_1": "Mwanzo mzuri, Allah aikubali. Endelea",
+  "today_msg_2": "Masha'Allah, siku yako inaenda vizuri",
+  "today_msg_3": "Masha'Allah, umekaribia kukamilisha siku",
+  "today_msg_4": "Tabarak Allah, leo umekamilisha yote. Allah akukubalie",
 };

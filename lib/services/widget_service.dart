@@ -51,14 +51,16 @@ class WidgetService {
   static Future<List<String>?> lockDials(
     List<Map<String, Object>> specs,
     List<String> names,
-    String theme,
-  ) async {
+    String theme, {
+    String size = 'large',
+  }) async {
     if (!SystemService.android) return null;
     try {
       final r = await _channel.invokeMethod<List<Object?>>('lockDials', {
         'specs': specs,
         'names': names,
         'theme': theme,
+        'size': size,
       });
       return r?.map((e) => '${e ?? ''}').toList();
     } catch (_) {
@@ -102,6 +104,7 @@ class WidgetService {
     }
     return {
       'theme': s.widgetTheme,
+      'size': s.widgetSize,
       'city': s.city.localName(lang),
       'rtl': ar,
       'next': t('widget_next'),

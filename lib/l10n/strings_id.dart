@@ -1718,4 +1718,47 @@ const Map<String, String> kStringsId = {
   "tarteel_rec_delete_surah": "Hapus surah ini",
   "tarteel_rec_delete_surah_msg":
       "Audio surah ini untuk qari ini akan dihapus. Yakin?",
+  "bell_on_tip": "{prayer}: berbunyi. Ketuk untuk getar saja",
+  "bell_muted_tip": "{prayer}: getar saja. Ketuk agar berbunyi lagi",
+  "bell_now_on": "{prayer} berbunyi lagi",
+  "bell_now_muted": "{prayer} sekarang getar saja",
+  "auto_loc_changed":
+      "Lokasimu berubah; jadwal salat dan kiblat diperbarui: {name}",
+  "loc_first_title": "Pertama: kamu di mana?",
+  "loc_first_body":
+      "Kami butuh lokasimu untuk menghitung jadwal salat dan kiblat dengan tepat. Bisa mengikuti otomatis, atau pilih kotamu sendiri. Lokasimu tetap di ponselmu.",
+  "loc_first_manual": "Pilih kota sendiri",
+  "loc_first_auto": "Otomatis sesuai lokasiku",
+  "loc_first_failed": "Lokasimu belum bisa ditemukan. Pilih kotamu dari daftar",
+  "auto_loc_title": "Perbarui lokasi otomatis",
+  "auto_loc_sub":
+      "Saat bepergian ke kota atau negara lain, jadwal salat dan kiblat diperbarui sendiri ketika aplikasi dibuka",
+  "widget_size": "Ukuran widget dan jam",
+  "widget_size_hint":
+      "Perbesar tulisan agar mudah dibaca. Widget-nya sendiri juga bisa diperbesar di layar utama dengan menekannya lama",
+  "wsize_normal": "Normal",
+  "wsize_large": "Besar",
+  "wsize_xl": "Sangat besar",
+  "home_card_today": "Capaian hari ini",
+  "today_title": "Capaian hari ini",
+  "today_prayers": "Salat",
+  "today_prayers_hint": "Centang setiap salat yang sudah dikerjakan",
+  "today_count": "{done} dari {total}",
+  "today_adhkar": "Zikir",
+  "today_quran": "Membaca Al-Qur'an",
+  "today_quran_done": "Bacaan hari ini selesai",
+  "today_quran_min": "{done} dari {goal} menit",
+  "today_dhikr": "Tasbih dan zikir",
+  "today_dhikr_count": "{n} zikir hari ini, {i} di antaranya istigfar",
+  "today_goals": "Target saya",
+  "today_week": "7 hari terakhir",
+  "today_private":
+      "Semua ini hanya tersimpan di ponselmu dan mulai baru setiap hari",
+  "today_open": "Buka",
+  "today_msg_0": "Setiap langkah kecil berpahala. Mulailah dengan satu zikir",
+  "today_msg_1": "Awal yang baik, semoga Allah menerima. Lanjutkan",
+  "today_msg_2": "Masya Allah, harimu berjalan baik",
+  "today_msg_3": "Masya Allah, harimu hampir lengkap",
+  "today_msg_4":
+      "Tabarakallah, hari ini semuanya selesai. Semoga Allah menerimanya",
 };

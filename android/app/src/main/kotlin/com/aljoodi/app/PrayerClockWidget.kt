@@ -15,7 +15,9 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.os.Build
+import android.os.Bundle
 import android.os.SystemClock
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import java.util.Calendar
@@ -34,6 +36,11 @@ class PrayerClockWidget : AppWidgetProvider() {
         refreshAll(ctx)
     }
 
+    /** المستخدم كبّر أو صغّر الساعة: الكتابة بالنص تكبر وياها */
+    override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, opts: Bundle) {
+        mgr.updateAppWidget(id, build(ctx, sideOf(opts)))
+    }
+
     override fun onReceive(ctx: Context, intent: Intent) {
         super.onReceive(ctx, intent)
         if (intent.action == ACTION_REFRESH) refreshAll(ctx)
@@ -46,7 +53,7 @@ class PrayerClockWidget : AppWidgetProvider() {
 
     companion object {
         const val ACTION_REFRESH = "com.aljoodi.app.CLOCK_WIDGET_REFRESH"
-        private const val SIZE = 420
+        private const val SIZE = 520
 
         /** يطلب من الموبايل يضيف ويدجت الساعة (أندرويد ٨ وفوق) */
         fun requestPin(ctx: Context): Boolean {
@@ -60,9 +67,16 @@ class PrayerClockWidget : AppWidgetProvider() {
             val mgr = AppWidgetManager.getInstance(ctx)
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, PrayerClockWidget::class.java))
             if (ids.isEmpty()) return
-            val views = build(ctx)
-            for (id in ids) mgr.updateAppWidget(id, views)
+            for (id in ids) mgr.updateAppWidget(id, build(ctx, sideOf(mgr.getAppWidgetOptions(id))))
             scheduleNext(ctx)
+        }
+
+        /** أصغر ضلع للساعة بالـ dp (الدائرة تاخذه)، أو ١٨٠ إذا ما نعرف */
+        private fun sideOf(o: Bundle?): Float {
+            val w = o?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) ?: 0
+            val h = o?.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0) ?: 0
+            val side = listOf(w, h).filter { it > 0 }.minOrNull() ?: 180
+            return side.toFloat().coerceIn(100f, 420f)
         }
 
         /** زاوية الوقت على دائرة ٢٤ ساعة: نص الليل جوه والظهر فوك (بالدرجات من فوك، مع عقارب الساعة) */
@@ -72,7 +86,7 @@ class PrayerClockWidget : AppWidgetProvider() {
             return ((minutes / 1440f) * 360f + 180f) % 360f
         }
 
-        private fun build(ctx: Context): RemoteViews {
+        private fun build(ctx: Context, side: Float): RemoteViews {
             val v = RemoteViews(ctx.packageName, R.layout.widget_clock)
             ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)?.let {
                 val pi = PendingIntent.getActivity(
@@ -82,6 +96,14 @@ class PrayerClockWidget : AppWidgetProvider() {
             }
             val d = PrayerWidget.data(ctx)
             val th = WidgetTheme.of(d?.optString("theme"))
+            // الكتابة بالنص تمشي ويا حجم الساعة ويا الحجم اللي اختاره المستخدم،
+            // وتبقى داخل الحلقة (أكبر حد للكبير جداً)
+            val size = d?.optString("size")
+            val k = minOf(WidgetTheme.textScale(size), 1.25f) * (side / 180f)
+            v.setTextViewTextSize(R.id.clock_next, TypedValue.COMPLEX_UNIT_SP, 15f * k)
+            v.setTextViewTextSize(R.id.clock_count, TypedValue.COMPLEX_UNIT_SP, 17f * k)
+            v.setTextViewTextSize(R.id.clock_time, TypedValue.COMPLEX_UNIT_SP, 12.5f * k)
+            val ds = WidgetTheme.dialScale(size)
             v.setTextColor(R.id.clock_next, th.strong)
             v.setTextColor(R.id.clock_count, th.strong)
             v.setTextColor(R.id.clock_time, th.text)
@@ -96,7 +118,7 @@ class PrayerClockWidget : AppWidgetProvider() {
                     }
                 }
                 if (d == null || day == null) {
-                    v.setImageViewBitmap(R.id.clock_dial, dial(LongArray(0), emptyList(), -1, th))
+                    v.setImageViewBitmap(R.id.clock_dial, dial(LongArray(0), emptyList(), -1, th, scale = ds))
                     v.setTextViewText(R.id.clock_next, d?.optString("open") ?: "")
                     v.setViewVisibility(R.id.clock_count, View.GONE)
                     v.setTextViewText(R.id.clock_time, "")
@@ -110,7 +132,7 @@ class PrayerClockWidget : AppWidgetProvider() {
                 val names = List(n) { labels.optString(it) }
                 var next = -1
                 for (i in 0 until n) if (times[i] > now) { next = i; break }
-                v.setImageViewBitmap(R.id.clock_dial, dial(times, names, next, th))
+                v.setImageViewBitmap(R.id.clock_dial, dial(times, names, next, th, scale = ds))
                 if (next >= 0) {
                     v.setTextViewText(R.id.clock_next, names[next])
                     v.setTextViewText(R.id.clock_time, sj.optString(next))
@@ -136,6 +158,7 @@ class PrayerClockWidget : AppWidgetProvider() {
             next: Int,
             th: WidgetTheme,
             size: Int = SIZE,
+            scale: Float = 1f,
         ): Bitmap {
             val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
             val c = Canvas(bmp)
@@ -197,9 +220,8 @@ class PrayerClockWidget : AppWidgetProvider() {
 
             // نقاط الصلوات وأسماؤها
             val dot = Paint(Paint.ANTI_ALIAS_FLAG)
-            val label = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                textSize = half * 0.115f
-            }
+            val baseText = half * 0.115f * scale
+            val label = Paint(Paint.ANTI_ALIAS_FLAG)
             for (i in times.indices) {
                 val a = Math.toRadians(angleOf(times[i]).toDouble())
                 val hl = i == next
@@ -222,6 +244,18 @@ class PrayerClockWidget : AppWidgetProvider() {
                     else -> Paint.Align.CENTER
                 }
                 val lx = half + lr * sx
+                // الاسم يكبر حسب الاختيار، ويتصغّر وحده إذا راح يطلع برّه الصورة
+                label.textSize = baseText
+                if (i < names.size) {
+                    val edge = size * 0.01f
+                    val room = when (label.textAlign) {
+                        Paint.Align.LEFT -> size - edge - lx
+                        Paint.Align.RIGHT -> lx - edge
+                        else -> 2f * minOf(lx - edge, size - edge - lx)
+                    }
+                    val w = label.measureText(names[i])
+                    if (w > room && room > 0f) label.textSize = baseText * (room / w)
+                }
                 val ly = half - lr * cos(a).toFloat() + label.textSize * 0.35f
                 if (i < names.size) c.drawText(names[i], lx, ly, label)
             }

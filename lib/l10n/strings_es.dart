@@ -1719,4 +1719,47 @@ const Map<String, String> kStringsEs = {
   "tarteel_rec_delete_surah": "Borrar esta sura",
   "tarteel_rec_delete_surah_msg":
       "Se borrará el audio de esta sura para este recitador. ¿Seguro?",
+  "bell_on_tip": "{prayer}: suena con sonido. Toca para solo vibrar",
+  "bell_muted_tip": "{prayer}: solo vibración. Toca para que suene",
+  "bell_now_on": "{prayer} vuelve a sonar",
+  "bell_now_muted": "{prayer} ahora solo vibra",
+  "auto_loc_changed":
+      "Tu ubicación cambió; horarios y alquibla actualizados: {name}",
+  "loc_first_title": "Primero: ¿dónde estás?",
+  "loc_first_body":
+      "Necesitamos tu ubicación para calcular bien los horarios y la alquibla. Puede seguirte automáticamente o puedes elegir tu ciudad. Tu ubicación se queda en tu teléfono.",
+  "loc_first_manual": "Elegir mi ciudad",
+  "loc_first_auto": "Automático según dónde estoy",
+  "loc_first_failed":
+      "No pudimos encontrar tu ubicación ahora. Elige tu ciudad de la lista",
+  "auto_loc_title": "Actualizar ubicación automáticamente",
+  "auto_loc_sub":
+      "Si viajas a otra ciudad o país, los horarios y la alquibla se actualizan solos al abrir la app",
+  "widget_size": "Tamaño del widget y del reloj",
+  "widget_size_hint":
+      "Agranda el texto para leerlo fácilmente. También puedes cambiar el tamaño del widget en la pantalla de inicio manteniéndolo pulsado",
+  "wsize_normal": "Normal",
+  "wsize_large": "Grande",
+  "wsize_xl": "Muy grande",
+  "home_card_today": "Logros de hoy",
+  "today_title": "Logros de hoy",
+  "today_prayers": "Oraciones",
+  "today_prayers_hint": "Marca cada oración que hayas hecho",
+  "today_count": "{done} de {total}",
+  "today_adhkar": "Adhkar",
+  "today_quran": "Lectura del Corán",
+  "today_quran_done": "Lectura de hoy completada",
+  "today_quran_min": "{done} de {goal} min",
+  "today_dhikr": "Tasbih y dhikr",
+  "today_dhikr_count": "{n} dhikr hoy, {i} de ellos istighfar",
+  "today_goals": "Mis metas",
+  "today_week": "Últimos 7 días",
+  "today_private":
+      "Todo esto se queda solo en tu teléfono y empieza de nuevo cada día",
+  "today_open": "Abrir",
+  "today_msg_0": "Cada pequeño paso tiene recompensa. Empieza con un dhikr",
+  "today_msg_1": "Buen comienzo, que Allah lo acepte. Sigue",
+  "today_msg_2": "Masha'Allah, tu día va bien",
+  "today_msg_3": "Masha'Allah, casi completas tu día",
+  "today_msg_4": "Tabarak Allah, hoy completaste todo. Que Allah te lo acepte",
 };
