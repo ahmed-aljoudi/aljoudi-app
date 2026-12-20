@@ -32,6 +32,10 @@ class QuranFontPicker extends StatelessWidget {
               family: family,
               sample: id == AppTheme.madinahFontId ? _sampleUthmani : _sample,
               selected: s.quranFontId == id,
+              // خطّي أميري يرسمون الحركات بمستوى ثابت بعيد عن الحرف
+              note: id == 'amiri_quran' || id == 'amiri'
+                  ? context.tr('qfont_marks_far')
+                  : null,
               onTap: () => s.setQuranFontId(id),
             ),
           ),
@@ -47,7 +51,10 @@ class _FontOption extends StatelessWidget {
     required this.sample,
     required this.selected,
     required this.onTap,
+    this.note,
   });
+
+  final String? note;
 
   final String label;
   final String family;
@@ -97,6 +104,15 @@ class _FontOption extends StatelessWidget {
                       label,
                       style: TextStyle(fontSize: 14, color: AppColors.textSoft),
                     ),
+                    if (note != null)
+                      Text(
+                        note!,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textSoft,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
                   ],
                 ),
               ),

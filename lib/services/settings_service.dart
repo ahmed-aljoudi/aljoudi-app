@@ -14,6 +14,7 @@ import 'alert_sounds.dart';
 import 'quran_service.dart';
 import 'salawat.dart' show nearestDhikrEvery;
 import 'tajweed.dart';
+import 'tarteel_log.dart';
 
 /// طرق حساب مواقيت الصلاة المتاحة بالإعدادات
 class CalcMethodOption {
@@ -145,7 +146,7 @@ class SettingsService extends ChangeNotifier {
   int minutesBefore = 10;
   double textScale = 1.0;
   double quranFontSize = 28;
-  String quranFontId = 'amiri_quran'; // خط المصحف
+  String quranFontId = 'madinah'; // خط المصحف (مصحف المدينة افتراضي)
   int lastQuranPage = 0; // 0 = بعد ما قرى
   int lastQuranSurah = 0; // آخر آية وقف عندها (0 = ما اكو)
   int lastQuranAyah = 0;
@@ -540,7 +541,17 @@ class SettingsService extends ChangeNotifier {
     minutesBefore = _prefs.getInt('minutesBefore') ?? 10;
     textScale = _prefs.getDouble('textScale') ?? 1.0;
     quranFontSize = _prefs.getDouble('quranFontSize') ?? 28;
-    quranFontId = _prefs.getString('quranFontId') ?? 'amiri_quran';
+    quranFontId = _prefs.getString('quranFontId') ?? 'madinah';
+    // ٢٠ ك١ ٢٠٢٦: خط «أميري قرآن» يرسم الحركات بعيد عن حروفها، فالمصحف صار
+    // يفتح بخط مصحف المدينة. مرة وحدة نحوّل اللي جان على الخط القديم
+    // (هو كان الافتراضي)، وبعدها يكدر يرجع له من الإعدادات إذا يريد.
+    if (!(_prefs.getBool('quranFontV2') ?? false)) {
+      if (quranFontId == 'amiri_quran') {
+        quranFontId = 'madinah';
+        _prefs.setString('quranFontId', quranFontId);
+      }
+      _prefs.setBool('quranFontV2', true);
+    }
     lastQuranPage = _prefs.getInt('lastQuranPage') ?? 0;
     lastQuranSurah = _prefs.getInt('lastQuranSurah') ?? 0;
     lastQuranAyah = _prefs.getInt('lastQuranAyah') ?? 0;
@@ -1235,6 +1246,22 @@ class SettingsService extends ChangeNotifier {
     await _prefs.setInt('khatmaPage', page);
   }
 
+  // ---------- قسم الترتيل: الحفظ والمراجعة (على الجهاز بس) ----------
+  late final TarteelLog tarteel = TarteelLog(_prefs, notifyListeners);
+
+  /// تذكير يومي بالتسميع (اختياري، مطفي بالبداية)
+  bool get tarteelRemindOn => _prefs.getBool('tarteelRemindOn') ?? false;
+  int get tarteelRemindMinute =>
+      _prefs.getInt('tarteelRemindMinute') ?? 20 * 60;
+
+  Future<void> setTarteelRemind({bool? on, int? minute}) async {
+    if (on != null) await _prefs.setBool('tarteelRemindOn', on);
+    if (minute != null) {
+      await _prefs.setInt('tarteelRemindMinute', minute.clamp(0, 24 * 60 - 1));
+    }
+    notifyListeners();
+  }
+
   // ---------- التسميع على المصحف: سجل بسيط على الجهاز ----------
   /// كل سطر "yyyy-mm-dd:عدد الصفحات" (آخر ٦٠ يوم بس)
   List<String> get _reciteLog => _prefs.getStringList('reciteLog') ?? const [];
@@ -1617,6 +1644,8 @@ class SettingsService extends ChangeNotifier {
     widgetTheme,
     khatmaRemindOn,
     khatmaRemindMinute,
+    tarteelRemindOn,
+    tarteelRemindMinute,
     khatmaStart,
     khatmaDays,
     hijriOffset,

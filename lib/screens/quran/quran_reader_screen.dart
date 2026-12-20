@@ -26,6 +26,8 @@ import '../../widgets/common.dart';
 import '../../widgets/quran_font_picker.dart';
 import '../audio/listen_screen.dart';
 import 'hifz_screen.dart' show hifzWords;
+import '../tarteel/tarteel_widgets.dart';
+import '../tarteel/voice_search_screen.dart';
 import 'verse_sheet.dart';
 
 /// قطع التسميع لصفحة: كلمات كل سورة بالصفحة ورا بعض، بنفس تقسيم العرض
@@ -55,8 +57,17 @@ List<ReciteChunk> reciteChunksFor(List<PageSegment> segments) => [
 /// قارئ المصحف: صفحة صفحة (٦٠٤ صفحة)، ويحفظ آخر صفحة تلقائياً.
 /// فيه: الوضع الليلي، لون الصفحة، إبقاء الشاشة شغالة، علامة، استماع، تفسير وترجمة.
 class QuranReaderScreen extends StatefulWidget {
-  const QuranReaderScreen({super.key, required this.initialPage, this.surah});
+  const QuranReaderScreen({
+    super.key,
+    required this.initialPage,
+    this.surah,
+    this.tarteel = false,
+  });
   final int initialPage;
+
+  /// قسم الترتيل: التسميع يبدي لوحده على كل صفحة، والكلمة اللي يقراها هسه
+  /// خضرة والغلط أحمر، وشريط تحت بعدد الأغلاط والوقت والرجوع.
+  final bool tarteel;
 
   /// إذا انفتح من قائمة السور: رقم السورة. وإذا خيار «السورة لوحدها» شغال
   /// تنعرض هي بس، بدون السور اللي وياها بنفس صفحة المصحف.
@@ -90,6 +101,103 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
 
   /// تلميح خفيف: الكلمات المخفية تبين باهتة شوية
   bool _reciteFaint = false;
+
+  /// الترتيل: كبسة مطوّلة تبيّن الصفحة كلها لحظة، وتلميح أول حرف
+  bool _peek = false;
+  bool _hintLetter = false;
+
+  /// الترتيل: أبعد كلمة وصلها بالجلسة، وهل انحفظت بالسجل
+  int _maxPos = 0;
+  bool _logged = false;
+  SettingsService? _settings;
+
+  /// الترتيل: الشريط فوگ (معلومات الصفحة، البحث بالصوت، هدف اليوم، العلامة،
+  /// الإعدادات) بنفس ترتيب المصحف المعلّم
+  PreferredSizeWidget _tarteelAppBar(
+    BuildContext context,
+    SettingsService s,
+    PageSegment first,
+  ) {
+    final marked = s.isBookmarked(_page);
+    final today = s.tarteel.dayOf(DateTime.now()).pages;
+    final r = _recite;
+    return AppBar(
+      key: const Key('tarteel_appbar'),
+      titleSpacing: 0,
+      title: ListenableBuilder(
+        listenable: r ?? ValueNotifier(0),
+        builder: (context, _) {
+          var surahNo = first.surah, ayah = first.start;
+          if (r != null && r.total > 0) {
+            (surahNo, ayah) = r.refAt(r.pos.clamp(0, r.total - 1));
+          }
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  context.surahName(surahNo, QuranService.surah(surahNo).name),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.text,
+                  ),
+                ),
+                Text(
+                  context.tr('tarteel_where', {
+                    'p': context.num(_page),
+                    's': context.num(surahNo),
+                    'a': context.num(ayah),
+                  }),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12.5, color: AppColors.textSoft),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+      actions: [
+        IconButton(
+          key: const Key('tarteel_search'),
+          tooltip: context.tr('tarteel_voice_search'),
+          icon: const Icon(Icons.search),
+          onPressed: () async {
+            await _recite?.pause();
+            if (!context.mounted) return;
+            final page = await Navigator.of(context).push<int>(
+              MaterialPageRoute(builder: (_) => const VoiceSearchScreen()),
+            );
+            if (page != null && mounted) _goTo(page);
+          },
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2),
+          child: TarteelRing(done: today, goal: s.tarteel.goalPages, size: 30),
+        ),
+        IconButton(
+          tooltip: context.tr(marked ? 'bookmark_remove' : 'bookmark_add'),
+          icon: Icon(marked ? Icons.bookmark : Icons.bookmark_border),
+          onPressed: _toggleBookmark,
+        ),
+        IconButton(
+          key: const Key('tarteel_settings'),
+          tooltip: context.tr('view_settings'),
+          icon: const Icon(Icons.settings_outlined),
+          onPressed: _viewSettings,
+        ),
+      ],
+    );
+  }
 
   /// السورة المعروضة لوحدها (null = المصحف كامل صفحة صفحة)
   int? _only;
@@ -130,8 +238,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       _applyOrientation(s.quranOrientation);
       if (s.quranScroll) _goTo(_page);
       // أول ما ينفتح: الأزرار تبين شوية حتى يعرف وين هي، وبعدين تختفي
-      if (s.quranFullScreen) _scheduleHide();
+      if (s.quranFullScreen && !widget.tarteel) _scheduleHide();
       setState(() => _readSecs = s.quranReadToday());
+      if (widget.tarteel) _startRecite();
     });
     PlayerService.playingAyah.addListener(_followAudio);
   }
@@ -299,6 +408,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _settings = AppScope.read(context);
     _syncWakelock(AppScope.of(context).keepScreenOn);
   }
 
@@ -448,6 +558,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     _auto?.cancel();
     if (_wakeOn || _auto != null) WakelockPlus.disable().catchError((_) {});
     PlayerService.playingAyah.removeListener(_followAudio);
+    _logTarteel();
     _recite?.dispose();
     unawaited(_voice?.dispose());
     _controller.dispose();
@@ -462,6 +573,32 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     s.setLastQuranPage(_page);
     s.recordKhatmaPage(_page);
     _syncLastAyah(s);
+    // الترتيل: كل صفحة تنفتح يبدي تسميعها لوحده
+    if (widget.tarteel && _recite == null) _startRecite();
+  }
+
+  /// الترتيل: يحفظ الجلسة بالسجل (الوقت، الكلمات، الأغلاط) مرة وحدة
+  void _logTarteel({bool pageDone = false}) {
+    final r = _recite;
+    final settings = _settings;
+    if (!widget.tarteel || r == null || _logged || settings == null) return;
+    final words = _maxPos;
+    final secs = r.elapsed.inSeconds;
+    if (words == 0 && secs < 5 && r.mistakeLog.isEmpty) return;
+    _logged = true;
+    final page = _recitePage ?? _page;
+    unawaited(
+      settings.tarteel.recordSession(
+        now: DateTime.now(),
+        page: page,
+        secs: secs,
+        words: words,
+        mistakeWords: {
+          for (final e in r.mistakeLog.entries) e.key: List.of(e.value),
+        },
+        pageDone: pageDone,
+      ),
+    );
   }
 
   /// قطع الصفحة الحالية (بالسورة المعروضة لوحدها إذا هيج)
@@ -494,16 +631,22 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   Future<void> _startRecite() async {
     _auto?.cancel();
     _auto = null;
+    _logTarteel();
     _recite?.dispose();
+    _recite = null;
     final voice = await _reciteVoice();
     if (!mounted) return;
     final r = ReciteSession(reciteChunksFor(_segmentsOf(_page)), voice: voice);
     final s = AppScope.read(context);
     var recorded = false;
+    _logged = false;
+    _maxPos = 0;
     r.addListener(() {
+      if (r.pos > _maxPos) _maxPos = r.pos;
       if (r.done && !recorded) {
         recorded = true;
         s.recordRecitePage(DateTime.now());
+        _logTarteel(pageDone: true);
       }
     });
     setState(() {
@@ -537,6 +680,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   void _endRecite() {
     final r = _recite;
     if (r == null) return;
+    _logTarteel();
     setState(() {
       _recite = null;
       _recitePage = null;
@@ -639,7 +783,28 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     tajweed: s.tajweedColors,
     recite: _recitePage == index + _base ? _recite : null,
     reciteFaint: _reciteFaint,
+    tarteel: widget.tarteel,
+    peek: _peek,
+    hintLetter: _hintLetter,
+    onWordTap: widget.tarteel ? _wordSheet : null,
   );
+
+  /// الترتيل: دكّة على كلمة حمرة تطلّع الكلمة الصحيحة وتسمّعها من القارئ
+  Future<void> _wordSheet(int k) async {
+    final r = _recite;
+    if (r == null) return;
+    if (r.listening) await r.pause();
+    if (!mounted) return;
+    final (surah, ayah) = r.refAt(k);
+    final heard = r.erred[k];
+    await showTarteelWordSheet(
+      context,
+      word: r.wordAt(k),
+      surah: surah,
+      ayah: ayah,
+      heard: heard,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -652,7 +817,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     final showBars = !s.quranFullScreen || _chrome || _recite != null;
     return Scaffold(
       backgroundColor: pal.background,
-      appBar: !showBars
+      appBar: widget.tarteel
+          ? _tarteelAppBar(context, s, first)
+          : !showBars
           ? null
           : AppBar(
               title: Text(
@@ -729,7 +896,26 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: !showBars
+      bottomNavigationBar: widget.tarteel
+          ? (_recite == null
+                ? null
+                : TarteelBar(
+                    session: _recite!,
+                    pageColor: pal.page,
+                    textColor: pal.text,
+                    faint: _reciteFaint,
+                    hintLetter: _hintLetter,
+                    onFaint: () => setState(() => _reciteFaint = !_reciteFaint),
+                    onHintLetter: () =>
+                        setState(() => _hintLetter = !_hintLetter),
+                    onPeek: (v) => setState(() => _peek = v),
+                    onAgain: _startRecite,
+                    onEngine: _changeEngine,
+                    onNext: _page < _base + _count - 1
+                        ? () => _goTo(_page + 1, animate: true)
+                        : null,
+                  ))
+          : !showBars
           ? null
           : _recite != null
           ? _RecitePanel(
@@ -1189,8 +1375,22 @@ class _MushafPage extends StatefulWidget {
     this.scroll = false,
     this.recite,
     this.reciteFaint = false,
+    this.tarteel = false,
+    this.peek = false,
+    this.hintLetter = false,
+    this.onWordTap,
   });
   final int page;
+
+  /// قسم الترتيل: الآية الحالية خضرة، والغلط أحمر وينضغط
+  final bool tarteel;
+
+  /// كبسة مطوّلة: تبيّن كل الكلمات المخفية باهتة لحظة
+  final bool peek;
+
+  /// تلميح: أول حرف من كل كلمة مخفية يبين
+  final bool hintLetter;
+  final void Function(int word)? onWordTap;
 
   /// التسميع شغال على هاي الصفحة: الكلمات مخفية وتطلع وهو يقرأ
   final ReciteSession? recite;
@@ -1325,13 +1525,25 @@ class _MushafPageState extends State<_MushafPage> {
   }
 
   /// لون كلمة بالتسميع: الظاهرة بلون الصفحة، المخفية شفافة (أو باهتة)
+  static const Color tarteelGreen = Color(0xFF1E9E63);
+  static const Color tarteelRed = Color(0xFFD93A3A);
+
   TextStyle _reciteStyle(ReciteSession r, int k, MushafPalette pal) {
     if (k < r.pos) {
+      if (widget.tarteel) {
+        if (r.erred.containsKey(k) || r.helped.contains(k)) {
+          return const TextStyle(color: tarteelRed);
+        }
+        if (r.isCurrentAyah(k)) return const TextStyle(color: tarteelGreen);
+        return TextStyle(color: pal.text);
+      }
       return TextStyle(
         color: r.helped.contains(k) ? AppColors.accent : pal.text,
       );
     }
-    final hidden = widget.reciteFaint
+    final hidden = widget.peek
+        ? pal.text.withValues(alpha: 0.45)
+        : widget.reciteFaint
         ? pal.text.withValues(alpha: 0.13)
         : Colors.transparent;
     if (r.wrongAt == k) {
@@ -1362,6 +1574,7 @@ class _MushafPageState extends State<_MushafPage> {
       // بالتسميع: البسملة تطلع لما يقرأها أو يبدي بالسورة
       final basmalaShown =
           r == null ||
+          widget.tarteel ||
           (r.basmala[ci] ?? 0) > 0 ||
           r.pos > k ||
           (r.pos == k && r.done);
@@ -1413,12 +1626,36 @@ class _MushafPageState extends State<_MushafPage> {
             QuranService.display(seg.surah, a, stripBasmala: true),
           );
           for (var w = 0; w < words.length; w++) {
-            spans.add(
-              TextSpan(
-                text: AppTheme.qt(w == 0 ? words[w] : ' ${words[w]}'),
-                style: _reciteStyle(r, k, pal),
-              ),
-            );
+            final text = AppTheme.qt(w == 0 ? words[w] : ' ${words[w]}');
+            final style = _reciteStyle(r, k, pal);
+            final wordNo = k;
+            TapGestureRecognizer? tapWord;
+            if (widget.onWordTap != null &&
+                k < r.pos &&
+                (r.erred.containsKey(k) || r.helped.contains(k))) {
+              tapWord = TapGestureRecognizer()
+                ..onTap = () => widget.onWordTap!(wordNo);
+              _recognizers.add(tapWord);
+            }
+            final hint = widget.hintLetter && k >= r.pos && !widget.peek
+                ? firstLetterSplit(text)
+                : null;
+            if (hint != null) {
+              // أول حرف يبين باهت، وباقي الكلمة مخفية بنفس مكانها
+              spans.add(
+                TextSpan(
+                  text: hint.$1,
+                  style: style.copyWith(
+                    color: pal.text.withValues(alpha: 0.55),
+                  ),
+                ),
+              );
+              spans.add(TextSpan(text: hint.$2, style: style));
+            } else {
+              spans.add(
+                TextSpan(text: text, style: style, recognizer: tapWord),
+              );
+            }
             k++;
           }
         } else if (tj != null && a - 1 < tj.length) {
