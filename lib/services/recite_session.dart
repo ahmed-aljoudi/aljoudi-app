@@ -81,6 +81,56 @@ class ReciteSession extends ChangeNotifier {
   /// يبقى حتى لو رجع وعاد، حتى ينحفظ بسجل الأغلاط.
   final Map<(int, int), List<String>> mistakeLog = {};
 
+  /// آخر كلام سمعه الموبايل (يطلع بسطر صغير يمّ العداد)
+  String heard = '';
+
+  /// وين بدا يقرا بالصفحة (null = بعده ما بدا). يكدر يبدي من أول أي آية،
+  /// واللي قبلها يطلع مثل ما هو.
+  int? startedAt;
+
+  /// كم كلمة قراها هو بهاي الجلسة (من وين بدا)
+  int get recitedWords => startedAt == null ? 0 : pos - startedAt!;
+
+  /// كم آية كمّلها من وين بدا
+  int get ayatCompleted {
+    if (startedAt == null || total == 0) return 0;
+    var n = 0;
+    for (var k = startedAt!; k < pos; k++) {
+      final last = k == total - 1 || ayahAt(k + 1) != ayahAt(k);
+      if (last && ayahStart(k) >= startedAt!) n++;
+    }
+    return n;
+  }
+
+  /// أول كلمة بكل آية بالصفحة
+  late final List<int> _ayahStarts = [
+    for (var k = 0; k < total; k++)
+      if (k == 0 || ayahAt(k - 1) != ayahAt(k)) k,
+  ];
+
+  /// يدوّر وين بدا يقرا: أول آية بعد [pos] تطابق ٣ كلمات وفوگ مما سمع.
+  int? _locate(String text) {
+    if (reciteTokens(text).length < 3) return null;
+    int? best;
+    var bestGain = 2;
+    for (final st in _ayahStarts) {
+      if (st <= pos) continue;
+      final step = matchRecitation(
+        _all,
+        text,
+        start: st,
+        allowBasmala: _points.contains(st),
+        basmalaPoints: _points,
+      );
+      final gain = step.matched - st;
+      if (gain > bestGain) {
+        best = st;
+        bestGain = gain;
+      }
+    }
+    return best;
+  }
+
   /// وقت التسميع الفعلي (بس وهو يسمع)
   final Stopwatch _watch = Stopwatch();
   Duration get elapsed => _watch.elapsed;
@@ -128,6 +178,9 @@ class ReciteSession extends ChangeNotifier {
       if (to == pos && to > 0) to = ayahStart(to - 1);
     }
     pos = to;
+    if (toStart || (startedAt != null && to < startedAt!)) {
+      startedAt = toStart ? null : to;
+    }
     helped.removeWhere((k) => k >= to);
     erred.removeWhere((k, _) => k >= to);
     wrongAt = null;
@@ -205,17 +258,44 @@ class ReciteSession extends ChangeNotifier {
   }
 
   /// كلام جديد سمعه الموبايل (من بداية الجلسة). [isFinal] = الجملة خلصت.
-  void hear(String heard, {bool isFinal = false}) {
+  void hear(String text, {bool isFinal = false}) {
     if (done) return;
     var changed = false;
-    final step = matchRecitation(
+    final t = text.trim();
+    if (t.isNotEmpty && t != heard) {
+      heard = t;
+      changed = true;
+    }
+    var step = matchRecitation(
       _all,
-      heard,
+      text,
       start: _sessionStart,
       basmalaDone: _sessionBasmala,
       allowBasmala: _points.contains(0),
       basmalaPoints: _points,
     );
+    // بعده ما بدا وما طابق من مكانه: يمكن بدا من آية ثانية بالصفحة
+    if (startedAt == null && step.matched <= pos) {
+      final at = _locate(text);
+      if (at != null) {
+        pos = at;
+        _sessionStart = at;
+        _sessionBasmala = 0;
+        changed = true;
+        step = matchRecitation(
+          _all,
+          text,
+          start: at,
+          allowBasmala: _points.contains(at),
+          basmalaPoints: _points,
+        );
+      }
+    }
+    _apply(step, isFinal, changed, text);
+  }
+
+  void _apply(ReciteStep step, bool isFinal, bool changedBefore, String text) {
+    var changed = changedBefore;
     if (step.basmala > 0 && _points.contains(step.matched)) {
       final ci = _chunkAt(step.matched).$1;
       if (step.basmala > (basmala[ci] ?? 0)) {
@@ -225,6 +305,7 @@ class ReciteSession extends ChangeNotifier {
     }
     if (step.matched > pos) {
       final before = ayahAt(pos);
+      startedAt ??= pos;
       pos = step.matched;
       wrongAt = null;
       heardWrong = null;
@@ -235,7 +316,9 @@ class ReciteSession extends ChangeNotifier {
     }
     // الكلمة الغلط ما تطلع. نطلب الإعادة بس لما الجملة تخلص، لأن
     // الموبايل يصحح الكلام وهو بعده يسمع.
-    if (isFinal && step.wrong > 0 && !done) {
+    // قبل ما يبدي: الغلط ينحسب بس إذا قرا ٣ كلمات وما لگيناها بالصفحة
+    final counts = startedAt != null || reciteTokens(text).length >= 3;
+    if (isFinal && step.wrong > 0 && !done && counts) {
       mistakes++;
       wrongAt = pos;
       heardWrong = step.wrongWord;
@@ -275,6 +358,7 @@ class ReciteSession extends ChangeNotifier {
   /// بدون صوت: تكشف [n] كلمات (أو لآخر الآية إذا [toAyahEnd])
   void reveal({bool toAyahEnd = false}) {
     if (done) return;
+    startedAt ??= pos;
     if (toAyahEnd) {
       final a = ayahAt(pos);
       while (!done && ayahAt(pos) == a) {
@@ -296,6 +380,7 @@ class ReciteSession extends ChangeNotifier {
   /// مساعدة: تطلع الكلمة الجاية (وتنحسب)
   void help() {
     if (done) return;
+    startedAt ??= pos;
     helped.add(pos);
     mistakes++;
     _logMistake(pos);
@@ -321,6 +406,7 @@ class ReciteSession extends ChangeNotifier {
   /// مساعدة: تكشف باقي الآية مرة وحدة (تنحسب غلطة وحدة)
   void helpAyah() {
     if (done) return;
+    startedAt ??= pos;
     final a = ayahAt(pos);
     mistakes++;
     while (!done && ayahAt(pos) == a) {

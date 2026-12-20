@@ -116,6 +116,7 @@ class PlayerService {
     }
     _onIndex(start);
     await player.setLoopMode(LoopMode.off);
+    await player.setSpeed(1);
     await player.setAudioSources(sources, initialIndex: start);
     unawaited(player.play());
   }
@@ -200,9 +201,103 @@ class PlayerService {
       surah: surah,
     );
     await player.setLoopMode(rangeRepeat <= 0 ? LoopMode.all : LoopMode.off);
+    await player.setSpeed(1);
     await player.setAudioSources(sources, initialIndex: 0);
     _onIndex(0);
     unawaited(player.play());
+  }
+
+  /// يشغّل آيات من ([fromS]:[fromA]) إلى ([toS]:[toA]) حتى لو بأكثر من سورة
+  /// (صفحة، جزء، أو المصحف كله). [ayahRepeat] كم مرة تتكرر كل آية
+  /// (0 = الآية تتكرر بلا توقف لحد ما ينتقل بنفسه)، و[rangeRepeat] كم مرة
+  /// يتكرر المقطع كله (0 = بلا توقف). [speed] سرعة التلاوة.
+  static Future<void> playRange(
+    AyahReciter reciter,
+    int fromS,
+    int fromA,
+    int toS,
+    int toA, {
+    int ayahRepeat = 1,
+    int rangeRepeat = 1,
+    double speed = 1,
+    bool saveData = false,
+  }) async {
+    await init();
+    final list = rangeAyahs(fromS, fromA, toS, toA);
+    if (list.isEmpty) return;
+    final sources = <AudioSource>[];
+    final ayahs = <(int, int)?>[];
+    AudioSource src(int global, String id, String t, String album) =>
+        AudioSource.uri(
+          Uri.parse(reciter.url(global, saveData: saveData)),
+          tag: MediaItem(
+            id: id,
+            title: t,
+            artist: reciter.nameAr,
+            album: album,
+          ),
+        );
+    final reps = ayahRepeat <= 0 ? 1 : ayahRepeat.clamp(1, 20);
+    final loops = rangeRepeat <= 0 ? 1 : rangeRepeat.clamp(1, 20);
+    for (var l = 0; l < loops; l++) {
+      for (final (su, a) in list) {
+        final name = QuranService.surah(su).name;
+        // البسملة قبل أول آية بالسورة (عدا الفاتحة لأنها آية منها، والتوبة)
+        if (a == 1 && su != 1 && su != 9) {
+          sources.add(src(1, 'b_${su}_$l', 'بسم الله الرحمن الرحيم', name));
+          ayahs.add(null);
+        }
+        for (var r = 0; r < reps; r++) {
+          sources.add(
+            src(
+              globalAyah(su, a),
+              '${su}_${a}_${l}_$r',
+              'سورة $name • $a',
+              name,
+            ),
+          );
+          ayahs.add((su, a));
+        }
+      }
+    }
+    _reciter = null;
+    _queueSurahs = const [];
+    _queueAyahs = ayahs;
+    final first = QuranService.surah(fromS).name;
+    now.value = NowPlaying(
+      fromS == toS
+          ? 'سورة $first • $fromA${toA > fromA ? '-$toA' : ''}'
+          : 'سورة $first $fromA - سورة ${QuranService.surah(toS).name} $toA',
+      reciter.nameAr,
+      surah: fromS,
+    );
+    await player.setLoopMode(
+      ayahRepeat <= 0
+          ? LoopMode.one
+          : rangeRepeat <= 0
+          ? LoopMode.all
+          : LoopMode.off,
+    );
+    await player.setSpeed(speed.clamp(0.5, 2.0));
+    await player.setAudioSources(sources, initialIndex: 0);
+    _onIndex(0);
+    unawaited(player.play());
+  }
+
+  /// كل الآيات من ([fromS]:[fromA]) إلى ([toS]:[toA]) بالترتيب
+  static List<(int, int)> rangeAyahs(int fromS, int fromA, int toS, int toA) {
+    fromS = fromS.clamp(1, 114);
+    toS = toS.clamp(fromS, 114);
+    final out = <(int, int)>[];
+    for (var su = fromS; su <= toS; su++) {
+      final n = QuranService.surah(su).verses.length;
+      final a0 = su == fromS ? fromA.clamp(1, n) : 1;
+      final a1 = su == toS ? toA.clamp(1, n) : n;
+      for (var a = a0; a <= a1; a++) {
+        out.add((su, a));
+      }
+    }
+    return out;
   }
 
   /// يشغّل مقطع قصير مرة وحدة من ملفات التطبيق (مثل تسجيل دعاء)
@@ -214,6 +309,7 @@ class PlayerService {
     playingAyah.value = null;
     now.value = null;
     await player.setLoopMode(LoopMode.off);
+    await player.setSpeed(1);
     await player.setAudioSource(
       AudioSource.asset(
         asset,
@@ -232,6 +328,7 @@ class PlayerService {
     playingAyah.value = null;
     now.value = null;
     await player.setLoopMode(LoopMode.off);
+    await player.setSpeed(1);
     await player.setAudioSource(
       AudioSource.uri(
         Uri.parse(url),
@@ -252,6 +349,7 @@ class PlayerService {
   static Future<void> stop() async {
     await player.stop();
     await player.setLoopMode(LoopMode.off);
+    await player.setSpeed(1);
     now.value = null;
     playingAyah.value = null;
     _queueAyahs = const [];

@@ -1262,6 +1262,39 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// الترتيل: الصفحة تختفي وقت التسميع (امتحان)، أو تبقى ظاهرة وتخضرّ
+  /// الكلمة وهو يقرا (متابعة)
+  bool get tarteelHide => _prefs.getBool('tarteelHide') ?? true;
+
+  /// الأوسمة تبين بالترتيل (اختياري)
+  bool get tarteelBadges => _prefs.getBool('tarteelBadges') ?? true;
+
+  /// إعدادات الاستماع: السرعة، تكرار كل آية، تكرار المقطع (0 = بلا نهاية)
+  double get tarteelSpeed => _prefs.getDouble('tarteelSpeed') ?? 1;
+  int get tarteelAyahRep => _prefs.getInt('tarteelAyahRep') ?? 1;
+  int get tarteelRangeRep => _prefs.getInt('tarteelRangeRep') ?? 1;
+
+  Future<void> setTarteelView({
+    bool? hide,
+    bool? badges,
+    double? speed,
+    int? ayahRep,
+    int? rangeRep,
+  }) async {
+    if (hide != null) await _prefs.setBool('tarteelHide', hide);
+    if (badges != null) await _prefs.setBool('tarteelBadges', badges);
+    if (speed != null) {
+      await _prefs.setDouble('tarteelSpeed', speed.clamp(0.5, 1.75));
+    }
+    if (ayahRep != null) {
+      await _prefs.setInt('tarteelAyahRep', ayahRep.clamp(0, 3));
+    }
+    if (rangeRep != null) {
+      await _prefs.setInt('tarteelRangeRep', rangeRep.clamp(0, 3));
+    }
+    notifyListeners();
+  }
+
   // ---------- التسميع على المصحف: سجل بسيط على الجهاز ----------
   /// كل سطر "yyyy-mm-dd:عدد الصفحات" (آخر ٦٠ يوم بس)
   List<String> get _reciteLog => _prefs.getStringList('reciteLog') ?? const [];

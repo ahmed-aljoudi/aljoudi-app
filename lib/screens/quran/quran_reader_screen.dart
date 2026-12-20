@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../../data/ayah_reciters.dart';
 import '../../l10n/strings.dart';
 import '../../services/media_api.dart';
 import '../../services/player_service.dart';
@@ -26,6 +27,7 @@ import '../../widgets/common.dart';
 import '../../widgets/quran_font_picker.dart';
 import '../audio/listen_screen.dart';
 import 'hifz_screen.dart' show hifzWords;
+import '../tarteel/tarteel_play_sheet.dart';
 import '../tarteel/tarteel_widgets.dart';
 import '../tarteel/voice_search_screen.dart';
 import 'verse_sheet.dart';
@@ -108,7 +110,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
 
   /// الترتيل: أبعد كلمة وصلها بالجلسة، وهل انحفظت بالسجل
   int _maxPos = 0;
+  int _maxAyat = 0;
   bool _logged = false;
+
+  /// الترتيل بوضع «استمع»: الصفحة ظاهرة والمقرئ يقرا
+  bool _listenMode = false;
+
+  /// الترتيل: الصفحة مخفية (امتحان) أو ظاهرة (متابعة)، ويبقى اختياره
+  bool get _hidden => _settings?.tarteelHide ?? true;
   SettingsService? _settings;
 
   /// الترتيل: الشريط فوگ (معلومات الصفحة، البحث بالصوت، هدف اليوم، العلامة،
@@ -152,11 +161,15 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                   ),
                 ),
                 Text(
-                  context.tr('tarteel_where', {
-                    'p': context.num(_page),
-                    's': context.num(surahNo),
-                    'a': context.num(ayah),
-                  }),
+                  r != null && r.listening
+                      ? context.tr('tarteel_where_live', {
+                          's': context.num(surahNo),
+                          'a': context.num(ayah),
+                        })
+                      : context.tr('tarteel_where_page', {
+                          'p': context.num(_page),
+                          'j': context.num(QuranService.juzOfPage(_page)),
+                        }),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12.5, color: AppColors.textSoft),
@@ -567,14 +580,17 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   }
 
   void _onPageChanged(int index) {
+    final wasListening = _recite?.listening ?? false;
     if (_recite != null && _recitePage != index + _base) _endRecite();
     setState(() => _page = index + _base);
     final s = AppScope.read(context);
     s.setLastQuranPage(_page);
     s.recordKhatmaPage(_page);
     _syncLastAyah(s);
-    // الترتيل: كل صفحة تنفتح يبدي تسميعها لوحده
-    if (widget.tarteel && _recite == null) _startRecite();
+    // الترتيل: كل صفحة تنفتح إلها تسميعها، ويكمل يسمع إذا كان يسمع
+    if (widget.tarteel && _recite == null && !_listenMode) {
+      _startRecite(listen: wasListening);
+    }
   }
 
   /// الترتيل: يحفظ الجلسة بالسجل (الوقت، الكلمات، الأغلاط) مرة وحدة
@@ -583,6 +599,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     final settings = _settings;
     if (!widget.tarteel || r == null || _logged || settings == null) return;
     final words = _maxPos;
+    final ayat = _maxAyat;
     final secs = r.elapsed.inSeconds;
     if (words == 0 && secs < 5 && r.mistakeLog.isEmpty) return;
     _logged = true;
@@ -593,6 +610,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         page: page,
         secs: secs,
         words: words,
+        ayat: ayat,
         mistakeWords: {
           for (final e in r.mistakeLog.entries) e.key: List.of(e.value),
         },
@@ -628,7 +646,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     return _voice = (QuranReaderScreenDebug.voice ?? TarteelVoice.new)(path);
   }
 
-  Future<void> _startRecite() async {
+  Future<void> _startRecite({bool listen = true}) async {
     _auto?.cancel();
     _auto = null;
     _logTarteel();
@@ -641,8 +659,11 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     var recorded = false;
     _logged = false;
     _maxPos = 0;
+    _maxAyat = 0;
     r.addListener(() {
-      if (r.pos > _maxPos) _maxPos = r.pos;
+      if (r.recitedWords > _maxPos) _maxPos = r.recitedWords;
+      final ay = r.ayatCompleted;
+      if (ay > _maxAyat) _maxAyat = ay;
       if (r.done && !recorded) {
         recorded = true;
         s.recordRecitePage(DateTime.now());
@@ -654,6 +675,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       _recitePage = _page;
     });
     _setChrome(true);
+    if (!listen) return;
     await r.start();
     // النموذج ما اشتغل بهذا الموبايل: نرجع لخدمة الموبايل بالصفحات الجاية
     if (voice != null && r.voice == null) {
@@ -781,13 +803,70 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         : s.quranFontSize,
     palette: pal,
     tajweed: s.tajweedColors,
-    recite: _recitePage == index + _base ? _recite : null,
+    recite: _recitePage == index + _base && !(widget.tarteel && _listenMode)
+        ? _recite
+        : null,
     reciteFaint: _reciteFaint,
+    reciteShown: widget.tarteel && !_hidden,
     tarteel: widget.tarteel,
     peek: _peek,
     hintLetter: _hintLetter,
     onWordTap: widget.tarteel ? _wordSheet : null,
   );
+
+  /// الترتيل: يبدّل بين «تلاوة» (هو يقرا) و«استمع» (المقرئ يقرا)
+  Future<void> _toggleMode() async {
+    HapticFeedback.mediumImpact().catchError((_) {});
+    if (!_listenMode) {
+      await _recite?.pause();
+      if (!mounted) return;
+      setState(() => _listenMode = true);
+      showSnack(context, context.tr('tarteel_mode_listen'));
+    } else {
+      await PlayerService.stop().catchError((_) {});
+      if (!mounted) return;
+      setState(() => _listenMode = false);
+      if (_recite == null) unawaited(_startRecite(listen: false));
+      showSnack(context, context.tr('tarteel_mode_recite'));
+    }
+  }
+
+  /// الترتيل: يخفي الصفحة أو يظهرها، ويبقى اختياره للمرة الجاية
+  void _toggleHidden() {
+    final s = AppScope.read(context);
+    unawaited(s.setTarteelView(hide: !_hidden));
+  }
+
+  /// وضع «استمع»: يشغّل الصفحة من أول آية بيها بإعدادات الاستماع
+  Future<void> _playPage() async {
+    final s = AppScope.read(context);
+    final segs = _segmentsOf(_page);
+    try {
+      await PlayerService.playRange(
+        ayahReciterById(s.ayahReciter),
+        segs.first.surah,
+        segs.first.start,
+        segs.last.surah,
+        segs.last.end,
+        ayahRepeat: s.tarteelAyahRep,
+        rangeRepeat: s.tarteelRangeRep,
+        speed: s.tarteelSpeed,
+        saveData: s.ayahSaveData,
+      );
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
+  Future<void> _openPlaySheet() {
+    final seg = _segmentsOf(_page).first;
+    return showTarteelPlaySheet(
+      context,
+      page: _page,
+      surah: seg.surah,
+      ayah: seg.start,
+    );
+  }
 
   /// الترتيل: دكّة على كلمة حمرة تطلّع الكلمة الصحيحة وتسمّعها من القارئ
   Future<void> _wordSheet(int k) async {
@@ -897,15 +976,24 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         ),
       ),
       bottomNavigationBar: widget.tarteel
-          ? (_recite == null
+          ? (_listenMode
+                ? TarteelListenBar(
+                    pageColor: pal.page,
+                    textColor: pal.text,
+                    onPlay: _playPage,
+                    onSettings: _openPlaySheet,
+                    onMode: _toggleMode,
+                  )
+                : _recite == null
                 ? null
                 : TarteelBar(
                     session: _recite!,
                     pageColor: pal.page,
                     textColor: pal.text,
-                    faint: _reciteFaint,
+                    hidden: _hidden,
                     hintLetter: _hintLetter,
-                    onFaint: () => setState(() => _reciteFaint = !_reciteFaint),
+                    onHide: _toggleHidden,
+                    onMode: _toggleMode,
                     onHintLetter: () =>
                         setState(() => _hintLetter = !_hintLetter),
                     onPeek: (v) => setState(() => _peek = v),
@@ -1375,6 +1463,7 @@ class _MushafPage extends StatefulWidget {
     this.scroll = false,
     this.recite,
     this.reciteFaint = false,
+    this.reciteShown = false,
     this.tarteel = false,
     this.peek = false,
     this.hintLetter = false,
@@ -1395,6 +1484,9 @@ class _MushafPage extends StatefulWidget {
   /// التسميع شغال على هاي الصفحة: الكلمات مخفية وتطلع وهو يقرأ
   final ReciteSession? recite;
   final bool reciteFaint;
+
+  /// الترتيل بوضع المتابعة: الصفحة كلها ظاهرة، واللي يقراه يخضرّ
+  final bool reciteShown;
 
   /// بوضع التمرير: الصفحة بطولها الكامل وبلا تمرير داخلي
   final bool scroll;
@@ -1541,16 +1633,28 @@ class _MushafPageState extends State<_MushafPage> {
         color: r.helped.contains(k) ? AppColors.accent : pal.text,
       );
     }
-    final hidden = widget.peek
+    final hidden = widget.reciteShown
+        ? pal.text
+        : widget.peek
         ? pal.text.withValues(alpha: 0.45)
         : widget.reciteFaint
         ? pal.text.withValues(alpha: 0.13)
         : Colors.transparent;
+    // الترتيل والصفحة مخفية: خط خفيف تحت مكان الكلام مثل ورقة مسطّرة
+    final lined = widget.tarteel && !widget.reciteShown;
     if (r.wrongAt == k) {
       // مكان الكلمة اللي لازم تنعاد: ينعلّم بلون بدون ما تنكشف
       return TextStyle(
         color: hidden,
         backgroundColor: const Color(0xFFE53935).withValues(alpha: 0.28),
+      );
+    }
+    if (lined) {
+      return TextStyle(
+        color: hidden,
+        decoration: TextDecoration.underline,
+        decorationColor: pal.text.withValues(alpha: 0.10),
+        decorationThickness: 1.2,
       );
     }
     return TextStyle(color: hidden);
@@ -1637,7 +1741,11 @@ class _MushafPageState extends State<_MushafPage> {
                 ..onTap = () => widget.onWordTap!(wordNo);
               _recognizers.add(tapWord);
             }
-            final hint = widget.hintLetter && k >= r.pos && !widget.peek
+            final hint =
+                widget.hintLetter &&
+                    k >= r.pos &&
+                    !widget.peek &&
+                    !widget.reciteShown
                 ? firstLetterSplit(text)
                 : null;
             if (hint != null) {

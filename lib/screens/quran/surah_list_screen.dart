@@ -287,7 +287,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                context.tr('tarteel_title'),
+                                context.tr('tarteel_section'),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 20,

@@ -76,7 +76,7 @@ class TarteelHomeScreen extends StatelessWidget {
         : (s.lastQuranPage > 0 ? s.lastQuranPage : 1);
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('tarteel_title')),
+        title: Text(context.tr('tarteel_section')),
         actions: [
           IconButton(
             key: const Key('tarteel_plan'),
@@ -187,6 +187,39 @@ class TarteelHomeScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 8),
+          _ProgressCard(s: s),
+          if (s.tarteelBadges && log.badges.any((b) => b.$2)) ...[
+            const SizedBox(height: 8),
+            Card(
+              child: InkWell(
+                key: const Key('tarteel_home_badges'),
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const TarteelStatsScreen()),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        context.tr('tarteel_badges_n', {
+                          'n': context.num(
+                            log.badges.where((b) => b.$2).length,
+                          ),
+                          't': context.num(log.badges.length),
+                        }),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 8),
+                      TarteelBadges(log: log, onlyEarned: true),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 8),
           GridView.count(
             crossAxisCount: 2,
@@ -353,6 +386,7 @@ class _Tile extends StatelessWidget {
 Future<void> showTarteelPlanSheet(BuildContext context) => showModalBottomSheet(
   context: context,
   showDragHandle: true,
+  isScrollControlled: true,
   backgroundColor: AppColors.surface,
   builder: (ctx) {
     final s = AppScope.of(ctx);
@@ -360,7 +394,7 @@ Future<void> showTarteelPlanSheet(BuildContext context) => showModalBottomSheet(
     final m = s.tarteelRemindMinute;
     final time = TimeOfDay(hour: m ~/ 60, minute: m % 60);
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -409,6 +443,21 @@ Future<void> showTarteelPlanSheet(BuildContext context) => showModalBottomSheet(
             ),
             const Divider(height: 24),
             SwitchListTile(
+              key: const Key('tarteel_hide_default'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(ctx.tr('tarteel_hide_default')),
+              subtitle: Text(ctx.tr('tarteel_hide_default_tip')),
+              value: s.tarteelHide,
+              onChanged: (v) => s.setTarteelView(hide: v),
+            ),
+            SwitchListTile(
+              key: const Key('tarteel_badges_on'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(ctx.tr('tarteel_badges_show')),
+              value: s.tarteelBadges,
+              onChanged: (v) => s.setTarteelView(badges: v),
+            ),
+            SwitchListTile(
               key: const Key('tarteel_remind'),
               contentPadding: EdgeInsets.zero,
               title: Text(ctx.tr('tarteel_remind')),
@@ -447,3 +496,72 @@ String tarteelStageName(BuildContext context, TarteelPage p) => context.tr(
       ? 'tarteel_stage_kept'
       : 'tarteel_stage_new',
 );
+
+/// تقدّمي: أطول مداومة، نسبة الحفظ، نسبة الختمة، الآيات، والوقت
+class _ProgressCard extends StatelessWidget {
+  const _ProgressCard({required this.s});
+  final SettingsService s;
+
+  @override
+  Widget build(BuildContext context) {
+    final log = s.tarteel;
+    String pct(double v) =>
+        '${context.num(v.toStringAsFixed(v < 10 ? 1 : 0))}%';
+    final mins = (log.totalSecs / 60).round();
+    Widget item(String value, String key, Key k) => Expanded(
+      child: Column(
+        key: k,
+        children: [
+          Text(
+            value,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          ),
+          Text(
+            context.tr(key),
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: TextStyle(fontSize: 12, color: AppColors.textSoft),
+          ),
+        ],
+      ),
+    );
+    return Card(
+      key: const Key('tarteel_progress_card'),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            item(
+              context.num(log.bestStreak),
+              'tarteel_stat_best',
+              const Key('progress_best'),
+            ),
+            item(
+              pct(log.memorizedPercent),
+              'tarteel_stat_kept_pct',
+              const Key('progress_kept'),
+            ),
+            item(
+              s.hasKhatma
+                  ? pct(s.khatmaPage * 100 / QuranService.totalPages)
+                  : '—',
+              'tarteel_stat_khatma',
+              const Key('progress_khatma'),
+            ),
+            item(
+              context.num(log.totalAyat),
+              'tarteel_stat_ayat',
+              const Key('progress_ayat'),
+            ),
+            item(
+              context.num(mins),
+              'tarteel_stat_minutes',
+              const Key('progress_time'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -8,8 +8,8 @@ import '../../services/settings_service.dart';
 import '../../services/tarteel_log.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
-import '../quran/hifz_screen.dart';
 import 'tarteel_home_screen.dart';
+import 'tarteel_play_sheet.dart';
 import 'tarteel_widgets.dart';
 
 String _surahOfPage(BuildContext context, int page) {
@@ -142,18 +142,45 @@ class _PageRow extends StatelessWidget {
 }
 
 /// أغلاطي: الآيات اللي غلط بيها، الأكثر أول، وكل وحدة تنفتح تسميعها
-class TarteelMistakesScreen extends StatelessWidget {
+class TarteelMistakesScreen extends StatefulWidget {
   const TarteelMistakesScreen({super.key});
+
+  @override
+  State<TarteelMistakesScreen> createState() => _TarteelMistakesScreenState();
+}
+
+class _TarteelMistakesScreenState extends State<TarteelMistakesScreen> {
+  /// بس الأغلاط اللي تكررت بأكثر من جلسة
+  bool _repeatedOnly = false;
+
+  Future<void> _listen(TarteelMistake m) async {
+    final s = AppScope.read(context);
+    try {
+      await PlayerService.playRange(
+        ayahReciterById(s.ayahReciter),
+        m.surah,
+        m.ayah,
+        m.surah,
+        m.ayah,
+        speed: s.tarteelSpeed,
+        saveData: s.ayahSaveData,
+      );
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final log = AppScope.of(context).tarteel;
-    final list = log.mistakeList;
+    final all = log.mistakeList;
+    final repeated = log.repeatedMistakes;
+    final list = _repeatedOnly ? repeated : all;
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr('tarteel_my_mistakes')),
         actions: [
-          if (list.isNotEmpty)
+          if (all.isNotEmpty)
             IconButton(
               key: const Key('tarteel_mistakes_clear'),
               tooltip: context.tr('tarteel_mistakes_clear'),
@@ -169,13 +196,45 @@ class TarteelMistakesScreen extends StatelessWidget {
             ),
         ],
       ),
-      body: list.isEmpty
+      body: all.isEmpty
           ? const _Empty(Icons.verified_rounded, 'tarteel_mistakes_empty')
           : ListView.builder(
               padding: const EdgeInsets.all(12),
-              itemCount: list.length,
-              itemBuilder: (context, i) {
-                final m = list[i];
+              itemCount: list.length + 1,
+              itemBuilder: (context, j) {
+                if (j == 0) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        ChoiceChip(
+                          key: const Key('mistakes_all'),
+                          label: Text(
+                            context.tr('tarteel_mistakes_all', {
+                              'n': context.num(all.length),
+                            }),
+                          ),
+                          selected: !_repeatedOnly,
+                          onSelected: (_) =>
+                              setState(() => _repeatedOnly = false),
+                        ),
+                        ChoiceChip(
+                          key: const Key('mistakes_repeated'),
+                          label: Text(
+                            context.tr('tarteel_mistakes_repeated', {
+                              'n': context.num(repeated.length),
+                            }),
+                          ),
+                          selected: _repeatedOnly,
+                          onSelected: (_) =>
+                              setState(() => _repeatedOnly = true),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                final m = list[j - 1];
                 final page = QuranService.pageOf(m.surah, m.ayah);
                 return Card(
                   key: Key('tarteel_mistake_${m.key}'),
@@ -246,18 +305,39 @@ class TarteelMistakesScreen extends StatelessWidget {
                               ],
                             ),
                           ),
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: TextButton.icon(
-                            icon: const Icon(Icons.mic_rounded),
-                            label: Text(
-                              context.tr('tarteel_recite_page', {
-                                'p': context.num(page),
+                        if (m.repeated)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Text(
+                              context.tr('tarteel_repeated_n', {
+                                'n': context.num(m.times),
                               }),
+                              style: const TextStyle(
+                                color: TarteelColors.red,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                            onPressed: () =>
-                                TarteelHomeScreen.openReader(context, page),
                           ),
+                        Wrap(
+                          spacing: 4,
+                          children: [
+                            TextButton.icon(
+                              key: Key('mistake_listen_${m.key}'),
+                              icon: const Icon(Icons.volume_up_rounded),
+                              label: Text(context.tr('tarteel_listen_ayah')),
+                              onPressed: () => _listen(m),
+                            ),
+                            TextButton.icon(
+                              icon: const Icon(Icons.mic_rounded),
+                              label: Text(
+                                context.tr('tarteel_recite_page', {
+                                  'p': context.num(page),
+                                }),
+                              ),
+                              onPressed: () =>
+                                  TarteelHomeScreen.openReader(context, page),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -280,9 +360,12 @@ class TarteelStatsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final log = AppScope.of(context).tarteel;
+    final settings = AppScope.of(context);
+    final log = settings.tarteel;
     final now = DateTime.now();
     final hours = log.totalSecs / 3600;
+    String pct(double v) =>
+        '${context.num(v.toStringAsFixed(v < 10 ? 1 : 0))}%';
     final weak = log.mistakesBySurah.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
     final last14 = [
@@ -356,6 +439,12 @@ class TarteelStatsScreen extends StatelessWidget {
                 hours >= 1 ? 'tarteel_stat_hours' : 'tarteel_stat_minutes',
               ),
               stat(
+                Icons.format_list_numbered_rounded,
+                context.num(log.totalAyat),
+                'tarteel_stat_ayat',
+                key: const Key('tarteel_stat_ayat'),
+              ),
+              stat(
                 Icons.short_text_rounded,
                 context.num(log.totalWords),
                 'tarteel_stat_words',
@@ -366,8 +455,26 @@ class TarteelStatsScreen extends StatelessWidget {
                 'tarteel_stat_kept',
                 key: const Key('tarteel_stat_kept'),
               ),
+              stat(
+                Icons.pie_chart_rounded,
+                pct(log.memorizedPercent),
+                'tarteel_stat_kept_pct',
+                key: const Key('tarteel_stat_kept_pct'),
+              ),
+              stat(
+                Icons.menu_book_rounded,
+                settings.hasKhatma
+                    ? pct(settings.khatmaPage * 100 / QuranService.totalPages)
+                    : '—',
+                'tarteel_stat_khatma',
+                key: const Key('tarteel_stat_khatma'),
+              ),
             ],
           ),
+          if (settings.tarteelBadges) ...[
+            SectionTitle(context.tr('tarteel_badges')),
+            TarteelBadges(log: log),
+          ],
           SectionTitle(context.tr('tarteel_stat_last14')),
           SizedBox(
             height: 90,
@@ -463,185 +570,23 @@ class TarteelStatsScreen extends StatelessWidget {
   }
 }
 
-/// اسمع وكرر: تختار آيات وقارئ، ويكررها بعدد المرات اللي تريده،
-/// وبعدها تسمّعها
-class TarteelRepeatScreen extends StatefulWidget {
+/// اسمع وكرر: تختار آيات وقارئ وسرعة، ويكررها بعدد المرات اللي تريده
+/// (نفس «حدد الآيات» بوضع الاستماع)
+class TarteelRepeatScreen extends StatelessWidget {
   const TarteelRepeatScreen({super.key});
-  @override
-  State<TarteelRepeatScreen> createState() => _TarteelRepeatScreenState();
-}
-
-class _TarteelRepeatScreenState extends State<TarteelRepeatScreen> {
-  int _surah = 1;
-  int _from = 1;
-  int _to = 7;
-  int _ayahRepeat = 3;
-  int _rangeRepeat = 1;
-
-  int get _count => QuranService.surah(_surah).ayahCount;
-
-  Future<void> _pickSurah() async {
-    final n = await showModalBottomSheet<int>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      builder: (ctx) => SizedBox(
-        height: MediaQuery.of(ctx).size.height * 0.75,
-        child: ListView.builder(
-          itemCount: 114,
-          itemBuilder: (ctx, i) => ListTile(
-            title: Text(
-              '${ctx.num(i + 1)}. ${ctx.surahName(i + 1, QuranService.surah(i + 1).name)}',
-            ),
-            onTap: () => Navigator.of(ctx).pop(i + 1),
-          ),
-        ),
-      ),
-    );
-    if (n == null) return;
-    setState(() {
-      _surah = n;
-      _from = 1;
-      _to = _count.clamp(1, 10);
-    });
-  }
-
-  Widget _stepper(
-    String labelKey,
-    int value,
-    ValueChanged<int> onChanged, {
-    required int min,
-    required int max,
-    String? valueText,
-    Key? key,
-  }) => Row(
-    key: key,
-    children: [
-      Expanded(
-        child: Text(context.tr(labelKey), style: const TextStyle(fontSize: 16)),
-      ),
-      IconButton(
-        icon: const Icon(Icons.remove_circle_outline),
-        onPressed: value > min ? () => onChanged(value - 1) : null,
-      ),
-      SizedBox(
-        width: 48,
-        child: Text(
-          valueText ?? context.num(value),
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-        ),
-      ),
-      IconButton(
-        icon: const Icon(Icons.add_circle_outline),
-        onPressed: value < max ? () => onChanged(value + 1) : null,
-      ),
-    ],
-  );
 
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final reciter = ayahReciterById(s.ayahReciter);
+    final last = s.tarteel.lastPage > 0 ? s.tarteel.lastPage : 1;
+    final seg = QuranService.page(last).first;
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('tarteel_listen_repeat'))),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Card(
-            child: ListTile(
-              key: const Key('repeat_surah'),
-              leading: const Icon(Icons.menu_book_rounded),
-              title: Text(
-                context.surahName(_surah, QuranService.surah(_surah).name),
-              ),
-              subtitle: Text(context.tr('tarteel_change_surah')),
-              trailing: const GoChevron(),
-              onTap: _pickSurah,
-            ),
-          ),
-          _stepper(
-            'tarteel_from',
-            _from,
-            (v) => setState(() {
-              _from = v;
-              if (_to < v) _to = v;
-            }),
-            min: 1,
-            max: _count,
-            key: const Key('repeat_from'),
-          ),
-          _stepper(
-            'tarteel_to',
-            _to,
-            (v) => setState(() => _to = v),
-            min: _from,
-            max: _count,
-            key: const Key('repeat_to'),
-          ),
-          _stepper(
-            'tarteel_ayah_times',
-            _ayahRepeat,
-            (v) => setState(() => _ayahRepeat = v),
-            min: 1,
-            max: 20,
-          ),
-          _stepper(
-            'tarteel_range_times',
-            _rangeRepeat,
-            (v) => setState(() => _rangeRepeat = v),
-            min: 0,
-            max: 10,
-            valueText: _rangeRepeat == 0 ? '∞' : null,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            context.tr('tarteel_reciter_is', {'n': reciter.name(s.language)}),
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.textSoft),
-          ),
-          const SizedBox(height: 14),
-          FilledButton.icon(
-            key: const Key('repeat_play'),
-            style: FilledButton.styleFrom(
-              backgroundColor: TarteelColors.green,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-            ),
-            icon: const Icon(Icons.play_arrow_rounded),
-            label: Text(context.tr('tarteel_play')),
-            onPressed: () async {
-              try {
-                await PlayerService.playAyahs(
-                  reciter,
-                  _surah,
-                  _from,
-                  _to,
-                  ayahRepeat: _ayahRepeat,
-                  rangeRepeat: _rangeRepeat,
-                  saveData: s.ayahSaveData,
-                );
-              } catch (_) {
-                if (context.mounted) {
-                  showSnack(context, context.tr('net_error'));
-                }
-              }
-            },
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            key: const Key('repeat_recite'),
-            icon: const Icon(Icons.mic_rounded),
-            label: Text(context.tr('tarteel_recite_now')),
-            onPressed: () async {
-              await PlayerService.stop().catchError((_) {});
-              if (!context.mounted) return;
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => HifzScreen(surah: _surah)),
-              );
-            },
-          ),
-        ],
+      body: TarteelPlayPanel(
+        page: last,
+        surah: seg.surah,
+        ayah: seg.start,
+        asSheet: false,
       ),
     );
   }

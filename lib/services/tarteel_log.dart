@@ -9,23 +9,35 @@ class TarteelDay {
     this.words = 0,
     this.mistakes = 0,
     this.pages = 0,
+    this.ayat = 0,
+    this.perfect = 0,
   });
   int secs;
   int words;
   int mistakes;
   int pages;
 
+  /// كم آية كمّلها
+  int ayat;
+
+  /// كم صفحة خلّصها بلا ولا غلطة
+  int perfect;
+
   Map<String, int> toJson() => {
     's': secs,
     'w': words,
     'm': mistakes,
     'p': pages,
+    'a': ayat,
+    'f': perfect,
   };
   factory TarteelDay.fromJson(Map<String, dynamic> j) => TarteelDay(
     secs: (j['s'] as num?)?.toInt() ?? 0,
     words: (j['w'] as num?)?.toInt() ?? 0,
     mistakes: (j['m'] as num?)?.toInt() ?? 0,
     pages: (j['p'] as num?)?.toInt() ?? 0,
+    ayat: (j['a'] as num?)?.toInt() ?? 0,
+    perfect: (j['f'] as num?)?.toInt() ?? 0,
   );
 }
 
@@ -36,17 +48,29 @@ class TarteelMistake {
     this.ayah, {
     this.count = 0,
     this.last = '',
+    this.times = 0,
     List<String>? words,
   }) : words = words ?? [];
   final int surah;
   final int ayah;
   int count;
   String last;
+
+  /// بكم جلسة غلط بيها (٢ وفوگ = غلط متكرر)
+  int times;
   final List<String> words;
 
   String get key => '$surah:$ayah';
 
-  Map<String, dynamic> toJson() => {'n': count, 'l': last, 'w': words};
+  /// غلط بيها بأكثر من جلسة
+  bool get repeated => times >= 2;
+
+  Map<String, dynamic> toJson() => {
+    'n': count,
+    'l': last,
+    't': times,
+    'w': words,
+  };
   factory TarteelMistake.fromJson(String key, Map<String, dynamic> j) {
     final p = key.split(':');
     return TarteelMistake(
@@ -54,6 +78,8 @@ class TarteelMistake {
       int.tryParse(p.last) ?? 1,
       count: (j['n'] as num?)?.toInt() ?? 0,
       last: j['l'] as String? ?? '',
+      // السجلات القديمة ما بيها عدد الجلسات: نحسبها جلسة وحدة
+      times: (j['t'] as num?)?.toInt() ?? 1,
       words: List<String>.from(j['w'] as List? ?? const []),
     );
   }
@@ -189,12 +215,14 @@ class TarteelLog {
     required int words,
     required Map<(int, int), List<String>> mistakeWords,
     int extraMistakes = 0,
+    int ayat = 0,
     bool pageDone = false,
   }) async {
     final k = dayKey(now);
     final d = days.putIfAbsent(k, TarteelDay.new);
     d.secs += secs.clamp(0, 6 * 3600);
     d.words += words.clamp(0, 100000);
+    d.ayat += ayat.clamp(0, 1000);
     final count =
         mistakeWords.values.fold<int>(0, (n, w) => n + w.length) +
         extraMistakes;
@@ -205,6 +233,7 @@ class TarteelLog {
         () => TarteelMistake(e.key.$1, e.key.$2),
       );
       m.count += e.value.isEmpty ? 1 : e.value.length;
+      m.times++;
       m.last = k;
       for (final w in e.value) {
         if (!m.words.contains(w)) m.words.add(w);
@@ -213,6 +242,7 @@ class TarteelLog {
     }
     if (pageDone) {
       d.pages++;
+      if (count == 0) d.perfect++;
       _review(page, now, count);
     }
     if (page > 0) {
@@ -295,6 +325,34 @@ class TarteelLog {
   int get totalSecs => days.values.fold(0, (n, d) => n + d.secs);
   int get totalWords => days.values.fold(0, (n, d) => n + d.words);
   int get totalPagesDone => days.values.fold(0, (n, d) => n + d.pages);
+  int get totalAyat => days.values.fold(0, (n, d) => n + d.ayat);
+  int get perfectPages => days.values.fold(0, (n, d) => n + d.perfect);
+
+  /// نسبة الحفظ من المصحف كله (٦٠٤ صفحة)، من ٠ إلى ١٠٠
+  double get memorizedPercent => memorizedPages * 100 / 604;
+
+  /// الأغلاط اللي تكررت بأكثر من جلسة، الأكثر أول
+  List<TarteelMistake> get repeatedMistakes =>
+      mistakeList.where((m) => m.repeated).toList();
+
+  /// الأوسمة: كل وسام (مفتاحه، وصار لو بعد). تنحسب من السجل نفسه،
+  /// فما ينحفظ شي زايد.
+  List<(String, bool)> get badges {
+    final best = bestStreak;
+    final mem = memorizedPages;
+    return [
+      ('first', activeDays >= 1),
+      ('perfect', perfectPages >= 1),
+      ('streak3', best >= 3),
+      ('streak7', best >= 7),
+      ('streak30', best >= 30),
+      ('pages10', totalPagesDone >= 10),
+      ('pages100', totalPagesDone >= 100),
+      ('juz', mem >= 20),
+      ('hours10', totalSecs >= 10 * 3600),
+    ];
+  }
+
   int get activeDays =>
       days.values.where((d) => d.words > 0 || d.pages > 0).length;
 

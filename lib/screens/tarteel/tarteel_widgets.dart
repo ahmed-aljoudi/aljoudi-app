@@ -8,6 +8,7 @@ import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
 import '../../services/recite_session.dart';
 import '../../services/settings_service.dart';
+import '../../services/tarteel_log.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 
@@ -190,10 +191,11 @@ class TarteelBar extends StatefulWidget {
     required this.session,
     required this.pageColor,
     required this.textColor,
-    required this.faint,
+    required this.hidden,
     required this.hintLetter,
-    required this.onFaint,
+    required this.onHide,
     required this.onHintLetter,
+    required this.onMode,
     required this.onPeek,
     required this.onAgain,
     required this.onEngine,
@@ -202,10 +204,15 @@ class TarteelBar extends StatefulWidget {
   final ReciteSession session;
   final Color pageColor;
   final Color textColor;
-  final bool faint;
+
+  /// الصفحة مخفية (امتحان) أو ظاهرة (متابعة التلاوة)
+  final bool hidden;
   final bool hintLetter;
-  final VoidCallback onFaint;
+  final VoidCallback onHide;
   final VoidCallback onHintLetter;
+
+  /// كبسة مطوّلة على الزر الأخضر: يبدّل لوضع الاستماع
+  final VoidCallback onMode;
   final ValueChanged<bool> onPeek;
   final VoidCallback onAgain;
   final VoidCallback onEngine;
@@ -325,6 +332,7 @@ class _TarteelBarState extends State<TarteelBar> {
         child: InkWell(
           key: const Key('tarteel_main'),
           borderRadius: BorderRadius.circular(18),
+          onLongPress: widget.onMode,
           onTap: r.done
               ? widget.onAgain
               : r.listening
@@ -333,8 +341,10 @@ class _TarteelBarState extends State<TarteelBar> {
           child: SizedBox(
             width: 64,
             height: 64,
-            child: Tooltip(
-              message: context.tr(
+            // بدون Tooltip حتى الكبسة المطوّلة تبدّل الوضع (Tooltip ياكلها)
+            child: Semantics(
+              button: true,
+              label: context.tr(
                 r.done
                     ? 'recite_again'
                     : r.listening
@@ -438,15 +448,17 @@ class _TarteelBarState extends State<TarteelBar> {
             key: const Key('tarteel_show_ayah'),
           ),
           _round(
-            widget.faint
+            widget.hidden
                 ? Icons.visibility_rounded
                 : Icons.visibility_off_rounded,
-            context.tr('tarteel_peek_tip'),
-            widget.onFaint,
-            key: const Key('tarteel_faint'),
-            on: widget.faint,
-            onLongStart: () => widget.onPeek(true),
-            onLongEnd: () => widget.onPeek(false),
+            context.tr(
+              widget.hidden ? 'tarteel_show_page' : 'tarteel_hide_page',
+            ),
+            widget.onHide,
+            key: const Key('tarteel_eye'),
+            on: !widget.hidden,
+            onLongStart: widget.hidden ? () => widget.onPeek(true) : null,
+            onLongEnd: widget.hidden ? () => widget.onPeek(false) : null,
           ),
           _round(
             Icons.chevron_left_rounded,
@@ -502,6 +514,24 @@ class _TarteelBarState extends State<TarteelBar> {
                     style: const TextStyle(
                       color: TarteelColors.red,
                       fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              if (r.listening && r.heard.isNotEmpty && !r.done)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    r.heard.length > 60
+                        ? '…${r.heard.substring(r.heard.length - 60)}'
+                        : r.heard,
+                    key: const Key('tarteel_heard'),
+                    maxLines: 1,
+                    overflow: TextOverflow.fade,
+                    softWrap: false,
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: widget.textColor.withValues(alpha: 0.45),
                     ),
                   ),
                 ),
@@ -604,4 +634,185 @@ class _DonePanel extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// الشريط تحت صفحة الترتيل بوضع «استمع»: زر كبير يشغّل تلاوة المقرئ،
+/// وسهم يفتح «حدد الآيات». كبسة مطوّلة على الزر ترجع للتسميع.
+class TarteelListenBar extends StatelessWidget {
+  const TarteelListenBar({
+    super.key,
+    required this.pageColor,
+    required this.textColor,
+    required this.onPlay,
+    required this.onSettings,
+    required this.onMode,
+  });
+  final Color pageColor;
+  final Color textColor;
+  final VoidCallback onPlay;
+  final VoidCallback onSettings;
+  final VoidCallback onMode;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: PlayerService.now,
+    builder: (context, now, _) {
+      final playing = now != null;
+      return Material(
+        key: const Key('tarteel_listen_bar'),
+        color: pageColor,
+        elevation: 8,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            10,
+            8,
+            10,
+            8 + MediaQuery.of(context).padding.bottom,
+          ),
+          child: Row(
+            children: [
+              Material(
+                color: TarteelColors.button,
+                borderRadius: BorderRadius.circular(18),
+                elevation: playing ? 6 : 1,
+                shadowColor: TarteelColors.button,
+                child: InkWell(
+                  key: const Key('tarteel_listen_main'),
+                  borderRadius: BorderRadius.circular(18),
+                  onTap: playing
+                      ? () => PlayerService.stop().catchError((_) {})
+                      : onPlay,
+                  onLongPress: onMode,
+                  child: SizedBox(
+                    width: 64,
+                    height: 64,
+                    child: Semantics(
+                      button: true,
+                      label: context.tr(
+                        playing ? 'tarteel_listen_stop' : 'tarteel_listen_play',
+                      ),
+                      child: Icon(
+                        playing ? Icons.stop_rounded : Icons.play_arrow_rounded,
+                        color: Colors.white,
+                        size: 40,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('tarteel_reciter_recital'),
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                        color: textColor,
+                      ),
+                    ),
+                    Text(
+                      playing ? now.title : context.tr('tarteel_listen_hint'),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: textColor.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton.outlined(
+                key: const Key('tarteel_listen_settings'),
+                tooltip: context.tr('tarteel_pick_ayat'),
+                icon: Icon(Icons.keyboard_arrow_up_rounded, color: textColor),
+                onPressed: onSettings,
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// الأوسمة: اللي وصلها ملوّنة، والباقي باهتة حتى يعرف شنو جاي
+class TarteelBadges extends StatelessWidget {
+  const TarteelBadges({super.key, required this.log, this.onlyEarned = false});
+  final TarteelLog log;
+  final bool onlyEarned;
+
+  static const Map<String, IconData> icons = {
+    'first': Icons.flag_rounded,
+    'perfect': Icons.workspace_premium_rounded,
+    'streak3': Icons.local_fire_department_rounded,
+    'streak7': Icons.local_fire_department_rounded,
+    'streak30': Icons.whatshot_rounded,
+    'pages10': Icons.menu_book_rounded,
+    'pages100': Icons.auto_stories_rounded,
+    'juz': Icons.military_tech_rounded,
+    'hours10': Icons.timer_rounded,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final list = [
+      for (final b in log.badges)
+        if (!onlyEarned || b.$2) b,
+    ];
+    return Wrap(
+      key: const Key('tarteel_badges'),
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final (id, earned) in list)
+          Tooltip(
+            message: context.tr('tarteel_badge_${id}_tip'),
+            child: Container(
+              key: Key('badge_$id'),
+              width: 96,
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+              decoration: BoxDecoration(
+                color: earned
+                    ? TarteelColors.green.withValues(alpha: 0.12)
+                    : AppColors.textSoft.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: earned
+                      ? TarteelColors.green.withValues(alpha: 0.5)
+                      : AppColors.textSoft.withValues(alpha: 0.15),
+                ),
+              ),
+              child: Column(
+                children: [
+                  Icon(
+                    icons[id] ?? Icons.star_rounded,
+                    size: 28,
+                    color: earned
+                        ? const Color(0xFFE0A21B)
+                        : AppColors.textSoft.withValues(alpha: 0.35),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    context.tr('tarteel_badge_$id'),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: earned
+                          ? AppColors.text
+                          : AppColors.textSoft.withValues(alpha: 0.6),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
 }
