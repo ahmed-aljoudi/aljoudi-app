@@ -6,9 +6,9 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'bookmarks_screen.dart';
-import 'hifz_screen.dart';
 import 'khatma_screen.dart';
 import 'quran_reader_screen.dart';
+import '../tarteel/tarteel_home_screen.dart';
 
 /// فهرس السور مع البحث، وزر "أكمل القراءة"
 class SurahListScreen extends StatefulWidget {
@@ -254,18 +254,60 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 ],
               ),
             ),
+          // قسم الترتيل: عالم الحفظ والمراجعة لحاله، والقراءة تبقى بسيطة
           if (_query.isEmpty)
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 2, 14, 4),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton.tonalIcon(
-                  key: const Key('hifz_open'),
-                  onPressed: () => Navigator.of(
-                    context,
-                  ).push(MaterialPageRoute(builder: (_) => const HifzScreen())),
-                  icon: const Icon(Icons.record_voice_over_outlined),
-                  label: Text(context.tr('hifz_open')),
+              padding: const EdgeInsets.fromLTRB(14, 2, 14, 6),
+              child: Material(
+                color: const Color(0xFF34C28A),
+                borderRadius: BorderRadius.circular(16),
+                child: InkWell(
+                  key: const Key('tarteel_open'),
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const TarteelHomeScreen(),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.record_voice_over_rounded,
+                          color: Colors.white,
+                          size: 30,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.tr('tarteel_section'),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                context.tr('tarteel_entry_sub'),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const GoChevron(color: Colors.white),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

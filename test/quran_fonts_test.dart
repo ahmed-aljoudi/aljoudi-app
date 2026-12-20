@@ -38,7 +38,10 @@ void main() {
     expect(ids, contains(AppTheme.madinahFontId));
     expect(ids, contains(AppTheme.defaultQuranFontId));
     expect(AppTheme.quranFamilyFor('madinah'), 'UthmanicHafs');
-    expect(AppTheme.quranFamilyFor('مو موجود'), 'AmiriQuran');
+    expect(
+      AppTheme.quranFamilyFor('مو موجود'),
+      AppTheme.quranFamilyFor(AppTheme.defaultQuranFontId),
+    );
   });
 
   test('نص مصحف المدينة: ٦٢٣٦ آية بنفس ترتيب السور', () async {

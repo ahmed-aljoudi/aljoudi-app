@@ -73,6 +73,131 @@ class ReciteSession extends ChangeNotifier {
   /// الكلمات اللي طلعت بالمساعدة (تنعرض بلون ثاني)
   final Set<int> helped = {};
 
+  /// الكلمات اللي غلط بيها قبل ما يقراها صح (تبقى حمرة بالصفحة)،
+  /// وشنو سمع الموبايل بمكانها (إذا يعرف)
+  final Map<int, String?> erred = {};
+
+  /// كل غلطة صارت بالجلسة: (السورة، الآية) ← كلمات المصحف اللي غلط بيها.
+  /// يبقى حتى لو رجع وعاد، حتى ينحفظ بسجل الأغلاط.
+  final Map<(int, int), List<String>> mistakeLog = {};
+
+  /// آخر كلام سمعه الموبايل (يطلع بسطر صغير يمّ العداد)
+  String heard = '';
+
+  /// وين بدا يقرا بالصفحة (null = بعده ما بدا). يكدر يبدي من أول أي آية،
+  /// واللي قبلها يطلع مثل ما هو.
+  int? startedAt;
+
+  /// كم كلمة قراها هو بهاي الجلسة (من وين بدا)
+  int get recitedWords => startedAt == null ? 0 : pos - startedAt!;
+
+  /// كم آية كمّلها من وين بدا
+  int get ayatCompleted {
+    if (startedAt == null || total == 0) return 0;
+    var n = 0;
+    for (var k = startedAt!; k < pos; k++) {
+      final last = k == total - 1 || ayahAt(k + 1) != ayahAt(k);
+      if (last && ayahStart(k) >= startedAt!) n++;
+    }
+    return n;
+  }
+
+  /// أول كلمة بكل آية بالصفحة
+  late final List<int> _ayahStarts = [
+    for (var k = 0; k < total; k++)
+      if (k == 0 || ayahAt(k - 1) != ayahAt(k)) k,
+  ];
+
+  /// يدوّر وين بدا يقرا: أول آية بعد [pos] تطابق ٣ كلمات وفوگ مما سمع.
+  int? _locate(String text) {
+    if (reciteTokens(text).length < 3) return null;
+    int? best;
+    var bestGain = 2;
+    for (final st in _ayahStarts) {
+      if (st <= pos) continue;
+      final step = matchRecitation(
+        _all,
+        text,
+        start: st,
+        allowBasmala: _points.contains(st),
+        basmalaPoints: _points,
+      );
+      final gain = step.matched - st;
+      if (gain > bestGain) {
+        best = st;
+        bestGain = gain;
+      }
+    }
+    return best;
+  }
+
+  /// وقت التسميع الفعلي (بس وهو يسمع)
+  final Stopwatch _watch = Stopwatch();
+  Duration get elapsed => _watch.elapsed;
+
+  /// كلمة المصحف رقم [k] بالصفحة
+  String wordAt(int k) => _all[k.clamp(0, _all.length - 1)];
+
+  /// (السورة، الآية) للكلمة رقم [k]
+  (int, int) refAt(int k) {
+    final (ci, a) = ayahAt(k);
+    return (chunks[ci].surah, a);
+  }
+
+  void _logMistake(int k) {
+    if (total == 0) return;
+    final ref = refAt(k);
+    final list = mistakeLog.putIfAbsent(ref, () => []);
+    final w = wordAt(k);
+    if (!list.contains(w)) list.add(w);
+  }
+
+  /// الكلمة [k] من الآية اللي يقراها هسه؟ (تنعرض خضرة مثل المصحف المعلّم)
+  bool isCurrentAyah(int k) =>
+      pos > 0 && k < pos && !done && ayahAt(k) == ayahAt(pos - 1);
+
+  /// أول كلمة بالآية اللي بيها الكلمة [p]
+  int ayahStart(int p) {
+    if (total == 0) return 0;
+    var q = p.clamp(0, total - 1);
+    final a = ayahAt(q);
+    while (q > 0 && ayahAt(q - 1) == a) {
+      q--;
+    }
+    return q;
+  }
+
+  /// يرجع آية: لأول الآية اللي بيها، وإذا هو بأولها فللآية اللي قبلها.
+  /// [toStart] = يرجع لأول الصفحة. الكلمات بعد مكان الرجوع تختفي من جديد.
+  void back({bool toStart = false}) {
+    if (total == 0) return;
+    var to = 0;
+    if (!toStart) {
+      final cur = pos >= total ? total - 1 : pos;
+      to = ayahStart(cur);
+      if (to == pos && to > 0) to = ayahStart(to - 1);
+    }
+    pos = to;
+    if (toStart || (startedAt != null && to < startedAt!)) {
+      startedAt = toStart ? null : to;
+    }
+    helped.removeWhere((k) => k >= to);
+    erred.removeWhere((k, _) => k >= to);
+    wrongAt = null;
+    heardWrong = null;
+    _sessionStart = pos;
+    _sessionBasmala = _basmalaAt(pos);
+    voice?.skipHeard();
+    msg = 'tarteel_back_done';
+    msgWarn = false;
+    notifyListeners();
+    // خدمة الموبايل ترجّع كل الكلام من أول جلستها: نبدي جلسة جديدة من هنا
+    if (voice == null && _sttReady && _wantListen) {
+      _heard = true;
+      unawaited(_stt!.stop());
+    }
+  }
+
   /// رسالة للمستخدم (مفتاح نص) وهل هي تنبيه
   String? msg;
   bool msgWarn = false;
@@ -133,17 +258,44 @@ class ReciteSession extends ChangeNotifier {
   }
 
   /// كلام جديد سمعه الموبايل (من بداية الجلسة). [isFinal] = الجملة خلصت.
-  void hear(String heard, {bool isFinal = false}) {
+  void hear(String text, {bool isFinal = false}) {
     if (done) return;
     var changed = false;
-    final step = matchRecitation(
+    final t = text.trim();
+    if (t.isNotEmpty && t != heard) {
+      heard = t;
+      changed = true;
+    }
+    var step = matchRecitation(
       _all,
-      heard,
+      text,
       start: _sessionStart,
       basmalaDone: _sessionBasmala,
       allowBasmala: _points.contains(0),
       basmalaPoints: _points,
     );
+    // بعده ما بدا وما طابق من مكانه: يمكن بدا من آية ثانية بالصفحة
+    if (startedAt == null && step.matched <= pos) {
+      final at = _locate(text);
+      if (at != null) {
+        pos = at;
+        _sessionStart = at;
+        _sessionBasmala = 0;
+        changed = true;
+        step = matchRecitation(
+          _all,
+          text,
+          start: at,
+          allowBasmala: _points.contains(at),
+          basmalaPoints: _points,
+        );
+      }
+    }
+    _apply(step, isFinal, changed, text);
+  }
+
+  void _apply(ReciteStep step, bool isFinal, bool changedBefore, String text) {
+    var changed = changedBefore;
     if (step.basmala > 0 && _points.contains(step.matched)) {
       final ci = _chunkAt(step.matched).$1;
       if (step.basmala > (basmala[ci] ?? 0)) {
@@ -153,6 +305,7 @@ class ReciteSession extends ChangeNotifier {
     }
     if (step.matched > pos) {
       final before = ayahAt(pos);
+      startedAt ??= pos;
       pos = step.matched;
       wrongAt = null;
       heardWrong = null;
@@ -163,10 +316,14 @@ class ReciteSession extends ChangeNotifier {
     }
     // الكلمة الغلط ما تطلع. نطلب الإعادة بس لما الجملة تخلص، لأن
     // الموبايل يصحح الكلام وهو بعده يسمع.
-    if (isFinal && step.wrong > 0 && !done) {
+    // قبل ما يبدي: الغلط ينحسب بس إذا قرا ٣ كلمات وما لگيناها بالصفحة
+    final counts = startedAt != null || reciteTokens(text).length >= 3;
+    if (isFinal && step.wrong > 0 && !done && counts) {
       mistakes++;
       wrongAt = pos;
       heardWrong = step.wrongWord;
+      erred[pos] = step.wrongWord;
+      _logMistake(pos);
       msg = 'hifz_repeat';
       msgWarn = true;
       changed = true;
@@ -201,6 +358,7 @@ class ReciteSession extends ChangeNotifier {
   /// بدون صوت: تكشف [n] كلمات (أو لآخر الآية إذا [toAyahEnd])
   void reveal({bool toAyahEnd = false}) {
     if (done) return;
+    startedAt ??= pos;
     if (toAyahEnd) {
       final a = ayahAt(pos);
       while (!done && ayahAt(pos) == a) {
@@ -222,9 +380,40 @@ class ReciteSession extends ChangeNotifier {
   /// مساعدة: تطلع الكلمة الجاية (وتنحسب)
   void help() {
     if (done) return;
+    startedAt ??= pos;
     helped.add(pos);
     mistakes++;
+    _logMistake(pos);
     pos++;
+    wrongAt = null;
+    heardWrong = null;
+    msg = done ? 'recite_page_done' : null;
+    msgWarn = false;
+    _sessionStart = pos;
+    _sessionBasmala = _basmalaAt(pos);
+    voice?.skipHeard();
+    if (done) _stopListening();
+    notifyListeners();
+    if (voice == null &&
+        !done &&
+        _wantListen &&
+        _stt != null &&
+        !_stt!.isListening) {
+      Future.delayed(const Duration(milliseconds: 300), _listen);
+    }
+  }
+
+  /// مساعدة: تكشف باقي الآية مرة وحدة (تنحسب غلطة وحدة)
+  void helpAyah() {
+    if (done) return;
+    startedAt ??= pos;
+    final a = ayahAt(pos);
+    mistakes++;
+    while (!done && ayahAt(pos) == a) {
+      helped.add(pos);
+      _logMistake(pos);
+      pos++;
+    }
     wrongAt = null;
     heardWrong = null;
     msg = done ? 'recite_page_done' : null;
@@ -280,6 +469,7 @@ class ReciteSession extends ChangeNotifier {
       if (_disposed) return;
       if (err == null) {
         listening = true;
+        _watch.start();
         _say('hifz_listening');
         return;
       }
@@ -338,6 +528,7 @@ class ReciteSession extends ChangeNotifier {
     await PlayerService.stop();
     _wantListen = true;
     _idleSessions = 0;
+    _watch.start();
     // إذا ترتيل ما اشتغل نخبره إنّا كمّلنا بخدمة الموبايل
     _say(_fellBack ? 'tarteel_fallback' : 'hifz_listening');
     _fellBack = false;
@@ -346,6 +537,7 @@ class ReciteSession extends ChangeNotifier {
 
   Future<void> pause() async {
     _wantListen = false;
+    _watch.stop();
     if (voice != null) await voice!.stop();
     if (_sttReady) await _stt!.stop();
     listening = false;
@@ -354,6 +546,7 @@ class ReciteSession extends ChangeNotifier {
 
   void _stopListening() {
     _wantListen = false;
+    _watch.stop();
     listening = false;
     if (voice != null) unawaited(voice!.stop());
     if (_sttReady) unawaited(_stt!.stop());
@@ -405,6 +598,7 @@ class ReciteSession extends ChangeNotifier {
       _idleSessions = _heard ? 0 : _idleSessions + 1;
       if (_idleSessions >= 3) {
         _wantListen = false;
+        _watch.stop();
         _say('hifz_paused');
         return;
       }
@@ -433,6 +627,7 @@ class ReciteSession extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _wantListen = false;
+    _watch.stop();
     // مصدر الصوت يبقى لصاحبه (شاشة المصحف) حتى ينعاد استعماله بالصفحة الجاية
     if (voice != null) unawaited(voice!.stop());
     if (_sttReady) unawaited(_stt!.cancel());

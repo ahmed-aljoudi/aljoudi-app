@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -7,6 +9,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import 'app.dart';
 import 'services/app_info.dart';
+import 'services/ayah_audio_store.dart';
 import 'services/notification_service.dart';
 import 'services/player_service.dart';
 import 'services/quran_service.dart';
@@ -26,6 +29,8 @@ Future<void> main() async {
 
   await AppInfo.init();
   await QuranService.load();
+  // مجلد أصوات الآيات النازلة (حتى التشغيل يعرفها بدون انتظار)
+  unawaited(AyahAudioStore.init());
   if (settings.quranFontId == AppTheme.madinahFontId) {
     try {
       await QuranService.loadHafs();

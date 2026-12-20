@@ -500,8 +500,8 @@ class AppTheme {
   static const List<String> uiFallback = ['NotoNaskhArabic'];
   static const String duaFont = 'Amiri';
 
-  /// خط القرآن المختار (يتغيّر من الإعدادات). الافتراضي أميري قرآن.
-  static String quranFont = 'AmiriQuran';
+  /// خط القرآن المختار (يتغيّر من الإعدادات). الافتراضي مصحف المدينة.
+  static String quranFont = 'UthmanicHafs';
 
   /// خطوط القرآن المتوفرة، كلها محفوظة داخل التطبيق (تشتغل بدون نت):
   /// خط مصحف المدينة لمجمع الملك فهد (مجاني بشرط ما ينباع ولا يتعدّل)،
@@ -520,7 +520,7 @@ class AppTheme {
   ];
 
   /// خط المصحف الافتراضي
-  static const String defaultQuranFontId = 'amiri_quran';
+  static const String defaultQuranFontId = 'madinah';
 
   /// خط مصحف المدينة يحتاج النص بالرسم العثماني حتى يطلع مثل المطبوع
   static const String madinahFontId = 'madinah';

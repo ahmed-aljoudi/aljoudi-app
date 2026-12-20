@@ -384,6 +384,7 @@ class NotificationService {
           (s.afterOthersOn ? 3 : 0) +
           (s.dailyHadithOn ? 1 : 0) +
           (s.kahfOn ? 1 : 0) +
+          (s.tarteelRemindOn ? 1 : 0) +
           (s.duaForUsOn ? 1 : 0) +
           (s.lockTimesOn ? 5 : 0) +
           (s.khatmaRemindOn && s.hasKhatma ? 1 : 0) +
@@ -485,6 +486,20 @@ class NotificationService {
                 : '${h.meaningEn} (${h.sourceEn})',
             soft,
             payload: 'hadith',
+          );
+        }
+
+        // تذكير الترتيل (الحفظ والمراجعة) بالوقت اللي يختاره
+        if (s.tarteelRemindOn) {
+          final due = s.tarteel.dueOn(day).length;
+          await at(
+            _atMinute(day, s.tarteelRemindMinute),
+            t('notif_tarteel_title'),
+            due > 0
+                ? t('notif_tarteel_due', {'n': due})
+                : t('notif_tarteel_body'),
+            soft,
+            payload: 'tarteel',
           );
         }
 

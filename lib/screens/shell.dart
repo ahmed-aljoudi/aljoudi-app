@@ -33,6 +33,7 @@ import 'qibla_screen.dart';
 import 'settings_screen.dart' show pickOption;
 import 'quran/surah_list_screen.dart';
 import 'tasbeeh_screen.dart';
+import 'tarteel/tarteel_home_screen.dart';
 
 /// الهيكل الرئيسي: شريط سفلي بخمس أقسام
 class Shell extends StatefulWidget {
@@ -80,6 +81,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       page = const TasbeehScreen(initialKey: 'salawat');
     } else if (payload == 'hadith') {
       page = const HadithHomeScreen();
+    } else if (payload == 'tarteel') {
+      page = const TarteelHomeScreen();
     } else if (payload == 'kahf') {
       page = QuranReaderScreen(initialPage: QuranService.firstPageOf(18));
     } else if (payload == 'khatma') {

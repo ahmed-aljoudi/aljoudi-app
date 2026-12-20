@@ -1,0 +1,306 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+// معاينة قسم الترتيل (الفيديو الأول والثاني).
+//   flutter test tool/screenshots/tarteel_section_preview_test.dart --update-goldens
+import 'dart:io';
+
+import 'package:aljoodi/app.dart';
+import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
+import 'dart:convert';
+
+import 'package:aljoodi/data/ayah_reciters.dart';
+import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
+import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
+import 'package:aljoodi/services/ayah_audio_store.dart';
+import 'package:aljoodi/services/player_service.dart';
+import 'package:aljoodi/widgets/quran_font_picker.dart';
+import 'package:aljoodi/screens/tarteel/tarteel_screens.dart';
+import 'package:aljoodi/services/tarteel_log.dart';
+import 'package:aljoodi/services/quran_service.dart';
+import 'package:aljoodi/services/recite_voice.dart';
+import 'package:aljoodi/services/settings_service.dart';
+import 'package:aljoodi/services/tarteel_model.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hijri/hijri_calendar.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+Future<void> _loadFont(String family, List<String> files) async {
+  final loader = FontLoader(family);
+  for (final f in files) {
+    final bytes = File(f).readAsBytesSync();
+    loader.addFont(Future.value(ByteData.view(bytes.buffer)));
+  }
+  await loader.load();
+}
+
+class _PreviewVoice implements ReciteVoice {
+  void Function(String, bool)? onText;
+  bool _on = false;
+  @override
+  bool get listening => _on;
+  @override
+  Future<String?> start(void Function(String, bool) f) async {
+    onText = f;
+    _on = true;
+    return null;
+  }
+
+  @override
+  Future<void> stop() async => _on = false;
+  @override
+  void skipHeard() {}
+  @override
+  Future<void> dispose() async {}
+}
+
+Map<String, Object> _data() {
+  final now = DateTime.now();
+  String d(int back) => TarteelLog.dayKey(now.subtract(Duration(days: back)));
+  return {
+    'tarteelDays': jsonEncode({
+      for (var i = 0; i < 9; i++)
+        d(i): {
+          's': 420 + i * 40,
+          'w': 120 + i * 9,
+          'm': i % 3,
+          'p': 1 + i % 2,
+          'a': 9 + i,
+          'f': i % 2,
+        },
+    }),
+    'tarteelMistakes': jsonEncode({
+      '2:6': {
+        'n': 4,
+        'l': d(0),
+        't': 3,
+        'w': ['سواء', 'أأنذرتهم'],
+      },
+      '2:10': {
+        'n': 1,
+        'l': d(1),
+        't': 1,
+        'w': ['مرض'],
+      },
+      '67:3': {
+        'n': 2,
+        'l': d(2),
+        't': 2,
+        'w': ['تفاوت'],
+      },
+    }),
+    'tarteelPages': jsonEncode({
+      for (var p = 582; p < 604; p++) '$p': {'st': 3, 'd': d(-5), 'l': d(1)},
+      '2': {'st': 1, 'd': d(0), 'l': d(1)},
+    }),
+    'tarteelGoal': 2,
+    'tarteelLastPage': 2,
+    'khatmaStart': now.subtract(const Duration(days: 10)).toIso8601String(),
+    'khatmaPage': 121,
+  };
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory dir;
+  setUpAll(() async {
+    tzdata.initializeTimeZones();
+    await initializeDateFormatting();
+    HijriCalendar.setLocal('ar');
+    await QuranService.load();
+    await _loadFont('Tajawal', [
+      'assets/fonts/Tajawal-Regular.ttf',
+      'assets/fonts/Tajawal-Medium.ttf',
+      'assets/fonts/Tajawal-Bold.ttf',
+    ]);
+    await _loadFont('Amiri', [
+      'assets/fonts/Amiri-Regular.ttf',
+      'assets/fonts/Amiri-Bold.ttf',
+    ]);
+    await _loadFont('AmiriQuran', ['assets/fonts/AmiriQuran-Regular.ttf']);
+    await _loadFont('UthmanicHafs', ['assets/fonts/UthmanicHafs.ttf']);
+    await QuranService.loadHafs();
+    final flutterRoot =
+        Platform.environment['FLUTTER_ROOT'] ?? '/home/user/sdk/flutter';
+    await _loadFont('MaterialIcons', [
+      '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ]);
+    dir = Directory.systemTemp.createTempSync('tarteel_sec_prev');
+    TarteelModels.debugDir = dir;
+    final f = File(
+      '${dir.path}/${TarteelModels.tiny.file}',
+    ).openSync(mode: FileMode.write);
+    f.truncateSync(TarteelModels.tiny.bytes);
+    f.closeSync();
+  });
+
+  Future<void> shot(
+    WidgetTester t,
+    String name,
+    Widget page,
+    Future<void> Function()? act, {
+    Map<String, Object> extra = const {},
+  }) async {
+    debugDisableShadows = false;
+    addTearDown(() => debugDisableShadows = true);
+    t.view.physicalSize = const Size(360 * 3, 720 * 3);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'onboardingDone': true,
+      'language': 'ar',
+      'colorTheme': 'teal',
+      'reciteEngine': 'tarteel',
+      'tarteelModel': 'tiny',
+      'quranFullScreen': false,
+      ..._data(),
+      ...extra,
+    });
+    final s = SettingsService(await SharedPreferences.getInstance());
+    await t.runAsync(() async {
+      await t.pumpWidget(AljoodiApp(settings: s));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await t.pump(const Duration(milliseconds: 500));
+    final ctx = t.element(find.byType(Scaffold).first);
+    Navigator.of(ctx).push(MaterialPageRoute(builder: (_) => page));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 800));
+    if (act != null) await act();
+    await t.pump(const Duration(milliseconds: 600));
+    await expectLater(
+      find.byType(AljoodiApp),
+      matchesGoldenFile('preview/$name.png'),
+    );
+  }
+
+  testWidgets(
+    '90_tarteel_home',
+    (t) => shot(t, '90_tarteel_home', const TarteelHomeScreen(), null),
+  );
+
+  Future<void> reader(
+    WidgetTester t,
+    String name, {
+    bool hide = true,
+    Future<void> Function(_PreviewVoice v)? more,
+  }) async {
+    final v = _PreviewVoice();
+    QuranReaderScreenDebug.voice = (_) => v;
+    addTearDown(() => QuranReaderScreenDebug.voice = null);
+    await shot(
+      t,
+      name,
+      const QuranReaderScreen(initialPage: 2, tarteel: true),
+      () async {
+        for (var i = 0; i < 8 && v.onText == null; i++) {
+          await t.pump(const Duration(milliseconds: 300));
+        }
+        // يبدي من الآية ٢ (اللي قبلها تطلع)، وبعدين يغلط بكلمة
+        v.onText!('الذين يؤمنون بالغيب ويقيمون الصلاة', true);
+        await t.pump(const Duration(milliseconds: 200));
+        v.onText!('ومما رزقناهم ينفقون والذين يؤمنون بما', false);
+        await t.pump(const Duration(milliseconds: 200));
+        if (more != null) await more(v);
+        await t.pump(const Duration(seconds: 2));
+      },
+      extra: {'tarteelHide': hide},
+    );
+  }
+
+  testWidgets('91_tarteel_hidden', (t) => reader(t, '91_tarteel_hidden'));
+
+  testWidgets(
+    '92_tarteel_follow',
+    (t) => reader(t, '92_tarteel_follow', hide: false),
+  );
+
+  testWidgets('93_tarteel_listen', (t) async {
+    final v = _PreviewVoice();
+    QuranReaderScreenDebug.voice = (_) => v;
+    addTearDown(() => QuranReaderScreenDebug.voice = null);
+    await shot(
+      t,
+      '93_tarteel_listen',
+      const QuranReaderScreen(initialPage: 2, tarteel: true),
+      () async {
+        for (var i = 0; i < 8 && v.onText == null; i++) {
+          await t.pump(const Duration(milliseconds: 300));
+        }
+        await t.longPress(find.byKey(const Key('tarteel_main')));
+        await t.pump(const Duration(seconds: 5));
+      },
+    );
+  });
+
+  testWidgets('94_tarteel_pick_ayat', (t) async {
+    final v = _PreviewVoice();
+    QuranReaderScreenDebug.voice = (_) => v;
+    addTearDown(() => QuranReaderScreenDebug.voice = null);
+    await shot(
+      t,
+      '94_tarteel_pick_ayat',
+      const QuranReaderScreen(initialPage: 2, tarteel: true),
+      () async {
+        for (var i = 0; i < 8 && v.onText == null; i++) {
+          await t.pump(const Duration(milliseconds: 300));
+        }
+        await t.longPress(find.byKey(const Key('tarteel_main')));
+        await t.pump(const Duration(seconds: 5));
+        await t.tap(find.byKey(const Key('tarteel_listen_settings')));
+        await t.pump(const Duration(seconds: 1));
+      },
+    );
+  });
+
+  testWidgets(
+    '95_tarteel_mistakes',
+    (t) => shot(t, '95_tarteel_mistakes', const TarteelMistakesScreen(), null),
+  );
+
+  testWidgets(
+    '96_tarteel_stats',
+    (t) => shot(t, '96_tarteel_stats', const TarteelStatsScreen(), () async {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -520));
+      await t.pump(const Duration(milliseconds: 400));
+    }),
+  );
+
+  testWidgets(
+    '97_font_default',
+    (t) => shot(
+      t,
+      '97_font_default',
+      const Scaffold(
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(12),
+            child: QuranFontPicker(),
+          ),
+        ),
+      ),
+      null,
+    ),
+  );
+
+  testWidgets('99_recordings', (t) async {
+    final d = Directory.systemTemp.createTempSync('rec_prev');
+    AyahAudioStore.debugDir = d;
+    addTearDown(() => AyahAudioStore.debugDir = null);
+    final r = kAyahReciters.first;
+    final rd = Directory('${d.path}/${r.id}')..createSync();
+    for (final s in [1, 112, 113, 114]) {
+      for (var a = 1; a <= QuranService.surah(s).ayahCount; a++) {
+        File(
+          '${rd.path}/${PlayerService.globalAyah(s, a)}.mp3',
+        ).writeAsBytesSync(List.filled(90000, 1));
+      }
+    }
+    await shot(t, '99_recordings', const TarteelRecordingsScreen(), () async {
+      await t.tap(find.byKey(Key('rec_${r.id}')));
+      await t.pump(const Duration(seconds: 1));
+    });
+  });
+}
