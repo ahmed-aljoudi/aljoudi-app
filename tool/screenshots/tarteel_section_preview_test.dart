@@ -8,6 +8,7 @@ import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'dart:convert';
 
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
+import 'package:aljoodi/widgets/quran_font_picker.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_screens.dart';
 import 'package:aljoodi/services/tarteel_log.dart';
 import 'package:aljoodi/services/quran_service.dart';
@@ -261,5 +262,22 @@ void main() {
       await t.drag(find.byType(Scrollable).first, const Offset(0, -520));
       await t.pump(const Duration(milliseconds: 400));
     }),
+  );
+
+  testWidgets(
+    '97_font_default',
+    (t) => shot(
+      t,
+      '97_font_default',
+      const Scaffold(
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(12),
+            child: QuranFontPicker(),
+          ),
+        ),
+      ),
+      null,
+    ),
   );
 }
