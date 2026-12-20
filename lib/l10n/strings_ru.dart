@@ -1666,4 +1666,30 @@ const Map<String, String> kStringsRu = {
   "tarteel_badge_hours10": "10 часов",
   "tarteel_badge_hours10_tip": "Вы читали 10 часов",
   "tarteel_section": "Тартиль",
+  "tarteel_recordings": "Управление записями",
+  "tarteel_recordings_note":
+      "Скачайте чтеца, чтобы чтение и повторы работали без интернета. Аудио взято с everyayah, права принадлежат чтецам.",
+  "tarteel_rec_downloading": "Загрузка: {r} • {w}",
+  "tarteel_rec_progress": "{n} из {t} аятов",
+  "tarteel_rec_stop": "Стоп",
+  "tarteel_rec_busy": "Идёт загрузка. Подождите или остановите её",
+  "tarteel_rec_done": "{w} загружено, работает без интернета",
+  "tarteel_rec_failed":
+      "Не загружено аятов: {n}. Попробуйте снова при лучшем соединении",
+  "tarteel_rec_juz_n": "Джуз {n}",
+  "tarteel_rec_none": "Ничего не загружено",
+  "tarteel_rec_usage": "Загружено аятов: {n} • {m} МБ",
+  "tarteel_rec_choose": "Выбрать",
+  "tarteel_rec_get_surah": "Скачать суру",
+  "tarteel_rec_get_juz": "Скачать джуз",
+  "tarteel_rec_get_all": "Скачать весь Коран",
+  "tarteel_rec_get_all_msg":
+      "Весь Коран — 6236 аятов, нужно много места (больше 700 МБ, до 2 ГБ в зависимости от чтеца). Лучше через Wi-Fi. Начать?",
+  "tarteel_rec_whole": "Весь Коран",
+  "tarteel_rec_delete_all": "Удалить аудио этого чтеца",
+  "tarteel_rec_delete_all_msg":
+      "Всё загруженное аудио этого чтеца будет удалено и снова будет воспроизводиться онлайн. Уверены?",
+  "tarteel_rec_delete_surah": "Удалить эту суру",
+  "tarteel_rec_delete_surah_msg":
+      "Аудио этой суры для этого чтеца будет удалено. Уверены?",
 };

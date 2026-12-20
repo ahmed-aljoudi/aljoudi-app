@@ -1644,4 +1644,30 @@ const Map<String, String> kStringsUr = {
   "tarteel_badge_hours10": "10 گھنٹے",
   "tarteel_badge_hours10_tip": "آپ نے 10 گھنٹے تلاوت کی",
   "tarteel_section": "ترتیل",
+  "tarteel_recordings": "ریکارڈنگز کا انتظام",
+  "tarteel_recordings_note":
+      "قاری کو ڈاؤن لوڈ کریں تاکہ تلاوت اور تکرار انٹرنیٹ کے بغیر چلیں۔ آواز everyayah سے ہے اور حقوق قاریوں کے ہیں۔",
+  "tarteel_rec_downloading": "ڈاؤن لوڈ ہو رہا ہے: {r} • {w}",
+  "tarteel_rec_progress": "{t} میں سے {n} آیات",
+  "tarteel_rec_stop": "روکیں",
+  "tarteel_rec_busy": "ایک ڈاؤن لوڈ جاری ہے۔ انتظار کریں یا روک دیں",
+  "tarteel_rec_done": "{w} ڈاؤن لوڈ ہو گیا، انٹرنیٹ کے بغیر چلے گا",
+  "tarteel_rec_failed":
+      "{n} آیات ڈاؤن لوڈ نہیں ہوئیں۔ بہتر انٹرنیٹ پر دوبارہ کوشش کریں",
+  "tarteel_rec_juz_n": "پارہ {n}",
+  "tarteel_rec_none": "کچھ ڈاؤن لوڈ نہیں",
+  "tarteel_rec_usage": "{n} آیات ڈاؤن لوڈ • {m} MB",
+  "tarteel_rec_choose": "منتخب کریں",
+  "tarteel_rec_get_surah": "سورہ ڈاؤن لوڈ کریں",
+  "tarteel_rec_get_juz": "پارہ ڈاؤن لوڈ کریں",
+  "tarteel_rec_get_all": "پورا قرآن ڈاؤن لوڈ کریں",
+  "tarteel_rec_get_all_msg":
+      "پورا قرآن 6236 آیات ہے اور بہت جگہ چاہیے (700 MB سے زیادہ، قاری کے حساب سے 2 GB تک)۔ وائی فائی بہتر ہے۔ شروع کریں؟",
+  "tarteel_rec_whole": "پورا قرآن",
+  "tarteel_rec_delete_all": "اس قاری کی آوازیں حذف کریں",
+  "tarteel_rec_delete_all_msg":
+      "اس قاری کی تمام ڈاؤن لوڈ آوازیں حذف ہو جائیں گی اور دوبارہ آن لائن چلیں گی۔ کیا آپ کو یقین ہے؟",
+  "tarteel_rec_delete_surah": "یہ سورہ حذف کریں",
+  "tarteel_rec_delete_surah_msg":
+      "اس قاری کے لیے اس سورہ کی آوازیں حذف ہو جائیں گی۔ کیا آپ کو یقین ہے؟",
 };

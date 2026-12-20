@@ -1708,4 +1708,30 @@ const Map<String, String> kStringsDe = {
   "tarteel_badge_hours10": "10 Stunden",
   "tarteel_badge_hours10_tip": "Du hast 10 Stunden rezitiert",
   "tarteel_section": "Tartil",
+  "tarteel_recordings": "Aufnahmen verwalten",
+  "tarteel_recordings_note":
+      "Lade einen Rezitator herunter, damit Rezitation und Wiederholung offline funktionieren. Der Ton stammt von everyayah, die Rechte liegen bei den Rezitatoren.",
+  "tarteel_rec_downloading": "Wird geladen: {r} • {w}",
+  "tarteel_rec_progress": "{n} von {t} Versen",
+  "tarteel_rec_stop": "Stopp",
+  "tarteel_rec_busy": "Ein Download läuft. Warte oder stoppe ihn",
+  "tarteel_rec_done": "{w} geladen, funktioniert offline",
+  "tarteel_rec_failed":
+      "{n} Verse nicht geladen. Versuche es mit besserer Verbindung erneut",
+  "tarteel_rec_juz_n": "Juz {n}",
+  "tarteel_rec_none": "Nichts geladen",
+  "tarteel_rec_usage": "{n} Verse geladen • {m} MB",
+  "tarteel_rec_choose": "Auswählen",
+  "tarteel_rec_get_surah": "Sure laden",
+  "tarteel_rec_get_juz": "Juz laden",
+  "tarteel_rec_get_all": "Ganzen Koran laden",
+  "tarteel_rec_get_all_msg":
+      "Der ganze Koran hat 6236 Verse und braucht viel Platz (über 700 MB, bis 2 GB je nach Rezitator). Am besten im WLAN. Starten?",
+  "tarteel_rec_whole": "Ganzer Koran",
+  "tarteel_rec_delete_all": "Ton dieses Rezitators löschen",
+  "tarteel_rec_delete_all_msg":
+      "Alle geladenen Dateien dieses Rezitators werden gelöscht und wieder gestreamt. Sicher?",
+  "tarteel_rec_delete_surah": "Diese Sure löschen",
+  "tarteel_rec_delete_surah_msg":
+      "Der Ton dieser Sure für diesen Rezitator wird gelöscht. Sicher?",
 };

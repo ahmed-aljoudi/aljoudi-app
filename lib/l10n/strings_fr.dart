@@ -1705,4 +1705,30 @@ const Map<String, String> kStringsFr = {
   "tarteel_badge_hours10": "10 heures",
   "tarteel_badge_hours10_tip": "Vous avez récité pendant 10 heures",
   "tarteel_section": "Tartil",
+  "tarteel_recordings": "Gérer les enregistrements",
+  "tarteel_recordings_note":
+      "Téléchargez un récitateur pour que la récitation et les répétitions marchent hors ligne. L'audio vient d'everyayah, les droits appartiennent aux récitateurs.",
+  "tarteel_rec_downloading": "Téléchargement : {r} • {w}",
+  "tarteel_rec_progress": "{n} sur {t} versets",
+  "tarteel_rec_stop": "Arrêter",
+  "tarteel_rec_busy": "Un téléchargement est en cours. Attendez ou arrêtez-le",
+  "tarteel_rec_done": "{w} téléchargé, fonctionne hors ligne",
+  "tarteel_rec_failed":
+      "{n} versets non téléchargés. Réessayez avec une meilleure connexion",
+  "tarteel_rec_juz_n": "Juz {n}",
+  "tarteel_rec_none": "Rien de téléchargé",
+  "tarteel_rec_usage": "{n} versets téléchargés • {m} Mo",
+  "tarteel_rec_choose": "Choisir",
+  "tarteel_rec_get_surah": "Télécharger une sourate",
+  "tarteel_rec_get_juz": "Télécharger un juz",
+  "tarteel_rec_get_all": "Télécharger tout le Coran",
+  "tarteel_rec_get_all_msg":
+      "Tout le Coran fait 6236 versets et demande beaucoup d'espace (plus de 700 Mo, jusqu'à 2 Go selon le récitateur). Le Wi-Fi est préférable. Commencer ?",
+  "tarteel_rec_whole": "Tout le Coran",
+  "tarteel_rec_delete_all": "Supprimer l'audio de ce récitateur",
+  "tarteel_rec_delete_all_msg":
+      "Tout l'audio téléchargé de ce récitateur sera supprimé et sera de nouveau lu en ligne. Êtes-vous sûr ?",
+  "tarteel_rec_delete_surah": "Supprimer cette sourate",
+  "tarteel_rec_delete_surah_msg":
+      "L'audio de cette sourate pour ce récitateur sera supprimé. Êtes-vous sûr ?",
 };

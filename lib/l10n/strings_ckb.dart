@@ -1660,4 +1660,30 @@ const Map<String, String> kStringsCkb = {
   "tarteel_badge_hours10": "١٠ کاتژمێر",
   "tarteel_badge_hours10_tip": "١٠ کاتژمێر خوێندتەوە",
   "tarteel_section": "تەرتیل",
+  "tarteel_recordings": "بەڕێوەبردنی تۆمارەکان",
+  "tarteel_recordings_note":
+      "قورئانخوێن دابەزێنە تا خوێندنەوە و دووبارەکردنەوە بێ ئینتەرنێت کار بکەن. دەنگەکان لە everyayah ـەوەن و مافەکانیان هی قورئانخوێنەکانە.",
+  "tarteel_rec_downloading": "دادەبەزێت: {r} • {w}",
+  "tarteel_rec_progress": "{n} لە {t} ئایەت",
+  "tarteel_rec_stop": "ڕاگرتن",
+  "tarteel_rec_busy": "دابەزاندنێک بەردەوامە. چاوەڕێ بکە یان ڕایبگرە",
+  "tarteel_rec_done": "{w} دابەزی و بێ ئینتەرنێت کار دەکات",
+  "tarteel_rec_failed":
+      "{n} ئایەت دانەبەزی. بە ئینتەرنێتی باشتر دووبارە هەوڵ بدەرەوە",
+  "tarteel_rec_juz_n": "بەشی {n}",
+  "tarteel_rec_none": "هیچ دانەبەزیوە",
+  "tarteel_rec_usage": "{n} ئایەت دابەزیوە • {m} مێگا",
+  "tarteel_rec_choose": "هەڵبژێرە",
+  "tarteel_rec_get_surah": "سورەتێک دابەزێنە",
+  "tarteel_rec_get_juz": "بەشێک دابەزێنە",
+  "tarteel_rec_get_all": "هەموو قورئان دابەزێنە",
+  "tarteel_rec_get_all_msg":
+      "هەموو قورئان ٦٢٣٦ ئایەتە و شوێنی زۆری دەوێت (زیاتر لە ٧٠٠ مێگا، تا ٢ گیگا بەپێی قورئانخوێن). وای‌فای باشترە. دەست پێبکەین؟",
+  "tarteel_rec_whole": "هەموو قورئان",
+  "tarteel_rec_delete_all": "دەنگەکانی ئەم قورئانخوێنە بسڕەوە",
+  "tarteel_rec_delete_all_msg":
+      "هەموو دەنگە دابەزیوەکانی ئەم قورئانخوێنە دەسڕێنەوە و دووبارە ئۆنلاین لێدەدرێن. دڵنیایت؟",
+  "tarteel_rec_delete_surah": "ئەم سورەتە بسڕەوە",
+  "tarteel_rec_delete_surah_msg":
+      "دەنگەکانی ئەم سورەتە بۆ ئەم قورئانخوێنە دەسڕێنەوە. دڵنیایت؟",
 };

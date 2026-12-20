@@ -1,0 +1,327 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../data/ayah_reciters.dart';
+import '../../l10n/strings.dart';
+import '../../services/ayah_audio_store.dart';
+import '../../services/player_service.dart';
+import '../../services/quran_service.dart';
+import '../../services/settings_service.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/common.dart';
+import 'tarteel_play_sheet.dart';
+import 'tarteel_widgets.dart';
+
+/// إدارة التسجيلات: تنزّل صوت القارئ آية بآية (سورة، جزء، أو المصحف كله)
+/// حتى التلاوة والتكرار يشتغلون بلا نت، وتشوف حجم كل قارئ وتمسحه.
+class TarteelRecordingsScreen extends StatelessWidget {
+  const TarteelRecordingsScreen({super.key});
+
+  static String _mb(BuildContext context, int bytes) =>
+      context.num((bytes / (1024 * 1024)).toStringAsFixed(1));
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(context.tr('tarteel_recordings'))),
+    body: ValueListenableBuilder<int>(
+      valueListenable: AyahAudioStore.changed,
+      builder: (context, _, _) => ListView(
+        padding: const EdgeInsets.all(12),
+        children: [
+          const _CurrentDownload(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 4, 4, 10),
+            child: Text(
+              context.tr('tarteel_recordings_note'),
+              style: TextStyle(color: AppColors.textSoft),
+            ),
+          ),
+          for (final r in kAyahReciters) _ReciterCard(reciter: r),
+        ],
+      ),
+    ),
+  );
+}
+
+class _CurrentDownload extends StatelessWidget {
+  const _CurrentDownload();
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<AyahDownload?>(
+    valueListenable: AyahAudioStore.current,
+    builder: (context, job, _) {
+      if (job == null) return const SizedBox.shrink();
+      final r = ayahReciterById(job.reciterId);
+      final s = AppScope.of(context);
+      return Card(
+        key: const Key('recordings_current'),
+        color: TarteelColors.green.withValues(alpha: 0.10),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                context.tr('tarteel_rec_downloading', {
+                  'r': r.name(s.language),
+                  'w': job.label,
+                }),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              LinearProgressIndicator(
+                value: job.total == 0 ? null : job.done / job.total,
+                color: TarteelColors.green,
+              ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      context.tr('tarteel_rec_progress', {
+                        'n': context.num(job.done),
+                        't': context.num(job.total),
+                      }),
+                    ),
+                  ),
+                  TextButton(
+                    key: const Key('recordings_cancel'),
+                    onPressed: AyahAudioStore.cancel,
+                    child: Text(context.tr('tarteel_rec_stop')),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class _ReciterCard extends StatelessWidget {
+  const _ReciterCard({required this.reciter});
+  final AyahReciter reciter;
+
+  Future<void> _get(
+    BuildContext context,
+    List<(int, int)> ayahs,
+    String label,
+  ) async {
+    final s = AppScope.read(context);
+    if (AyahAudioStore.current.value != null) {
+      showSnack(context, context.tr('tarteel_rec_busy'));
+      return;
+    }
+    final failed = await AyahAudioStore.download(
+      reciter,
+      ayahs,
+      label: label,
+      saveData: s.ayahSaveData,
+    );
+    if (!context.mounted) return;
+    if (failed == 0) {
+      showSnack(context, context.tr('tarteel_rec_done', {'w': label}));
+    } else if (failed > 0) {
+      showSnack(
+        context,
+        context.tr('tarteel_rec_failed', {'n': context.num(failed)}),
+      );
+    }
+  }
+
+  Future<void> _pickSurah(BuildContext context) async {
+    final n = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => SizedBox(
+        height: MediaQuery.of(ctx).size.height * 0.75,
+        child: ListView.builder(
+          itemCount: 114,
+          itemBuilder: (ctx, i) {
+            final got = AyahAudioStore.surahCount(reciter.id, i + 1);
+            final all = QuranService.surah(i + 1).ayahCount;
+            return ListTile(
+              key: Key('rec_surah_${i + 1}'),
+              title: Text(
+                '${ctx.num(i + 1)}. ${ctx.surahName(i + 1, QuranService.surah(i + 1).name)}',
+              ),
+              trailing: got == all
+                  ? const Icon(
+                      Icons.download_done_rounded,
+                      color: TarteelColors.green,
+                    )
+                  : Text('${ctx.num(got)}/${ctx.num(all)}'),
+              onTap: () => Navigator.of(ctx).pop(i + 1),
+            );
+          },
+        ),
+      ),
+    );
+    if (n == null || !context.mounted) return;
+    final c = QuranService.surah(n).ayahCount;
+    await _get(
+      context,
+      PlayerService.rangeAyahs(n, 1, n, c),
+      context.surahName(n, QuranService.surah(n).name),
+    );
+  }
+
+  Future<void> _pickJuz(BuildContext context) async {
+    final j = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => GridView.count(
+        crossAxisCount: 6,
+        shrinkWrap: true,
+        padding: const EdgeInsets.all(12),
+        mainAxisSpacing: 6,
+        crossAxisSpacing: 6,
+        children: [
+          for (var i = 1; i <= 30; i++)
+            OutlinedButton(
+              key: Key('rec_juz_$i'),
+              style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
+              onPressed: () => Navigator.of(ctx).pop(i),
+              child: Text(ctx.num(i)),
+            ),
+        ],
+      ),
+    );
+    if (j == null || !context.mounted) return;
+    final ((fs, fa), (ts, ta)) = tarteelJuzRange(j);
+    await _get(
+      context,
+      PlayerService.rangeAyahs(fs, fa, ts, ta),
+      context.tr('tarteel_rec_juz_n', {'n': context.num(j)}),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final (count, bytes) = AyahAudioStore.usage(reciter.id);
+    final chosen = s.ayahReciter == reciter.id;
+    final surahs = [
+      if (count > 0)
+        for (var n = 1; n <= 114; n++)
+          if (AyahAudioStore.surahCount(reciter.id, n) > 0) n,
+    ];
+    return Card(
+      key: Key('rec_${reciter.id}'),
+      child: ExpansionTile(
+        leading: Icon(
+          count >= 6236
+              ? Icons.download_done_rounded
+              : count > 0
+              ? Icons.downloading_rounded
+              : Icons.record_voice_over_outlined,
+          color: count > 0 ? TarteelColors.green : AppColors.textSoft,
+        ),
+        title: Text(
+          '${reciter.name(s.language)} • ${reciter.country(s.language)}',
+          style: TextStyle(
+            fontWeight: chosen ? FontWeight.w800 : FontWeight.w600,
+          ),
+        ),
+        subtitle: Text(
+          count == 0
+              ? context.tr('tarteel_rec_none')
+              : context.tr('tarteel_rec_usage', {
+                  'n': context.num(count),
+                  'm': TarteelRecordingsScreen._mb(context, bytes),
+                }),
+        ),
+        childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              if (!chosen)
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.check_rounded),
+                  label: Text(context.tr('tarteel_rec_choose')),
+                  onPressed: () => s.setAyahReciter(reciter.id),
+                ),
+              FilledButton.tonalIcon(
+                key: Key('rec_get_surah_${reciter.id}'),
+                icon: const Icon(Icons.download_rounded),
+                label: Text(context.tr('tarteel_rec_get_surah')),
+                onPressed: () => _pickSurah(context),
+              ),
+              FilledButton.tonalIcon(
+                key: Key('rec_get_juz_${reciter.id}'),
+                icon: const Icon(Icons.download_rounded),
+                label: Text(context.tr('tarteel_rec_get_juz')),
+                onPressed: () => _pickJuz(context),
+              ),
+              FilledButton.tonalIcon(
+                key: Key('rec_get_all_${reciter.id}'),
+                icon: const Icon(Icons.cloud_download_outlined),
+                label: Text(context.tr('tarteel_rec_get_all')),
+                onPressed: () async {
+                  final ok = await confirmAction(
+                    context,
+                    title: context.tr('tarteel_rec_get_all'),
+                    message: context.tr('tarteel_rec_get_all_msg'),
+                    confirmLabel: context.tr('confirm_yes'),
+                    cancelLabel: context.tr('confirm_no'),
+                    danger: false,
+                  );
+                  if (!ok || !context.mounted) return;
+                  await _get(
+                    context,
+                    PlayerService.rangeAyahs(1, 1, 114, 6),
+                    context.tr('tarteel_rec_whole'),
+                  );
+                },
+              ),
+              if (count > 0)
+                OutlinedButton.icon(
+                  key: Key('rec_delete_${reciter.id}'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.danger,
+                  ),
+                  icon: const Icon(Icons.delete_outline_rounded),
+                  label: Text(context.tr('tarteel_rec_delete_all')),
+                  onPressed: () async {
+                    final ok = await confirmDanger(
+                      context,
+                      titleKey: 'tarteel_rec_delete_all',
+                      messageKey: 'tarteel_rec_delete_all_msg',
+                    );
+                    if (ok) await AyahAudioStore.deleteReciter(reciter.id);
+                  },
+                ),
+            ],
+          ),
+          for (final n in surahs)
+            ListTile(
+              key: Key('rec_has_${reciter.id}_$n'),
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.surahName(n, QuranService.surah(n).name)),
+              subtitle: Text(
+                '${context.num(AyahAudioStore.surahCount(reciter.id, n))}/${context.num(QuranService.surah(n).ayahCount)}',
+              ),
+              trailing: IconButton(
+                tooltip: context.tr('tarteel_rec_delete_surah'),
+                icon: const Icon(Icons.delete_outline_rounded),
+                onPressed: () async {
+                  final ok = await confirmDanger(
+                    context,
+                    titleKey: 'tarteel_rec_delete_surah',
+                    messageKey: 'tarteel_rec_delete_surah_msg',
+                  );
+                  if (ok) await AyahAudioStore.deleteSurah(reciter.id, n);
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

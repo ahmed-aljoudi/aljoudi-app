@@ -1644,4 +1644,29 @@ const Map<String, String> kStringsTr = {
   "tarteel_badge_hours10": "10 saat",
   "tarteel_badge_hours10_tip": "10 saat okudun",
   "tarteel_section": "Tertil",
+  "tarteel_recordings": "Kayıtları yönet",
+  "tarteel_recordings_note":
+      "Tilavet ve tekrarlar internetsiz çalışsın diye bir kâriyi indir. Sesler everyayah'tan gelir, hakları kârilere aittir.",
+  "tarteel_rec_downloading": "İndiriliyor: {r} • {w}",
+  "tarteel_rec_progress": "{t} ayetten {n}",
+  "tarteel_rec_stop": "Durdur",
+  "tarteel_rec_busy": "Bir indirme sürüyor. Bitmesini bekle veya durdur",
+  "tarteel_rec_done": "{w} indirildi, internetsiz çalışır",
+  "tarteel_rec_failed": "{n} ayet inmedi. Daha iyi bağlantıyla tekrar dene",
+  "tarteel_rec_juz_n": "{n}. cüz",
+  "tarteel_rec_none": "Hiçbir şey indirilmedi",
+  "tarteel_rec_usage": "{n} ayet indirildi • {m} MB",
+  "tarteel_rec_choose": "Seç",
+  "tarteel_rec_get_surah": "Sure indir",
+  "tarteel_rec_get_juz": "Cüz indir",
+  "tarteel_rec_get_all": "Tüm Kur'an'ı indir",
+  "tarteel_rec_get_all_msg":
+      "Tüm Kur'an 6236 ayettir ve çok yer ister (700 MB'tan fazla, kâriye göre 2 GB'a kadar). Wi-Fi en iyisi. Başlansın mı?",
+  "tarteel_rec_whole": "Tüm Kur'an",
+  "tarteel_rec_delete_all": "Bu kârinin seslerini sil",
+  "tarteel_rec_delete_all_msg":
+      "Bu kârinin indirilen tüm sesleri silinecek ve yeniden internetten çalınacak. Emin misin?",
+  "tarteel_rec_delete_surah": "Bu sureyi sil",
+  "tarteel_rec_delete_surah_msg":
+      "Bu kâri için bu surenin sesleri silinecek. Emin misin?",
 };

@@ -1711,4 +1711,30 @@ const Map<String, String> kStringsSo = {
   "tarteel_badge_hours10": "10 saacadood",
   "tarteel_badge_hours10_tip": "Waxaad akhrisay 10 saacadood",
   "tarteel_section": "Tartiil",
+  "tarteel_recordings": "Maamul duubabka",
+  "tarteel_recordings_note":
+      "Soo deji qaari si akhrinta iyo ku celintu u shaqeeyaan internet la'aan. Codku wuxuu ka yimid everyayah, xuquuqduna waa kuwa qaarida.",
+  "tarteel_rec_downloading": "Waa la soo dejinayaa: {r} • {w}",
+  "tarteel_rec_progress": "{n} ka mid ah {t} aayadood",
+  "tarteel_rec_stop": "Jooji",
+  "tarteel_rec_busy": "Soo dejin ayaa socota. Sug ama jooji",
+  "tarteel_rec_done": "{w} waa la soo dejiyay, internet la'aan ayuu shaqeeyaa",
+  "tarteel_rec_failed":
+      "{n} aayadood lama soo dejin. Isku day mar kale internet wanaagsan",
+  "tarteel_rec_juz_n": "Juz {n}",
+  "tarteel_rec_none": "Waxba lama soo dejin",
+  "tarteel_rec_usage": "{n} aayadood la soo dejiyay • {m} MB",
+  "tarteel_rec_choose": "Dooro",
+  "tarteel_rec_get_surah": "Soo deji suurad",
+  "tarteel_rec_get_juz": "Soo deji juz",
+  "tarteel_rec_get_all": "Soo deji Quraanka oo dhan",
+  "tarteel_rec_get_all_msg":
+      "Quraanka oo dhami waa 6236 aayadood wuxuuna u baahan yahay meel badan (in ka badan 700 MB, ilaa 2 GB iyadoo ku xiran qaariga). Wi-Fi ayaa fiican. Ma bilownaa?",
+  "tarteel_rec_whole": "Quraanka oo dhan",
+  "tarteel_rec_delete_all": "Tirtir codadka qaarigan",
+  "tarteel_rec_delete_all_msg":
+      "Dhammaan codadka la soo dejiyay ee qaarigan waa la tirtirayaa, mar kalena online ayaa laga dhageysan doonaa. Ma hubtaa?",
+  "tarteel_rec_delete_surah": "Tirtir suuraddan",
+  "tarteel_rec_delete_surah_msg":
+      "Codadka suuraddan ee qaarigan waa la tirtirayaa. Ma hubtaa?",
 };

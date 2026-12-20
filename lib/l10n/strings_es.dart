@@ -1693,4 +1693,30 @@ const Map<String, String> kStringsEs = {
   "tarteel_badge_hours10": "10 horas",
   "tarteel_badge_hours10_tip": "Pasaste 10 horas recitando",
   "tarteel_section": "Tartil",
+  "tarteel_recordings": "Gestionar grabaciones",
+  "tarteel_recordings_note":
+      "Descarga un recitador para que la recitación y las repeticiones funcionen sin conexión. El audio viene de everyayah y sus derechos son de los recitadores.",
+  "tarteel_rec_downloading": "Descargando: {r} • {w}",
+  "tarteel_rec_progress": "{n} de {t} aleyas",
+  "tarteel_rec_stop": "Detener",
+  "tarteel_rec_busy": "Hay una descarga en curso. Espera o detenla",
+  "tarteel_rec_done": "{w} descargado, funciona sin conexión",
+  "tarteel_rec_failed":
+      "{n} aleyas no se descargaron. Inténtalo con mejor conexión",
+  "tarteel_rec_juz_n": "Yuz {n}",
+  "tarteel_rec_none": "Nada descargado",
+  "tarteel_rec_usage": "{n} aleyas descargadas • {m} MB",
+  "tarteel_rec_choose": "Elegir",
+  "tarteel_rec_get_surah": "Descargar una sura",
+  "tarteel_rec_get_juz": "Descargar un yuz",
+  "tarteel_rec_get_all": "Descargar todo el Corán",
+  "tarteel_rec_get_all_msg":
+      "Todo el Corán son 6236 aleyas y necesita mucho espacio (más de 700 MB, hasta 2 GB según el recitador). Mejor con Wi-Fi. ¿Empezar?",
+  "tarteel_rec_whole": "Todo el Corán",
+  "tarteel_rec_delete_all": "Borrar el audio de este recitador",
+  "tarteel_rec_delete_all_msg":
+      "Se borrará todo el audio descargado de este recitador y volverá a reproducirse en línea. ¿Seguro?",
+  "tarteel_rec_delete_surah": "Borrar esta sura",
+  "tarteel_rec_delete_surah_msg":
+      "Se borrará el audio de esta sura para este recitador. ¿Seguro?",
 };

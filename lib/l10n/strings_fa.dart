@@ -1639,4 +1639,30 @@ const Map<String, String> kStringsFa = {
   "tarteel_badge_hours10": "۱۰ ساعت",
   "tarteel_badge_hours10_tip": "۱۰ ساعت تلاوت کردید",
   "tarteel_section": "ترتیل",
+  "tarteel_recordings": "مدیریت ضبط‌ها",
+  "tarteel_recordings_note":
+      "قاری را دانلود کنید تا تلاوت و تکرار بدون اینترنت کار کنند. صداها از everyayah است و حقوق آن‌ها از آن قاریان است.",
+  "tarteel_rec_downloading": "در حال دانلود: {r} • {w}",
+  "tarteel_rec_progress": "{n} از {t} آیه",
+  "tarteel_rec_stop": "توقف",
+  "tarteel_rec_busy": "یک دانلود در جریان است. صبر کنید یا آن را متوقف کنید",
+  "tarteel_rec_done": "{w} دانلود شد و بدون اینترنت کار می‌کند",
+  "tarteel_rec_failed":
+      "{n} آیه دانلود نشد. با اینترنت بهتر دوباره امتحان کنید",
+  "tarteel_rec_juz_n": "جزء {n}",
+  "tarteel_rec_none": "چیزی دانلود نشده",
+  "tarteel_rec_usage": "{n} آیه دانلود شده • {m} مگابایت",
+  "tarteel_rec_choose": "انتخاب",
+  "tarteel_rec_get_surah": "دانلود سوره",
+  "tarteel_rec_get_juz": "دانلود جزء",
+  "tarteel_rec_get_all": "دانلود کل قرآن",
+  "tarteel_rec_get_all_msg":
+      "کل قرآن ۶۲۳۶ آیه است و جای زیادی می‌خواهد (بیش از ۷۰۰ مگابایت، تا ۲ گیگابایت بسته به قاری). وای‌فای بهتر است. شروع کنیم؟",
+  "tarteel_rec_whole": "کل قرآن",
+  "tarteel_rec_delete_all": "حذف صداهای این قاری",
+  "tarteel_rec_delete_all_msg":
+      "همه صداهای دانلودشده این قاری حذف می‌شود و دوباره آنلاین پخش می‌شود. مطمئنید؟",
+  "tarteel_rec_delete_surah": "حذف این سوره",
+  "tarteel_rec_delete_surah_msg":
+      "صداهای این سوره برای این قاری حذف می‌شود. مطمئنید؟",
 };

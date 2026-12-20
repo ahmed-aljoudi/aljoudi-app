@@ -1691,4 +1691,30 @@ const Map<String, String> kStringsPt = {
   "tarteel_badge_hours10": "10 horas",
   "tarteel_badge_hours10_tip": "Você passou 10 horas recitando",
   "tarteel_section": "Tartil",
+  "tarteel_recordings": "Gerir gravações",
+  "tarteel_recordings_note":
+      "Baixe um recitador para que a recitação e as repetições funcionem offline. O áudio vem do everyayah e os direitos são dos recitadores.",
+  "tarteel_rec_downloading": "Baixando: {r} • {w}",
+  "tarteel_rec_progress": "{n} de {t} versículos",
+  "tarteel_rec_stop": "Parar",
+  "tarteel_rec_busy": "Há um download em andamento. Espere ou pare",
+  "tarteel_rec_done": "{w} baixado, funciona offline",
+  "tarteel_rec_failed":
+      "{n} versículos não baixaram. Tente de novo com conexão melhor",
+  "tarteel_rec_juz_n": "Juz {n}",
+  "tarteel_rec_none": "Nada baixado",
+  "tarteel_rec_usage": "{n} versículos baixados • {m} MB",
+  "tarteel_rec_choose": "Escolher",
+  "tarteel_rec_get_surah": "Baixar uma surata",
+  "tarteel_rec_get_juz": "Baixar um juz",
+  "tarteel_rec_get_all": "Baixar o Alcorão inteiro",
+  "tarteel_rec_get_all_msg":
+      "O Alcorão inteiro tem 6236 versículos e precisa de muito espaço (mais de 700 MB, até 2 GB conforme o recitador). Melhor no Wi-Fi. Começar?",
+  "tarteel_rec_whole": "Alcorão inteiro",
+  "tarteel_rec_delete_all": "Apagar o áudio deste recitador",
+  "tarteel_rec_delete_all_msg":
+      "Todo o áudio baixado deste recitador será apagado e voltará a tocar online. Tem certeza?",
+  "tarteel_rec_delete_surah": "Apagar esta surata",
+  "tarteel_rec_delete_surah_msg":
+      "O áudio desta surata para este recitador será apagado. Tem certeza?",
 };

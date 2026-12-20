@@ -1524,4 +1524,28 @@ const Map<String, String> kStringsAr = {
   "tarteel_badge_hours10": "١٠ ساعات",
   "tarteel_badge_hours10_tip": "قضيت ١٠ ساعات بالتسميع",
   "tarteel_section": "الترتيل",
+  "tarteel_recordings": "إدارة التسجيلات",
+  "tarteel_recordings_note":
+      "نزّل صوت القارئ حتى التلاوة والتكرار يشتغلون بلا نت. الأصوات من everyayah، وحقوقها لأصحابها القرّاء.",
+  "tarteel_rec_downloading": "ينزل: {r} • {w}",
+  "tarteel_rec_progress": "{n} من {t} آية",
+  "tarteel_rec_stop": "وقّف",
+  "tarteel_rec_busy": "أكو تنزيل شغّال، انتظره يخلص أو وقّفه",
+  "tarteel_rec_done": "نزلت {w}، وتشتغل بلا نت",
+  "tarteel_rec_failed": "{n} آية ما نزلت، جرّب مرة ثانية لما يكون النت أحسن",
+  "tarteel_rec_juz_n": "الجزء {n}",
+  "tarteel_rec_none": "ما نازل شي",
+  "tarteel_rec_usage": "نازل {n} آية • {m} ميغا",
+  "tarteel_rec_choose": "اختاره",
+  "tarteel_rec_get_surah": "نزّل سورة",
+  "tarteel_rec_get_juz": "نزّل جزء",
+  "tarteel_rec_get_all": "نزّل المصحف كله",
+  "tarteel_rec_get_all_msg":
+      "المصحف كله ٦٢٣٦ آية، ويحتاج مساحة كبيرة (أكثر من ٧٠٠ ميغا، وممكن يوصل ٢ غيغا حسب القارئ). الأفضل بالواي فاي. نبدي؟",
+  "tarteel_rec_whole": "المصحف كله",
+  "tarteel_rec_delete_all": "امسح أصوات القارئ",
+  "tarteel_rec_delete_all_msg":
+      "تنمسح كل الأصوات النازلة لهذا القارئ، وترجع تسمعه من النت. متأكد؟",
+  "tarteel_rec_delete_surah": "امسح السورة",
+  "tarteel_rec_delete_surah_msg": "تنمسح أصوات هاي السورة لهذا القارئ. متأكد؟",
 };

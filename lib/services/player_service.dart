@@ -7,6 +7,7 @@ import 'package:just_audio_background/just_audio_background.dart';
 
 import '../data/ayah_reciters.dart';
 import 'audio_downloads.dart';
+import 'ayah_audio_store.dart';
 import 'media_api.dart';
 import 'quran_service.dart';
 
@@ -171,10 +172,23 @@ class PlayerService {
     final sources = <AudioSource>[];
     final ayahs = <(int, int)?>[];
     final name = QuranService.surah(surah).name;
-    AudioSource src(int global, String id, String t) => AudioSource.uri(
-      Uri.parse(reciter.url(global, saveData: saveData)),
-      tag: MediaItem(id: id, title: t, artist: reciter.nameAr, album: name),
-    );
+    AudioSource src(int global, String id, String t) {
+      final tag = MediaItem(
+        id: id,
+        title: t,
+        artist: reciter.nameAr,
+        album: name,
+      );
+      // إذا الآية نازلة على الجهاز نسمعها منه (بلا نت)
+      final local = AyahAudioStore.localFile(reciter.id, global);
+      return local != null
+          ? AudioSource.file(local.path, tag: tag)
+          : AudioSource.uri(
+              Uri.parse(reciter.url(global, saveData: saveData)),
+              tag: tag,
+            );
+    }
+
     // البسملة قبل أول آية بالسورة (عدا الفاتحة لأنها آية منها، والتوبة)
     if (from == 1 && surah != 1 && surah != 9) {
       sources.add(src(1, 'b_$surah', 'بسم الله الرحمن الرحيم'));
@@ -227,16 +241,22 @@ class PlayerService {
     if (list.isEmpty) return;
     final sources = <AudioSource>[];
     final ayahs = <(int, int)?>[];
-    AudioSource src(int global, String id, String t, String album) =>
-        AudioSource.uri(
-          Uri.parse(reciter.url(global, saveData: saveData)),
-          tag: MediaItem(
-            id: id,
-            title: t,
-            artist: reciter.nameAr,
-            album: album,
-          ),
-        );
+    AudioSource src(int global, String id, String t, String album) {
+      final tag = MediaItem(
+        id: id,
+        title: t,
+        artist: reciter.nameAr,
+        album: album,
+      );
+      final local = AyahAudioStore.localFile(reciter.id, global);
+      return local != null
+          ? AudioSource.file(local.path, tag: tag)
+          : AudioSource.uri(
+              Uri.parse(reciter.url(global, saveData: saveData)),
+              tag: tag,
+            );
+    }
+
     final reps = ayahRepeat <= 0 ? 1 : ayahRepeat.clamp(1, 20);
     final loops = rangeRepeat <= 0 ? 1 : rangeRepeat.clamp(1, 20);
     for (var l = 0; l < loops; l++) {

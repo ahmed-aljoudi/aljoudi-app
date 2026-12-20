@@ -1697,4 +1697,31 @@ const Map<String, String> kStringsMl = {
   "tarteel_badge_hours10": "10 മണിക്കൂർ",
   "tarteel_badge_hours10_tip": "10 മണിക്കൂർ ഓതി",
   "tarteel_section": "തർതീൽ",
+  "tarteel_recordings": "റെക്കോർഡിംഗുകൾ നിയന്ത്രിക്കുക",
+  "tarteel_recordings_note":
+      "ഓതലും ആവർത്തനവും ഇന്റർനെറ്റില്ലാതെ പ്രവർത്തിക്കാൻ ഖാരിയെ ഡൗൺലോഡ് ചെയ്യുക. ശബ്ദം everyayah-ൽ നിന്നാണ്, അവകാശം ഖാരിമാർക്കാണ്.",
+  "tarteel_rec_downloading": "ഡൗൺലോഡ് ചെയ്യുന്നു: {r} • {w}",
+  "tarteel_rec_progress": "{t} ആയത്തിൽ {n}",
+  "tarteel_rec_stop": "നിർത്തുക",
+  "tarteel_rec_busy":
+      "ഒരു ഡൗൺലോഡ് നടക്കുന്നു. കാത്തിരിക്കുക അല്ലെങ്കിൽ നിർത്തുക",
+  "tarteel_rec_done": "{w} ഡൗൺലോഡ് ചെയ്തു, ഇന്റർനെറ്റില്ലാതെ പ്രവർത്തിക്കും",
+  "tarteel_rec_failed":
+      "{n} ആയത്തുകൾ ഡൗൺലോഡ് ആയില്ല. നല്ല കണക്ഷനിൽ വീണ്ടും ശ്രമിക്കുക",
+  "tarteel_rec_juz_n": "ജുസ്അ് {n}",
+  "tarteel_rec_none": "ഒന്നും ഡൗൺലോഡ് ചെയ്തിട്ടില്ല",
+  "tarteel_rec_usage": "{n} ആയത്തുകൾ ഡൗൺലോഡ് • {m} MB",
+  "tarteel_rec_choose": "തിരഞ്ഞെടുക്കുക",
+  "tarteel_rec_get_surah": "സൂറ ഡൗൺലോഡ്",
+  "tarteel_rec_get_juz": "ജുസ്അ് ഡൗൺലോഡ്",
+  "tarteel_rec_get_all": "മുഴുവൻ ഖുർആൻ ഡൗൺലോഡ്",
+  "tarteel_rec_get_all_msg":
+      "മുഴുവൻ ഖുർആൻ 6236 ആയത്താണ്, വളരെ സ്ഥലം വേണം (700 MB-ൽ കൂടുതൽ, ഖാരിയനുസരിച്ച് 2 GB വരെ). വൈഫൈ നല്ലത്. തുടങ്ങട്ടെ?",
+  "tarteel_rec_whole": "മുഴുവൻ ഖുർആൻ",
+  "tarteel_rec_delete_all": "ഈ ഖാരിയുടെ ശബ്ദം നീക്കുക",
+  "tarteel_rec_delete_all_msg":
+      "ഈ ഖാരിയുടെ ഡൗൺലോഡ് ചെയ്ത എല്ലാ ശബ്ദവും നീക്കും, വീണ്ടും ഓൺലൈനായി പ്ലേ ചെയ്യും. ഉറപ്പാണോ?",
+  "tarteel_rec_delete_surah": "ഈ സൂറ നീക്കുക",
+  "tarteel_rec_delete_surah_msg":
+      "ഈ ഖാരിക്ക് ഈ സൂറയുടെ ശബ്ദം നീക്കും. ഉറപ്പാണോ?",
 };

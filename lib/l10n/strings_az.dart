@@ -1660,4 +1660,30 @@ const Map<String, String> kStringsAz = {
   "tarteel_badge_hours10": "10 saat",
   "tarteel_badge_hours10_tip": "10 saat oxudun",
   "tarteel_section": "Tərtil",
+  "tarteel_recordings": "Qeydləri idarə et",
+  "tarteel_recordings_note":
+      "Tilavət və təkrarlar internetsiz işləsin deyə qarini yüklə. Səslər everyayah-dandır, hüquqları qarilərindir.",
+  "tarteel_rec_downloading": "Yüklənir: {r} • {w}",
+  "tarteel_rec_progress": "{t} ayədən {n}",
+  "tarteel_rec_stop": "Dayandır",
+  "tarteel_rec_busy": "Yükləmə gedir. Gözlə və ya dayandır",
+  "tarteel_rec_done": "{w} yükləndi, internetsiz işləyir",
+  "tarteel_rec_failed":
+      "{n} ayə yüklənmədi. Daha yaxşı bağlantı ilə yenidən yoxla",
+  "tarteel_rec_juz_n": "{n}-ci cüz",
+  "tarteel_rec_none": "Heç nə yüklənməyib",
+  "tarteel_rec_usage": "{n} ayə yüklənib • {m} MB",
+  "tarteel_rec_choose": "Seç",
+  "tarteel_rec_get_surah": "Surə yüklə",
+  "tarteel_rec_get_juz": "Cüz yüklə",
+  "tarteel_rec_get_all": "Bütün Quranı yüklə",
+  "tarteel_rec_get_all_msg":
+      "Bütün Quran 6236 ayədir və çox yer tələb edir (700 MB-dan çox, qariyə görə 2 GB-a qədər). Wi-Fi ən yaxşısıdır. Başlayaq?",
+  "tarteel_rec_whole": "Bütün Quran",
+  "tarteel_rec_delete_all": "Bu qarinin səslərini sil",
+  "tarteel_rec_delete_all_msg":
+      "Bu qarinin yüklənmiş bütün səsləri silinəcək və yenidən internetdən oxunacaq. Əminsən?",
+  "tarteel_rec_delete_surah": "Bu surəni sil",
+  "tarteel_rec_delete_surah_msg":
+      "Bu qari üçün bu surənin səsləri silinəcək. Əminsən?",
 };

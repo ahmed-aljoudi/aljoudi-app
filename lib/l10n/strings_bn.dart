@@ -1645,4 +1645,30 @@ const Map<String, String> kStringsBn = {
   "tarteel_badge_hours10": "১০ ঘণ্টা",
   "tarteel_badge_hours10_tip": "আপনি ১০ ঘণ্টা তিলাওয়াত করলেন",
   "tarteel_section": "তারতিল",
+  "tarteel_recordings": "রেকর্ডিং পরিচালনা",
+  "tarteel_recordings_note":
+      "ক্বারী ডাউনলোড করুন যাতে তিলাওয়াত ও পুনরাবৃত্তি ইন্টারনেট ছাড়া চলে। অডিও everyayah থেকে, স্বত্ব ক্বারীদের।",
+  "tarteel_rec_downloading": "ডাউনলোড হচ্ছে: {r} • {w}",
+  "tarteel_rec_progress": "{t}টির মধ্যে {n}টি আয়াত",
+  "tarteel_rec_stop": "থামান",
+  "tarteel_rec_busy": "একটি ডাউনলোড চলছে। অপেক্ষা করুন বা থামান",
+  "tarteel_rec_done": "{w} ডাউনলোড হয়েছে, ইন্টারনেট ছাড়া চলবে",
+  "tarteel_rec_failed":
+      "{n}টি আয়াত ডাউনলোড হয়নি। ভালো সংযোগে আবার চেষ্টা করুন",
+  "tarteel_rec_juz_n": "পারা {n}",
+  "tarteel_rec_none": "কিছু ডাউনলোড হয়নি",
+  "tarteel_rec_usage": "{n}টি আয়াত ডাউনলোড • {m} MB",
+  "tarteel_rec_choose": "বাছুন",
+  "tarteel_rec_get_surah": "সূরা ডাউনলোড",
+  "tarteel_rec_get_juz": "পারা ডাউনলোড",
+  "tarteel_rec_get_all": "পুরো কুরআন ডাউনলোড",
+  "tarteel_rec_get_all_msg":
+      "পুরো কুরআন ৬২৩৬ আয়াত এবং অনেক জায়গা লাগে (৭০০ MB-এর বেশি, ক্বারী অনুযায়ী ২ GB পর্যন্ত)। ওয়াই-ফাই ভালো। শুরু করবেন?",
+  "tarteel_rec_whole": "পুরো কুরআন",
+  "tarteel_rec_delete_all": "এই ক্বারীর অডিও মুছুন",
+  "tarteel_rec_delete_all_msg":
+      "এই ক্বারীর সব ডাউনলোড করা অডিও মুছে যাবে এবং আবার অনলাইনে চলবে। নিশ্চিত?",
+  "tarteel_rec_delete_surah": "এই সূরা মুছুন",
+  "tarteel_rec_delete_surah_msg":
+      "এই ক্বারীর জন্য এই সূরার অডিও মুছে যাবে। নিশ্চিত?",
 };

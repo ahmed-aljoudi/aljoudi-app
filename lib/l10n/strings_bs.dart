@@ -1662,4 +1662,30 @@ const Map<String, String> kStringsBs = {
   "tarteel_badge_hours10": "10 sati",
   "tarteel_badge_hours10_tip": "Učio si 10 sati",
   "tarteel_section": "Tertil",
+  "tarteel_recordings": "Upravljaj snimcima",
+  "tarteel_recordings_note":
+      "Preuzmi učača da učenje i ponavljanje rade bez interneta. Zvuk je s everyayah, a prava pripadaju učačima.",
+  "tarteel_rec_downloading": "Preuzima se: {r} • {w}",
+  "tarteel_rec_progress": "{n} od {t} ajeta",
+  "tarteel_rec_stop": "Zaustavi",
+  "tarteel_rec_busy": "Preuzimanje je u toku. Sačekaj ili zaustavi",
+  "tarteel_rec_done": "{w} preuzeto, radi bez interneta",
+  "tarteel_rec_failed":
+      "{n} ajeta nije preuzeto. Pokušaj ponovo s boljom vezom",
+  "tarteel_rec_juz_n": "Džuz {n}",
+  "tarteel_rec_none": "Ništa nije preuzeto",
+  "tarteel_rec_usage": "Preuzeto {n} ajeta • {m} MB",
+  "tarteel_rec_choose": "Odaberi",
+  "tarteel_rec_get_surah": "Preuzmi suru",
+  "tarteel_rec_get_juz": "Preuzmi džuz",
+  "tarteel_rec_get_all": "Preuzmi cijeli Kur'an",
+  "tarteel_rec_get_all_msg":
+      "Cijeli Kur'an ima 6236 ajeta i treba puno prostora (preko 700 MB, do 2 GB zavisno od učača). Najbolje preko Wi-Fi-ja. Početi?",
+  "tarteel_rec_whole": "Cijeli Kur'an",
+  "tarteel_rec_delete_all": "Obriši zvuk ovog učača",
+  "tarteel_rec_delete_all_msg":
+      "Sav preuzeti zvuk ovog učača bit će obrisan i ponovo će se slušati s interneta. Siguran si?",
+  "tarteel_rec_delete_surah": "Obriši ovu suru",
+  "tarteel_rec_delete_surah_msg":
+      "Zvuk ove sure za ovog učača bit će obrisan. Siguran si?",
 };

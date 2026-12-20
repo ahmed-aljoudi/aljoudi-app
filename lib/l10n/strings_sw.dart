@@ -1682,4 +1682,30 @@ const Map<String, String> kStringsSw = {
   "tarteel_badge_hours10": "Saa 10",
   "tarteel_badge_hours10_tip": "Ulisoma kwa saa 10",
   "tarteel_section": "Tartil",
+  "tarteel_recordings": "Simamia rekodi",
+  "tarteel_recordings_note":
+      "Pakua msomaji ili kisomo na marudio vifanye kazi bila mtandao. Sauti zinatoka everyayah, na haki ni za wasomaji.",
+  "tarteel_rec_downloading": "Inapakua: {r} • {w}",
+  "tarteel_rec_progress": "{n} kati ya aya {t}",
+  "tarteel_rec_stop": "Simamisha",
+  "tarteel_rec_busy": "Upakuaji unaendelea. Subiri au usimamishe",
+  "tarteel_rec_done": "{w} imepakuliwa, inafanya kazi bila mtandao",
+  "tarteel_rec_failed":
+      "Aya {n} hazikupakuliwa. Jaribu tena ukiwa na mtandao bora",
+  "tarteel_rec_juz_n": "Juzuu {n}",
+  "tarteel_rec_none": "Hakuna kilichopakuliwa",
+  "tarteel_rec_usage": "Aya {n} zimepakuliwa • {m} MB",
+  "tarteel_rec_choose": "Chagua",
+  "tarteel_rec_get_surah": "Pakua sura",
+  "tarteel_rec_get_juz": "Pakua juzuu",
+  "tarteel_rec_get_all": "Pakua Qur'ani nzima",
+  "tarteel_rec_get_all_msg":
+      "Qur'ani nzima ni aya 6236 na inahitaji nafasi kubwa (zaidi ya MB 700, hadi GB 2 kutegemea msomaji). Wi-Fi ni bora. Tuanze?",
+  "tarteel_rec_whole": "Qur'ani nzima",
+  "tarteel_rec_delete_all": "Futa sauti za msomaji huyu",
+  "tarteel_rec_delete_all_msg":
+      "Sauti zote zilizopakuliwa za msomaji huyu zitafutwa na zitachezwa mtandaoni tena. Una uhakika?",
+  "tarteel_rec_delete_surah": "Futa sura hii",
+  "tarteel_rec_delete_surah_msg":
+      "Sauti za sura hii kwa msomaji huyu zitafutwa. Una uhakika?",
 };

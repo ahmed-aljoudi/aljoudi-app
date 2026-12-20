@@ -1581,4 +1581,30 @@ const Map<String, String> kStringsEn = {
   "tarteel_badge_hours10": "10 hours",
   "tarteel_badge_hours10_tip": "You spent 10 hours reciting",
   "tarteel_section": "Tarteel",
+  "tarteel_recordings": "Manage recordings",
+  "tarteel_recordings_note":
+      "Download a reciter so recitals and repeats work offline. The audio comes from everyayah, and its rights belong to the reciters.",
+  "tarteel_rec_downloading": "Downloading: {r} • {w}",
+  "tarteel_rec_progress": "{n} of {t} ayat",
+  "tarteel_rec_stop": "Stop",
+  "tarteel_rec_busy": "A download is running. Wait for it or stop it",
+  "tarteel_rec_done": "{w} downloaded and works offline",
+  "tarteel_rec_failed":
+      "{n} ayat didn't download. Try again on a better connection",
+  "tarteel_rec_juz_n": "Juz {n}",
+  "tarteel_rec_none": "Nothing downloaded",
+  "tarteel_rec_usage": "{n} ayat downloaded • {m} MB",
+  "tarteel_rec_choose": "Choose",
+  "tarteel_rec_get_surah": "Download a surah",
+  "tarteel_rec_get_juz": "Download a juz",
+  "tarteel_rec_get_all": "Download the whole Quran",
+  "tarteel_rec_get_all_msg":
+      "The whole Quran is 6236 ayat and needs a lot of space (over 700 MB, up to 2 GB depending on the reciter). Wi-Fi is best. Start?",
+  "tarteel_rec_whole": "Whole Quran",
+  "tarteel_rec_delete_all": "Delete this reciter's audio",
+  "tarteel_rec_delete_all_msg":
+      "All downloaded audio for this reciter will be deleted and it will stream again. Are you sure?",
+  "tarteel_rec_delete_surah": "Delete this surah",
+  "tarteel_rec_delete_surah_msg":
+      "This surah's audio for this reciter will be deleted. Are you sure?",
 };

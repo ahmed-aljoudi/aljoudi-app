@@ -7,7 +7,11 @@ import 'package:aljoodi/app.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'dart:convert';
 
+import 'package:aljoodi/data/ayah_reciters.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
+import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
+import 'package:aljoodi/services/ayah_audio_store.dart';
+import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/widgets/quran_font_picker.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_screens.dart';
 import 'package:aljoodi/services/tarteel_log.dart';
@@ -280,4 +284,23 @@ void main() {
       null,
     ),
   );
+
+  testWidgets('99_recordings', (t) async {
+    final d = Directory.systemTemp.createTempSync('rec_prev');
+    AyahAudioStore.debugDir = d;
+    addTearDown(() => AyahAudioStore.debugDir = null);
+    final r = kAyahReciters.first;
+    final rd = Directory('${d.path}/${r.id}')..createSync();
+    for (final s in [1, 112, 113, 114]) {
+      for (var a = 1; a <= QuranService.surah(s).ayahCount; a++) {
+        File(
+          '${rd.path}/${PlayerService.globalAyah(s, a)}.mp3',
+        ).writeAsBytesSync(List.filled(90000, 1));
+      }
+    }
+    await shot(t, '99_recordings', const TarteelRecordingsScreen(), () async {
+      await t.tap(find.byKey(Key('rec_${r.id}')));
+      await t.pump(const Duration(seconds: 1));
+    });
+  });
 }

@@ -1696,4 +1696,30 @@ const Map<String, String> kStringsIt = {
   "tarteel_badge_hours10": "10 ore",
   "tarteel_badge_hours10_tip": "Hai recitato per 10 ore",
   "tarteel_section": "Tartil",
+  "tarteel_recordings": "Gestisci registrazioni",
+  "tarteel_recordings_note":
+      "Scarica un recitatore perché recitazione e ripetizioni funzionino offline. L'audio viene da everyayah e i diritti sono dei recitatori.",
+  "tarteel_rec_downloading": "Download: {r} • {w}",
+  "tarteel_rec_progress": "{n} di {t} versetti",
+  "tarteel_rec_stop": "Ferma",
+  "tarteel_rec_busy": "C'è un download in corso. Aspetta o fermalo",
+  "tarteel_rec_done": "{w} scaricato, funziona offline",
+  "tarteel_rec_failed":
+      "{n} versetti non scaricati. Riprova con una connessione migliore",
+  "tarteel_rec_juz_n": "Juz {n}",
+  "tarteel_rec_none": "Niente scaricato",
+  "tarteel_rec_usage": "{n} versetti scaricati • {m} MB",
+  "tarteel_rec_choose": "Scegli",
+  "tarteel_rec_get_surah": "Scarica una sura",
+  "tarteel_rec_get_juz": "Scarica un juz",
+  "tarteel_rec_get_all": "Scarica tutto il Corano",
+  "tarteel_rec_get_all_msg":
+      "Tutto il Corano sono 6236 versetti e serve molto spazio (oltre 700 MB, fino a 2 GB secondo il recitatore). Meglio con il Wi-Fi. Iniziare?",
+  "tarteel_rec_whole": "Tutto il Corano",
+  "tarteel_rec_delete_all": "Elimina l'audio di questo recitatore",
+  "tarteel_rec_delete_all_msg":
+      "Tutto l'audio scaricato di questo recitatore sarà eliminato e tornerà in streaming. Sei sicuro?",
+  "tarteel_rec_delete_surah": "Elimina questa sura",
+  "tarteel_rec_delete_surah_msg":
+      "L'audio di questa sura per questo recitatore sarà eliminato. Sei sicuro?",
 };

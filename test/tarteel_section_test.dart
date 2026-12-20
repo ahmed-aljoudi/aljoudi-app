@@ -1,9 +1,14 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:aljoodi/data/ayah_reciters.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_play_sheet.dart';
+import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_screens.dart';
+import 'package:aljoodi/services/ayah_audio_store.dart';
 import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/recite_session.dart';
@@ -11,6 +16,8 @@ import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/services/tarteel_log.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -169,11 +176,97 @@ void main() {
     });
   });
 
+  group('تنزيل أصوات القرّاء', () {
+    late Directory dir;
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('ayah_audio');
+      AyahAudioStore.debugDir = dir;
+    });
+    tearDown(() {
+      AyahAudioStore.debugDir = null;
+      AyahAudioStore.clientFactory = http.Client.new;
+      dir.deleteSync(recursive: true);
+    });
+
+    // ملف mp3 صغير (يبدي بـ ID3) حتى ينقبل
+    final mp3 = Uint8List.fromList([0x49, 0x44, 0x33, ...List.filled(2000, 7)]);
+
+    test('ينزّل سورة الإخلاص، والتشغيل يلگاها، والمسح يشيلها', () async {
+      final asked = <String>[];
+      AyahAudioStore.clientFactory = () => MockClient((req) async {
+        asked.add(req.url.toString());
+        return http.Response.bytes(mp3, 200);
+      });
+      final r = kAyahReciters.first;
+      final failed = await AyahAudioStore.download(
+        r,
+        PlayerService.rangeAyahs(112, 1, 112, 4),
+        label: 'الإخلاص',
+      );
+      expect(failed, 0);
+      expect(asked.length, 4);
+      expect(asked.first, startsWith('https://cdn.islamic.network/'));
+      expect(AyahAudioStore.surahCount(r.id, 112), 4);
+      final g = PlayerService.globalAyah(112, 1);
+      expect(AyahAudioStore.localFile(r.id, g), isNotNull);
+      final (n, bytes) = AyahAudioStore.usage(r.id);
+      expect(n, 4);
+      expect(bytes, 4 * mp3.length);
+      // مرة ثانية ما ينزل اللي نازل
+      asked.clear();
+      await AyahAudioStore.download(
+        r,
+        PlayerService.rangeAyahs(112, 1, 112, 4),
+        label: 'الإخلاص',
+      );
+      expect(asked, isEmpty);
+      await AyahAudioStore.deleteSurah(r.id, 112);
+      expect(AyahAudioStore.surahCount(r.id, 112), 0);
+      expect(AyahAudioStore.localFile(r.id, g), isNull);
+    });
+
+    test('صفحة خطأ بدل الصوت ما تنحفظ، وتنحسب ما نزلت', () async {
+      AyahAudioStore.clientFactory = () => MockClient(
+        (req) async => http.Response('<html>not found</html>', 404),
+      );
+      final r = kAyahReciters.first;
+      final failed = await AyahAudioStore.download(
+        r,
+        PlayerService.rangeAyahs(108, 1, 108, 3),
+        label: 'الكوثر',
+      );
+      expect(failed, 3);
+      expect(AyahAudioStore.surahCount(r.id, 108), 0);
+      expect(
+        dir
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.part')),
+        isEmpty,
+      );
+    });
+
+    test('مسح القارئ كله', () async {
+      AyahAudioStore.clientFactory = () =>
+          MockClient((req) async => http.Response.bytes(mp3, 200));
+      final r = kAyahReciters[1];
+      await AyahAudioStore.download(
+        r,
+        PlayerService.rangeAyahs(1, 1, 1, 7),
+        label: 'الفاتحة',
+      );
+      expect(AyahAudioStore.usage(r.id).$1, 7);
+      await AyahAudioStore.deleteReciter(r.id);
+      expect(AyahAudioStore.usage(r.id).$1, 0);
+    });
+  });
+
   group('الشاشات', () {
     Future<SettingsService> pump(
       WidgetTester tester,
       Widget home, [
       Map<String, Object> prefs = const {},
+      double height = 900,
     ]) async {
       SharedPreferences.setMockInitialValues({
         'language': 'ar',
@@ -182,7 +275,7 @@ void main() {
         ...prefs,
       });
       final s = SettingsService(await SharedPreferences.getInstance());
-      await tester.binding.setSurfaceSize(const Size(412, 900));
+      await tester.binding.setSurfaceSize(Size(412, height));
       await tester.pumpWidget(
         AppScope(
           settings: s,
@@ -202,6 +295,8 @@ void main() {
       final s = await pump(
         tester,
         const Scaffold(body: TarteelPlayPanel(page: 2, surah: 2, ayah: 1)),
+        const {},
+        1800,
       );
       expect(find.text('حدد الآيات'), findsOneWidget);
       await tester.ensureVisible(find.byKey(const Key('play_speed_1.25')));
@@ -329,6 +424,45 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.byKey(const Key('badge_juz')), findsOneWidget);
+    });
+
+    testWidgets('إدارة التسجيلات: القرّاء وحجمهم، والمسح بضغطتين وتأكيد', (
+      tester,
+    ) async {
+      final dir = Directory.systemTemp.createTempSync('rec_screen');
+      AyahAudioStore.debugDir = dir;
+      addTearDown(() {
+        AyahAudioStore.debugDir = null;
+        dir.deleteSync(recursive: true);
+      });
+      final r = kAyahReciters.first;
+      final rd = Directory('${dir.path}/${r.id}')..createSync();
+      for (var a = 1; a <= 4; a++) {
+        File(
+          '${rd.path}/${PlayerService.globalAyah(112, a)}.mp3',
+        ).writeAsBytesSync(List.filled(1000, 1));
+      }
+      await pump(tester, const TarteelRecordingsScreen(), const {}, 2400);
+      expect(find.byKey(Key('rec_${r.id}')), findsOneWidget);
+      await tester.tap(find.byKey(Key('rec_${r.id}')));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(Key('rec_has_${r.id}_112')), findsOneWidget);
+      // الزر الأول من الضغطتين (نستدعيه مباشرة لأن سطح الفحص أطول من الشاشة)
+      tester
+          .widget<ButtonStyleButton>(find.byKey(Key('rec_delete_${r.id}')))
+          .onPressed!();
+      await tester.pump(const Duration(milliseconds: 400));
+      // ما ينمسح شي قبل التأكيد
+      expect(AyahAudioStore.usage(r.id).$1, 4);
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(FilledButton),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(AyahAudioStore.usage(r.id).$1, 0);
     });
   });
 }

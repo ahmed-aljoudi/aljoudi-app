@@ -7,6 +7,7 @@ import '../../services/quran_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import 'tarteel_recordings_screen.dart';
 import 'tarteel_widgets.dart';
 
 /// سرعات التلاوة المتاحة
@@ -350,6 +351,19 @@ class _TarteelPlayPanelState extends State<TarteelPlayPanel> {
                 onChanged: (v) {
                   if (v != null) s.setAyahReciter(v);
                 },
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: OutlinedButton.icon(
+                  key: const Key('play_downloads'),
+                  icon: const Icon(Icons.download_for_offline_rounded),
+                  label: Text(context.tr('tarteel_recordings')),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const TarteelRecordingsScreen(),
+                    ),
+                  ),
+                ),
               ),
               _heading('tarteel_speed'),
               _chips<double>(

@@ -1696,4 +1696,30 @@ const Map<String, String> kStringsMs = {
   "tarteel_badge_hours10": "10 jam",
   "tarteel_badge_hours10_tip": "Anda membaca selama 10 jam",
   "tarteel_section": "Tartil",
+  "tarteel_recordings": "Urus rakaman",
+  "tarteel_recordings_note":
+      "Muat turun qari supaya bacaan dan ulangan berfungsi tanpa internet. Audio dari everyayah, haknya milik para qari.",
+  "tarteel_rec_downloading": "Memuat turun: {r} • {w}",
+  "tarteel_rec_progress": "{n} daripada {t} ayat",
+  "tarteel_rec_stop": "Hentikan",
+  "tarteel_rec_busy": "Ada muat turun sedang berjalan. Tunggu atau hentikan",
+  "tarteel_rec_done": "{w} dimuat turun, berfungsi tanpa internet",
+  "tarteel_rec_failed":
+      "{n} ayat gagal dimuat turun. Cuba lagi dengan sambungan lebih baik",
+  "tarteel_rec_juz_n": "Juzuk {n}",
+  "tarteel_rec_none": "Tiada yang dimuat turun",
+  "tarteel_rec_usage": "{n} ayat dimuat turun • {m} MB",
+  "tarteel_rec_choose": "Pilih",
+  "tarteel_rec_get_surah": "Muat turun surah",
+  "tarteel_rec_get_juz": "Muat turun juzuk",
+  "tarteel_rec_get_all": "Muat turun seluruh al-Quran",
+  "tarteel_rec_get_all_msg":
+      "Seluruh al-Quran 6236 ayat dan perlukan ruang besar (lebih 700 MB, hingga 2 GB bergantung qari). Lebih baik guna Wi-Fi. Mula?",
+  "tarteel_rec_whole": "Seluruh al-Quran",
+  "tarteel_rec_delete_all": "Padam audio qari ini",
+  "tarteel_rec_delete_all_msg":
+      "Semua audio dimuat turun bagi qari ini akan dipadam dan dimainkan dalam talian semula. Pasti?",
+  "tarteel_rec_delete_surah": "Padam surah ini",
+  "tarteel_rec_delete_surah_msg":
+      "Audio surah ini bagi qari ini akan dipadam. Pasti?",
 };

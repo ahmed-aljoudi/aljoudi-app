@@ -1708,4 +1708,31 @@ const Map<String, String> kStringsTa = {
   "tarteel_badge_hours10": "10 மணி நேரம்",
   "tarteel_badge_hours10_tip": "10 மணி நேரம் ஓதினீர்கள்",
   "tarteel_section": "தர்தீல்",
+  "tarteel_recordings": "பதிவுகளை நிர்வகி",
+  "tarteel_recordings_note":
+      "ஓதலும் மீண்டும் ஓதலும் இணையமின்றி இயங்க காரியைப் பதிவிறக்குங்கள். ஒலி everyayah-இலிருந்து, உரிமை காரிகளுக்கு.",
+  "tarteel_rec_downloading": "பதிவிறக்குகிறது: {r} • {w}",
+  "tarteel_rec_progress": "{t} ஆயத்துகளில் {n}",
+  "tarteel_rec_stop": "நிறுத்து",
+  "tarteel_rec_busy":
+      "ஒரு பதிவிறக்கம் நடக்கிறது. காத்திருங்கள் அல்லது நிறுத்துங்கள்",
+  "tarteel_rec_done": "{w} பதிவிறக்கப்பட்டது, இணையமின்றி இயங்கும்",
+  "tarteel_rec_failed":
+      "{n} ஆயத்துகள் பதிவிறக்கப்படவில்லை. நல்ல இணைப்பில் மீண்டும் முயலுங்கள்",
+  "tarteel_rec_juz_n": "ஜுஸ்உ {n}",
+  "tarteel_rec_none": "எதுவும் பதிவிறக்கப்படவில்லை",
+  "tarteel_rec_usage": "{n} ஆயத்துகள் பதிவிறக்கம் • {m} MB",
+  "tarteel_rec_choose": "தேர்வு செய்",
+  "tarteel_rec_get_surah": "சூரா பதிவிறக்கு",
+  "tarteel_rec_get_juz": "ஜுஸ்உ பதிவிறக்கு",
+  "tarteel_rec_get_all": "முழு குர்ஆனைப் பதிவிறக்கு",
+  "tarteel_rec_get_all_msg":
+      "முழு குர்ஆன் 6236 ஆயத்துகள், நிறைய இடம் தேவை (700 MB-க்கு மேல், காரியைப் பொறுத்து 2 GB வரை). வைஃபை சிறந்தது. தொடங்கவா?",
+  "tarteel_rec_whole": "முழு குர்ஆன்",
+  "tarteel_rec_delete_all": "இந்தக் காரியின் ஒலியை நீக்கு",
+  "tarteel_rec_delete_all_msg":
+      "இந்தக் காரியின் பதிவிறக்கிய எல்லா ஒலியும் நீக்கப்படும், மீண்டும் இணையத்தில் இயங்கும். உறுதியா?",
+  "tarteel_rec_delete_surah": "இந்தச் சூராவை நீக்கு",
+  "tarteel_rec_delete_surah_msg":
+      "இந்தக் காரிக்கான இந்தச் சூராவின் ஒலி நீக்கப்படும். உறுதியா?",
 };

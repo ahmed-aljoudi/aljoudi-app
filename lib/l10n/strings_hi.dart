@@ -1654,4 +1654,30 @@ const Map<String, String> kStringsHi = {
   "tarteel_badge_hours10": "10 घंटे",
   "tarteel_badge_hours10_tip": "आपने 10 घंटे तिलावत की",
   "tarteel_section": "तरतील",
+  "tarteel_recordings": "रिकॉर्डिंग प्रबंधित करें",
+  "tarteel_recordings_note":
+      "क़ारी डाउनलोड करें ताकि तिलावत और दोहराव बिना इंटरनेट चलें। आवाज़ everyayah से है और अधिकार क़ारियों के हैं।",
+  "tarteel_rec_downloading": "डाउनलोड हो रहा है: {r} • {w}",
+  "tarteel_rec_progress": "{t} में से {n} आयतें",
+  "tarteel_rec_stop": "रोकें",
+  "tarteel_rec_busy": "एक डाउनलोड चल रहा है। इंतज़ार करें या रोकें",
+  "tarteel_rec_done": "{w} डाउनलोड हुआ, बिना इंटरनेट चलेगा",
+  "tarteel_rec_failed":
+      "{n} आयतें डाउनलोड नहीं हुईं। बेहतर इंटरनेट पर फिर कोशिश करें",
+  "tarteel_rec_juz_n": "पारा {n}",
+  "tarteel_rec_none": "कुछ डाउनलोड नहीं",
+  "tarteel_rec_usage": "{n} आयतें डाउनलोड • {m} MB",
+  "tarteel_rec_choose": "चुनें",
+  "tarteel_rec_get_surah": "सूरह डाउनलोड करें",
+  "tarteel_rec_get_juz": "पारा डाउनलोड करें",
+  "tarteel_rec_get_all": "पूरा क़ुरआन डाउनलोड करें",
+  "tarteel_rec_get_all_msg":
+      "पूरा क़ुरआन 6236 आयतें है और बहुत जगह चाहिए (700 MB से ज़्यादा, क़ारी के हिसाब से 2 GB तक)। वाई-फ़ाई बेहतर है। शुरू करें?",
+  "tarteel_rec_whole": "पूरा क़ुरआन",
+  "tarteel_rec_delete_all": "इस क़ारी की आवाज़ें हटाएँ",
+  "tarteel_rec_delete_all_msg":
+      "इस क़ारी की सारी डाउनलोड आवाज़ें हट जाएँगी और फिर ऑनलाइन चलेंगी। पक्का?",
+  "tarteel_rec_delete_surah": "यह सूरह हटाएँ",
+  "tarteel_rec_delete_surah_msg":
+      "इस क़ारी के लिए इस सूरह की आवाज़ें हट जाएँगी। पक्का?",
 };

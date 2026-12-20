@@ -1676,4 +1676,30 @@ const Map<String, String> kStringsHa = {
   "tarteel_badge_hours10": "Awa 10",
   "tarteel_badge_hours10_tip": "Ka yi karatu na awa 10",
   "tarteel_section": "Tartil",
+  "tarteel_recordings": "Sarrafa rikodi",
+  "tarteel_recordings_note":
+      "Sauke makaranci domin karatu da maimaitawa su yi aiki ba tare da intanet ba. Sautin daga everyayah ne, kuma haƙƙinsa na makaranta ne.",
+  "tarteel_rec_downloading": "Ana saukewa: {r} • {w}",
+  "tarteel_rec_progress": "{n} cikin ayoyi {t}",
+  "tarteel_rec_stop": "Dakata",
+  "tarteel_rec_busy": "Ana wani saukewa. Jira ko ka dakatar",
+  "tarteel_rec_done": "An sauke {w}, yana aiki ba intanet",
+  "tarteel_rec_failed":
+      "Ayoyi {n} ba su sauka ba. Sake gwadawa da intanet mai kyau",
+  "tarteel_rec_juz_n": "Izu {n}",
+  "tarteel_rec_none": "Ba a sauke komai ba",
+  "tarteel_rec_usage": "An sauke ayoyi {n} • {m} MB",
+  "tarteel_rec_choose": "Zaɓa",
+  "tarteel_rec_get_surah": "Sauke sura",
+  "tarteel_rec_get_juz": "Sauke izu",
+  "tarteel_rec_get_all": "Sauke Alƙur'ani duka",
+  "tarteel_rec_get_all_msg":
+      "Alƙur'ani duka ayoyi 6236 ne kuma yana buƙatar wuri mai yawa (sama da MB 700, har GB 2 gwargwadon makaranci). Wi-Fi ya fi kyau. Mu fara?",
+  "tarteel_rec_whole": "Alƙur'ani duka",
+  "tarteel_rec_delete_all": "Goge sautin wannan makaranci",
+  "tarteel_rec_delete_all_msg":
+      "Za a goge duk sautin da aka sauke na wannan makaranci kuma za a sake ji ta intanet. Ka tabbata?",
+  "tarteel_rec_delete_surah": "Goge wannan sura",
+  "tarteel_rec_delete_surah_msg":
+      "Za a goge sautin wannan sura na wannan makaranci. Ka tabbata?",
 };

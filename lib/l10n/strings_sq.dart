@@ -1675,4 +1675,30 @@ const Map<String, String> kStringsSq = {
   "tarteel_badge_hours10": "10 orë",
   "tarteel_badge_hours10_tip": "Lexove 10 orë",
   "tarteel_section": "Tertil",
+  "tarteel_recordings": "Menaxho regjistrimet",
+  "tarteel_recordings_note":
+      "Shkarko një lexues që leximi dhe përsëritjet të punojnë pa internet. Audio vjen nga everyayah, të drejtat u përkasin lexuesve.",
+  "tarteel_rec_downloading": "Po shkarkohet: {r} • {w}",
+  "tarteel_rec_progress": "{n} nga {t} ajete",
+  "tarteel_rec_stop": "Ndalo",
+  "tarteel_rec_busy": "Po shkon një shkarkim. Prit ose ndaloje",
+  "tarteel_rec_done": "{w} u shkarkua, punon pa internet",
+  "tarteel_rec_failed":
+      "{n} ajete nuk u shkarkuan. Provo sërish me lidhje më të mirë",
+  "tarteel_rec_juz_n": "Xhuzi {n}",
+  "tarteel_rec_none": "Asgjë e shkarkuar",
+  "tarteel_rec_usage": "{n} ajete të shkarkuara • {m} MB",
+  "tarteel_rec_choose": "Zgjidh",
+  "tarteel_rec_get_surah": "Shkarko një sure",
+  "tarteel_rec_get_juz": "Shkarko një xhuz",
+  "tarteel_rec_get_all": "Shkarko gjithë Kuranin",
+  "tarteel_rec_get_all_msg":
+      "Gjithë Kurani ka 6236 ajete dhe kërkon shumë hapësirë (mbi 700 MB, deri në 2 GB sipas lexuesit). Më mirë me Wi-Fi. Fillojmë?",
+  "tarteel_rec_whole": "Gjithë Kurani",
+  "tarteel_rec_delete_all": "Fshi audion e këtij lexuesi",
+  "tarteel_rec_delete_all_msg":
+      "I gjithë audio i shkarkuar i këtij lexuesi do të fshihet dhe do të luhet sërish online. Je i sigurt?",
+  "tarteel_rec_delete_surah": "Fshi këtë sure",
+  "tarteel_rec_delete_surah_msg":
+      "Audio e kësaj sureje për këtë lexues do të fshihet. Je i sigurt?",
 };

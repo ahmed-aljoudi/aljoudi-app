@@ -1635,4 +1635,29 @@ const Map<String, String> kStringsPs = {
   "tarteel_badge_hours10": "۱۰ ساعته",
   "tarteel_badge_hours10_tip": "تا ۱۰ ساعته تلاوت وکړ",
   "tarteel_section": "ترتیل",
+  "tarteel_recordings": "ثبتونه اداره کړه",
+  "tarteel_recordings_note":
+      "قاري ښکته کړه چې تلاوت او تکرار بې انټرنېټه وچلېږي. غږونه له everyayah دي او حقونه یې د قاریانو دي.",
+  "tarteel_rec_downloading": "ښکته کېږي: {r} • {w}",
+  "tarteel_rec_progress": "له {t} آیتونو {n}",
+  "tarteel_rec_stop": "ودروه",
+  "tarteel_rec_busy": "یو ښکته کول روان دی. انتظار وکړه یا یې ودروه",
+  "tarteel_rec_done": "{w} ښکته شو، بې انټرنېټه چلېږي",
+  "tarteel_rec_failed": "{n} آیتونه ښکته نه شول. په ښه انټرنېټ بیا هڅه وکړه",
+  "tarteel_rec_juz_n": "{n} پاره",
+  "tarteel_rec_none": "هیڅ نه دي ښکته شوي",
+  "tarteel_rec_usage": "{n} آیتونه ښکته شوي • {m} MB",
+  "tarteel_rec_choose": "وټاکه",
+  "tarteel_rec_get_surah": "سورت ښکته کړه",
+  "tarteel_rec_get_juz": "پاره ښکته کړه",
+  "tarteel_rec_get_all": "ټول قرآن ښکته کړه",
+  "tarteel_rec_get_all_msg":
+      "ټول قرآن ۶۲۳۶ آیتونه دي او ډېر ځای غواړي (له ۷۰۰ MB ډېر، د قاري له مخې تر ۲ GB). وای فای غوره دی. پیل یې کړو؟",
+  "tarteel_rec_whole": "ټول قرآن",
+  "tarteel_rec_delete_all": "د دې قاري غږونه پاک کړه",
+  "tarteel_rec_delete_all_msg":
+      "د دې قاري ټول ښکته شوي غږونه به پاک شي او بیا به آنلاین واورېدل شي. ډاډه یې؟",
+  "tarteel_rec_delete_surah": "دا سورت پاک کړه",
+  "tarteel_rec_delete_surah_msg":
+      "د دې قاري لپاره د دې سورت غږونه به پاک شي. ډاډه یې؟",
 };

@@ -1679,4 +1679,30 @@ const Map<String, String> kStringsUz = {
   "tarteel_badge_hours10": "10 soat",
   "tarteel_badge_hours10_tip": "10 soat tilovat qildingiz",
   "tarteel_section": "Tartil",
+  "tarteel_recordings": "Yozuvlarni boshqarish",
+  "tarteel_recordings_note":
+      "Tilovat va takrorlar internetsiz ishlashi uchun qorini yuklab oling. Ovozlar everyayah’dan, huquqlari qorilarniki.",
+  "tarteel_rec_downloading": "Yuklanmoqda: {r} • {w}",
+  "tarteel_rec_progress": "{t} oyatdan {n}",
+  "tarteel_rec_stop": "To‘xtat",
+  "tarteel_rec_busy": "Yuklash davom etmoqda. Kuting yoki to‘xtating",
+  "tarteel_rec_done": "{w} yuklandi, internetsiz ishlaydi",
+  "tarteel_rec_failed":
+      "{n} oyat yuklanmadi. Yaxshiroq aloqada qayta urinib ko‘ring",
+  "tarteel_rec_juz_n": "{n}-pora",
+  "tarteel_rec_none": "Hech narsa yuklanmagan",
+  "tarteel_rec_usage": "{n} oyat yuklangan • {m} MB",
+  "tarteel_rec_choose": "Tanlash",
+  "tarteel_rec_get_surah": "Sura yuklash",
+  "tarteel_rec_get_juz": "Pora yuklash",
+  "tarteel_rec_get_all": "Butun Qur’onni yuklash",
+  "tarteel_rec_get_all_msg":
+      "Butun Qur’on 6236 oyat va ko‘p joy talab qiladi (700 MB dan ortiq, qoriga qarab 2 GB gacha). Wi-Fi yaxshiroq. Boshlaymizmi?",
+  "tarteel_rec_whole": "Butun Qur’on",
+  "tarteel_rec_delete_all": "Bu qori ovozlarini o‘chirish",
+  "tarteel_rec_delete_all_msg":
+      "Bu qorining yuklangan barcha ovozlari o‘chiriladi va yana onlayn ijro etiladi. Ishonchingiz komilmi?",
+  "tarteel_rec_delete_surah": "Bu surani o‘chirish",
+  "tarteel_rec_delete_surah_msg":
+      "Bu qori uchun ushbu sura ovozlari o‘chiriladi. Ishonchingiz komilmi?",
 };
