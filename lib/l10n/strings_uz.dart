@@ -1705,4 +1705,8 @@ const Map<String, String> kStringsUz = {
   "tarteel_rec_delete_surah": "Bu surani o‘chirish",
   "tarteel_rec_delete_surah_msg":
       "Bu qori uchun ushbu sura ovozlari o‘chiriladi. Ishonchingiz komilmi?",
+  "bell_on_tip": "{prayer}: ovoz bilan chaladi. Faqat tebranish uchun bosing",
+  "bell_muted_tip": "{prayer}: faqat tebranish. Ovoz uchun bosing",
+  "bell_now_on": "{prayer} yana ovoz bilan chaladi",
+  "bell_now_muted": "{prayer} endi faqat tebranadi",
 };

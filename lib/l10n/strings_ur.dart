@@ -1670,4 +1670,8 @@ const Map<String, String> kStringsUr = {
   "tarteel_rec_delete_surah": "یہ سورہ حذف کریں",
   "tarteel_rec_delete_surah_msg":
       "اس قاری کے لیے اس سورہ کی آوازیں حذف ہو جائیں گی۔ کیا آپ کو یقین ہے؟",
+  "bell_on_tip": "{prayer}: آواز سے بجے گا۔ صرف وائبریشن کے لیے دبائیں",
+  "bell_muted_tip": "{prayer}: صرف وائبریشن۔ آواز کے لیے دبائیں",
+  "bell_now_on": "{prayer} دوبارہ آواز سے بجے گا",
+  "bell_now_muted": "{prayer} اب صرف وائبریشن پر ہے",
 };

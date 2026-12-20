@@ -1722,4 +1722,8 @@ const Map<String, String> kStringsMs = {
   "tarteel_rec_delete_surah": "Padam surah ini",
   "tarteel_rec_delete_surah_msg":
       "Audio surah ini bagi qari ini akan dipadam. Pasti?",
+  "bell_on_tip": "{prayer}: berbunyi. Ketik untuk getar sahaja",
+  "bell_muted_tip": "{prayer}: getar sahaja. Ketik supaya berbunyi semula",
+  "bell_now_on": "{prayer} berbunyi semula",
+  "bell_now_muted": "{prayer} kini getar sahaja",
 };

@@ -1724,4 +1724,9 @@ const Map<String, String> kStringsMl = {
   "tarteel_rec_delete_surah": "ഈ സൂറ നീക്കുക",
   "tarteel_rec_delete_surah_msg":
       "ഈ ഖാരിക്ക് ഈ സൂറയുടെ ശബ്ദം നീക്കും. ഉറപ്പാണോ?",
+  "bell_on_tip":
+      "{prayer}: ശബ്ദത്തോടെ മുഴങ്ങും. വൈബ്രേറ്റ് മാത്രത്തിന് ടാപ്പ് ചെയ്യുക",
+  "bell_muted_tip": "{prayer}: വൈബ്രേറ്റ് മാത്രം. ശബ്ദത്തിന് ടാപ്പ് ചെയ്യുക",
+  "bell_now_on": "{prayer} വീണ്ടും ശബ്ദത്തോടെ മുഴങ്ങും",
+  "bell_now_muted": "{prayer} ഇപ്പോൾ വൈബ്രേറ്റ് മാത്രം",
 };

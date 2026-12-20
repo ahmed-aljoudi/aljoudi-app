@@ -1669,4 +1669,8 @@ const Map<String, String> kStringsTr = {
   "tarteel_rec_delete_surah": "Bu sureyi sil",
   "tarteel_rec_delete_surah_msg":
       "Bu kâri için bu surenin sesleri silinecek. Emin misin?",
+  "bell_on_tip": "{prayer}: sesli çalar. Sadece titreşim için dokun",
+  "bell_muted_tip": "{prayer}: sadece titreşim. Sesli çalması için dokun",
+  "bell_now_on": "{prayer} yeniden sesli çalacak",
+  "bell_now_muted": "{prayer} artık sadece titreşimli",
 };

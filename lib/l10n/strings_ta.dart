@@ -1735,4 +1735,9 @@ const Map<String, String> kStringsTa = {
   "tarteel_rec_delete_surah": "இந்தச் சூராவை நீக்கு",
   "tarteel_rec_delete_surah_msg":
       "இந்தக் காரிக்கான இந்தச் சூராவின் ஒலி நீக்கப்படும். உறுதியா?",
+  "bell_on_tip":
+      "{prayer}: ஒலியுடன் ஒலிக்கும். அதிர்வு மட்டும் வேண்டுமெனில் தட்டுங்கள்",
+  "bell_muted_tip": "{prayer}: அதிர்வு மட்டும். ஒலிக்கத் தட்டுங்கள்",
+  "bell_now_on": "{prayer} மீண்டும் ஒலியுடன் ஒலிக்கும்",
+  "bell_now_muted": "{prayer} இப்போது அதிர்வு மட்டும்",
 };

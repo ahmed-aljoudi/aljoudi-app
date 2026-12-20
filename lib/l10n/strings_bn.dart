@@ -1671,4 +1671,8 @@ const Map<String, String> kStringsBn = {
   "tarteel_rec_delete_surah": "এই সূরা মুছুন",
   "tarteel_rec_delete_surah_msg":
       "এই ক্বারীর জন্য এই সূরার অডিও মুছে যাবে। নিশ্চিত?",
+  "bell_on_tip": "{prayer}: শব্দে বাজবে। শুধু কম্পনের জন্য চাপুন",
+  "bell_muted_tip": "{prayer}: শুধু কম্পন। শব্দের জন্য চাপুন",
+  "bell_now_on": "{prayer} আবার শব্দে বাজবে",
+  "bell_now_muted": "{prayer} এখন শুধু কম্পন",
 };

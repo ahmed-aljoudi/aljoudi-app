@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:aljoodi/data/ayah_reciters.dart';
+import 'package:aljoodi/screens/home_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_play_sheet.dart';
@@ -463,6 +464,37 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
       expect(AyahAudioStore.usage(r.id).$1, 0);
+    });
+
+    testWidgets('جرس الصلاة: دكّة تخليها هزاز، ودكّة ترجّعها تدك', (
+      tester,
+    ) async {
+      final s = await pump(
+        tester,
+        HomeScreen(onOpenTab: (_) {}),
+        const {},
+        2400,
+      );
+      final key0 = s.notificationKey;
+      expect(find.byKey(const Key('bell_dhuhr')), findsOneWidget);
+      expect(find.byKey(const Key('bell_sunrise')), findsNothing);
+      expect(s.isPrayerMuted('dhuhr'), isFalse);
+      tester
+          .widget<IconButton>(find.byKey(const Key('bell_dhuhr')))
+          .onPressed!();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(s.isPrayerMuted('dhuhr'), isTrue);
+      expect(s.isPrayerMuted('fajr'), isFalse);
+      expect(s.notificationKey, isNot(key0));
+      expect(find.text('الظهر صار هزاز بلا صوت'), findsOneWidget);
+      tester
+          .widget<IconButton>(find.byKey(const Key('bell_dhuhr')))
+          .onPressed!();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(s.isPrayerMuted('dhuhr'), isFalse);
+      expect(s.notificationKey, key0);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 5));
     });
   });
 }

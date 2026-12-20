@@ -1701,4 +1701,8 @@ const Map<String, String> kStringsSq = {
   "tarteel_rec_delete_surah": "Fshi këtë sure",
   "tarteel_rec_delete_surah_msg":
       "Audio e kësaj sureje për këtë lexues do të fshihet. Je i sigurt?",
+  "bell_on_tip": "{prayer}: bie me zë. Prek për vetëm dridhje",
+  "bell_muted_tip": "{prayer}: vetëm dridhje. Prek që të bjerë me zë",
+  "bell_now_on": "{prayer} bie sërish me zë",
+  "bell_now_muted": "{prayer} tani vetëm dridhet",
 };

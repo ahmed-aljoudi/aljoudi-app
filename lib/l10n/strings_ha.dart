@@ -1702,4 +1702,8 @@ const Map<String, String> kStringsHa = {
   "tarteel_rec_delete_surah": "Goge wannan sura",
   "tarteel_rec_delete_surah_msg":
       "Za a goge sautin wannan sura na wannan makaranci. Ka tabbata?",
+  "bell_on_tip": "{prayer}: zai yi kara. Taɓa don jijjiga kawai",
+  "bell_muted_tip": "{prayer}: jijjiga kawai. Taɓa don ya sake kara",
+  "bell_now_on": "{prayer} zai sake yin kara",
+  "bell_now_muted": "{prayer} yanzu jijjiga ne kawai",
 };

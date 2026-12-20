@@ -1680,4 +1680,8 @@ const Map<String, String> kStringsHi = {
   "tarteel_rec_delete_surah": "यह सूरह हटाएँ",
   "tarteel_rec_delete_surah_msg":
       "इस क़ारी के लिए इस सूरह की आवाज़ें हट जाएँगी। पक्का?",
+  "bell_on_tip": "{prayer}: आवाज़ से बजेगा। सिर्फ़ वाइब्रेशन के लिए दबाएँ",
+  "bell_muted_tip": "{prayer}: सिर्फ़ वाइब्रेशन। आवाज़ के लिए दबाएँ",
+  "bell_now_on": "{prayer} फिर से आवाज़ से बजेगा",
+  "bell_now_muted": "{prayer} अब सिर्फ़ वाइब्रेट होगा",
 };

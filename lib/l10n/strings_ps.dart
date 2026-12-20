@@ -1660,4 +1660,8 @@ const Map<String, String> kStringsPs = {
   "tarteel_rec_delete_surah": "دا سورت پاک کړه",
   "tarteel_rec_delete_surah_msg":
       "د دې قاري لپاره د دې سورت غږونه به پاک شي. ډاډه یې؟",
+  "bell_on_tip": "{prayer}: په غږ سره زنګ وهي. یوازې لړزې لپاره کېکاږه",
+  "bell_muted_tip": "{prayer}: یوازې لړزه. د زنګ لپاره کېکاږه",
+  "bell_now_on": "{prayer} بیا په غږ زنګ وهي",
+  "bell_now_muted": "{prayer} اوس یوازې لړزېږي",
 };

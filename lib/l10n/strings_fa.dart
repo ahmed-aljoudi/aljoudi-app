@@ -1665,4 +1665,8 @@ const Map<String, String> kStringsFa = {
   "tarteel_rec_delete_surah": "حذف این سوره",
   "tarteel_rec_delete_surah_msg":
       "صداهای این سوره برای این قاری حذف می‌شود. مطمئنید؟",
+  "bell_on_tip": "{prayer}: با صدا زنگ می‌زند. برای فقط لرزش بزنید",
+  "bell_muted_tip": "{prayer}: فقط لرزش. برای زنگ دوباره بزنید",
+  "bell_now_on": "{prayer} دوباره با صدا زنگ می‌زند",
+  "bell_now_muted": "{prayer} حالا فقط می‌لرزد",
 };

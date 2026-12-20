@@ -1708,4 +1708,8 @@ const Map<String, String> kStringsSw = {
   "tarteel_rec_delete_surah": "Futa sura hii",
   "tarteel_rec_delete_surah_msg":
       "Sauti za sura hii kwa msomaji huyu zitafutwa. Una uhakika?",
+  "bell_on_tip": "{prayer}: inalia kwa sauti. Gusa kwa mtetemo tu",
+  "bell_muted_tip": "{prayer}: mtetemo tu. Gusa ilie tena",
+  "bell_now_on": "{prayer} italia kwa sauti tena",
+  "bell_now_muted": "{prayer} sasa ni mtetemo tu",
 };

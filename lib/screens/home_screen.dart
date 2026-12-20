@@ -455,8 +455,38 @@ class _PrayerList extends StatelessWidget {
               color: small ? AppColors.textSoft : AppColors.text,
             ),
           ),
+          if (p.isPrayer) _bell(context, p) else const SizedBox(width: 44),
         ],
       ),
+    );
+  }
+
+  /// جرس يمّ وقت الصلاة: دكّة تخليها تدك بالصوت أو صامتة (إشعار بلا صوت)
+  Widget _bell(BuildContext context, PrayerName p) {
+    final s = AppScope.of(context);
+    final muted = s.isPrayerMuted(p.key);
+    return IconButton(
+      key: Key('bell_${p.key}'),
+      tooltip: context.tr(muted ? 'bell_muted_tip' : 'bell_on_tip', {
+        'prayer': context.prayer(p),
+      }),
+      icon: Icon(
+        muted
+            ? Icons.notifications_off_outlined
+            : Icons.notifications_active_rounded,
+        color: muted ? AppColors.textSoft : AppColors.primary,
+      ),
+      onPressed: () async {
+        HapticFeedback.selectionClick().catchError((_) {});
+        await s.setPrayerMuted(p.key, !muted);
+        if (!context.mounted) return;
+        showSnack(
+          context,
+          context.tr(muted ? 'bell_now_on' : 'bell_now_muted', {
+            'prayer': context.prayer(p),
+          }),
+        );
+      },
     );
   }
 }

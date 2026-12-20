@@ -1692,4 +1692,8 @@ const Map<String, String> kStringsRu = {
   "tarteel_rec_delete_surah": "Удалить эту суру",
   "tarteel_rec_delete_surah_msg":
       "Аудио этой суры для этого чтеца будет удалено. Уверены?",
+  "bell_on_tip": "{prayer}: со звуком. Нажмите, чтобы только вибрация",
+  "bell_muted_tip": "{prayer}: только вибрация. Нажмите, чтобы со звуком",
+  "bell_now_on": "{prayer} снова будет со звуком",
+  "bell_now_muted": "{prayer} теперь только вибрация",
 };

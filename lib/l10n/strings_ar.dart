@@ -1548,4 +1548,8 @@ const Map<String, String> kStringsAr = {
       "تنمسح كل الأصوات النازلة لهذا القارئ، وترجع تسمعه من النت. متأكد؟",
   "tarteel_rec_delete_surah": "امسح السورة",
   "tarteel_rec_delete_surah_msg": "تنمسح أصوات هاي السورة لهذا القارئ. متأكد؟",
+  "bell_on_tip": "{prayer}: يدك بالصوت. دكّة تخليه هزاز",
+  "bell_muted_tip": "{prayer}: هزاز بلا صوت. دكّة ترجّعه يدك",
+  "bell_now_on": "{prayer} رجع يدك بالصوت",
+  "bell_now_muted": "{prayer} صار هزاز بلا صوت",
 };

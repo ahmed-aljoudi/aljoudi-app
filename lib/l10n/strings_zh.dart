@@ -1499,4 +1499,8 @@ const Map<String, String> kStringsZh = {
   "tarteel_rec_delete_all_msg": "将删除该诵读者已下载的全部音频，之后重新在线播放。确定吗？",
   "tarteel_rec_delete_surah": "删除这一章",
   "tarteel_rec_delete_surah_msg": "将删除该诵读者这一章的音频。确定吗？",
+  "bell_on_tip": "{prayer}：有声提醒。点按改为仅振动",
+  "bell_muted_tip": "{prayer}：仅振动。点按恢复声音",
+  "bell_now_on": "{prayer}恢复有声提醒",
+  "bell_now_muted": "{prayer}已改为仅振动",
 };

@@ -1688,4 +1688,8 @@ const Map<String, String> kStringsBs = {
   "tarteel_rec_delete_surah": "Obriši ovu suru",
   "tarteel_rec_delete_surah_msg":
       "Zvuk ove sure za ovog učača bit će obrisan. Siguran si?",
+  "bell_on_tip": "{prayer}: zvoni. Dodirni za samo vibraciju",
+  "bell_muted_tip": "{prayer}: samo vibracija. Dodirni da opet zvoni",
+  "bell_now_on": "{prayer} opet zvoni",
+  "bell_now_muted": "{prayer} sada samo vibrira",
 };

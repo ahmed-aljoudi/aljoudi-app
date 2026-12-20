@@ -1722,4 +1722,8 @@ const Map<String, String> kStringsIt = {
   "tarteel_rec_delete_surah": "Elimina questa sura",
   "tarteel_rec_delete_surah_msg":
       "L'audio di questa sura per questo recitatore sarà eliminato. Sei sicuro?",
+  "bell_on_tip": "{prayer}: suona. Tocca per solo vibrazione",
+  "bell_muted_tip": "{prayer}: solo vibrazione. Tocca per far suonare",
+  "bell_now_on": "{prayer} torna a suonare",
+  "bell_now_muted": "{prayer} ora vibra soltanto",
 };

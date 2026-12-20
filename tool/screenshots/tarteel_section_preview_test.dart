@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 // معاينة قسم الترتيل (الفيديو الأول والثاني).
 //   flutter test tool/screenshots/tarteel_section_preview_test.dart --update-goldens
+import 'dart:async';
 import 'dart:io';
 
 import 'package:aljoodi/app.dart';
@@ -8,6 +9,7 @@ import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'dart:convert';
 
 import 'package:aljoodi/data/ayah_reciters.dart';
+import 'package:aljoodi/screens/home_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
 import 'package:aljoodi/services/ayah_audio_store.dart';
@@ -303,4 +305,26 @@ void main() {
       await t.pump(const Duration(seconds: 1));
     });
   });
+
+  testWidgets(
+    '100_prayer_bell',
+    (t) => shot(
+      t,
+      '100_prayer_bell',
+      Scaffold(body: HomeScreen(onOpenTab: (_) {})),
+      () async {
+        unawaited(
+          Scrollable.ensureVisible(
+            t.element(find.byKey(const Key('bell_fajr'))),
+            alignment: 0.15,
+          ),
+        );
+        await t.pump(const Duration(milliseconds: 300));
+        await t.pump(const Duration(milliseconds: 400));
+      },
+      extra: {
+        'prayerMuted': ['dhuhr', 'asr'],
+      },
+    ),
+  );
 }

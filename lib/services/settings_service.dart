@@ -1363,6 +1363,20 @@ class SettingsService extends ChangeNotifier {
     return id;
   }
 
+  /// الصلوات اللي صاحبها خلاها صامتة من الجرس يمّ وقتها: إشعارها يطلع
+  /// هزاز بلا صوت. الباقي يدك بالصوت المختار إلها.
+  Set<String> get prayerMuted =>
+      (_prefs.getStringList('prayerMuted') ?? const []).toSet();
+
+  bool isPrayerMuted(String prayerKey) => prayerMuted.contains(prayerKey);
+
+  Future<void> setPrayerMuted(String prayerKey, bool muted) async {
+    final set = prayerMuted;
+    muted ? set.add(prayerKey) : set.remove(prayerKey);
+    await _prefs.setStringList('prayerMuted', set.toList()..sort());
+    notifyListeners();
+  }
+
   Future<void> setPrayerSound(String prayerKey, String sound) async {
     prayerSounds[prayerKey] = sound;
     await _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
@@ -1624,6 +1638,7 @@ class SettingsService extends ChangeNotifier {
     notifyAtAdhan,
     minutesBefore,
     prayerSounds.toString(),
+    (prayerMuted.toList()..sort()).join(','),
     loudAlerts,
     iqamaOn,
     iqamaMinutes.toString(),

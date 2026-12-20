@@ -1686,4 +1686,8 @@ const Map<String, String> kStringsCkb = {
   "tarteel_rec_delete_surah": "ئەم سورەتە بسڕەوە",
   "tarteel_rec_delete_surah_msg":
       "دەنگەکانی ئەم سورەتە بۆ ئەم قورئانخوێنە دەسڕێنەوە. دڵنیایت؟",
+  "bell_on_tip": "{prayer}: بە دەنگ لێدەدات. بۆ تەنها لەرزین دابگرە",
+  "bell_muted_tip": "{prayer}: تەنها لەرزین. بۆ دەنگ دابگرە",
+  "bell_now_on": "{prayer} دووبارە بە دەنگ لێدەدات",
+  "bell_now_muted": "{prayer} ئێستا تەنها دەلەرزێت",
 };

@@ -1737,4 +1737,9 @@ const Map<String, String> kStringsSo = {
   "tarteel_rec_delete_surah": "Tirtir suuraddan",
   "tarteel_rec_delete_surah_msg":
       "Codadka suuraddan ee qaarigan waa la tirtirayaa. Ma hubtaa?",
+  "bell_on_tip":
+      "{prayer}: cod ayuu ku dhawaaqayaa. Taabo si uu u gariiro oo keliya",
+  "bell_muted_tip": "{prayer}: gariir keliya. Taabo si uu u dhawaaqo",
+  "bell_now_on": "{prayer} mar kale cod ayuu ku dhawaaqi doonaa",
+  "bell_now_muted": "{prayer} hadda gariir keliya ayuu yahay",
 };
