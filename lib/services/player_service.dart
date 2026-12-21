@@ -56,7 +56,11 @@ class PlayerService {
       await session.configure(const AudioSessionConfiguration.speech());
       _indexSub = player.currentIndexStream.listen(_onIndex);
       player.processingStateStream.listen((st) {
-        if (st == ProcessingState.completed) playingAyah.value = null;
+        // خلصت التلاوة: الشريط يختفي وحده
+        if (st == ProcessingState.completed) {
+          playingAyah.value = null;
+          now.value = null;
+        }
       });
       _ready = true;
     } catch (e) {

@@ -1,5 +1,6 @@
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/screens/settings/car_dua_screen.dart';
+import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
@@ -127,6 +128,21 @@ void main() {
   testWidgets('صفحة السيارة تطلع وبيها الدعاء', (tester) async {
     await pump(tester, const CarDuaScreen());
     expect(find.textContaining('سُبْحَانَ الَّذِي سَخَّرَ'), findsOneWidget);
+    await finish(tester);
+  });
+
+  testWidgets('تلاوة شغالة: شريط إيقاف تحت المصحف، والإيقاف بقائمة الآية هم', (
+    tester,
+  ) async {
+    await pump(tester, const QuranReaderScreen(initialPage: 604, surah: 112));
+    expect(find.byKey(const ValueKey('reader_player')), findsNothing);
+    PlayerService.now.value = const NowPlaying('سورة الإخلاص', 'الآية ١');
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('reader_player')), findsOneWidget);
+    expect(find.byIcon(Icons.stop_rounded), findsWidgets);
+    PlayerService.now.value = null;
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('reader_player')), findsNothing);
     await finish(tester);
   });
 }

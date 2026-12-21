@@ -119,7 +119,7 @@ class MiniPlayer extends StatelessWidget {
                     ),
                   IconButton(
                     tooltip: context.tr('player_stop'),
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const Icon(Icons.stop_rounded, size: 30),
                     onPressed: PlayerService.stop,
                   ),
                 ],

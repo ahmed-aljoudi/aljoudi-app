@@ -9,6 +9,7 @@ import '../../data/ayah_reciters.dart';
 import '../../l10n/strings.dart';
 import '../../services/media_api.dart';
 import '../../services/player_service.dart';
+import '../../widgets/mini_player.dart';
 import '../../services/quran_service.dart';
 import '../../services/quran_text_api.dart';
 import '../../services/recite_session.dart';
@@ -814,6 +815,29 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     onWordTap: widget.tarteel ? _wordSheet : null,
   );
 
+  /// لما تشتغل تلاوة (آية، من هنا، مقطع وتكرار، أو السورة) يطلع شريط
+  /// صغير تحت الصفحة بيه إيقاف مؤقت وإيقاف، حتى ما يضطر يسمع الآية لآخرها.
+  /// بالترتيل وضع «استمع» إله شريطه الخاص.
+  Widget _withPlayer(Widget? bar) => ValueListenableBuilder<NowPlaying?>(
+    valueListenable: PlayerService.now,
+    builder: (context, np, _) {
+      if (np == null || np.isLive || widget.tarteel) {
+        return bar ?? const SizedBox.shrink();
+      }
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SafeArea(
+            top: false,
+            bottom: bar == null,
+            child: const MiniPlayer(key: ValueKey('reader_player')),
+          ),
+          ?bar,
+        ],
+      );
+    },
+  );
+
   /// الترتيل: يبدّل بين «تلاوة» (هو يقرا) و«استمع» (المقرئ يقرا)
   Future<void> _toggleMode() async {
     HapticFeedback.mediumImpact().catchError((_) {});
@@ -975,118 +999,120 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: widget.tarteel
-          ? (_listenMode
-                ? TarteelListenBar(
-                    pageColor: pal.page,
-                    textColor: pal.text,
-                    onPlay: _playPage,
-                    onSettings: _openPlaySheet,
-                    onMode: _toggleMode,
-                  )
-                : _recite == null
-                ? null
-                : TarteelBar(
-                    session: _recite!,
-                    pageColor: pal.page,
-                    textColor: pal.text,
-                    hidden: _hidden,
-                    hintLetter: _hintLetter,
-                    onHide: _toggleHidden,
-                    onMode: _toggleMode,
-                    onHintLetter: () =>
-                        setState(() => _hintLetter = !_hintLetter),
-                    onPeek: (v) => setState(() => _peek = v),
-                    onAgain: _startRecite,
-                    onEngine: _changeEngine,
-                    onNext: _page < _base + _count - 1
-                        ? () => _goTo(_page + 1, animate: true)
-                        : null,
-                  ))
-          : !showBars
-          ? null
-          : _recite != null
-          ? _RecitePanel(
-              session: _recite!,
-              faint: _reciteFaint,
-              onFaint: () => setState(() => _reciteFaint = !_reciteFaint),
-              onClose: _endRecite,
-              onAgain: _startRecite,
-              onNext: _page < _base + _count - 1
-                  ? () {
-                      _endRecite();
-                      _goTo(_page + 1, animate: true);
-                    }
-                  : null,
-              color: s.mushafNight ? pal.banner : AppColors.primary,
-              onEngine: _changeEngine,
-            )
-          : Container(
-              color: s.mushafNight ? pal.banner : AppColors.primary,
-              padding: EdgeInsets.fromLTRB(
-                16,
-                10,
-                16,
-                10 + MediaQuery.of(context).padding.bottom,
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    marked ? Icons.bookmark : Icons.menu_book,
-                    color: AppColors.accent,
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      context.tr('page_n', {'n': context.num(_page)}),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+      bottomNavigationBar: _withPlayer(
+        widget.tarteel
+            ? (_listenMode
+                  ? TarteelListenBar(
+                      pageColor: pal.page,
+                      textColor: pal.text,
+                      onPlay: _playPage,
+                      onSettings: _openPlaySheet,
+                      onMode: _toggleMode,
+                    )
+                  : _recite == null
+                  ? null
+                  : TarteelBar(
+                      session: _recite!,
+                      pageColor: pal.page,
+                      textColor: pal.text,
+                      hidden: _hidden,
+                      hintLetter: _hintLetter,
+                      onHide: _toggleHidden,
+                      onMode: _toggleMode,
+                      onHintLetter: () =>
+                          setState(() => _hintLetter = !_hintLetter),
+                      onPeek: (v) => setState(() => _peek = v),
+                      onAgain: _startRecite,
+                      onEngine: _changeEngine,
+                      onNext: _page < _base + _count - 1
+                          ? () => _goTo(_page + 1, animate: true)
+                          : null,
+                    ))
+            : !showBars
+            ? null
+            : _recite != null
+            ? _RecitePanel(
+                session: _recite!,
+                faint: _reciteFaint,
+                onFaint: () => setState(() => _reciteFaint = !_reciteFaint),
+                onClose: _endRecite,
+                onAgain: _startRecite,
+                onNext: _page < _base + _count - 1
+                    ? () {
+                        _endRecite();
+                        _goTo(_page + 1, animate: true);
+                      }
+                    : null,
+                color: s.mushafNight ? pal.banner : AppColors.primary,
+                onEngine: _changeEngine,
+              )
+            : Container(
+                color: s.mushafNight ? pal.banner : AppColors.primary,
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  10,
+                  16,
+                  10 + MediaQuery.of(context).padding.bottom,
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      marked ? Icons.bookmark : Icons.menu_book,
+                      color: AppColors.accent,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        context.tr('page_n', {'n': context.num(_page)}),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppColors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                  ),
-                  IconButton(
-                    key: const Key('recite_start'),
-                    tooltip: context.tr('recite_start'),
-                    visualDensity: VisualDensity.compact,
-                    icon: Icon(
-                      Icons.mic_rounded,
-                      color: AppColors.accent,
-                      size: 28,
+                    IconButton(
+                      key: const Key('recite_start'),
+                      tooltip: context.tr('recite_start'),
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        Icons.mic_rounded,
+                        color: AppColors.accent,
+                        size: 28,
+                      ),
+                      onPressed: _startRecite,
                     ),
-                    onPressed: _startRecite,
-                  ),
-                  IconButton(
-                    tooltip: context.tr(
-                      _auto == null ? 'auto_turn' : 'auto_turn_stop',
+                    IconButton(
+                      tooltip: context.tr(
+                        _auto == null ? 'auto_turn' : 'auto_turn_stop',
+                      ),
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        _auto == null
+                            ? Icons.play_circle_outline_rounded
+                            : Icons.pause_circle_filled_rounded,
+                        color: AppColors.accent,
+                        size: 30,
+                      ),
+                      onPressed: _toggleAuto,
                     ),
-                    visualDensity: VisualDensity.compact,
-                    icon: Icon(
-                      _auto == null
-                          ? Icons.play_circle_outline_rounded
-                          : Icons.pause_circle_filled_rounded,
-                      color: AppColors.accent,
-                      size: 30,
+                    const SizedBox(width: 4),
+                    Text(
+                      context.tr('juz_n', {
+                        'n': context.num(QuranService.juzOfPage(_page)),
+                      }),
+                      maxLines: 1,
+                      style: const TextStyle(
+                        color: Color(0xFFFCEBC4),
+                        fontSize: 18,
+                      ),
                     ),
-                    onPressed: _toggleAuto,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    context.tr('juz_n', {
-                      'n': context.num(QuranService.juzOfPage(_page)),
-                    }),
-                    maxLines: 1,
-                    style: const TextStyle(
-                      color: Color(0xFFFCEBC4),
-                      fontSize: 18,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+      ),
     );
   }
 }

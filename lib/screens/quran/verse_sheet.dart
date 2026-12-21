@@ -348,6 +348,21 @@ class _ListenRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // إذا اكو تلاوة شغالة: زر إيقاف واضح فوك أزرار الاستماع
+        ValueListenableBuilder<NowPlaying?>(
+          valueListenable: PlayerService.now,
+          builder: (context, np, _) => np == null || np.isLive
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: FilledButton.icon(
+                    key: const ValueKey('sheet_stop_audio'),
+                    onPressed: PlayerService.stop,
+                    icon: const Icon(Icons.stop_rounded),
+                    label: Text(context.tr('player_stop')),
+                  ),
+                ),
+        ),
         Wrap(
           alignment: WrapAlignment.center,
           spacing: 8,
