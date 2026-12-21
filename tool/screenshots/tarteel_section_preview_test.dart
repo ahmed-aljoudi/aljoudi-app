@@ -13,6 +13,7 @@ import 'package:aljoodi/screens/home_screen.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
 import 'package:aljoodi/screens/settings/location_screen.dart';
 import 'package:aljoodi/screens/settings/widget_screen.dart';
+import 'package:aljoodi/screens/settings_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
 import 'package:aljoodi/services/ayah_audio_store.dart';
@@ -400,5 +401,72 @@ void main() {
   testWidgets(
     '104_auto_location',
     (t) => shot(t, '104_auto_location', const LocationScreen(), null),
+  );
+
+  // ---------------- 1.8.0 ----------------
+  testWidgets('105_reader_stop', (t) async {
+    PlayerService.now.value = const NowPlaying('سورة الفاتحة', 'الآية ٢');
+    addTearDown(() => PlayerService.now.value = null);
+    await shot(
+      t,
+      '105_reader_stop',
+      const QuranReaderScreen(initialPage: 1),
+      null,
+    );
+  });
+
+  Future<void> scrollTo(WidgetTester t, Key key) async {
+    for (var i = 0; i < 12 && find.byKey(key).evaluate().isEmpty; i++) {
+      await t.drag(find.byType(Scrollable).last, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 200));
+    }
+    final f = find.byKey(key);
+    if (f.evaluate().isNotEmpty) {
+      unawaited(Scrollable.ensureVisible(t.element(f), alignment: 0.1));
+    }
+    await t.pump(const Duration(milliseconds: 400));
+  }
+
+  testWidgets(
+    '106_clock_styles',
+    (t) => shot(
+      t,
+      '106_clock_styles',
+      const WidgetScreen(),
+      () => scrollTo(t, const ValueKey('clock_style_card')),
+      extra: {
+        'clockStyle': 'classic',
+        'clockMarker': 'star',
+        'widgetTheme': 'gold',
+      },
+    ),
+  );
+
+  testWidgets(
+    '107_adhan_options',
+    (t) => shot(
+      t,
+      '107_adhan_options',
+      const SettingsScreen(),
+      () async {
+        await t.drag(find.byType(Scrollable).last, const Offset(0, -1120));
+        await t.pump(const Duration(milliseconds: 400));
+      },
+      extra: {
+        'adhanButtonsStop': true,
+        'beforeWake': true,
+        'notifyBefore': true,
+      },
+    ),
+  );
+
+  testWidgets(
+    '108_rate',
+    (t) => shot(
+      t,
+      '108_rate',
+      const SettingsScreen(),
+      () => scrollTo(t, const ValueKey('rate_app')),
+    ),
   );
 }

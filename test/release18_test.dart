@@ -121,4 +121,21 @@ void main() {
       }
     }
   });
+
+  test(
+    'النصوص العربية بلا «گ» و«چ»: خط الواجهة ما بيه هالحرفين فينكتبن مقطوعات',
+    () {
+      for (final f in [
+        'lib/l10n/strings_ar.dart',
+        'lib/l10n/strings_core_ar.dart',
+        'lib/data/fasting_data.dart',
+      ]) {
+        final bad = File(f)
+            .readAsLinesSync()
+            .where((l) => !l.trimLeft().startsWith('//'))
+            .where((l) => l.contains('گ') || l.contains('چ'));
+        expect(bad, isEmpty, reason: f);
+      }
+    },
+  );
 }

@@ -60,7 +60,7 @@ final List<FastOccasion> kFastOccasions = [
     nameEn: 'Fasting Mondays and Thursdays',
     whenAr: 'كل أسبوع',
     whenEn: 'Every week',
-    remindAr: 'باچر يوم مستحب للصيام (الاثنين أو الخميس)',
+    remindAr: 'باجر يوم مستحب للصيام (الاثنين أو الخميس)',
     remindEn: 'Tomorrow is a recommended fasting day (Monday or Thursday)',
     matches: (h, w) => w == DateTime.monday || w == DateTime.thursday,
     hadiths: const [
@@ -78,7 +78,7 @@ final List<FastOccasion> kFastOccasions = [
     nameEn: 'The White Days',
     whenAr: '١٣ و١٤ و١٥ من كل شهر هجري',
     whenEn: '13th, 14th and 15th of each Hijri month',
-    remindAr: 'باچر من الأيام البيض (١٣ و١٤ و١٥ من الشهر الهجري)',
+    remindAr: 'باجر من الأيام البيض (١٣ و١٤ و١٥ من الشهر الهجري)',
     remindEn:
         'Tomorrow is one of the White Days (13th-15th of the Hijri month)',
     matches: (h, w) => h.hDay >= 13 && h.hDay <= 15,
@@ -97,7 +97,7 @@ final List<FastOccasion> kFastOccasions = [
     nameEn: 'First days of Dhul Hijjah',
     whenAr: 'من ١ لحد ٩ ذي الحجة',
     whenEn: '1st to 9th of Dhul Hijjah',
-    remindAr: 'باچر من العشر الأوائل من ذي الحجة، أيام العمل الصالح فيها عظيم',
+    remindAr: 'باجر من العشر الأوائل من ذي الحجة، أيام العمل الصالح فيها عظيم',
     remindEn:
         'Tomorrow is one of the first ten days of Dhul Hijjah, the best days for good deeds',
     matches: (h, w) => h.hMonth == 12 && h.hDay >= 1 && h.hDay <= 8,
@@ -116,7 +116,7 @@ final List<FastOccasion> kFastOccasions = [
     nameEn: 'The Day of Arafah',
     whenAr: '٩ ذي الحجة',
     whenEn: '9th of Dhul Hijjah',
-    remindAr: 'باچر يوم عرفة، صيامه يكفّر سنتين',
+    remindAr: 'باجر يوم عرفة، صيامه يكفّر سنتين',
     remindEn: 'Tomorrow is the Day of Arafah; fasting it expiates two years',
     matches: (h, w) => h.hMonth == 12 && h.hDay == 9,
     hadiths: const [
@@ -134,7 +134,7 @@ final List<FastOccasion> kFastOccasions = [
     nameEn: 'The month of Muharram',
     whenAr: 'الإكثار من الصيام بشهر محرّم',
     whenEn: 'Fasting often in Muharram',
-    remindAr: 'باچر يبدي شهر الله المحرّم، يستحب الإكثار من الصيام بيه',
+    remindAr: 'باجر يبدي شهر الله المحرّم، يستحب الإكثار من الصيام بيه',
     remindEn:
         "Tomorrow begins Allah's month of Muharram; fasting often in it is recommended",
     matches: (h, w) => h.hMonth == 1 && h.hDay == 1,
@@ -153,7 +153,7 @@ final List<FastOccasion> kFastOccasions = [
     nameEn: 'The Day of Ashura',
     whenAr: '١٠ محرّم، ويستحب صيام ٩ وياه',
     whenEn: '10th of Muharram, with the 9th as well',
-    remindAr: 'باچر من صيام عاشوراء (٩ و١٠ محرّم)',
+    remindAr: 'باجر من صيام عاشوراء (٩ و١٠ محرّم)',
     remindEn: 'Tomorrow is a day of the Ashura fast (9th and 10th of Muharram)',
     matches: (h, w) => h.hMonth == 1 && (h.hDay == 9 || h.hDay == 10),
     hadiths: const [
@@ -177,7 +177,7 @@ final List<FastOccasion> kFastOccasions = [
     nameEn: "The month of Sha'ban",
     whenAr: 'الإكثار من الصيام بشهر شعبان',
     whenEn: "Fasting often in Sha'ban",
-    remindAr: 'باچر يبدي شهر شعبان، كان النبي ﷺ يكثر من الصيام بيه',
+    remindAr: 'باجر يبدي شهر شعبان، كان النبي ﷺ يكثر من الصيام بيه',
     remindEn: "Tomorrow begins Sha'ban; the Prophet ﷺ fasted much in it",
     matches: (h, w) => h.hMonth == 8 && h.hDay == 1,
     hadiths: const [
@@ -195,7 +195,7 @@ final List<FastOccasion> kFastOccasions = [
     nameEn: 'Six days of Shawwal',
     whenAr: 'ست أيام بشهر شوال بعد العيد',
     whenEn: 'Six days in Shawwal after Eid',
-    remindAr: 'من باچر تگدر تبدي صيام الست من شوال',
+    remindAr: 'من باجر تقدر تبدي صيام الست من شوال',
     remindEn: 'From tomorrow you can start fasting the six days of Shawwal',
     matches: (h, w) => h.hMonth == 10 && h.hDay == 2,
     hadiths: const [
