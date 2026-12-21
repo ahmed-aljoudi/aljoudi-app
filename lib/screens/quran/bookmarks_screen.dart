@@ -18,7 +18,7 @@ class BookmarksScreen extends StatelessWidget {
     final favs = [...s.favAyahs]..sort((a, b) => b.date.compareTo(a.date));
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('bookmarks')),
+        title: Text(context.tr('my_saved')),
         actions: [
           if (list.isNotEmpty)
             IconButton(

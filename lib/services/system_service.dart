@@ -128,6 +128,9 @@ class SystemService {
   /// هل التطبيق جاب «إذن التنبيهات الدقيقة» (لازم للأذان من التطبيق)
   static Future<bool> exactAlarms() => _call('exactAlarms');
 
+  /// الموبايل على واي فاي (حتى نقترح تنزيل النموذج الأدق بدون ما ياكل الباقة)
+  static Future<bool> onWifi() => _call('onWifi');
+
   /// هل التطبيق عنده إذن "عدم الإزعاج" (يحتاجه الصامت التام)
   static Future<bool> dndAccess() => _call('dndAccess');
   static Future<bool> openDndSettings() => _call('openDndSettings');

@@ -185,8 +185,13 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     _open(QuranService.pageOf(s.stopSurah, s.stopAyah)),
               ),
             ),
-          // بطاقة وحدة تكفي: إذا اكو علامة توقف تطلع هي بس، وإلا «كمّل القراءة»
-          if (s.lastQuranPage > 0 && !s.hasStopMark && _query.isEmpty)
+          // «كمّل القراءة»: آخر مكان فتحه. إذا اكو علامة توقف بغير صفحة
+          // (نسى يحركها) تبين البطاقتين حتى ما يضيع آخر مكان
+          if (s.lastQuranPage > 0 &&
+              _query.isEmpty &&
+              (!s.hasStopMark ||
+                  QuranService.pageOf(s.stopSurah, s.stopAyah) !=
+                      s.lastQuranPage))
             Card(
               color: AppColors.primary,
               child: ListTile(
@@ -200,7 +205,10 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   size: 34,
                 ),
                 title: Text(
-                  context.tr('continue_reading'),
+                  context.tr(
+                    s.hasStopMark ? 'last_opened' : 'continue_reading',
+                  ),
+                  key: const Key('quran_last_opened'),
                   style: TextStyle(
                     color: AppColors.white,
                     fontSize: 21,
@@ -230,12 +238,17 @@ class _SurahListScreenState extends State<SurahListScreen> {
                         ),
                       ),
                       icon: const Icon(Icons.bookmarks_outlined),
+                      // «محفوظاتي»: الرقم يبين بس إذا اكو شي محفوظ، حتى
+                      // ما ينقرى الصفر نقطة ويتلخبط ويا «علامة التوقف»
                       label: Text(
-                        context.tr('bookmarks_n', {
-                          'n': context.num(
-                            s.bookmarks.length + s.favAyahs.length,
-                          ),
-                        }),
+                        s.bookmarks.length + s.favAyahs.length == 0
+                            ? context.tr('my_saved')
+                            : context.tr('my_saved_n', {
+                                'n': context.num(
+                                  s.bookmarks.length + s.favAyahs.length,
+                                ),
+                              }),
+                        key: const Key('quran_saved_btn'),
                       ),
                     ),
                   ),

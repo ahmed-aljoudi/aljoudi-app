@@ -200,6 +200,9 @@ class TarteelBar extends StatefulWidget {
     required this.onAgain,
     required this.onEngine,
     required this.onNext,
+    this.onMistakes,
+    this.onHearMe,
+    this.hearMePlaying = false,
   });
   final ReciteSession session;
   final Color pageColor;
@@ -217,6 +220,13 @@ class TarteelBar extends StatefulWidget {
   final VoidCallback onAgain;
   final VoidCallback onEngine;
   final VoidCallback? onNext;
+
+  /// زر «أغلاطي»: يفتح صفحة الأغلاط
+  final VoidCallback? onMistakes;
+
+  /// «اسمع تلاوتك»: يشغّل صوتك المحفوظ (يبين بس إذا انحفظ)
+  final VoidCallback? onHearMe;
+  final bool hearMePlaying;
 
   @override
   State<TarteelBar> createState() => _TarteelBarState();
@@ -430,19 +440,27 @@ class _TarteelBarState extends State<TarteelBar> {
           ),
         ],
       );
+      // نفس ترتيب ومعنى الشريط بالفيديو: أغلاطي، الآية، العين، رجوع آية،
+      // رجوع للبداية، والباقي (أول حرف، كلمة، طريقة السماع) بـ «المزيد»
       final tools = Wrap(
         spacing: 6,
         runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
+          if (widget.onMistakes != null)
+            ActionChip(
+              key: const Key('tarteel_mistakes_btn'),
+              avatar: const Icon(
+                Icons.error_outline_rounded,
+                size: 18,
+                color: TarteelColors.red,
+              ),
+              label: Text(context.tr('tarteel_my_mistakes')),
+              onPressed: widget.onMistakes,
+              visualDensity: VisualDensity.compact,
+            ),
           _round(
-            Icons.lightbulb_rounded,
-            context.tr('hifz_next_word'),
-            r.done ? null : r.help,
-            key: const Key('tarteel_help'),
-            color: const Color(0xFFE8B21E),
-          ),
-          _round(
-            Icons.auto_stories_rounded,
+            Icons.menu_book_rounded,
             context.tr('tarteel_show_ayah'),
             r.done ? null : r.helpAyah,
             key: const Key('tarteel_show_ayah'),
@@ -472,20 +490,56 @@ class _TarteelBarState extends State<TarteelBar> {
             r.pos == 0 ? null : () => r.back(toStart: true),
             key: const Key('tarteel_back_page'),
           ),
-          _round(
-            Icons.edit_rounded,
-            context.tr('tarteel_hint_letter'),
-            widget.onHintLetter,
-            key: const Key('tarteel_hint'),
-            on: widget.hintLetter,
-          ),
-          _round(
-            r.offline ? Icons.offline_bolt_rounded : Icons.cloud_outlined,
-            context.tr(
-              r.offline ? 'recite_engine_offline' : 'recite_engine_google',
+          PopupMenuButton<String>(
+            key: const Key('tarteel_more'),
+            tooltip: context.tr('tarteel_more'),
+            icon: Icon(
+              Icons.more_horiz_rounded,
+              color: widget.textColor.withValues(alpha: 0.8),
             ),
-            widget.onEngine,
-            key: const Key('tarteel_engine'),
+            onSelected: (v) => switch (v) {
+              'word' => r.done ? null : r.help(),
+              'letter' => widget.onHintLetter(),
+              _ => widget.onEngine(),
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                key: const Key('tarteel_help'),
+                value: 'word',
+                enabled: !r.done,
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.lightbulb_rounded,
+                    color: Color(0xFFE8B21E),
+                  ),
+                  title: Text(context.tr('tarteel_next_word')),
+                ),
+              ),
+              CheckedPopupMenuItem(
+                key: const Key('tarteel_hint'),
+                value: 'letter',
+                checked: widget.hintLetter,
+                child: Text(context.tr('tarteel_hint_letter')),
+              ),
+              PopupMenuItem(
+                key: const Key('tarteel_engine'),
+                value: 'engine',
+                child: ListTile(
+                  leading: Icon(
+                    r.offline
+                        ? Icons.offline_bolt_rounded
+                        : Icons.cloud_outlined,
+                  ),
+                  title: Text(
+                    context.tr(
+                      r.offline
+                          ? 'recite_engine_offline'
+                          : 'recite_engine_google',
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       );
@@ -541,6 +595,8 @@ class _TarteelBarState extends State<TarteelBar> {
                   time: _clock(r.elapsed),
                   onAgain: widget.onAgain,
                   onNext: widget.onNext,
+                  onHearMe: widget.onHearMe,
+                  hearMePlaying: widget.hearMePlaying,
                   textColor: widget.textColor,
                 ),
               Row(
@@ -572,12 +628,16 @@ class _DonePanel extends StatelessWidget {
     required this.onAgain,
     required this.onNext,
     required this.textColor,
+    this.onHearMe,
+    this.hearMePlaying = false,
   });
   final int mistakes;
   final String time;
   final VoidCallback onAgain;
   final VoidCallback? onNext;
   final Color textColor;
+  final VoidCallback? onHearMe;
+  final bool hearMePlaying;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -604,6 +664,17 @@ class _DonePanel extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(color: textColor.withValues(alpha: 0.75)),
         ),
+        if (onHearMe != null)
+          TextButton.icon(
+            key: const Key('tarteel_hear_me'),
+            icon: Icon(
+              hearMePlaying ? Icons.stop_rounded : Icons.headphones_rounded,
+            ),
+            label: Text(
+              context.tr(hearMePlaying ? 'player_stop' : 'tarteel_hear_me'),
+            ),
+            onPressed: onHearMe,
+          ),
         const SizedBox(height: 6),
         Row(
           children: [

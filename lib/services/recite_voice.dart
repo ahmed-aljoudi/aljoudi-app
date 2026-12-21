@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:record/record.dart';
 import 'package:whisper_ggml/whisper_ggml.dart';
 
+import 'voice_tape.dart';
+
 /// مصدر صوت للتسميع غير خدمة الموبايل (مثل نموذج ترتيل بدون نت).
 /// يرجّع الكلام اللي سمعه كنص، و[isFinal] لما الجملة تخلص.
 abstract class ReciteVoice {
@@ -78,6 +80,9 @@ class TarteelVoice implements ReciteVoice {
 
   final String modelPath;
 
+  /// «اسمع تلاوتك»: إذا موجود، نفس الصوت ينحفظ بالملف (على الجهاز بس)
+  VoiceTape? tape;
+
   static final WhisperController _whisper = WhisperController();
 
   AudioRecorder? _rec;
@@ -103,9 +108,15 @@ class TarteelVoice implements ReciteVoice {
         ),
       );
       final feed = _feed = LiveTextFeed(onText);
+      final t = tape;
       _session = await _whisper.transcribeLive(
         modelPath: modelPath,
-        pcm16Stream: pcm,
+        pcm16Stream: t == null
+            ? pcm
+            : pcm.map((b) {
+                t.add(b);
+                return b;
+              }),
         lang: 'ar',
         // يبقى بالذاكرة حتى الإيقاف والرجوع يصير بسرعة
         keepModelLoaded: true,

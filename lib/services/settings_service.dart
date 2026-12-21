@@ -1814,6 +1814,59 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ---------- الترتيل (1.8.0) ----------
+  /// «قرأت مؤخرًا»: آخر ٥ أماكن بالترتيل (صفحة، سورة، آية)، الأحدث أول
+  List<(int, int, int)> get tarteelRecent {
+    try {
+      final raw = jsonDecode(_prefs.getString('tarteelRecent') ?? '[]');
+      return [
+        for (final e in raw as List)
+          if (e is List && e.length == 3)
+            (e[0] as int, e[1] as int, e[2] as int),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  Future<void> addTarteelRecent(int page, int surah, int ayah) async {
+    if (page < 1 || page > 604) return;
+    // نفس السورة تنحسب مكان واحد (آخر مكان بيها)
+    final list = [
+      (page, surah, ayah),
+      for (final e in tarteelRecent)
+        if (e.$2 != surah) e,
+    ].take(5).toList();
+    await _prefs.setString(
+      'tarteelRecent',
+      jsonEncode([
+        for (final e in list) [e.$1, e.$2, e.$3],
+      ]),
+    );
+  }
+
+  /// «اسمع تلاوتك»: يحفظ صوتك بالجلسة على الموبايل بس (اختياري، مطفي)
+  bool get tarteelSaveVoice => _prefs.getBool('tarteelSaveVoice') ?? false;
+
+  Future<void> setTarteelSaveVoice(bool v) async {
+    await _prefs.setBool('tarteelSaveVoice', v);
+    notifyListeners();
+  }
+
+  /// تحدي اليوم بصفحة الترتيل (اختياري، يبين إلا إذا طفيته)
+  bool get tarteelChallenge => _prefs.getBool('tarteelChallenge') ?? true;
+
+  Future<void> setTarteelChallenge(bool v) async {
+    await _prefs.setBool('tarteelChallenge', v);
+    notifyListeners();
+  }
+
+  /// عرضنا «النموذج الأدق» مرة على الواي فاي (حتى ما نكرره)
+  bool get tarteelBaseOffered => _prefs.getBool('tarteelBaseOffered') ?? false;
+
+  Future<void> setTarteelBaseOffered() =>
+      _prefs.setBool('tarteelBaseOffered', true);
+
   // ---------- التنبيهات ----------
   /// الأذان يشتغل من التطبيق نفسه حتى أي زر جانبي (الصوت أو التشغيل)
   /// يوقفه والموبايل مقفول (أندرويد، اختياري)

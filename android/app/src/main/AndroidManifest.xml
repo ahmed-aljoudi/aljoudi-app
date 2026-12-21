@@ -3,6 +3,8 @@
     <!-- صلاحيات التطبيق: إشعارات الصلاة والأذكار، والإنترنت لتشغيل التلاوات والبث والتفسير والترجمات.
          الموقع اختياري ويبقى على الجهاز، والتطبيق ما يجمع أي بيانات. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- نعرف إذا الموبايل على واي فاي قبل ما نقترح تنزيل النموذج الأدق -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <!-- الموقع التقريبي: بس لما المستخدم يضغط "موقعي الحالي" حتى نحسب المواقيت والقبلة -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <!-- لتشغيل التلاوة والشاشة مطفية -->

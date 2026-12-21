@@ -390,3 +390,36 @@ class TarteelLog {
     await _save();
   }
 }
+
+/// تحدي اليوم بالترتيل: يتبدّل كل يوم، وكله من سجل اليوم نفسه
+class TarteelChallenge {
+  const TarteelChallenge(this.kind, this.target);
+
+  /// ayat: آيات، time: دقايق، perfect: صفحة بلا غلط، pages: صفحات
+  final String kind;
+  final int target;
+
+  static const List<TarteelChallenge> all = [
+    TarteelChallenge('ayat', 10),
+    TarteelChallenge('time', 10),
+    TarteelChallenge('perfect', 1),
+    TarteelChallenge('pages', 3),
+  ];
+
+  /// تحدي هذا اليوم (نفسه طول اليوم، ويتغيّر باليوم الجاي)
+  static TarteelChallenge of(DateTime day) {
+    final d = DateTime.utc(day.year, day.month, day.day);
+    final n = d.difference(DateTime.utc(2026)).inDays;
+    return all[n % all.length];
+  }
+
+  /// وين وصل اليوم
+  int progress(TarteelDay d) => switch (kind) {
+    'ayat' => d.ayat,
+    'time' => d.secs ~/ 60,
+    'perfect' => d.perfect,
+    _ => d.pages,
+  };
+
+  bool done(TarteelDay d) => progress(d) >= target;
+}

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:just_audio/just_audio.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,7 +15,9 @@ import '../../services/quran_service.dart';
 import '../../services/quran_text_api.dart';
 import '../../services/recite_session.dart';
 import '../../services/recite_voice.dart';
+import '../../services/system_service.dart';
 import '../../services/tarteel_model.dart';
+import '../../services/voice_tape.dart';
 import '../../services/tajweed.dart';
 import 'recite_engine_screen.dart';
 import 'tajweed_screen.dart';
@@ -29,6 +32,8 @@ import '../../widgets/quran_font_picker.dart';
 import '../audio/listen_screen.dart';
 import 'hifz_screen.dart' show hifzWords;
 import '../tarteel/tarteel_play_sheet.dart';
+import '../tarteel/tarteel_nav_sheet.dart';
+import '../tarteel/tarteel_screens.dart';
 import '../tarteel/tarteel_widgets.dart';
 import '../tarteel/voice_search_screen.dart';
 import 'verse_sheet.dart';
@@ -102,6 +107,12 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   ReciteSession? _recite;
   int? _recitePage;
 
+  /// «اسمع تلاوتك»: ملف صوت الجلسة الحالية، وآخر تلاوة انحفظت
+  VoiceTape? _tape;
+  String? _lastTape;
+  AudioPlayer? _tapePlayer;
+  bool _tapePlaying = false;
+
   /// تلميح خفيف: الكلمات المخفية تبين باهتة شوية
   bool _reciteFaint = false;
 
@@ -141,41 +152,72 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           if (r != null && r.total > 0) {
             (surahNo, ayah) = r.refAt(r.pos.clamp(0, r.total - 1));
           }
-          return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  context.surahName(surahNo, QuranService.surah(surahNo).name),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.text,
+          return InkWell(
+            key: const Key('tarteel_nav'),
+            borderRadius: BorderRadius.circular(14),
+            onTap: () async {
+              await _recite?.pause();
+              if (!context.mounted) return;
+              final page = await showTarteelNav(context);
+              if (page != null && mounted) _goTo(page);
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.unfold_more_rounded,
+                    size: 18,
+                    color: AppColors.textSoft,
                   ),
-                ),
-                Text(
-                  r != null && r.listening
-                      ? context.tr('tarteel_where_live', {
-                          's': context.num(surahNo),
-                          'a': context.num(ayah),
-                        })
-                      : context.tr('tarteel_where_page', {
-                          'p': context.num(_page),
-                          'j': context.num(QuranService.juzOfPage(_page)),
-                        }),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12.5, color: AppColors.textSoft),
-                ),
-              ],
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          context.surahName(
+                            surahNo,
+                            QuranService.surah(surahNo).name,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.text,
+                          ),
+                        ),
+                        Text(
+                          r != null && r.listening
+                              ? context.tr('tarteel_where_live', {
+                                  's': context.num(surahNo),
+                                  'a': context.num(ayah),
+                                })
+                              : context.tr('tarteel_where_page', {
+                                  'p': context.num(_page),
+                                  'j': context.num(
+                                    QuranService.juzOfPage(_page),
+                                  ),
+                                }),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: AppColors.textSoft,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         },
@@ -573,7 +615,15 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     if (_wakeOn || _auto != null) WakelockPlus.disable().catchError((_) {});
     PlayerService.playingAyah.removeListener(_followAudio);
     _logTarteel();
+    final rr = _recite;
+    if (widget.tarteel && rr != null && rr.total > 0 && rr.pos > 0) {
+      // «قرأت مؤخرًا»: وين وقفت بالضبط
+      final (su, ay) = rr.refAt(rr.pos.clamp(0, rr.total - 1));
+      unawaited(_settings?.addTarteelRecent(_recitePage ?? _page, su, ay));
+    }
     _recite?.dispose();
+    unawaited(_closeTape());
+    unawaited(_tapePlayer?.dispose());
     unawaited(_voice?.dispose());
     _controller.dispose();
     _scroll.dispose();
@@ -653,10 +703,18 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     _logTarteel();
     _recite?.dispose();
     _recite = null;
+    await _closeTape();
     final voice = await _reciteVoice();
     if (!mounted) return;
     final r = ReciteSession(reciteChunksFor(_segmentsOf(_page)), voice: voice);
     final s = AppScope.read(context);
+    if (widget.tarteel && s.tarteelSaveVoice && voice is TarteelVoice) {
+      final tape = _tape = await VoiceTape.open(_page);
+      voice.tape = tape;
+      if (!mounted) return;
+    } else if (voice is TarteelVoice) {
+      voice.tape = null;
+    }
     var recorded = false;
     _logged = false;
     _maxPos = 0;
@@ -667,10 +725,16 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       if (ay > _maxAyat) _maxAyat = ay;
       if (r.done && !recorded) {
         recorded = true;
+        unawaited(_closeTape());
+        unawaited(_offerBase());
         s.recordRecitePage(DateTime.now());
         _logTarteel(pageDone: true);
       }
     });
+    if (widget.tarteel) {
+      final first = _segmentsOf(_page).first;
+      unawaited(s.addTarteelRecent(_page, first.surah, first.start));
+    }
     setState(() {
       _recite = r;
       _recitePage = _page;
@@ -700,9 +764,84 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     if (mounted) setState(() {});
   }
 
+  /// أول صفحة تخلص بالترتيل وموبايله على واي فاي: نقترح مرة وحدة
+  /// «النموذج الأدق» (٨٢ ميغا) بدل الأسرع
+  Future<void> _offerBase() async {
+    final s = AppScope.read(context);
+    if (!widget.tarteel ||
+        s.tarteelBaseOffered ||
+        s.reciteEngine != 'tarteel' ||
+        s.tarteelModel == 'base') {
+      return;
+    }
+    if (await TarteelModels.isReady(TarteelModels.base)) return;
+    if (!await SystemService.onWifi() || !mounted) return;
+    await s.setTarteelBaseOffered();
+    if (!mounted) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const Key('tarteel_base_offer'),
+        title: Text(ctx.tr('tarteel_base_offer_title')),
+        content: Text(ctx.tr('tarteel_base_offer_msg')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.tr('tarteel_base_offer_no')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.tr('tarteel_base_offer_yes')),
+          ),
+        ],
+      ),
+    );
+    if (yes == true && mounted) {
+      await Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const ReciteEngineScreen()));
+    }
+  }
+
+  /// يسكّر ملف التلاوة، ويحفظ مكانه حتى «اسمع تلاوتك» يشغّله
+  Future<void> _closeTape() async {
+    final t = _tape;
+    if (t == null) return;
+    _tape = null;
+    final v = _voice;
+    if (v is TarteelVoice && v.tape == t) v.tape = null;
+    await t.close();
+    if (!t.isEmpty && mounted) setState(() => _lastTape = t.file.path);
+  }
+
+  /// يشغّل أو يوقف آخر تلاوة انحفظت
+  Future<void> _toggleTape() async {
+    final path = _lastTape;
+    if (path == null) return;
+    final p = _tapePlayer ??= AudioPlayer()
+      ..playerStateStream.listen((st) {
+        final on =
+            st.playing && st.processingState != ProcessingState.completed;
+        if (mounted && on != _tapePlaying) setState(() => _tapePlaying = on);
+      });
+    if (_tapePlaying) {
+      await p.stop();
+      return;
+    }
+    await _recite?.pause();
+    await PlayerService.stop();
+    try {
+      await p.setFilePath(path);
+      unawaited(p.play());
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('tarteel_voice_missing'));
+    }
+  }
+
   void _endRecite() {
     final r = _recite;
     if (r == null) return;
+    unawaited(_closeTape());
     _logTarteel();
     setState(() {
       _recite = null;
@@ -1024,6 +1163,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                       onPeek: (v) => setState(() => _peek = v),
                       onAgain: _startRecite,
                       onEngine: _changeEngine,
+                      onHearMe: _lastTape == null ? null : _toggleTape,
+                      hearMePlaying: _tapePlaying,
+                      onMistakes: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const TarteelMistakesScreen(),
+                        ),
+                      ),
                       onNext: _page < _base + _count - 1
                           ? () => _goTo(_page + 1, animate: true)
                           : null,
@@ -1666,21 +1813,12 @@ class _MushafPageState extends State<_MushafPage> {
         : widget.reciteFaint
         ? pal.text.withValues(alpha: 0.13)
         : Colors.transparent;
-    // الترتيل والصفحة مخفية: خط خفيف تحت مكان الكلام مثل ورقة مسطّرة
-    final lined = widget.tarteel && !widget.reciteShown;
+    // الترتيل والصفحة مخفية: ورقة بيضة بيها أرقام الآيات بس، مثل الفيديو
     if (r.wrongAt == k) {
       // مكان الكلمة اللي لازم تنعاد: ينعلّم بلون بدون ما تنكشف
       return TextStyle(
         color: hidden,
         backgroundColor: const Color(0xFFE53935).withValues(alpha: 0.28),
-      );
-    }
-    if (lined) {
-      return TextStyle(
-        color: hidden,
-        decoration: TextDecoration.underline,
-        decorationColor: pal.text.withValues(alpha: 0.10),
-        decorationThickness: 1.2,
       );
     }
     return TextStyle(color: hidden);

@@ -132,6 +132,7 @@ class MainActivity : AudioServiceActivity() {
                         )
                         "dndAccess" -> result.success(SilentScheduler.dndAccess(this))
                         "exactAlarms" -> result.success(AdhanAlarms.canExact(this))
+                        "onWifi" -> result.success(onWifi())
                         "setAdhanAlarms" -> {
                             val list = call.argument<List<Map<String, Any?>>>("alarms") ?: emptyList()
                             AdhanAlarms.save(this, org.json.JSONArray(list.map { org.json.JSONObject(it) }).toString())
@@ -337,5 +338,16 @@ class MainActivity : AudioServiceActivity() {
                 PackageManager.DONT_KILL_APP
             )
         }
+    }
+
+    /// الموبايل على واي فاي (أو شبكة بلا حساب بيانات)
+    private fun onWifi(): Boolean = try {
+        val cm = getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+        val caps = cm.getNetworkCapabilities(cm.activeNetwork)
+        caps != null &&
+            (caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) ||
+                caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED))
+    } catch (e: Exception) {
+        false
     }
 }

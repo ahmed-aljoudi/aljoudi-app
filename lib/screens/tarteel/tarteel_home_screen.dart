@@ -10,6 +10,7 @@ import '../quran/quran_reader_screen.dart';
 import '../quran/recite_engine_screen.dart';
 import 'tarteel_recordings_screen.dart';
 import 'tarteel_screens.dart';
+import 'tarteel_voice_screen.dart';
 import 'tarteel_widgets.dart';
 import 'voice_search_screen.dart';
 
@@ -189,6 +190,12 @@ class TarteelHomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
+          if (s.tarteelChallenge)
+            _ChallengeCard(
+              day: today,
+              challenge: TarteelChallenge.of(now),
+              onStart: () => openReader(context, continuePage),
+            ),
           _ProgressCard(s: s),
           if (s.tarteelBadges && log.badges.any((b) => b.$2)) ...[
             const SizedBox(height: 8),
@@ -469,6 +476,31 @@ Future<void> showTarteelPlanSheet(BuildContext context) => showModalBottomSheet(
               onChanged: (v) => s.setTarteelView(badges: v),
             ),
             SwitchListTile(
+              key: const Key('tarteel_challenge_on'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(ctx.tr('tarteel_challenge_show')),
+              value: s.tarteelChallenge,
+              onChanged: s.setTarteelChallenge,
+            ),
+            SwitchListTile(
+              key: const Key('tarteel_save_voice'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(ctx.tr('tarteel_save_voice')),
+              subtitle: Text(ctx.tr('tarteel_save_voice_tip')),
+              value: s.tarteelSaveVoice,
+              onChanged: s.setTarteelSaveVoice,
+            ),
+            ListTile(
+              key: const Key('tarteel_my_voice'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.headphones_rounded),
+              title: Text(ctx.tr('tarteel_my_voice')),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(ctx).push(
+                MaterialPageRoute(builder: (_) => const TarteelVoiceScreen()),
+              ),
+            ),
+            SwitchListTile(
               key: const Key('tarteel_remind'),
               contentPadding: EdgeInsets.zero,
               title: Text(ctx.tr('tarteel_remind')),
@@ -507,6 +539,85 @@ String tarteelStageName(BuildContext context, TarteelPage p) => context.tr(
       ? 'tarteel_stage_kept'
       : 'tarteel_stage_new',
 );
+
+/// تحدي اليوم (اختياري): شغلة صغيرة تتبدّل كل يوم، ويبين وين وصلت
+class _ChallengeCard extends StatelessWidget {
+  const _ChallengeCard({
+    required this.day,
+    required this.challenge,
+    required this.onStart,
+  });
+  final TarteelDay day;
+  final TarteelChallenge challenge;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = challenge;
+    final got = c.progress(day).clamp(0, c.target);
+    final done = c.done(day);
+    return Card(
+      key: const Key('tarteel_challenge'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  done ? Icons.emoji_events_rounded : Icons.bolt_rounded,
+                  color: done ? const Color(0xFFE8B21E) : TarteelColors.green,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.tr('tarteel_challenge'),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Text(
+                  '${context.num(got)} / ${context.num(c.target)}',
+                  style: TextStyle(color: AppColors.textSoft),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              done
+                  ? context.tr('tarteel_ch_done')
+                  : context.tr('tarteel_ch_${c.kind}', {
+                      'n': context.num(c.target),
+                    }),
+            ),
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: got / c.target,
+                minHeight: 8,
+                color: TarteelColors.green,
+                backgroundColor: TarteelColors.green.withValues(alpha: 0.15),
+              ),
+            ),
+            if (!done)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  key: const Key('tarteel_challenge_start'),
+                  onPressed: onStart,
+                  child: Text(context.tr('tarteel_ch_start')),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 /// تقدّمي: أطول مداومة، نسبة الحفظ، نسبة الختمة، الآيات، والوقت
 class _ProgressCard extends StatelessWidget {

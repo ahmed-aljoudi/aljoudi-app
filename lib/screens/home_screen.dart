@@ -818,67 +818,92 @@ class _ContinueCards extends StatelessWidget {
     final readDone = DaySummary.of(s).quranDone;
     String where(int surah, int ayah) =>
         '${context.surahName(surah, QuranService.surah(surah).name)} • ${context.tr('ayah_n', {'n': context.num(ayah)})}';
+    // اكو علامة توقف، بس آخر مكان فتحه غيرها: نبين سطر صغير يوديه له
+    final lastPage = s.lastQuranSurah > 0
+        ? QuranService.pageOf(s.lastQuranSurah, s.lastQuranAyah)
+        : s.lastQuranPage;
+    final showLast =
+        stop &&
+        s.lastQuranPage > 0 &&
+        lastPage != QuranService.pageOf(s.stopSurah, s.stopAyah);
+    final row = Row(
+      children: [
+        if (hasRead)
+          Expanded(
+            // علامة التوقف اللي اختارها تتقدّم على آخر مكان فتحه
+            child: stop
+                ? _ContinueTile(
+                    icon: Icons.bookmark_rounded,
+                    done: readDone,
+                    title: context.tr('stop_mark_continue'),
+                    subtitle: where(s.stopSurah, s.stopAyah),
+                    onTap: () => onOpenReader(
+                      QuranService.pageOf(s.stopSurah, s.stopAyah),
+                    ),
+                  )
+                : _ContinueTile(
+                    icon: Icons.menu_book_rounded,
+                    done: readDone,
+                    title: context.tr('continue_reading'),
+                    subtitle: s.lastQuranSurah > 0
+                        ? where(s.lastQuranSurah, s.lastQuranAyah)
+                        : context.tr('page_n', {
+                            'n': context.num(s.lastQuranPage),
+                          }),
+                    onTap: () => onOpenReader(
+                      s.lastQuranSurah > 0
+                          ? QuranService.pageOf(
+                              s.lastQuranSurah,
+                              s.lastQuranAyah,
+                            )
+                          : s.lastQuranPage,
+                    ),
+                  ),
+          ),
+        if (hasRead && hasHeard) const SizedBox(width: 10),
+        if (hasHeard)
+          Expanded(
+            child: _ContinueTile(
+              icon: Icons.headphones_rounded,
+              title: context.tr('continue_listening'),
+              subtitle: where(s.lastHeardSurah, s.lastHeardAyah),
+              onTap: () async {
+                final len = QuranService.surah(s.lastHeardSurah).verses.length;
+                try {
+                  await PlayerService.playAyahs(
+                    ayahReciterById(s.ayahReciter),
+                    s.lastHeardSurah,
+                    s.lastHeardAyah,
+                    len,
+                    saveData: s.ayahSaveData,
+                  );
+                } catch (_) {
+                  if (context.mounted) {
+                    showSnack(context, context.tr('net_error'));
+                  }
+                }
+              },
+            ),
+          ),
+      ],
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (hasRead)
-            Expanded(
-              // علامة التوقف اللي اختارها تتقدّم على آخر مكان فتحه
-              child: stop
-                  ? _ContinueTile(
-                      icon: Icons.bookmark_rounded,
-                      done: readDone,
-                      title: context.tr('stop_mark_continue'),
-                      subtitle: where(s.stopSurah, s.stopAyah),
-                      onTap: () => onOpenReader(
-                        QuranService.pageOf(s.stopSurah, s.stopAyah),
-                      ),
-                    )
-                  : _ContinueTile(
-                      icon: Icons.menu_book_rounded,
-                      done: readDone,
-                      title: context.tr('continue_reading'),
-                      subtitle: s.lastQuranSurah > 0
-                          ? where(s.lastQuranSurah, s.lastQuranAyah)
-                          : context.tr('page_n', {
-                              'n': context.num(s.lastQuranPage),
-                            }),
-                      onTap: () => onOpenReader(
-                        s.lastQuranSurah > 0
-                            ? QuranService.pageOf(
-                                s.lastQuranSurah,
-                                s.lastQuranAyah,
-                              )
-                            : s.lastQuranPage,
-                      ),
-                    ),
-            ),
-          if (hasRead && hasHeard) const SizedBox(width: 10),
-          if (hasHeard)
-            Expanded(
-              child: _ContinueTile(
-                icon: Icons.headphones_rounded,
-                title: context.tr('continue_listening'),
-                subtitle: where(s.lastHeardSurah, s.lastHeardAyah),
-                onTap: () async {
-                  final len = QuranService.surah(
-                    s.lastHeardSurah,
-                  ).verses.length;
-                  try {
-                    await PlayerService.playAyahs(
-                      ayahReciterById(s.ayahReciter),
-                      s.lastHeardSurah,
-                      s.lastHeardAyah,
-                      len,
-                      saveData: s.ayahSaveData,
-                    );
-                  } catch (_) {
-                    if (context.mounted) {
-                      showSnack(context, context.tr('net_error'));
-                    }
-                  }
-                },
+          row,
+          if (showLast)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const Key('home_last_opened'),
+                icon: const Icon(Icons.history_rounded, size: 18),
+                label: Text(
+                  '${context.tr('last_opened')}: '
+                  '${s.lastQuranSurah > 0 ? where(s.lastQuranSurah, s.lastQuranAyah) : context.tr('page_n', {'n': context.num(s.lastQuranPage)})}',
+                ),
+                onPressed: () => onOpenReader(lastPage),
               ),
             ),
         ],
