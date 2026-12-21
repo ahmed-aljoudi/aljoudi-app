@@ -1860,4 +1860,12 @@ const Map<String, String> kStringsAz = {
   "tasbeeh_lock_close": "Bağla",
   "tasbeeh_lock_rounds": "Dövrə",
   "clock_hourglass": "Qum saatı",
+  "pt_why": "Niyə əvvəl namaz",
+  "pt_why_d": "Qiyamət günü ilk sorğu-sual olunan əməl",
+  "pt_witr_duha": "Vitr və Zuha fərqi",
+  "pt_witr_duha_d": "Vitr gecə, zuha səhər",
+  "pt_g_sahw": "Səhv səcdəsi",
+  "pt_sahw": "Səhv səcdəsi nə vaxt edilir",
+  "pt_sahw_d": "Namazda artıq, əskik və ya şübhə olarsa",
+  "pt_act_fajr": "Sübh: fəziləti, sünnəsi və zikrləri",
 };

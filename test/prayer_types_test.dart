@@ -33,7 +33,7 @@ void main() {
         }
       }
     }
-    expect(ids.length, 24);
+    expect(ids.length, 27);
     for (final pr in [...kForbiddenProofs, kForbiddenFardProof]) {
       expect(pr.source, isNotEmpty);
     }

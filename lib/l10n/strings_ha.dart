@@ -1877,4 +1877,12 @@ const Map<String, String> kStringsHa = {
   "tasbeeh_lock_close": "Rufe",
   "tasbeeh_lock_rounds": "Zagaye",
   "clock_hourglass": "Agogon yashi",
+  "pt_why": "Me yasa sallah ke farko",
+  "pt_why_d": "Aiki na farko da za a yi hisabi a ranar alƙiyama",
+  "pt_witr_duha": "Bambancin Wutiri da Walaha",
+  "pt_witr_duha_d": "Wutiri da dare, Walaha da safe",
+  "pt_g_sahw": "Sujjadar rafkannuwa",
+  "pt_sahw": "Yaushe ake sujjadar rafkannuwa",
+  "pt_sahw_d": "Idan ka ƙara, ka rage ko ka yi shakka a sallah",
+  "pt_act_fajr": "Asuba: falala, sunna da azkar",
 };

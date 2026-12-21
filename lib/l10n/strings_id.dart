@@ -1895,4 +1895,12 @@ const Map<String, String> kStringsId = {
   "tasbeeh_lock_close": "Tutup",
   "tasbeeh_lock_rounds": "Putaran",
   "clock_hourglass": "Jam pasir",
+  "pt_why": "Mengapa salat yang utama",
+  "pt_why_d": "Amal pertama yang dihisab pada hari kiamat",
+  "pt_witr_duha": "Perbedaan Witir dan Dhuha",
+  "pt_witr_duha_d": "Witir di malam, dhuha di pagi hari",
+  "pt_g_sahw": "Sujud sahwi",
+  "pt_sahw": "Kapan sujud sahwi",
+  "pt_sahw_d": "Jika menambah, mengurangi, atau ragu dalam salat",
+  "pt_act_fajr": "Subuh: keutamaan, sunnah dan zikir",
 };

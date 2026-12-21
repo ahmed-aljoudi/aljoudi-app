@@ -936,10 +936,10 @@ class NotificationService {
     );
   }
 
-  /// الساعة الرملية بقفل الشاشة: صورتها تتبدّل ٤ مرات بكل فترة بين صلاتين
+  /// الساعة الرملية بقفل الشاشة: صورتها تتبدّل ٦ مرات بكل فترة بين صلاتين
   /// (الرمل ينزل)، والأرقام جنبها تعدّ لحالها كل ثانية.
   static int _lockSteps(SettingsService s) =>
-      s.lockClock && s.clockStyle == 'hourglass' ? 4 : 1;
+      s.lockClock && s.clockStyle == 'hourglass' ? 6 : 1;
 
   static String _dialId(DateTime day, int i) =>
       'd${day.year}${day.month.toString().padLeft(2, '0')}'

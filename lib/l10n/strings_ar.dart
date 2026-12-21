@@ -1720,4 +1720,12 @@ const Map<String, String> kStringsAr = {
   "tasbeeh_lock_close": "إغلاق",
   "tasbeeh_lock_rounds": "الدورات",
   "clock_hourglass": "ساعة رملية",
+  "pt_why": "ليش الصلاة أولاً",
+  "pt_why_d": "أول ما يُحاسب عليه العبد يوم القيامة",
+  "pt_witr_duha": "الفرق بين الوتر والضحى",
+  "pt_witr_duha_d": "الوتر بالليل، والضحى بالنهار",
+  "pt_g_sahw": "سجود السهو",
+  "pt_sahw": "متى نسجد للسهو",
+  "pt_sahw_d": "إذا زدت أو نقصت أو شككت بصلاتك",
+  "pt_act_fajr": "فضل الفجر وسنّته وأذكاره",
 };

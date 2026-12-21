@@ -1844,4 +1844,12 @@ const Map<String, String> kStringsUr = {
   "tasbeeh_lock_close": "بند کریں",
   "tasbeeh_lock_rounds": "چکر",
   "clock_hourglass": "ریت گھڑی",
+  "pt_why": "نماز سب سے پہلے کیوں",
+  "pt_why_d": "قیامت کے دن سب سے پہلے جس کا حساب ہوگا",
+  "pt_witr_duha": "وتر اور چاشت کا فرق",
+  "pt_witr_duha_d": "وتر رات کو، چاشت دن کو",
+  "pt_g_sahw": "سجدۂ سہو",
+  "pt_sahw": "سجدۂ سہو کب",
+  "pt_sahw_d": "نماز میں زیادتی، کمی یا شک ہو جائے",
+  "pt_act_fajr": "فجر: فضیلت، سنت اور اذکار",
 };

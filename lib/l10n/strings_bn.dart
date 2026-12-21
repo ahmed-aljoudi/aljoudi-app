@@ -1845,4 +1845,12 @@ const Map<String, String> kStringsBn = {
   "tasbeeh_lock_close": "বন্ধ",
   "tasbeeh_lock_rounds": "চক্র",
   "clock_hourglass": "বালুঘড়ি",
+  "pt_why": "কেন নামাজ সবার আগে",
+  "pt_why_d": "কিয়ামতের দিন সবার আগে যার হিসাব হবে",
+  "pt_witr_duha": "বিতর ও চাশতের পার্থক্য",
+  "pt_witr_duha_d": "বিতর রাতে, চাশত দিনে",
+  "pt_g_sahw": "সাহু সিজদা",
+  "pt_sahw": "কখন সাহু সিজদা",
+  "pt_sahw_d": "নামাজে বেশি, কম বা সন্দেহ হলে",
+  "pt_act_fajr": "ফজর: ফজিলত, সুন্নত ও জিকির",
 };

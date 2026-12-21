@@ -1876,4 +1876,12 @@ const Map<String, String> kStringsSq = {
   "tasbeeh_lock_close": "Mbyll",
   "tasbeeh_lock_rounds": "Raunde",
   "clock_hourglass": "Orë rëre",
+  "pt_why": "Pse namazi vjen i pari",
+  "pt_why_d": "Vepra e parë që gjykohet në Ditën e Gjykimit",
+  "pt_witr_duha": "Dallimi mes vitrit dhe duhasë",
+  "pt_witr_duha_d": "Vitri natën, duha paradite",
+  "pt_g_sahw": "Sexhdeja e harresës",
+  "pt_sahw": "Kur bëhet sexhdeja e harresës",
+  "pt_sahw_d": "Nëse shton, lë diçka ose dyshon në namaz",
+  "pt_act_fajr": "Sabahu: vlera, suneti dhe dhikri",
 };

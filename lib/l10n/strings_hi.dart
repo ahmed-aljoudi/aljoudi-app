@@ -1853,4 +1853,12 @@ const Map<String, String> kStringsHi = {
   "tasbeeh_lock_close": "बंद करें",
   "tasbeeh_lock_rounds": "चक्र",
   "clock_hourglass": "रेत घड़ी",
+  "pt_why": "नमाज़ सबसे पहले क्यों",
+  "pt_why_d": "क़यामत के दिन सबसे पहले हिसाब होने वाला अमल",
+  "pt_witr_duha": "वित्र और चाश्त में अंतर",
+  "pt_witr_duha_d": "वित्र रात में, चाश्त दिन में",
+  "pt_g_sahw": "सज्दा-ए-सहव",
+  "pt_sahw": "सज्दा-ए-सहव कब",
+  "pt_sahw_d": "नमाज़ में बढ़ोतरी, कमी या शक हो जाए",
+  "pt_act_fajr": "फ़ज्र: फ़ज़ीलत, सुन्नत और अज़कार",
 };

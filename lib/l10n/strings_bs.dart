@@ -1863,4 +1863,12 @@ const Map<String, String> kStringsBs = {
   "tasbeeh_lock_close": "Zatvori",
   "tasbeeh_lock_rounds": "Krugovi",
   "clock_hourglass": "Pješčani sat",
+  "pt_why": "Zašto je namaz na prvom mjestu",
+  "pt_why_d": "Prvo djelo o kojem se polaže račun na Sudnjem danu",
+  "pt_witr_duha": "Razlika između vitra i duhe",
+  "pt_witr_duha_d": "Vitr noću, duha prije podne",
+  "pt_g_sahw": "Sehvi-sedžda",
+  "pt_sahw": "Kada se čini sehvi-sedžda",
+  "pt_sahw_d": "Ako dodaš, izostaviš ili posumnjaš u namazu",
+  "pt_act_fajr": "Sabah: vrijednost, sunnet i zikrovi",
 };

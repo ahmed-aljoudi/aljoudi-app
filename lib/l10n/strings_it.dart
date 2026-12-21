@@ -1896,4 +1896,12 @@ const Map<String, String> kStringsIt = {
   "tasbeeh_lock_close": "Chiudi",
   "tasbeeh_lock_rounds": "Giri",
   "clock_hourglass": "Clessidra",
+  "pt_why": "Perché la preghiera viene prima",
+  "pt_why_d": "La prima opera giudicata nel Giorno del Giudizio",
+  "pt_witr_duha": "Witr e Duha: la differenza",
+  "pt_witr_duha_d": "Il witr di notte, la duha al mattino",
+  "pt_g_sahw": "Prostrazione della dimenticanza",
+  "pt_sahw": "Quando fare la prostrazione della dimenticanza",
+  "pt_sahw_d": "Se aggiungi, ometti o dubiti nella preghiera",
+  "pt_act_fajr": "Fajr: ricompensa, sunna e adhkar",
 };

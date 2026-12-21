@@ -133,6 +133,15 @@ class _PrayerTile extends StatelessWidget {
             label: Text(context.tr('pt_act_istikhara')),
           ),
         );
+      case PrayerAction.fajr:
+        actions.add(
+          TextButton.icon(
+            key: const ValueKey('pt_act_fajr'),
+            onPressed: () => AdhkarMenuScreen.open(context, 'fajr'),
+            icon: const Icon(Icons.menu_book_rounded),
+            label: Text(context.tr('pt_act_fajr')),
+          ),
+        );
       case null:
         break;
     }

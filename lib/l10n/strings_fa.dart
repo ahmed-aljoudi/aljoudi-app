@@ -1839,4 +1839,12 @@ const Map<String, String> kStringsFa = {
   "tasbeeh_lock_close": "بستن",
   "tasbeeh_lock_rounds": "دور",
   "clock_hourglass": "ساعت شنی",
+  "pt_why": "چرا نماز اول است",
+  "pt_why_d": "نخستین عملی که روز قیامت حساب می‌شود",
+  "pt_witr_duha": "تفاوت وتر و ضحی",
+  "pt_witr_duha_d": "وتر در شب، ضحی در روز",
+  "pt_g_sahw": "سجده سهو",
+  "pt_sahw": "سجده سهو کی",
+  "pt_sahw_d": "اگر در نماز افزودی، کم کردی یا شک کردی",
+  "pt_act_fajr": "فجر: فضیلت، سنت و اذکار",
 };

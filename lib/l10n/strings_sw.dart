@@ -1884,4 +1884,12 @@ const Map<String, String> kStringsSw = {
   "tasbeeh_lock_close": "Funga",
   "tasbeeh_lock_rounds": "Mizunguko",
   "clock_hourglass": "Saa ya mchanga",
+  "pt_why": "Kwa nini swala ni ya kwanza",
+  "pt_why_d": "Amali ya kwanza kuhesabiwa Siku ya Kiyama",
+  "pt_witr_duha": "Tofauti ya Witri na Dhuha",
+  "pt_witr_duha_d": "Witri usiku, Dhuha asubuhi",
+  "pt_g_sahw": "Sijda ya kusahau",
+  "pt_sahw": "Lini kusujudu sijda ya kusahau",
+  "pt_sahw_d": "Ukiongeza, ukipunguza au ukitilia shaka katika swala",
+  "pt_act_fajr": "Alfajiri: fadhila, sunna na adhkari",
 };

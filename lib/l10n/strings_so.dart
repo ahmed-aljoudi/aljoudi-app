@@ -1916,4 +1916,12 @@ const Map<String, String> kStringsSo = {
   "tasbeeh_lock_close": "Xir",
   "tasbeeh_lock_rounds": "Wareeg",
   "clock_hourglass": "Saacad ciid",
+  "pt_why": "Maxay salaaddu u horreysaa",
+  "pt_why_d": "Camalka ugu horreeya ee la xisaabiyo Maalinta Qiyaamaha",
+  "pt_witr_duha": "Farqiga Witirka iyo Duxada",
+  "pt_witr_duha_d": "Witirka habeenkii, duxada maalintii",
+  "pt_g_sahw": "Sujuudda halmaanka",
+  "pt_sahw": "Goorma la sameeyaa sujuudda halmaanka",
+  "pt_sahw_d": "Haddii aad ku kordhiso, ka dhimto ama ka shakido salaadda",
+  "pt_act_fajr": "Subax: fadligeeda, sunnadeeda iyo adkaarteeda",
 };

@@ -1900,4 +1900,12 @@ const Map<String, String> kStringsMs = {
   "tasbeeh_lock_close": "Tutup",
   "tasbeeh_lock_rounds": "Pusingan",
   "clock_hourglass": "Jam pasir",
+  "pt_why": "Mengapa solat yang utama",
+  "pt_why_d": "Amalan pertama dihisab pada hari kiamat",
+  "pt_witr_duha": "Perbezaan Witir dan Dhuha",
+  "pt_witr_duha_d": "Witir pada malam, dhuha pada pagi",
+  "pt_g_sahw": "Sujud sahwi",
+  "pt_sahw": "Bila sujud sahwi",
+  "pt_sahw_d": "Jika menambah, mengurang atau ragu dalam solat",
+  "pt_act_fajr": "Subuh: kelebihan, sunnah dan zikir",
 };

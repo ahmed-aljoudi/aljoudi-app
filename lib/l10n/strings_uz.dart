@@ -1881,4 +1881,12 @@ const Map<String, String> kStringsUz = {
   "tasbeeh_lock_close": "Yopish",
   "tasbeeh_lock_rounds": "Aylanish",
   "clock_hourglass": "Qum soati",
+  "pt_why": "Nega namoz birinchi",
+  "pt_why_d": "Qiyomatda birinchi hisob qilinadigan amal",
+  "pt_witr_duha": "Vitr va Zuho farqi",
+  "pt_witr_duha_d": "Vitr kechasi, zuho kunduzi",
+  "pt_g_sahw": "Sahv sajdasi",
+  "pt_sahw": "Sahv sajdasi qachon",
+  "pt_sahw_d": "Namozda ortiqcha, kamchilik yoki shubha bo‘lsa",
+  "pt_act_fajr": "Bomdod: fazilati, sunnati va zikrlari",
 };

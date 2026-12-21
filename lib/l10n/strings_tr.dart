@@ -1843,4 +1843,12 @@ const Map<String, String> kStringsTr = {
   "tasbeeh_lock_close": "Kapat",
   "tasbeeh_lock_rounds": "Tur",
   "clock_hourglass": "Kum saati",
+  "pt_why": "Neden önce namaz",
+  "pt_why_d": "Kıyamet günü ilk hesaba çekilecek amel",
+  "pt_witr_duha": "Vitir ve Kuşluk farkı",
+  "pt_witr_duha_d": "Vitir gece, kuşluk sabah",
+  "pt_g_sahw": "Sehiv secdesi",
+  "pt_sahw": "Sehiv secdesi ne zaman yapılır",
+  "pt_sahw_d": "Namazda fazlalık, eksiklik veya şüphe olursa",
+  "pt_act_fajr": "Sabah namazı: fazileti, sünneti ve zikirleri",
 };

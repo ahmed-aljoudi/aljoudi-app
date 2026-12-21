@@ -1892,4 +1892,12 @@ const Map<String, String> kStringsPt = {
   "tasbeeh_lock_close": "Fechar",
   "tasbeeh_lock_rounds": "Voltas",
   "clock_hourglass": "Ampulheta",
+  "pt_why": "Por que a oração vem primeiro",
+  "pt_why_d": "A primeira obra julgada no Dia do Juízo",
+  "pt_witr_duha": "Witr e Duha: a diferença",
+  "pt_witr_duha_d": "O witr à noite, a duha pela manhã",
+  "pt_g_sahw": "Prostração do esquecimento",
+  "pt_sahw": "Quando fazer a prostração do esquecimento",
+  "pt_sahw_d": "Se acrescentar, omitir ou duvidar na oração",
+  "pt_act_fajr": "Fajr: recompensa, sunna e adhkar",
 };

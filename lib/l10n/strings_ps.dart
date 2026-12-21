@@ -1834,4 +1834,12 @@ const Map<String, String> kStringsPs = {
   "tasbeeh_lock_close": "بندول",
   "tasbeeh_lock_rounds": "دورې",
   "clock_hourglass": "د شګو ساعت",
+  "pt_why": "ولې لمونځ لومړی دی",
+  "pt_why_d": "لومړنی عمل چې د قیامت په ورځ حساب کېږي",
+  "pt_witr_duha": "د وتر او ضحى توپیر",
+  "pt_witr_duha_d": "وتر د شپې، ضحى د ورځې",
+  "pt_g_sahw": "د سهوې سجده",
+  "pt_sahw": "د سهوې سجده کله",
+  "pt_sahw_d": "که په لمانځه کې زیاتوالی، کمښت یا شک وشي",
+  "pt_act_fajr": "سهار: فضیلت، سنت او اذکار",
 };

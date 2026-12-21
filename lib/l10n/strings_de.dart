@@ -1911,4 +1911,12 @@ const Map<String, String> kStringsDe = {
   "tasbeeh_lock_close": "Schließen",
   "tasbeeh_lock_rounds": "Runden",
   "clock_hourglass": "Sanduhr",
+  "pt_why": "Warum das Gebet zuerst kommt",
+  "pt_why_d": "Die erste Tat, nach der am Jüngsten Tag gefragt wird",
+  "pt_witr_duha": "Witr und Duha: der Unterschied",
+  "pt_witr_duha_d": "Witr in der Nacht, Duha am Vormittag",
+  "pt_g_sahw": "Niederwerfung des Vergessens",
+  "pt_sahw": "Wann man die Niederwerfung des Vergessens macht",
+  "pt_sahw_d": "Wenn du im Gebet etwas hinzufügst, auslässt oder zweifelst",
+  "pt_act_fajr": "Fadschr: Lohn, Sunna und Adhkar",
 };

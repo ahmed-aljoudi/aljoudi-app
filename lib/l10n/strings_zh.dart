@@ -1656,4 +1656,12 @@ const Map<String, String> kStringsZh = {
   "tasbeeh_lock_close": "关闭",
   "tasbeeh_lock_rounds": "轮",
   "clock_hourglass": "沙漏",
+  "pt_why": "为何礼拜居首",
+  "pt_why_d": "复生日首先被清算的功修",
+  "pt_witr_duha": "威特尔与上午拜的区别",
+  "pt_witr_duha_d": "威特尔在夜间，上午拜在白天",
+  "pt_g_sahw": "遗忘叩头",
+  "pt_sahw": "何时做遗忘叩头",
+  "pt_sahw_d": "礼拜中多做、少做或有疑惑时",
+  "pt_act_fajr": "晨礼：回赐、圣行与记念",
 };

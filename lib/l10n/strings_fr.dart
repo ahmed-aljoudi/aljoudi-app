@@ -1907,4 +1907,12 @@ const Map<String, String> kStringsFr = {
   "tasbeeh_lock_close": "Fermer",
   "tasbeeh_lock_rounds": "Tours",
   "clock_hourglass": "Sablier",
+  "pt_why": "Pourquoi la prière d’abord",
+  "pt_why_d": "La première œuvre jugée le Jour du Jugement",
+  "pt_witr_duha": "Witr et Duha : la différence",
+  "pt_witr_duha_d": "Le witr la nuit, la duha le matin",
+  "pt_g_sahw": "Prosternation de l’oubli",
+  "pt_sahw": "Quand faire la prosternation de l’oubli",
+  "pt_sahw_d": "Si tu ajoutes, omets ou doutes dans ta prière",
+  "pt_act_fajr": "Fajr : récompense, sunna et adhkar",
 };
