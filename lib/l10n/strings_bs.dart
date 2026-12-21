@@ -1730,4 +1730,29 @@ const Map<String, String> kStringsBs = {
   "today_msg_2": "Mašallah, dan ti ide dobro",
   "today_msg_3": "Mašallah, skoro si završio dan",
   "today_msg_4": "Tebarekallah, danas si sve završio. Allah primio od tebe",
+  "rate_app": "Ocijeni Aljoodi",
+  "rate_app_hint":
+      "Tvoja ocjena pomaže drugima da nađu aplikaciju, kad ti odgovara",
+  "adhan_buttons_title": "Zaustavi ezan dugmadima telefona",
+  "adhan_buttons_hint":
+      "Aplikacija sama pušta ezan, a bilo koje bočno dugme (zvuk ili uključenje) ga zaustavlja, čak i kad je telefon zaključan",
+  "adhan_buttons_exact":
+      "Da bi radilo, dozvoli \"Alarmi i podsjetnici\" za Aljoodi u postavkama telefona",
+  "before_wake_title": "Upali ekran prije ezana",
+  "before_wake_hint":
+      "Podsjetnik \"prije ezana\" dolazi s najvećim prioritetom da upali ekran (na većini telefona)",
+  "clock_style": "Izgled sata za namaz",
+  "clock_style_hint": "Za widget i sat na zaključanom ekranu",
+  "clock_ring": "Prsten dana",
+  "clock_classic": "Sat s brojevima",
+  "clock_digital": "Velike cifre",
+  "clock_marker": "Oznaka namaza",
+  "marker_dot": "Tačka",
+  "marker_star": "Zvijezda",
+  "marker_bar": "Crta",
+  "wtheme_gold": "Zlatna",
+  "wtheme_purple": "Ljubičasta",
+  "wtheme_teal": "Tirkizna",
+  "wtheme_olive": "Maslinasta",
+  "wtheme_maroon": "Bordo",
 };

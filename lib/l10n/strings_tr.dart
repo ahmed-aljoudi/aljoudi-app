@@ -1710,4 +1710,29 @@ const Map<String, String> kStringsTr = {
   "today_msg_2": "Maşallah, günün güzel gidiyor",
   "today_msg_3": "Maşallah, günü tamamlamana az kaldı",
   "today_msg_4": "Tebarekallah, bugün hepsini tamamladın. Allah kabul etsin",
+  "rate_app": "Aljoodi'yi değerlendir",
+  "rate_app_hint":
+      "Değerlendirmen başkalarının uygulamayı bulmasına yardım eder, ne zaman istersen",
+  "adhan_buttons_title": "Ezanı telefon tuşlarıyla durdur",
+  "adhan_buttons_hint":
+      "Ezanı uygulama çalar ve herhangi bir yan tuş (ses veya güç) onu durdurur, telefon kilitliyken bile",
+  "adhan_buttons_exact":
+      "Çalışması için telefon ayarlarından Aljoodi'ye \"Alarmlar ve hatırlatıcılar\" iznini ver",
+  "before_wake_title": "Ezandan önce ekranı yak",
+  "before_wake_hint":
+      "\"Ezandan önce\" hatırlatması ekran yansın diye en yüksek öncelikle gelir (çoğu telefonda)",
+  "clock_style": "Namaz saati şekli",
+  "clock_style_hint": "Widget ve kilit ekranı saati için",
+  "clock_ring": "Gün halkası",
+  "clock_classic": "Rakamlı saat",
+  "clock_digital": "Büyük rakamlar",
+  "clock_marker": "Namaz işareti",
+  "marker_dot": "Nokta",
+  "marker_star": "Yıldız",
+  "marker_bar": "Çizgi",
+  "wtheme_gold": "Altın",
+  "wtheme_purple": "Mor",
+  "wtheme_teal": "Turkuaz",
+  "wtheme_olive": "Zeytin",
+  "wtheme_maroon": "Bordo",
 };

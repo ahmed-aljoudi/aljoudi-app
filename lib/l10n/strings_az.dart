@@ -1727,4 +1727,29 @@ const Map<String, String> kStringsAz = {
   "today_msg_2": "Maşallah, günün yaxşı keçir",
   "today_msg_3": "Maşallah, günü tamamlamağa az qalıb",
   "today_msg_4": "Təbarəkallah, bu gün hamısını tamamladın. Allah qəbul etsin",
+  "rate_app": "Aljoodi-ni qiymətləndir",
+  "rate_app_hint":
+      "Rəyin başqalarının tətbiqi tapmasına kömək edir, istədiyin vaxt",
+  "adhan_buttons_title": "Azanı telefon düymələri ilə dayandır",
+  "adhan_buttons_hint":
+      "Azanı tətbiq özü oxudur, hər hansı yan düymə (səs və ya güc) onu dayandırır, telefon kilidli olsa belə",
+  "adhan_buttons_exact":
+      "İşləməsi üçün telefon ayarlarında Aljoodi-yə \"Zəngli saatlar və xatırlatmalar\" icazəsi ver",
+  "before_wake_title": "Azandan əvvəl ekranı yandır",
+  "before_wake_hint":
+      "\"Azandan əvvəl\" xatırlatması ekran yansın deyə ən yüksək önəmlə gəlir (əksər telefonlarda)",
+  "clock_style": "Namaz saatının görünüşü",
+  "clock_style_hint": "Vidcet və kilid ekranı saatı üçün",
+  "clock_ring": "Gün halqası",
+  "clock_classic": "Rəqəmli saat",
+  "clock_digital": "Böyük rəqəmlər",
+  "clock_marker": "Namaz işarəsi",
+  "marker_dot": "Nöqtə",
+  "marker_star": "Ulduz",
+  "marker_bar": "Xətt",
+  "wtheme_gold": "Qızılı",
+  "wtheme_purple": "Bənövşəyi",
+  "wtheme_teal": "Firuzəyi",
+  "wtheme_olive": "Zeytuni",
+  "wtheme_maroon": "Tünd qırmızı",
 };

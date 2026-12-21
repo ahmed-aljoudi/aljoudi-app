@@ -1766,4 +1766,29 @@ const Map<String, String> kStringsMs = {
   "today_msg_3": "Masya-Allah, hari anda hampir lengkap",
   "today_msg_4":
       "Tabarakallah, hari ini semuanya selesai. Semoga Allah menerimanya",
+  "rate_app": "Nilai Aljoodi",
+  "rate_app_hint":
+      "Penilaian anda membantu orang lain menemui aplikasi ini, bila-bila masa",
+  "adhan_buttons_title": "Hentikan azan dengan butang telefon",
+  "adhan_buttons_hint":
+      "Aplikasi memainkan azan sendiri, dan mana-mana butang sisi (kelantangan atau kuasa) menghentikannya, walaupun telefon dikunci",
+  "adhan_buttons_exact":
+      "Untuk berfungsi, benarkan \"Penggera & peringatan\" untuk Aljoodi dalam tetapan telefon",
+  "before_wake_title": "Nyalakan skrin sebelum azan",
+  "before_wake_hint":
+      "Peringatan \"sebelum azan\" muncul dengan keutamaan tertinggi supaya skrin menyala (pada kebanyakan telefon)",
+  "clock_style": "Gaya jam solat",
+  "clock_style_hint": "Untuk widget dan jam skrin kunci",
+  "clock_ring": "Gelang hari",
+  "clock_classic": "Jam bernombor",
+  "clock_digital": "Angka besar",
+  "clock_marker": "Tanda solat",
+  "marker_dot": "Titik",
+  "marker_star": "Bintang",
+  "marker_bar": "Garis",
+  "wtheme_gold": "Emas",
+  "wtheme_purple": "Ungu",
+  "wtheme_teal": "Firus",
+  "wtheme_olive": "Zaitun",
+  "wtheme_maroon": "Merah hati",
 };

@@ -1744,4 +1744,29 @@ const Map<String, String> kStringsHa = {
   "today_msg_3": "Masha Allah, ka kusa kammala ranarka",
   "today_msg_4":
       "Tabarakallah, yau ka kammala komai. Allah Ya karɓa daga gare ka",
+  "rate_app": "Ba Aljoodi maki",
+  "rate_app_hint":
+      "Makinka yana taimaka wa wasu su sami manhajar, a duk lokacin da kake so",
+  "adhan_buttons_title": "Dakatar da kiran sallah da maɓallan waya",
+  "adhan_buttons_hint":
+      "Manhajar ce ke kunna kiran sallah, kuma kowane maɓallin gefe (ƙara ko kunnawa) yana dakatar da shi, ko da waya a kulle take",
+  "adhan_buttons_exact":
+      "Don ya yi aiki, ba Aljoodi izinin \"Ƙararrawa da tunatarwa\" a saitunan waya",
+  "before_wake_title": "Haska allo kafin kiran sallah",
+  "before_wake_hint":
+      "Tunatarwar \"kafin kiran sallah\" tana zuwa da mafi girman muhimmanci don allo ya haska (a yawancin wayoyi)",
+  "clock_style": "Siffar agogon sallah",
+  "clock_style_hint": "Don widget da agogon allon kulle",
+  "clock_ring": "Zoben yini",
+  "clock_classic": "Agogo mai lambobi",
+  "clock_digital": "Manyan lambobi",
+  "clock_marker": "Alamar sallah",
+  "marker_dot": "Ɗigo",
+  "marker_star": "Tauraro",
+  "marker_bar": "Layi",
+  "wtheme_gold": "Zinariya",
+  "wtheme_purple": "Shunayya",
+  "wtheme_teal": "Shuɗi-kore",
+  "wtheme_olive": "Zaitun",
+  "wtheme_maroon": "Ja mai duhu",
 };

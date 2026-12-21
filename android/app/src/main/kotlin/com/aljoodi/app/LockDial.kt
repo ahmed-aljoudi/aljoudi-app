@@ -11,7 +11,7 @@ import java.io.FileOutputStream
  * الصور القديمة اللي ما بقت بالجدول تنمسح.
  */
 object LockDial {
-    private const val SIZE = 400
+    private const val SIZE = 480
 
     /**
      * [specs] كل وحدة: id (اسم الملف)، t (أوقات الخمس صلوات)، next (رقم الجاية).
@@ -23,6 +23,8 @@ object LockDial {
         names: List<String>,
         theme: String?,
         size: String? = null,
+        face: String? = null,
+        marker: String? = null,
     ): List<String> {
         val dir = File(ctx.filesDir, "lock_dials").apply { mkdirs() }
         val th = WidgetTheme.of(theme)
@@ -36,7 +38,10 @@ object LockDial {
                 val times = ((spec["t"] as? List<Any?>) ?: emptyList()).map { (it as Number).toLong() }.toLongArray()
                 val next = (spec["next"] as? Number)?.toInt() ?: -1
                 val f = File(dir, "$id.png")
-                val bmp = PrayerClockWidget.dial(times, names, next, th, SIZE, WidgetTheme.dialScale(size))
+                val bmp = PrayerClockWidget.dial(
+                    times, names, next, th, SIZE, WidgetTheme.dialScale(size),
+                    face = face ?: "ring", marker = marker ?: "dot",
+                )
                 FileOutputStream(f).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 bmp.recycle()
                 keep.add(f.name)

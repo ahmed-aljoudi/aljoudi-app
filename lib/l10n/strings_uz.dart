@@ -1748,4 +1748,29 @@ const Map<String, String> kStringsUz = {
   "today_msg_3": "Mashaalloh, kuningizni tugatishga oz qoldi",
   "today_msg_4":
       "Tabarakalloh, bugun hammasini bajardingiz. Alloh qabul qilsin",
+  "rate_app": "Aljoodi’ni baholang",
+  "rate_app_hint":
+      "Bahoyingiz boshqalarga ilovani topishga yordam beradi, xohlagan vaqtingiz",
+  "adhan_buttons_title": "Azonni telefon tugmalari bilan to‘xtatish",
+  "adhan_buttons_hint":
+      "Azonni ilova o‘zi ijro etadi, har qanday yon tugma (ovoz yoki quvvat) uni to‘xtatadi, telefon qulflangan bo‘lsa ham",
+  "adhan_buttons_exact":
+      "Ishlashi uchun telefon sozlamalarida Aljoodi’ga «Signallar va eslatmalar» ruxsatini bering",
+  "before_wake_title": "Azondan oldin ekranni yoqish",
+  "before_wake_hint":
+      "«Azondan oldin» eslatmasi ekran yonishi uchun eng yuqori ustuvorlik bilan keladi (ko‘p telefonlarda)",
+  "clock_style": "Namoz soati ko‘rinishi",
+  "clock_style_hint": "Vidjet va qulf ekrani soati uchun",
+  "clock_ring": "Kun halqasi",
+  "clock_classic": "Raqamli soat",
+  "clock_digital": "Katta raqamlar",
+  "clock_marker": "Namoz belgisi",
+  "marker_dot": "Nuqta",
+  "marker_star": "Yulduz",
+  "marker_bar": "Chiziq",
+  "wtheme_gold": "Oltin",
+  "wtheme_purple": "Binafsha",
+  "wtheme_teal": "Feruza",
+  "wtheme_olive": "Zaytun",
+  "wtheme_maroon": "To‘q qizil",
 };

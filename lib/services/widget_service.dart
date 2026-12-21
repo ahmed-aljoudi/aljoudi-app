@@ -53,6 +53,8 @@ class WidgetService {
     List<String> names,
     String theme, {
     String size = 'large',
+    String clock = 'ring',
+    String marker = 'dot',
   }) async {
     if (!SystemService.android) return null;
     try {
@@ -61,6 +63,8 @@ class WidgetService {
         'names': names,
         'theme': theme,
         'size': size,
+        'clock': clock,
+        'marker': marker,
       });
       return r?.map((e) => '${e ?? ''}').toList();
     } catch (_) {
@@ -105,6 +109,8 @@ class WidgetService {
     return {
       'theme': s.widgetTheme,
       'size': s.widgetSize,
+      'clock': s.clockStyle,
+      'marker': s.clockMarker,
       'city': s.city.localName(lang),
       'rtl': ar,
       'next': t('widget_next'),

@@ -116,6 +116,18 @@ class SystemService {
     } catch (_) {}
   }
 
+  /// أوقات الأذان اللي يشغّلها التطبيق نفسه (حتى الأزرار الجانبية توقفه).
+  /// قائمة فارغة تمسح المجدول.
+  static Future<void> setAdhanAlarms(List<Map<String, Object?>> alarms) async {
+    if (!android) return;
+    try {
+      await _channel.invokeMethod('setAdhanAlarms', {'alarms': alarms});
+    } catch (_) {}
+  }
+
+  /// هل التطبيق جاب «إذن التنبيهات الدقيقة» (لازم للأذان من التطبيق)
+  static Future<bool> exactAlarms() => _call('exactAlarms');
+
   /// هل التطبيق عنده إذن "عدم الإزعاج" (يحتاجه الصامت التام)
   static Future<bool> dndAccess() => _call('dndAccess');
   static Future<bool> openDndSettings() => _call('openDndSettings');

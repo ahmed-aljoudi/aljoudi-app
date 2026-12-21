@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../services/rate_service.dart';
 
 import '../config/app_config.dart';
 import '../l10n/strings.dart';
@@ -53,6 +54,15 @@ class AboutScreen extends StatelessWidget {
               fontSize: 14,
               height: 1.6,
               color: AppColors.textSoft,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Center(
+            child: FilledButton.icon(
+              key: const ValueKey('about_rate'),
+              onPressed: RateService.open,
+              icon: const Icon(Icons.star_rounded),
+              label: Text(context.tr('rate_app')),
             ),
           ),
           const SizedBox(height: 16),

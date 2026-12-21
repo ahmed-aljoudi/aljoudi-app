@@ -151,6 +151,17 @@
                 <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED"/>
             </intent-filter>
         </receiver>
+        <!-- الأذان من التطبيق (اختياري): أي زر جانبي يوقفه -->
+        <service android:name=".AdhanService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <receiver android:exported="false" android:name=".AdhanReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="com.aljoodi.app.ADHAN_FIRE"/>
+            </intent-filter>
+        </receiver>
         <!-- الصامت التلقائي وقت الصلاة: يرجع ينضبط بعد إعادة تشغيل الموبايل -->
         <receiver android:exported="false" android:name=".SilentReceiver">
             <intent-filter>

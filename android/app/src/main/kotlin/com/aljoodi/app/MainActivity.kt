@@ -85,7 +85,10 @@ class MainActivity : AudioServiceActivity() {
                                         LockDial.clear(applicationContext)
                                         emptyList()
                                     } else {
-                                        LockDial.render(applicationContext, specs, names, theme, size)
+                                        LockDial.render(
+                                            applicationContext, specs, names, theme, size,
+                                            call.argument<String>("clock"), call.argument<String>("marker"),
+                                        )
                                     }
                                 } catch (e: Exception) {
                                     emptyList<String>()
@@ -128,6 +131,12 @@ class MainActivity : AudioServiceActivity() {
                             hasRawSound(call.argument<String>("name") ?: "")
                         )
                         "dndAccess" -> result.success(SilentScheduler.dndAccess(this))
+                        "exactAlarms" -> result.success(AdhanAlarms.canExact(this))
+                        "setAdhanAlarms" -> {
+                            val list = call.argument<List<Map<String, Any?>>>("alarms") ?: emptyList()
+                            AdhanAlarms.save(this, org.json.JSONArray(list.map { org.json.JSONObject(it) }).toString())
+                            result.success(true)
+                        }
                         "openDndSettings" -> result.success(
                             tryStart(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) ||
                                 tryStart(appDetails())

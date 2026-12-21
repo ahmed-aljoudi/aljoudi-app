@@ -32,6 +32,16 @@ data class WidgetTheme(
                 c("#6B4C2C"), c("#2E1E0E"), R.drawable.widget_cell_hl_dark),
             "dark" to WidgetTheme(R.drawable.widget_bg_dark, c("#3A3A3A"), c("#141414"),
                 c("#D9D9D9"), c("#FFD27A"), R.drawable.widget_cell_hl),
+            "gold" to WidgetTheme(R.drawable.widget_bg_gold, c("#E6C77A"), c("#8A6420"),
+                c("#FFF6DE"), c("#FFFFFF"), R.drawable.widget_cell_hl),
+            "purple" to WidgetTheme(R.drawable.widget_bg_purple, c("#A890D6"), c("#3E2A6B"),
+                c("#F1EBFF"), c("#FFFFFF"), R.drawable.widget_cell_hl),
+            "teal" to WidgetTheme(R.drawable.widget_bg_teal, c("#7CC9C0"), c("#0F4C5C"),
+                c("#E4F7F4"), c("#FFFFFF"), R.drawable.widget_cell_hl),
+            "olive" to WidgetTheme(R.drawable.widget_bg_olive, c("#B2C27A"), c("#3F4A1E"),
+                c("#F3F7E4"), c("#FFFFFF"), R.drawable.widget_cell_hl),
+            "maroon" to WidgetTheme(R.drawable.widget_bg_maroon, c("#D08A92"), c("#5A1A24"),
+                c("#FFECEE"), c("#FFE2A6"), R.drawable.widget_cell_hl),
         )
 
         fun of(key: String?): WidgetTheme = ALL[key] ?: ALL.getValue("warm")

@@ -78,7 +78,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final s = SettingsService(prefs);
-    await tester.binding.setSurfaceSize(const Size(420, 1400));
+    await tester.binding.setSurfaceSize(const Size(420, 2600));
     await tester.pumpWidget(
       AppScope(
         settings: s,

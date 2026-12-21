@@ -73,6 +73,11 @@ object BackgroundRefresh {
                             .setMethodCallHandler { call, result ->
                                 try {
                                     when (call.method) {
+                                        "setAdhanAlarms" -> {
+                                            val list = call.argument<List<Map<String, Any?>>>("alarms") ?: emptyList()
+                                            AdhanAlarms.save(app, org.json.JSONArray(list.map { org.json.JSONObject(it) }).toString())
+                                            result.success(true)
+                                        }
                                         "setSilentWindows" -> {
                                             val list = (call.argument<List<Any>>("windows") ?: emptyList())
                                                 .map { (it as Number).toLong() }
@@ -92,6 +97,8 @@ object BackgroundRefresh {
                                                         app, specs, names,
                                                         call.argument<String>("theme"),
                                                         call.argument<String>("size"),
+                                                        call.argument<String>("clock"),
+                                                        call.argument<String>("marker"),
                                                     )
                                                 )
                                             }

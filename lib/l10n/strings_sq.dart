@@ -1743,4 +1743,29 @@ const Map<String, String> kStringsSq = {
   "today_msg_3": "Mashallah, gati e ke mbaruar ditën",
   "today_msg_4":
       "Tebarekallah, sot i ke kryer të gjitha. Allahu e pranoftë prej teje",
+  "rate_app": "Vlerëso Aljoodi",
+  "rate_app_hint":
+      "Vlerësimi yt ndihmon të tjerët ta gjejnë aplikacionin, kur të të përshtatet",
+  "adhan_buttons_title": "Ndalo ezanin me butonat e telefonit",
+  "adhan_buttons_hint":
+      "Ezanin e luan vetë aplikacioni dhe çdo buton anësor (zëri ose ndezja) e ndalon, edhe me telefon të kyçur",
+  "adhan_buttons_exact":
+      "Që të punojë, lejo «Alarmet dhe kujtesat» për Aljoodi te cilësimet e telefonit",
+  "before_wake_title": "Ndiz ekranin para ezanit",
+  "before_wake_hint":
+      "Kujtesa «para ezanit» vjen me përparësinë më të lartë që të ndizet ekrani (në shumicën e telefonave)",
+  "clock_style": "Pamja e orës së namazit",
+  "clock_style_hint": "Për widget-in dhe orën e ekranit të kyçur",
+  "clock_ring": "Unaza e ditës",
+  "clock_classic": "Orë me numra",
+  "clock_digital": "Shifra të mëdha",
+  "clock_marker": "Shenja e namazit",
+  "marker_dot": "Pikë",
+  "marker_star": "Yll",
+  "marker_bar": "Vijë",
+  "wtheme_gold": "Ari",
+  "wtheme_purple": "Vjollcë",
+  "wtheme_teal": "Bruz",
+  "wtheme_olive": "Ulli",
+  "wtheme_maroon": "Vishnje",
 };

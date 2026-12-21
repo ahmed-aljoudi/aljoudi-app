@@ -1708,6 +1708,10 @@ class SettingsService extends ChangeNotifier {
     lockClock,
     widgetTheme,
     widgetSize,
+    adhanButtonsStop,
+    beforeWake,
+    clockStyle,
+    clockMarker,
     khatmaRemindOn,
     khatmaRemindMinute,
     tarteelRemindOn,
@@ -1811,6 +1815,47 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ---------- التنبيهات ----------
+  /// الأذان يشتغل من التطبيق نفسه حتى أي زر جانبي (الصوت أو التشغيل)
+  /// يوقفه والموبايل مقفول (أندرويد، اختياري)
+  bool get adhanButtonsStop => _prefs.getBool('adhanButtonsStop') ?? false;
+
+  Future<void> setAdhanButtonsStop(bool v) async {
+    await _prefs.setBool('adhanButtonsStop', v);
+    notifyListeners();
+  }
+
+  /// تنبيه «قبل الأذان» يطلع بأعلى أهمية حتى يضوي الشاشة (أغلب الموبايلات)
+  bool get beforeWake => _prefs.getBool('beforeWake') ?? false;
+
+  Future<void> setBeforeWake(bool v) async {
+    await _prefs.setBool('beforeWake', v);
+    notifyListeners();
+  }
+
+  /// شكل ساعة المواقيت: دائرة اليوم، ساعة بأرقام، أو أرقام كبيرة
+  static const clockStyles = ['ring', 'classic', 'digital'];
+  String get clockStyle {
+    final v = _prefs.getString('clockStyle') ?? 'ring';
+    return clockStyles.contains(v) ? v : 'ring';
+  }
+
+  /// شكل علامات الصلوات على الساعة: نقطة، نجمة، أو خط
+  static const clockMarkers = ['dot', 'star', 'bar'];
+  String get clockMarker {
+    final v = _prefs.getString('clockMarker') ?? 'dot';
+    return clockMarkers.contains(v) ? v : 'dot';
+  }
+
+  Future<void> setClock({String? style, String? marker}) async {
+    if (style != null && clockStyles.contains(style)) {
+      await _prefs.setString('clockStyle', style);
+    }
+    if (marker != null && clockMarkers.contains(marker)) {
+      await _prefs.setString('clockMarker', marker);
+    }
+    notifyListeners();
+  }
+
   Future<void> setNotifyBefore(bool v) async {
     notifyBefore = v;
     await _prefs.setBool('notifyBefore', v);

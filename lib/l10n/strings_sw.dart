@@ -1751,4 +1751,29 @@ const Map<String, String> kStringsSw = {
   "today_msg_2": "Masha'Allah, siku yako inaenda vizuri",
   "today_msg_3": "Masha'Allah, umekaribia kukamilisha siku",
   "today_msg_4": "Tabarak Allah, leo umekamilisha yote. Allah akukubalie",
+  "rate_app": "Kadiria Aljoodi",
+  "rate_app_hint":
+      "Ukadiriaji wako huwasaidia wengine kuipata programu, wakati wowote",
+  "adhan_buttons_title": "Simamisha adhana kwa vitufe vya simu",
+  "adhan_buttons_hint":
+      "Programu yenyewe hucheza adhana, na kitufe chochote cha pembeni (sauti au kuwasha) huisimamisha, hata simu ikiwa imefungwa",
+  "adhan_buttons_exact":
+      "Ili ifanye kazi, ruhusu \"Kengele na vikumbusho\" kwa Aljoodi kwenye mipangilio ya simu",
+  "before_wake_title": "Washa skrini kabla ya adhana",
+  "before_wake_hint":
+      "Kikumbusho cha \"kabla ya adhana\" huja kwa kipaumbele cha juu ili skrini iwake (kwenye simu nyingi)",
+  "clock_style": "Mtindo wa saa ya swala",
+  "clock_style_hint": "Kwa wijeti na saa ya skrini iliyofungwa",
+  "clock_ring": "Mzunguko wa siku",
+  "clock_classic": "Saa yenye namba",
+  "clock_digital": "Tarakimu kubwa",
+  "clock_marker": "Alama ya swala",
+  "marker_dot": "Nukta",
+  "marker_star": "Nyota",
+  "marker_bar": "Mstari",
+  "wtheme_gold": "Dhahabu",
+  "wtheme_purple": "Zambarau",
+  "wtheme_teal": "Feruzi",
+  "wtheme_olive": "Zeituni",
+  "wtheme_maroon": "Damu ya mzee",
 };

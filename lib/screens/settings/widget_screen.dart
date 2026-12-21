@@ -32,6 +32,16 @@ class WidgetScreen extends StatelessWidget {
     await WidgetService.update(s);
   }
 
+  Future<void> _clock(
+    BuildContext context, {
+    String? style,
+    String? marker,
+  }) async {
+    final s = AppScope.read(context);
+    await s.setClock(style: style, marker: marker);
+    await WidgetService.update(s);
+  }
+
   Future<void> _size(BuildContext context, String key) async {
     final s = AppScope.read(context);
     await s.setWidgetSize(key);
@@ -76,6 +86,75 @@ class WidgetScreen extends StatelessWidget {
                     onTap: () => _pin(context, clock: true),
                   ),
                 ],
+              ),
+            ),
+            Card(
+              key: const ValueKey('clock_style_card'),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('clock_style'),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      context.tr('clock_style_hint'),
+                      style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final (k, icon) in const [
+                          ('ring', Icons.donut_large_rounded),
+                          ('classic', Icons.schedule_rounded),
+                          ('digital', Icons.pin_rounded),
+                        ])
+                          ChoiceChip(
+                            key: ValueKey('clock_$k'),
+                            avatar: Icon(icon, size: 20),
+                            label: Text(
+                              context.tr('clock_$k'),
+                              style: const TextStyle(fontSize: 16),
+                            ),
+                            selected: s.clockStyle == k,
+                            onSelected: (_) => _clock(context, style: k),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      context.tr('clock_marker'),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final (k, icon) in const [
+                          ('dot', Icons.circle),
+                          ('star', Icons.star_rounded),
+                          ('bar', Icons.horizontal_rule_rounded),
+                        ])
+                          ChoiceChip(
+                            key: ValueKey('marker_$k'),
+                            avatar: Icon(icon, size: 18),
+                            label: Text(
+                              context.tr('marker_$k'),
+                              style: const TextStyle(fontSize: 16),
+                            ),
+                            selected: s.clockMarker == k,
+                            onSelected: (_) => _clock(context, marker: k),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
             Card(

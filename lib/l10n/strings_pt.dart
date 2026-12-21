@@ -1760,4 +1760,28 @@ const Map<String, String> kStringsPt = {
   "today_msg_3": "Masha'Allah, você quase completou o dia",
   "today_msg_4":
       "Tabarak Allah, você completou tudo hoje. Que Allah aceite de você",
+  "rate_app": "Avaliar o Aljoodi",
+  "rate_app_hint": "Sua avaliação ajuda outros a achar o app, quando quiser",
+  "adhan_buttons_title": "Parar o adhan com os botões",
+  "adhan_buttons_hint":
+      "O app toca o adhan e qualquer botão lateral (volume ou energia) o para, mesmo com o telefone bloqueado",
+  "adhan_buttons_exact":
+      "Para funcionar, permita \"Alarmes e lembretes\" para o Aljoodi nas configurações do telefone",
+  "before_wake_title": "Acender a tela antes do adhan",
+  "before_wake_hint":
+      "O aviso \"antes do adhan\" vem com prioridade máxima para acender a tela (na maioria dos telefones)",
+  "clock_style": "Estilo do relógio de orações",
+  "clock_style_hint": "Para o widget e o relógio da tela de bloqueio",
+  "clock_ring": "Anel do dia",
+  "clock_classic": "Relógio com números",
+  "clock_digital": "Dígitos grandes",
+  "clock_marker": "Marca da oração",
+  "marker_dot": "Ponto",
+  "marker_star": "Estrela",
+  "marker_bar": "Linha",
+  "wtheme_gold": "Dourado",
+  "wtheme_purple": "Roxo",
+  "wtheme_teal": "Turquesa",
+  "wtheme_olive": "Oliva",
+  "wtheme_maroon": "Bordô",
 };

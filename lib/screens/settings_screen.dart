@@ -11,6 +11,7 @@ import '../services/audio_downloads.dart';
 import '../services/notification_service.dart';
 import '../services/prayer_service.dart';
 import '../services/quran_text_api.dart';
+import '../services/rate_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
@@ -148,6 +149,22 @@ class SettingsScreen extends StatelessWidget {
                 title: context.tr('st_alert_sounds'),
                 page: const AlertSoundsScreen(),
               ),
+              if (android)
+                _HubSwitch(
+                  icon: Icons.touch_app_rounded,
+                  tint: const Color(0xFF4E8FBF),
+                  title: context.tr('adhan_buttons_title'),
+                  subtitle: context.tr('adhan_buttons_hint'),
+                  value: s.adhanButtonsStop,
+                  onChanged: (v) async {
+                    await s.setAdhanButtonsStop(v);
+                    if (v && !await SystemService.exactAlarms()) {
+                      if (context.mounted) {
+                        showSnack(context, context.tr('adhan_buttons_exact'));
+                      }
+                    }
+                  },
+                ),
               _HubSwitch(
                 icon: Icons.alarm_rounded,
                 tint: const Color(0xFFD4A24C),
@@ -179,6 +196,15 @@ class SettingsScreen extends StatelessWidget {
                     );
                     if (i != null) s.setMinutesBefore(options[i]);
                   },
+                ),
+              if (s.notifyBefore && android)
+                _HubSwitch(
+                  icon: Icons.light_mode_rounded,
+                  tint: const Color(0xFFD4A24C),
+                  title: context.tr('before_wake_title'),
+                  subtitle: context.tr('before_wake_hint'),
+                  value: s.beforeWake,
+                  onChanged: s.setBeforeWake,
                 ),
               _HubRow(
                 icon: Icons.groups_rounded,
@@ -379,6 +405,14 @@ class SettingsScreen extends StatelessWidget {
                 tint: const Color(0xFF6F8A9E),
                 title: context.tr('about_title'),
                 page: const AboutScreen(),
+              ),
+              _HubRow(
+                key: const ValueKey('rate_app'),
+                icon: Icons.star_rounded,
+                tint: const Color(0xFFD9A441),
+                title: context.tr('rate_app'),
+                subtitle: context.tr('rate_app_hint'),
+                onTap: RateService.open,
               ),
             ],
           ),

@@ -147,9 +147,10 @@ class NotificationService {
     required String lang,
     required bool loud,
     bool important = true,
+    String channelSuffix = '',
   }) {
     final loudKey = loud && !sound.noSound ? '_alarm' : '';
-    final channelId = 'aljoodi_${sound.id}$loudKey';
+    final channelId = 'aljoodi_${sound.id}$loudKey$channelSuffix';
     final channelName =
         '${Strings.get(lang, 'notif_channel')}: ${isArabicBase(lang) ? sound.nameAr : sound.nameEn}';
     final android = AndroidNotificationDetails(
@@ -398,6 +399,7 @@ class NotificationService {
               : 0);
       if (perDay == 0) {
         await _scheduleSilent(s, now, 14);
+        await SystemService.setAdhanAlarms(const []);
         return;
       }
       // آيفون يسمح بـ ٦٤ تنبيه بس، فنجدول أيام أقل. أندرويد نجدول أسبوعين،
@@ -436,6 +438,14 @@ class NotificationService {
           payload: payload,
         );
       }
+
+      // الأذان من التطبيق نفسه (اختياري): حتى أي زر جانبي يوقفه.
+      // يحتاج إذن التنبيهات الدقيقة، وإلا يبقى أذان الإشعار العادي.
+      final byApp =
+          android &&
+          s.adhanButtonsStop &&
+          mode == AndroidScheduleMode.exactAllowWhileIdle;
+      final adhanAlarms = <Map<String, Object?>>[];
 
       final dials = await _lockDials(s, now, days);
       if (s.lockTimesOn) await _showLockNow(s, dial: dials['now']);
@@ -598,7 +608,20 @@ class NotificationService {
               tm.subtract(Duration(minutes: s.minutesBefore)),
               t('notif_before_title', {'min': s.minutesBefore, 'prayer': name}),
               t('notif_before_body'),
-              details(beforeSound, lang: lang, loud: false, important: false),
+              // «تضوي الشاشة قبل الأذان» (اختياري): أعلى أهمية بقناة خاصة
+              s.beforeWake
+                  ? details(
+                      beforeSound,
+                      lang: lang,
+                      loud: false,
+                      channelSuffix: '_wake',
+                    )
+                  : details(
+                      beforeSound,
+                      lang: lang,
+                      loud: false,
+                      important: false,
+                    ),
             );
           }
 
@@ -618,22 +641,37 @@ class NotificationService {
               if (r.isNotEmpty && r != 'rawatib_${p.key}') body = '$body\n$r';
             }
             if (iftarNow) body = '$dua\n$body';
+            final loud =
+                !muted &&
+                (s.loudAlerts ||
+                    (s.silentOn && s.silentPrayers.contains(p.key)));
+            final title = iftarNow
+                ? t('notif_iftar_title')
+                : t('notif_adhan_title', {'prayer': name});
+            if (byApp && !muted && !sound.noSound) {
+              if (tm.isAfter(now)) {
+                // بدون قيم فارغة: الأندرويد يقرأ null كنص «null»
+                adhanAlarms.add({
+                  't': tm.millisecondsSinceEpoch,
+                  'file': ?sound.file,
+                  'uri': ?sound.uri,
+                  'loud': loud,
+                  'title': title,
+                  'body': body,
+                  'stop': t('player_stop'),
+                  'channelName': t('notif_channel'),
+                });
+              }
+              id++; // نفس الأرقام حتى باقي التنبيهات ما تتغيّر
+              continue;
+            }
             await at(
               tm,
-              iftarNow
-                  ? t('notif_iftar_title')
-                  : t('notif_adhan_title', {'prayer': name}),
+              title,
               body,
               // إذا الصامت يبدي وية الأذان، الأذان يطلع على صوت المنبّه
               // حتى الهزاز ما يقطعه
-              details(
-                sound,
-                lang: lang,
-                loud:
-                    !muted &&
-                    (s.loudAlerts ||
-                        (s.silentOn && s.silentPrayers.contains(p.key))),
-              ),
+              details(sound, lang: lang, loud: loud),
               payload: iftarNow ? 'fasting' : 'prayers',
               scheduleMode: adhanMode,
             );
@@ -773,6 +811,7 @@ class NotificationService {
       }
 
       await _scheduleSilent(s, now, days);
+      await SystemService.setAdhanAlarms(adhanAlarms);
       // التعبئة الجاية بالخلفية (كل يوم تقريباً)
       await SystemService.scheduleRefresh();
 
@@ -895,6 +934,8 @@ class NotificationService {
         names,
         s.widgetTheme,
         size: s.widgetSize,
+        clock: s.clockStyle,
+        marker: s.clockMarker,
       );
       return const {};
     }
@@ -937,6 +978,8 @@ class NotificationService {
       names,
       s.widgetTheme,
       size: s.widgetSize,
+      clock: s.clockStyle,
+      marker: s.clockMarker,
     );
     if (paths == null || paths.length != specs.length) return const {};
     return {

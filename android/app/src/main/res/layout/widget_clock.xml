@@ -13,11 +13,25 @@
         android:contentDescription="@string/clock_widget_label" />
 
     <LinearLayout
+        android:id="@+id/clock_center"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:gravity="center"
         android:orientation="vertical">
+
+        <!-- الوقت الحالي (للساعة الكلاسيكية والأرقام)، يمشي وحده -->
+        <TextClock
+            android:id="@+id/clock_now"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:maxLines="1"
+            android:textColor="#FFFFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/clock_next"

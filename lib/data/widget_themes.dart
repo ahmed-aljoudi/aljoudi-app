@@ -53,6 +53,36 @@ const List<WidgetThemeOption> kWidgetThemes = [
     Color(0xFF2C2C2C),
     Color(0xFFD9D9D9),
   ),
+  WidgetThemeOption(
+    'gold',
+    Color(0xFF7A5418),
+    Color(0xFFE6C77A),
+    Color(0xFFFFF6DE),
+  ),
+  WidgetThemeOption(
+    'purple',
+    Color(0xFF3E2A6B),
+    Color(0xFFA890D6),
+    Color(0xFFF1EBFF),
+  ),
+  WidgetThemeOption(
+    'teal',
+    Color(0xFF0F4C5C),
+    Color(0xFF7CC9C0),
+    Color(0xFFE4F7F4),
+  ),
+  WidgetThemeOption(
+    'olive',
+    Color(0xFF3F4A1E),
+    Color(0xFFB2C27A),
+    Color(0xFFF3F7E4),
+  ),
+  WidgetThemeOption(
+    'maroon',
+    Color(0xFF5A1A24),
+    Color(0xFFD08A92),
+    Color(0xFFFFECEE),
+  ),
 ];
 
 WidgetThemeOption widgetThemeOf(String key) => kWidgetThemes.firstWhere(

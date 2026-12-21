@@ -1783,4 +1783,29 @@ const Map<String, String> kStringsSo = {
       "Maasha Allah, waxaad ku dhowdahay inaad maalinta dhammaystirto",
   "today_msg_4":
       "Tabaarakallah, maanta wax walba waad dhammaystirtay. Alle ha kaa aqbalo",
+  "rate_app": "Qiimee Aljoodi",
+  "rate_app_hint":
+      "Qiimayntaadu waxay dadka kale ka caawisaa inay helaan barnaamijka, wakhti kasta",
+  "adhan_buttons_title": "Ku jooji aadaanka badhamada taleefanka",
+  "adhan_buttons_hint":
+      "Barnaamijka ayaa laftiisu daara aadaanka, badhan kasta oo dhinaca ah (codka ama shidista) ayaa joojiya, xitaa haddii taleefanku xiran yahay",
+  "adhan_buttons_exact":
+      "Si uu u shaqeeyo, u oggolow Aljoodi \"Saacadaha iyo xusuusinta\" goobaha taleefanka",
+  "before_wake_title": "Shid shaashadda ka hor aadaanka",
+  "before_wake_hint":
+      "Xusuusinta \"ka hor aadaanka\" waxay la timaadaa mudnaanta ugu sarreysa si shaashaddu u shidanto (taleefannada intooda badan)",
+  "clock_style": "Qaabka saacadda salaadda",
+  "clock_style_hint": "Widget-ka iyo saacadda shaashadda xiran",
+  "clock_ring": "Wareegga maalinta",
+  "clock_classic": "Saacad tirooyin leh",
+  "clock_digital": "Tirooyin waaweyn",
+  "clock_marker": "Calaamadda salaadda",
+  "marker_dot": "Dhibic",
+  "marker_star": "Xiddig",
+  "marker_bar": "Xariiq",
+  "wtheme_gold": "Dahab",
+  "wtheme_purple": "Guduud",
+  "wtheme_teal": "Firuuso",
+  "wtheme_olive": "Saytuun",
+  "wtheme_maroon": "Casaan madow",
 };
