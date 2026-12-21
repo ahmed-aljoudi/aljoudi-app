@@ -25,6 +25,7 @@ import 'settings/home_customize_screen.dart';
 import '../data/home_tiles.dart';
 import '../utils/arabic.dart';
 import '../widgets/hourglass.dart';
+import 'wasaya/wasaya_screen.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
 import 'goals/goals_screen.dart';
@@ -98,6 +99,8 @@ class _HomeScreenState extends State<HomeScreen> {
         _push(const KidsScreen());
       case 'prayers':
         _push(const PrayerTypesScreen());
+      case 'wasaya':
+        _push(const WasayaScreen());
       case 'car':
         // «تذكير بالأماكن»: السيارة والبيت والمسجد بمكان واحد
         _push(const PlacesScreen());

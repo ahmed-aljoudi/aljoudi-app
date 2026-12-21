@@ -11,6 +11,8 @@ import 'dart:convert';
 import 'package:aljoodi/data/ayah_reciters.dart';
 import 'package:aljoodi/screens/home_screen.dart';
 import 'package:aljoodi/screens/tasbeeh_screen.dart';
+import 'package:aljoodi/screens/wasaya/wasaya_screen.dart';
+import 'package:aljoodi/screens/prayers/prayer_types_screen.dart';
 import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
 import 'package:aljoodi/screens/settings/location_screen.dart';
@@ -620,5 +622,24 @@ void main() {
       null,
       extra: {'clockStyle': 'hourglass'},
     ),
+  );
+
+  testWidgets(
+    '119_wasaya_seven',
+    (t) => shot(t, '119_wasaya_seven', const WasayaScreen(), () async {
+      await t.tap(find.byKey(const ValueKey('was_seven')));
+      await t.pump(const Duration(milliseconds: 600));
+    }),
+  );
+
+  testWidgets(
+    '120_prayers_sahw',
+    (t) => shot(t, '120_prayers_sahw', const PrayerTypesScreen(), () async {
+      await scrollTo(t, const ValueKey('pt_sahw'));
+      await t.tap(find.byKey(const ValueKey('pt_sahw')));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 400));
+    }),
   );
 }
