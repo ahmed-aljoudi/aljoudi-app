@@ -113,6 +113,7 @@ class WidgetScreen extends StatelessWidget {
                           ('ring', Icons.donut_large_rounded),
                           ('classic', Icons.schedule_rounded),
                           ('digital', Icons.pin_rounded),
+                          ('hourglass', Icons.hourglass_bottom_rounded),
                         ])
                           ChoiceChip(
                             key: ValueKey('clock_$k'),

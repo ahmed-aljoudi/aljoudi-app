@@ -776,7 +776,7 @@ const Map<String, String> kStringsAr = {
   'ptas_form_34': '٣٣ و٣٣ و٣٤',
   'ptas_form_10': '١٠ و١٠ و١٠',
   'ptas_step': 'الخطوة {n} من {total}',
-  'ptas_done': 'تقبّل الله، خلصت',
+  'ptas_done': 'أتممت التسبيح',
   'ptas_again': 'اضغط حتى تعيد',
   'ptas_restart': 'من البداية',
   'ptas_complete_hundred': 'تمام المئة: مرة وحدة',
@@ -1719,4 +1719,5 @@ const Map<String, String> kStringsAr = {
   "tasbeeh_lock_next": "التالي",
   "tasbeeh_lock_close": "إغلاق",
   "tasbeeh_lock_rounds": "الدورات",
+  "clock_hourglass": "ساعة رملية",
 };

@@ -1859,4 +1859,5 @@ const Map<String, String> kStringsCkb = {
   "tasbeeh_lock_next": "دواتر",
   "tasbeeh_lock_close": "داخستن",
   "tasbeeh_lock_rounds": "خول",
+  "clock_hourglass": "کاتژمێری لم",
 };

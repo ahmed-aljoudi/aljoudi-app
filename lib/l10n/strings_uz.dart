@@ -1880,4 +1880,5 @@ const Map<String, String> kStringsUz = {
   "tasbeeh_lock_next": "Keyingi",
   "tasbeeh_lock_close": "Yopish",
   "tasbeeh_lock_rounds": "Aylanish",
+  "clock_hourglass": "Qum soati",
 };

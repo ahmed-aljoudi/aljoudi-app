@@ -40,10 +40,11 @@ object LockDial {
                 @Suppress("UNCHECKED_CAST")
                 val times = ((spec["t"] as? List<Any?>) ?: emptyList()).map { (it as Number).toLong() }.toLongArray()
                 val next = (spec["next"] as? Number)?.toInt() ?: -1
+                val at = (spec["at"] as? Number)?.toLong() ?: System.currentTimeMillis()
                 val f = File(dir, "$id.png")
                 val dial = PrayerClockWidget.dial(
                     times, names, next, th, SIZE, WidgetTheme.dialScale(size),
-                    face = face ?: "ring", marker = marker ?: "dot",
+                    face = face ?: "ring", marker = marker ?: "dot", at = at,
                 )
                 // صورة الإشعار الكبيرة عريضة (٢ على ١)، فنحط الساعة بالنص
                 // وبكامل الارتفاع حتى ما تنقص ولا تطلع صغيرة على صفحة

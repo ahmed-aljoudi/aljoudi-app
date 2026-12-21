@@ -24,6 +24,7 @@ import 'settings/reliability_screen.dart';
 import 'settings/home_customize_screen.dart';
 import '../data/home_tiles.dart';
 import '../utils/arabic.dart';
+import '../widgets/hourglass.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
 import 'goals/goals_screen.dart';
@@ -309,20 +310,53 @@ class _Header extends StatelessWidget {
             style: TextStyle(color: AppColors.onColorSoft, fontSize: 19),
           ),
           const SizedBox(height: 10),
-          Text(
-            Arabic.countdown(remaining, arabicDigits: context.isAr),
-            textDirection: TextDirection.ltr,
-            style: TextStyle(
-              color: AppColors.accent,
-              fontSize: 46,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 2,
+          if (AppScope.of(context).clockStyle == 'hourglass')
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                HourglassView(
+                  key: const Key('home_hourglass'),
+                  fraction: PrayerService.elapsedFraction(AppScope.of(context)),
+                  height: 128,
+                  sand: AppColors.accent,
+                ),
+                const SizedBox(width: 16),
+                Column(
+                  children: [
+                    Text(
+                      Arabic.countdown(remaining, arabicDigits: context.isAr),
+                      textDirection: TextDirection.ltr,
+                      style: TextStyle(
+                        color: AppColors.accent,
+                        fontSize: 38,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                    Text(
+                      context.tr('home_time_left'),
+                      style: TextStyle(color: AppColors.white, fontSize: 16),
+                    ),
+                  ],
+                ),
+              ],
+            )
+          else ...[
+            Text(
+              Arabic.countdown(remaining, arabicDigits: context.isAr),
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                color: AppColors.accent,
+                fontSize: 46,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 2,
+              ),
             ),
-          ),
-          Text(
-            context.tr('home_time_left'),
-            style: TextStyle(color: AppColors.white, fontSize: 16),
-          ),
+            Text(
+              context.tr('home_time_left'),
+              style: TextStyle(color: AppColors.white, fontSize: 16),
+            ),
+          ],
         ],
       ),
     );

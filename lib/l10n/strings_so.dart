@@ -1915,4 +1915,5 @@ const Map<String, String> kStringsSo = {
   "tasbeeh_lock_next": "Xiga",
   "tasbeeh_lock_close": "Xir",
   "tasbeeh_lock_rounds": "Wareeg",
+  "clock_hourglass": "Saacad ciid",
 };

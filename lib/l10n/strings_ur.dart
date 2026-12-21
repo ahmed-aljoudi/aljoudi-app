@@ -1843,4 +1843,5 @@ const Map<String, String> kStringsUr = {
   "tasbeeh_lock_next": "اگلا",
   "tasbeeh_lock_close": "بند کریں",
   "tasbeeh_lock_rounds": "چکر",
+  "clock_hourglass": "ریت گھڑی",
 };

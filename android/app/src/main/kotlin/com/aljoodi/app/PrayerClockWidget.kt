@@ -120,7 +120,10 @@ class PrayerClockWidget : AppWidgetProvider() {
             // بالأرقام: الكتابة ترتفع شوية حتى ما تغطي صف الصلوات
             val dens = ctx.resources.displayMetrics.density
             v.setViewPadding(
-                R.id.clock_center, 0, 0, 0,
+                R.id.clock_center,
+                // الرملية على اليسار، فالكتابة تنزاح يمين
+                if (face == "hourglass") (side * 0.42f * dens).toInt() else 0,
+                0, 0,
                 if (face == "digital") (side * 0.30f * dens).toInt() else 0
             )
             v.setTextColor(R.id.clock_next, th.strong)
@@ -137,7 +140,7 @@ class PrayerClockWidget : AppWidgetProvider() {
                     }
                 }
                 if (d == null || day == null) {
-                    v.setImageViewBitmap(R.id.clock_dial, dial(LongArray(0), emptyList(), -1, th, scale = ds, face = face, marker = marker, rtl = rtl))
+                    v.setImageViewBitmap(R.id.clock_dial, dial(LongArray(0), emptyList(), -1, th, scale = ds, face = face, marker = marker, rtl = rtl, hgText = false))
                     v.setTextViewText(R.id.clock_next, d?.optString("open") ?: "")
                     v.setViewVisibility(R.id.clock_count, View.GONE)
                     v.setTextViewText(R.id.clock_time, "")
@@ -151,7 +154,7 @@ class PrayerClockWidget : AppWidgetProvider() {
                 val names = List(n) { labels.optString(it) }
                 var next = -1
                 for (i in 0 until n) if (times[i] > now) { next = i; break }
-                v.setImageViewBitmap(R.id.clock_dial, dial(times, names, next, th, scale = ds, face = face, marker = marker, rtl = rtl))
+                v.setImageViewBitmap(R.id.clock_dial, dial(times, names, next, th, scale = ds, face = face, marker = marker, rtl = rtl, hgText = false))
                 if (next >= 0) {
                     v.setTextViewText(R.id.clock_next, names[next])
                     v.setTextViewText(R.id.clock_time, sj.optString(next))
@@ -193,6 +196,8 @@ class PrayerClockWidget : AppWidgetProvider() {
             face: String = "ring",
             marker: String = "dot",
             rtl: Boolean = true,
+            at: Long = System.currentTimeMillis(),
+            hgText: Boolean = true,
         ): Bitmap {
             val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
             val c = Canvas(bmp)
@@ -206,6 +211,12 @@ class PrayerClockWidget : AppWidgetProvider() {
                     th.dialLight, th.dialDark,
                     Shader.TileMode.CLAMP
                 )
+            }
+            if (face == "hourglass") {
+                c.drawRoundRect(RectF(size * 0.02f, size * 0.02f, size * 0.98f, size * 0.98f),
+                    size * 0.12f, size * 0.12f, bg)
+                drawHourglass(c, size, times, names, next, th, scale, at, hgText)
+                return bmp
             }
             if (face == "digital") {
                 c.drawRoundRect(RectF(size * 0.02f, size * 0.02f, size * 0.98f, size * 0.98f),
@@ -316,6 +327,120 @@ class PrayerClockWidget : AppWidgetProvider() {
             return bmp
         }
 
+        /**
+         * ساعة رملية: الرمل اللي فوك هو الباقي للصلاة الجاية، واللي تحت اللي مضى
+         * من بعد الصلاة اللي فاتت. وجنبها اسم الجاية ووقتها.
+         */
+        private fun drawHourglass(
+            c: Canvas, size: Int, times: LongArray, names: List<String>, next: Int,
+            th: WidgetTheme, scale: Float, at: Long, withText: Boolean,
+        ) {
+            val s = size.toFloat()
+            var frac = 0f
+            if (times.isNotEmpty() && next >= 0 && next < times.size) {
+                val to = times[next]
+                var from = if (next == 0) times[times.size - 1] else times[next - 1]
+                if (from >= to) from -= 24L * 3600_000L
+                val total = (to - from).toFloat()
+                if (total > 0f) frac = ((at - from) / total).coerceIn(0f, 1f)
+            }
+            // الساعة على اليسار، والكتابة على اليمين
+            val gw = s * 0.34f
+            val gh = s * 0.80f
+            val left = s * 0.10f
+            val top = (s - gh) / 2f
+            val cap = gh * 0.075f
+            val gl = left + gw * 0.08f
+            val gr = left + gw * 0.92f
+            val gt = top + cap * 0.9f
+            val gb = top + gh - cap * 0.9f
+            val cx = (gl + gr) / 2f
+            val w = (gr - gl) / 2f
+            val mid = (gt + gb) / 2f
+            val hh = gb - gt
+            val neck = w * 0.07f
+            val glass = android.graphics.Path().apply {
+                moveTo(cx - w * 0.86f, gt); lineTo(cx + w * 0.86f, gt)
+                cubicTo(cx + w * 1.06f, gt + hh * 0.20f, cx + w * 0.30f, mid - hh * 0.10f, cx + neck, mid)
+                cubicTo(cx + w * 0.30f, mid + hh * 0.10f, cx + w * 1.06f, gb - hh * 0.20f, cx + w * 0.86f, gb)
+                lineTo(cx - w * 0.86f, gb)
+                cubicTo(cx - w * 1.06f, gb - hh * 0.20f, cx - w * 0.30f, mid + hh * 0.10f, cx - neck, mid)
+                cubicTo(cx - w * 0.30f, mid - hh * 0.10f, cx - w * 1.06f, gt + hh * 0.20f, cx - w * 0.86f, gt)
+                close()
+            }
+            val glassFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x30FFFFFF }
+            c.drawPath(glass, glassFill)
+            val sandColor = th.strong
+            val sand = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = android.graphics.LinearGradient(0f, gt, 0f, gb,
+                    intArrayOf(0xFFF6D58E.toInt(), 0xFFE8B04A.toInt(), 0xFFB97A2A.toInt()), null,
+                    Shader.TileMode.CLAMP)
+            }
+            c.save()
+            c.clipPath(glass)
+            val upH = (mid - gt) * 0.86f
+            val remain = 1f - frac
+            if (remain > 0.002f) {
+                val level = mid - upH * Math.pow(remain.toDouble(), 0.75).toFloat()
+                c.drawPath(android.graphics.Path().apply {
+                    moveTo(gl, level + 2f); quadTo(cx, level - 3f, gr, level + 2f)
+                    lineTo(gr, mid); lineTo(gl, mid); close()
+                }, sand)
+            }
+            val lowH = (gb - mid) * 0.80f
+            val peak = gb - lowH * Math.pow(frac.toDouble(), 0.8).toFloat()
+            if (frac > 0.002f) {
+                val base = gb - lowH * 0.30f * Math.pow(frac.toDouble(), 0.8).toFloat()
+                c.drawPath(android.graphics.Path().apply {
+                    moveTo(gl, gb); lineTo(gl, base)
+                    quadTo(cx - w * 0.25f, peak, cx, peak)
+                    quadTo(cx + w * 0.25f, peak, gr, base)
+                    lineTo(gr, gb); close()
+                }, sand)
+            }
+            if (frac > 0f && frac < 1f) {
+                c.drawLine(cx, mid, cx, peak, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = 0xFFF6D58E.toInt(); strokeWidth = maxOf(1.5f, w * 0.04f)
+                })
+            }
+            c.restore()
+            c.drawPath(glass, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = maxOf(1.5f, w * 0.045f); color = 0x99FFFFFF.toInt()
+            })
+            // لمعة
+            c.drawArc(RectF(gl + w * 0.2f, gt + hh * 0.05f, cx, mid - hh * 0.07f), 171f, 81f, false,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND
+                    strokeWidth = w * 0.08f; color = 0x66FFFFFF
+                })
+            // الغطاء الخشبي
+            val wood = Paint(Paint.ANTI_ALIAS_FLAG)
+            for (y in floatArrayOf(top, top + gh - cap)) {
+                wood.shader = android.graphics.LinearGradient(0f, y, 0f, y + cap,
+                    intArrayOf(0xFFB0805A.toInt(), 0xFF7A4A26.toInt(), 0xFF4E2E16.toInt()), null,
+                    Shader.TileMode.CLAMP)
+                c.drawRoundRect(RectF(left, y, left + gw, y + cap), cap * 0.45f, cap * 0.45f, wood)
+            }
+            // الكتابة: اسم الصلاة الجاية ووقتها (بالويدجت الكتابة فوك الصورة)
+            if (!withText || next < 0 || next >= times.size) return
+            val tx = left + gw + s * 0.06f
+            val room = s * 0.96f - tx
+            val name = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = sandColor; typeface = Typeface.DEFAULT_BOLD
+                textSize = s * 0.12f * scale; textAlign = Paint.Align.LEFT
+            }
+            val label = if (next < names.size) names[next] else ""
+            if (name.measureText(label) > room) name.textSize *= room / name.measureText(label)
+            c.drawText(label, tx, s * 0.42f, name)
+            val cal = Calendar.getInstance().apply { timeInMillis = times[next] }
+            val h12 = (cal.get(Calendar.HOUR_OF_DAY) + 11) % 12 + 1
+            val t = String.format("%d:%02d", h12, cal.get(Calendar.MINUTE))
+            val tm = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = th.text; textSize = s * 0.11f * scale; textAlign = Paint.Align.LEFT
+            }
+            c.drawText(t, tx, s * 0.58f, tm)
+        }
+
         /** علامة صلاة: نقطة، نجمة ثمانية، أو خط باتجاه المركز */
         private fun drawMarker(
             c: Canvas, marker: String, x: Float, y: Float, deg: Float,
@@ -407,6 +532,10 @@ class PrayerClockWidget : AppWidgetProvider() {
                 return
             }
             if (next == Long.MAX_VALUE) return
+            // الساعة الرملية: الرمل ينزل، فنحدّثها كل ربع ساعة تقريباً (بدون ما نصحّي الموبايل)
+            if (d.optString("clock") == "hourglass") {
+                next = minOf(next, now + 15 * 60_000L)
+            }
             am.setAndAllowWhileIdle(AlarmManager.RTC, next, pi)
         }
     }

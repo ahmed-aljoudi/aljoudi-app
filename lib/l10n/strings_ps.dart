@@ -1833,4 +1833,5 @@ const Map<String, String> kStringsPs = {
   "tasbeeh_lock_next": "بل",
   "tasbeeh_lock_close": "بندول",
   "tasbeeh_lock_rounds": "دورې",
+  "clock_hourglass": "د شګو ساعت",
 };

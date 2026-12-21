@@ -1876,4 +1876,5 @@ const Map<String, String> kStringsHa = {
   "tasbeeh_lock_next": "Na gaba",
   "tasbeeh_lock_close": "Rufe",
   "tasbeeh_lock_rounds": "Zagaye",
+  "clock_hourglass": "Agogon yashi",
 };

@@ -805,7 +805,7 @@ const Map<String, String> kStringsEn = {
   'ptas_form_34': '33, 33, 34',
   'ptas_form_10': '10, 10, 10',
   'ptas_step': 'Step {n} of {total}',
-  'ptas_done': 'May Allah accept it. Done',
+  'ptas_done': 'Tasbih complete',
   'ptas_again': 'Tap to start again',
   'ptas_restart': 'Start over',
   'ptas_complete_hundred': 'Completing the hundred: once',
@@ -1782,4 +1782,5 @@ const Map<String, String> kStringsEn = {
   "tasbeeh_lock_next": "Next",
   "tasbeeh_lock_close": "Close",
   "tasbeeh_lock_rounds": "Rounds",
+  "clock_hourglass": "Hourglass",
 };

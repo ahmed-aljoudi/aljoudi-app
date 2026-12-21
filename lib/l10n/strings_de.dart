@@ -1910,4 +1910,5 @@ const Map<String, String> kStringsDe = {
   "tasbeeh_lock_next": "Weiter",
   "tasbeeh_lock_close": "Schließen",
   "tasbeeh_lock_rounds": "Runden",
+  "clock_hourglass": "Sanduhr",
 };

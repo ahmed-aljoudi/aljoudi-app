@@ -1894,4 +1894,5 @@ const Map<String, String> kStringsId = {
   "tasbeeh_lock_next": "Berikutnya",
   "tasbeeh_lock_close": "Tutup",
   "tasbeeh_lock_rounds": "Putaran",
+  "clock_hourglass": "Jam pasir",
 };

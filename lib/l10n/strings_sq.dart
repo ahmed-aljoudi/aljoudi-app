@@ -1875,4 +1875,5 @@ const Map<String, String> kStringsSq = {
   "tasbeeh_lock_next": "Tjetri",
   "tasbeeh_lock_close": "Mbyll",
   "tasbeeh_lock_rounds": "Raunde",
+  "clock_hourglass": "Orë rëre",
 };

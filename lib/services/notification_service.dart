@@ -387,7 +387,7 @@ class NotificationService {
           (s.kahfOn ? 1 : 0) +
           (s.tarteelRemindOn ? 1 : 0) +
           (s.duaForUsOn ? 1 : 0) +
-          (s.lockTimesOn ? 5 : 0) +
+          (s.lockTimesOn ? 5 * _lockSteps(s) : 0) +
           (s.khatmaRemindOn && s.hasKhatma ? 1 : 0) +
           (s.fastReminders.isNotEmpty || s.suhoorOn || s.iftarOn ? 1 : 0) +
           (Fasting.isRamadan(now, s.hijriOffset) ||
@@ -582,21 +582,34 @@ class NotificationService {
                 : times;
             final next = last ? PrayerName.fajr : five[i + 1];
             final (title, body) = _lockText(t, lang, nextTimes, next);
-            await at(
-              from,
-              title,
-              body,
-              _lockDetails(
-                lang,
-                from,
-                nextTimes.times[next]!,
-                countdown: s.lockCountdown,
-                dial: dials[_dialId(day, i)],
-                title: title,
-                body: body,
-              ),
-              payload: 'prayers',
-            );
+            final to = nextTimes.times[next]!;
+            final steps = _lockSteps(s);
+            for (var k = 0; k < steps; k++) {
+              final len = to.difference(from).inMilliseconds;
+              final when = from.add(Duration(milliseconds: len * k ~/ steps));
+              final end = from.add(
+                Duration(milliseconds: len * (k + 1) ~/ steps),
+              );
+              await at(
+                when,
+                title,
+                body,
+                _lockDetails(
+                  lang,
+                  when,
+                  to,
+                  countdown: s.lockCountdown || _lockSteps(s) > 1,
+                  dial:
+                      dials[steps == 1
+                          ? _dialId(day, i)
+                          : '${_dialId(day, i)}_q$k'],
+                  title: title,
+                  body: body,
+                  until: steps == 1 ? null : end,
+                ),
+                payload: 'prayers',
+              );
+            }
           }
         }
 
@@ -882,6 +895,7 @@ class NotificationService {
     String? dial,
     String title = '',
     String body = '',
+    DateTime? until,
   }) {
     // صورة الساعة: صغيرة جنب الإشعار، وتكبر لما ينسحب الإشعار لتحت
     final pic = dial != null && dial.isNotEmpty && File(dial).existsSync()
@@ -906,7 +920,9 @@ class NotificationService {
         when: countdown ? next.millisecondsSinceEpoch : null,
         usesChronometer: countdown,
         chronometerCountDown: countdown,
-        timeoutAfter: next.difference(from).inMilliseconds + 30000,
+        timeoutAfter: until != null
+            ? until.difference(from).inMilliseconds + 3000
+            : next.difference(from).inMilliseconds + 30000,
         // يا ساعة كبيرة يا أرقام، مو الثنين: الصورة الصغيرة جنب الإشعار ما
         // تنقرى، فالساعة تطلع بس كبيرة لما ينسحب الإشعار
         styleInformation: pic == null
@@ -919,6 +935,11 @@ class NotificationService {
       ),
     );
   }
+
+  /// الساعة الرملية بقفل الشاشة: صورتها تتبدّل ٤ مرات بكل فترة بين صلاتين
+  /// (الرمل ينزل)، والأرقام جنبها تعدّ لحالها كل ثانية.
+  static int _lockSteps(SettingsService s) =>
+      s.lockClock && s.clockStyle == 'hourglass' ? 4 : 1;
 
   static String _dialId(DateTime day, int i) =>
       'd${day.year}${day.month.toString().padLeft(2, '0')}'
@@ -961,7 +982,12 @@ class NotificationService {
       );
       for (var i = 0; i < five.length; i++) {
         if (day.times[five[i]]!.isAfter(now)) {
-          specs.add({'id': 'now', 't': ms(day), 'next': i});
+          specs.add({
+            'id': 'now',
+            't': ms(day),
+            'next': i,
+            'at': now.millisecondsSinceEpoch,
+          });
           break;
         }
       }
@@ -976,11 +1002,19 @@ class NotificationService {
       for (var i = 0; i < five.length; i++) {
         if (!times.times[five[i]]!.isAfter(now)) continue;
         final last = i == five.length - 1;
-        specs.add({
-          'id': _dialId(day, i),
-          't': ms(last ? tomorrow : times),
-          'next': last ? 0 : i + 1,
-        });
+        final from = times.times[five[i]]!.millisecondsSinceEpoch;
+        final to = (last ? tomorrow : times)
+            .times[five[last ? 0 : i + 1]]!
+            .millisecondsSinceEpoch;
+        final steps = _lockSteps(s);
+        for (var k = 0; k < steps; k++) {
+          specs.add({
+            'id': steps == 1 ? _dialId(day, i) : '${_dialId(day, i)}_q$k',
+            't': ms(last ? tomorrow : times),
+            'next': last ? 0 : i + 1,
+            'at': from + (to - from) * k ~/ steps,
+          });
+        }
       }
     }
     final paths = await WidgetService.lockDials(
@@ -1013,6 +1047,19 @@ class NotificationService {
         final tm = day.times[p]!;
         if (tm.isAfter(now)) {
           final (title, body) = _lockText(t, lang, day, p);
+          DateTime? until;
+          final steps = _lockSteps(s);
+          if (steps > 1) {
+            final from = PrayerService.previous(s);
+            final len = tm.difference(from).inMilliseconds;
+            for (var k = 1; k <= steps; k++) {
+              final b = from.add(Duration(milliseconds: len * k ~/ steps));
+              if (b.isAfter(now)) {
+                until = b;
+                break;
+              }
+            }
+          }
           await _plugin.show(
             id: 998,
             title: title,
@@ -1021,10 +1068,11 @@ class NotificationService {
               lang,
               now,
               tm,
-              countdown: s.lockCountdown,
+              countdown: s.lockCountdown || _lockSteps(s) > 1,
               dial: dial,
               title: title,
               body: body,
+              until: until,
             ),
             payload: 'prayers',
           );

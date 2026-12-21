@@ -1655,4 +1655,5 @@ const Map<String, String> kStringsZh = {
   "tasbeeh_lock_next": "下一个",
   "tasbeeh_lock_close": "关闭",
   "tasbeeh_lock_rounds": "轮",
+  "clock_hourglass": "沙漏",
 };

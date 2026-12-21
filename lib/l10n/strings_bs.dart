@@ -1862,4 +1862,5 @@ const Map<String, String> kStringsBs = {
   "tasbeeh_lock_next": "Sljedeći",
   "tasbeeh_lock_close": "Zatvori",
   "tasbeeh_lock_rounds": "Krugovi",
+  "clock_hourglass": "Pješčani sat",
 };

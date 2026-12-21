@@ -1852,4 +1852,5 @@ const Map<String, String> kStringsHi = {
   "tasbeeh_lock_next": "अगला",
   "tasbeeh_lock_close": "बंद करें",
   "tasbeeh_lock_rounds": "चक्र",
+  "clock_hourglass": "रेत घड़ी",
 };

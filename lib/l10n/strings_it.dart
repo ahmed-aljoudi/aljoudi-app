@@ -1895,4 +1895,5 @@ const Map<String, String> kStringsIt = {
   "tasbeeh_lock_next": "Avanti",
   "tasbeeh_lock_close": "Chiudi",
   "tasbeeh_lock_rounds": "Giri",
+  "clock_hourglass": "Clessidra",
 };

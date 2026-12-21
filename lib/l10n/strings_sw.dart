@@ -1883,4 +1883,5 @@ const Map<String, String> kStringsSw = {
   "tasbeeh_lock_next": "Ifuatayo",
   "tasbeeh_lock_close": "Funga",
   "tasbeeh_lock_rounds": "Mizunguko",
+  "clock_hourglass": "Saa ya mchanga",
 };

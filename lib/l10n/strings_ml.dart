@@ -1901,4 +1901,5 @@ const Map<String, String> kStringsMl = {
   "tasbeeh_lock_next": "അടുത്തത്",
   "tasbeeh_lock_close": "അടയ്ക്കുക",
   "tasbeeh_lock_rounds": "റൗണ്ട്",
+  "clock_hourglass": "മണൽ ഘടികാരം",
 };

@@ -10,6 +10,8 @@ import 'dart:convert';
 
 import 'package:aljoodi/data/ayah_reciters.dart';
 import 'package:aljoodi/screens/home_screen.dart';
+import 'package:aljoodi/screens/tasbeeh_screen.dart';
+import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
 import 'package:aljoodi/screens/settings/location_screen.dart';
 import 'package:aljoodi/screens/settings/widget_screen.dart';
@@ -538,6 +540,85 @@ void main() {
       '113_tarteel_challenge',
       const TarteelHomeScreen(),
       () => scrollTo(t, const Key('tarteel_challenge')),
+    ),
+  );
+
+  for (final look in ['ring', 'disc', 'amber']) {
+    testWidgets(
+      '114_tasbeeh_$look',
+      (t) => shot(
+        t,
+        '114_tasbeeh_$look',
+        const TasbeehScreen(),
+        null,
+        extra: {
+          'tasbeehLook': look,
+          'beadColor': look == 'amber' ? 'amber' : 'emerald',
+          'tasbeehGoal': 300,
+          'tasbeeh': jsonEncode({'subhan': 21}),
+          'tasbeehLog': jsonEncode({
+            for (var d = 0; d < 7; d++)
+              () {
+                final x = DateTime.now().subtract(Duration(days: d));
+                return '${x.year.toString().padLeft(4, '0')}-${x.month.toString().padLeft(2, '0')}-${x.day.toString().padLeft(2, '0')}';
+              }(): [
+                120,
+                300,
+                80,
+                210,
+                0,
+                330,
+                150,
+              ][d],
+          }),
+        },
+      ),
+    );
+  }
+
+  testWidgets(
+    '115_prayer_jars',
+    (t) => shot(t, '115_prayer_jars', const PrayerTasbeehScreen(), () async {
+      for (var i = 0; i < 52; i++) {
+        await t.tap(find.byKey(const ValueKey('ptas_circle')));
+        await t.pump(const Duration(milliseconds: 20));
+      }
+    }, extra: {'tasbeehLook': 'jars'}),
+  );
+
+  testWidgets(
+    '116_prayer_jars_done',
+    (t) =>
+        shot(t, '116_prayer_jars_done', const PrayerTasbeehScreen(), () async {
+          for (var i = 0; i < 100; i++) {
+            await t.tap(find.byKey(const ValueKey('ptas_circle')));
+            await t.pump(const Duration(milliseconds: 10));
+          }
+          await scrollTo(t, const Key('ptas_share'));
+        }, extra: {'tasbeehLook': 'jars'}),
+  );
+
+  testWidgets(
+    '117_tasbeeh_settings',
+    (t) => shot(t, '117_tasbeeh_settings', const TasbeehScreen(), () async {
+      await t.tap(find.byIcon(Icons.tune).first);
+      await t.pump(const Duration(milliseconds: 700));
+      await t.drag(
+        find.byKey(const Key('bead_sound_wood')),
+        const Offset(0, -260),
+      );
+      await t.pump(const Duration(milliseconds: 500));
+    }, extra: {'tasbeehLockOn': true}),
+  );
+
+  testWidgets(
+    '118_home_hourglass',
+    (t) => shot(
+      t,
+      '118_home_hourglass',
+      HomeScreen(onOpenTab: (_) {}),
+      null,
+      extra: {'clockStyle': 'hourglass'},
     ),
   );
 }

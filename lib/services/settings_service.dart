@@ -1981,8 +1981,9 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// شكل ساعة المواقيت: دائرة اليوم، ساعة بأرقام، أو أرقام كبيرة
-  static const clockStyles = ['ring', 'classic', 'digital'];
+  /// شكل ساعة المواقيت: دائرة اليوم، ساعة بأرقام، أرقام كبيرة، أو ساعة رملية
+  /// (الرملية للوقت الباقي: بالواجهة الرئيسية والويدجت وقفل الشاشة)
+  static const clockStyles = ['ring', 'classic', 'digital', 'hourglass'];
   String get clockStyle {
     final v = _prefs.getString('clockStyle') ?? 'ring';
     return clockStyles.contains(v) ? v : 'ring';

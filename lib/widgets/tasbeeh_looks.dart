@@ -171,6 +171,7 @@ class _TasbeehLookViewState extends State<TasbeehLookView>
               ),
             ],
           ),
+          clipBehavior: Clip.antiAlias,
           child: AnimatedBuilder(
             animation: _a,
             builder: (context, _) => Stack(
@@ -185,7 +186,12 @@ class _TasbeehLookViewState extends State<TasbeehLookView>
                   },
                 ),
                 if (widget.look == 'amber')
-                  PositionedDirectional(start: widget.size * .08, child: number)
+                  // الخيط على اليمين، والعدد على اليسار (بكل اللغات)
+                  Positioned(
+                    left: widget.size * .06,
+                    width: widget.size * .5,
+                    child: number,
+                  )
                 else
                   number,
               ],

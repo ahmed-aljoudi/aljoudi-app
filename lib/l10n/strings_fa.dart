@@ -1838,4 +1838,5 @@ const Map<String, String> kStringsFa = {
   "tasbeeh_lock_next": "بعدی",
   "tasbeeh_lock_close": "بستن",
   "tasbeeh_lock_rounds": "دور",
+  "clock_hourglass": "ساعت شنی",
 };

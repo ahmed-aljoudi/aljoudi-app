@@ -1867,4 +1867,5 @@ const Map<String, String> kStringsRu = {
   "tasbeeh_lock_next": "Далее",
   "tasbeeh_lock_close": "Закрыть",
   "tasbeeh_lock_rounds": "Круги",
+  "clock_hourglass": "Песочные часы",
 };

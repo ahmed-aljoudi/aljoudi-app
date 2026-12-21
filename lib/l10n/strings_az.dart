@@ -1859,4 +1859,5 @@ const Map<String, String> kStringsAz = {
   "tasbeeh_lock_next": "Növbəti",
   "tasbeeh_lock_close": "Bağla",
   "tasbeeh_lock_rounds": "Dövrə",
+  "clock_hourglass": "Qum saatı",
 };

@@ -1913,4 +1913,5 @@ const Map<String, String> kStringsTa = {
   "tasbeeh_lock_next": "அடுத்து",
   "tasbeeh_lock_close": "மூடு",
   "tasbeeh_lock_rounds": "சுற்றுகள்",
+  "clock_hourglass": "மணல் கடிகாரம்",
 };

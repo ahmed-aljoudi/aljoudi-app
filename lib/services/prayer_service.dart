@@ -195,6 +195,30 @@ class PrayerService {
     return NextPrayer(PrayerName.fajr, tt.times[PrayerName.fajr]!);
   }
 
+  /// وقت الصلاة اللي فاتت (من الخمس)، حتى نعرف كم مضى من الفترة
+  static tz.TZDateTime previous(SettingsService s) {
+    final n = now();
+    final t = forDate(DateTime(n.year, n.month, n.day), s);
+    tz.TZDateTime? last;
+    for (final p in PrayerName.values) {
+      if (!p.isPrayer) continue;
+      final time = t.times[p]!;
+      if (!time.isAfter(n)) last = time;
+    }
+    if (last != null) return last;
+    final y = forDate(DateTime(n.year, n.month, n.day - 1), s);
+    return y.times[PrayerName.isha]!;
+  }
+
+  /// كم مضى من الفترة بين الصلاة اللي فاتت والجاية (صفر لواحد)
+  static double elapsedFraction(SettingsService s) {
+    final from = previous(s);
+    final to = next(s).time;
+    final total = to.difference(from).inSeconds;
+    if (total <= 0) return 0;
+    return (now().difference(from).inSeconds / total).clamp(0.0, 1.0);
+  }
+
   /// اتجاه القبلة بالدرجات من الشمال
   static double qiblaFor(City c) => Qibla.qibla(Coordinates(c.lat, c.lng));
 }
