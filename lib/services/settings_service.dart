@@ -1816,6 +1816,69 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ---------- وضع رمضان (1.8.0) ----------
+  /// قبل رمضان بيومين يتحول الجودي لرمضان ويرجع بعد العيد (اختياري، شغّال)
+  bool get ramadanAuto => _prefs.getBool('ramadanAuto') ?? true;
+
+  Future<void> setRamadanAuto(bool v) async {
+    await _prefs.setBool('ramadanAuto', v);
+    notifyListeners();
+  }
+
+  /// الإمساك قبل الفجر بكم دقيقة (احتياط)؛ ٠ = عند الفجر نفسه
+  static const imsakChoices = [0, 5, 10, 15, 20];
+  int get imsakMinutes {
+    final v = _prefs.getInt('imsakMinutes') ?? 10;
+    return imsakChoices.contains(v) ? v : 10;
+  }
+
+  Future<void> setImsakMinutes(int v) async {
+    if (!imsakChoices.contains(v)) return;
+    await _prefs.setInt('imsakMinutes', v);
+    notifyListeners();
+  }
+
+  /// برنامج رمضان: شنو خلّص من شغلات اليوم (مفتاح اليوم ← الشغلات)
+  static const ramadanTasks = [
+    'fast',
+    'taraweeh',
+    'juz',
+    'adhkar',
+    'sadaqa',
+    'dua',
+  ];
+
+  Set<String> ramadanDoneOn(DateTime day) {
+    try {
+      final m = jsonDecode(_prefs.getString('ramadanDone') ?? '{}') as Map;
+      return {...((m[_dayKey(day)] as List?) ?? const []).cast<String>()};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> toggleRamadanTask(DateTime day, String task) async {
+    Map<String, dynamic> m;
+    try {
+      m = Map<String, dynamic>.from(
+        jsonDecode(_prefs.getString('ramadanDone') ?? '{}') as Map,
+      );
+    } catch (_) {
+      m = {};
+    }
+    final k = _dayKey(day);
+    final set = ramadanDoneOn(day);
+    if (!set.remove(task)) set.add(task);
+    m[k] = set.toList();
+    // نخلي آخر ٤٠ يوم بس
+    final keys = m.keys.toList()..sort();
+    for (final old in keys.take((keys.length - 40).clamp(0, keys.length))) {
+      m.remove(old);
+    }
+    await _prefs.setString('ramadanDone', jsonEncode(m));
+    notifyListeners();
+  }
+
   // ---------- الصوت داخل التطبيق (1.8.0) ----------
   /// صوت الأذان من ٠ إلى ١، مستقل عن صوت الموبايل (١ = كامل)
   double get adhanVolume =>

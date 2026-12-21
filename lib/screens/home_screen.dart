@@ -158,6 +158,10 @@ class _HomeScreenState extends State<HomeScreen> {
             next: next,
             remaining: remaining,
           ),
+          // وضع رمضان: قبل رمضان بيومين لحد آخر يوم، ويختفي بعد العيد
+          if (s.ramadanAuto &&
+              Fasting.ramadanSeason(now, s.hijriOffset) != null)
+            _RamadanBanner(now: now, onTap: () => _push(const RamadanScreen())),
           if (!s.homeHidden.contains('card_prayers'))
             _PrayerList(
               today: today,
@@ -977,4 +981,128 @@ class _ContinueTile extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// بطاقة رمضان بالرئيسية: اليوم كم من رمضان (أو كم باقي عليه)، والسحور
+/// والإمساك والإفطار، والعد التنازلي
+class _RamadanBanner extends StatelessWidget {
+  const _RamadanBanner({required this.now, required this.onTap});
+  final DateTime now;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final today = DateTime(now.year, now.month, now.day);
+    final start = Fasting.ramadanSeason(today, s.hijriOffset)!;
+    final inRamadan = !today.isBefore(start);
+    final times = PrayerService.forDate(today, s).times;
+    final fajr = times[PrayerName.fajr]!;
+    final maghrib = times[PrayerName.maghrib]!;
+    final imsak = fajr.subtract(Duration(minutes: s.imsakMinutes));
+    final suhoor = fajr.subtract(Duration(minutes: s.suhoorMinutes));
+    final h = Fasting.hijri(today, s.hijriOffset);
+    final title = inRamadan
+        ? context.tr('ramadan_day', {'n': context.num(h?.hDay ?? 1)})
+        : context.tr('ramadan_in_days', {
+            'n': context.num(start.difference(today).inDays),
+          });
+    final target = now.isBefore(imsak)
+        ? imsak
+        : now.isBefore(maghrib)
+        ? maghrib
+        : null;
+    Widget box(String k, DateTime t) => Expanded(
+      child: Column(
+        children: [
+          Text(
+            context.tr(k),
+            style: TextStyle(color: AppColors.onColorSoft, fontSize: 14),
+          ),
+          Text(
+            context.time(t),
+            style: TextStyle(
+              color: AppColors.white,
+              fontSize: 19,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+      child: Material(
+        key: const Key('home_ramadan'),
+        borderRadius: BorderRadius.circular(22),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Ink(
+            decoration: AppDeco.colored(),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.nights_stay_rounded, color: AppColors.accent),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: TextStyle(
+                          color: AppColors.white,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      context.tr('ramadan_kareem'),
+                      style: TextStyle(color: AppColors.accent, fontSize: 15),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    box('suhoor_time', suhoor),
+                    box('imsak_time', imsak),
+                    box('iftar_time', maghrib),
+                  ],
+                ),
+                if (inRamadan && target != null) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        context.tr(
+                          target == imsak ? 'left_to_imsak' : 'left_to_iftar',
+                        ),
+                        style: TextStyle(color: AppColors.white, fontSize: 15),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        Arabic.countdown(
+                          target.difference(now),
+                          arabicDigits: context.isAr,
+                        ),
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(
+                          color: AppColors.accent,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

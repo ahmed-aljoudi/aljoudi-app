@@ -272,6 +272,14 @@ const FastHadith kQadrDua = FastHadith(
   'At-Tirmidhi 3513',
 );
 
+/// دعاء رؤية الهلال
+const FastHadith kHilalDua = FastHadith(
+  'اللهمَّ أهْلِلْهُ علينا باليُمنِ والإيمانِ، والسلامةِ والإسلامِ، ربي وربُّكَ اللهُ',
+  'O Allah, bring it over us with blessing and faith, safety and Islam. My Lord and your Lord is Allah.',
+  'رواه الترمذي (3451)',
+  'At-Tirmidhi 3451',
+);
+
 /// حسابات التاريخ الهجري للصيام
 class Fasting {
   Fasting._();
@@ -319,6 +327,21 @@ class Fasting {
     if (h == null) return null;
     if (h.hMonth == 9) return base.subtract(Duration(days: h.hDay - 1));
     for (var i = 1; i <= 360; i++) {
+      final d = base.add(Duration(days: i));
+      final hd = hijri(d, offset);
+      if (hd != null && hd.hMonth == 9 && hd.hDay == 1) return d;
+    }
+    return null;
+  }
+
+  /// «وضع رمضان»: من قبل رمضان بيومين لحد آخر يوم منه. يرجّع أول يوم
+  /// برمضان، أو null إذا اليوم برا هالفترة (بعد العيد يرجع كل شي مثل قبل)
+  static DateTime? ramadanSeason(DateTime today, int offset) {
+    final base = DateTime(today.year, today.month, today.day);
+    final h = hijri(base, offset);
+    if (h == null) return null;
+    if (h.hMonth == 9) return base.subtract(Duration(days: h.hDay - 1));
+    for (var i = 1; i <= 2; i++) {
       final d = base.add(Duration(days: i));
       final hd = hijri(d, offset);
       if (hd != null && hd.hMonth == 9 && hd.hDay == 1) return d;

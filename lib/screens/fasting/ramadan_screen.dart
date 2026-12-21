@@ -9,6 +9,8 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/arabic.dart';
 import '../../widgets/common.dart';
+import '../quran/quran_reader_screen.dart';
+import '../../services/quran_service.dart';
 import 'fasting_screen.dart';
 
 /// رمضان: السحور والإفطار، جدول الشهر، الأحاديث والأدعية، والتذكيرات
@@ -52,6 +54,51 @@ class _RamadanScreenState extends State<RamadanScreen> {
         padding: const EdgeInsets.only(bottom: 30),
         children: [
           _Header(inRamadan: inRamadan, start: start, now: now),
+          Card(
+            child: SwitchListTile(
+              key: const Key('ramadan_auto'),
+              secondary: Icon(
+                Icons.auto_awesome_rounded,
+                color: AppColors.primary,
+              ),
+              title: Text(context.tr('ramadan_mode_title')),
+              subtitle: Text(context.tr('ramadan_mode_hint')),
+              value: s.ramadanAuto,
+              onChanged: s.setRamadanAuto,
+            ),
+          ),
+          // يوم زايد أو ناقص حسب إعلان بلده
+          const HijriOffsetTile(),
+          if (inRamadan) ...[
+            SectionTitle(
+              context.tr('ramadan_program'),
+              icon: Icons.checklist_rounded,
+            ),
+            _Program(today: today),
+          ],
+          SectionTitle(context.tr('imsak_minutes'), icon: Icons.alarm_rounded),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  for (final m in SettingsService.imsakChoices)
+                    ChoiceChip(
+                      key: Key('imsak_$m'),
+                      label: Text(
+                        m == 0
+                            ? context.tr('imsak_at_fajr')
+                            : context.tr('minutes_n', {'n': context.num(m)}),
+                      ),
+                      selected: s.imsakMinutes == m,
+                      onSelected: (_) => s.setImsakMinutes(m),
+                    ),
+                ],
+              ),
+            ),
+          ),
           SectionTitle(
             context.tr('ramadan_reminders'),
             icon: Icons.notifications_active,
@@ -121,6 +168,8 @@ class _RamadanScreenState extends State<RamadanScreen> {
           const HadithCard(kIftarDua),
           SectionTitle(context.tr('qadr_dua'), icon: Icons.star_rounded),
           const HadithCard(kQadrDua),
+          SectionTitle(context.tr('hilal_dua'), icon: Icons.nightlight_round),
+          const HadithCard(kHilalDua),
           if (days.isNotEmpty) ...[
             SectionTitle(
               context.tr('ramadan_table'),
@@ -128,7 +177,6 @@ class _RamadanScreenState extends State<RamadanScreen> {
             ),
             _Table(days: days, today: today),
           ],
-          const HijriOffsetTile(),
           const SourceNote(textKey: 'hijri_calc_note'),
         ],
       ),
@@ -157,9 +205,11 @@ class _Header extends StatelessWidget {
       final times = PrayerService.forDate(today, s).times;
       final fajr = times[PrayerName.fajr]!;
       final maghrib = times[PrayerName.maghrib]!;
-      // قبل الفجر: باقي على الإمساك. بعده: باقي على الإفطار.
-      final beforeFajr = now.isBefore(fajr);
-      final target = beforeFajr ? fajr : maghrib;
+      final imsak = fajr.subtract(Duration(minutes: s.imsakMinutes));
+      final suhoor = fajr.subtract(Duration(minutes: s.suhoorMinutes));
+      // قبل الإمساك: باقي على الإمساك. بعده: باقي على الإفطار.
+      final beforeFajr = now.isBefore(imsak);
+      final target = beforeFajr ? imsak : maghrib;
       children.addAll([
         Text(
           context.tr('ramadan_day', {'n': context.num(h.hDay)}),
@@ -174,8 +224,12 @@ class _Header extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             _TimeBox(
-              label: context.tr('suhoor_ends'),
-              time: context.time(fajr),
+              label: context.tr('suhoor_time'),
+              time: context.time(suhoor),
+            ),
+            _TimeBox(
+              label: context.tr('imsak_time'),
+              time: context.time(imsak),
             ),
             _TimeBox(
               label: context.tr('iftar_time'),
@@ -301,7 +355,7 @@ class _Table extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 3,
-                    child: Text(context.tr('suhoor_ends'), style: head),
+                    child: Text(context.tr('imsak_time'), style: head),
                   ),
                   Expanded(
                     flex: 3,
@@ -335,7 +389,13 @@ class _Table extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 3,
-                          child: Text(context.time(t[PrayerName.fajr]!)),
+                          child: Text(
+                            context.time(
+                              t[PrayerName.fajr]!.subtract(
+                                Duration(minutes: s.imsakMinutes),
+                              ),
+                            ),
+                          ),
                         ),
                         Expanded(
                           flex: 3,
@@ -348,6 +408,59 @@ class _Table extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// برنامج رمضان لليوم: شغلات بسيطة يعلّم عليها، وورد اليوم جزء من القرآن
+class _Program extends StatelessWidget {
+  const _Program({required this.today});
+  final DateTime today;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final h = Fasting.hijri(today, s.hijriOffset);
+    final juz = (h?.hDay ?? 1).clamp(1, 30);
+    final done = s.ramadanDoneOn(today);
+    final pct = done.length / SettingsService.ramadanTasks.length;
+    return Card(
+      key: const Key('ramadan_program'),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(value: pct, minHeight: 8),
+            ),
+          ),
+          for (final t in SettingsService.ramadanTasks)
+            CheckboxListTile(
+              key: Key('ram_task_$t'),
+              value: done.contains(t),
+              onChanged: (_) => s.toggleRamadanTask(today, t),
+              title: Text(context.tr('ram_p_$t', {'n': context.num(juz)})),
+              secondary: t == 'juz'
+                  ? IconButton(
+                      key: const Key('ram_open_juz'),
+                      tooltip: context.tr('ram_open_juz'),
+                      icon: const Icon(Icons.menu_book_rounded),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => QuranReaderScreen(
+                            initialPage: [for (var p = 1; p <= 604; p++) p]
+                                .firstWhere(
+                                  (p) => QuranService.juzOfPage(p) == juz,
+                                ),
+                          ),
+                        ),
+                      ),
+                    )
+                  : null,
+            ),
+        ],
       ),
     );
   }
