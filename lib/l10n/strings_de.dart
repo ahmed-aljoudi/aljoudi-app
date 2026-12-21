@@ -1843,4 +1843,9 @@ const Map<String, String> kStringsDe = {
   "tarteel_base_offer_no": "Nicht jetzt",
   "tarteel_base_offer_yes": "Herunterladen",
   "last_opened": "Zuletzt geöffnet",
+  "lock_face": "Zeiten auf dem Sperrbildschirm",
+  "lock_face_digits": "Zahlen",
+  "lock_face_clock": "Uhr",
+  "lock_face_hint":
+      "Entweder Zahlen oder eine Uhr. Zahlen sind klarer; die Uhr erscheint groß, wenn du die Benachrichtigung herunterziehst.",
 };

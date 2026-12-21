@@ -1846,4 +1846,9 @@ const Map<String, String> kStringsTa = {
   "tarteel_base_offer_no": "இப்போது வேண்டாம்",
   "tarteel_base_offer_yes": "பதிவிறக்கு",
   "last_opened": "கடைசியாகத் திறந்த இடம்",
+  "lock_face": "பூட்டுத் திரையில் நேரங்களின் வடிவம்",
+  "lock_face_digits": "எண்கள்",
+  "lock_face_clock": "கடிகாரம்",
+  "lock_face_hint":
+      "எண்கள் அல்லது கடிகாரம். எண்கள் தெளிவானவை; அறிவிப்பைக் கீழே இழுக்கும்போது கடிகாரம் பெரிதாகத் தெரியும்.",
 };

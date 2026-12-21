@@ -1771,4 +1771,9 @@ const Map<String, String> kStringsFa = {
   "tarteel_base_offer_no": "الان نه",
   "tarteel_base_offer_yes": "دانلود",
   "last_opened": "آخرین جایی که باز کردی",
+  "lock_face": "شکل اوقات در صفحهٔ قفل",
+  "lock_face_digits": "عدد",
+  "lock_face_clock": "ساعت",
+  "lock_face_hint":
+      "یا عدد یا ساعت. عددها خواناترند؛ ساعت وقتی اعلان را پایین بکشی بزرگ دیده می‌شود.",
 };

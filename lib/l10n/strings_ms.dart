@@ -1832,4 +1832,9 @@ const Map<String, String> kStringsMs = {
   "tarteel_base_offer_no": "Bukan sekarang",
   "tarteel_base_offer_yes": "Muat turun",
   "last_opened": "Terakhir dibuka",
+  "lock_face": "Gaya waktu di skrin kunci",
+  "lock_face_digits": "Nombor",
+  "lock_face_clock": "Jam",
+  "lock_face_hint":
+      "Sama ada nombor atau jam. Nombor lebih jelas; jam kelihatan besar apabila pemberitahuan ditarik ke bawah.",
 };

@@ -1119,7 +1119,7 @@ const Map<String, String> kStringsAr = {
       'إشعار هادئ بدون صوت يبين الصلاة الجاية والخمس أوقات، ويتحدّث وحده',
   'lock_countdown': 'عدّاد الوقت الباقي',
   'lock_countdown_hint': 'يعدّ تنازلي لحد الصلاة الجاية، مثل ساعة الفجر',
-  'lock_next': 'الجاية: {prayer} • {time}',
+  'lock_next': 'الصلاة القادمة: {prayer} • {time}',
   'ayah_marker_bronze': 'إطار بيضوي برونزي',
   'tajweed_calm': 'ألوان هادئة',
   'tajweed_vivid': 'ألوان زاهية',
@@ -1652,4 +1652,9 @@ const Map<String, String> kStringsAr = {
   "tarteel_base_offer_no": "مو هسه",
   "tarteel_base_offer_yes": "نزّله",
   "last_opened": "آخر مكان فتحته",
+  "lock_face": "شكل الأوقات بقفل الشاشة",
+  "lock_face_digits": "أرقام",
+  "lock_face_clock": "ساعة",
+  "lock_face_hint":
+      "يا أرقام يا ساعة. الأرقام أوضح، والساعة تطلع كبيرة لما تسحب الإشعار لتحت.",
 };

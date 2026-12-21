@@ -152,7 +152,7 @@ class _TarteelNavSheetState extends State<TarteelNavSheet> {
             ),
           ),
           SizedBox(
-            height: 66,
+            height: 56,
             child: ListView(
               key: const Key('nav_recent'),
               scrollDirection: Axis.horizontal,
@@ -168,9 +168,9 @@ class _TarteelNavSheetState extends State<TarteelNavSheet> {
                         color: TarteelColors.green,
                       ),
                       label: Text(
-                        '${_where(surah, ayah)}\n'
+                        '${_where(surah, ayah)} · '
                         '${context.tr('tarteel_page_short', {'p': context.num(page)})}',
-                        style: const TextStyle(fontSize: 13, height: 1.3),
+                        style: const TextStyle(fontSize: 13),
                       ),
                       onPressed: () => Navigator.pop(context, page),
                     ),

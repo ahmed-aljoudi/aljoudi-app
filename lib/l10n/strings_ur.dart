@@ -1776,4 +1776,9 @@ const Map<String, String> kStringsUr = {
   "tarteel_base_offer_no": "ابھی نہیں",
   "tarteel_base_offer_yes": "ڈاؤن لوڈ",
   "last_opened": "آخری کھولی گئی جگہ",
+  "lock_face": "لاک اسکرین پر اوقات کا انداز",
+  "lock_face_digits": "نمبر",
+  "lock_face_clock": "گھڑی",
+  "lock_face_hint":
+      "یا نمبر یا گھڑی۔ نمبر زیادہ واضح ہیں؛ اطلاع نیچے کھینچنے پر گھڑی بڑی دکھتی ہے۔",
 };

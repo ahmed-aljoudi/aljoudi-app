@@ -188,7 +188,8 @@ class AdhanService : Service() {
             finish()
             return START_NOT_STICKY
         }
-        listenToButtons()
+        // الأزرار الجانبية توقفه بس إذا المستخدم اختارها
+        if (a.optBoolean("buttons", true)) listenToButtons()
         return START_NOT_STICKY
     }
 
@@ -257,6 +258,9 @@ class AdhanService : Service() {
             mp.setOnCompletionListener { finish() }
             mp.setOnErrorListener { _, _, _ -> finish(); true }
             mp.prepare()
+            // صوت الأذان من داخل التطبيق (١ = كامل)
+            val vol = a.optDouble("vol", 1.0).toFloat().coerceIn(0f, 1f)
+            mp.setVolume(vol, vol)
             mp.start()
             player = mp
             true

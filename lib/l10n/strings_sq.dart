@@ -1808,4 +1808,9 @@ const Map<String, String> kStringsSq = {
   "tarteel_base_offer_no": "Jo tani",
   "tarteel_base_offer_yes": "Shkarko",
   "last_opened": "Vendi i fundit që hape",
+  "lock_face": "Pamja e kohëve në ekranin e kyçur",
+  "lock_face_digits": "Numra",
+  "lock_face_clock": "Orë",
+  "lock_face_hint":
+      "Ose numra ose orë. Numrat lexohen më qartë; ora shfaqet e madhe kur e tërheq njoftimin poshtë.",
 };

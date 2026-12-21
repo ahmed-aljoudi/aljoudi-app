@@ -1777,4 +1777,9 @@ const Map<String, String> kStringsBn = {
   "tarteel_base_offer_no": "এখন না",
   "tarteel_base_offer_yes": "ডাউনলোড",
   "last_opened": "শেষ যেখানে খুলেছিলেন",
+  "lock_face": "লক স্ক্রিনে সময়ের ধরন",
+  "lock_face_digits": "সংখ্যা",
+  "lock_face_clock": "ঘড়ি",
+  "lock_face_hint":
+      "হয় সংখ্যা নয় ঘড়ি। সংখ্যা বেশি স্পষ্ট; বিজ্ঞপ্তি নিচে টানলে ঘড়ি বড় দেখায়।",
 };

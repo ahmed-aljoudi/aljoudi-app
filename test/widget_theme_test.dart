@@ -47,14 +47,15 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       final s = SettingsService(prefs);
       expect(s.widgetTheme, 'warm');
-      expect(s.lockClock, isTrue);
+      // الأصل أرقام واضحة، والساعة اختيار
+      expect(s.lockClock, isFalse);
       expect(s.lockTimesOn, isFalse);
       final key = s.notificationKey;
       await s.setWidgetTheme('night');
-      await s.setExtras(lockClockOn: false);
+      await s.setExtras(lockClockOn: true);
       final s2 = SettingsService(prefs);
       expect(s2.widgetTheme, 'night');
-      expect(s2.lockClock, isFalse);
+      expect(s2.lockClock, isTrue);
       expect(s2.notificationKey, isNot(key));
       expect(WidgetService.build(s2)['theme'], 'night');
     },

@@ -1592,4 +1592,8 @@ const Map<String, String> kStringsZh = {
   "tarteel_base_offer_no": "以后再说",
   "tarteel_base_offer_yes": "下载",
   "last_opened": "上次打开的位置",
+  "lock_face": "锁屏时间样式",
+  "lock_face_digits": "数字",
+  "lock_face_clock": "时钟",
+  "lock_face_hint": "数字或时钟二选一。数字更清楚；下拉通知时时钟会大幅显示。",
 };

@@ -1827,4 +1827,9 @@ const Map<String, String> kStringsEs = {
   "tarteel_base_offer_no": "Ahora no",
   "tarteel_base_offer_yes": "Descargar",
   "last_opened": "Último lugar abierto",
+  "lock_face": "Estilo de las horas en la pantalla de bloqueo",
+  "lock_face_digits": "Números",
+  "lock_face_clock": "Reloj",
+  "lock_face_hint":
+      "O números o un reloj. Los números se leen mejor; el reloj se ve grande al deslizar la notificación hacia abajo.",
 };

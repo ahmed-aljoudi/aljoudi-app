@@ -1715,4 +1715,9 @@ const Map<String, String> kStringsEn = {
   "tarteel_base_offer_no": "Not now",
   "tarteel_base_offer_yes": "Download",
   "last_opened": "Last place you opened",
+  "lock_face": "Lock screen times style",
+  "lock_face_digits": "Numbers",
+  "lock_face_clock": "Clock",
+  "lock_face_hint":
+      "Either numbers or a clock. Numbers are clearer; the clock shows large when you pull the notification down.",
 };

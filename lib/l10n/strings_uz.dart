@@ -1813,4 +1813,9 @@ const Map<String, String> kStringsUz = {
   "tarteel_base_offer_no": "Hozir emas",
   "tarteel_base_offer_yes": "Yuklash",
   "last_opened": "Oxirgi ochgan joyingiz",
+  "lock_face": "Qulf ekranida vaqtlar ko‘rinishi",
+  "lock_face_digits": "Raqamlar",
+  "lock_face_clock": "Soat",
+  "lock_face_hint":
+      "Yo raqamlar, yo soat. Raqamlar aniqroq; bildirishnomani pastga tortsangiz, soat katta ko‘rinadi.",
 };

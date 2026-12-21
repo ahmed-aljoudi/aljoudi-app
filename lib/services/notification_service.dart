@@ -441,9 +441,11 @@ class NotificationService {
 
       // الأذان من التطبيق نفسه (اختياري): حتى أي زر جانبي يوقفه.
       // يحتاج إذن التنبيهات الدقيقة، وإلا يبقى أذان الإشعار العادي.
+      // ونفس الشي إذا نزّل صوت الأذان من داخل التطبيق (صوت الإشعار يمشي
+      // على صوت الموبايل، فالتطبيق لازم يشغّله بنفسه حتى يقدر يوطّيه)
       final byApp =
           android &&
-          s.adhanButtonsStop &&
+          (s.adhanButtonsStop || s.adhanVolume < 0.99) &&
           mode == AndroidScheduleMode.exactAllowWhileIdle;
       final adhanAlarms = <Map<String, Object?>>[];
 
@@ -660,6 +662,8 @@ class NotificationService {
                   'body': body,
                   'stop': t('player_stop'),
                   'channelName': t('notif_channel'),
+                  'vol': s.adhanVolume,
+                  'buttons': s.adhanButtonsStop,
                 });
               }
               id++; // نفس الأرقام حتى باقي التنبيهات ما تتغيّر
@@ -853,11 +857,17 @@ class NotificationService {
       'prayer': t('prayer_${next.key}'),
       'time': _clock(day.times[next]!, lang),
     });
+    // سطر لكل صلاة: الاسم ومقابيله وقته، ملزوقين (مسافات ما تنكسر) حتى ما
+    // ينقسم الزوج على سطرين، والقادمة عليها علامة
+    const rlm = '\u200F';
+    const nb = '\u00A0';
     final body = [
       for (final p in PrayerName.values)
         if (p.isPrayer)
-          '${t('prayer_${p.key}')} ${_clock(day.times[p]!, lang)}',
-    ].join('  ·  ');
+          '$rlm${p == next ? '◀$nb' : '$nb$nb$nb'}'
+              '${t('prayer_${p.key}').replaceAll(' ', nb)}$nb$nb·$nb$nb'
+              '${_clock(day.times[p]!, lang).replaceAll(' ', nb)}',
+    ].join('\n');
     return (title, body);
   }
 
@@ -897,13 +907,13 @@ class NotificationService {
         usesChronometer: countdown,
         chronometerCountDown: countdown,
         timeoutAfter: next.difference(from).inMilliseconds + 30000,
-        largeIcon: pic,
+        // يا ساعة كبيرة يا أرقام، مو الثنين: الصورة الصغيرة جنب الإشعار ما
+        // تنقرى، فالساعة تطلع بس كبيرة لما ينسحب الإشعار
         styleInformation: pic == null
-            ? const BigTextStyleInformation('')
+            ? BigTextStyleInformation(body, contentTitle: title)
             : BigPictureStyleInformation(
                 pic,
                 contentTitle: title,
-                summaryText: body,
                 hideExpandedLargeIcon: true,
               ),
       ),

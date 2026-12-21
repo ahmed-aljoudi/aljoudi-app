@@ -1766,4 +1766,9 @@ const Map<String, String> kStringsPs = {
   "tarteel_base_offer_no": "اوس نه",
   "tarteel_base_offer_yes": "ښکته کړه",
   "last_opened": "وروستی ځای چې دې پرانیست",
+  "lock_face": "په قفل سکرین کې د وختونو بڼه",
+  "lock_face_digits": "شمېرې",
+  "lock_face_clock": "ساعت",
+  "lock_face_hint":
+      "یا شمېرې یا ساعت. شمېرې روښانه دي؛ ساعت هغه وخت لوی ښکاري چې خبرتیا لاندې راکاږئ.",
 };

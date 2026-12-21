@@ -1795,4 +1795,9 @@ const Map<String, String> kStringsBs = {
   "tarteel_base_offer_no": "Ne sada",
   "tarteel_base_offer_yes": "Preuzmi",
   "last_opened": "Zadnje otvoreno mjesto",
+  "lock_face": "Izgled vremena na zaključanom ekranu",
+  "lock_face_digits": "Brojevi",
+  "lock_face_clock": "Sat",
+  "lock_face_hint":
+      "Ili brojevi ili sat. Brojevi su jasniji; sat se vidi veliko kad povučeš obavijest nadolje.",
 };

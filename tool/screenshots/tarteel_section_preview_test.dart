@@ -14,6 +14,7 @@ import 'package:aljoodi/screens/goals/today_screen.dart';
 import 'package:aljoodi/screens/settings/location_screen.dart';
 import 'package:aljoodi/screens/settings/widget_screen.dart';
 import 'package:aljoodi/screens/settings_screen.dart';
+import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
 import 'package:aljoodi/services/ayah_audio_store.dart';
@@ -467,6 +468,76 @@ void main() {
       '108_rate',
       const SettingsScreen(),
       () => scrollTo(t, const ValueKey('rate_app')),
+    ),
+  );
+
+  testWidgets(
+    '109_glass_home',
+    (t) => shot(
+      t,
+      '109_glass_home',
+      Scaffold(body: HomeScreen(onOpenTab: (_) {})),
+      null,
+      extra: {'uiStyle': 'glass', 'colorTheme': 'teal'},
+    ),
+  );
+
+  testWidgets(
+    '110_glass_quran',
+    (t) => shot(
+      t,
+      '110_glass_quran',
+      const SurahListScreen(),
+      null,
+      extra: {
+        'uiStyle': 'glass',
+        'stopSurah': 6,
+        'stopAyah': 14,
+        'lastQuranPage': 300,
+        'lastQuranSurah': 18,
+        'lastQuranAyah': 1,
+      },
+    ),
+  );
+
+  testWidgets('111_tarteel_bar', (t) => reader(t, '111_tarteel_bar'));
+
+  testWidgets('112_tarteel_nav', (t) async {
+    final v = _PreviewVoice();
+    QuranReaderScreenDebug.voice = (_) => v;
+    addTearDown(() => QuranReaderScreenDebug.voice = null);
+    await shot(
+      t,
+      '112_tarteel_nav',
+      const QuranReaderScreen(initialPage: 2, tarteel: true),
+      () async {
+        for (var i = 0; i < 8 && v.onText == null; i++) {
+          await t.pump(const Duration(milliseconds: 300));
+        }
+        await t.tap(find.byKey(const Key('tarteel_nav')));
+        await t.pump(const Duration(milliseconds: 600));
+        t
+            .widget<SegmentedButton<String>>(find.byKey(const Key('nav_tabs')))
+            .onSelectionChanged!({'hizb'});
+        await t.pump(const Duration(milliseconds: 600));
+      },
+      extra: {
+        'tarteelRecent': jsonEncode([
+          [2, 2, 1],
+          [164, 7, 117],
+          [582, 78, 1],
+        ]),
+      },
+    );
+  });
+
+  testWidgets(
+    '113_tarteel_challenge',
+    (t) => shot(
+      t,
+      '113_tarteel_challenge',
+      const TarteelHomeScreen(),
+      () => scrollTo(t, const Key('tarteel_challenge')),
     ),
   );
 }

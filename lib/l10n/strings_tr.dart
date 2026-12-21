@@ -1775,4 +1775,9 @@ const Map<String, String> kStringsTr = {
   "tarteel_base_offer_no": "Şimdi değil",
   "tarteel_base_offer_yes": "İndir",
   "last_opened": "En son açtığın yer",
+  "lock_face": "Kilit ekranında vakit görünümü",
+  "lock_face_digits": "Rakamlar",
+  "lock_face_clock": "Saat",
+  "lock_face_hint":
+      "Ya rakamlar ya saat. Rakamlar daha net; saat, bildirimi aşağı çekince büyük görünür.",
 };

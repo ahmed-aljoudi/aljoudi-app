@@ -1809,4 +1809,9 @@ const Map<String, String> kStringsHa = {
   "tarteel_base_offer_no": "Ba yanzu ba",
   "tarteel_base_offer_yes": "Sauke",
   "last_opened": "Wurin da ka buɗe na ƙarshe",
+  "lock_face": "Siffar lokuta a allon kulle",
+  "lock_face_digits": "Lambobi",
+  "lock_face_clock": "Agogo",
+  "lock_face_hint":
+      "Ko lambobi ko agogo. Lambobi sun fi bayyana; agogo yana fitowa babba idan ka ja sanarwa ƙasa.",
 };

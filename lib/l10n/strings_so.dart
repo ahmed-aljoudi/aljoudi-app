@@ -1848,4 +1848,9 @@ const Map<String, String> kStringsSo = {
   "tarteel_base_offer_no": "Hadda maya",
   "tarteel_base_offer_yes": "Soo deji",
   "last_opened": "Meeshii ugu dambeysay ee aad furtay",
+  "lock_face": "Qaabka waqtiyada shaashadda xiran",
+  "lock_face_digits": "Tirooyin",
+  "lock_face_clock": "Saacad",
+  "lock_face_hint":
+      "Ama tirooyin ama saacad. Tirooyinku way cad yihiin; saacaddu waxay u muuqataa weyn marka aad ogeysiiska hoos u jiido.",
 };

@@ -915,18 +915,35 @@ class AppDeco {
   /// بدون تغبيش حي (BackdropFilter) حتى ما يثقل على الموبايلات الضعيفة.
   static bool get glass => style == 'glass';
 
-  /// لون البطاقة الزجاجية: نفس سطح الثيم بشفافية، فالكتابة تبقى واضحة
-  static Color get glassFill =>
-      AppColors.surface.withValues(alpha: AppColors.dark ? .58 : .62);
+  /// لون البطاقة الزجاجية: أبيض شفاف (مثل زجاج مغبّش) فوق خلفية ملوّنة،
+  /// والكتابة تبقى واضحة لأن الخلفية ناعمة بلا تفاصيل
+  static Color get glassFill => AppColors.dark
+      ? Colors.white.withValues(alpha: .09)
+      : Colors.white.withValues(alpha: .42);
   static Color get glassEdge =>
-      Colors.white.withValues(alpha: AppColors.dark ? .16 : .75);
+      Colors.white.withValues(alpha: AppColors.dark ? .22 : .85);
   static List<BoxShadow> get glassGlow => [
     BoxShadow(
-      color: AppColors.primary.withValues(alpha: AppColors.dark ? .22 : .13),
-      blurRadius: 24,
-      offset: const Offset(0, 10),
+      color: Colors.black.withValues(alpha: AppColors.dark ? .30 : .10),
+      blurRadius: 30,
+      offset: const Offset(0, 14),
     ),
   ];
+
+  /// لمعة الزجاج: أفتح من فوق اليسار وأشف من تحت اليمين
+  static LinearGradient glassSheen({bool pressed = false}) => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: AppColors.dark
+        ? [
+            Colors.white.withValues(alpha: pressed ? .07 : .16),
+            Colors.white.withValues(alpha: pressed ? .03 : .05),
+          ]
+        : [
+            Colors.white.withValues(alpha: pressed ? .45 : .66),
+            Colors.white.withValues(alpha: pressed ? .18 : .26),
+          ],
+  );
 
   static Color lightOf(Color c) => AppColors.dark
       ? Color.lerp(c, Colors.white, .07)!
@@ -954,15 +971,8 @@ class AppDeco {
     if (glass) {
       return BoxDecoration(
         borderRadius: BorderRadius.circular(radius + 4),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            glassFill.withValues(alpha: pressed ? .45 : .78),
-            glassFill.withValues(alpha: pressed ? .35 : .5),
-          ],
-        ),
-        border: Border.all(color: glassEdge, width: 1.2),
+        gradient: glassSheen(pressed: pressed),
+        border: Border.all(color: glassEdge, width: 1.4),
         boxShadow: pressed ? null : glassGlow,
       );
     }
@@ -1031,11 +1041,12 @@ class AppDeco {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [g[1].withValues(alpha: .9), g[0].withValues(alpha: .94)],
+          // زجاج ملوّن: لون الثيم بشفافية حتى تبين الألوان وراه
+          colors: [g[1].withValues(alpha: .52), g[0].withValues(alpha: .70)],
         ),
         border: Border.all(
-          color: Colors.white.withValues(alpha: .45),
-          width: 1.2,
+          color: Colors.white.withValues(alpha: .6),
+          width: 1.4,
         ),
         boxShadow: [
           BoxShadow(
@@ -1190,14 +1201,28 @@ class _GlassPainter extends CustomPainter {
     }
 
     final w = size.width, h = size.height;
-    final k = AppColors.dark ? .5 : 1.0;
-    glow(Offset(w * .9, h * .12), w * .8, AppColors.primary, .32 * k);
-    glow(Offset(w * .05, h * .5), w * .75, AppColors.accent, .34 * k);
+    // دوائر ملوّنة واضحة ورا الزجاج (مثل صور الثيمات الزجاجية)
+    final k = AppColors.dark ? .75 : 1.0;
+    // ألوان الثيم نفسها بس أزهى شوية حتى يبين الزجاج فوقها
+    Color vivid(Color c) {
+      final hsl = HSLColor.fromColor(c);
+      return hsl
+          .withSaturation((hsl.saturation + .35).clamp(0, .85))
+          .withLightness(AppColors.dark ? .42 : .62)
+          .toColor();
+    }
+
+    final rose = vivid(
+      Color.lerp(AppColors.accent, const Color(0xFFE88AB0), .6)!,
+    );
+    glow(Offset(w * .95, h * .10), w * .75, vivid(AppColors.primary), .78 * k);
+    glow(Offset(w * .02, h * .36), w * .70, vivid(AppColors.accent), .74 * k);
+    glow(Offset(w * .90, h * .62), w * .60, rose, .62 * k);
     glow(
-      Offset(w * .8, h * .9),
-      w * .8,
-      Color.lerp(AppColors.primary, AppColors.accent, .5)!,
-      .3 * k,
+      Offset(w * .15, h * .92),
+      w * .75,
+      vivid(Color.lerp(AppColors.primary, AppColors.accent, .5)!),
+      .68 * k,
     );
   }
 

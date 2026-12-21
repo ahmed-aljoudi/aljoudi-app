@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/strings.dart';
 import '../../services/player_service.dart';
+import '../../services/settings_service.dart';
 import '../../services/voice_tape.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
@@ -53,9 +54,11 @@ class _TarteelVoiceScreenState extends State<TarteelVoiceScreen> {
       setState(() => _playing = null);
       return;
     }
+    final vol = AppScope.read(context).quranVolume;
     await PlayerService.stop();
     try {
       await _player.setFilePath(f.path);
+      await _player.setVolume(vol);
       setState(() => _playing = f.path);
       unawaited(_player.play());
     } catch (_) {

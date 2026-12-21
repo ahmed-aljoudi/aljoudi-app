@@ -326,6 +326,7 @@ class AlertSoundsScreen extends StatelessWidget {
               style: TextStyle(fontSize: 16, color: AppColors.textSoft),
             ),
           ),
+          const _VolumeCard(),
           Card(
             child: Column(
               children: [
@@ -678,4 +679,109 @@ class _DownloadableAdhans extends StatelessWidget {
       onTap: () => _info(context, a),
     );
   }
+}
+
+/// الصوت داخل التطبيق: الأذان والقرآن، كل واحد لحاله وبعيد عن صوت الموبايل
+class _VolumeCard extends StatelessWidget {
+  const _VolumeCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    String pct(double v) => '${context.num((v * 100).round())}%';
+    Widget row(
+      Key key,
+      IconData icon,
+      String title,
+      double value,
+      ValueChanged<double> onEnd,
+    ) => Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+      child: Row(
+        children: [
+          Icon(icon, color: AppColors.primary),
+          const SizedBox(width: 10),
+          SizedBox(width: 92, child: Text(title)),
+          Expanded(
+            child: _VolumeSlider(key: key, value: value, onEnd: onEnd),
+          ),
+          SizedBox(
+            width: 44,
+            child: Text(pct(value), textAlign: TextAlign.end),
+          ),
+        ],
+      ),
+    );
+    return Card(
+      key: const Key('volume_card'),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 12, top: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: Text(
+                context.tr('volume_title'),
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            row(
+              const Key('volume_adhan'),
+              Icons.campaign_rounded,
+              context.tr('volume_adhan'),
+              s.adhanVolume,
+              (v) => s.setVolumes(adhan: v),
+            ),
+            row(
+              const Key('volume_quran'),
+              Icons.menu_book_rounded,
+              context.tr('volume_quran'),
+              s.quranVolume,
+              (v) {
+                PlayerService.player.setVolume(v);
+                s.setVolumes(quran: v);
+              },
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Text(
+                context.tr('volume_hint'),
+                style: TextStyle(fontSize: 13.5, color: AppColors.textSoft),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// شريط صوت يتحرك بسلاسة، وينحفظ لما يشيل إصبعه
+class _VolumeSlider extends StatefulWidget {
+  const _VolumeSlider({super.key, required this.value, required this.onEnd});
+  final double value;
+  final ValueChanged<double> onEnd;
+
+  @override
+  State<_VolumeSlider> createState() => _VolumeSliderState();
+}
+
+class _VolumeSliderState extends State<_VolumeSlider> {
+  double? _drag;
+
+  @override
+  Widget build(BuildContext context) => Slider(
+    value: _drag ?? widget.value,
+    min: 0.05,
+    divisions: 19,
+    onChanged: (v) => setState(() => _drag = v),
+    onChangeEnd: (v) {
+      widget.onEnd(v);
+      setState(() => _drag = null);
+    },
+  );
 }

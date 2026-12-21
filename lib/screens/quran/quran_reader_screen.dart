@@ -828,10 +828,12 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       await p.stop();
       return;
     }
+    final vol = AppScope.read(context).quranVolume;
     await _recite?.pause();
     await PlayerService.stop();
     try {
       await p.setFilePath(path);
+      await p.setVolume(vol);
       unawaited(p.play());
     } catch (_) {
       if (mounted) showSnack(context, context.tr('tarteel_voice_missing'));

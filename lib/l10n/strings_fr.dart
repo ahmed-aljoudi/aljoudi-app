@@ -1839,4 +1839,9 @@ const Map<String, String> kStringsFr = {
   "tarteel_base_offer_no": "Pas maintenant",
   "tarteel_base_offer_yes": "Télécharger",
   "last_opened": "Dernier endroit ouvert",
+  "lock_face": "Style des horaires sur l'écran verrouillé",
+  "lock_face_digits": "Chiffres",
+  "lock_face_clock": "Horloge",
+  "lock_face_hint":
+      "Soit des chiffres, soit une horloge. Les chiffres sont plus lisibles ; l'horloge s'affiche en grand quand tu tires la notification vers le bas.",
 };

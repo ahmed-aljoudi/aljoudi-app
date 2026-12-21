@@ -1827,4 +1827,9 @@ const Map<String, String> kStringsId = {
   "tarteel_base_offer_no": "Nanti saja",
   "tarteel_base_offer_yes": "Unduh",
   "last_opened": "Terakhir dibuka",
+  "lock_face": "Tampilan waktu di layar kunci",
+  "lock_face_digits": "Angka",
+  "lock_face_clock": "Jam",
+  "lock_face_hint":
+      "Angka atau jam. Angka lebih jelas; jam tampil besar saat notifikasi ditarik ke bawah.",
 };

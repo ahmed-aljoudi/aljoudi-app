@@ -461,7 +461,7 @@ class SettingsService extends ChangeNotifier {
   bool kahfOn = false; // تذكير سورة الكهف صباح الجمعة
   bool lockTimesOn = false; // أوقات الصلاة بقفل الشاشة (إشعار هادئ)
   bool lockCountdown = true; // عدّاد الوقت الباقي للصلاة الجاية
-  bool lockClock = true; // صورة ساعة الصلاة بإشعار قفل الشاشة
+  bool lockClock = false; // ساعة كبيرة بإشعار قفل الشاشة بدل الأرقام
 
   /// ألوان الويدجت وساعة الصلاة (المفاتيح بملف widget_themes.dart)
   String widgetTheme = 'warm';
@@ -755,7 +755,8 @@ class SettingsService extends ChangeNotifier {
     duaForUsOn = _prefs.getBool('duaForUsOn') ?? true;
     lockTimesOn = _prefs.getBool('lockTimesOn') ?? false;
     lockCountdown = _prefs.getBool('lockCountdown') ?? true;
-    lockClock = _prefs.getBool('lockClock') ?? true;
+    // يا ساعة يا أرقام بقفل الشاشة؛ الأرقام هي الأصل لأنها تنقرى أوضح
+    lockClock = (_prefs.getString('lockFace') ?? 'digits') == 'clock';
     widgetTheme = _prefs.getString('widgetTheme') ?? 'warm';
     widgetSize = _prefs.getString('widgetSize') ?? 'large';
     if (!widgetSizes.contains(widgetSize)) widgetSize = 'large';
@@ -961,7 +962,7 @@ class SettingsService extends ChangeNotifier {
     await _prefs.setBool('duaForUsOn', duaForUsOn);
     await _prefs.setBool('lockTimesOn', lockTimesOn);
     await _prefs.setBool('lockCountdown', lockCountdown);
-    await _prefs.setBool('lockClock', lockClock);
+    await _prefs.setString('lockFace', lockClock ? 'clock' : 'digits');
     await _prefs.setInt('kahfMinute', kahfMinute);
     await _prefs.setBool('khatmaRemindOn', khatmaRemindOn);
     await _prefs.setInt('khatmaRemindMinute', khatmaRemindMinute);
@@ -1709,6 +1710,7 @@ class SettingsService extends ChangeNotifier {
     widgetTheme,
     widgetSize,
     adhanButtonsStop,
+    (adhanVolume * 20).round(),
     beforeWake,
     clockStyle,
     clockMarker,
@@ -1811,6 +1813,25 @@ class SettingsService extends ChangeNotifier {
   Future<void> resetOffsets() async {
     offsets = {for (final k in kPrayerKeys) k: 0};
     await _prefs.setString('offsets', jsonEncode(offsets));
+    notifyListeners();
+  }
+
+  // ---------- الصوت داخل التطبيق (1.8.0) ----------
+  /// صوت الأذان من ٠ إلى ١، مستقل عن صوت الموبايل (١ = كامل)
+  double get adhanVolume =>
+      (_prefs.getDouble('adhanVolume') ?? 1.0).clamp(0.05, 1.0);
+
+  /// صوت القرآن والتلاوات والمعاينات داخل التطبيق
+  double get quranVolume =>
+      (_prefs.getDouble('quranVolume') ?? 1.0).clamp(0.05, 1.0);
+
+  Future<void> setVolumes({double? adhan, double? quran}) async {
+    if (adhan != null) {
+      await _prefs.setDouble('adhanVolume', adhan.clamp(0.05, 1.0));
+    }
+    if (quran != null) {
+      await _prefs.setDouble('quranVolume', quran.clamp(0.05, 1.0));
+    }
     notifyListeners();
   }
 

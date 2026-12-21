@@ -1816,4 +1816,9 @@ const Map<String, String> kStringsSw = {
   "tarteel_base_offer_no": "Si sasa",
   "tarteel_base_offer_yes": "Pakua",
   "last_opened": "Mahali ulipofungua mwisho",
+  "lock_face": "Mtindo wa nyakati kwenye skrini iliyofungwa",
+  "lock_face_digits": "Namba",
+  "lock_face_clock": "Saa",
+  "lock_face_hint":
+      "Namba au saa. Namba zinasomeka vizuri; saa huonekana kubwa ukivuta arifa chini.",
 };

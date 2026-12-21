@@ -1800,4 +1800,9 @@ const Map<String, String> kStringsRu = {
   "tarteel_base_offer_no": "Не сейчас",
   "tarteel_base_offer_yes": "Скачать",
   "last_opened": "Последнее открытое место",
+  "lock_face": "Вид времени на экране блокировки",
+  "lock_face_digits": "Цифры",
+  "lock_face_clock": "Часы",
+  "lock_face_hint":
+      "Либо цифры, либо часы. Цифры читаются лучше; часы видны крупно, если потянуть уведомление вниз.",
 };

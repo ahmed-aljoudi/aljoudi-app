@@ -42,6 +42,8 @@ Future<void> main() async {
   // مشغّل التلاوة والإذاعة (يشتغل بالخلفية ويظهر بشاشة القفل)
   try {
     await PlayerService.init();
+    // صوت القرآن من داخل التطبيق (مستقل عن صوت الموبايل)
+    unawaited(PlayerService.player.setVolume(settings.quranVolume));
   } catch (_) {
     // إذا فشل التشغيل بالخلفية، يبقى التطبيق يشتغل عادي
   }

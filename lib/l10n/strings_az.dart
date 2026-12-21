@@ -1792,4 +1792,9 @@ const Map<String, String> kStringsAz = {
   "tarteel_base_offer_no": "İndi yox",
   "tarteel_base_offer_yes": "Yüklə",
   "last_opened": "Son açdığın yer",
+  "lock_face": "Kilid ekranında vaxtların görünüşü",
+  "lock_face_digits": "Rəqəmlər",
+  "lock_face_clock": "Saat",
+  "lock_face_hint":
+      "Ya rəqəmlər, ya saat. Rəqəmlər daha aydındır; saat bildirişi aşağı çəkəndə böyük görünür.",
 };

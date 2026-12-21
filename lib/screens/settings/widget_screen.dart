@@ -255,13 +255,42 @@ class WidgetScreen extends StatelessWidget {
                     onChanged: (v) => s.setExtras(lockCount: v),
                   ),
                   if (android)
-                    SwitchListTile(
+                    ListTile(
                       key: const ValueKey('lock_clock_switch'),
-                      secondary: const Icon(Icons.watch_later_outlined),
-                      title: Text(context.tr('lock_clock')),
-                      subtitle: Text(context.tr('lock_clock_hint')),
-                      value: s.lockClock,
-                      onChanged: (v) => s.setExtras(lockClockOn: v),
+                      leading: const Icon(Icons.watch_later_outlined),
+                      title: Text(context.tr('lock_face')),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Wrap(
+                              spacing: 8,
+                              children: [
+                                ChoiceChip(
+                                  key: const ValueKey('lock_face_digits'),
+                                  avatar: const Icon(
+                                    Icons.format_list_numbered_rtl,
+                                  ),
+                                  label: Text(context.tr('lock_face_digits')),
+                                  selected: !s.lockClock,
+                                  onSelected: (_) =>
+                                      s.setExtras(lockClockOn: false),
+                                ),
+                                ChoiceChip(
+                                  key: const ValueKey('lock_face_clock'),
+                                  avatar: const Icon(Icons.schedule_rounded),
+                                  label: Text(context.tr('lock_face_clock')),
+                                  selected: s.lockClock,
+                                  onSelected: (_) =>
+                                      s.setExtras(lockClockOn: true),
+                                ),
+                              ],
+                            ),
+                            Text(context.tr('lock_face_hint')),
+                          ],
+                        ),
+                      ),
                     ),
                 ],
               ],

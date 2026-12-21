@@ -1785,4 +1785,9 @@ const Map<String, String> kStringsHi = {
   "tarteel_base_offer_no": "अभी नहीं",
   "tarteel_base_offer_yes": "डाउनलोड करें",
   "last_opened": "आख़िरी खोली गई जगह",
+  "lock_face": "लॉक स्क्रीन पर समय का रूप",
+  "lock_face_digits": "अंक",
+  "lock_face_clock": "घड़ी",
+  "lock_face_hint":
+      "या तो अंक या घड़ी। अंक ज़्यादा साफ़ हैं; सूचना नीचे खींचने पर घड़ी बड़ी दिखती है।",
 };

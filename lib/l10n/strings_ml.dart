@@ -1835,4 +1835,9 @@ const Map<String, String> kStringsMl = {
   "tarteel_base_offer_no": "ഇപ്പോൾ വേണ്ട",
   "tarteel_base_offer_yes": "ഡൗൺലോഡ്",
   "last_opened": "അവസാനം തുറന്ന സ്ഥലം",
+  "lock_face": "ലോക്ക് സ്ക്രീനിലെ സമയങ്ങളുടെ രൂപം",
+  "lock_face_digits": "അക്കങ്ങൾ",
+  "lock_face_clock": "ക്ലോക്ക്",
+  "lock_face_hint":
+      "അക്കങ്ങളോ ക്ലോക്കോ. അക്കങ്ങൾ കൂടുതൽ വ്യക്തം; അറിയിപ്പ് താഴേക്ക് വലിക്കുമ്പോൾ ക്ലോക്ക് വലുതായി കാണാം.",
 };

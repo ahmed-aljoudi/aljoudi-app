@@ -1792,4 +1792,9 @@ const Map<String, String> kStringsCkb = {
   "tarteel_base_offer_no": "ئێستا نا",
   "tarteel_base_offer_yes": "دایبگرە",
   "last_opened": "دوایین شوێن کە کردتەوە",
+  "lock_face": "شێوەی کاتەکان لە شاشەی قفڵ",
+  "lock_face_digits": "ژمارە",
+  "lock_face_clock": "کاتژمێر",
+  "lock_face_hint":
+      "یان ژمارە یان کاتژمێر. ژمارەکان ڕوونترن؛ کاتژمێرەکە گەورە دەردەکەوێت کاتێک ئاگادارکردنەوەکە بۆ خوارەوە ڕادەکێشیت.",
 };

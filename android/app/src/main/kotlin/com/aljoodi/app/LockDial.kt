@@ -2,6 +2,9 @@ package com.aljoodi.app
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
 import java.io.File
 import java.io.FileOutputStream
 
@@ -38,10 +41,22 @@ object LockDial {
                 val times = ((spec["t"] as? List<Any?>) ?: emptyList()).map { (it as Number).toLong() }.toLongArray()
                 val next = (spec["next"] as? Number)?.toInt() ?: -1
                 val f = File(dir, "$id.png")
-                val bmp = PrayerClockWidget.dial(
+                val dial = PrayerClockWidget.dial(
                     times, names, next, th, SIZE, WidgetTheme.dialScale(size),
                     face = face ?: "ring", marker = marker ?: "dot",
                 )
+                // صورة الإشعار الكبيرة عريضة (٢ على ١)، فنحط الساعة بالنص
+                // وبكامل الارتفاع حتى ما تنقص ولا تطلع صغيرة على صفحة
+                val bmp = Bitmap.createBitmap(SIZE * 2, SIZE, Bitmap.Config.ARGB_8888)
+                val side = SIZE.toFloat()
+                val left = (SIZE * 2 - side) / 2f
+                Canvas(bmp).drawBitmap(
+                    dial,
+                    null,
+                    RectF(left, 0f, left + side, side),
+                    Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG),
+                )
+                dial.recycle()
                 FileOutputStream(f).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 bmp.recycle()
                 keep.add(f.name)
