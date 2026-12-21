@@ -131,16 +131,19 @@ class BigTile extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      width: small ? 40 : 52,
-                      height: small ? 40 : 52,
-                      decoration: AppDeco.iconBadge(),
-                      child: Icon(
-                        icon,
-                        color: AppColors.primary,
-                        size: small ? 23 : 30,
+                    if (AppDeco.depth)
+                      Icon3D(icon, size: small ? 42 : 56)
+                    else
+                      Container(
+                        width: small ? 40 : 52,
+                        height: small ? 40 : 52,
+                        decoration: AppDeco.iconBadge(),
+                        child: Icon(
+                          icon,
+                          color: AppColors.primary,
+                          size: small ? 23 : 30,
+                        ),
                       ),
-                    ),
                     SizedBox(height: small ? 4 : 8),
                     Flexible(
                       child: Text(
@@ -162,6 +165,82 @@ class BigTile extends StatelessWidget {
             },
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// أيقونة مجسّمة (للشكل المجسّم): كرة ملوّنة بلمعة من فوك وظل ناعم تحت،
+/// والأيقونة بيضاء بظل خفيف. رسم بسيط بلا تغبيش، فيبقى خفيف على الموبايلات.
+class Icon3D extends StatelessWidget {
+  const Icon3D(this.icon, {super.key, this.size = 56, this.color});
+  final IconData icon;
+  final double size;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = color ?? AppColors.primary;
+    final light = Color.lerp(base, Colors.white, .45)!;
+    final deep = Color.lerp(base, Colors.black, .30)!;
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                center: const Alignment(-.35, -.45),
+                radius: .95,
+                colors: [light, base, deep],
+                stops: const [0, .55, 1],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: deep.withValues(alpha: .45),
+                  blurRadius: size * .16,
+                  offset: Offset(0, size * .09),
+                ),
+              ],
+            ),
+          ),
+          // لمعة فوك
+          Positioned(
+            top: size * .07,
+            child: Container(
+              width: size * .62,
+              height: size * .30,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(
+                  Radius.elliptical(size * .31, size * .15),
+                ),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.white.withValues(alpha: .55),
+                    Colors.white.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Icon(
+            icon,
+            size: size * .54,
+            color: Colors.white,
+            shadows: [
+              Shadow(
+                color: deep.withValues(alpha: .6),
+                blurRadius: 3,
+                offset: const Offset(0, 1.5),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

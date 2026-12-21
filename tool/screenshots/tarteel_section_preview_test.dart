@@ -642,4 +642,12 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
     }),
   );
+
+  testWidgets(
+    '121_home_3d',
+    (t) => shot(t, '121_home_3d', HomeScreen(onOpenTab: (_) {}), () async {
+      await t.drag(find.byType(Scrollable).last, const Offset(0, -900));
+      await t.pump(const Duration(milliseconds: 500));
+    }, extra: {'uiStyle': '3d', 'clockStyle': 'hourglass'}),
+  );
 }
