@@ -1920,4 +1920,10 @@ const Map<String, String> kStringsMs = {
   "was_commanded": "Baginda menyuruh",
   "was_forbidden": "Dan melarang",
   "was_share_hint": "Tekan lama teks untuk berkongsi",
+  "st_g_sections": "Tetapan bahagian",
+  "tasbeeh_settings": "Tetapan tasbih",
+  "ramadan_settings": "Tetapan Ramadan",
+  "ramadan_settings_hint":
+      "Mod automatik, pelarasan hari, imsak dan peringatan",
+  "tarteel_settings": "Tetapan tartil",
 };

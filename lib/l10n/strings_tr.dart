@@ -1863,4 +1863,9 @@ const Map<String, String> kStringsTr = {
   "was_commanded": "Bize emretti",
   "was_forbidden": "Ve yasakladı",
   "was_share_hint": "Paylaşmak için metne uzun basın",
+  "st_g_sections": "Bölüm ayarları",
+  "tasbeeh_settings": "Tesbih ayarları",
+  "ramadan_settings": "Ramazan ayarları",
+  "ramadan_settings_hint": "Otomatik mod, gün ayarı, imsak ve hatırlatmalar",
+  "tarteel_settings": "Tertil ayarları",
 };

@@ -1912,4 +1912,9 @@ const Map<String, String> kStringsPt = {
   "was_commanded": "Ele nos ordenou",
   "was_forbidden": "E nos proibiu",
   "was_share_hint": "Toque longo num texto para compartilhar",
+  "st_g_sections": "Ajustes das seções",
+  "tasbeeh_settings": "Ajustes do tasbih",
+  "ramadan_settings": "Ajustes do Ramadã",
+  "ramadan_settings_hint": "Modo automático, ajuste do dia, imsak e lembretes",
+  "tarteel_settings": "Ajustes do Tarteel",
 };

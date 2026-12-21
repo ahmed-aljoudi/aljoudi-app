@@ -1915,4 +1915,10 @@ const Map<String, String> kStringsEs = {
   "was_commanded": "Nos ordenó",
   "was_forbidden": "Y nos prohibió",
   "was_share_hint": "Mantén pulsado un texto para compartirlo",
+  "st_g_sections": "Ajustes de secciones",
+  "tasbeeh_settings": "Ajustes del tasbih",
+  "ramadan_settings": "Ajustes de Ramadán",
+  "ramadan_settings_hint":
+      "Modo automático, ajuste del día, imsak y recordatorios",
+  "tarteel_settings": "Ajustes de Tarteel",
 };

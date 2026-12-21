@@ -30,6 +30,10 @@ import 'settings/widget_screen.dart';
 import 'settings/car_dua_screen.dart';
 import '../services/system_service.dart';
 import 'about_screen.dart';
+import 'fasting/ramadan_screen.dart' show RamadanSettingsPage;
+import 'qibla_screen.dart' show QiblaSettingsPage;
+import 'tasbeeh_screen.dart' show showTasbeehFeelSheet;
+import 'tarteel/tarteel_home_screen.dart' show showTarteelPlanSheet;
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -351,8 +355,43 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 page: const ReciteEngineScreen(),
               ),
+              _HubRow(
+                key: const ValueKey('tarteel_settings_hub'),
+                icon: Icons.record_voice_over_rounded,
+                tint: const Color(0xFF2E7D6B),
+                title: context.tr('tarteel_settings'),
+                onTap: () => showTarteelPlanSheet(context),
+              ),
               _OfflineTile(ids: [s.translationId, s.tafsirId]),
               const _AudioDownloadsTile(),
+            ],
+          ),
+
+          // ---------------- إعدادات الأقسام (كل إعداد بمكانه هنا) ----------------
+          _Group(
+            title: context.tr('st_g_sections'),
+            children: [
+              _HubRow(
+                key: const ValueKey('tasbeeh_settings_hub'),
+                icon: Icons.radio_button_checked,
+                tint: const Color(0xFFB8864B),
+                title: context.tr('tasbeeh_settings'),
+                onTap: () => showTasbeehFeelSheet(context),
+              ),
+              _HubRow(
+                key: const ValueKey('ramadan_settings_hub'),
+                icon: Icons.nights_stay_rounded,
+                tint: const Color(0xFF6A5ACD),
+                title: context.tr('ramadan_settings'),
+                page: const RamadanSettingsPage(),
+              ),
+              _HubRow(
+                key: const ValueKey('qibla_settings_hub'),
+                icon: Icons.explore_rounded,
+                tint: const Color(0xFF3F8F7A),
+                title: context.tr('qibla_options'),
+                page: const QiblaSettingsPage(),
+              ),
             ],
           ),
 

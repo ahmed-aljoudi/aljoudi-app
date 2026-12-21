@@ -1676,4 +1676,9 @@ const Map<String, String> kStringsZh = {
   "was_commanded": "他命令我们",
   "was_forbidden": "并禁止我们",
   "was_share_hint": "长按文字即可分享",
+  "st_g_sections": "栏目设置",
+  "tasbeeh_settings": "念珠设置",
+  "ramadan_settings": "斋月设置",
+  "ramadan_settings_hint": "自动模式、日期调整、封斋时间与提醒",
+  "tarteel_settings": "诵读设置",
 };

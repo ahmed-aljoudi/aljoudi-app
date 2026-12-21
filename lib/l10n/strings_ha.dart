@@ -1897,4 +1897,9 @@ const Map<String, String> kStringsHa = {
   "was_commanded": "Ya umarce mu",
   "was_forbidden": "Kuma ya hana mu",
   "was_share_hint": "Danna dogon lokaci don rabawa",
+  "st_g_sections": "Saitunan sassa",
+  "tasbeeh_settings": "Saitunan carbi",
+  "ramadan_settings": "Saitunan Ramadan",
+  "ramadan_settings_hint": "Yanayin kai tsaye, gyaran rana, imsak da tunatarwa",
+  "tarteel_settings": "Saitunan tartili",
 };

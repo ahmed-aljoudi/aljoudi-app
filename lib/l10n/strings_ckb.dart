@@ -1880,4 +1880,9 @@ const Map<String, String> kStringsCkb = {
   "was_commanded": "فەرمانی پێکردین",
   "was_forbidden": "و قەدەغەی کردین",
   "was_share_hint": "بۆ هاوبەشکردن دەق بە درێژی دابگرە",
+  "st_g_sections": "ڕێکخستنی بەشەکان",
+  "tasbeeh_settings": "ڕێکخستنی تەسبیح",
+  "ramadan_settings": "ڕێکخستنی ڕەمەزان",
+  "ramadan_settings_hint": "دۆخی خۆکار، ڕێکخستنی ڕۆژ، ئیمساک و بیرخستنەوەکان",
+  "tarteel_settings": "ڕێکخستنی تەرتیل",
 };

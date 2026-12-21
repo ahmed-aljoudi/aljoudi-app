@@ -1934,4 +1934,9 @@ const Map<String, String> kStringsTa = {
   "was_commanded": "கட்டளையிட்டார்கள்",
   "was_forbidden": "தடுத்தார்கள்",
   "was_share_hint": "பகிர உரையை நீண்ட நேரம் அழுத்தவும்",
+  "st_g_sections": "பிரிவு அமைப்புகள்",
+  "tasbeeh_settings": "தஸ்பீஹ் அமைப்புகள்",
+  "ramadan_settings": "ரமலான் அமைப்புகள்",
+  "ramadan_settings_hint": "தானியங்கி, நாள் சரிசெய்தல், இம்சாக், நினைவூட்டல்",
+  "tarteel_settings": "தர்தீல் அமைப்புகள்",
 };

@@ -1936,4 +1936,10 @@ const Map<String, String> kStringsSo = {
   "was_commanded": "Wuu na faray",
   "was_forbidden": "Wuuna naga reebay",
   "was_share_hint": "Si aad u wadaagto, qoraalka ku hay",
+  "st_g_sections": "Dejinta qaybaha",
+  "tasbeeh_settings": "Dejinta tusbaxa",
+  "ramadan_settings": "Dejinta Ramadaan",
+  "ramadan_settings_hint":
+      "Hab toos ah, hagaajinta maalinta, imsaak iyo xasuusin",
+  "tarteel_settings": "Dejinta tartiilka",
 };

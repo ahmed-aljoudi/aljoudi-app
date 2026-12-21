@@ -1880,4 +1880,9 @@ const Map<String, String> kStringsAz = {
   "was_commanded": "Bizə əmr etdi",
   "was_forbidden": "Və qadağan etdi",
   "was_share_hint": "Paylaşmaq üçün mətnə uzun basın",
+  "st_g_sections": "Bölmə ayarları",
+  "tasbeeh_settings": "Təsbeh ayarları",
+  "ramadan_settings": "Ramazan ayarları",
+  "ramadan_settings_hint": "Avto rejim, gün düzəlişi, imsak və xatırlatmalar",
+  "tarteel_settings": "Tərtil ayarları",
 };

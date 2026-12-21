@@ -1865,4 +1865,9 @@ const Map<String, String> kStringsBn = {
   "was_commanded": "আমাদের আদেশ দিয়েছেন",
   "was_forbidden": "এবং নিষেধ করেছেন",
   "was_share_hint": "শেয়ার করতে লেখায় চেপে ধরুন",
+  "st_g_sections": "বিভাগের সেটিংস",
+  "tasbeeh_settings": "তাসবিহ সেটিংস",
+  "ramadan_settings": "রমজান সেটিংস",
+  "ramadan_settings_hint": "অটো মোড, দিন সমন্বয়, ইমসাক ও রিমাইন্ডার",
+  "tarteel_settings": "তারতিল সেটিংস",
 };

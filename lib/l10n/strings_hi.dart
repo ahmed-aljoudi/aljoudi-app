@@ -1873,4 +1873,9 @@ const Map<String, String> kStringsHi = {
   "was_commanded": "हमें हुक्म दिया",
   "was_forbidden": "और मना किया",
   "was_share_hint": "शेयर करने के लिए टेक्स्ट को देर तक दबाएँ",
+  "st_g_sections": "अनुभागों की सेटिंग",
+  "tasbeeh_settings": "तस्बीह सेटिंग",
+  "ramadan_settings": "रमज़ान सेटिंग",
+  "ramadan_settings_hint": "ऑटो मोड, दिन समायोजन, इमसाक और रिमाइंडर",
+  "tarteel_settings": "तर्तील सेटिंग",
 };

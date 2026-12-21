@@ -1896,4 +1896,10 @@ const Map<String, String> kStringsSq = {
   "was_commanded": "Na urdhëroi",
   "was_forbidden": "Dhe na ndaloi",
   "was_share_hint": "Shtyp gjatë një tekst për ta ndarë",
+  "st_g_sections": "Cilësimet e seksioneve",
+  "tasbeeh_settings": "Cilësimet e tesbihut",
+  "ramadan_settings": "Cilësimet e Ramazanit",
+  "ramadan_settings_hint":
+      "Mënyra automatike, rregullimi i ditës, imsaku dhe kujtesat",
+  "tarteel_settings": "Cilësimet e tertilit",
 };

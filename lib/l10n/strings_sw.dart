@@ -1904,4 +1904,10 @@ const Map<String, String> kStringsSw = {
   "was_commanded": "Alituamrisha",
   "was_forbidden": "Na alitukataza",
   "was_share_hint": "Bonyeza kwa muda maandishi kushiriki",
+  "st_g_sections": "Mipangilio ya sehemu",
+  "tasbeeh_settings": "Mipangilio ya tasbihi",
+  "ramadan_settings": "Mipangilio ya Ramadhani",
+  "ramadan_settings_hint":
+      "Hali ya otomatiki, kurekebisha siku, imsak na vikumbusho",
+  "tarteel_settings": "Mipangilio ya tartili",
 };

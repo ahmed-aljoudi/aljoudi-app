@@ -566,7 +566,20 @@ class _QiblaScreenState extends State<QiblaScreen> {
           ],
         ),
         const SizedBox(height: 8),
-        _OptionsCard(s: s),
+        Card(
+          child: ListTile(
+            key: const Key('qibla_settings'),
+            leading: Icon(Icons.palette_outlined, color: AppColors.primary),
+            title: Text(
+              context.tr('qibla_options'),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            trailing: const GoChevron(),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const QiblaSettingsPage()),
+            ),
+          ),
+        ),
         const SizedBox(height: 12),
         Card(
           child: Padding(
@@ -768,23 +781,18 @@ class _QiblaScreenState extends State<QiblaScreen> {
   }
 }
 
-/// خيارات البوصلة: الشكل، وحدة المسافة، الاهتزاز
-class _OptionsCard extends StatelessWidget {
-  const _OptionsCard({required this.s});
-  final SettingsService s;
+/// خيارات البوصلة: الشكل، وحدة المسافة، الاهتزاز (مكانها بالإعدادات،
+/// وشاشة القبلة بيها اختصار يفتحها)
+class QiblaSettingsPage extends StatelessWidget {
+  const QiblaSettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: ExpansionTile(
-        leading: Icon(Icons.palette_outlined, color: AppColors.primary),
-        title: Text(
-          context.tr('qibla_options'),
-          style: const TextStyle(fontWeight: FontWeight.w700),
-        ),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+    final s = AppScope.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(context.tr('qibla_options'))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
           Text(
             context.tr('qibla_style'),

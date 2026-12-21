@@ -1883,4 +1883,10 @@ const Map<String, String> kStringsBs = {
   "was_commanded": "Naredio nam je",
   "was_forbidden": "I zabranio nam je",
   "was_share_hint": "Dugo pritisni tekst da ga podijeliš",
+  "st_g_sections": "Postavke odjeljaka",
+  "tasbeeh_settings": "Postavke tesbiha",
+  "ramadan_settings": "Postavke Ramazana",
+  "ramadan_settings_hint":
+      "Automatski način, podešavanje dana, imsak i podsjetnici",
+  "tarteel_settings": "Postavke tertila",
 };

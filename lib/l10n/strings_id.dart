@@ -1915,4 +1915,10 @@ const Map<String, String> kStringsId = {
   "was_commanded": "Beliau memerintahkan",
   "was_forbidden": "Dan melarang",
   "was_share_hint": "Tekan lama teks untuk membagikan",
+  "st_g_sections": "Pengaturan bagian",
+  "tasbeeh_settings": "Pengaturan tasbih",
+  "ramadan_settings": "Pengaturan Ramadan",
+  "ramadan_settings_hint":
+      "Mode otomatis, penyesuaian hari, imsak dan pengingat",
+  "tarteel_settings": "Pengaturan tartil",
 };

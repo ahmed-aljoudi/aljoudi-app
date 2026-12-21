@@ -1854,4 +1854,9 @@ const Map<String, String> kStringsPs = {
   "was_commanded": "موږ ته یې امر وکړ",
   "was_forbidden": "او منع یې کړو",
   "was_share_hint": "د شریکولو لپاره متن اوږد ټک کړئ",
+  "st_g_sections": "د برخو تنظیمات",
+  "tasbeeh_settings": "د تسبیح تنظیمات",
+  "ramadan_settings": "د رمضان تنظیمات",
+  "ramadan_settings_hint": "اتومات حالت، د ورځې سمون، امساک او یادونې",
+  "tarteel_settings": "د ترتیل تنظیمات",
 };

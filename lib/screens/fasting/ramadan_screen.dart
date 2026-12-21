@@ -55,20 +55,17 @@ class _RamadanScreenState extends State<RamadanScreen> {
         children: [
           _Header(inRamadan: inRamadan, start: start, now: now),
           Card(
-            child: SwitchListTile(
-              key: const Key('ramadan_auto'),
-              secondary: Icon(
-                Icons.auto_awesome_rounded,
-                color: AppColors.primary,
+            child: ListTile(
+              key: const Key('ramadan_settings'),
+              leading: Icon(Icons.tune_rounded, color: AppColors.primary),
+              title: Text(context.tr('ramadan_settings')),
+              subtitle: Text(context.tr('ramadan_settings_hint')),
+              trailing: const GoChevron(),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const RamadanSettingsPage()),
               ),
-              title: Text(context.tr('ramadan_mode_title')),
-              subtitle: Text(context.tr('ramadan_mode_hint')),
-              value: s.ramadanAuto,
-              onChanged: s.setRamadanAuto,
             ),
           ),
-          // يوم زايد أو ناقص حسب إعلان بلده
-          const HijriOffsetTile(),
           if (inRamadan) ...[
             SectionTitle(
               context.tr('ramadan_program'),
@@ -76,92 +73,6 @@ class _RamadanScreenState extends State<RamadanScreen> {
             ),
             _Program(today: today),
           ],
-          SectionTitle(context.tr('imsak_minutes'), icon: Icons.alarm_rounded),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                children: [
-                  for (final m in SettingsService.imsakChoices)
-                    ChoiceChip(
-                      key: Key('imsak_$m'),
-                      label: Text(
-                        m == 0
-                            ? context.tr('imsak_at_fajr')
-                            : context.tr('minutes_n', {'n': context.num(m)}),
-                      ),
-                      selected: s.imsakMinutes == m,
-                      onSelected: (_) => s.setImsakMinutes(m),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          SectionTitle(
-            context.tr('ramadan_reminders'),
-            icon: Icons.notifications_active,
-          ),
-          Card(
-            child: Column(
-              children: [
-                SwitchListTile(
-                  secondary: Icon(
-                    Icons.free_breakfast_rounded,
-                    color: AppColors.primary,
-                  ),
-                  title: Text(context.tr('suhoor_reminder')),
-                  subtitle: Text(
-                    context.tr('suhoor_reminder_hint', {
-                      'n': context.num(s.suhoorMinutes),
-                    }),
-                  ),
-                  value: s.suhoorOn,
-                  onChanged: (v) => s.setRamadan(suhoor: v),
-                ),
-                if (s.suhoorOn)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-                    child: Wrap(
-                      spacing: 8,
-                      children: [
-                        for (final m in const [20, 30, 45, 60, 90])
-                          ChoiceChip(
-                            label: Text(
-                              context.tr('minutes_n', {'n': context.num(m)}),
-                            ),
-                            selected: s.suhoorMinutes == m,
-                            onSelected: (_) => s.setRamadan(suhoorMin: m),
-                          ),
-                      ],
-                    ),
-                  ),
-                const Divider(height: 1),
-                SwitchListTile(
-                  secondary: Icon(
-                    Icons.restaurant_rounded,
-                    color: AppColors.primary,
-                  ),
-                  title: Text(context.tr('iftar_reminder')),
-                  subtitle: Text(context.tr('iftar_reminder_hint')),
-                  value: s.iftarOn,
-                  onChanged: (v) => s.setRamadan(iftar: v),
-                ),
-                const Divider(height: 1),
-                SwitchListTile(
-                  secondary: Icon(
-                    Icons.nights_stay_rounded,
-                    color: AppColors.primary,
-                  ),
-                  title: Text(context.tr('qadr_reminder')),
-                  subtitle: Text(context.tr('qadr_reminder_hint')),
-                  value: s.qadrOn,
-                  onChanged: (v) => s.setRamadan(qadr: v),
-                ),
-              ],
-            ),
-          ),
           SectionTitle(context.tr('ramadan_hadiths'), icon: Icons.auto_awesome),
           for (final h in kRamadanHadiths) HadithCard(h),
           SectionTitle(context.tr('iftar_dua'), icon: Icons.volunteer_activism),
@@ -460,6 +371,125 @@ class _Program extends StatelessWidget {
                     )
                   : null,
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// إعدادات رمضان كلها بمكان واحد (تنفتح من «الإعدادات» ومن شاشة رمضان)
+class RamadanSettingsPage extends StatelessWidget {
+  const RamadanSettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(context.tr('ramadan_settings'))),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 30),
+        children: [
+          Card(
+            child: SwitchListTile(
+              key: const Key('ramadan_auto'),
+              secondary: Icon(
+                Icons.auto_awesome_rounded,
+                color: AppColors.primary,
+              ),
+              title: Text(context.tr('ramadan_mode_title')),
+              subtitle: Text(context.tr('ramadan_mode_hint')),
+              value: s.ramadanAuto,
+              onChanged: s.setRamadanAuto,
+            ),
+          ),
+          // يوم زايد أو ناقص حسب إعلان بلده
+          const HijriOffsetTile(),
+          SectionTitle(context.tr('imsak_minutes'), icon: Icons.alarm_rounded),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  for (final m in SettingsService.imsakChoices)
+                    ChoiceChip(
+                      key: Key('imsak_$m'),
+                      label: Text(
+                        m == 0
+                            ? context.tr('imsak_at_fajr')
+                            : context.tr('minutes_n', {'n': context.num(m)}),
+                      ),
+                      selected: s.imsakMinutes == m,
+                      onSelected: (_) => s.setImsakMinutes(m),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          SectionTitle(
+            context.tr('ramadan_reminders'),
+            icon: Icons.notifications_active,
+          ),
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  secondary: Icon(
+                    Icons.free_breakfast_rounded,
+                    color: AppColors.primary,
+                  ),
+                  title: Text(context.tr('suhoor_reminder')),
+                  subtitle: Text(
+                    context.tr('suhoor_reminder_hint', {
+                      'n': context.num(s.suhoorMinutes),
+                    }),
+                  ),
+                  value: s.suhoorOn,
+                  onChanged: (v) => s.setRamadan(suhoor: v),
+                ),
+                if (s.suhoorOn)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final m in const [20, 30, 45, 60, 90])
+                          ChoiceChip(
+                            label: Text(
+                              context.tr('minutes_n', {'n': context.num(m)}),
+                            ),
+                            selected: s.suhoorMinutes == m,
+                            onSelected: (_) => s.setRamadan(suhoorMin: m),
+                          ),
+                      ],
+                    ),
+                  ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  secondary: Icon(
+                    Icons.restaurant_rounded,
+                    color: AppColors.primary,
+                  ),
+                  title: Text(context.tr('iftar_reminder')),
+                  subtitle: Text(context.tr('iftar_reminder_hint')),
+                  value: s.iftarOn,
+                  onChanged: (v) => s.setRamadan(iftar: v),
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  secondary: Icon(
+                    Icons.nights_stay_rounded,
+                    color: AppColors.primary,
+                  ),
+                  title: Text(context.tr('qadr_reminder')),
+                  subtitle: Text(context.tr('qadr_reminder_hint')),
+                  value: s.qadrOn,
+                  onChanged: (v) => s.setRamadan(qadr: v),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

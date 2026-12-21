@@ -1864,4 +1864,9 @@ const Map<String, String> kStringsUr = {
   "was_commanded": "ہمیں حکم دیا",
   "was_forbidden": "اور منع فرمایا",
   "was_share_hint": "شیئر کرنے کے لیے متن پر دیر تک دبائیں",
+  "st_g_sections": "حصوں کی ترتیبات",
+  "tasbeeh_settings": "تسبیح کی ترتیبات",
+  "ramadan_settings": "رمضان کی ترتیبات",
+  "ramadan_settings_hint": "خودکار موڈ، دن کی تبدیلی، امساک اور یاد دہانیاں",
+  "tarteel_settings": "ترتیل کی ترتیبات",
 };

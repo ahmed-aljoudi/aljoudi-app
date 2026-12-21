@@ -1803,4 +1803,9 @@ const Map<String, String> kStringsEn = {
   "was_commanded": "He commanded us",
   "was_forbidden": "And forbade us",
   "was_share_hint": "Long-press any text to share it",
+  "st_g_sections": "Section settings",
+  "tasbeeh_settings": "Tasbeeh settings",
+  "ramadan_settings": "Ramadan settings",
+  "ramadan_settings_hint": "Auto mode, day adjustment, imsak and reminders",
+  "tarteel_settings": "Tarteel settings",
 };

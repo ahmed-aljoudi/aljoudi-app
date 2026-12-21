@@ -1901,4 +1901,9 @@ const Map<String, String> kStringsUz = {
   "was_commanded": "Bizga buyurdi",
   "was_forbidden": "Va qaytardi",
   "was_share_hint": "Ulashish uchun matnni bosib turing",
+  "st_g_sections": "Bo‘lim sozlamalari",
+  "tasbeeh_settings": "Tasbeh sozlamalari",
+  "ramadan_settings": "Ramazon sozlamalari",
+  "ramadan_settings_hint": "Avto rejim, kun tuzatish, imsok va eslatmalar",
+  "tarteel_settings": "Tartil sozlamalari",
 };

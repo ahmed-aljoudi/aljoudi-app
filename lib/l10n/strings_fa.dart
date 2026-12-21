@@ -1859,4 +1859,9 @@ const Map<String, String> kStringsFa = {
   "was_commanded": "به ما فرمان داد",
   "was_forbidden": "و نهی کرد",
   "was_share_hint": "برای اشتراک، متن را نگه دارید",
+  "st_g_sections": "تنظیمات بخش‌ها",
+  "tasbeeh_settings": "تنظیمات تسبیح",
+  "ramadan_settings": "تنظیمات رمضان",
+  "ramadan_settings_hint": "حالت خودکار، تنظیم روز، امساک و یادآوری‌ها",
+  "tarteel_settings": "تنظیمات ترتیل",
 };

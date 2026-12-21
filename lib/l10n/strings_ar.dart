@@ -1740,4 +1740,9 @@ const Map<String, String> kStringsAr = {
   "was_commanded": "أمرنا",
   "was_forbidden": "ونهانا",
   "was_share_hint": "اضغط مطولاً على أي نص حتى تشاركه",
+  "st_g_sections": "إعدادات الأقسام",
+  "tasbeeh_settings": "إعدادات المسبحة",
+  "ramadan_settings": "إعدادات رمضان",
+  "ramadan_settings_hint": "الوضع التلقائي، تعديل اليوم، الإمساك، والتذكيرات",
+  "tarteel_settings": "إعدادات الترتيل",
 };

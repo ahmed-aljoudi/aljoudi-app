@@ -1931,4 +1931,9 @@ const Map<String, String> kStringsDe = {
   "was_commanded": "Er gebot uns",
   "was_forbidden": "Und verbot uns",
   "was_share_hint": "Lange drücken, um einen Text zu teilen",
+  "st_g_sections": "Bereichseinstellungen",
+  "tasbeeh_settings": "Tasbih-Einstellungen",
+  "ramadan_settings": "Ramadan-Einstellungen",
+  "ramadan_settings_hint": "Automodus, Tagesanpassung, Imsak und Erinnerungen",
+  "tarteel_settings": "Tarteel-Einstellungen",
 };

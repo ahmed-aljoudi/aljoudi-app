@@ -1888,4 +1888,9 @@ const Map<String, String> kStringsRu = {
   "was_commanded": "Он велел нам",
   "was_forbidden": "И запретил нам",
   "was_share_hint": "Удерживайте текст, чтобы поделиться",
+  "st_g_sections": "Настройки разделов",
+  "tasbeeh_settings": "Настройки чёток",
+  "ramadan_settings": "Настройки Рамадана",
+  "ramadan_settings_hint": "Авторежим, сдвиг дня, имсак и напоминания",
+  "tarteel_settings": "Настройки тартиля",
 };

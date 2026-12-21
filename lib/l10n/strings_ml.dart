@@ -1923,4 +1923,10 @@ const Map<String, String> kStringsMl = {
   "was_commanded": "കൽപിച്ചു",
   "was_forbidden": "വിലക്കി",
   "was_share_hint": "പങ്കിടാൻ ടെക്സ്റ്റിൽ അമർത്തിപ്പിടിക്കുക",
+  "st_g_sections": "വിഭാഗ ക്രമീകരണങ്ങൾ",
+  "tasbeeh_settings": "തസ്ബീഹ് ക്രമീകരണങ്ങൾ",
+  "ramadan_settings": "റമദാൻ ക്രമീകരണങ്ങൾ",
+  "ramadan_settings_hint":
+      "ഓട്ടോ മോഡ്, ദിവസ ക്രമീകരണം, ഇംസാക്, ഓർമ്മപ്പെടുത്തലുകൾ",
+  "tarteel_settings": "തർത്തീൽ ക്രമീകരണങ്ങൾ",
 };
