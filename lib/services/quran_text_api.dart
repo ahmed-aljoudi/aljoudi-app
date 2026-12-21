@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -53,7 +54,24 @@ class QuranTextApi {
       return list;
     }
     final List<String> list;
-    if (isLibrary(editionId)) {
+    if (isQenc(editionId)) {
+      final key = editionId.substring(LibraryConfig.qencPrefix.length);
+      final res = await http
+          .get(
+            Uri.parse(
+              '${LibraryConfig.qencApi}/translation/sura/$key/$surah'
+              '?without_footnotes_symbols=1',
+            ),
+          )
+          .timeout(const Duration(seconds: 40));
+      if (res.statusCode != 200) throw HttpException('${res.statusCode}');
+      final count = QuranService.isLoaded
+          ? QuranService.surah(surah).ayahCount
+          : 0;
+      list = parseQencSurah(utf8.decode(res.bodyBytes), count);
+      if (list.every((e) => e.isEmpty)) throw const HttpException('empty');
+      unawaited(_qencVersion(key));
+    } else if (isLibrary(editionId)) {
       final slug = editionId.substring(LibraryConfig.tafsirPrefix.length);
       final res = await http
           .get(Uri.parse('${LibraryConfig.tafsirApi}/$slug/$surah.json'))
@@ -74,6 +92,63 @@ class QuranTextApi {
     await file.writeAsString(jsonEncode(list));
     _memory[key] = list;
     return list;
+  }
+
+  /// من QuranEnc.com (المختصر وغيره)
+  static bool isQenc(String editionId) =>
+      editionId.startsWith(LibraryConfig.qencPrefix);
+
+  /// ملف سورة من QuranEnc: {"result":[{"aya":"1","translation":"..."}]}
+  @visibleForTesting
+  static List<String> parseQencSurah(String body, int ayahCount) {
+    final raw = jsonDecode(body);
+    final items = raw is Map ? (raw['result'] as List? ?? const []) : const [];
+    final texts = <int, String>{};
+    var maxAyah = 0;
+    for (final it in items) {
+      if (it is! Map) continue;
+      final n = int.tryParse('${it['aya']}') ?? 0;
+      if (n < 1) continue;
+      final t = '${it['translation'] ?? ''}'.trim();
+      if (t.isEmpty) continue;
+      texts[n] = t;
+      if (n > maxAyah) maxAyah = n;
+    }
+    final len = ayahCount > 0 ? ayahCount : maxAyah;
+    return [for (var n = 1; n <= len; n++) texts[n] ?? ''];
+  }
+
+  /// رقم الإصدار (شرط من شروط QuranEnc): ينجاب مرة ويتحفظ
+  static final Map<String, String> qencVersions = {};
+  static Future<void> _qencVersion(String key) async {
+    try {
+      final f = File('${(await _dir()).path}/_qenc_versions.json');
+      if (qencVersions.isEmpty && f.existsSync()) {
+        qencVersions.addAll(
+          Map<String, String>.from(jsonDecode(await f.readAsString()) as Map),
+        );
+      }
+      if (qencVersions.containsKey(key)) return;
+      final res = await http
+          .get(Uri.parse('${LibraryConfig.qencApi}/translations/list/ar'))
+          .timeout(const Duration(seconds: 20));
+      if (res.statusCode != 200) return;
+      final data = jsonDecode(utf8.decode(res.bodyBytes));
+      final list = data is Map ? (data['translations'] as List? ?? []) : [];
+      for (final t in list) {
+        if (t is Map && t['key'] != null) {
+          qencVersions['${t['key']}'] = '${t['version'] ?? ''}';
+        }
+      }
+      await f.writeAsString(jsonEncode(qencVersions));
+    } catch (_) {}
+  }
+
+  /// سطر المصدر تحت التفسير: الاسم، وبـ QuranEnc رقم الإصدار إذا انعرف
+  static String credit(TextEdition e) {
+    if (!isQenc(e.id)) return e.author;
+    final v = qencVersions[e.id.substring(LibraryConfig.qencPrefix.length)];
+    return v == null || v.isEmpty ? e.author : '${e.author} (v$v)';
   }
 
   /// تفسير من المكتبة (مو من alquran.cloud)
@@ -199,7 +274,7 @@ class QuranTextApi {
     String editionId, {
     void Function(double)? onProgress,
   }) async {
-    if (isLibrary(editionId)) {
+    if (isLibrary(editionId) || isQenc(editionId)) {
       for (var n = 1; n <= 114; n++) {
         await surah(editionId, n);
         onProgress?.call(n / 114);

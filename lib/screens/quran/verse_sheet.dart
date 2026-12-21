@@ -297,7 +297,9 @@ class _EditionTextState extends State<_EditionText> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  context.tr('edition_credit', {'name': e.author}),
+                  context.tr('edition_credit', {
+                    'name': QuranTextApi.credit(e),
+                  }),
                   style: TextStyle(fontSize: 13, color: AppColors.textSoft),
                 ),
               ],

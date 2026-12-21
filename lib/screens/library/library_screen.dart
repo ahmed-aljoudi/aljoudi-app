@@ -586,7 +586,9 @@ class _TafsirSurahScreenState extends State<TafsirSurahScreen> {
                 return Padding(
                   padding: const EdgeInsets.all(16),
                   child: Text(
-                    context.tr('edition_credit', {'name': e.author}),
+                    context.tr('edition_credit', {
+                      'name': QuranTextApi.credit(e),
+                    }),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 13, color: AppColors.textSoft),
                   ),

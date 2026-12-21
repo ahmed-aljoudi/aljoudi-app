@@ -106,8 +106,23 @@ class LibraryConfig {
   static TextEdition _t(String slug, String ar, String en, String author) =>
       TextEdition('$tafsirPrefix$slug', ar, en, 'ar', author);
 
+  // ---------------- QuranEnc.com (موسوعة القرآن الكريم) ----------------
+  /// يسمحون بالنشر بالتطبيقات بدون إذن مسبق بشروط: بدون تعديل، ونذكر المصدر
+  /// ورقم الإصدار، ونحدّث لآخر إصدار، وبدون إعلانات غير لائقة.
+  static const String qencApi = 'https://quranenc.com/api/v1';
+  static const String qencPrefix = 'qenc:';
+
+  static const TextEdition mukhtasar = TextEdition(
+    '${qencPrefix}arabic_mokhtasar',
+    'المختصر في تفسير القرآن الكريم',
+    'Al-Mukhtasar (Concise Tafsir)',
+    'ar',
+    'مركز تفسير للدراسات القرآنية — QuranEnc.com',
+  );
+
   /// التفاسير المشهورة أول شي، بعدين النادرة
   static final List<TextEdition> tafsirs = [
+    mukhtasar,
     _t(
       'ar-tafsir-ibn-kathir',
       'تفسير ابن كثير',

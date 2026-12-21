@@ -70,8 +70,11 @@ void main() {
     final ids = LibraryConfig.tafsirs.map((e) => e.id).toList();
     expect(ids.toSet().length, ids.length);
     for (final id in ids) {
-      expect(id.startsWith(LibraryConfig.tafsirPrefix), isTrue);
-      expect(QuranTextApi.isLibrary(id), isTrue);
+      expect(
+        QuranTextApi.isLibrary(id) || QuranTextApi.isQenc(id),
+        isTrue,
+        reason: id,
+      );
       expect(QuranTextApi.edition(id).id, id);
     }
     for (final b in LibraryConfig.bigTafsirs) {

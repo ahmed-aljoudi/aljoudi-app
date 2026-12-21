@@ -115,7 +115,7 @@ const Map<String, String> kCoreStringsEn = {
       '• Quran text: the Tanzil project (Tanzil.net), under the Creative Commons Attribution 3.0 license, copied word for word without changes.\n'
       '• Adhkar: from the book Hisn al-Muslim and the hadith books named under each dhikr.\n'
       '• Recitations and radio: mp3quran.net. Ayah audio, tafsirs, translations and the color-coded mushaf: alquran.cloud.\n'
-      '• Library: seerah and hadith books from Wikisource (CC BY-SA); the extra tafsirs from the QUL library via the tafsir_api project (MIT).\n'
+      '• Library: seerah and hadith books from Wikisource (CC BY-SA); the classical tafsirs from the QUL library via the tafsir_api project, and Al-Mukhtasar from QuranEnc.com under its terms (unchanged, with source and version).\n'
       '• Hadiths and explanations: the Encyclopedia of Translated Prophetic Hadiths, HadeethEnc.com.\n'
       '• Prayer times and qibla: the open-source Adhan library (MIT license). City search: Open-Meteo and GeoNames.\n'
       '• Fonts: Amiri and Tajawal, under the SIL Open Font License.',
