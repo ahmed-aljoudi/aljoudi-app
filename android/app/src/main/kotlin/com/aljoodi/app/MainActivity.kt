@@ -121,7 +121,13 @@ class MainActivity : AudioServiceActivity() {
                         "feel" -> result.success(
                             Feel.vibrate(this, call.argument<String>("level") ?: "light")
                         )
-                        "beadClick" -> result.success(Feel.click(this))
+                        "beadClick" -> result.success(
+                            Feel.click(
+                                this,
+                                call.argument<String>("kind") ?: "wood",
+                                (call.argument<Double>("vol") ?: 0.7).toFloat(),
+                            )
+                        )
                         "carAllowed" -> result.success(CarDua.allowed(this))
                         "carPaired" -> result.success(CarDua.paired(this))
                         "carRequest" -> requestCarPermission(result)

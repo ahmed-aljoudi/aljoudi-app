@@ -27,12 +27,16 @@ class FeelService {
   }
 
   /// طقّة حبّة خفيفة
-  static Future<void> click() async {
+  /// طقّة خرزة: [kind] خشب أو كهرمان أو زجاج، و[volume] من ٠ لـ ١
+  static Future<void> click([String kind = 'wood', double volume = 0.7]) async {
     debugLog?.add('click');
     if (debugLog != null) return;
     if (_android) {
       try {
-        await _channel.invokeMethod<bool>('beadClick');
+        await _channel.invokeMethod<bool>('beadClick', {
+          'kind': kind,
+          'vol': volume,
+        });
         return;
       } catch (_) {}
     }

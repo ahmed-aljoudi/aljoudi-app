@@ -1888,7 +1888,18 @@ class SettingsService extends ChangeNotifier {
   double get quranVolume =>
       (_prefs.getDouble('quranVolume') ?? 1.0).clamp(0.05, 1.0);
 
-  Future<void> setVolumes({double? adhan, double? quran}) async {
+  /// أصوات المسبحة والأذكار والمعاينات داخل التطبيق
+  double get soundsVolume =>
+      (_prefs.getDouble('soundsVolume') ?? 0.7).clamp(0.05, 1.0);
+
+  Future<void> setVolumes({
+    double? adhan,
+    double? quran,
+    double? sounds,
+  }) async {
+    if (sounds != null) {
+      await _prefs.setDouble('soundsVolume', sounds.clamp(0.05, 1.0));
+    }
     if (adhan != null) {
       await _prefs.setDouble('adhanVolume', adhan.clamp(0.05, 1.0));
     }
@@ -2240,8 +2251,96 @@ class SettingsService extends ChangeNotifier {
     tasbeeh[key] = value;
     await _prefs.setString('tasbeeh', jsonEncode(tasbeeh));
     // إنجاز اليوم: نحسب بس الزيادة (التصفير ما ينقص من اليوم)
-    if (value > before) await _addDhikr(value - before, _isIstighfar(key));
+    if (value > before) {
+      await _addDhikr(value - before, _isIstighfar(key));
+      await _logTasbeeh(value - before);
+    }
     notifyListeners();
+  }
+
+  // ---------- المسبحة (1.8.0) ----------
+  /// شكل المسبحة: الأصلي، خرز دائري، قرص، كهرمان، أو جرار (بعد الصلاة)
+  static const tasbeehLooks = ['classic', 'ring', 'disc', 'amber', 'jars'];
+  String get tasbeehLook {
+    final v = _prefs.getString('tasbeehLook') ?? 'classic';
+    return tasbeehLooks.contains(v) ? v : 'classic';
+  }
+
+  /// لون الخرز
+  static const beadColors = {
+    'amber': 0xFFE59A2F,
+    'emerald': 0xFF2FB57A,
+    'pearl': 0xFFE9E2D0,
+    'rose': 0xFFE27D9A,
+    'sky': 0xFF5AB0E8,
+    'gold': 0xFFD4AF37,
+    'onyx': 0xFF55585E,
+  };
+  String get beadColor {
+    final v = _prefs.getString('beadColor') ?? 'amber';
+    return beadColors.containsKey(v) ? v : 'amber';
+  }
+
+  /// صوت الخرزة: بلا، خشب، كهرمان، أو زجاج
+  static const beadSounds = ['off', 'wood', 'amber', 'glass'];
+  String get beadSound {
+    final v = _prefs.getString('beadSound');
+    if (v != null && beadSounds.contains(v)) return v;
+    return tasbeehClick ? 'wood' : 'off';
+  }
+
+  /// هدف اليوم بالمسبحة (٠ = بلا هدف)
+  static const tasbeehGoals = [0, 100, 300, 500, 1000];
+  int get tasbeehDailyGoal {
+    final v = _prefs.getInt('tasbeehGoal') ?? 0;
+    return tasbeehGoals.contains(v) ? v : 0;
+  }
+
+  Future<void> setTasbeehStyle({
+    String? look,
+    String? color,
+    String? sound,
+    int? goal,
+  }) async {
+    if (look != null && tasbeehLooks.contains(look)) {
+      await _prefs.setString('tasbeehLook', look);
+    }
+    if (color != null && beadColors.containsKey(color)) {
+      await _prefs.setString('beadColor', color);
+    }
+    if (sound != null && beadSounds.contains(sound)) {
+      await _prefs.setString('beadSound', sound);
+      tasbeehClick = sound != 'off';
+      await _prefs.setBool('tasbeehClick', tasbeehClick);
+    }
+    if (goal != null && tasbeehGoals.contains(goal)) {
+      await _prefs.setInt('tasbeehGoal', goal);
+    }
+    notifyListeners();
+  }
+
+  /// سجل المسبحة: كم سبّح كل يوم (آخر ٣٠ يوم)
+  Map<String, int> get tasbeehLog {
+    try {
+      return Map<String, dynamic>.from(
+        jsonDecode(_prefs.getString('tasbeehLog') ?? '{}') as Map,
+      ).map((k, v) => MapEntry(k, (v as num).toInt()));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  int tasbeehOn(DateTime day) => tasbeehLog[dayKey(day)] ?? 0;
+
+  Future<void> _logTasbeeh(int n) async {
+    final m = tasbeehLog;
+    final k = dayKey(DateTime.now());
+    m[k] = (m[k] ?? 0) + n;
+    final keys = m.keys.toList()..sort();
+    for (final old in keys.take((keys.length - 30).clamp(0, keys.length))) {
+      m.remove(old);
+    }
+    await _prefs.setString('tasbeehLog', jsonEncode(m));
   }
 
   bool _isIstighfar(String key) {

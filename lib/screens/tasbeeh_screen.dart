@@ -10,6 +10,7 @@ import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'prayer_tasbeeh_screen.dart';
+import '../widgets/tasbeeh_looks.dart';
 
 class TasbeehPhrase {
   final String key;
@@ -394,75 +395,91 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
             ),
           ],
           const SizedBox(height: 16),
-          Center(
-            child: Semantics(
-              button: true,
-              label: context.tr('tasbeeh_tap_label'),
-              child: GestureDetector(
-                key: const ValueKey('tasbeeh_circle'),
-                onTap: () => _count(s),
-                child: SizedBox(
-                  width: circle + 18,
-                  height: circle + 18,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      SizedBox.expand(
-                        child: CircularProgressIndicator(
-                          value: inRound / target,
-                          strokeWidth: 7,
-                          backgroundColor: AppColors.accentSoft,
-                          color: AppColors.accent,
-                        ),
-                      ),
-                      Container(
-                        width: circle,
-                        height: circle,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(
-                            colors: [AppColors.primaryMid, AppColors.primary],
+          if (s.tasbeehLook == 'classic' || s.tasbeehLook == 'jars')
+            Center(
+              child: Semantics(
+                button: true,
+                label: context.tr('tasbeeh_tap_label'),
+                child: GestureDetector(
+                  key: const ValueKey('tasbeeh_circle'),
+                  onTap: () => _count(s),
+                  child: SizedBox(
+                    width: circle + 18,
+                    height: circle + 18,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        SizedBox.expand(
+                          child: CircularProgressIndicator(
+                            value: inRound / target,
+                            strokeWidth: 7,
+                            backgroundColor: AppColors.accentSoft,
+                            color: AppColors.accent,
                           ),
-                          border: Border.all(color: AppColors.accent, width: 5),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0x44000000),
-                              blurRadius: 16,
-                              offset: Offset(0, 6),
-                            ),
-                          ],
                         ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              context.num(count),
-                              style: TextStyle(
-                                fontSize: 68,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.accent,
-                              ),
+                        Container(
+                          width: circle,
+                          height: circle,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: RadialGradient(
+                              colors: [AppColors.primaryMid, AppColors.primary],
                             ),
-                            Text(
-                              context.tr('tasbeeh_of', {
-                                'n': context.num(inRound),
-                                't': context.num(target),
-                              }),
-                              style: TextStyle(
-                                fontSize: 17,
-                                color: AppColors.white,
-                              ),
+                            border: Border.all(
+                              color: AppColors.accent,
+                              width: 5,
                             ),
-                          ],
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x44000000),
+                                blurRadius: 16,
+                                offset: Offset(0, 6),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                context.num(count),
+                                style: TextStyle(
+                                  fontSize: 68,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.accent,
+                                ),
+                              ),
+                              Text(
+                                context.tr('tasbeeh_of', {
+                                  'n': context.num(inRound),
+                                  't': context.num(target),
+                                }),
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
+            )
+          else
+            Center(
+              child: TasbeehLookView(
+                look: s.tasbeehLook,
+                count: count,
+                target: target,
+                size: circle,
+                color: Color(SettingsService.beadColors[s.beadColor]!),
+                onTap: () => _count(s),
+              ),
             ),
-          ),
+          _GoalCard(s: s),
           const SizedBox(height: 14),
           BeadString(key: _beads, onSwipe: () => _count(s)),
           Text(
@@ -766,7 +783,9 @@ void tasbeehCount(SettingsService s, String key, {int? target}) {
   } else {
     FeelService.tick(s.tasbeehHaptic);
   }
-  if (s.tasbeehClick) FeelService.click();
+  if (s.beadSound != 'off') {
+    FeelService.click(s.beadSound, s.soundsVolume);
+  }
   s.setTasbeehCount(key, next);
 }
 
@@ -817,16 +836,100 @@ Future<void> showTasbeehFeelSheet(BuildContext context) {
                 style: TextStyle(fontSize: 14, color: AppColors.textSoft),
               ),
               const SizedBox(height: 8),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(ctx.tr('tasbeeh_click')),
-                subtitle: Text(ctx.tr('tasbeeh_click_hint')),
-                value: s.tasbeehClick,
-                onChanged: (v) {
-                  s.setTasbeehFeel(click: v);
-                  if (v) FeelService.click();
-                },
+              const SizedBox(height: 10),
+              Text(ctx.tr('bead_sound'), style: const TextStyle(fontSize: 18)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final k in SettingsService.beadSounds)
+                    ChoiceChip(
+                      key: Key('bead_sound_$k'),
+                      label: Text(ctx.tr('bead_sound_$k')),
+                      selected: s.beadSound == k,
+                      onSelected: (_) {
+                        s.setTasbeehStyle(sound: k);
+                        if (k != 'off') FeelService.click(k, s.soundsVolume);
+                      },
+                    ),
+                ],
               ),
+              const SizedBox(height: 14),
+              Text(
+                ctx.tr('tasbeeh_look'),
+                style: const TextStyle(fontSize: 18),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  for (final k in SettingsService.tasbeehLooks)
+                    ChoiceChip(
+                      key: Key('tasbeeh_look_chip_$k'),
+                      avatar: Icon(switch (k) {
+                        'ring' => Icons.donut_large_rounded,
+                        'disc' => Icons.pie_chart_rounded,
+                        'amber' => Icons.more_vert_rounded,
+                        'jars' => Icons.local_drink_rounded,
+                        _ => Icons.circle_outlined,
+                      }),
+                      label: Text(ctx.tr('tasbeeh_look_$k')),
+                      selected: s.tasbeehLook == k,
+                      onSelected: (_) => s.setTasbeehStyle(look: k),
+                    ),
+                ],
+              ),
+              Text(
+                ctx.tr('tasbeeh_look_hint'),
+                style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+              ),
+              const SizedBox(height: 14),
+              Text(ctx.tr('bead_color'), style: const TextStyle(fontSize: 18)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 10,
+                runSpacing: 8,
+                children: [
+                  for (final e in SettingsService.beadColors.entries)
+                    Tooltip(
+                      message: ctx.tr('bead_color_${e.key}'),
+                      child: InkWell(
+                        key: Key('bead_color_${e.key}'),
+                        customBorder: const CircleBorder(),
+                        onTap: () => s.setTasbeehStyle(color: e.key),
+                        child: CustomPaint(
+                          size: const Size(40, 40),
+                          painter: _BeadSwatch(
+                            Color(e.value),
+                            s.beadColor == e.key,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Text(
+                ctx.tr('tasbeeh_goal'),
+                style: const TextStyle(fontSize: 18),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final g in SettingsService.tasbeehGoals)
+                    ChoiceChip(
+                      key: Key('tasbeeh_goal_$g'),
+                      label: Text(
+                        g == 0 ? ctx.tr('tasbeeh_goal_off') : ctx.num(g),
+                      ),
+                      selected: s.tasbeehDailyGoal == g,
+                      onSelected: (_) => s.setTasbeehStyle(goal: g),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 6),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(ctx.tr('tasbeeh_volume')),
@@ -1107,6 +1210,131 @@ class _TasbeehBlindScreenState extends State<TasbeehBlindScreen> {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// خرزة صغيرة للون المختار (بلمعة)، وعليها حلقة إذا مختارة
+class _BeadSwatch extends CustomPainter {
+  _BeadSwatch(this.color, this.on);
+  final Color color;
+  final bool on;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    BeadPaint(color).bead(canvas, c, size.width * .34);
+    if (on) {
+      canvas.drawCircle(
+        c,
+        size.width * .48,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5
+          ..color = AppColors.accent,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BeadSwatch o) => o.color != color || o.on != on;
+}
+
+/// هدف اليوم بالمسبحة (اختياري)، وسجل آخر ٧ أيام
+class _GoalCard extends StatelessWidget {
+  const _GoalCard({required this.s});
+  final SettingsService s;
+
+  @override
+  Widget build(BuildContext context) {
+    final goal = s.tasbeehDailyGoal;
+    final now = DateTime.now();
+    final today = s.tasbeehOn(now);
+    final days = [for (var i = 6; i >= 0; i--) now.subtract(Duration(days: i))];
+    final vals = [for (final d in days) s.tasbeehOn(d)];
+    final top = [
+      goal,
+      ...vals,
+    ].reduce((a, b) => a > b ? a : b).clamp(1, 1 << 30);
+    if (goal == 0 && vals.every((v) => v == 0)) return const SizedBox.shrink();
+    final names = MaterialLocalizations.of(context).narrowWeekdays;
+    return Card(
+      key: const Key('tasbeeh_goal_card'),
+      margin: const EdgeInsets.only(top: 14),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              goal == 0
+                  ? context.tr('tasbeeh_today_n', {'n': context.num(today)})
+                  : context.tr('tasbeeh_goal_of', {
+                      'n': context.num(today),
+                      'g': context.num(goal),
+                      'p': context.num(
+                        (today * 100 / goal).clamp(0, 100).round(),
+                      ),
+                    }),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            ),
+            if (goal > 0) ...[
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: (today / goal).clamp(0, 1),
+                  minHeight: 9,
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 84,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < 7; i++)
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.bottomCenter,
+                              child: FractionallySizedBox(
+                                heightFactor: (vals[i] / top).clamp(.04, 1),
+                                child: Container(
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: i == 6
+                                        ? AppColors.accent
+                                        : AppColors.primary.withValues(
+                                            alpha: .45,
+                                          ),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            names[days[i].weekday % 7],
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSoft,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

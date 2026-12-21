@@ -6,6 +6,7 @@ import '../../config/media_config.dart';
 import '../../l10n/strings.dart';
 import '../../services/adhan_downloads.dart';
 import '../../services/alert_sounds.dart';
+import '../../services/feel_service.dart';
 import '../../services/notification_service.dart';
 import '../../services/player_service.dart';
 import '../../services/prayer_service.dart';
@@ -744,6 +745,19 @@ class _VolumeCard extends StatelessWidget {
               (v) {
                 PlayerService.player.setVolume(v);
                 s.setVolumes(quran: v);
+              },
+            ),
+            row(
+              const Key('volume_sounds'),
+              Icons.blur_circular_rounded,
+              context.tr('volume_sounds'),
+              s.soundsVolume,
+              (v) {
+                s.setVolumes(sounds: v);
+                FeelService.click(
+                  s.beadSound == 'off' ? 'wood' : s.beadSound,
+                  v,
+                );
               },
             ),
             Padding(

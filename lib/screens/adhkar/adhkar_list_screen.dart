@@ -53,7 +53,9 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
     } else {
       FeelService.tick(s.tasbeehHaptic);
     }
-    if (s.tasbeehClick) FeelService.click();
+    if (s.beadSound != 'off') {
+      FeelService.click(s.beadSound, s.soundsVolume);
+    }
     setState(() => _progress[i] = done + 1);
     AppScope.read(context).saveAdhkarProgress(widget.category.id, _progress);
     // علامة الإنجاز: لما يكمل كل أذكار القسم الأساسية نهنّيه مرة وحدة

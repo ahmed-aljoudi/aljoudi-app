@@ -12,8 +12,6 @@ import android.os.VibratorManager
 // نستعمل محرّك الاهتزاز مباشرة لأن اهتزاز اللمس العادي ما يبين ببعض الموبايلات.
 object Feel {
     private var pool: SoundPool? = null
-    private var clickId = 0
-    private var clickReady = false
 
     private fun vibrator(context: Context): Vibrator? = try {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -55,9 +53,20 @@ object Feel {
         return true
     }
 
-    fun click(context: Context): Boolean {
+    // صوت الخرزة: خشب (الأصلي)، كهرمان، أو زجاج. كل صوت يتحمّل أول مرة.
+    private val ids = HashMap<String, Int>()
+    private val ready = HashSet<Int>()
+
+    private fun res(kind: String): Int = when (kind) {
+        "amber" -> R.raw.bead_amber
+        "glass" -> R.raw.bead_glass
+        else -> R.raw.bead_click
+    }
+
+    fun click(context: Context, kind: String = "wood", volume: Float = 0.7f): Boolean {
+        val vol = volume.coerceIn(0.05f, 1f)
         val p = pool ?: SoundPool.Builder()
-            .setMaxStreams(3)
+            .setMaxStreams(4)
             .setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
@@ -69,13 +78,18 @@ object Feel {
                 pool = created
                 created.setOnLoadCompleteListener { sp, id, status ->
                     if (status == 0) {
-                        clickReady = true
-                        sp.play(id, 0.7f, 0.7f, 1, 0, 1f)
+                        ready.add(id)
+                        sp.play(id, vol, vol, 1, 0, 1f)
                     }
                 }
-                clickId = created.load(context.applicationContext, R.raw.bead_click, 1)
             }
-        if (clickReady) p.play(clickId, 0.7f, 0.7f, 1, 0, 1f)
+        val key = if (kind == "amber" || kind == "glass") kind else "wood"
+        val id = ids[key]
+        if (id == null) {
+            ids[key] = p.load(context.applicationContext, res(key), 1)
+        } else if (id in ready) {
+            p.play(id, vol, vol, 1, 0, 1f)
+        }
         return true
     }
 }

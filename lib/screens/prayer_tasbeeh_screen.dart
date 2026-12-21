@@ -4,6 +4,8 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../l10n/strings.dart';
 import '../services/feel_service.dart';
 import '../services/settings_service.dart';
+import '../services/share_service.dart';
+import '../widgets/tasbeeh_looks.dart';
 import '../theme/app_theme.dart';
 import 'tasbeeh_screen.dart';
 
@@ -84,7 +86,9 @@ class _PrayerTasbeehScreenState extends State<PrayerTasbeehScreen> {
     } else {
       FeelService.tick(s.tasbeehHaptic);
     }
-    if (s.tasbeehClick) FeelService.click();
+    if (s.beadSound != 'off') {
+      FeelService.click(s.beadSound, s.soundsVolume);
+    }
     setState(() {
       if (next >= step.count) {
         _step++;
@@ -147,27 +151,48 @@ class _PrayerTasbeehScreenState extends State<PrayerTasbeehScreen> {
             ],
           ),
           const SizedBox(height: 14),
-          // شريط الخطوات
-          Row(
-            children: [
-              for (var i = 0; i < steps.length; i++) ...[
-                if (i > 0) const SizedBox(width: 6),
-                Expanded(
-                  child: Container(
-                    height: 8,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      color: i < _step
-                          ? AppColors.primary
-                          : i == _step
-                          ? AppColors.accent
-                          : AppColors.accentSoft,
+          if (s.tasbeehLook == 'jars') ...[
+            TasbeehJars(
+              counts: [
+                for (var i = 0; i < 3; i++)
+                  i < _step ? steps[i].count : (i == _step ? _count : 0),
+              ],
+              targets: [for (var i = 0; i < 3; i++) steps[i].count],
+              labels: [
+                context.tr('jar_subhan'),
+                context.tr('jar_hamd'),
+                context.tr('jar_akbar'),
+              ],
+              colors: const [
+                Color(0xFF6FB7A8),
+                Color(0xFFE2B45C),
+                Color(0xFFD98C9A),
+              ],
+              active: _step,
+            ),
+            const SizedBox(height: 12),
+          ] else
+            // شريط الخطوات
+            Row(
+              children: [
+                for (var i = 0; i < steps.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 6),
+                  Expanded(
+                    child: Container(
+                      height: 8,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: i < _step
+                            ? AppColors.primary
+                            : i == _step
+                            ? AppColors.accent
+                            : AppColors.accentSoft,
+                      ),
                     ),
                   ),
-                ),
+                ],
               ],
-            ],
-          ),
+            ),
           const SizedBox(height: 8),
           Text(
             _done
@@ -286,7 +311,31 @@ class _PrayerTasbeehScreenState extends State<PrayerTasbeehScreen> {
             style: TextStyle(fontSize: 14, color: AppColors.textSoft),
           ),
           if (_done) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
+            Text(
+              context.tr('ptas_taqabbal'),
+              key: const Key('ptas_taqabbal'),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: AppTheme.duaFont,
+                fontSize: 26,
+                fontWeight: FontWeight.w700,
+                color: AppColors.accent,
+              ),
+            ),
+            Center(
+              child: TextButton.icon(
+                key: const Key('ptas_share'),
+                icon: const Icon(Icons.share_rounded),
+                label: Text(context.tr('ptas_share')),
+                onPressed: () => ShareService.shareText(
+                  context,
+                  '${context.tr('ptas_taqabbal')}\n\n'
+                  '${steps.map((e) => '${e.text} (${e.count})').join('\n')}',
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
             Text(
               context.tr('ptas_virtue'),
               textAlign: TextAlign.center,
