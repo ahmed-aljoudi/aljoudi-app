@@ -1824,4 +1824,13 @@ const Map<String, String> kStringsPs = {
   "jar_akbar": "تکبیر",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "شریکول",
+  "tasbeeh_lock": "په قلف پرده تسبیح",
+  "tasbeeh_lock_hint":
+      "ثابت خبرتیا د ذکر او شمېر سره: +۱ پرته له خلاصولو شمېري، بل ذکر بدلوي.",
+  "tasbeeh_lock_pick": "اذکار وټاکئ ({n})",
+  "tasbeeh_lock_pick_title": "د بل تڼۍ اذکار",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "بل",
+  "tasbeeh_lock_close": "بندول",
+  "tasbeeh_lock_rounds": "دورې",
 };

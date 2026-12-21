@@ -1858,4 +1858,13 @@ const Map<String, String> kStringsRu = {
   "jar_akbar": "Такбир",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Поделиться",
+  "tasbeeh_lock": "Чётки на экране блокировки",
+  "tasbeeh_lock_hint":
+      "Закреплённое уведомление с зикром и счётом: +1 считает без разблокировки, «Далее» меняет зикр.",
+  "tasbeeh_lock_pick": "Выбрать зикры ({n})",
+  "tasbeeh_lock_pick_title": "Зикры для кнопки «Далее»",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Далее",
+  "tasbeeh_lock_close": "Закрыть",
+  "tasbeeh_lock_rounds": "Круги",
 };

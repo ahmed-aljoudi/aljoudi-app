@@ -1647,4 +1647,12 @@ const Map<String, String> kStringsZh = {
   "jar_akbar": "大赞",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "分享",
+  "tasbeeh_lock": "锁屏念珠",
+  "tasbeeh_lock_hint": "带有念词和计数的常驻通知：+1 无需解锁即可计数，下一个切换念词。",
+  "tasbeeh_lock_pick": "选择念词（{n}）",
+  "tasbeeh_lock_pick_title": "“下一个”按钮的念词",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "下一个",
+  "tasbeeh_lock_close": "关闭",
+  "tasbeeh_lock_rounds": "轮",
 };

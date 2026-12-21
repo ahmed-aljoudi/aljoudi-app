@@ -1834,4 +1834,13 @@ const Map<String, String> kStringsUr = {
   "jar_akbar": "تکبیر",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "شیئر کریں",
+  "tasbeeh_lock": "لاک اسکرین پر تسبیح",
+  "tasbeeh_lock_hint":
+      "ذکر اور گنتی والی مستقل اطلاع: +1 بغیر کھولے گنتا ہے، اگلا ذکر بدلتا ہے۔",
+  "tasbeeh_lock_pick": "اذکار چنیں ({n})",
+  "tasbeeh_lock_pick_title": "اگلا بٹن کے اذکار",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "اگلا",
+  "tasbeeh_lock_close": "بند کریں",
+  "tasbeeh_lock_rounds": "چکر",
 };

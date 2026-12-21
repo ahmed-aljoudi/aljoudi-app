@@ -172,6 +172,13 @@
                 <action android:name="com.aljoodi.app.SILENT_TICK"/>
             </intent-filter>
         </receiver>
+        <!-- المسبحة بقفل الشاشة (اختيارية): أزرارها، وترجع بعد إعادة التشغيل -->
+        <receiver android:exported="false" android:name=".TasbeehLockReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
         <!-- تعبئة جدول الأذان بالخلفية: كل يوم، وبعد إعادة التشغيل، وبعد التحديث، ولما يتغيّر الوقت -->
         <receiver android:exported="false" android:name=".RefreshReceiver">
             <intent-filter>

@@ -1890,4 +1890,13 @@ const Map<String, String> kStringsMs = {
   "jar_akbar": "Takbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Kongsi",
+  "tasbeeh_lock": "Tasbih di skrin kunci",
+  "tasbeeh_lock_hint":
+      "Pemberitahuan tetap dengan zikir dan kiraan: +1 mengira tanpa membuka kunci, Seterusnya menukar zikir.",
+  "tasbeeh_lock_pick": "Pilih zikir ({n})",
+  "tasbeeh_lock_pick_title": "Zikir untuk butang Seterusnya",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Seterusnya",
+  "tasbeeh_lock_close": "Tutup",
+  "tasbeeh_lock_rounds": "Pusingan",
 };

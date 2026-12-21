@@ -1885,4 +1885,13 @@ const Map<String, String> kStringsId = {
   "jar_akbar": "Takbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Bagikan",
+  "tasbeeh_lock": "Tasbih di layar kunci",
+  "tasbeeh_lock_hint":
+      "Notifikasi tetap berisi zikir dan hitungan: +1 menghitung tanpa membuka kunci, Berikutnya mengganti zikir.",
+  "tasbeeh_lock_pick": "Pilih zikir ({n})",
+  "tasbeeh_lock_pick_title": "Zikir untuk tombol Berikutnya",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Berikutnya",
+  "tasbeeh_lock_close": "Tutup",
+  "tasbeeh_lock_rounds": "Putaran",
 };

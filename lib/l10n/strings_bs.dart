@@ -1853,4 +1853,13 @@ const Map<String, String> kStringsBs = {
   "jar_akbar": "Tekbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Podijeli",
+  "tasbeeh_lock": "Tesbih na zaključanom ekranu",
+  "tasbeeh_lock_hint":
+      "Stalna obavijest sa zikrom i brojem: +1 broji bez otključavanja, Sljedeći mijenja zikr.",
+  "tasbeeh_lock_pick": "Odaberi zikr ({n})",
+  "tasbeeh_lock_pick_title": "Zikri za dugme Sljedeći",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Sljedeći",
+  "tasbeeh_lock_close": "Zatvori",
+  "tasbeeh_lock_rounds": "Krugovi",
 };

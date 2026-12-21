@@ -1773,4 +1773,13 @@ const Map<String, String> kStringsEn = {
   "jar_akbar": "Takbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Share",
+  "tasbeeh_lock": "Tasbeeh on lock screen",
+  "tasbeeh_lock_hint":
+      "A pinned notification with the dhikr and count: +1 counts without unlocking, Next changes the dhikr.",
+  "tasbeeh_lock_pick": "Choose dhikr ({n})",
+  "tasbeeh_lock_pick_title": "Dhikr for the Next button",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Next",
+  "tasbeeh_lock_close": "Close",
+  "tasbeeh_lock_rounds": "Rounds",
 };

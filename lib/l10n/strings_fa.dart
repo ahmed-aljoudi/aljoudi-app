@@ -1829,4 +1829,13 @@ const Map<String, String> kStringsFa = {
   "jar_akbar": "تکبیر",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "اشتراک",
+  "tasbeeh_lock": "تسبیح روی صفحه قفل",
+  "tasbeeh_lock_hint":
+      "اعلان ثابت با ذکر و شمارش: +۱ بدون باز کردن قفل می‌شمارد، بعدی ذکر را عوض می‌کند.",
+  "tasbeeh_lock_pick": "انتخاب اذکار ({n})",
+  "tasbeeh_lock_pick_title": "اذکار دکمه بعدی",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "بعدی",
+  "tasbeeh_lock_close": "بستن",
+  "tasbeeh_lock_rounds": "دور",
 };

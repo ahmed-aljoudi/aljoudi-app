@@ -1850,4 +1850,13 @@ const Map<String, String> kStringsAz = {
   "jar_akbar": "Təkbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Paylaş",
+  "tasbeeh_lock": "Kilid ekranında təsbeh",
+  "tasbeeh_lock_hint":
+      "Zikr və say ilə sabit bildiriş: +1 kilidi açmadan sayır, Növbəti zikri dəyişir.",
+  "tasbeeh_lock_pick": "Zikr seç ({n})",
+  "tasbeeh_lock_pick_title": "Növbəti düyməsinin zikrləri",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Növbəti",
+  "tasbeeh_lock_close": "Bağla",
+  "tasbeeh_lock_rounds": "Dövrə",
 };

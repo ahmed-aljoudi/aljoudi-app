@@ -1892,4 +1892,13 @@ const Map<String, String> kStringsMl = {
   "jar_akbar": "തക്ബീർ",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "പങ്കിടുക",
+  "tasbeeh_lock": "ലോക്ക് സ്ക്രീനിൽ തസ്ബീഹ്",
+  "tasbeeh_lock_hint":
+      "ദിക്റും എണ്ണവുമുള്ള സ്ഥിര അറിയിപ്പ്: +1 തുറക്കാതെ എണ്ണും, അടുത്തത് ദിക്ർ മാറ്റും.",
+  "tasbeeh_lock_pick": "ദിക്ർ തിരഞ്ഞെടുക്കുക ({n})",
+  "tasbeeh_lock_pick_title": "അടുത്തത് ബട്ടണിലെ ദിക്ർ",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "അടുത്തത്",
+  "tasbeeh_lock_close": "അടയ്ക്കുക",
+  "tasbeeh_lock_rounds": "റൗണ്ട്",
 };

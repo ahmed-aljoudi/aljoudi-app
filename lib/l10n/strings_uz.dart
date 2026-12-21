@@ -1871,4 +1871,13 @@ const Map<String, String> kStringsUz = {
   "jar_akbar": "Takbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Ulashish",
+  "tasbeeh_lock": "Qulf ekranida tasbeh",
+  "tasbeeh_lock_hint":
+      "Zikr va son bilan doimiy bildirishnoma: +1 qulfni ochmasdan sanaydi, Keyingi zikrni almashtiradi.",
+  "tasbeeh_lock_pick": "Zikrlarni tanlang ({n})",
+  "tasbeeh_lock_pick_title": "Keyingi tugmasi zikrlari",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Keyingi",
+  "tasbeeh_lock_close": "Yopish",
+  "tasbeeh_lock_rounds": "Aylanish",
 };

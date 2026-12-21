@@ -1882,4 +1882,13 @@ const Map<String, String> kStringsPt = {
   "jar_akbar": "Takbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Compartilhar",
+  "tasbeeh_lock": "Tasbih na tela de bloqueio",
+  "tasbeeh_lock_hint":
+      "Uma notificação fixa com o dhikr e a contagem: +1 conta sem desbloquear, Próximo muda o dhikr.",
+  "tasbeeh_lock_pick": "Escolher dhikr ({n})",
+  "tasbeeh_lock_pick_title": "Dhikr do botão Próximo",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Próximo",
+  "tasbeeh_lock_close": "Fechar",
+  "tasbeeh_lock_rounds": "Voltas",
 };

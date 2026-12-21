@@ -1904,4 +1904,13 @@ const Map<String, String> kStringsTa = {
   "jar_akbar": "தக்பீர்",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "பகிர்",
+  "tasbeeh_lock": "பூட்டுத் திரையில் தஸ்பீஹ்",
+  "tasbeeh_lock_hint":
+      "திக்ர் மற்றும் எண்ணிக்கையுடன் நிலையான அறிவிப்பு: +1 திறக்காமல் எண்ணும், அடுத்து திக்ரை மாற்றும்.",
+  "tasbeeh_lock_pick": "திக்ர் தேர்வு ({n})",
+  "tasbeeh_lock_pick_title": "அடுத்து பொத்தானின் திக்ர்",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "அடுத்து",
+  "tasbeeh_lock_close": "மூடு",
+  "tasbeeh_lock_rounds": "சுற்றுகள்",
 };

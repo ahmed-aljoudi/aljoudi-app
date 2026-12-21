@@ -38,6 +38,9 @@ class SystemService {
   static Future<bool> openBatterySettings() => _call('openBatterySettings');
   static Future<bool> openAutostart() => _call('openAutostart');
 
+  /// يرسم إشعار المسبحة بقفل الشاشة من جديد (أو يشيله إذا مطفي)
+  static Future<bool> tasbeehLock() => _call('tasbeehLock');
+
   static Future<bool> _call(String m) async {
     if (!android) return false;
     try {

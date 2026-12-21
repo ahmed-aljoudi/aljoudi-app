@@ -1850,4 +1850,13 @@ const Map<String, String> kStringsCkb = {
   "jar_akbar": "تەکبیر",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "هاوبەشکردن",
+  "tasbeeh_lock": "تەسبیح لەسەر شاشەی قوفڵ",
+  "tasbeeh_lock_hint":
+      "ئاگادارییەکی جێگیر بە زیکر و ژمارە: +١ بەبێ کردنەوە دەژمێرێت، دواتر زیکر دەگۆڕێت.",
+  "tasbeeh_lock_pick": "زیکرەکان هەڵبژێرە ({n})",
+  "tasbeeh_lock_pick_title": "زیکرەکانی دوگمەی دواتر",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "دواتر",
+  "tasbeeh_lock_close": "داخستن",
+  "tasbeeh_lock_rounds": "خول",
 };

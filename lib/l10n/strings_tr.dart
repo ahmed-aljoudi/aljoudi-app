@@ -1833,4 +1833,13 @@ const Map<String, String> kStringsTr = {
   "jar_akbar": "Tekbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Paylaş",
+  "tasbeeh_lock": "Kilit ekranında tesbih",
+  "tasbeeh_lock_hint":
+      "Zikir ve sayı ile sabit bir bildirim: +1 kilidi açmadan sayar, Sonraki zikri değiştirir.",
+  "tasbeeh_lock_pick": "Zikir seç ({n})",
+  "tasbeeh_lock_pick_title": "Sonraki düğmesinin zikirleri",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Sonraki",
+  "tasbeeh_lock_close": "Kapat",
+  "tasbeeh_lock_rounds": "Tur",
 };

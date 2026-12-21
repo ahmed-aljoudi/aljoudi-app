@@ -127,6 +127,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     // كل ما يرجع المستخدم للتطبيق نجدد التنبيهات للأيام الجاية
     if (state == AppLifecycleState.resumed && _settings != null) {
       _lastScheduleKey = '';
+      _settings!.reloadTasbeehFromLock();
       _onSettingsChanged();
       _autoLocate();
     }

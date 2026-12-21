@@ -1835,4 +1835,13 @@ const Map<String, String> kStringsBn = {
   "jar_akbar": "তাকবির",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "শেয়ার",
+  "tasbeeh_lock": "লক স্ক্রিনে তাসবিহ",
+  "tasbeeh_lock_hint":
+      "জিকির ও গণনাসহ স্থায়ী বিজ্ঞপ্তি: +১ আনলক না করেই গোনে, পরবর্তী জিকির বদলায়।",
+  "tasbeeh_lock_pick": "জিকির বাছুন ({n})",
+  "tasbeeh_lock_pick_title": "পরবর্তী বোতামের জিকির",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "পরবর্তী",
+  "tasbeeh_lock_close": "বন্ধ",
+  "tasbeeh_lock_rounds": "চক্র",
 };

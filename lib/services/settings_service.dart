@@ -14,6 +14,7 @@ import 'alert_sounds.dart';
 import 'day_summary.dart';
 import 'quran_service.dart';
 import 'salawat.dart' show nearestDhikrEvery;
+import 'system_service.dart';
 import 'tajweed.dart';
 import 'tarteel_log.dart';
 
@@ -2254,6 +2255,67 @@ class SettingsService extends ChangeNotifier {
     if (value > before) {
       await _addDhikr(value - before, _isIstighfar(key));
       await _logTasbeeh(value - before);
+    }
+    if (tasbeehLockOn) SystemService.tasbeehLock();
+    notifyListeners();
+  }
+
+  // ---------- المسبحة بقفل الشاشة (1.8.0، اختيارية) ----------
+  /// إشعار ثابت بيه الذكر والعدد وزر +١ وزر «التالي». مطفي بالأصل.
+  bool get tasbeehLockOn => _prefs.getBool('tasbeehLockOn') ?? false;
+
+  static const tasbeehLockDefault = [
+    'subhan',
+    'hamd',
+    'akbar',
+    'istighfar',
+    'salawat',
+  ];
+
+  /// الأذكار اللي يدور بيها زر «التالي»، بالترتيب اللي اختاره
+  List<String> get tasbeehLockKeys {
+    try {
+      final v = jsonDecode(_prefs.getString('tasbeehLockKeys') ?? '');
+      final l = [for (final e in v as List) '$e'];
+      if (l.isNotEmpty) return l;
+    } catch (_) {}
+    return tasbeehLockDefault;
+  }
+
+  /// [cfg]: النصوص والأهداف والأزرار جاهزة للإشعار (تتبنى بالشاشة لأنها تحتاج اللغة)
+  Future<void> setTasbeehLock({
+    bool? on,
+    List<String>? keys,
+    String? cfg,
+  }) async {
+    if (keys != null && keys.isNotEmpty) {
+      await _prefs.setString('tasbeehLockKeys', jsonEncode(keys));
+      await _prefs.setInt('tasbeehLockIdx', 0);
+    }
+    if (cfg != null) await _prefs.setString('tasbeehLockCfg', cfg);
+    if (on != null) await _prefs.setBool('tasbeehLockOn', on);
+    await SystemService.tasbeehLock();
+    notifyListeners();
+  }
+
+  /// لما يرجع للتطبيق: نقرأ اللي انحسب من إشعار القفل، ونضيفه لإنجاز اليوم
+  Future<void> reloadTasbeehFromLock() async {
+    if (_prefs.getString('tasbeehLockCfg') == null) return;
+    final before = Map<String, int>.of(tasbeeh);
+    try {
+      await _prefs.reload();
+    } catch (_) {
+      return;
+    }
+    final t = _prefs.getString('tasbeeh');
+    if (t != null) {
+      tasbeeh = Map<String, dynamic>.from(
+        jsonDecode(t) as Map,
+      ).map((k, v) => MapEntry(k, (v as num).toInt()));
+    }
+    for (final e in tasbeeh.entries) {
+      final d = e.value - (before[e.key] ?? 0);
+      if (d > 0) await _addDhikr(d, _isIstighfar(e.key));
     }
     notifyListeners();
   }

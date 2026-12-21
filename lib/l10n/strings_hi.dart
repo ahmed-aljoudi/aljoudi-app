@@ -1843,4 +1843,13 @@ const Map<String, String> kStringsHi = {
   "jar_akbar": "तकबीर",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "साझा करें",
+  "tasbeeh_lock": "लॉक स्क्रीन पर तस्बीह",
+  "tasbeeh_lock_hint":
+      "ज़िक्र और गिनती के साथ स्थायी सूचना: +1 बिना खोले गिनता है, अगला ज़िक्र बदलता है।",
+  "tasbeeh_lock_pick": "ज़िक्र चुनें ({n})",
+  "tasbeeh_lock_pick_title": "अगला बटन के ज़िक्र",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "अगला",
+  "tasbeeh_lock_close": "बंद करें",
+  "tasbeeh_lock_rounds": "चक्र",
 };

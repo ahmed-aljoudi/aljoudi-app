@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -6,6 +7,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../l10n/strings.dart';
 import '../services/feel_service.dart';
+import '../services/notification_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
@@ -929,6 +931,34 @@ Future<void> showTasbeehFeelSheet(BuildContext context) {
                     ),
                 ],
               ),
+              const Divider(height: 28),
+              SwitchListTile(
+                key: const Key('tasbeeh_lock_switch'),
+                contentPadding: EdgeInsets.zero,
+                secondary: const Icon(Icons.lock_clock_rounded),
+                title: Text(ctx.tr('tasbeeh_lock')),
+                subtitle: Text(ctx.tr('tasbeeh_lock_hint')),
+                value: s.tasbeehLockOn,
+                onChanged: (v) async {
+                  if (v) await NotificationService.requestPermissions();
+                  if (!ctx.mounted) return;
+                  await syncTasbeehLock(ctx, s, on: v);
+                },
+              ),
+              if (s.tasbeehLockOn)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: const Key('tasbeeh_lock_pick'),
+                    icon: const Icon(Icons.checklist_rounded),
+                    label: Text(
+                      ctx.tr('tasbeeh_lock_pick', {
+                        'n': ctx.num(s.tasbeehLockKeys.length),
+                      }),
+                    ),
+                    onPressed: () => _pickLockDhikr(ctx, s),
+                  ),
+                ),
               const SizedBox(height: 6),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
@@ -1339,4 +1369,94 @@ class _GoalCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// يجهّز إشعار المسبحة بقفل الشاشة: النصوص والأهداف وأسماء الأزرار باللغة الحالية
+Future<void> syncTasbeehLock(
+  BuildContext context,
+  SettingsService s, {
+  bool? on,
+  List<String>? keys,
+}) {
+  final all = {for (final p in allTasbeeh(s)) p.key: p};
+  final chosen = [
+    for (final k in keys ?? s.tasbeehLockKeys)
+      if (all[k] != null) all[k]!,
+  ];
+  final cfg = jsonEncode({
+    'list': [
+      for (final p in chosen)
+        {'k': p.key, 't': p.text, 'n': tasbeehTargetFor(s, p)},
+    ],
+    'labels': {
+      'plus': context.tr('tasbeeh_lock_plus'),
+      'next': context.tr('tasbeeh_lock_next'),
+      'close': context.tr('tasbeeh_lock_close'),
+      'rounds': context.tr('tasbeeh_lock_rounds'),
+      'channel': context.tr('tasbeeh_lock'),
+    },
+    'arabicDigits': context.num(1) != '1',
+    'haptic': s.tasbeehHaptic,
+    'sound': s.beadSound,
+    'vol': s.soundsVolume,
+  });
+  return s.setTasbeehLock(on: on, keys: keys, cfg: cfg);
+}
+
+/// اختيار الأذكار اللي يدور بيها زر «التالي» بإشعار القفل
+Future<void> _pickLockDhikr(BuildContext context, SettingsService s) async {
+  final picked = [...s.tasbeehLockKeys];
+  final res = await showModalBottomSheet<List<String>>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              ctx.tr('tasbeeh_lock_pick_title'),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+            ),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final p in allTasbeeh(s))
+                    CheckboxListTile(
+                      key: Key('lock_pick_${p.key}'),
+                      value: picked.contains(p.key),
+                      title: Text(
+                        p.text,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontFamily: AppTheme.duaFont),
+                      ),
+                      onChanged: (v) => set(() {
+                        if (v == true) {
+                          picked.add(p.key);
+                        } else if (picked.length > 1) {
+                          picked.remove(p.key);
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: FilledButton(
+                key: const Key('lock_pick_save'),
+                onPressed: () => Navigator.pop(ctx, picked),
+                child: Text(ctx.tr('save')),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (res == null || !context.mounted) return;
+  await syncTasbeehLock(context, s, keys: res);
 }

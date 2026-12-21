@@ -1901,4 +1901,13 @@ const Map<String, String> kStringsDe = {
   "jar_akbar": "Takbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Teilen",
+  "tasbeeh_lock": "Tasbih auf dem Sperrbildschirm",
+  "tasbeeh_lock_hint":
+      "Eine feste Benachrichtigung mit Dhikr und Zähler: +1 zählt ohne Entsperren, Weiter wechselt den Dhikr.",
+  "tasbeeh_lock_pick": "Dhikr wählen ({n})",
+  "tasbeeh_lock_pick_title": "Dhikr für „Weiter“",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Weiter",
+  "tasbeeh_lock_close": "Schließen",
+  "tasbeeh_lock_rounds": "Runden",
 };

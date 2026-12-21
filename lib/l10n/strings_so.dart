@@ -1906,4 +1906,13 @@ const Map<String, String> kStringsSo = {
   "jar_akbar": "Takbiir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "La wadaag",
+  "tasbeeh_lock": "Tusbax shaashadda xiran",
+  "tasbeeh_lock_hint":
+      "Ogeysiis joogto ah oo leh dikriga iyo tirinta: +1 wuu tiriyaa adigoo aan furin, Xiga wuxuu beddelaa dikriga.",
+  "tasbeeh_lock_pick": "Dooro dikriga ({n})",
+  "tasbeeh_lock_pick_title": "Dikriga badhanka Xiga",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Xiga",
+  "tasbeeh_lock_close": "Xir",
+  "tasbeeh_lock_rounds": "Wareeg",
 };

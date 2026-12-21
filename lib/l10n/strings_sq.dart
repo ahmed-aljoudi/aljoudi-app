@@ -1866,4 +1866,13 @@ const Map<String, String> kStringsSq = {
   "jar_akbar": "Tekbir",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Ndaj",
+  "tasbeeh_lock": "Tesbih në ekranin e kyçur",
+  "tasbeeh_lock_hint":
+      "Njoftim i fiksuar me dhikrin dhe numrin: +1 numëron pa zhbllokuar, Tjetri ndërron dhikrin.",
+  "tasbeeh_lock_pick": "Zgjidh dhikrin ({n})",
+  "tasbeeh_lock_pick_title": "Dhikri për butonin Tjetri",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Tjetri",
+  "tasbeeh_lock_close": "Mbyll",
+  "tasbeeh_lock_rounds": "Raunde",
 };

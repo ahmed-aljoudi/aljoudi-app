@@ -128,6 +128,10 @@ class MainActivity : AudioServiceActivity() {
                                 (call.argument<Double>("vol") ?: 0.7).toFloat(),
                             )
                         )
+                        "tasbeehLock" -> {
+                            if (TasbeehLock.isOn(this)) TasbeehLock.show(this) else TasbeehLock.cancel(this)
+                            result.success(true)
+                        }
                         "carAllowed" -> result.success(CarDua.allowed(this))
                         "carPaired" -> result.success(CarDua.paired(this))
                         "carRequest" -> requestCarPermission(result)

@@ -1874,4 +1874,13 @@ const Map<String, String> kStringsSw = {
   "jar_akbar": "Takbiri",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Shiriki",
+  "tasbeeh_lock": "Tasbihi kwenye skrini iliyofungwa",
+  "tasbeeh_lock_hint":
+      "Arifa ya kudumu yenye dhikri na hesabu: +1 inahesabu bila kufungua, Ifuatayo inabadilisha dhikri.",
+  "tasbeeh_lock_pick": "Chagua dhikri ({n})",
+  "tasbeeh_lock_pick_title": "Dhikri za kitufe cha Ifuatayo",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Ifuatayo",
+  "tasbeeh_lock_close": "Funga",
+  "tasbeeh_lock_rounds": "Mizunguko",
 };

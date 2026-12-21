@@ -1867,4 +1867,13 @@ const Map<String, String> kStringsHa = {
   "jar_akbar": "Kabbara",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "Raba",
+  "tasbeeh_lock": "Tasbihi a allon kulle",
+  "tasbeeh_lock_hint":
+      "Sanarwa ta dindindin da zikiri da ƙidaya: +1 yana ƙirga ba tare da buɗewa ba, Na gaba yana sauya zikiri.",
+  "tasbeeh_lock_pick": "Zaɓi zikiri ({n})",
+  "tasbeeh_lock_pick_title": "Zikiri na maɓallin Na gaba",
+  "tasbeeh_lock_plus": "+1",
+  "tasbeeh_lock_next": "Na gaba",
+  "tasbeeh_lock_close": "Rufe",
+  "tasbeeh_lock_rounds": "Zagaye",
 };

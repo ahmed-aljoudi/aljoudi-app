@@ -1710,4 +1710,13 @@ const Map<String, String> kStringsAr = {
   "jar_akbar": "تكبير",
   "ptas_taqabbal": "تقبّل الله منّا ومنكم",
   "ptas_share": "مشاركة",
+  "tasbeeh_lock": "المسبحة بقفل الشاشة",
+  "tasbeeh_lock_hint":
+      "إشعار ثابت بيه الذكر والعدد: زر +١ يعدّ بدون فتح الموبايل، وزر «التالي» يبدّل الذكر.",
+  "tasbeeh_lock_pick": "اختر الأذكار ({n})",
+  "tasbeeh_lock_pick_title": "أذكار زر «التالي»",
+  "tasbeeh_lock_plus": "+١",
+  "tasbeeh_lock_next": "التالي",
+  "tasbeeh_lock_close": "إغلاق",
+  "tasbeeh_lock_rounds": "الدورات",
 };
