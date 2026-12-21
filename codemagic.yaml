@@ -63,6 +63,11 @@ workflows:
       flutter: stable
       android_signing:
         - aljoodi_keystore
+      # مجموعة google_credentials بـ Codemagic (إعدادات التطبيق > Environment variables)
+      # بيها متغير سري واحد: GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS
+      # (مفتاح حساب الخدمة اللي يرفع على Google Play). المفتاح ما ينحط بالكود أبداً.
+      groups:
+        - google_credentials
     scripts:
       - name: تحميل المكتبات
         script: flutter pub get
@@ -110,6 +115,14 @@ workflows:
     artifacts:
       - build/app/outputs/bundle/release/*.aab
       - build/app/outputs/flutter-apk/*.apk
+    # رفع تلقائي لتجربة المختبرين المغلقة (Alpha) بـ Google Play.
+    # يوصل كمسودة (draft): ما ينرسل للمراجعة ولا يوصل المختبرين
+    # إلا من تدوس انت «مراجعة الإصدار» ثم «بدء الطرح» بـ Play Console.
+    publishing:
+      google_play:
+        credentials: $GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS
+        track: alpha
+        submit_as_draft: true
 
   ios-release:
     name: الجودي - آيفون (للنشر)
