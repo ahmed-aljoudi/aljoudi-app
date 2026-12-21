@@ -41,7 +41,6 @@ import 'fasting/fasting_screen.dart';
 import 'hadith/hadith_screens.dart';
 import 'fasting/ramadan_screen.dart';
 import 'contact_screen.dart';
-import 'adhkar/adhkar_menu_screen.dart';
 import 'prayer_times_screen.dart';
 import 'settings_screen.dart';
 import 'share_app_screen.dart';
@@ -91,8 +90,6 @@ class _HomeScreenState extends State<HomeScreen> {
         _push(const TasbeehScreen());
       case 'goals':
         _push(const GoalsScreen());
-      case 'fajr':
-        AdhkarMenuScreen.open(context, 'fajr');
       case 'friday':
         _push(const FridayScreen());
       case 'kids':

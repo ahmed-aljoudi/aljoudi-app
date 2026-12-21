@@ -31,6 +31,7 @@ import 'settings/car_dua_screen.dart';
 import '../services/system_service.dart';
 import 'about_screen.dart';
 import 'fasting/ramadan_screen.dart' show RamadanSettingsPage;
+import 'fasting/fasting_screen.dart' show HijriOffsetTile;
 import 'qibla_screen.dart' show QiblaSettingsPage;
 import 'tasbeeh_screen.dart' show showTasbeehFeelSheet;
 import 'tarteel/tarteel_home_screen.dart' show showTarteelPlanSheet;
@@ -132,6 +133,16 @@ class SettingsScreen extends StatelessWidget {
                     ? context.tr('st_offsets_changed')
                     : null,
                 page: const _OffsetsPage(),
+              ),
+              // يوم زايد أو ناقص حسب إعلان بلده (للتاريخ الهجري ورمضان والصيام)
+              const HijriOffsetTile(),
+              _HubSwitch(
+                key: const ValueKey('fb_show'),
+                icon: Icons.do_not_disturb_on_rounded,
+                tint: const Color(0xFFB5654F),
+                title: context.tr('fb_show'),
+                value: s.forbiddenOn,
+                onChanged: s.setForbidden,
               ),
             ],
           ),
@@ -572,6 +583,7 @@ class _HubRow extends StatelessWidget {
 /// سطر بيه مفتاح تشغيل/إطفاء
 class _HubSwitch extends StatelessWidget {
   const _HubSwitch({
+    super.key,
     required this.icon,
     required this.tint,
     required this.title,

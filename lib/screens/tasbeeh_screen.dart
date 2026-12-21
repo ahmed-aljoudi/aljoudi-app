@@ -11,7 +11,6 @@ import '../services/notification_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
-import 'prayer_tasbeeh_screen.dart';
 import '../widgets/tasbeeh_looks.dart';
 
 class TasbeehPhrase {
@@ -339,15 +338,6 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
         children: [
-          // تسبيح بعد الصلاة: 33 ثم 33 ثم 33 ثم تمام المئة، كل وحدة بعدادها
-          FilledButton.tonalIcon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const PrayerTasbeehScreen()),
-            ),
-            icon: const Icon(Icons.mosque_rounded),
-            label: Text(context.tr('ptas_open')),
-          ),
-          const SizedBox(height: 14),
           Wrap(
             alignment: WrapAlignment.center,
             spacing: 8,

@@ -108,12 +108,6 @@ class ForbiddenTimesScreen extends StatelessWidget {
                   ),
                 ),
                 ...forbiddenRows(context, w),
-                SwitchListTile(
-                  key: const ValueKey('fb_show'),
-                  title: Text(context.tr('fb_show')),
-                  value: s.forbiddenOn,
-                  onChanged: s.setForbidden,
-                ),
               ],
             ),
           ),

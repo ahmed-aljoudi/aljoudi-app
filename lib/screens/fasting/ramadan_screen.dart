@@ -402,8 +402,6 @@ class RamadanSettingsPage extends StatelessWidget {
               onChanged: s.setRamadanAuto,
             ),
           ),
-          // يوم زايد أو ناقص حسب إعلان بلده
-          const HijriOffsetTile(),
           SectionTitle(context.tr('imsak_minutes'), icon: Icons.alarm_rounded),
           Card(
             child: Padding(

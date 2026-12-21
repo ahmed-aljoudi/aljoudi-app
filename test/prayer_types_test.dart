@@ -92,7 +92,7 @@ void main() {
     return s;
   }
 
-  testWidgets('الضحى تنفتح على دليلها وزر التذكير يشتغل', (tester) async {
+  testWidgets('الضحى تنفتح على دليلها، وتذكيرها بالإعدادات بس', (tester) async {
     final s = await pump(tester, const PrayerTypesScreen());
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('pt_duha')),
@@ -102,12 +102,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('pt_duha')));
     await tester.pumpAndSettle();
     expect(find.textContaining('رواه مسلم (٧٢٠)'), findsOneWidget);
+    // تذكير الضحى مكانه بالإعدادات بس (مو هنا)
+    expect(find.byKey(const ValueKey('pt_duha_remind')), findsNothing);
     expect(s.duhaOn, isFalse);
-    await tester.ensureVisible(find.byKey(const ValueKey('pt_duha_remind')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('pt_duha_remind')));
-    await tester.pumpAndSettle();
-    expect(s.duhaOn, isTrue);
   });
 
   testWidgets('أوقات النهي: مطفية بالأصل، وتظهر بصفحة المواقيت من تشغّلها', (

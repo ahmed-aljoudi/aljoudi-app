@@ -9,7 +9,6 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'alert_sounds_screen.dart';
 import 'dhikr_voice_sheet.dart';
-import 'widget_screen.dart';
 
 /// التذكيرات: الأذكار، الاستغفار، الفجر، قيام الليل، الضحى، الوتر، السنن، حديث اليوم
 class RemindersScreen extends StatelessWidget {
@@ -392,18 +391,55 @@ class RemindersScreen extends StatelessWidget {
               onTime: (m) => s.setExtras(kahfAt: m),
             ),
           ),
-          Card(
-            child: ListTile(
-              key: const ValueKey('lock_moved'),
-              leading: const Icon(Icons.screen_lock_portrait_outlined),
-              title: Text(context.tr('lock_times')),
-              subtitle: Text(context.tr('lock_moved_hint')),
-              trailing: const Icon(Icons.chevron_left),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const WidgetScreen()),
+          if (s.hasKhatma)
+            Card(
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    secondary: Icon(
+                      Icons.notifications_active_outlined,
+                      color: AppColors.primary,
+                    ),
+                    title: Text(context.tr('khatma_remind')),
+                    subtitle: Text(context.tr('khatma_remind_hint')),
+                    value: s.khatmaRemindOn,
+                    onChanged: (v) => s.setExtras(khatmaRemind: v),
+                  ),
+                  if (s.khatmaRemindOn)
+                    ListTile(
+                      leading: Icon(Icons.schedule, color: AppColors.primary),
+                      title: Text(context.tr('remind_time')),
+                      trailing: Text(
+                        context.time(
+                          DateTime(
+                            2000,
+                            1,
+                            1,
+                            s.khatmaRemindMinute ~/ 60,
+                            s.khatmaRemindMinute % 60,
+                          ),
+                        ),
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      onTap: () async {
+                        final m = s.khatmaRemindMinute;
+                        final t = await showTimePicker(
+                          context: context,
+                          initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+                        );
+                        if (t != null) {
+                          await s.setExtras(
+                            khatmaRemindAt: t.hour * 60 + t.minute,
+                          );
+                        }
+                      },
+                    ),
+                ],
               ),
             ),
-          ),
           Card(
             child: SwitchListTile(
               secondary: const Icon(Icons.volunteer_activism_outlined),

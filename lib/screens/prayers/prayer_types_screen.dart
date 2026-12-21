@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/prayer_types.dart';
 import '../../l10n/strings.dart';
-import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../adhkar/adhkar_menu_screen.dart';
 import '../friday/friday_screen.dart';
@@ -86,7 +85,6 @@ class _PrayerTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = AppScope.of(context);
     final actions = <Widget>[];
     switch (type.action) {
       case PrayerAction.friday:
@@ -101,22 +99,13 @@ class _PrayerTile extends StatelessWidget {
           ),
         );
       case PrayerAction.duha:
-        actions
-          ..add(
-            SwitchListTile(
-              key: const ValueKey('pt_duha_remind'),
-              title: Text(context.tr('pt_duha_remind')),
-              value: s.duhaOn,
-              onChanged: (v) => s.setExtras(duha: v),
-            ),
-          )
-          ..add(
-            TextButton.icon(
-              onPressed: () => AdhkarMenuScreen.open(context, 'duha'),
-              icon: const Icon(Icons.menu_book_rounded),
-              label: Text(context.tr('pt_act_duha')),
-            ),
-          );
+        actions.add(
+          TextButton.icon(
+            onPressed: () => AdhkarMenuScreen.open(context, 'duha'),
+            icon: const Icon(Icons.menu_book_rounded),
+            label: Text(context.tr('pt_act_duha')),
+          ),
+        );
       case PrayerAction.night:
         actions.add(
           TextButton.icon(

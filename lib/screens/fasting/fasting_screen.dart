@@ -79,7 +79,6 @@ class FastingScreen extends StatelessWidget {
             ),
           ),
           for (final o in kFastOccasions) _OccasionCard(o: o, now: now),
-          const HijriOffsetTile(),
           const SourceNote(textKey: 'hijri_calc_note'),
         ],
       ),
