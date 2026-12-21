@@ -240,12 +240,6 @@ class _ReciterCard extends StatelessWidget {
             spacing: 8,
             runSpacing: 6,
             children: [
-              if (!chosen)
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.check_rounded),
-                  label: Text(context.tr('tarteel_rec_choose')),
-                  onPressed: () => s.setAyahReciter(reciter.id),
-                ),
               FilledButton.tonalIcon(
                 key: Key('rec_get_surah_${reciter.id}'),
                 icon: const Icon(Icons.download_rounded),

@@ -28,7 +28,6 @@ import '../../utils/arabic.dart';
 import '../../widgets/rainbow_picker.dart';
 import '../../widgets/ayah_marker.dart';
 import '../../widgets/common.dart';
-import '../../widgets/quran_font_picker.dart';
 import '../audio/listen_screen.dart';
 import 'hifz_screen.dart' show hifzWords;
 import '../tarteel/tarteel_play_sheet.dart';
@@ -1288,28 +1287,6 @@ class _ViewSettingsSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    context.tr('font_size'),
-                    style: const TextStyle(fontSize: 18),
-                  ),
-                ),
-                IconButton.filledTonal(
-                  tooltip: context.tr('font_smaller'),
-                  icon: const Icon(Icons.text_decrease),
-                  onPressed: () => s.setQuranFontSize(s.quranFontSize - 2),
-                ),
-                const SizedBox(width: 8),
-                IconButton.filledTonal(
-                  tooltip: context.tr('font_bigger'),
-                  icon: const Icon(Icons.text_increase),
-                  onPressed: () => s.setQuranFontSize(s.quranFontSize + 2),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(context.tr('large_print')),
@@ -1364,7 +1341,6 @@ class _ViewSettingsSheet extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            const QuranFontPicker(),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(context.tr('night_mode')),
@@ -1375,29 +1351,6 @@ class _ViewSettingsSheet extends StatelessWidget {
               value: s.mushafNight,
               onChanged: AppColors.dark ? null : s.setNightMode,
             ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(context.tr('tajweed_colors')),
-              subtitle: Text(context.tr('tajweed_colors_hint')),
-              secondary: const Icon(Icons.palette_outlined),
-              value: s.tajweedColors,
-              onChanged: s.setTajweedColors,
-            ),
-            if (s.tajweedColors)
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final (v, k) in const [
-                    (true, 'tajweed_calm'),
-                    (false, 'tajweed_vivid'),
-                  ])
-                    ChoiceChip(
-                      label: Text(context.tr(k)),
-                      selected: s.tajweedCalm == v,
-                      onSelected: (_) => s.setTajweedCalm(v),
-                    ),
-                ],
-              ),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(

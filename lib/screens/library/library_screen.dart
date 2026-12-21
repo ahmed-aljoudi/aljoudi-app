@@ -6,7 +6,6 @@ import '../../l10n/strings.dart';
 import '../../services/library_api.dart';
 import '../../services/quran_service.dart';
 import '../../services/quran_text_api.dart';
-import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/arabic.dart';
 import '../../widgets/common.dart';
@@ -451,10 +450,8 @@ class TafsirBookScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = AppScope.of(context);
     final e = edition;
     final name = context.isAr ? e.nameAr : e.nameEn;
-    final mine = s.tafsirId == e.id;
     return Scaffold(
       appBar: AppBar(title: Text(name, overflow: TextOverflow.ellipsis)),
       body: ListView(
@@ -487,28 +484,6 @@ class TafsirBookScreen extends StatelessWidget {
               }
             },
             delete: () => QuranTextApi.deleteEdition(e.id),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: mine
-                ? Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.check_circle, color: AppColors.accent),
-                      const SizedBox(width: 6),
-                      Text(context.tr('lib_used_as_tafsir')),
-                    ],
-                  )
-                : OutlinedButton.icon(
-                    onPressed: () async {
-                      await s.setTafsirId(e.id);
-                      if (context.mounted) {
-                        showSnack(context, context.tr('lib_used_as_tafsir'));
-                      }
-                    },
-                    icon: const Icon(Icons.push_pin_outlined),
-                    label: Text(context.tr('lib_use_as_tafsir')),
-                  ),
           ),
           SectionTitle(context.tr('lib_pick_surah'), icon: Icons.list_rounded),
           for (final su in QuranService.surahs)

@@ -19,16 +19,8 @@ class TajweedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = AppScope.of(context);
     final intro = [
       Text(context.tr('tajweed_intro'), style: const TextStyle(height: 1.6)),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(context.tr('tajweed_colors')),
-        subtitle: Text(context.tr('tajweed_colors_hint')),
-        value: s.tajweedColors,
-        onChanged: s.setTajweedColors,
-      ),
       const SizedBox(height: 8),
     ];
     Widget heading(String k) => Padding(

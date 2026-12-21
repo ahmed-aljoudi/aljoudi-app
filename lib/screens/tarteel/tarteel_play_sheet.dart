@@ -333,25 +333,6 @@ class _TarteelPlayPanelState extends State<TarteelPlayPanel> {
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              _heading('tarteel_reciter'),
-              DropdownButton<String>(
-                key: const Key('play_reciter'),
-                isExpanded: true,
-                value: ayahReciterById(s.ayahReciter).id,
-                items: [
-                  for (final r in kAyahReciters)
-                    DropdownMenuItem(
-                      value: r.id,
-                      child: Text(
-                        '${r.name(s.language)} • ${r.country(s.language)}',
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                ],
-                onChanged: (v) {
-                  if (v != null) s.setAyahReciter(v);
-                },
-              ),
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: OutlinedButton.icon(
