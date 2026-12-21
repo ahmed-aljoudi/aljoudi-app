@@ -135,7 +135,7 @@ object TasbeehLock {
         val pi = PendingIntent.getBroadcast(
             ctx, 7430 + code, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        return Notification.Action.Builder(null, label, pi).build()
+        return Notification.Action.Builder(0, label, pi).build()
     }
 
     fun handle(ctx: Context, act: String?) {
