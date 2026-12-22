@@ -1,0 +1,350 @@
+package com.aljoodi.app
+
+import android.app.KeyguardManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.ServiceInfo
+import android.media.AudioManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.SystemClock
+import android.provider.Settings
+import android.view.WindowManager
+import android.widget.RemoteViews
+import io.flutter.FlutterInjector
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.plugin.common.MethodChannel
+import org.json.JSONObject
+
+/**
+ * «شاشة الجودي» فوق قفل الموبايل (اختيارية، مطفأة بالأصل).
+ * خدمة صغيرة تبين إشعار الصلاة القادمة بخط كبير، وكل ما ينطفي الموبايل
+ * تحضّر شاشة الجودي حتى تطلع أول ما يشتغل (فوق القفل، بدون ما تفتحه).
+ * تحتاج إذن «الظهور فوق التطبيقات» حتى تقدر تفتح الشاشة والموبايل مقفول.
+ */
+object LockScreen {
+    const val NOTIF_ID = 7430
+    private const val CHANNEL = "aljoodi_lock_screen"
+
+    private fun prefs(ctx: Context) =
+        ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
+
+    fun isOn(ctx: Context): Boolean = prefs(ctx).getBoolean("flutter.lockScreenOn", false)
+
+    fun canOverlay(ctx: Context): Boolean = Settings.canDrawOverlays(ctx)
+
+    fun start(ctx: Context) {
+        val i = Intent(ctx, LockScreenService::class.java)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(i)
+            else ctx.startService(i)
+        } catch (ignored: Exception) {
+        }
+    }
+
+    fun stop(ctx: Context) {
+        try {
+            ctx.stopService(Intent(ctx, LockScreenService::class.java))
+        } catch (ignored: Exception) {
+        }
+    }
+
+    fun openOverlaySettings(ctx: Context) {
+        val i = Intent(
+            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Uri.parse("package:${ctx.packageName}")
+        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            ctx.startActivity(i)
+        } catch (e: Exception) {
+            try {
+                ctx.startActivity(
+                    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            } catch (ignored: Exception) {
+            }
+        }
+    }
+
+    // ---------- المحرّك (يبقى جاهز حتى الشاشة تطلع فوراً) ----------
+    @Volatile private var engine: FlutterEngine? = null
+
+    fun engine(ctx: Context): FlutterEngine {
+        engine?.let { return it }
+        val app = ctx.applicationContext
+        val loader = FlutterInjector.instance().flutterLoader()
+        loader.startInitialization(app)
+        loader.ensureInitializationComplete(app, null)
+        val e = FlutterEngine(app)
+        e.dartExecutor.executeDartEntrypoint(
+            DartExecutor.DartEntrypoint(loader.findAppBundlePath(), "lockMain")
+        )
+        engine = e
+        return e
+    }
+
+    fun releaseEngine() {
+        try {
+            engine?.destroy()
+        } catch (ignored: Exception) {
+        }
+        engine = null
+    }
+
+    // ---------- الإشعار الكبير ----------
+    private data class Next(
+        val name: String, val time: String, val at: Long, val rows: String, val until: Long
+    )
+
+    /** الصلاة القادمة من بيانات الويدجت (التطبيق يكتبها لأسبوعين) */
+    private fun next(ctx: Context): Next? = try {
+        val d: JSONObject = PrayerWidget.data(ctx) ?: return null
+        val now = System.currentTimeMillis()
+        val days = d.getJSONArray("days")
+        val labels = d.getJSONArray("labels")
+        var found: Next? = null
+        for (i in 0 until days.length()) {
+            val day = days.getJSONObject(i)
+            val t = day.getJSONArray("t")
+            val s = day.getJSONArray("s")
+            val n = minOf(5, t.length())
+            var k = -1
+            for (j in 0 until n) if (t.getLong(j) > now) { k = j; break }
+            if (k < 0) continue
+            val rows = StringBuilder()
+            for (j in 0 until n) {
+                if (rows.isNotEmpty()) rows.append('\n')
+                rows.append(if (j == k) "◀ " else "    ")
+                    .append(labels.optString(j)).append("  ·  ").append(s.optString(j))
+            }
+            found = Next(labels.optString(k), s.optString(k), t.getLong(k), rows.toString(), t.getLong(k))
+            break
+        }
+        found
+    } catch (e: Exception) {
+        null
+    }
+
+    fun notification(ctx: Context): Notification {
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(CHANNEL) == null) {
+            val ar = (prefs(ctx).getString("flutter.language", "ar") ?: "ar") == "ar"
+            val ch = NotificationChannel(
+                CHANNEL,
+                if (ar) "شاشة الجودي فوق القفل" else "Aljoodi lock screen",
+                NotificationManager.IMPORTANCE_LOW
+            )
+            ch.setShowBadge(false)
+            ch.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+            ch.setSound(null, null)
+            ch.enableVibration(false)
+            nm.createNotificationChannel(ch)
+        }
+        val open = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)?.let {
+            PendingIntent.getActivity(
+                ctx, 7431, it, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        }
+        val b = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            Notification.Builder(ctx, CHANNEL) else @Suppress("DEPRECATION") Notification.Builder(ctx)
+        b.setSmallIcon(R.mipmap.ic_launcher)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .setCategory(Notification.CATEGORY_STATUS)
+        if (open != null) b.setContentIntent(open)
+        val n = next(ctx)
+        if (n != null) {
+            val base = SystemClock.elapsedRealtime() + (n.at - System.currentTimeMillis())
+            val small = RemoteViews(ctx.packageName, R.layout.lock_notif)
+            small.setTextViewText(R.id.ln_name, n.name)
+            small.setTextViewText(R.id.ln_time, n.time)
+            small.setChronometer(R.id.ln_left, base, null, true)
+            small.setChronometerCountDown(R.id.ln_left, true)
+            val big = RemoteViews(ctx.packageName, R.layout.lock_notif_big)
+            big.setTextViewText(R.id.lb_name, n.name)
+            big.setTextViewText(R.id.lb_time, n.time)
+            big.setChronometer(R.id.lb_left, base, null, true)
+            big.setChronometerCountDown(R.id.lb_left, true)
+            big.setTextViewText(R.id.lb_rows, n.rows)
+            b.setCustomContentView(small)
+                .setCustomBigContentView(big)
+                .setStyle(Notification.DecoratedCustomViewStyle())
+                .setContentTitle("${n.name} ${n.time}")
+        } else {
+            b.setContentTitle(ctx.getString(R.string.widget_label))
+        }
+        return b.build()
+    }
+
+    /** الصلاة القادمة الجاية (حتى نحدّث الإشعار بوقتها) */
+    fun nextAt(ctx: Context): Long? = next(ctx)?.until
+
+    fun inCall(ctx: Context): Boolean {
+        val am = ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return false
+        return am.mode == AudioManager.MODE_IN_CALL || am.mode == AudioManager.MODE_IN_COMMUNICATION ||
+            am.mode == AudioManager.MODE_RINGTONE
+    }
+}
+
+class LockScreenService : Service() {
+    private val main = Handler(Looper.getMainLooper())
+    private val tick = object : Runnable {
+        override fun run() {
+            refresh()
+        }
+    }
+
+    private val screen = object : BroadcastReceiver() {
+        override fun onReceive(ctx: Context, intent: Intent) {
+            if (intent.action != Intent.ACTION_SCREEN_OFF) return
+            if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
+            try {
+                LockScreen.engine(ctx)
+                ctx.startActivity(
+                    Intent(ctx, LockActivity::class.java).addFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or
+                            Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
+                    )
+                )
+            } catch (ignored: Exception) {
+            }
+        }
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        val n = LockScreen.notification(this)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(LockScreen.NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else {
+            startForeground(LockScreen.NOTIF_ID, n)
+        }
+        val f = IntentFilter(Intent.ACTION_SCREEN_OFF)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(screen, f, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(screen, f)
+        }
+        refresh()
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!LockScreen.isOn(this)) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
+        refresh()
+        return START_STICKY
+    }
+
+    /** يحدّث الإشعار، ويرجع يحدّثه وقت الصلاة القادمة */
+    private fun refresh() {
+        main.removeCallbacks(tick)
+        try {
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            nm.notify(LockScreen.NOTIF_ID, LockScreen.notification(this))
+        } catch (ignored: Exception) {
+        }
+        val at = LockScreen.nextAt(this)
+        val delay = if (at != null) (at - System.currentTimeMillis() + 2000).coerceIn(5_000L, 6 * 3600_000L)
+        else 15 * 60_000L
+        main.postDelayed(tick, delay)
+    }
+
+    override fun onDestroy() {
+        main.removeCallbacks(tick)
+        try {
+            unregisterReceiver(screen)
+        } catch (ignored: Exception) {
+        }
+        LockScreen.releaseEngine()
+        super.onDestroy()
+    }
+}
+
+/** الشاشة نفسها: تطلع فوق القفل، والقفل يبقى مثل ما هو تحتها */
+class LockActivity : FlutterActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+        } else {
+            @Suppress("DEPRECATION")
+            window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
+        }
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun provideFlutterEngine(context: Context): FlutterEngine = LockScreen.engine(context)
+
+    override fun shouldDestroyEngineWithHost(): Boolean = false
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/lock_screen")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "close" -> {
+                        result.success(true)
+                        finish()
+                    }
+                    "openApp" -> {
+                        result.success(true)
+                        openApp()
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // آخر الإعدادات والعدّاد من التطبيق
+        try {
+            MethodChannel(LockScreen.engine(this).dartExecutor.binaryMessenger, "aljoodi/lock_screen")
+                .invokeMethod("refresh", null)
+        } catch (ignored: Exception) {
+        }
+    }
+
+    private fun openApp() {
+        val launch = packageManager.getLaunchIntentForPackage(packageName)
+            ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val km = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+        if (km != null && km.isKeyguardLocked && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            km.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
+                override fun onDismissSucceeded() {
+                    launch?.let { startActivity(it) }
+                    finish()
+                }
+            })
+        } else {
+            launch?.let { startActivity(it) }
+            finish()
+        }
+    }
+}
+
+/** بعد إعادة تشغيل الموبايل أو تحديث التطبيق: ترجع الخدمة إذا كانت مشغّلة */
+class LockScreenReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (LockScreen.isOn(context) && LockScreen.canOverlay(context)) LockScreen.start(context)
+    }
+}

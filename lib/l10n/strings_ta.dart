@@ -2027,4 +2027,19 @@ const Map<String, String> kStringsTa = {
   "printed_remove_msg":
       "பக்கங்கள் தொலைபேசியிலிருந்து நீக்கப்படும், முஸ்ஹஃப் எழுத்துருவுக்குத் திரும்பும். பின்னர் மீண்டும் பதிவிறக்கலாம்.",
   "printed_pick_ayah": "இந்தப் பக்கத்தின் வசனங்கள்",
+  "lockscreen_title": "பூட்டின் மேல் அல்ஜூதி திரை",
+  "lockscreen_hint":
+      "தொலைபேசியை இயக்கும் ஒவ்வொரு முறையும் அடுத்த தொழுகைக்கான பெரிய கடிகாரமும் தஸ்பீஹும் தோன்றும். வழக்கமான பூட்டுக்கு மேலே தேய்க்கவும்.",
+  "lockscreen_need_perm": "அல்ஜூதிக்கு «பிற செயலிகளின் மேல் காட்டு» இயக்கவும்.",
+  "lockscreen_allow": "அனுமதி",
+  "lockscreen_face": "கடிகார வடிவம்",
+  "lockscreen_face_dial": "வண்ண வளைவுடன் டயல்",
+  "lockscreen_face_hourglass": "மணல் கடிகாரம்",
+  "lockscreen_face_digital": "பெரிய எண்கள்",
+  "lockscreen_color": "கடிகார நிறம்",
+  "lockscreen_preview": "இப்போது பார்",
+  "lock_open_app": "அல்ஜூதியைத் திற",
+  "lock_swipe_up": "மேலே தேய்க்கவும்",
+  "lock_tasbeeh_page": "கடிகாரமும் தஸ்பீஹும்",
+  "lock_next_title": "அடுத்த தொழுகை",
 };

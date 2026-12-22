@@ -1950,4 +1950,20 @@ const Map<String, String> kStringsFa = {
   "printed_remove_msg":
       "صفحات از گوشی حذف می‌شود و مصحف به قلم برمی‌گردد. بعداً می‌توانید دوباره دانلود کنید.",
   "printed_pick_ayah": "آیات این صفحه",
+  "lockscreen_title": "صفحهٔ الجودی روی قفل",
+  "lockscreen_hint":
+      "هر بار که گوشی روشن شود، ساعت بزرگ نماز بعدی و تسبیح نمایش داده می‌شود. برای قفل معمولی به بالا بکشید.",
+  "lockscreen_need_perm":
+      "«نمایش روی برنامه‌های دیگر» را برای الجودی روشن کنید.",
+  "lockscreen_allow": "اجازه",
+  "lockscreen_face": "شکل ساعت",
+  "lockscreen_face_dial": "صفحه با کمان رنگی",
+  "lockscreen_face_hourglass": "ساعت شنی",
+  "lockscreen_face_digital": "اعداد بزرگ",
+  "lockscreen_color": "رنگ ساعت",
+  "lockscreen_preview": "اکنون ببینید",
+  "lock_open_app": "باز کردن الجودی",
+  "lock_swipe_up": "به بالا بکشید",
+  "lock_tasbeeh_page": "ساعت و تسبیح",
+  "lock_next_title": "نماز بعدی",
 };

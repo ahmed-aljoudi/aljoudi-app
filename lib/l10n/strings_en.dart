@@ -1895,4 +1895,19 @@ const Map<String, String> kStringsEn = {
   "printed_remove_msg":
       "The pages will be removed from the phone and the Mushaf goes back to the font. You can download them again later.",
   "printed_pick_ayah": "Verses on this page",
+  "lockscreen_title": "Aljoodi screen over the lock",
+  "lockscreen_hint":
+      "Each time you turn on the phone, a big clock for the next prayer and the tasbeeh appear. Swipe up to get back to the normal lock.",
+  "lockscreen_need_perm": "Turn on \"Display over other apps\" for Aljoodi.",
+  "lockscreen_allow": "Allow",
+  "lockscreen_face": "Clock style",
+  "lockscreen_face_dial": "Dial with colored arc",
+  "lockscreen_face_hourglass": "Hourglass",
+  "lockscreen_face_digital": "Big digits",
+  "lockscreen_color": "Clock color",
+  "lockscreen_preview": "Preview now",
+  "lock_open_app": "Open Aljoodi",
+  "lock_swipe_up": "Swipe up",
+  "lock_tasbeeh_page": "Clock and tasbeeh",
+  "lock_next_title": "Next prayer",
 };

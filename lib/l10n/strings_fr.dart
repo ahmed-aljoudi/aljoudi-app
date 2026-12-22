@@ -2022,4 +2022,20 @@ const Map<String, String> kStringsFr = {
   "printed_remove_msg":
       "Les pages seront supprimées du téléphone et le Mushaf revient à la police. Vous pourrez les retélécharger plus tard.",
   "printed_pick_ayah": "Versets de cette page",
+  "lockscreen_title": "Écran Aljoodi sur le verrouillage",
+  "lockscreen_hint":
+      "À chaque allumage, une grande horloge de la prochaine prière et le tasbih apparaissent. Glissez vers le haut pour le verrouillage normal.",
+  "lockscreen_need_perm":
+      "Activez « Superposition sur d'autres applis » pour Aljoodi.",
+  "lockscreen_allow": "Autoriser",
+  "lockscreen_face": "Style d'horloge",
+  "lockscreen_face_dial": "Cadran à arc coloré",
+  "lockscreen_face_hourglass": "Sablier",
+  "lockscreen_face_digital": "Grands chiffres",
+  "lockscreen_color": "Couleur de l'horloge",
+  "lockscreen_preview": "Aperçu",
+  "lock_open_app": "Ouvrir Aljoodi",
+  "lock_swipe_up": "Glissez vers le haut",
+  "lock_tasbeeh_page": "Horloge et tasbih",
+  "lock_next_title": "Prochaine prière",
 };

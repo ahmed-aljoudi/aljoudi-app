@@ -2007,4 +2007,20 @@ const Map<String, String> kStringsId = {
   "printed_remove_msg":
       "Halaman akan dihapus dari ponsel dan Mushaf kembali ke huruf. Anda bisa mengunduhnya lagi nanti.",
   "printed_pick_ayah": "Ayat di halaman ini",
+  "lockscreen_title": "Layar Aljoodi di atas kunci",
+  "lockscreen_hint":
+      "Setiap ponsel dinyalakan, jam besar salat berikutnya dan tasbih muncul. Geser ke atas untuk kembali ke kunci biasa.",
+  "lockscreen_need_perm":
+      "Aktifkan \"Tampilkan di atas aplikasi lain\" untuk Aljoodi.",
+  "lockscreen_allow": "Izinkan",
+  "lockscreen_face": "Gaya jam",
+  "lockscreen_face_dial": "Dial dengan busur berwarna",
+  "lockscreen_face_hourglass": "Jam pasir",
+  "lockscreen_face_digital": "Angka besar",
+  "lockscreen_color": "Warna jam",
+  "lockscreen_preview": "Lihat sekarang",
+  "lock_open_app": "Buka Aljoodi",
+  "lock_swipe_up": "Geser ke atas",
+  "lock_tasbeeh_page": "Jam dan tasbih",
+  "lock_next_title": "Salat berikutnya",
 };

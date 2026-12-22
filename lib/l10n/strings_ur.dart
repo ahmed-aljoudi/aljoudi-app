@@ -1953,4 +1953,19 @@ const Map<String, String> kStringsUr = {
   "printed_remove_msg":
       "صفحات فون سے حذف ہو جائیں گے اور مصحف فونٹ پر واپس آ جائے گا۔ بعد میں دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔",
   "printed_pick_ayah": "اس صفحے کی آیات",
+  "lockscreen_title": "لاک کے اوپر الجودی اسکرین",
+  "lockscreen_hint":
+      "فون آن کرتے ہی اگلی نماز کی بڑی گھڑی اور تسبیح آئے گی۔ اوپر سوائپ کریں تو عام لاک آ جائے گا۔",
+  "lockscreen_need_perm": "الجودی کے لیے «دوسری ایپس کے اوپر دکھائیں» آن کریں۔",
+  "lockscreen_allow": "اجازت دیں",
+  "lockscreen_face": "گھڑی کا انداز",
+  "lockscreen_face_dial": "رنگین قوس والی ڈائل",
+  "lockscreen_face_hourglass": "ریت گھڑی",
+  "lockscreen_face_digital": "بڑے ہندسے",
+  "lockscreen_color": "گھڑی کا رنگ",
+  "lockscreen_preview": "ابھی دیکھیں",
+  "lock_open_app": "الجودی کھولیں",
+  "lock_swipe_up": "اوپر سوائپ کریں",
+  "lock_tasbeeh_page": "گھڑی اور تسبیح",
+  "lock_next_title": "اگلی نماز",
 };

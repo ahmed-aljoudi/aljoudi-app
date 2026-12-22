@@ -1954,4 +1954,20 @@ const Map<String, String> kStringsTr = {
   "printed_remove_msg":
       "Sayfalar telefondan silinir ve Mushaf yazı tipine döner. Sonra tekrar indirebilirsiniz.",
   "printed_pick_ayah": "Bu sayfanın ayetleri",
+  "lockscreen_title": "Kilit üstünde Aljoodi ekranı",
+  "lockscreen_hint":
+      "Telefonu her açtığınızda sonraki namaz için büyük saat ve tesbih çıkar. Normal kilide dönmek için yukarı kaydırın.",
+  "lockscreen_need_perm":
+      "Aljoodi için \"Diğer uygulamaların üzerinde göster\"i açın.",
+  "lockscreen_allow": "İzin ver",
+  "lockscreen_face": "Saat stili",
+  "lockscreen_face_dial": "Renkli yaylı kadran",
+  "lockscreen_face_hourglass": "Kum saati",
+  "lockscreen_face_digital": "Büyük rakamlar",
+  "lockscreen_color": "Saat rengi",
+  "lockscreen_preview": "Şimdi önizle",
+  "lock_open_app": "Aljoodi'yi aç",
+  "lock_swipe_up": "Yukarı kaydır",
+  "lock_tasbeeh_page": "Saat ve tesbih",
+  "lock_next_title": "Sonraki namaz",
 };

@@ -1996,4 +1996,20 @@ const Map<String, String> kStringsSw = {
   "printed_remove_msg":
       "Kurasa zitafutwa kwenye simu na Msahafu utarudi kwenye fonti. Unaweza kuzipakua tena baadaye.",
   "printed_pick_ayah": "Aya za ukurasa huu",
+  "lockscreen_title": "Skrini ya Aljoodi juu ya kufuli",
+  "lockscreen_hint":
+      "Kila unapowasha simu, saa kubwa ya swala ijayo na tasbihi huonekana. Telezesha juu kurudi kwenye kufuli la kawaida.",
+  "lockscreen_need_perm":
+      "Washa \"Onyesha juu ya programu nyingine\" kwa Aljoodi.",
+  "lockscreen_allow": "Ruhusu",
+  "lockscreen_face": "Mtindo wa saa",
+  "lockscreen_face_dial": "Piga yenye tao la rangi",
+  "lockscreen_face_hourglass": "Saa ya mchanga",
+  "lockscreen_face_digital": "Tarakimu kubwa",
+  "lockscreen_color": "Rangi ya saa",
+  "lockscreen_preview": "Tazama sasa",
+  "lock_open_app": "Fungua Aljoodi",
+  "lock_swipe_up": "Telezesha juu",
+  "lock_tasbeeh_page": "Saa na tasbihi",
+  "lock_next_title": "Swala ijayo",
 };

@@ -2004,4 +2004,19 @@ const Map<String, String> kStringsPt = {
   "printed_remove_msg":
       "As páginas serão apagadas do telefone e o Mushaf volta à fonte. Pode baixá-las de novo depois.",
   "printed_pick_ayah": "Versículos desta página",
+  "lockscreen_title": "Tela Aljoodi sobre o bloqueio",
+  "lockscreen_hint":
+      "Sempre que liga o telefone, aparecem um relógio grande da próxima oração e o tasbih. Deslize para cima para voltar ao bloqueio.",
+  "lockscreen_need_perm": "Ative «Sobrepor a outros apps» para o Aljoodi.",
+  "lockscreen_allow": "Permitir",
+  "lockscreen_face": "Estilo do relógio",
+  "lockscreen_face_dial": "Mostrador com arco colorido",
+  "lockscreen_face_hourglass": "Ampulheta",
+  "lockscreen_face_digital": "Dígitos grandes",
+  "lockscreen_color": "Cor do relógio",
+  "lockscreen_preview": "Ver agora",
+  "lock_open_app": "Abrir Aljoodi",
+  "lock_swipe_up": "Deslize para cima",
+  "lock_tasbeeh_page": "Relógio e tasbih",
+  "lock_next_title": "Próxima oração",
 };

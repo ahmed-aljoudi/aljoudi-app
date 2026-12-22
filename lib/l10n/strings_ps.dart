@@ -1943,4 +1943,19 @@ const Map<String, String> kStringsPs = {
   "printed_remove_msg":
       "پاڼې له تلیفون څخه ړنګېږي او مصحف بېرته فونټ ته ځي. وروسته یې بیا ښکته کولی شئ.",
   "printed_pick_ayah": "د دې پاڼې آیتونه",
+  "lockscreen_title": "د قفل پر سر د الجودي پرده",
+  "lockscreen_hint":
+      "هر ځل چې تلیفون روښانه کړئ، د راتلونکي لمانځه لویه ګړۍ او تسبیح راځي. عادي قفل ته د راتلو لپاره پورته یې کش کړئ.",
+  "lockscreen_need_perm": "د الجودي لپاره «د نورو اپونو پر سر ښودل» فعال کړئ.",
+  "lockscreen_allow": "اجازه",
+  "lockscreen_face": "د ګړۍ بڼه",
+  "lockscreen_face_dial": "رنګین کمان لرونکی ډایل",
+  "lockscreen_face_hourglass": "شګه ګړۍ",
+  "lockscreen_face_digital": "لوی عددونه",
+  "lockscreen_color": "د ګړۍ رنګ",
+  "lockscreen_preview": "اوس یې وګورئ",
+  "lock_open_app": "الجودي پرانیزئ",
+  "lock_swipe_up": "پورته یې کش کړئ",
+  "lock_tasbeeh_page": "ګړۍ او تسبیح",
+  "lock_next_title": "راتلونکی لمونځ",
 };

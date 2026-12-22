@@ -2015,4 +2015,20 @@ const Map<String, String> kStringsMl = {
   "printed_remove_msg":
       "പേജുകൾ ഫോണിൽനിന്ന് നീക്കും, മുസ്ഹഫ് ഫോണ്ടിലേക്ക് മടങ്ങും. പിന്നീട് വീണ്ടും ഡൗൺലോഡ് ചെയ്യാം.",
   "printed_pick_ayah": "ഈ പേജിലെ ആയത്തുകൾ",
+  "lockscreen_title": "ലോക്കിന് മുകളിൽ അൽജൂദി സ്ക്രീൻ",
+  "lockscreen_hint":
+      "ഫോൺ ഓണാക്കുമ്പോഴെല്ലാം അടുത്ത നമസ്കാരത്തിന്റെ വലിയ ഘടികാരവും തസ്ബീഹും വരും. സാധാരണ ലോക്കിലേക്ക് മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്യുക.",
+  "lockscreen_need_perm":
+      "അൽജൂദിക്ക് «മറ്റ് ആപ്പുകൾക്ക് മുകളിൽ കാണിക്കുക» ഓണാക്കുക.",
+  "lockscreen_allow": "അനുവദിക്കുക",
+  "lockscreen_face": "ഘടികാര ശൈലി",
+  "lockscreen_face_dial": "നിറമുള്ള ചാപമുള്ള ഡയൽ",
+  "lockscreen_face_hourglass": "മണൽ ഘടികാരം",
+  "lockscreen_face_digital": "വലിയ അക്കങ്ങൾ",
+  "lockscreen_color": "ഘടികാര നിറം",
+  "lockscreen_preview": "ഇപ്പോൾ കാണുക",
+  "lock_open_app": "അൽജൂദി തുറക്കുക",
+  "lock_swipe_up": "മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്യുക",
+  "lock_tasbeeh_page": "ഘടികാരവും തസ്ബീഹും",
+  "lock_next_title": "അടുത്ത നമസ്കാരം",
 };

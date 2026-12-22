@@ -1990,4 +1990,19 @@ const Map<String, String> kStringsHa = {
   "printed_remove_msg":
       "Za a goge shafukan daga waya, Mus'hafi zai koma rubutu. Za ka iya sake saukewa daga baya.",
   "printed_pick_ayah": "Ayoyin wannan shafi",
+  "lockscreen_title": "Allon Aljoodi a kan kulle",
+  "lockscreen_hint":
+      "Duk lokacin da ka kunna waya, babban agogon sallah mai zuwa da carbi suna bayyana. Ja sama don komawa kulle na yau da kullum.",
+  "lockscreen_need_perm": "Kunna \"Nuna a kan sauran manhajoji\" don Aljoodi.",
+  "lockscreen_allow": "Ba da izini",
+  "lockscreen_face": "Salon agogo",
+  "lockscreen_face_dial": "Fuskar agogo mai baka mai launi",
+  "lockscreen_face_hourglass": "Agogon yashi",
+  "lockscreen_face_digital": "Manyan lambobi",
+  "lockscreen_color": "Launin agogo",
+  "lockscreen_preview": "Duba yanzu",
+  "lock_open_app": "Bude Aljoodi",
+  "lock_swipe_up": "Ja sama",
+  "lock_tasbeeh_page": "Agogo da carbi",
+  "lock_next_title": "Sallah mai zuwa",
 };

@@ -1987,4 +1987,20 @@ const Map<String, String> kStringsSq = {
   "printed_remove_msg":
       "Faqet do të fshihen nga telefoni dhe Mushafi kthehet te shkronja. Mund t'i shkarkoni sërish më vonë.",
   "printed_pick_ayah": "Ajetet e kësaj faqeje",
+  "lockscreen_title": "Ekrani Aljoodi mbi kyçjen",
+  "lockscreen_hint":
+      "Sa herë ndizni telefonin, shfaqen një orë e madhe për namazin e radhës dhe tesbihu. Rrëshqit lart për kyçjen normale.",
+  "lockscreen_need_perm":
+      "Aktivizoni \"Shfaq mbi aplikacionet e tjera\" për Aljoodi.",
+  "lockscreen_allow": "Lejo",
+  "lockscreen_face": "Stili i orës",
+  "lockscreen_face_dial": "Fushë me hark me ngjyrë",
+  "lockscreen_face_hourglass": "Orë rëre",
+  "lockscreen_face_digital": "Shifra të mëdha",
+  "lockscreen_color": "Ngjyra e orës",
+  "lockscreen_preview": "Shiko tani",
+  "lock_open_app": "Hap Aljoodi",
+  "lock_swipe_up": "Rrëshqit lart",
+  "lock_tasbeeh_page": "Ora dhe tesbihu",
+  "lock_next_title": "Namazi i radhës",
 };

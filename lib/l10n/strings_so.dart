@@ -2031,4 +2031,19 @@ const Map<String, String> kStringsSo = {
   "printed_remove_msg":
       "Bogagga waa laga tirtirayaa taleefanka, Kitaabkuna wuxuu ku noqonayaa farta. Mar kale ayaad soo dejin kartaa.",
   "printed_pick_ayah": "Aayadaha boggan",
+  "lockscreen_title": "Shaashadda Aljoodi ee quful-ka dushiisa",
+  "lockscreen_hint":
+      "Mar kasta oo aad shiddo taleefanka, saacad weyn oo salaadda xigta iyo tusbaxa ayaa soo baxa. Kor u jiid si aad ugu noqoto qufulka caadiga.",
+  "lockscreen_need_perm": "Daar \"Ku muuji apps-ka kale dushooda\" Aljoodi.",
+  "lockscreen_allow": "Oggolow",
+  "lockscreen_face": "Qaabka saacadda",
+  "lockscreen_face_dial": "Wajiga leh qaanso midab leh",
+  "lockscreen_face_hourglass": "Saacad ciid",
+  "lockscreen_face_digital": "Lambar waaweyn",
+  "lockscreen_color": "Midabka saacadda",
+  "lockscreen_preview": "Hadda eeg",
+  "lock_open_app": "Fur Aljoodi",
+  "lock_swipe_up": "Kor u jiid",
+  "lock_tasbeeh_page": "Saacadda iyo tusbaxa",
+  "lock_next_title": "Salaadda xigta",
 };

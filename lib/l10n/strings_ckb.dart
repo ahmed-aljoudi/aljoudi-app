@@ -1971,4 +1971,19 @@ const Map<String, String> kStringsCkb = {
   "printed_remove_msg":
       "لاپەڕەکان لە مۆبایل دەسڕدرێنەوە و موسحەف دەگەڕێتەوە بۆ فۆنت. دواتر دەتوانیت دووبارە دایانبگریت.",
   "printed_pick_ayah": "ئایەتەکانی ئەم لاپەڕەیە",
+  "lockscreen_title": "شاشەی ئەلجودی لەسەر قوفڵ",
+  "lockscreen_hint":
+      "هەر جارێک مۆبایل هەڵبکەیت، کاتژمێرێکی گەورە بۆ نوێژی داهاتوو و تەسبیح دەردەکەون. بۆ قوفڵی ئاسایی بۆ سەرەوە ڕایبکێشە.",
+  "lockscreen_need_perm": "«پیشاندان لەسەر ئەپەکانی تر» بۆ ئەلجودی چالاک بکە.",
+  "lockscreen_allow": "ڕێگەدان",
+  "lockscreen_face": "شێوەی کاتژمێر",
+  "lockscreen_face_dial": "ڕووکار بە کەوانەی ڕەنگاوڕەنگ",
+  "lockscreen_face_hourglass": "کاتژمێری لم",
+  "lockscreen_face_digital": "ژمارەی گەورە",
+  "lockscreen_color": "ڕەنگی کاتژمێر",
+  "lockscreen_preview": "ئێستا ببینە",
+  "lock_open_app": "ئەلجودی بکەرەوە",
+  "lock_swipe_up": "بۆ سەرەوە ڕایبکێشە",
+  "lock_tasbeeh_page": "کاتژمێر و تەسبیح",
+  "lock_next_title": "نوێژی داهاتوو",
 };

@@ -1,0 +1,478 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/strings.dart';
+import '../screens/tasbeeh_screen.dart';
+import '../services/prayer_service.dart';
+import '../services/settings_service.dart';
+import '../theme/app_theme.dart';
+import '../utils/arabic.dart';
+import '../widgets/tasbeeh_looks.dart';
+import '../widgets/hourglass.dart';
+
+/// «شاشة الجودي» فوق قفل الموبايل: تطلع كل ما يشتغل الموبايل (اختيارية).
+/// صفحتين بالسحب يمين ويسار: الساعة الكبيرة للصلاة القادمة، والمسبحة نفسها
+/// اللي بالتطبيق (نفس العدّاد). سحبة لفوك ترجّع قفل الموبايل العادي.
+class LockScreenPage extends StatefulWidget {
+  const LockScreenPage({super.key, this.onClose, this.onOpenApp});
+
+  /// يسكّر الشاشة ويرجع لقفل الموبايل
+  final VoidCallback? onClose;
+
+  /// يفتح التطبيق (بعد ما يفتح الموبايل)
+  final VoidCallback? onOpenApp;
+
+  /// ألوان الساعة (مثل الفيديو: أحمر، وغيره)
+  static const colors = <String, Color>{
+    'red': Color(0xFFE53935),
+    'amber': Color(0xFFFFA726),
+    'gold': Color(0xFFD4AF37),
+    'emerald': Color(0xFF2FB57A),
+    'sky': Color(0xFF42A5F5),
+    'rose': Color(0xFFEC6A9C),
+    'violet': Color(0xFF9C6BFF),
+  };
+
+  /// أشكال الساعة: قرص بقوس ملوّن، ساعة رملية، أرقام كبيرة
+  static const faces = ['dial', 'hourglass', 'digital'];
+
+  @override
+  State<LockScreenPage> createState() => _LockScreenPageState();
+}
+
+class _LockScreenPageState extends State<LockScreenPage> {
+  Timer? _tick;
+  final _pages = PageController();
+  double _drag = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    _pages.dispose();
+    super.dispose();
+  }
+
+  void _close() {
+    HapticFeedback.selectionClick();
+    widget.onClose?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final color =
+        LockScreenPage.colors[s.lockScreenColor] ??
+        LockScreenPage.colors['red']!;
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onVerticalDragUpdate: (d) => _drag += d.delta.dy,
+        onVerticalDragEnd: (_) {
+          if (_drag < -90) _close();
+          _drag = 0;
+        },
+        child: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: PageView(
+                  controller: _pages,
+                  children: [
+                    _ClockFace(settings: s, color: color),
+                    // نفس مسبحة التطبيق (نفس العدّاد والشكل)، بحجم كبير
+                    _LockTasbeeh(settings: s, color: color),
+                  ],
+                ),
+              ),
+              _Bottom(
+                color: color,
+                onClose: _close,
+                onOpenApp: widget.onOpenApp,
+                pages: _pages,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Bottom extends StatelessWidget {
+  const _Bottom({
+    required this.color,
+    required this.onClose,
+    required this.pages,
+    this.onOpenApp,
+  });
+
+  final Color color;
+  final VoidCallback onClose;
+  final VoidCallback? onOpenApp;
+  final PageController pages;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+      child: Row(
+        children: [
+          IconButton(
+            key: const ValueKey('lock_open_app'),
+            tooltip: context.tr('lock_open_app'),
+            onPressed: onOpenApp,
+            icon: const Icon(Icons.home_rounded, color: Colors.white70),
+          ),
+          Expanded(
+            child: InkWell(
+              key: const ValueKey('lock_close'),
+              onTap: onClose,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.keyboard_arrow_up_rounded, color: color, size: 30),
+                  Text(
+                    context.tr('lock_swipe_up'),
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          IconButton(
+            key: const ValueKey('lock_switch_page'),
+            tooltip: context.tr('lock_tasbeeh_page'),
+            onPressed: () {
+              final p = pages.hasClients ? (pages.page ?? 0).round() : 0;
+              pages.animateToPage(
+                p == 0 ? 1 : 0,
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeOut,
+              );
+            },
+            icon: const Icon(Icons.swap_horiz_rounded, color: Colors.white70),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// الساعة الكبيرة: الصلاة القادمة ووقتها، والباقي لها
+class _ClockFace extends StatelessWidget {
+  const _ClockFace({required this.settings, required this.color});
+  final SettingsService settings;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = settings;
+    final now = PrayerService.now();
+    final next = PrayerService.next(s);
+    final left = next.time.difference(now);
+    final frac = PrayerService.elapsedFraction(s).clamp(0.0, 1.0);
+    final face = LockScreenPage.faces.contains(s.lockScreenFace)
+        ? s.lockScreenFace
+        : 'dial';
+    final countdown = Arabic.countdown(left, arabicDigits: context.isAr);
+    final size = MediaQuery.of(context).size;
+    final dial = math.min(size.width * 0.86, size.height * 0.5);
+
+    Widget clock;
+    switch (face) {
+      case 'hourglass':
+        clock = Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            HourglassView(
+              key: const ValueKey('lock_hourglass'),
+              fraction: frac,
+              height: dial * 0.9,
+              sand: color,
+            ),
+            const SizedBox(width: 18),
+            _BigCount(text: countdown, color: color, size: dial * 0.16),
+          ],
+        );
+      case 'digital':
+        clock = Column(
+          key: const ValueKey('lock_digital'),
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FittedBox(
+              child: Text(
+                context.time(now),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: dial * 0.3,
+                  fontWeight: FontWeight.w300,
+                ),
+              ),
+            ),
+            _BigCount(text: countdown, color: color, size: dial * 0.14),
+          ],
+        );
+      default:
+        clock = SizedBox(
+          key: const ValueKey('lock_dial'),
+          width: dial,
+          height: dial,
+          child: CustomPaint(
+            painter: LockDialPainter(remaining: 1 - frac, color: color),
+            child: Center(
+              child: _BigCount(
+                text: countdown,
+                color: Colors.white,
+                size: dial * 0.2,
+              ),
+            ),
+          ),
+        );
+    }
+
+    return Column(
+      children: [
+        const SizedBox(height: 18),
+        Text(
+          context.tr('lock_next_title'),
+          style: const TextStyle(color: Colors.white70, fontSize: 18),
+        ),
+        const SizedBox(height: 4),
+        FittedBox(
+          child: Text(
+            context.prayer(next.prayer),
+            style: TextStyle(
+              color: color,
+              fontSize: 48,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        Text(
+          context.time(next.time),
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 34,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        Expanded(
+          child: Center(
+            child: FittedBox(fit: BoxFit.scaleDown, child: clock),
+          ),
+        ),
+        Text(
+          context.tr('home_time_left'),
+          style: const TextStyle(color: Colors.white60, fontSize: 16),
+        ),
+        const SizedBox(height: 8),
+      ],
+    );
+  }
+}
+
+class _BigCount extends StatelessWidget {
+  const _BigCount({
+    required this.text,
+    required this.color,
+    required this.size,
+  });
+  final String text;
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    textDirection: TextDirection.ltr,
+    style: TextStyle(
+      color: color,
+      fontSize: size,
+      fontWeight: FontWeight.w300,
+      letterSpacing: 1.5,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    ),
+  );
+}
+
+/// قرص أسود بشرطات حوله، وقوس ملوّن بقدر الوقت الباقي للصلاة القادمة
+/// (مثل الفيديو اللي دزّه: القوس يصغر كل ما يقرب الأذان).
+class LockDialPainter extends CustomPainter {
+  LockDialPainter({required this.remaining, required this.color});
+  final double remaining;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2;
+    // القرص
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..shader = RadialGradient(
+          colors: const [Color(0xFF2A2A2E), Color(0xFF0B0B0D)],
+          stops: const [0.2, 1],
+        ).createShader(Rect.fromCircle(center: c, radius: r)),
+    );
+    canvas.drawCircle(
+      c,
+      r - 1,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = const Color(0xFF3A3A40),
+    );
+    // الشرطات
+    const ticks = 120;
+    final tick = Paint()..strokeCap = StrokeCap.round;
+    for (var i = 0; i < ticks; i++) {
+      final a = -math.pi / 2 + 2 * math.pi * i / ticks;
+      final long = i % 10 == 0;
+      final inner = r * (long ? 0.80 : 0.85);
+      tick
+        ..color = long ? const Color(0xFF8A8A92) : const Color(0xFF55555C)
+        ..strokeWidth = long ? 2.4 : 1.2;
+      canvas.drawLine(
+        c + Offset(math.cos(a), math.sin(a)) * inner,
+        c + Offset(math.cos(a), math.sin(a)) * (r * 0.92),
+        tick,
+      );
+    }
+    // القوس الملوّن (الباقي)
+    final sweep = 2 * math.pi * remaining.clamp(0.0, 1.0);
+    if (sweep > 0.01) {
+      final rect = Rect.fromCircle(center: c, radius: r * 0.735);
+      canvas.drawArc(
+        rect,
+        -math.pi / 2,
+        sweep,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = r * 0.12
+          ..strokeCap = StrokeCap.butt
+          ..shader = SweepGradient(
+            endAngle: sweep,
+            colors: [color.withValues(alpha: 0.15), color],
+            transform: const GradientRotation(-math.pi / 2),
+          ).createShader(rect),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(LockDialPainter old) =>
+      old.remaining != remaining || old.color != color;
+}
+
+/// المسبحة بقفل الشاشة: الذكر بخط كبير، والخرز كبير، والدكّة بأي مكان تعدّ.
+/// العدّاد نفسه اللي بالتطبيق.
+class _LockTasbeeh extends StatefulWidget {
+  const _LockTasbeeh({required this.settings, required this.color});
+  final SettingsService settings;
+  final Color color;
+
+  @override
+  State<_LockTasbeeh> createState() => _LockTasbeehState();
+}
+
+class _LockTasbeehState extends State<_LockTasbeeh> {
+  int _i = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.settings;
+    final all = allTasbeeh(s);
+    final p = all[_i % all.length];
+    final count = s.tasbeehCount(p.key);
+    final target = tasbeehTargetFor(s, p);
+    final look = const ['ring', 'disc', 'amber'].contains(s.tasbeehLook)
+        ? s.tasbeehLook
+        : 'amber';
+    final size = MediaQuery.of(context).size;
+    final big = math.min(size.width * 0.82, size.height * 0.46);
+    return GestureDetector(
+      key: const ValueKey('lock_tasbeeh'),
+      behavior: HitTestBehavior.opaque,
+      onTap: () => tasbeehCount(s, p.key, target: target),
+      child: Column(
+        children: [
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              IconButton(
+                tooltip: context.tr('tasbeeh_title'),
+                onPressed: () =>
+                    setState(() => _i = (_i + all.length - 1) % all.length),
+                icon: const Icon(
+                  Icons.chevron_right_rounded,
+                  color: Colors.white70,
+                  size: 34,
+                ),
+              ),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    p.text,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: AppTheme.duaFont,
+                      color: widget.color,
+                      fontSize: 40,
+                      height: 1.6,
+                    ),
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: context.tr('tasbeeh_title'),
+                onPressed: () => setState(() => _i = (_i + 1) % all.length),
+                icon: const Icon(
+                  Icons.chevron_left_rounded,
+                  color: Colors.white70,
+                  size: 34,
+                ),
+              ),
+            ],
+          ),
+          Expanded(
+            child: Center(
+              child: TasbeehLookView(
+                look: look,
+                count: count,
+                target: target,
+                size: big,
+                color: Color(SettingsService.beadColors[s.beadColor]!),
+                onTap: () => tasbeehCount(s, p.key, target: target),
+              ),
+            ),
+          ),
+          Text(
+            '${context.num(count)} / ${context.num(target)}',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: big * 0.16,
+              fontWeight: FontWeight.w300,
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+}

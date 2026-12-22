@@ -398,7 +398,7 @@ class NotificationService {
           (s.kahfOn ? 1 : 0) +
           (s.tarteelRemindOn ? 1 : 0) +
           (s.duaForUsOn ? 1 : 0) +
-          (s.lockTimesOn ? 5 * _lockSteps(s) : 0) +
+          (s.lockTimesShown ? 5 * _lockSteps(s) : 0) +
           (s.khatmaRemindOn && s.hasKhatma ? 1 : 0) +
           (s.fastReminders.isNotEmpty || s.suhoorOn || s.iftarOn ? 1 : 0) +
           (Fasting.isRamadan(now, s.hijriOffset) ||
@@ -461,7 +461,7 @@ class NotificationService {
       final adhanAlarms = <Map<String, Object?>>[];
 
       final dials = await _lockDials(s, now, days);
-      if (s.lockTimesOn) await _showLockNow(s, dial: dials['now']);
+      if (s.lockTimesShown) await _showLockNow(s, dial: dials['now']);
 
       for (var d = 0; d < days; d++) {
         final day = DateTime(now.year, now.month, now.day + d);
@@ -592,7 +592,7 @@ class NotificationService {
         }
 
         // أوقات الصلاة بقفل الشاشة: إشعار هادئ يتبدّل وقت كل صلاة
-        if (s.lockTimesOn) {
+        if (s.lockTimesShown) {
           final five = [
             for (final p in PrayerName.values)
               if (p.isPrayer) p,
@@ -985,7 +985,7 @@ class NotificationService {
     ];
     final lang = s.language;
     final names = [for (final p in five) Strings.get(lang, 'prayer_${p.key}')];
-    if (!s.lockTimesOn || !s.lockClock) {
+    if (!s.lockTimesShown || !s.lockClock) {
       await WidgetService.lockDials(
         const [],
         names,

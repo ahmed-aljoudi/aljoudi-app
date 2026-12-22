@@ -1994,4 +1994,20 @@ const Map<String, String> kStringsUz = {
   "printed_remove_msg":
       "Sahifalar telefondan o'chiriladi va Mushaf shriftga qaytadi. Keyin yana yuklab olishingiz mumkin.",
   "printed_pick_ayah": "Ushbu sahifadagi oyatlar",
+  "lockscreen_title": "Qulf ustida Aljoodi ekrani",
+  "lockscreen_hint":
+      "Telefon yoqilganda keyingi namoz uchun katta soat va tasbeh chiqadi. Oddiy qulfga qaytish uchun yuqoriga suring.",
+  "lockscreen_need_perm":
+      "Aljoodi uchun \"Boshqa ilovalar ustidan ko'rsatish\"ni yoqing.",
+  "lockscreen_allow": "Ruxsat",
+  "lockscreen_face": "Soat ko'rinishi",
+  "lockscreen_face_dial": "Rangli yoyli siferblat",
+  "lockscreen_face_hourglass": "Qum soati",
+  "lockscreen_face_digital": "Katta raqamlar",
+  "lockscreen_color": "Soat rangi",
+  "lockscreen_preview": "Hozir ko'rish",
+  "lock_open_app": "Aljoodi-ni ochish",
+  "lock_swipe_up": "Yuqoriga suring",
+  "lock_tasbeeh_page": "Soat va tasbeh",
+  "lock_next_title": "Keyingi namoz",
 };

@@ -1826,4 +1826,19 @@ const Map<String, String> kStringsAr = {
   "printed_remove_msg":
       "الصفحات تنمسح من الموبايل، والمصحف يرجع بالخط. تكدر تنزلها مرة ثانية بعدين.",
   "printed_pick_ayah": "آيات هاي الصفحة",
+  "lockscreen_title": "شاشة الجودي فوق القفل",
+  "lockscreen_hint":
+      "كل ما تشغّل الموبايل تطلع ساعة كبيرة للصلاة القادمة والمسبحة. سحبة لفوق ترجعك للقفل العادي.",
+  "lockscreen_need_perm": "تحتاج تفعّل «الظهور فوق التطبيقات» للجودي.",
+  "lockscreen_allow": "تفعيل",
+  "lockscreen_face": "شكل الساعة",
+  "lockscreen_face_dial": "قرص بقوس ملوّن",
+  "lockscreen_face_hourglass": "ساعة رملية",
+  "lockscreen_face_digital": "أرقام كبيرة",
+  "lockscreen_color": "لون الساعة",
+  "lockscreen_preview": "شوفها هسه",
+  "lock_open_app": "افتح الجودي",
+  "lock_swipe_up": "اسحب لفوق",
+  "lock_tasbeeh_page": "الساعة والمسبحة",
+  "lock_next_title": "الصلاة القادمة",
 };

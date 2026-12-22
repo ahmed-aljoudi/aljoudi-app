@@ -1971,4 +1971,20 @@ const Map<String, String> kStringsAz = {
   "printed_remove_msg":
       "Səhifələr telefondan silinəcək və Mushaf şriftə qayıdacaq. Sonra yenidən yükləyə bilərsiniz.",
   "printed_pick_ayah": "Bu səhifənin ayələri",
+  "lockscreen_title": "Kilid üstündə Aljoodi ekranı",
+  "lockscreen_hint":
+      "Telefonu hər açanda növbəti namaz üçün böyük saat və təsbeh çıxır. Adi kilidə qayıtmaq üçün yuxarı sürüşdürün.",
+  "lockscreen_need_perm":
+      "Aljoodi üçün \"Digər tətbiqlərin üzərində göstər\"i aktiv edin.",
+  "lockscreen_allow": "İcazə ver",
+  "lockscreen_face": "Saat üslubu",
+  "lockscreen_face_dial": "Rəngli qövslü siferblat",
+  "lockscreen_face_hourglass": "Qum saatı",
+  "lockscreen_face_digital": "Böyük rəqəmlər",
+  "lockscreen_color": "Saat rəngi",
+  "lockscreen_preview": "İndi bax",
+  "lock_open_app": "Aljoodi-ni aç",
+  "lock_swipe_up": "Yuxarı sürüşdür",
+  "lock_tasbeeh_page": "Saat və təsbeh",
+  "lock_next_title": "Növbəti namaz",
 };

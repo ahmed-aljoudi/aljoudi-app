@@ -1975,4 +1975,20 @@ const Map<String, String> kStringsBs = {
   "printed_remove_msg":
       "Stranice će biti obrisane s telefona i mushaf se vraća na font. Možete ih kasnije ponovo preuzeti.",
   "printed_pick_ayah": "Ajeti na ovoj stranici",
+  "lockscreen_title": "Aljoodi ekran preko zaključavanja",
+  "lockscreen_hint":
+      "Svaki put kad upalite telefon pojave se veliki sat za sljedeći namaz i tespih. Prevucite gore za obično zaključavanje.",
+  "lockscreen_need_perm":
+      "Uključite \"Prikaz preko drugih aplikacija\" za Aljoodi.",
+  "lockscreen_allow": "Dozvoli",
+  "lockscreen_face": "Stil sata",
+  "lockscreen_face_dial": "Brojčanik s obojenim lukom",
+  "lockscreen_face_hourglass": "Pješčani sat",
+  "lockscreen_face_digital": "Velike cifre",
+  "lockscreen_color": "Boja sata",
+  "lockscreen_preview": "Pregledaj sada",
+  "lock_open_app": "Otvori Aljoodi",
+  "lock_swipe_up": "Prevuci gore",
+  "lock_tasbeeh_page": "Sat i tespih",
+  "lock_next_title": "Sljedeći namaz",
 };

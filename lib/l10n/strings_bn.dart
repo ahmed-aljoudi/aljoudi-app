@@ -1954,4 +1954,19 @@ const Map<String, String> kStringsBn = {
   "printed_remove_msg":
       "পৃষ্ঠাগুলো ফোন থেকে মুছে যাবে, মুসহাফ আবার ফন্টে ফিরবে। পরে আবার ডাউনলোড করতে পারবেন।",
   "printed_pick_ayah": "এই পৃষ্ঠার আয়াত",
+  "lockscreen_title": "লকের উপর আলজুদি স্ক্রিন",
+  "lockscreen_hint":
+      "ফোন চালু করলেই পরবর্তী নামাজের বড় ঘড়ি ও তাসবিহ আসবে। সাধারণ লকে ফিরতে উপরে সোয়াইপ করুন।",
+  "lockscreen_need_perm": "আলজুদির জন্য «অন্য অ্যাপের উপরে দেখান» চালু করুন।",
+  "lockscreen_allow": "অনুমতি দিন",
+  "lockscreen_face": "ঘড়ির ধরন",
+  "lockscreen_face_dial": "রঙিন বৃত্তচাপসহ ডায়াল",
+  "lockscreen_face_hourglass": "বালিঘড়ি",
+  "lockscreen_face_digital": "বড় সংখ্যা",
+  "lockscreen_color": "ঘড়ির রং",
+  "lockscreen_preview": "এখন দেখুন",
+  "lock_open_app": "আলজুদি খুলুন",
+  "lock_swipe_up": "উপরে সোয়াইপ করুন",
+  "lock_tasbeeh_page": "ঘড়ি ও তাসবিহ",
+  "lock_next_title": "পরবর্তী নামাজ",
 };
