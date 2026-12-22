@@ -14,7 +14,9 @@ import 'package:aljoodi/screens/tasbeeh_screen.dart';
 import 'package:aljoodi/screens/wasaya/wasaya_screen.dart';
 import 'package:aljoodi/screens/prayers/prayer_types_screen.dart';
 import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
+import 'package:aljoodi/screens/goals/goals_screen.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
+import 'package:aljoodi/screens/settings/reminders_screen.dart';
 import 'package:aljoodi/screens/settings/location_screen.dart';
 import 'package:aljoodi/screens/settings/widget_screen.dart';
 import 'package:aljoodi/screens/settings_screen.dart';
@@ -744,6 +746,65 @@ void main() {
         await t.pump(const Duration(milliseconds: 400));
       },
       extra: {'qadaOwed': 4, 'fastLog': '{"2026-12-14":"v","2026-12-18":"q"}'},
+    ),
+  );
+
+  testWidgets(
+    '125_goals_excuse',
+    (t) => shot(
+      t,
+      '125_goals_excuse',
+      const GoalsScreen(),
+      () async {
+        await t.drag(find.byType(Scrollable).last, const Offset(0, -260));
+        await t.pump(const Duration(milliseconds: 400));
+      },
+      extra: {
+        'goalsSelected': [
+          'five_prayers',
+          'parents',
+          'sadaqa',
+          'help_others',
+          'salawat',
+        ],
+        'goalsExcuseDays': [SettingsService.dayKey(DateTime.now())],
+      },
+    ),
+  );
+
+  testWidgets(
+    '126_backup',
+    (t) => shot(t, '126_backup', const SettingsScreen(), () async {
+      const k = ValueKey('backup_save');
+      for (var i = 0; i < 40 && find.byKey(k).evaluate().isEmpty; i++) {
+        await t.drag(find.byType(Scrollable).last, const Offset(0, -300));
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      await t.ensureVisible(find.byKey(k));
+      await t.drag(find.byType(Scrollable).last, const Offset(0, -350));
+      await t.pump(const Duration(milliseconds: 400));
+    }),
+  );
+
+  testWidgets(
+    '127_sunrise_alert',
+    (t) => shot(
+      t,
+      '127_sunrise_alert',
+      const RemindersScreen(),
+      () => scrollTo(t, const Key('sunrise_alert')),
+      extra: {'sunriseOn': true, 'sunriseMinutes': 15},
+    ),
+  );
+
+  testWidgets(
+    '128_black_night',
+    (t) => shot(
+      t,
+      '128_black_night',
+      Scaffold(body: HomeScreen(onOpenTab: (_) {})),
+      null,
+      extra: {'appTheme': 'dark', 'blackNight': true},
     ),
   );
 }

@@ -1864,7 +1864,7 @@ const Map<String, String> kStringsEn = {
   "backup_title": "My data",
   "backup_save": "Save a copy of my data",
   "backup_save_hint":
-      "Settings, bookmarks, tasbeeh, khatma, fasting and goals in one file you keep wherever you like",
+      "All your settings and records in one file you keep anywhere",
   "backup_restore": "Restore my data",
   "backup_restore_hint":
       "From a file you saved before, for example after changing phones",

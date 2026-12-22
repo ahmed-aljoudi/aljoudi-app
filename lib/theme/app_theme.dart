@@ -474,7 +474,9 @@ class AppColors {
   static Color get cream => dark ? _darkBg : palette.cream;
   // خلفية البطاقات والحقول والنوافذ
   static Color get surface => dark
-      ? (palette.nightSurface ?? const Color(0xFF241C17))
+      ? (black
+            ? Color.lerp(const Color(0xFF121212), palette.primaryDark, .08)!
+            : palette.nightSurface ?? const Color(0xFF241C17))
       : const Color(0xFFFFFFFF);
   // أبيض دائماً (للكتابة على الأشرطة والأزرار الملوّنة)
   static Color get white => const Color(0xFFFFFFFF);
