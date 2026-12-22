@@ -1991,4 +1991,9 @@ const Map<String, String> kStringsMs = {
   "backup_restored": "Data anda telah dipulihkan",
   "backup_bad_file": "Fail ini bukan salinan Aljoodi, tiada yang berubah",
   "backup_failed": "Gagal menyimpan, cuba lagi",
+  "a11y_less": "Kurangkan satu",
+  "a11y_more": "Tambah satu",
+  "a11y_clear_search": "Kosongkan carian",
+  "a11y_prev_ayah": "Ayat sebelumnya",
+  "a11y_next_ayah": "Ayat seterusnya",
 };

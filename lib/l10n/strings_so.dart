@@ -2010,4 +2010,9 @@ const Map<String, String> kStringsSo = {
   "backup_restored": "Xogtaada waa la soo celiyay",
   "backup_bad_file": "Faylkan ma aha nuqul Aljoodi, waxba isma beddelin",
   "backup_failed": "Lama kaydin, mar kale isku day",
+  "a11y_less": "Hal ka dhim",
+  "a11y_more": "Hal ku dar",
+  "a11y_clear_search": "Tirtir raadinta",
+  "a11y_prev_ayah": "Aayadda hore",
+  "a11y_next_ayah": "Aayadda xigta",
 };

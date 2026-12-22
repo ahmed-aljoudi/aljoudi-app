@@ -1933,4 +1933,9 @@ const Map<String, String> kStringsBn = {
   "backup_restored": "আপনার ডেটা ফিরে এসেছে",
   "backup_bad_file": "এই ফাইল আল-জুদির কপি নয়, কিছু বদলায়নি",
   "backup_failed": "সংরক্ষণ হয়নি, আবার চেষ্টা করুন",
+  "a11y_less": "একটি কমান",
+  "a11y_more": "একটি বাড়ান",
+  "a11y_clear_search": "অনুসন্ধান মুছুন",
+  "a11y_prev_ayah": "আগের আয়াত",
+  "a11y_next_ayah": "পরের আয়াত",
 };

@@ -446,6 +446,7 @@ class QadaCard extends StatelessWidget {
             ),
             IconButton(
               key: const Key('qada_minus'),
+              tooltip: context.tr('a11y_less'),
               icon: const Icon(Icons.remove_circle_outline),
               onPressed: s.qadaOwed > 0
                   ? () => s.setQadaOwed(s.qadaOwed - 1)
@@ -458,6 +459,7 @@ class QadaCard extends StatelessWidget {
             ),
             IconButton(
               key: const Key('qada_plus'),
+              tooltip: context.tr('a11y_more'),
               icon: const Icon(Icons.add_circle_outline),
               onPressed: () => s.setQadaOwed(s.qadaOwed + 1),
             ),

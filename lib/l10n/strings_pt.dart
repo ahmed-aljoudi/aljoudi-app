@@ -1983,4 +1983,9 @@ const Map<String, String> kStringsPt = {
   "backup_restored": "Seus dados foram restaurados",
   "backup_bad_file": "Este arquivo não é uma cópia do Aljoodi; nada mudou",
   "backup_failed": "Não foi possível salvar, tente de novo",
+  "a11y_less": "Diminuir um",
+  "a11y_more": "Aumentar um",
+  "a11y_clear_search": "Limpar pesquisa",
+  "a11y_prev_ayah": "Versículo anterior",
+  "a11y_next_ayah": "Próximo versículo",
 };

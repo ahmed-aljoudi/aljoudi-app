@@ -1961,4 +1961,9 @@ const Map<String, String> kStringsRu = {
   "backup_restored": "Данные восстановлены",
   "backup_bad_file": "Этот файл не копия Aljoodi, ничего не изменено",
   "backup_failed": "Не удалось сохранить, попробуйте снова",
+  "a11y_less": "Уменьшить на один",
+  "a11y_more": "Увеличить на один",
+  "a11y_clear_search": "Очистить поиск",
+  "a11y_prev_ayah": "Предыдущий аят",
+  "a11y_next_ayah": "Следующий аят",
 };

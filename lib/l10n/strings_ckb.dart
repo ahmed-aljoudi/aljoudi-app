@@ -1951,4 +1951,9 @@ const Map<String, String> kStringsCkb = {
   "backup_restored": "زانیارییەکانت گەڕێنرانەوە",
   "backup_bad_file": "ئەم فایلە کۆپیی الجودی نییە، هیچ نەگۆڕا",
   "backup_failed": "پاشەکەوت نەبوو، دووبارە هەوڵ بدە",
+  "a11y_less": "یەک کەم بکەوە",
+  "a11y_more": "یەک زیاد بکە",
+  "a11y_clear_search": "گەڕان بسڕەوە",
+  "a11y_prev_ayah": "ئایەتی پێشوو",
+  "a11y_next_ayah": "ئایەتی دواتر",
 };

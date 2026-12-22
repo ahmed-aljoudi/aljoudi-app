@@ -1950,4 +1950,9 @@ const Map<String, String> kStringsAz = {
   "backup_restored": "Məlumatların bərpa olundu",
   "backup_bad_file": "Bu fayl Aljoodi surəti deyil, heç nə dəyişmədi",
   "backup_failed": "Saxlanılmadı, yenidən cəhd et",
+  "a11y_less": "Bir azalt",
+  "a11y_more": "Bir artır",
+  "a11y_clear_search": "Axtarışı təmizlə",
+  "a11y_prev_ayah": "Əvvəlki ayə",
+  "a11y_next_ayah": "Növbəti ayə",
 };

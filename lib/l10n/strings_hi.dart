@@ -1941,4 +1941,9 @@ const Map<String, String> kStringsHi = {
   "backup_restored": "आपका डेटा वापस आ गया",
   "backup_bad_file": "यह फ़ाइल अल-जूदी की कॉपी नहीं, कुछ नहीं बदला",
   "backup_failed": "सेव नहीं हुआ, फिर कोशिश करें",
+  "a11y_less": "एक कम करें",
+  "a11y_more": "एक बढ़ाएँ",
+  "a11y_clear_search": "खोज साफ़ करें",
+  "a11y_prev_ayah": "पिछली आयत",
+  "a11y_next_ayah": "अगली आयत",
 };

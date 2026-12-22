@@ -1973,4 +1973,9 @@ const Map<String, String> kStringsUz = {
   "backup_restored": "Ma’lumotlaring tiklandi",
   "backup_bad_file": "Bu fayl Aljoodi nusxasi emas, hech narsa o‘zgarmadi",
   "backup_failed": "Saqlanmadi, qayta urinib ko‘r",
+  "a11y_less": "Bittaga kamaytir",
+  "a11y_more": "Bittaga oshir",
+  "a11y_clear_search": "Qidiruvni tozalash",
+  "a11y_prev_ayah": "Oldingi oyat",
+  "a11y_next_ayah": "Keyingi oyat",
 };

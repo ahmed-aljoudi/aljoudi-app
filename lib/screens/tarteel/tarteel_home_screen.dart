@@ -442,6 +442,7 @@ Future<void> showTarteelPlanSheet(BuildContext context) => showModalBottomSheet(
                 ),
                 IconButton(
                   key: const Key('tarteel_goal_minus'),
+                  tooltip: context.tr('a11y_less'),
                   icon: const Icon(Icons.remove_circle_outline),
                   onPressed: log.goalPages > 1
                       ? () => log.setGoal(log.goalPages - 1)
@@ -457,6 +458,7 @@ Future<void> showTarteelPlanSheet(BuildContext context) => showModalBottomSheet(
                 ),
                 IconButton(
                   key: const Key('tarteel_goal_plus'),
+                  tooltip: context.tr('a11y_more'),
                   icon: const Icon(Icons.add_circle_outline),
                   onPressed: log.goalPages < 20
                       ? () => log.setGoal(log.goalPages + 1)

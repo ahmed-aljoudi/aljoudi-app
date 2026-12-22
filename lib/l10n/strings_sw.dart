@@ -1975,4 +1975,9 @@ const Map<String, String> kStringsSw = {
   "backup_restored": "Data zako zimerejeshwa",
   "backup_bad_file": "Faili hili si nakala ya Aljoodi, hakuna kilichobadilika",
   "backup_failed": "Imeshindikana kuhifadhi, jaribu tena",
+  "a11y_less": "Punguza moja",
+  "a11y_more": "Ongeza moja",
+  "a11y_clear_search": "Futa utafutaji",
+  "a11y_prev_ayah": "Aya iliyotangulia",
+  "a11y_next_ayah": "Aya inayofuata",
 };

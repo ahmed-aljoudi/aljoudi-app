@@ -1933,4 +1933,9 @@ const Map<String, String> kStringsUr = {
   "backup_restored": "آپ کا ڈیٹا بحال ہو گیا",
   "backup_bad_file": "یہ فائل الجودی کی کاپی نہیں، کچھ نہیں بدلا",
   "backup_failed": "محفوظ نہیں ہوا، دوبارہ کوشش کریں",
+  "a11y_less": "ایک کم کریں",
+  "a11y_more": "ایک بڑھائیں",
+  "a11y_clear_search": "تلاش صاف کریں",
+  "a11y_prev_ayah": "پچھلی آیت",
+  "a11y_next_ayah": "اگلی آیت",
 };

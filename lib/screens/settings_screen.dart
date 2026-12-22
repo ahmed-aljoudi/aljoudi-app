@@ -1341,6 +1341,7 @@ class _OffsetRow extends StatelessWidget {
           const Spacer(),
           IconButton.filledTonal(
             onPressed: () => onChanged(value - 1),
+            tooltip: context.tr('a11y_less'),
             icon: const Icon(Icons.remove),
           ),
           SizedBox(
@@ -1354,6 +1355,7 @@ class _OffsetRow extends StatelessWidget {
           ),
           IconButton.filledTonal(
             onPressed: () => onChanged(value + 1),
+            tooltip: context.tr('a11y_more'),
             icon: const Icon(Icons.add),
           ),
         ],

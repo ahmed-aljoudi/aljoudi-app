@@ -1966,4 +1966,9 @@ const Map<String, String> kStringsSq = {
   "backup_restored": "Të dhënat u rikthyen",
   "backup_bad_file": "Ky skedar nuk është kopje e Aljoodi, asgjë nuk ndryshoi",
   "backup_failed": "Ruajtja nuk u krye, provo përsëri",
+  "a11y_less": "Ul me një",
+  "a11y_more": "Rrit me një",
+  "a11y_clear_search": "Pastro kërkimin",
+  "a11y_prev_ayah": "Ajeti i mëparshëm",
+  "a11y_next_ayah": "Ajeti tjetër",
 };

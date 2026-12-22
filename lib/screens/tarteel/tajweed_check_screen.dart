@@ -275,6 +275,7 @@ class _TajweedCheckScreenState extends State<TajweedCheckScreen> {
                 ),
                 IconButton(
                   key: const Key('tajweed_prev'),
+                  tooltip: context.tr('a11y_prev_ayah'),
                   icon: const Icon(Icons.chevron_right_rounded),
                   onPressed: _phase == _Phase.idle && _ayah > 1
                       ? () => _go(_surah, _ayah - 1)
@@ -286,6 +287,7 @@ class _TajweedCheckScreenState extends State<TajweedCheckScreen> {
                 ),
                 IconButton(
                   key: const Key('tajweed_next'),
+                  tooltip: context.tr('a11y_next_ayah'),
                   icon: const Icon(Icons.chevron_left_rounded),
                   onPressed: _phase == _Phase.idle && _ayah < _ayahCount
                       ? () => _go(_surah, _ayah + 1)

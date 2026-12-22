@@ -1874,4 +1874,9 @@ const Map<String, String> kStringsEn = {
   "backup_restored": "Your data is restored",
   "backup_bad_file": "This file isn’t an Aljoodi copy, so nothing changed",
   "backup_failed": "Saving didn’t work, please try again",
+  "a11y_less": "Decrease by one",
+  "a11y_more": "Increase by one",
+  "a11y_clear_search": "Clear search",
+  "a11y_prev_ayah": "Previous ayah",
+  "a11y_next_ayah": "Next ayah",
 };

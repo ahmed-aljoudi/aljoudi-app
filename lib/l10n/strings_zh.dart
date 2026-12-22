@@ -1736,4 +1736,9 @@ const Map<String, String> kStringsZh = {
   "backup_restored": "数据已恢复",
   "backup_bad_file": "此文件不是 Aljoodi 副本，未作任何更改",
   "backup_failed": "保存失败，请重试",
+  "a11y_less": "减一",
+  "a11y_more": "加一",
+  "a11y_clear_search": "清除搜索",
+  "a11y_prev_ayah": "上一节",
+  "a11y_next_ayah": "下一节",
 };

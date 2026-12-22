@@ -1989,4 +1989,9 @@ const Map<String, String> kStringsEs = {
   "backup_bad_file":
       "Este archivo no es una copia de Aljoodi; no se cambió nada",
   "backup_failed": "No se pudo guardar, inténtalo de nuevo",
+  "a11y_less": "Restar uno",
+  "a11y_more": "Sumar uno",
+  "a11y_clear_search": "Borrar búsqueda",
+  "a11y_prev_ayah": "Aleya anterior",
+  "a11y_next_ayah": "Aleya siguiente",
 };

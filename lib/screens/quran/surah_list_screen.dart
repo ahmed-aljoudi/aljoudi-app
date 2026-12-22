@@ -134,6 +134,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
+                        tooltip: context.tr('a11y_clear_search'),
                         icon: const Icon(Icons.close),
                         onPressed: () {
                           _controller.clear();

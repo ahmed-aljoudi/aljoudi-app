@@ -1954,4 +1954,9 @@ const Map<String, String> kStringsBs = {
   "backup_bad_file":
       "Ova datoteka nije Aljoodi kopija, ništa nije promijenjeno",
   "backup_failed": "Spremanje nije uspjelo, pokušaj ponovo",
+  "a11y_less": "Smanji za jedan",
+  "a11y_more": "Povećaj za jedan",
+  "a11y_clear_search": "Obriši pretragu",
+  "a11y_prev_ayah": "Prethodni ajet",
+  "a11y_next_ayah": "Sljedeći ajet",
 };

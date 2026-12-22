@@ -2005,4 +2005,9 @@ const Map<String, String> kStringsDe = {
   "backup_bad_file":
       "Diese Datei ist keine Aljoodi-Kopie, es wurde nichts geändert",
   "backup_failed": "Speichern hat nicht geklappt, bitte erneut versuchen",
+  "a11y_less": "Um eins verringern",
+  "a11y_more": "Um eins erhöhen",
+  "a11y_clear_search": "Suche löschen",
+  "a11y_prev_ayah": "Vorheriger Vers",
+  "a11y_next_ayah": "Nächster Vers",
 };

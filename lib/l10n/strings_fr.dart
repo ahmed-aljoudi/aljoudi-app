@@ -2001,4 +2001,9 @@ const Map<String, String> kStringsFr = {
   "backup_bad_file":
       "Ce fichier n’est pas une copie d’Aljoodi ; rien n’a changé",
   "backup_failed": "L’enregistrement a échoué, réessaie",
+  "a11y_less": "Diminuer de un",
+  "a11y_more": "Augmenter de un",
+  "a11y_clear_search": "Effacer la recherche",
+  "a11y_prev_ayah": "Verset précédent",
+  "a11y_next_ayah": "Verset suivant",
 };

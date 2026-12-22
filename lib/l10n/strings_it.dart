@@ -1989,4 +1989,9 @@ const Map<String, String> kStringsIt = {
   "backup_restored": "I tuoi dati sono stati ripristinati",
   "backup_bad_file": "Questo file non è una copia di Aljoodi; nulla è cambiato",
   "backup_failed": "Salvataggio non riuscito, riprova",
+  "a11y_less": "Diminuisci di uno",
+  "a11y_more": "Aumenta di uno",
+  "a11y_clear_search": "Cancella ricerca",
+  "a11y_prev_ayah": "Versetto precedente",
+  "a11y_next_ayah": "Versetto successivo",
 };

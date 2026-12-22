@@ -2006,4 +2006,9 @@ const Map<String, String> kStringsTa = {
   "backup_restored": "உங்கள் தரவு மீட்டமைக்கப்பட்டது",
   "backup_bad_file": "இது அல்ஜூதி நகல் அல்ல, எதுவும் மாறவில்லை",
   "backup_failed": "சேமிக்க முடியவில்லை, மீண்டும் முயலவும்",
+  "a11y_less": "ஒன்று குறை",
+  "a11y_more": "ஒன்று கூட்டு",
+  "a11y_clear_search": "தேடலை அழி",
+  "a11y_prev_ayah": "முந்தைய வசனம்",
+  "a11y_next_ayah": "அடுத்த வசனம்",
 };

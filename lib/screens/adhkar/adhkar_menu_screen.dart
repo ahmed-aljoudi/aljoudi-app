@@ -119,6 +119,7 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
                 suffixIcon: _q.isEmpty
                     ? null
                     : IconButton(
+                        tooltip: context.tr('a11y_clear_search'),
                         icon: const Icon(Icons.close),
                         onPressed: () {
                           _search.clear();

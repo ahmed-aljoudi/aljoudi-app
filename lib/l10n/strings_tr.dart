@@ -1933,4 +1933,9 @@ const Map<String, String> kStringsTr = {
   "backup_restored": "Verilerin geri yüklendi",
   "backup_bad_file": "Bu dosya bir Aljoodi kopyası değil, hiçbir şey değişmedi",
   "backup_failed": "Kaydedilemedi, tekrar dene",
+  "a11y_less": "Bir azalt",
+  "a11y_more": "Bir artır",
+  "a11y_clear_search": "Aramayı temizle",
+  "a11y_prev_ayah": "Önceki ayet",
+  "a11y_next_ayah": "Sonraki ayet",
 };

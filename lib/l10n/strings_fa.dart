@@ -1930,4 +1930,9 @@ const Map<String, String> kStringsFa = {
   "backup_restored": "داده‌هایت بازگردانده شد",
   "backup_bad_file": "این فایل نسخهٔ الجودی نیست و چیزی تغییر نکرد",
   "backup_failed": "ذخیره نشد، دوباره امتحان کن",
+  "a11y_less": "یکی کم کن",
+  "a11y_more": "یکی زیاد کن",
+  "a11y_clear_search": "پاک‌کردن جست‌وجو",
+  "a11y_prev_ayah": "آیهٔ قبلی",
+  "a11y_next_ayah": "آیهٔ بعدی",
 };

@@ -1969,4 +1969,9 @@ const Map<String, String> kStringsHa = {
   "backup_bad_file":
       "Wannan fayil ba kwafin Aljoodi ba ne, babu abin da ya canza",
   "backup_failed": "Ba a ajiye ba, sake gwadawa",
+  "a11y_less": "Rage ɗaya",
+  "a11y_more": "Ƙara ɗaya",
+  "a11y_clear_search": "Share bincike",
+  "a11y_prev_ayah": "Aya ta baya",
+  "a11y_next_ayah": "Aya ta gaba",
 };

@@ -1806,4 +1806,9 @@ const Map<String, String> kStringsAr = {
   "backup_restored": "رجعت بياناتك",
   "backup_bad_file": "هذا الملف مو نسخة من الجودي، وما تغيّر شي",
   "backup_failed": "ما صار الحفظ، جرّب مرة ثانية",
+  "a11y_less": "نقّص واحد",
+  "a11y_more": "زيد واحد",
+  "a11y_clear_search": "امسح البحث",
+  "a11y_prev_ayah": "الآية اللي قبل",
+  "a11y_next_ayah": "الآية الجاية",
 };

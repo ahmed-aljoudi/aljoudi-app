@@ -1986,4 +1986,9 @@ const Map<String, String> kStringsId = {
   "backup_restored": "Data kamu sudah dipulihkan",
   "backup_bad_file": "Berkas ini bukan salinan Aljoodi, tidak ada yang berubah",
   "backup_failed": "Gagal menyimpan, coba lagi",
+  "a11y_less": "Kurangi satu",
+  "a11y_more": "Tambah satu",
+  "a11y_clear_search": "Hapus pencarian",
+  "a11y_prev_ayah": "Ayat sebelumnya",
+  "a11y_next_ayah": "Ayat berikutnya",
 };

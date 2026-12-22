@@ -1923,4 +1923,9 @@ const Map<String, String> kStringsPs = {
   "backup_restored": "ستاسو معلومات بېرته راغلل",
   "backup_bad_file": "دا فایل د الجودي کاپي نه ده، هېڅ نه دي بدل شوي",
   "backup_failed": "خوندي نه شو، بیا هڅه وکړه",
+  "a11y_less": "یو کم کړه",
+  "a11y_more": "یو زیات کړه",
+  "a11y_clear_search": "لټون پاک کړه",
+  "a11y_prev_ayah": "مخکینی آیت",
+  "a11y_next_ayah": "بل آیت",
 };

@@ -224,6 +224,7 @@ class HijriOffsetTile extends StatelessWidget {
             Row(
               children: [
                 IconButton.filledTonal(
+                  tooltip: context.tr('a11y_less'),
                   onPressed: s.hijriOffset > -2
                       ? () => s.setHijriOffset(s.hijriOffset - 1)
                       : null,
@@ -255,6 +256,7 @@ class HijriOffsetTile extends StatelessWidget {
                   ),
                 ),
                 IconButton.filledTonal(
+                  tooltip: context.tr('a11y_more'),
                   onPressed: s.hijriOffset < 2
                       ? () => s.setHijriOffset(s.hijriOffset + 1)
                       : null,

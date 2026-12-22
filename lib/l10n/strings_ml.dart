@@ -1995,4 +1995,9 @@ const Map<String, String> kStringsMl = {
   "backup_restored": "നിങ്ങളുടെ ഡാറ്റ തിരികെ വന്നു",
   "backup_bad_file": "ഇത് അൽജൂദി പകർപ്പല്ല, ഒന്നും മാറിയില്ല",
   "backup_failed": "സേവ് ആയില്ല, വീണ്ടും ശ്രമിക്കുക",
+  "a11y_less": "ഒന്ന് കുറയ്ക്കുക",
+  "a11y_more": "ഒന്ന് കൂട്ടുക",
+  "a11y_clear_search": "തിരയൽ മായ്ക്കുക",
+  "a11y_prev_ayah": "മുമ്പത്തെ ആയത്ത്",
+  "a11y_next_ayah": "അടുത്ത ആയത്ത്",
 };
