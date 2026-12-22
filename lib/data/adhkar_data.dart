@@ -847,12 +847,12 @@ final List<AdhkarCategory> kAdhkar = [
   AdhkarCategory(
     'occasions',
     'مناسبات اليوم',
-    'الغضب والعطاس والمجلس والأخبار',
+    'الغضب والعطاس والمجلس والزواج والأولاد',
     kOccasions,
     more: kOccasionsMore,
     group: AdhkarGroup.life,
     titleEn: 'Daily Occasions',
-    subtitleEn: 'Anger, sneezing, gatherings and news',
+    subtitleEn: 'Anger, sneezing, gatherings, marriage and children',
   ),
   // ---------------- أدعية وأذكار ----------------
   AdhkarCategory(
