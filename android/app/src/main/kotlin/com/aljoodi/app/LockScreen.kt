@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.graphics.PixelFormat
 import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
@@ -20,6 +21,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.SystemClock
 import android.provider.Settings
+import android.view.View
 import android.view.WindowManager
 import android.widget.RemoteViews
 import io.flutter.FlutterInjector
@@ -229,6 +231,41 @@ class LockScreenService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    // نقطة شفافة صغيرة (١×١) فوق التطبيقات: أندرويد ١٥ وفوق يسمح يفتح الشاشة
+    // من الخلفية بس إذا التطبيق عنده نافذة ظاهرة فوق التطبيقات (بإذن المستخدم).
+    // ما تنشاف ولا تنلمس.
+    private var dot: View? = null
+
+    private fun addDot() {
+        if (dot != null || !LockScreen.canOverlay(this)) return
+        try {
+            val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+            val p = WindowManager.LayoutParams(
+                1, 1,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                    WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT
+            )
+            p.x = 0
+            p.y = 0
+            val v = View(this)
+            wm.addView(v, p)
+            dot = v
+        } catch (ignored: Exception) {
+        }
+    }
+
+    private fun removeDot() {
+        val v = dot ?: return
+        try {
+            (getSystemService(Context.WINDOW_SERVICE) as WindowManager).removeView(v)
+        } catch (ignored: Exception) {
+        }
+        dot = null
+    }
+
     override fun onCreate() {
         super.onCreate()
         val n = LockScreen.notification(this)
@@ -243,6 +280,7 @@ class LockScreenService : Service() {
         } else {
             registerReceiver(screen, f)
         }
+        addDot()
         refresh()
     }
 
@@ -251,6 +289,7 @@ class LockScreenService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
+        addDot()
         refresh()
         return START_STICKY
     }
@@ -271,6 +310,7 @@ class LockScreenService : Service() {
 
     override fun onDestroy() {
         main.removeCallbacks(tick)
+        removeDot()
         try {
             unregisterReceiver(screen)
         } catch (ignored: Exception) {
