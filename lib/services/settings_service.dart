@@ -157,6 +157,8 @@ class SettingsService extends ChangeNotifier {
   String goalsDay = '';
   List<String> goalsDone = [];
   List<String> goalsFullDays = []; // الأيام اللي كمّل بيها كل أهدافه
+  List<String> goalsExcuseDays =
+      []; // أيام العذر (مرض، سفر...): ما تكسر السلسلة
   String fridayKey = ''; // تاريخ الجمعة اللي علاماته محفوظة
   List<String> fridayDone = []; // سنن الجمعة اللي أشّر عليها
   String kidsKey = ''; // يوم نجوم ركن الأطفال
@@ -203,6 +205,13 @@ class SettingsService extends ChangeNotifier {
 
   /// شكل التطبيق: 'system' يتبع الموبايل، 'light' نهاري، 'dark' ليلي
   String appTheme = 'system';
+
+  /// ليلي أسود كامل بدل الليلي الملوّن (اختياري، لشاشات AMOLED)
+  bool get blackNight => _prefs.getBool('blackNight') ?? false;
+  Future<void> setBlackNight(bool v) async {
+    await _prefs.setBool('blackNight', v);
+    notifyListeners();
+  }
 
   /// مجموعة ألوان التطبيق (kPalettes)، الافتراضية الدافئة
   String colorTheme = 'teal'; // أول تنصيب: ألوان هادئة
@@ -428,6 +437,8 @@ class SettingsService extends ChangeNotifier {
   int fajrWakeMinutes = 30; // كم دقيقة قبل الفجر
   bool tahajjudOn = false; // قيام الليل بالثلث الأخير
   bool duhaOn = false; // صلاة الضحى
+  bool sunriseOn = false; // تنبيه قبل الشروق (آخر وقت الفجر)
+  int sunriseMinutes = 15; // كم دقيقة قبل الشروق
   bool forbiddenOn = false; // أوقات النهي عن النافلة بصفحة المواقيت (اختياري)
   bool witrOn = false; // الوتر
   int witrMinute = 22 * 60 + 30;
@@ -581,6 +592,7 @@ class SettingsService extends ChangeNotifier {
     goalsDay = _prefs.getString('goalsDay') ?? '';
     goalsDone = _prefs.getStringList('goalsDone') ?? [];
     goalsFullDays = _prefs.getStringList('goalsFullDays') ?? [];
+    goalsExcuseDays = _prefs.getStringList('goalsExcuseDays') ?? [];
     fridayKey = _prefs.getString('fridayKey') ?? '';
     fridayDone = _prefs.getStringList('fridayDone') ?? [];
     kidsKey = _prefs.getString('kidsKey') ?? '';
@@ -740,6 +752,8 @@ class SettingsService extends ChangeNotifier {
     fajrWakeMinutes = _prefs.getInt('fajrWakeMinutes') ?? 30;
     tahajjudOn = _prefs.getBool('tahajjudOn') ?? false;
     duhaOn = _prefs.getBool('duhaOn') ?? false;
+    sunriseOn = _prefs.getBool('sunriseOn') ?? false;
+    sunriseMinutes = _prefs.getInt('sunriseMinutes') ?? 15;
     forbiddenOn = _prefs.getBool('forbiddenOn') ?? false;
     witrOn = _prefs.getBool('witrOn') ?? false;
     witrMinute = _prefs.getInt('witrMinute') ?? 22 * 60 + 30;
@@ -970,6 +984,8 @@ class SettingsService extends ChangeNotifier {
 
   Future<void> setExtras({
     bool? fajrWake,
+    bool? sunrise,
+    int? sunriseMin,
     int? fajrWakeMin,
     bool? tahajjud,
     bool? duha,
@@ -1008,6 +1024,8 @@ class SettingsService extends ChangeNotifier {
     if (fajrWakeMin != null) fajrWakeMinutes = fajrWakeMin;
     if (tahajjud != null) tahajjudOn = tahajjud;
     if (duha != null) duhaOn = duha;
+    if (sunrise != null) sunriseOn = sunrise;
+    if (sunriseMin != null) sunriseMinutes = sunriseMin;
     if (witr != null) witrOn = witr;
     if (witrAt != null) witrMinute = witrAt;
     if (rawatib != null) rawatibOn = rawatib;
@@ -1018,6 +1036,8 @@ class SettingsService extends ChangeNotifier {
     await _prefs.setInt('fajrWakeMinutes', fajrWakeMinutes);
     await _prefs.setBool('tahajjudOn', tahajjudOn);
     await _prefs.setBool('duhaOn', duhaOn);
+    await _prefs.setBool('sunriseOn', sunriseOn);
+    await _prefs.setInt('sunriseMinutes', sunriseMinutes);
     await _prefs.setBool('witrOn', witrOn);
     await _prefs.setInt('witrMinute', witrMinute);
     await _prefs.setBool('rawatibOn', rawatibOn);
@@ -1732,6 +1752,8 @@ class SettingsService extends ChangeNotifier {
     fajrWakeMinutes,
     tahajjudOn,
     duhaOn,
+    sunriseOn,
+    sunriseMinutes,
     witrOn,
     witrMinute,
     rawatibOn,
@@ -2216,17 +2238,41 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// كم يوم ورا بعض كمّل بيها أهدافه (إذا اليوم بعده ما كمّل، نحسب من البارحة)
+  /// أيام متتالية مكمّل بيها أهدافه. يوم العذر ما ينحسب وما يكسر السلسلة.
   int goalsStreak([DateTime? now]) {
     final set = goalsFullDays.toSet();
+    final excuse = goalsExcuseDays.toSet();
     var d = now ?? DateTime.now();
     d = DateTime(d.year, d.month, d.day);
     if (!set.contains(dayKey(d))) d = d.subtract(const Duration(days: 1));
     var n = 0;
-    while (set.contains(dayKey(d))) {
-      n++;
+    for (var guard = 0; guard < 4000; guard++) {
+      final k = dayKey(d);
+      if (set.contains(k)) {
+        n++;
+      } else if (!excuse.contains(k)) {
+        break;
+      }
       d = d.subtract(const Duration(days: 1));
     }
     return n;
+  }
+
+  bool isExcuseDay([DateTime? day]) =>
+      goalsExcuseDays.contains(dayKey(day ?? DateTime.now()));
+
+  /// يوم عذر (اختياري): يشيله أو يحطه لليوم. نحتفظ بآخر سنة بس.
+  Future<void> toggleExcuseDay([DateTime? day]) async {
+    final k = dayKey(day ?? DateTime.now());
+    final days = List.of(goalsExcuseDays);
+    if (!days.remove(k)) days.add(k);
+    days.sort();
+    while (days.length > 400) {
+      days.removeAt(0);
+    }
+    goalsExcuseDays = days;
+    await _prefs.setStringList('goalsExcuseDays', days);
+    notifyListeners();
   }
 
   Future<void> setAutoTurnSecs(int v) async {

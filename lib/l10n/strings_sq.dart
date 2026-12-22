@@ -1943,4 +1943,14 @@ const Map<String, String> kStringsSq = {
       "E shkruan vetë; çdo ditë e shënuar kaza në kalendar zbret një. Vetëm në këtë telefon.",
   "goal_sadaqa": "Një sadaka, qoftë edhe e vogël",
   "goal_help_others": "Të ndihmosh dikë ose një fjalë e mirë",
+  "goals_excuse": "Sot është ditë me arsye",
+  "goals_excuse_hint":
+      "Sëmundje, udhëtim ose arsye tjetër: nuk llogaritet dhe nuk i ndërpret ditët",
+  "sunrise_alert": "Njoftim para lindjes së diellit",
+  "sunrise_alert_hint": "Fundi i kohës së sabahut, që të arrish ta falësh",
+  "notif_sunrise_title": "Lindja e diellit po afron",
+  "notif_sunrise_body":
+      "Edhe {min} minuta deri në lindjen e diellit ({time}), nëse s’e ke falur ende sabahun",
+  "st_black_night": "Modaliteti i natës krejt i zi",
+  "st_black_night_hint": "Çlodh sytë dhe kursen baterinë në ekranet moderne",
 };

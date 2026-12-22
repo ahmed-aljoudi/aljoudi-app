@@ -1980,4 +1980,15 @@ const Map<String, String> kStringsDe = {
       "Du trägst die Zahl selbst ein; jeder im Kalender als nachgeholt markierte Tag zieht einen ab. Nur auf diesem Handy gespeichert.",
   "goal_sadaqa": "Eine Spende, auch eine kleine",
   "goal_help_others": "Jemandem helfen oder ein gutes Wort",
+  "goals_excuse": "Heute ist ein entschuldigter Tag",
+  "goals_excuse_hint":
+      "Krankheit, Reise oder ein anderer Grund: zählt nicht und unterbricht deine Tage nicht",
+  "sunrise_alert": "Hinweis vor Sonnenaufgang",
+  "sunrise_alert_hint": "Ende der Fajr-Zeit, damit du noch beten kannst",
+  "notif_sunrise_title": "Bald Sonnenaufgang",
+  "notif_sunrise_body":
+      "Noch {min} Minuten bis Sonnenaufgang ({time}), falls du Fajr noch nicht gebetet hast",
+  "st_black_night": "Reines Schwarz im Nachtmodus",
+  "st_black_night_hint":
+      "Schont die Augen und spart Akku bei modernen Bildschirmen",
 };

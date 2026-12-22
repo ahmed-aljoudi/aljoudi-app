@@ -1960,4 +1960,14 @@ const Map<String, String> kStringsPt = {
       "Define-o você; cada dia marcado como reposição no calendário retira um. Só neste telemóvel.",
   "goal_sadaqa": "Uma caridade, mesmo pequena",
   "goal_help_others": "Ajudar alguém ou uma palavra gentil",
+  "goals_excuse": "Hoje é um dia com justificativa",
+  "goals_excuse_hint":
+      "Doença, viagem ou outro motivo: não conta e não quebra seus dias",
+  "sunrise_alert": "Aviso antes do nascer do sol",
+  "sunrise_alert_hint": "Fim do horário do Fajr, para ainda poder rezar",
+  "notif_sunrise_title": "O nascer do sol está próximo",
+  "notif_sunrise_body":
+      "Faltam {min} minutos para o nascer do sol ({time}), se ainda não rezou o Fajr",
+  "st_black_night": "Modo noturno preto puro",
+  "st_black_night_hint": "Descansa os olhos e poupa bateria em telas modernas",
 };

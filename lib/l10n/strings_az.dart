@@ -1927,4 +1927,15 @@ const Map<String, String> kStringsAz = {
       "Sayı özün yazırsan; təqvimdə qəza kimi işarələdiyin hər gün birini azaldır. Yalnız bu telefonda.",
   "goal_sadaqa": "Kiçik də olsa bir sədəqə",
   "goal_help_others": "Birinə kömək və ya xoş söz",
+  "goals_excuse": "Bu gün üzrlü gündür",
+  "goals_excuse_hint":
+      "Xəstəlik, səfər və ya başqa üzr: sayılmır, günlərini pozmur",
+  "sunrise_alert": "Gündoğandan əvvəl xəbərdarlıq",
+  "sunrise_alert_hint": "Sübh namazı vaxtının sonu, yetişib qılasan deyə",
+  "notif_sunrise_title": "Gündoğan yaxınlaşır",
+  "notif_sunrise_body":
+      "Gündoğana {min} dəqiqə qalıb ({time}), sübh namazını qılmamısansa",
+  "st_black_night": "Tam qara gecə rejimi",
+  "st_black_night_hint":
+      "Gözü yormur, müasir ekranlarda batareyaya qənaət edir",
 };

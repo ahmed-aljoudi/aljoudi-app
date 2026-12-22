@@ -1949,4 +1949,15 @@ const Map<String, String> kStringsUz = {
       "O‘zingiz yozasiz; taqvimda qazo deb belgilangan har kun bittani kamaytiradi. Faqat shu telefonda.",
   "goal_sadaqa": "Sadaqa, oz bo‘lsa ham",
   "goal_help_others": "Birovga yordam yoki shirin so‘z",
+  "goals_excuse": "Bugun uzrli kun",
+  "goals_excuse_hint":
+      "Kasallik, safar yoki boshqa uzr: hisoblanmaydi va kunlaringni uzmaydi",
+  "sunrise_alert": "Quyosh chiqishidan oldin eslatma",
+  "sunrise_alert_hint": "Bomdod vaqtining oxiri, ulgurib o‘qishing uchun",
+  "notif_sunrise_title": "Quyosh chiqishi yaqin",
+  "notif_sunrise_body":
+      "Quyosh chiqishiga ({time}) {min} daqiqa qoldi, agar bomdodni hali o‘qimagan bo‘lsang",
+  "st_black_night": "To‘liq qora tungi rejim",
+  "st_black_night_hint":
+      "Ko‘zni charchatmaydi va zamonaviy ekranlarda batareyani tejaydi",
 };

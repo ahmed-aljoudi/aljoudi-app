@@ -1964,4 +1964,15 @@ const Map<String, String> kStringsEs = {
       "Lo pones tú; cada día que marques como recuperación en el calendario resta uno. Solo en este teléfono.",
   "goal_sadaqa": "Una caridad, aunque sea pequeña",
   "goal_help_others": "Ayudar a alguien o una palabra amable",
+  "goals_excuse": "Hoy es un día con excusa",
+  "goals_excuse_hint":
+      "Enfermedad, viaje u otra excusa: no cuenta ni rompe tus días",
+  "sunrise_alert": "Aviso antes del amanecer",
+  "sunrise_alert_hint": "Fin del tiempo del Fajr, para que aún puedas rezar",
+  "notif_sunrise_title": "Se acerca el amanecer",
+  "notif_sunrise_body":
+      "Faltan {min} minutos para el amanecer ({time}), si aún no has rezado el Fajr",
+  "st_black_night": "Modo noche negro puro",
+  "st_black_night_hint":
+      "Descansa la vista y ahorra batería en pantallas modernas",
 };

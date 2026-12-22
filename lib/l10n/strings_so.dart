@@ -1986,4 +1986,15 @@ const Map<String, String> kStringsSo = {
       "Adiga ayaa qoraya; maalin kasta oo kalandarka qadaa lagu calaamadeeyo mid ayay ka dhimaysaa. Taleefankan oo keliya.",
   "goal_sadaqa": "Sadaqo, xitaa haddii ay yar tahay",
   "goal_help_others": "Caawinta qof ama eray wanaagsan",
+  "goals_excuse": "Maanta waa maalin cudurdaar",
+  "goals_excuse_hint":
+      "Jirro, safar ama cudurdaar kale: lama xisaabiyo, maalmahaagana ma jaro",
+  "sunrise_alert": "Digniin qorrax ka hor soo bixiddeeda",
+  "sunrise_alert_hint": "Dhammaadka waqtiga Subax, si aad u gaarto salaadda",
+  "notif_sunrise_title": "Qorrax soo bixiddu way dhowdahay",
+  "notif_sunrise_body":
+      "{min} daqiiqo ayaa ka harsan qorrax soo bixidda ({time}), haddii aadan weli tukan Subax",
+  "st_black_night": "Habeen madow buuxa",
+  "st_black_night_hint":
+      "Indhaha ayuu u fudud yahay, batariguna wuu kaydiyaa shaashadaha casriga ah",
 };

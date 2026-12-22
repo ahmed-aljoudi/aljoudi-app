@@ -110,6 +110,36 @@ class RemindersScreen extends StatelessWidget {
                   ),
                 const Divider(height: 1),
                 SwitchListTile(
+                  key: const Key('sunrise_alert'),
+                  secondary: Icon(
+                    Icons.wb_twilight_rounded,
+                    color: AppColors.primary,
+                  ),
+                  title: Text(context.tr('sunrise_alert')),
+                  subtitle: Text(context.tr('sunrise_alert_hint')),
+                  value: s.sunriseOn,
+                  onChanged: (v) => s.setExtras(sunrise: v),
+                ),
+                if (s.sunriseOn)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        for (final m in const [10, 15, 20, 30])
+                          ChoiceChip(
+                            label: Text(
+                              context.tr('minutes_n', {'n': context.num(m)}),
+                            ),
+                            selected: s.sunriseMinutes == m,
+                            onSelected: (_) => s.setExtras(sunriseMin: m),
+                          ),
+                      ],
+                    ),
+                  ),
+                const Divider(height: 1),
+                SwitchListTile(
                   secondary: Icon(Icons.bedtime, color: AppColors.primary),
                   title: Text(context.tr('tahajjud')),
                   subtitle: Text(context.tr('tahajjud_hint')),

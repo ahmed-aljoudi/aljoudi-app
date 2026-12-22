@@ -738,6 +738,17 @@ class _ThemeCard extends StatelessWidget {
               onChanged: (v) =>
                   s.setAppTheme(v ? 'system' : (shownDark ? 'dark' : 'light')),
             ),
+            SwitchListTile(
+              key: const Key('st_black_night'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                context.tr('st_black_night'),
+                style: const TextStyle(fontSize: 18),
+              ),
+              subtitle: Text(context.tr('st_black_night_hint')),
+              value: s.blackNight,
+              onChanged: s.setBlackNight,
+            ),
           ],
         ),
       ),

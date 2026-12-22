@@ -1930,4 +1930,14 @@ const Map<String, String> kStringsBs = {
       "Sam upisuješ broj; svaki dan označen kao kaza u kalendaru oduzima jedan. Samo na ovom telefonu.",
   "goal_sadaqa": "Sadaka, makar i mala",
   "goal_help_others": "Pomoći nekome ili lijepa riječ",
+  "goals_excuse": "Danas je opravdan dan",
+  "goals_excuse_hint":
+      "Bolest, putovanje ili drugi razlog: ne računa se i ne prekida tvoje dane",
+  "sunrise_alert": "Upozorenje prije izlaska sunca",
+  "sunrise_alert_hint": "Kraj vremena sabah-namaza, da stigneš klanjati",
+  "notif_sunrise_title": "Izlazak sunca je blizu",
+  "notif_sunrise_body":
+      "Još {min} minuta do izlaska sunca ({time}), ako još nisi klanjao sabah",
+  "st_black_night": "Potpuno crni noćni način",
+  "st_black_night_hint": "Odmara oči i štedi bateriju na modernim ekranima",
 };

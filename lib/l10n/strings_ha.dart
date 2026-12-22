@@ -1944,4 +1944,15 @@ const Map<String, String> kStringsHa = {
       "Kai ne ka rubuta; kowace rana da ka yi wa alamar ramuwa a kalanda tana rage ɗaya. A wannan wayar kaɗai.",
   "goal_sadaqa": "Sadaka, ko da kaɗan ce",
   "goal_help_others": "Taimaka wa wani ko kalma mai daɗi",
+  "goals_excuse": "Yau ranar uzuri ce",
+  "goals_excuse_hint":
+      "Rashin lafiya, tafiya ko wani uzuri: ba a ƙirga shi, ba ya yanke kwanakinka",
+  "sunrise_alert": "Faɗakarwa kafin fitowar rana",
+  "sunrise_alert_hint": "Ƙarshen lokacin Asuba, don ka samu ka yi sallah",
+  "notif_sunrise_title": "Fitowar rana ta kusa",
+  "notif_sunrise_body":
+      "Saura minti {min} rana ta fito ({time}), idan ba ka yi Asuba ba tukuna",
+  "st_black_night": "Yanayin dare baƙi ƙirin",
+  "st_black_night_hint":
+      "Yana hutar da ido kuma yana adana baturi a sabbin fuska",
 };

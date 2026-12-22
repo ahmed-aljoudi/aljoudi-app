@@ -1910,4 +1910,14 @@ const Map<String, String> kStringsTr = {
       "Sayıyı sen yazarsın; takvimde kaza diye işaretlediğin her gün bir azaltır. Sadece bu telefonda.",
   "goal_sadaqa": "Küçük de olsa bir sadaka",
   "goal_help_others": "Birine yardım ya da güzel bir söz",
+  "goals_excuse": "Bugün mazeretli bir gün",
+  "goals_excuse_hint":
+      "Hastalık, yolculuk veya başka bir mazeret: sayılmaz, günlerini bozmaz",
+  "sunrise_alert": "Güneş doğmadan önce uyarı",
+  "sunrise_alert_hint": "Sabah namazı vaktinin sonu, yetişip kılabilmen için",
+  "notif_sunrise_title": "Güneş doğmak üzere",
+  "notif_sunrise_body":
+      "Güneşin doğmasına {min} dakika var ({time}), sabah namazını kılmadıysan",
+  "st_black_night": "Tam siyah gece modu",
+  "st_black_night_hint": "Gözü yormaz, modern ekranlarda pil tasarrufu sağlar",
 };

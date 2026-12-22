@@ -1718,4 +1718,12 @@ const Map<String, String> kStringsZh = {
   "qada_hint": "由你自己填写；日历中每标记一天补斋就减少一天。只保存在这部手机上。",
   "goal_sadaqa": "一份施舍，哪怕很少",
   "goal_help_others": "帮助他人或说一句好话",
+  "goals_excuse": "今天是有故之日",
+  "goals_excuse_hint": "生病、旅行或其他缘故：不计入，也不中断你的连续天数",
+  "sunrise_alert": "日出前提醒",
+  "sunrise_alert_hint": "晨礼时间将尽，你还来得及礼拜",
+  "notif_sunrise_title": "日出将至",
+  "notif_sunrise_body": "距日出（{time}）还有 {min} 分钟，如果你还没礼晨礼",
+  "st_black_night": "纯黑夜间模式",
+  "st_black_night_hint": "护眼，在新式屏幕上更省电",
 };

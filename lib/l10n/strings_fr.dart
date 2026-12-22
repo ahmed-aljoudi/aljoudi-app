@@ -1976,4 +1976,15 @@ const Map<String, String> kStringsFr = {
       "Vous le saisissez vous-même ; chaque jour marqué rattrapage dans le calendrier en retire un. Gardé sur ce téléphone seulement.",
   "goal_sadaqa": "Une aumône, même petite",
   "goal_help_others": "Aider quelqu’un ou une bonne parole",
+  "goals_excuse": "Aujourd’hui est un jour d’excuse",
+  "goals_excuse_hint":
+      "Maladie, voyage ou autre excuse : non compté, ne coupe pas tes jours",
+  "sunrise_alert": "Alerte avant le lever du soleil",
+  "sunrise_alert_hint": "Fin du temps du Fajr, pour pouvoir encore prier",
+  "notif_sunrise_title": "Le lever du soleil approche",
+  "notif_sunrise_body":
+      "Plus que {min} minutes avant le lever du soleil ({time}), si tu n’as pas encore prié le Fajr",
+  "st_black_night": "Mode nuit noir pur",
+  "st_black_night_hint":
+      "Repose les yeux et économise la batterie sur les écrans modernes",
 };

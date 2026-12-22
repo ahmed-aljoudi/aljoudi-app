@@ -1951,4 +1951,15 @@ const Map<String, String> kStringsSw = {
       "Unaandika mwenyewe; kila siku unayoiwekea alama ya kulipa kwenye kalenda inapunguza moja. Kwenye simu hii tu.",
   "goal_sadaqa": "Sadaka, hata ikiwa ndogo",
   "goal_help_others": "Kumsaidia mtu au neno jema",
+  "goals_excuse": "Leo ni siku ya udhuru",
+  "goals_excuse_hint":
+      "Ugonjwa, safari au udhuru mwingine: haihesabiwi wala haivunji siku zako",
+  "sunrise_alert": "Tahadhari kabla ya macheo",
+  "sunrise_alert_hint": "Mwisho wa wakati wa Alfajiri, ili uwahi kuswali",
+  "notif_sunrise_title": "Macheo yamekaribia",
+  "notif_sunrise_body":
+      "Zimebaki dakika {min} kabla ya macheo ({time}), ikiwa bado hujaswali Alfajiri",
+  "st_black_night": "Hali ya usiku nyeusi kabisa",
+  "st_black_night_hint":
+      "Hupumzisha macho na huokoa betri kwenye skrini za kisasa",
 };

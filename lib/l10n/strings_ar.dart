@@ -1786,4 +1786,13 @@ const Map<String, String> kStringsAr = {
       "تكتبها إنت، وكل يوم تعلّمه «قضاء» بالتقويم ينقص منها. محفوظة بموبايلك بس.",
   "goal_sadaqa": "صدقة ولو قليلة",
   "goal_help_others": "مساعدة أحد أو كلمة طيبة",
+  "goals_excuse": "اليوم يوم عذر",
+  "goals_excuse_hint": "مرض أو سفر أو أي عذر: ما ينحسب عليك ولا يقطع أيامك",
+  "sunrise_alert": "تنبيه قبل الشروق",
+  "sunrise_alert_hint": "آخر وقت صلاة الفجر، حتى تلحق تصلي",
+  "notif_sunrise_title": "قرب الشروق",
+  "notif_sunrise_body":
+      "باقي {min} دقيقة على الشروق ({time})، إذا ما صليت الفجر بعد",
+  "st_black_night": "ليلي أسود كامل",
+  "st_black_night_hint": "يريّح العين ويوفّر البطارية بالشاشات الحديثة",
 };

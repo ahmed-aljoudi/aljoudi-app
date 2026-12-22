@@ -448,7 +448,11 @@ class AppColors {
   static AppPalette palette = kPalettes.first;
 
   static const Color _defaultDarkBg = Color(0xFF17110D);
-  static Color get _darkBg => palette.nightBg ?? _defaultDarkBg;
+
+  /// ليلي أسود كامل (لشاشات AMOLED). يتغيّر من [AppTheme.applyDark] بس.
+  static bool black = false;
+  static Color get _darkBg =>
+      black ? Colors.black : (palette.nightBg ?? _defaultDarkBg);
   static Color _mixDark(Color c, double t) => Color.lerp(_darkBg, c, t)!;
 
   // اللون الأساسي (للأشرطة والأزرار، والكتابة البيضاء تبين عليه)
@@ -599,9 +603,10 @@ class AppTheme {
   }
 
   /// يغيّر ألوان التطبيق كله لليلي أو النهاري. يرجّع true إذا تغيّر شي.
-  static bool applyDark(bool dark) {
-    if (AppColors.dark == dark) return false;
+  static bool applyDark(bool dark, {bool black = false}) {
+    if (AppColors.dark == dark && AppColors.black == black) return false;
     AppColors.dark = dark;
+    AppColors.black = black;
     return true;
   }
 

@@ -63,7 +63,10 @@ class _AljoodiAppState extends State<AljoodiApp> with WidgetsBindingObserver {
       child: Builder(
         builder: (context) {
           final s = AppScope.of(context);
-          final darkChanged = AppTheme.applyDark(_wantDark(s));
+          final darkChanged = AppTheme.applyDark(
+            _wantDark(s),
+            black: s.blackNight,
+          );
           final paletteChanged = AppTheme.applyPalette(
             s.colorTheme,
             s.colorShade,

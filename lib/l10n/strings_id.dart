@@ -1963,4 +1963,14 @@ const Map<String, String> kStringsId = {
       "Kamu isi sendiri; setiap hari yang ditandai qada di kalender menguranginya. Hanya di ponsel ini.",
   "goal_sadaqa": "Sedekah, walau sedikit",
   "goal_help_others": "Menolong seseorang atau kata yang baik",
+  "goals_excuse": "Hari ini hari uzur",
+  "goals_excuse_hint":
+      "Sakit, safar atau uzur lain: tidak dihitung dan tidak memutus hari-harimu",
+  "sunrise_alert": "Pengingat sebelum syuruk",
+  "sunrise_alert_hint": "Akhir waktu Subuh, agar masih sempat salat",
+  "notif_sunrise_title": "Syuruk sudah dekat",
+  "notif_sunrise_body":
+      "{min} menit lagi syuruk ({time}), jika belum salat Subuh",
+  "st_black_night": "Mode malam hitam pekat",
+  "st_black_night_hint": "Nyaman di mata dan hemat baterai di layar modern",
 };

@@ -1850,4 +1850,15 @@ const Map<String, String> kStringsEn = {
       "You set this yourself; each day you mark as make-up in the calendar takes one off. Kept on this phone only.",
   "goal_sadaqa": "A charity, even a small one",
   "goal_help_others": "Helping someone or a kind word",
+  "goals_excuse": "Today is an excused day",
+  "goals_excuse_hint":
+      "Illness, travel or any excuse: it isn’t counted and doesn’t break your days",
+  "sunrise_alert": "Alert before sunrise",
+  "sunrise_alert_hint": "The end of Fajr time, so you can still pray",
+  "notif_sunrise_title": "Sunrise is near",
+  "notif_sunrise_body":
+      "{min} minutes until sunrise ({time}), if you haven’t prayed Fajr yet",
+  "st_black_night": "Pure black night mode",
+  "st_black_night_hint":
+      "Easier on the eyes and saves battery on modern screens",
 };

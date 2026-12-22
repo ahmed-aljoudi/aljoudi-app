@@ -117,6 +117,25 @@ class GoalsScreen extends StatelessWidget {
                       ),
               ),
             ),
+          Card(
+            child: SwitchListTile(
+              key: const Key('goals_excuse'),
+              value: s.isExcuseDay(),
+              onChanged: (_) => s.toggleExcuseDay(),
+              secondary: Icon(Icons.spa_rounded, color: AppColors.primaryMid),
+              title: Text(
+                context.tr('goals_excuse'),
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: Text(
+                context.tr('goals_excuse_hint'),
+                style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+              ),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
             child: Text(

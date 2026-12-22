@@ -381,6 +381,7 @@ class NotificationService {
           (s.fajrWakeOn ? 1 : 0) +
           (s.tahajjudOn ? 1 : 0) +
           (s.duhaOn ? 1 : 0) +
+          (s.sunriseOn ? 1 : 0) +
           (s.afterFajrMaghribOn ? 2 : 0) +
           (s.afterOthersOn ? 3 : 0) +
           (s.dailyHadithOn ? 1 : 0) +
@@ -473,6 +474,21 @@ class NotificationService {
             ),
             payload: 'prayers',
             scheduleMode: adhanMode,
+          );
+        }
+
+        // قبل الشروق: آخر وقت صلاة الفجر (اختياري)
+        if (s.sunriseOn) {
+          final sun = times.times[PrayerName.sunrise]!;
+          await at(
+            sun.subtract(Duration(minutes: s.sunriseMinutes)),
+            t('notif_sunrise_title'),
+            t('notif_sunrise_body', {
+              'min': s.sunriseMinutes,
+              'time': _clock(sun, lang),
+            }),
+            details(beforeSound, lang: lang, loud: false, important: false),
+            payload: 'prayers',
           );
         }
 
