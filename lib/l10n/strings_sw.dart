@@ -1949,4 +1949,6 @@ const Map<String, String> kStringsSw = {
   "qada_title": "Saumu ninazodaiwa",
   "qada_hint":
       "Unaandika mwenyewe; kila siku unayoiwekea alama ya kulipa kwenye kalenda inapunguza moja. Kwenye simu hii tu.",
+  "goal_sadaqa": "Sadaka, hata ikiwa ndogo",
+  "goal_help_others": "Kumsaidia mtu au neno jema",
 };

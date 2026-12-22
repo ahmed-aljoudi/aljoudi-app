@@ -1958,4 +1958,6 @@ const Map<String, String> kStringsPt = {
   "qada_title": "Jejuns que devo repor",
   "qada_hint":
       "Define-o você; cada dia marcado como reposição no calendário retira um. Só neste telemóvel.",
+  "goal_sadaqa": "Uma caridade, mesmo pequena",
+  "goal_help_others": "Ajudar alguém ou uma palavra gentil",
 };

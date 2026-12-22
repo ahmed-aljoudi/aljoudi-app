@@ -1978,4 +1978,6 @@ const Map<String, String> kStringsDe = {
   "qada_title": "Nachzuholende Fastentage",
   "qada_hint":
       "Du trägst die Zahl selbst ein; jeder im Kalender als nachgeholt markierte Tag zieht einen ab. Nur auf diesem Handy gespeichert.",
+  "goal_sadaqa": "Eine Spende, auch eine kleine",
+  "goal_help_others": "Jemandem helfen oder ein gutes Wort",
 };

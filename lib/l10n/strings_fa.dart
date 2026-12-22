@@ -1904,4 +1904,6 @@ const Map<String, String> kStringsFa = {
   "qada_title": "روزه‌های قضای من",
   "qada_hint":
       "خودتان می‌نویسید؛ هر روزی که در تقویم قضا بزنید یکی کم می‌شود. فقط روی همین گوشی.",
+  "goal_sadaqa": "صدقه، هرچند کم",
+  "goal_help_others": "کمک به کسی یا سخن نیک",
 };

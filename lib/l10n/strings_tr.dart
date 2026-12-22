@@ -1908,4 +1908,6 @@ const Map<String, String> kStringsTr = {
   "qada_title": "Kaza oruçlarım",
   "qada_hint":
       "Sayıyı sen yazarsın; takvimde kaza diye işaretlediğin her gün bir azaltır. Sadece bu telefonda.",
+  "goal_sadaqa": "Küçük de olsa bir sadaka",
+  "goal_help_others": "Birine yardım ya da güzel bir söz",
 };

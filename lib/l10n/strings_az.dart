@@ -1925,4 +1925,6 @@ const Map<String, String> kStringsAz = {
   "qada_title": "Qəza oruclarım",
   "qada_hint":
       "Sayı özün yazırsan; təqvimdə qəza kimi işarələdiyin hər gün birini azaldır. Yalnız bu telefonda.",
+  "goal_sadaqa": "Kiçik də olsa bir sədəqə",
+  "goal_help_others": "Birinə kömək və ya xoş söz",
 };

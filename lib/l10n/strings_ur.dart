@@ -1909,4 +1909,6 @@ const Map<String, String> kStringsUr = {
   "qada_title": "میرے قضا روزے",
   "qada_hint":
       "یہ آپ خود لکھیں، کیلنڈر میں قضا لکھا ہر دن ایک کم کرے گا۔ صرف اسی فون پر۔",
+  "goal_sadaqa": "صدقہ، چاہے تھوڑا ہو",
+  "goal_help_others": "کسی کی مدد یا اچھی بات",
 };

@@ -28,6 +28,8 @@ const List<DailyGoal> kDailyGoals = [
   DailyGoal('witr', Icons.bedtime_rounded),
   DailyGoal('sleep_adhkar', Icons.king_bed_rounded, adhkarId: 'sleep'),
   DailyGoal('parents', Icons.diversity_1_rounded),
+  DailyGoal('sadaqa', Icons.volunteer_activism_rounded),
+  DailyGoal('help_others', Icons.handshake_rounded),
 ];
 
 DailyGoal? goalById(String id) {

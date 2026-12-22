@@ -1716,4 +1716,6 @@ const Map<String, String> kStringsZh = {
   "fast_mark_clear_of": "移除“{x}”",
   "qada_title": "我欠的补斋天数",
   "qada_hint": "由你自己填写；日历中每标记一天补斋就减少一天。只保存在这部手机上。",
+  "goal_sadaqa": "一份施舍，哪怕很少",
+  "goal_help_others": "帮助他人或说一句好话",
 };

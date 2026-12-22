@@ -1963,4 +1963,6 @@ const Map<String, String> kStringsIt = {
   "qada_title": "Digiuni da recuperare",
   "qada_hint":
       "Lo imposti tu; ogni giorno segnato come recupero nel calendario ne toglie uno. Solo su questo telefono.",
+  "goal_sadaqa": "Un’elemosina, anche piccola",
+  "goal_help_others": "Aiutare qualcuno o una parola gentile",
 };

@@ -1947,4 +1947,6 @@ const Map<String, String> kStringsUz = {
   "qada_title": "Qazo ro‘zalarim",
   "qada_hint":
       "O‘zingiz yozasiz; taqvimda qazo deb belgilangan har kun bittani kamaytiradi. Faqat shu telefonda.",
+  "goal_sadaqa": "Sadaqa, oz bo‘lsa ham",
+  "goal_help_others": "Birovga yordam yoki shirin so‘z",
 };

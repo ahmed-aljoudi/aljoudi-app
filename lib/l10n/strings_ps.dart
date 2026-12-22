@@ -1897,4 +1897,6 @@ const Map<String, String> kStringsPs = {
   "qada_title": "زما د قضا روژې",
   "qada_hint":
       "تاسو یې پخپله لیکئ؛ هره ورځ چې په جنتري کې قضا نښه شي یوه کموي. یوازې په دې موبایل.",
+  "goal_sadaqa": "صدقه، که لږ هم وي",
+  "goal_help_others": "د چا مرسته یا ښه خبره",
 };

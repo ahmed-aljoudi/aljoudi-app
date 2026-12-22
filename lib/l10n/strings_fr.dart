@@ -1974,4 +1974,6 @@ const Map<String, String> kStringsFr = {
   "qada_title": "Jours de jeûne à rattraper",
   "qada_hint":
       "Vous le saisissez vous-même ; chaque jour marqué rattrapage dans le calendrier en retire un. Gardé sur ce téléphone seulement.",
+  "goal_sadaqa": "Une aumône, même petite",
+  "goal_help_others": "Aider quelqu’un ou une bonne parole",
 };

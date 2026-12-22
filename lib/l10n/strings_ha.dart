@@ -1942,4 +1942,6 @@ const Map<String, String> kStringsHa = {
   "qada_title": "Azumin ramuwa da nake bi",
   "qada_hint":
       "Kai ne ka rubuta; kowace rana da ka yi wa alamar ramuwa a kalanda tana rage ɗaya. A wannan wayar kaɗai.",
+  "goal_sadaqa": "Sadaka, ko da kaɗan ce",
+  "goal_help_others": "Taimaka wa wani ko kalma mai daɗi",
 };

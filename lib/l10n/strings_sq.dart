@@ -1941,4 +1941,6 @@ const Map<String, String> kStringsSq = {
   "qada_title": "Agjërimet që kam borxh",
   "qada_hint":
       "E shkruan vetë; çdo ditë e shënuar kaza në kalendar zbret një. Vetëm në këtë telefon.",
+  "goal_sadaqa": "Një sadaka, qoftë edhe e vogël",
+  "goal_help_others": "Të ndihmosh dikë ose një fjalë e mirë",
 };

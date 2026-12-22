@@ -1928,4 +1928,6 @@ const Map<String, String> kStringsBs = {
   "qada_title": "Dani posta koje dugujem",
   "qada_hint":
       "Sam upisuješ broj; svaki dan označen kao kaza u kalendaru oduzima jedan. Samo na ovom telefonu.",
+  "goal_sadaqa": "Sadaka, makar i mala",
+  "goal_help_others": "Pomoći nekome ili lijepa riječ",
 };

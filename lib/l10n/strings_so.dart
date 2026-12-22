@@ -1984,4 +1984,6 @@ const Map<String, String> kStringsSo = {
   "qada_title": "Soonka qadaada ah ee igu jira",
   "qada_hint":
       "Adiga ayaa qoraya; maalin kasta oo kalandarka qadaa lagu calaamadeeyo mid ayay ka dhimaysaa. Taleefankan oo keliya.",
+  "goal_sadaqa": "Sadaqo, xitaa haddii ay yar tahay",
+  "goal_help_others": "Caawinta qof ama eray wanaagsan",
 };

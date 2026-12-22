@@ -1966,4 +1966,6 @@ const Map<String, String> kStringsMs = {
   "qada_title": "Puasa qada saya",
   "qada_hint":
       "Anda isi sendiri; setiap hari ditanda qada dalam kalendar menolak satu. Hanya dalam telefon ini.",
+  "goal_sadaqa": "Sedekah, walaupun sedikit",
+  "goal_help_others": "Membantu seseorang atau kata yang baik",
 };

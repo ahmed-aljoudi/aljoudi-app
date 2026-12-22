@@ -1848,4 +1848,6 @@ const Map<String, String> kStringsEn = {
   "qada_title": "Make-up fasts I owe",
   "qada_hint":
       "You set this yourself; each day you mark as make-up in the calendar takes one off. Kept on this phone only.",
+  "goal_sadaqa": "A charity, even a small one",
+  "goal_help_others": "Helping someone or a kind word",
 };
