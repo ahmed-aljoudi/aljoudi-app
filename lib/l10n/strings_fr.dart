@@ -2006,4 +2006,6 @@ const Map<String, String> kStringsFr = {
   "a11y_clear_search": "Effacer la recherche",
   "a11y_prev_ayah": "Verset précédent",
   "a11y_next_ayah": "Verset suivant",
+  "tarteel_fallback_silent":
+      "Tarteel n'a reconnu aucun mot, nous sommes passés au service du téléphone. Continuez la récitation.",
 };

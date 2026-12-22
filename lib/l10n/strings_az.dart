@@ -1955,4 +1955,6 @@ const Map<String, String> kStringsAz = {
   "a11y_clear_search": "Axtarışı təmizlə",
   "a11y_prev_ayah": "Əvvəlki ayə",
   "a11y_next_ayah": "Növbəti ayə",
+  "tarteel_fallback_silent":
+      "Tarteel heç bir sözü tanımadı, ona görə telefon xidmətinə keçdik. Oxumağa davam edin.",
 };

@@ -2000,4 +2000,6 @@ const Map<String, String> kStringsMl = {
   "a11y_clear_search": "തിരയൽ മായ്ക്കുക",
   "a11y_prev_ayah": "മുമ്പത്തെ ആയത്ത്",
   "a11y_next_ayah": "അടുത്ത ആയത്ത്",
+  "tarteel_fallback_silent":
+      "തർതീൽ ഒരു വാക്കും തിരിച്ചറിഞ്ഞില്ല, അതിനാൽ ഫോൺ സേവനത്തിലേക്ക് മാറി. പാരായണം തുടരുക.",
 };

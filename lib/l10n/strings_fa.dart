@@ -1935,4 +1935,6 @@ const Map<String, String> kStringsFa = {
   "a11y_clear_search": "پاک‌کردن جست‌وجو",
   "a11y_prev_ayah": "آیهٔ قبلی",
   "a11y_next_ayah": "آیهٔ بعدی",
+  "tarteel_fallback_silent":
+      "ترتیل هیچ کلمه‌ای را تشخیص نداد، پس به سرویس گوشی رفتیم. به تلاوت ادامه دهید.",
 };

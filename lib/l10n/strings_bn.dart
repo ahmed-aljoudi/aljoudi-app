@@ -1938,4 +1938,6 @@ const Map<String, String> kStringsBn = {
   "a11y_clear_search": "অনুসন্ধান মুছুন",
   "a11y_prev_ayah": "আগের আয়াত",
   "a11y_next_ayah": "পরের আয়াত",
+  "tarteel_fallback_silent":
+      "তারতিল কোনো শব্দ চিনতে পারেনি, তাই ফোনের সেবায় চলে গেছি। তিলাওয়াত চালিয়ে যান।",
 };

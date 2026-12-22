@@ -1988,4 +1988,6 @@ const Map<String, String> kStringsPt = {
   "a11y_clear_search": "Limpar pesquisa",
   "a11y_prev_ayah": "Versículo anterior",
   "a11y_next_ayah": "Próximo versículo",
+  "tarteel_fallback_silent":
+      "O Tarteel não reconheceu nenhuma palavra, por isso mudamos para o serviço do telefone. Continue a recitar.",
 };

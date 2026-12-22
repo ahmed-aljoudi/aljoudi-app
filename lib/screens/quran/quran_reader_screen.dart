@@ -687,9 +687,15 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   ReciteVoice? _voice;
   String? _voicePath;
 
+  /// النموذج فهم كلام بهذي القراءة، أو ما فهم شي وبدّلنا لخدمة الموبايل
+  bool _voiceProven = false;
+  bool _voiceSilent = false;
+
   Future<ReciteVoice?> _reciteVoice() async {
     final s = AppScope.read(context);
     if (s.reciteEngine != 'tarteel') return null;
+    // النموذج ما فهم شي بهذي القراءة: نكمل بخدمة الموبايل لآخرها
+    if (_voiceSilent) return null;
     final path = await TarteelModels.pathIfReady(
       TarteelModels.byId(s.tarteelModel),
     );
@@ -709,7 +715,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     await _closeTape();
     final voice = await _reciteVoice();
     if (!mounted) return;
-    final r = ReciteSession(reciteChunksFor(_segmentsOf(_page)), voice: voice);
+    final r = ReciteSession(reciteChunksFor(_segmentsOf(_page)), voice: voice)
+      ..watchVoice = !_voiceProven
+      ..onVoiceSilent = () => _voiceSilent = true;
     final s = AppScope.read(context);
     if (widget.tarteel && s.tarteelSaveVoice && voice is TarteelVoice) {
       final tape = _tape = await VoiceTape.open(_page);
@@ -723,6 +731,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     _maxPos = 0;
     _maxAyat = 0;
     r.addListener(() {
+      if (r.voiceHeard) _voiceProven = true;
       if (r.recitedWords > _maxPos) _maxPos = r.recitedWords;
       final ay = r.ayatCompleted;
       if (ay > _maxAyat) _maxAyat = ay;

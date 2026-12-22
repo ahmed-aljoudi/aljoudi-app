@@ -2011,4 +2011,6 @@ const Map<String, String> kStringsTa = {
   "a11y_clear_search": "தேடலை அழி",
   "a11y_prev_ayah": "முந்தைய வசனம்",
   "a11y_next_ayah": "அடுத்த வசனம்",
+  "tarteel_fallback_silent":
+      "தர்தீல் எந்தச் சொல்லையும் கண்டறியவில்லை, அதனால் தொலைபேசி சேவைக்கு மாறினோம். ஓதுவதைத் தொடருங்கள்.",
 };

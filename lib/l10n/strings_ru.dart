@@ -1966,4 +1966,6 @@ const Map<String, String> kStringsRu = {
   "a11y_clear_search": "Очистить поиск",
   "a11y_prev_ayah": "Предыдущий аят",
   "a11y_next_ayah": "Следующий аят",
+  "tarteel_fallback_silent":
+      "Tarteel не распознал ни слова, поэтому мы переключились на сервис телефона. Продолжайте чтение.",
 };

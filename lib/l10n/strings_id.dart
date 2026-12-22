@@ -1991,4 +1991,6 @@ const Map<String, String> kStringsId = {
   "a11y_clear_search": "Hapus pencarian",
   "a11y_prev_ayah": "Ayat sebelumnya",
   "a11y_next_ayah": "Ayat berikutnya",
+  "tarteel_fallback_silent":
+      "Tarteel tidak menangkap satu kata pun, jadi kami beralih ke layanan ponsel. Lanjutkan bacaan.",
 };

@@ -456,6 +456,38 @@ class ReciteSession extends ChangeNotifier {
     if (!_disposed) notifyListeners();
   }
 
+  /// كم ننتظر نموذج ترتيل يفهم أول كلمة قبل ما نبدّل لخدمة الموبايل
+  @visibleForTesting
+  static Duration voiceSilentAfter = const Duration(seconds: 10);
+
+  /// ينادى لما نبدّل لخدمة الموبايل لأن النموذج ما فهم شي، حتى الشاشة
+  /// تكمل الصفحات الجاية بخدمة الموبايل.
+  void Function()? onVoiceSilent;
+
+  /// غلط إذا النموذج فهم كلام قبل بهذي الشاشة: ما نراقبه بعد
+  bool watchVoice = true;
+
+  /// النموذج فهم كلام بهذي الجلسة
+  bool get voiceHeard => _voiceGotText;
+
+  Timer? _voiceWatch;
+  bool _voiceGotText = false;
+  bool _silentSwitch = false;
+
+  Future<void> _voiceSilent() async {
+    final v = voice;
+    if (_disposed || v == null || _voiceGotText || !_wantListen || done) {
+      return;
+    }
+    voice = null;
+    listening = false;
+    _silentSwitch = true;
+    await v.stop().catchError((_) {});
+    if (_disposed) return;
+    onVoiceSilent?.call();
+    await start();
+  }
+
   /// هل الشخص يريد السماع يكمل؟ يبقى صح لما تخلص الصفحة، حتى الصفحة
   /// الجاية تكمل تسمع وحدها. يصير غلط بس لما يوقف هو أو يسكت طويلاً.
   bool keepOn = false;
@@ -473,13 +505,23 @@ class ReciteSession extends ChangeNotifier {
       _sessionStart = pos;
       _sessionBasmala = _basmalaAt(pos);
       final err = await voice!.start((text, isFinal) {
-        if (!_disposed) hear(text, isFinal: isFinal);
+        if (_disposed) return;
+        if (text.trim().isNotEmpty) {
+          _voiceGotText = true;
+          _voiceWatch?.cancel();
+        }
+        hear(text, isFinal: isFinal);
       });
       if (_disposed) return;
       if (err == null) {
         listening = true;
         _watch.start();
         _say('hifz_listening');
+        // إذا مرّت فترة وما انفهمت ولا كلمة، نبدّل وحدنا لخدمة الموبايل
+        _voiceWatch?.cancel();
+        if (watchVoice && !_voiceGotText) {
+          _voiceWatch = Timer(voiceSilentAfter, _voiceSilent);
+        }
         return;
       }
       if (err != 'tarteel_failed') {
@@ -539,8 +581,14 @@ class ReciteSession extends ChangeNotifier {
     _idleSessions = 0;
     _watch.start();
     // إذا ترتيل ما اشتغل نخبره إنّا كمّلنا بخدمة الموبايل
-    _say(_fellBack ? 'tarteel_fallback' : 'hifz_listening');
+    _say(
+      _silentSwitch
+          ? 'tarteel_fallback_silent'
+          : (_fellBack ? 'tarteel_fallback' : 'hifz_listening'),
+      warn: _silentSwitch,
+    );
     _fellBack = false;
+    _silentSwitch = false;
     await _listen();
   }
 
@@ -548,6 +596,7 @@ class ReciteSession extends ChangeNotifier {
     keepOn = false;
     _wantListen = false;
     _restart?.cancel();
+    _voiceWatch?.cancel();
     _watch.stop();
     if (voice != null) await voice!.stop();
     if (_sttReady) await _stt!.stop();
@@ -558,6 +607,7 @@ class ReciteSession extends ChangeNotifier {
   void _stopListening() {
     _wantListen = false;
     _restart?.cancel();
+    _voiceWatch?.cancel();
     _watch.stop();
     listening = false;
     if (voice != null) unawaited(voice!.stop());
@@ -666,6 +716,7 @@ class ReciteSession extends ChangeNotifier {
     _disposed = true;
     _wantListen = false;
     _restart?.cancel();
+    _voiceWatch?.cancel();
     _watch.stop();
     // مصدر الصوت يبقى لصاحبه (شاشة المصحف) حتى ينعاد استعماله بالصفحة الجاية
     if (voice != null) unawaited(voice!.stop());

@@ -2010,4 +2010,6 @@ const Map<String, String> kStringsDe = {
   "a11y_clear_search": "Suche löschen",
   "a11y_prev_ayah": "Vorheriger Vers",
   "a11y_next_ayah": "Nächster Vers",
+  "tarteel_fallback_silent":
+      "Tarteel hat keine Wörter erkannt, daher wurde zum Telefondienst gewechselt. Lies einfach weiter.",
 };

@@ -1928,4 +1928,6 @@ const Map<String, String> kStringsPs = {
   "a11y_clear_search": "لټون پاک کړه",
   "a11y_prev_ayah": "مخکینی آیت",
   "a11y_next_ayah": "بل آیت",
+  "tarteel_fallback_silent":
+      "ترتیل هېڅ کلمه ونه پېژندله، نو د تلیفون خدمت ته واوښتو. تلاوت ته دوام ورکړئ.",
 };

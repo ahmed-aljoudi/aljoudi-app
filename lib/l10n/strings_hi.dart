@@ -1946,4 +1946,6 @@ const Map<String, String> kStringsHi = {
   "a11y_clear_search": "खोज साफ़ करें",
   "a11y_prev_ayah": "पिछली आयत",
   "a11y_next_ayah": "अगली आयत",
+  "tarteel_fallback_silent":
+      "तरतील ने कोई शब्द नहीं पहचाना, इसलिए हमने फ़ोन की सेवा पर स्विच किया। तिलावत जारी रखें।",
 };

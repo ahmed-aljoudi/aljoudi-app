@@ -1956,4 +1956,6 @@ const Map<String, String> kStringsCkb = {
   "a11y_clear_search": "گەڕان بسڕەوە",
   "a11y_prev_ayah": "ئایەتی پێشوو",
   "a11y_next_ayah": "ئایەتی دواتر",
+  "tarteel_fallback_silent":
+      "تەرتیل هیچ وشەیەکی نەناسییەوە، بۆیە گۆڕیمان بۆ خزمەتی مۆبایل. بەردەوام بە لە خوێندنەوە.",
 };

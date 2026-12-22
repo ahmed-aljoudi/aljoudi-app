@@ -1994,4 +1994,6 @@ const Map<String, String> kStringsEs = {
   "a11y_clear_search": "Borrar búsqueda",
   "a11y_prev_ayah": "Aleya anterior",
   "a11y_next_ayah": "Aleya siguiente",
+  "tarteel_fallback_silent":
+      "Tarteel no reconoció ninguna palabra, así que cambiamos al servicio del teléfono. Sigue recitando.",
 };

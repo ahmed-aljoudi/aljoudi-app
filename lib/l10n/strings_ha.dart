@@ -1974,4 +1974,6 @@ const Map<String, String> kStringsHa = {
   "a11y_clear_search": "Share bincike",
   "a11y_prev_ayah": "Aya ta baya",
   "a11y_next_ayah": "Aya ta gaba",
+  "tarteel_fallback_silent":
+      "Tarteel bai gane ko kalma ɗaya ba, don haka mun koma sabis na waya. Ci gaba da karatu.",
 };

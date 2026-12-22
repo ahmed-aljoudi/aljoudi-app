@@ -1978,4 +1978,6 @@ const Map<String, String> kStringsUz = {
   "a11y_clear_search": "Qidiruvni tozalash",
   "a11y_prev_ayah": "Oldingi oyat",
   "a11y_next_ayah": "Keyingi oyat",
+  "tarteel_fallback_silent":
+      "Tarteel birorta so'zni tanimadi, shuning uchun telefon xizmatiga o'tdik. O'qishni davom ettiring.",
 };

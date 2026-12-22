@@ -1980,4 +1980,6 @@ const Map<String, String> kStringsSw = {
   "a11y_clear_search": "Futa utafutaji",
   "a11y_prev_ayah": "Aya iliyotangulia",
   "a11y_next_ayah": "Aya inayofuata",
+  "tarteel_fallback_silent":
+      "Tarteel haikutambua neno lolote, kwa hiyo tumehamia huduma ya simu. Endelea kusoma.",
 };

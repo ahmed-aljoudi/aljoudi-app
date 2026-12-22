@@ -1938,4 +1938,6 @@ const Map<String, String> kStringsTr = {
   "a11y_clear_search": "Aramayı temizle",
   "a11y_prev_ayah": "Önceki ayet",
   "a11y_next_ayah": "Sonraki ayet",
+  "tarteel_fallback_silent":
+      "Tarteel hiçbir kelimeyi anlamadı, bu yüzden telefon hizmetine geçtik. Okumaya devam edin.",
 };

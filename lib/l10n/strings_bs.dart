@@ -1959,4 +1959,6 @@ const Map<String, String> kStringsBs = {
   "a11y_clear_search": "Obriši pretragu",
   "a11y_prev_ayah": "Prethodni ajet",
   "a11y_next_ayah": "Sljedeći ajet",
+  "tarteel_fallback_silent":
+      "Tarteel nije prepoznao nijednu riječ, pa smo prešli na uslugu telefona. Nastavite učiti.",
 };

@@ -1996,4 +1996,6 @@ const Map<String, String> kStringsMs = {
   "a11y_clear_search": "Kosongkan carian",
   "a11y_prev_ayah": "Ayat sebelumnya",
   "a11y_next_ayah": "Ayat seterusnya",
+  "tarteel_fallback_silent":
+      "Tarteel tidak menangkap sebarang perkataan, jadi kami beralih ke perkhidmatan telefon. Teruskan bacaan.",
 };

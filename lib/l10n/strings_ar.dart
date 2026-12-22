@@ -1811,4 +1811,6 @@ const Map<String, String> kStringsAr = {
   "a11y_clear_search": "امسح البحث",
   "a11y_prev_ayah": "الآية اللي قبل",
   "a11y_next_ayah": "الآية الجاية",
+  "tarteel_fallback_silent":
+      "ما انفهمت ولا كلمة بنموذج ترتيل، فبدّلنا لخدمة الموبايل. كمّل قراءتك.",
 };

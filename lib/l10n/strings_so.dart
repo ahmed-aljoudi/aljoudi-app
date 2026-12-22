@@ -2015,4 +2015,6 @@ const Map<String, String> kStringsSo = {
   "a11y_clear_search": "Tirtir raadinta",
   "a11y_prev_ayah": "Aayadda hore",
   "a11y_next_ayah": "Aayadda xigta",
+  "tarteel_fallback_silent":
+      "Tarteel ma aqoonsan wax eray ah, sidaas darteed waxaan u wareegnay adeegga taleefanka. Sii wad akhriska.",
 };

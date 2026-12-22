@@ -1994,4 +1994,6 @@ const Map<String, String> kStringsIt = {
   "a11y_clear_search": "Cancella ricerca",
   "a11y_prev_ayah": "Versetto precedente",
   "a11y_next_ayah": "Versetto successivo",
+  "tarteel_fallback_silent":
+      "Tarteel non ha riconosciuto parole, quindi siamo passati al servizio del telefono. Continua a recitare.",
 };

@@ -1741,4 +1741,5 @@ const Map<String, String> kStringsZh = {
   "a11y_clear_search": "清除搜索",
   "a11y_prev_ayah": "上一节",
   "a11y_next_ayah": "下一节",
+  "tarteel_fallback_silent": "Tarteel 没有识别到任何词，已切换到手机语音服务。请继续诵读。",
 };

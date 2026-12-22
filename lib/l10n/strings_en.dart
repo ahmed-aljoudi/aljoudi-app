@@ -1879,4 +1879,6 @@ const Map<String, String> kStringsEn = {
   "a11y_clear_search": "Clear search",
   "a11y_prev_ayah": "Previous ayah",
   "a11y_next_ayah": "Next ayah",
+  "tarteel_fallback_silent":
+      "Tarteel didn't catch any words, so we switched to the phone service. Keep reciting.",
 };

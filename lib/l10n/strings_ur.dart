@@ -1938,4 +1938,6 @@ const Map<String, String> kStringsUr = {
   "a11y_clear_search": "تلاش صاف کریں",
   "a11y_prev_ayah": "پچھلی آیت",
   "a11y_next_ayah": "اگلی آیت",
+  "tarteel_fallback_silent":
+      "ترتیل نے کوئی لفظ نہیں پہچانا، اس لیے فون کی سروس پر منتقل کر دیا۔ تلاوت جاری رکھیں۔",
 };

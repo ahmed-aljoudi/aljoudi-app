@@ -1971,4 +1971,6 @@ const Map<String, String> kStringsSq = {
   "a11y_clear_search": "Pastro kërkimin",
   "a11y_prev_ayah": "Ajeti i mëparshëm",
   "a11y_next_ayah": "Ajeti tjetër",
+  "tarteel_fallback_silent":
+      "Tarteel nuk njohu asnjë fjalë, prandaj kaluam te shërbimi i telefonit. Vazhdoni leximin.",
 };
