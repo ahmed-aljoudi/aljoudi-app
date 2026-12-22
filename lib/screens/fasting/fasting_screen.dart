@@ -7,6 +7,7 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/arabic.dart';
 import '../../widgets/common.dart';
+import 'hijri_calendar.dart';
 import 'ramadan_screen.dart';
 
 /// الصيام المستحب: كل مناسبة ويا حديثها ومصدرها وتذكير اختياري
@@ -78,6 +79,8 @@ class FastingScreen extends StatelessWidget {
               ],
             ),
           ),
+          const HijriMonthCard(),
+          const QadaCard(),
           for (final o in kFastOccasions) _OccasionCard(o: o, now: now),
           const SourceNote(textKey: 'hijri_calc_note'),
         ],

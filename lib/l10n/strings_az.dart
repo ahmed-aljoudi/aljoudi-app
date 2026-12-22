@@ -1906,4 +1906,23 @@ const Map<String, String> kStringsAz = {
   "tajweed_delete_confirm":
       "Yoxlama faylları bu telefondan silinsin? Sonra yenidən yükləyə bilərsən.",
   "tajweed_failed": "Yoxlamanı indi işə sala bilmədim. Yenidən cəhd et.",
+  "hcal_title": "Hicri təqvim",
+  "hcal_prev": "Əvvəlki ay",
+  "hcal_next": "Növbəti ay",
+  "hcal_days": "Şnb,Baz,BE,ÇA,Çər,CA,Cüm",
+  "hcal_white": "Ağ günlər",
+  "hcal_big": "Ərəfə və Aşura",
+  "hcal_ramadan": "Ramazan",
+  "hcal_eid": "Bayram və təşriq günləri: oruc tutulmur",
+  "hcal_fasted": "Tutuldu",
+  "hcal_fasted_n": "Bu ay {n} gün oruc tutuldu",
+  "hcal_tap_hint":
+      "Bir günə toxunub oruc tutdum kimi işarələ: nafilə və ya qəza",
+  "hcal_no_fast": "Bu gün oruc tutulmur",
+  "fast_mark_v": "Tutdum (nafilə)",
+  "fast_mark_q": "Tutdum (qəza)",
+  "fast_mark_clear_of": "“{x}” işarəsini sil",
+  "qada_title": "Qəza oruclarım",
+  "qada_hint":
+      "Sayı özün yazırsan; təqvimdə qəza kimi işarələdiyin hər gün birini azaldır. Yalnız bu telefonda.",
 };

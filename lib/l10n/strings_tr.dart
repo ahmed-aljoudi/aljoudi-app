@@ -1889,4 +1889,23 @@ const Map<String, String> kStringsTr = {
   "tajweed_delete_confirm":
       "Kontrol dosyaları bu telefondan silinsin mi? Daha sonra yeniden indirebilirsin.",
   "tajweed_failed": "Kontrolü şu an çalıştıramadım. Lütfen tekrar dene.",
+  "hcal_title": "Hicri takvim",
+  "hcal_prev": "Önceki ay",
+  "hcal_next": "Sonraki ay",
+  "hcal_days": "Cmt,Paz,Pzt,Sal,Çar,Per,Cum",
+  "hcal_white": "Eyyâm-ı bîd",
+  "hcal_big": "Arefe ve Aşure",
+  "hcal_ramadan": "Ramazan",
+  "hcal_eid": "Bayram ve teşrik günleri: oruç tutulmaz",
+  "hcal_fasted": "Tutuldu",
+  "hcal_fasted_n": "Bu ay {n} gün oruç tutuldu",
+  "hcal_tap_hint":
+      "Bir güne dokunup oruç tuttum diye işaretle: nafile veya kaza",
+  "hcal_no_fast": "Bu gün oruç tutulmaz",
+  "fast_mark_v": "Tuttum (nafile)",
+  "fast_mark_q": "Tuttum (kaza)",
+  "fast_mark_clear_of": "“{x}” işaretini kaldır",
+  "qada_title": "Kaza oruçlarım",
+  "qada_hint":
+      "Sayıyı sen yazarsın; takvimde kaza diye işaretlediğin her gün bir azaltır. Sadece bu telefonda.",
 };

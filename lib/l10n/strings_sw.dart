@@ -1931,4 +1931,22 @@ const Map<String, String> kStringsSw = {
   "tajweed_delete_confirm":
       "Futa faili za ukaguzi kwenye simu hii? Unaweza kuzipakua tena baadaye.",
   "tajweed_failed": "Sikuweza kufanya ukaguzi sasa. Tafadhali jaribu tena.",
+  "hcal_title": "Kalenda ya Hijria",
+  "hcal_prev": "Mwezi uliopita",
+  "hcal_next": "Mwezi ujao",
+  "hcal_days": "J1,J2,J3,J4,J5,Alh,Ij",
+  "hcal_white": "Siku nyeupe",
+  "hcal_big": "Arafa na Ashura",
+  "hcal_ramadan": "Ramadhani",
+  "hcal_eid": "Idi na siku za tashriq: hakuna kufunga",
+  "hcal_fasted": "Nimefunga",
+  "hcal_fasted_n": "Siku {n} za kufunga mwezi huu",
+  "hcal_tap_hint": "Gusa siku yoyote kuweka alama ya kufunga, sunna au kulipa",
+  "hcal_no_fast": "Siku hii haifungwi",
+  "fast_mark_v": "Nimefunga (sunna)",
+  "fast_mark_q": "Nimefunga (kulipa)",
+  "fast_mark_clear_of": "Ondoa “{x}”",
+  "qada_title": "Saumu ninazodaiwa",
+  "qada_hint":
+      "Unaandika mwenyewe; kila siku unayoiwekea alama ya kulipa kwenye kalenda inapunguza moja. Kwenye simu hii tu.",
 };

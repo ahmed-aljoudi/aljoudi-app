@@ -1965,4 +1965,23 @@ const Map<String, String> kStringsSo = {
       "Ma laga tirtiraa faylasha hubinta taleefankan? Mar dambe ayaad dib u soo dejin kartaa.",
   "tajweed_failed":
       "Hadda ma aanan socodsiin karin hubinta. Fadlan isku day mar kale.",
+  "hcal_title": "Kalandarka Hijriga",
+  "hcal_prev": "Bishii hore",
+  "hcal_next": "Bisha xiga",
+  "hcal_days": "Sab,Axd,Isn,Tal,Arb,Kha,Jim",
+  "hcal_white": "Maalmaha cad",
+  "hcal_big": "Carafo iyo Caashuuro",
+  "hcal_ramadan": "Ramadaan",
+  "hcal_eid": "Ciidda iyo maalmaha tashriiqa: lama soomo",
+  "hcal_fasted": "Waan soomay",
+  "hcal_fasted_n": "{n} maalmood ayaad soomtay bishan",
+  "hcal_tap_hint":
+      "Taabo maalin kasta si aad u calaamadeyso soon, sunno ama qadaa",
+  "hcal_no_fast": "Maalintan lama soomo",
+  "fast_mark_v": "Waan soomay (sunno)",
+  "fast_mark_q": "Waan soomay (qadaa)",
+  "fast_mark_clear_of": "Ka saar “{x}”",
+  "qada_title": "Soonka qadaada ah ee igu jira",
+  "qada_hint":
+      "Adiga ayaa qoraya; maalin kasta oo kalandarka qadaa lagu calaamadeeyo mid ayay ka dhimaysaa. Taleefankan oo keliya.",
 };

@@ -1830,4 +1830,22 @@ const Map<String, String> kStringsEn = {
   "tajweed_delete_confirm":
       "Delete the checking files from this phone? You can download them again later.",
   "tajweed_failed": "I could not run the check just now. Please try again.",
+  "hcal_title": "Hijri calendar",
+  "hcal_prev": "Previous month",
+  "hcal_next": "Next month",
+  "hcal_days": "Sat,Sun,Mon,Tue,Wed,Thu,Fri",
+  "hcal_white": "White days",
+  "hcal_big": "Arafah and Ashura",
+  "hcal_ramadan": "Ramadan",
+  "hcal_eid": "Eid and the days after: no fasting",
+  "hcal_fasted": "Fasted",
+  "hcal_fasted_n": "{n} days fasted this month",
+  "hcal_tap_hint": "Tap any day to mark it as fasted, voluntary or make-up",
+  "hcal_no_fast": "This day is not fasted",
+  "fast_mark_v": "Fasted (voluntary)",
+  "fast_mark_q": "Fasted (make-up)",
+  "fast_mark_clear_of": "Remove “{x}”",
+  "qada_title": "Make-up fasts I owe",
+  "qada_hint":
+      "You set this yourself; each day you mark as make-up in the calendar takes one off. Kept on this phone only.",
 };

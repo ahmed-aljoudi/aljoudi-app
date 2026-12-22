@@ -1910,4 +1910,22 @@ const Map<String, String> kStringsBs = {
   "tajweed_delete_confirm":
       "Obrisati datoteke za provjeru s ovog telefona? Možeš ih kasnije ponovo preuzeti.",
   "tajweed_failed": "Provjera trenutno nije uspjela. Pokušaj ponovo.",
+  "hcal_title": "Hidžretski kalendar",
+  "hcal_prev": "Prethodni mjesec",
+  "hcal_next": "Sljedeći mjesec",
+  "hcal_days": "sub,ned,pon,uto,sri,čet,pet",
+  "hcal_white": "Bijeli dani",
+  "hcal_big": "Arefat i Ašura",
+  "hcal_ramadan": "Ramazan",
+  "hcal_eid": "Bajram i dani tešrika: ne posti se",
+  "hcal_fasted": "Postio",
+  "hcal_fasted_n": "{n} dana posta ovog mjeseca",
+  "hcal_tap_hint": "Dodirni dan da ga označiš kao postio, dobrovoljno ili kaza",
+  "hcal_no_fast": "Ovaj dan se ne posti",
+  "fast_mark_v": "Postio (dobrovoljno)",
+  "fast_mark_q": "Postio (kaza)",
+  "fast_mark_clear_of": "Ukloni „{x}“",
+  "qada_title": "Dani posta koje dugujem",
+  "qada_hint":
+      "Sam upisuješ broj; svaki dan označen kao kaza u kalendaru oduzima jedan. Samo na ovom telefonu.",
 };

@@ -1943,4 +1943,23 @@ const Map<String, String> kStringsEs = {
   "tajweed_delete_confirm":
       "¿Borrar los archivos de revisión de este teléfono? Puedes descargarlos de nuevo más tarde.",
   "tajweed_failed": "No pude hacer la revisión ahora. Inténtalo de nuevo.",
+  "hcal_title": "Calendario hégira",
+  "hcal_prev": "Mes anterior",
+  "hcal_next": "Mes siguiente",
+  "hcal_days": "sáb,dom,lun,mar,mié,jue,vie",
+  "hcal_white": "Días blancos",
+  "hcal_big": "Arafat y Ashura",
+  "hcal_ramadan": "Ramadán",
+  "hcal_eid": "Eid y días de tashriq: no se ayuna",
+  "hcal_fasted": "Ayunado",
+  "hcal_fasted_n": "{n} días ayunados este mes",
+  "hcal_tap_hint":
+      "Toca un día para marcarlo como ayunado, voluntario o de recuperación",
+  "hcal_no_fast": "Este día no se ayuna",
+  "fast_mark_v": "Ayunado (voluntario)",
+  "fast_mark_q": "Ayunado (recuperación)",
+  "fast_mark_clear_of": "Quitar «{x}»",
+  "qada_title": "Ayunos que debo recuperar",
+  "qada_hint":
+      "Lo pones tú; cada día que marques como recuperación en el calendario resta uno. Solo en este teléfono.",
 };

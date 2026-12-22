@@ -22,6 +22,7 @@ import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
 import 'package:aljoodi/screens/tarteel/tajweed_check_screen.dart';
+import 'package:aljoodi/screens/fasting/fasting_screen.dart';
 import 'package:aljoodi/services/tajweed_check/tajweed_checker.dart';
 import 'dart:typed_data';
 import 'package:aljoodi/services/ayah_audio_store.dart';
@@ -730,5 +731,19 @@ void main() {
   testWidgets(
     '123_tajweed_mixed',
     (t) => tajweedShot(t, '123_tajweed_mixed', 'mixed'),
+  );
+
+  testWidgets(
+    '124_fasting_calendar',
+    (t) => shot(
+      t,
+      '124_fasting_calendar',
+      const FastingScreen(),
+      () async {
+        await t.drag(find.byType(Scrollable).last, const Offset(0, -330));
+        await t.pump(const Duration(milliseconds: 400));
+      },
+      extra: {'qadaOwed': 4, 'fastLog': '{"2026-12-14":"v","2026-12-18":"q"}'},
+    ),
   );
 }

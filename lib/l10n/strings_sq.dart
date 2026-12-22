@@ -1923,4 +1923,22 @@ const Map<String, String> kStringsSq = {
   "tajweed_delete_confirm":
       "Të fshihen skedarët e kontrollit nga ky telefon? Mund t’i shkarkosh sërish më vonë.",
   "tajweed_failed": "Nuk munda ta kryej kontrollin tani. Provo sërish.",
+  "hcal_title": "Kalendari hixhri",
+  "hcal_prev": "Muaji i kaluar",
+  "hcal_next": "Muaji tjetër",
+  "hcal_days": "Sht,Die,Hën,Mar,Mër,Enj,Pre",
+  "hcal_white": "Ditët e bardha",
+  "hcal_big": "Arafati dhe Ashura",
+  "hcal_ramadan": "Ramazani",
+  "hcal_eid": "Bajrami dhe ditët e teshrikut: nuk agjërohet",
+  "hcal_fasted": "Agjërova",
+  "hcal_fasted_n": "{n} ditë agjërim këtë muaj",
+  "hcal_tap_hint": "Prek një ditë për ta shënuar agjërim, vullnetar ose kaza",
+  "hcal_no_fast": "Këtë ditë nuk agjërohet",
+  "fast_mark_v": "Agjërova (vullnetar)",
+  "fast_mark_q": "Agjërova (kaza)",
+  "fast_mark_clear_of": "Hiq «{x}»",
+  "qada_title": "Agjërimet që kam borxh",
+  "qada_hint":
+      "E shkruan vetë; çdo ditë e shënuar kaza në kalendar zbret një. Vetëm në këtë telefon.",
 };

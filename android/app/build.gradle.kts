@@ -54,6 +54,14 @@ android {
 
     // فحص lint وقت بناء النشر نطفيه: أداة الفحص نفسها تنهار على مكتبة اختيار الصور
     // (image_picker) وتوقف البناء، وهذا خلل بالأداة مو بكودنا. فحص الكود يصير قبل بخطوة flutter analyze.
+    // مكتبات x86 (32 بت) ما إلها فايدة: Flutter نفسه ما يشتغل عليها، ومكتبة ONNX
+    // (صحّح تجويدي) لوحدها تزيد ٣٥ ميغا بيها. نشيلها حتى يصغر الملف.
+    packaging {
+        jniLibs {
+            excludes += "lib/x86/**"
+        }
+    }
+
     lint {
         checkReleaseBuilds = false
         abortOnError = false

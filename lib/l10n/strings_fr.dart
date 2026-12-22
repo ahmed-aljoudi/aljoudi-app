@@ -1955,4 +1955,23 @@ const Map<String, String> kStringsFr = {
       "Supprimer les fichiers de vérification de ce téléphone ? Vous pourrez les retélécharger plus tard.",
   "tajweed_failed":
       "Je n’ai pas pu lancer la vérification. Veuillez réessayer.",
+  "hcal_title": "Calendrier hégirien",
+  "hcal_prev": "Mois précédent",
+  "hcal_next": "Mois suivant",
+  "hcal_days": "sam,dim,lun,mar,mer,jeu,ven",
+  "hcal_white": "Jours blancs",
+  "hcal_big": "Arafat et Achoura",
+  "hcal_ramadan": "Ramadan",
+  "hcal_eid": "Aïd et jours de tachriq : pas de jeûne",
+  "hcal_fasted": "Jeûné",
+  "hcal_fasted_n": "{n} jours jeûnés ce mois-ci",
+  "hcal_tap_hint":
+      "Touchez un jour pour le marquer jeûné, surérogatoire ou de rattrapage",
+  "hcal_no_fast": "Ce jour ne se jeûne pas",
+  "fast_mark_v": "Jeûné (surérogatoire)",
+  "fast_mark_q": "Jeûné (rattrapage)",
+  "fast_mark_clear_of": "Retirer « {x} »",
+  "qada_title": "Jours de jeûne à rattraper",
+  "qada_hint":
+      "Vous le saisissez vous-même ; chaque jour marqué rattrapage dans le calendrier en retire un. Gardé sur ce téléphone seulement.",
 };

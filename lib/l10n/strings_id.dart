@@ -1943,4 +1943,22 @@ const Map<String, String> kStringsId = {
   "tajweed_delete_confirm":
       "Hapus file pemeriksaan dari ponsel ini? Kamu bisa mengunduhnya lagi nanti.",
   "tajweed_failed": "Pemeriksaan belum bisa dijalankan. Silakan coba lagi.",
+  "hcal_title": "Kalender Hijriah",
+  "hcal_prev": "Bulan sebelumnya",
+  "hcal_next": "Bulan berikutnya",
+  "hcal_days": "Sab,Min,Sen,Sel,Rab,Kam,Jum",
+  "hcal_white": "Ayyamul bidh",
+  "hcal_big": "Arafah dan Asyura",
+  "hcal_ramadan": "Ramadan",
+  "hcal_eid": "Hari raya dan tasyrik: tidak berpuasa",
+  "hcal_fasted": "Sudah puasa",
+  "hcal_fasted_n": "{n} hari berpuasa bulan ini",
+  "hcal_tap_hint": "Ketuk hari mana saja untuk menandai puasa, sunah atau qada",
+  "hcal_no_fast": "Hari ini tidak berpuasa",
+  "fast_mark_v": "Puasa (sunah)",
+  "fast_mark_q": "Puasa (qada)",
+  "fast_mark_clear_of": "Hapus tanda “{x}”",
+  "qada_title": "Puasa qada saya",
+  "qada_hint":
+      "Kamu isi sendiri; setiap hari yang ditandai qada di kalender menguranginya. Hanya di ponsel ini.",
 };

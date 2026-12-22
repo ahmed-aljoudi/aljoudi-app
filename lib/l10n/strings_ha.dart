@@ -1923,4 +1923,23 @@ const Map<String, String> kStringsHa = {
   "tajweed_delete_confirm":
       "A goge fayilolin dubawa daga wannan wayar? Za ka iya sake sauke su daga baya.",
   "tajweed_failed": "Ban iya gudanar da dubawa yanzu ba. Ka sake gwadawa.",
+  "hcal_title": "Kalandar Hijira",
+  "hcal_prev": "Watan da ya gabata",
+  "hcal_next": "Wata mai zuwa",
+  "hcal_days": "Asa,Lah,Lit,Tal,Lar,Alh,Jum",
+  "hcal_white": "Kwanakin fari",
+  "hcal_big": "Arafa da Ashura",
+  "hcal_ramadan": "Ramadan",
+  "hcal_eid": "Sallah da kwanakin tashriq: babu azumi",
+  "hcal_fasted": "Na yi azumi",
+  "hcal_fasted_n": "Kwanaki {n} na azumi a wannan wata",
+  "hcal_tap_hint":
+      "Taɓa kowace rana don yi mata alamar azumi, nafila ko ramuwa",
+  "hcal_no_fast": "Ba a yin azumi a wannan rana",
+  "fast_mark_v": "Na yi azumi (nafila)",
+  "fast_mark_q": "Na yi azumi (ramuwa)",
+  "fast_mark_clear_of": "Cire “{x}”",
+  "qada_title": "Azumin ramuwa da nake bi",
+  "qada_hint":
+      "Kai ne ka rubuta; kowace rana da ka yi wa alamar ramuwa a kalanda tana rage ɗaya. A wannan wayar kaɗai.",
 };

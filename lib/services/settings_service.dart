@@ -514,6 +514,12 @@ class SettingsService extends ChangeNotifier {
 
   /// أيام الصيام المستحبة اللي يجي تذكيرها بالليلة اللي قبلها
   /// (المفاتيح من kFastOccasions بملف fasting_data.dart)
+  /// سجل الصيام: يوم (yyyy-mm-dd) ← 'v' تطوع أو 'q' قضاء. على الموبايل بس.
+  Map<String, String> fastLog = {};
+
+  /// أيام القضاء الباقية اللي الشخص كتبها بنفسه
+  int qadaOwed = 0;
+
   Set<String> fastReminders = {
     'arafah',
     'ashura',
@@ -781,6 +787,13 @@ class SettingsService extends ChangeNotifier {
     locationExplained = _prefs.getBool('locationExplained') ?? false;
     final fr = _prefs.getStringList('fastReminders');
     if (fr != null) fastReminders = fr.toSet();
+    try {
+      final fl = _prefs.getString('fastLog');
+      if (fl != null) {
+        fastLog = (jsonDecode(fl) as Map).map((k, v) => MapEntry('$k', '$v'));
+      }
+    } catch (_) {}
+    qadaOwed = _prefs.getInt('qadaOwed') ?? 0;
     fastRemindMinute = _prefs.getInt('fastRemindMinute') ?? 21 * 60;
     suhoorOn = _prefs.getBool('suhoorOn') ?? true;
     suhoorMinutes = _prefs.getInt('suhoorMinutes') ?? 45;
@@ -894,6 +907,30 @@ class SettingsService extends ChangeNotifier {
   Future<void> setHijriOffset(int v) async {
     hijriOffset = v.clamp(-2, 2);
     await _prefs.setInt('hijriOffset', hijriOffset);
+    notifyListeners();
+  }
+
+  /// يعلّم اليوم: 'v' صمته تطوع، 'q' صمته قضاء، null يشيل العلامة.
+  /// يوم القضاء ينقّص من الأيام الباقية، وشيله يرجّعها.
+  Future<void> setFastDay(DateTime d, String? kind) async {
+    final k = dayKey(d);
+    final was = fastLog[k];
+    fastLog = {...fastLog};
+    if (kind == null) {
+      fastLog.remove(k);
+    } else {
+      fastLog[k] = kind;
+    }
+    if (was != 'q' && kind == 'q' && qadaOwed > 0) qadaOwed--;
+    if (was == 'q' && kind != 'q') qadaOwed++;
+    await _prefs.setString('fastLog', jsonEncode(fastLog));
+    await _prefs.setInt('qadaOwed', qadaOwed);
+    notifyListeners();
+  }
+
+  Future<void> setQadaOwed(int n) async {
+    qadaOwed = n.clamp(0, 999);
+    await _prefs.setInt('qadaOwed', qadaOwed);
     notifyListeners();
   }
 

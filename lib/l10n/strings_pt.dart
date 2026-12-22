@@ -1939,4 +1939,23 @@ const Map<String, String> kStringsPt = {
   "tajweed_delete_confirm":
       "Apagar os ficheiros de verificação deste telemóvel? Pode descarregá-los de novo mais tarde.",
   "tajweed_failed": "Não consegui fazer a verificação agora. Tente de novo.",
+  "hcal_title": "Calendário hijri",
+  "hcal_prev": "Mês anterior",
+  "hcal_next": "Mês seguinte",
+  "hcal_days": "sáb,dom,seg,ter,qua,qui,sex",
+  "hcal_white": "Dias brancos",
+  "hcal_big": "Arafat e Ashura",
+  "hcal_ramadan": "Ramadão",
+  "hcal_eid": "Eid e dias de tashriq: sem jejum",
+  "hcal_fasted": "Jejuado",
+  "hcal_fasted_n": "{n} dias de jejum este mês",
+  "hcal_tap_hint":
+      "Toque num dia para o marcar como jejuado, voluntário ou de reposição",
+  "hcal_no_fast": "Neste dia não se jejua",
+  "fast_mark_v": "Jejuado (voluntário)",
+  "fast_mark_q": "Jejuado (reposição)",
+  "fast_mark_clear_of": "Remover «{x}»",
+  "qada_title": "Jejuns que devo repor",
+  "qada_hint":
+      "Define-o você; cada dia marcado como reposição no calendário retira um. Só neste telemóvel.",
 };

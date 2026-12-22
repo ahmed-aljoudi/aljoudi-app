@@ -1944,4 +1944,23 @@ const Map<String, String> kStringsIt = {
   "tajweed_delete_confirm":
       "Eliminare i file di controllo da questo telefono? Potrai scaricarli di nuovo più tardi.",
   "tajweed_failed": "Non sono riuscito a eseguire il controllo. Riprova.",
+  "hcal_title": "Calendario dell’Egira",
+  "hcal_prev": "Mese precedente",
+  "hcal_next": "Mese successivo",
+  "hcal_days": "sab,dom,lun,mar,mer,gio,ven",
+  "hcal_white": "Giorni bianchi",
+  "hcal_big": "Arafat e Ashura",
+  "hcal_ramadan": "Ramadan",
+  "hcal_eid": "Eid e giorni di tashriq: niente digiuno",
+  "hcal_fasted": "Digiunato",
+  "hcal_fasted_n": "{n} giorni di digiuno questo mese",
+  "hcal_tap_hint":
+      "Tocca un giorno per segnarlo come digiunato, volontario o di recupero",
+  "hcal_no_fast": "In questo giorno non si digiuna",
+  "fast_mark_v": "Digiunato (volontario)",
+  "fast_mark_q": "Digiunato (recupero)",
+  "fast_mark_clear_of": "Rimuovi «{x}»",
+  "qada_title": "Digiuni da recuperare",
+  "qada_hint":
+      "Lo imposti tu; ogni giorno segnato come recupero nel calendario ne toglie uno. Solo su questo telefono.",
 };

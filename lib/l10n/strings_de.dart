@@ -1959,4 +1959,23 @@ const Map<String, String> kStringsDe = {
       "Die Prüfdateien von diesem Handy löschen? Du kannst sie später erneut herunterladen.",
   "tajweed_failed":
       "Die Prüfung konnte gerade nicht laufen. Bitte versuche es erneut.",
+  "hcal_title": "Hidschri-Kalender",
+  "hcal_prev": "Vorheriger Monat",
+  "hcal_next": "Nächster Monat",
+  "hcal_days": "Sa,So,Mo,Di,Mi,Do,Fr",
+  "hcal_white": "Weiße Tage",
+  "hcal_big": "Arafa und Aschura",
+  "hcal_ramadan": "Ramadan",
+  "hcal_eid": "Eid und Taschriq-Tage: kein Fasten",
+  "hcal_fasted": "Gefastet",
+  "hcal_fasted_n": "{n} Tage in diesem Monat gefastet",
+  "hcal_tap_hint":
+      "Tippe auf einen Tag, um ihn als gefastet zu markieren, freiwillig oder nachgeholt",
+  "hcal_no_fast": "An diesem Tag wird nicht gefastet",
+  "fast_mark_v": "Gefastet (freiwillig)",
+  "fast_mark_q": "Gefastet (nachgeholt)",
+  "fast_mark_clear_of": "„{x}“ entfernen",
+  "qada_title": "Nachzuholende Fastentage",
+  "qada_hint":
+      "Du trägst die Zahl selbst ein; jeder im Kalender als nachgeholt markierte Tag zieht einen ab. Nur auf diesem Handy gespeichert.",
 };

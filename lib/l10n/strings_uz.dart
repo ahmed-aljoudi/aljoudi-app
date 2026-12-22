@@ -1929,4 +1929,22 @@ const Map<String, String> kStringsUz = {
       "Tekshiruv fayllari bu telefondan o‘chirilsinmi? Keyinroq qayta yuklab olishingiz mumkin.",
   "tajweed_failed":
       "Tekshiruvni hozir ishga tushira olmadim. Qayta urinib ko‘ring.",
+  "hcal_title": "Hijriy taqvim",
+  "hcal_prev": "Oldingi oy",
+  "hcal_next": "Keyingi oy",
+  "hcal_days": "Sha,Yak,Du,Se,Chor,Pay,Ju",
+  "hcal_white": "Oq kunlar",
+  "hcal_big": "Arafa va Ashuro",
+  "hcal_ramadan": "Ramazon",
+  "hcal_eid": "Hayit va tashriq kunlari: ro‘za tutilmaydi",
+  "hcal_fasted": "Tutildi",
+  "hcal_fasted_n": "Bu oy {n} kun ro‘za tutildi",
+  "hcal_tap_hint": "Istalgan kunga bosib ro‘zani belgilang: nafl yoki qazo",
+  "hcal_no_fast": "Bu kunda ro‘za tutilmaydi",
+  "fast_mark_v": "Tutdim (nafl)",
+  "fast_mark_q": "Tutdim (qazo)",
+  "fast_mark_clear_of": "“{x}” belgisini olib tashlash",
+  "qada_title": "Qazo ro‘zalarim",
+  "qada_hint":
+      "O‘zingiz yozasiz; taqvimda qazo deb belgilangan har kun bittani kamaytiradi. Faqat shu telefonda.",
 };
