@@ -1932,4 +1932,27 @@ const Map<String, String> kStringsFr = {
   "ramadan_settings": "Réglages du Ramadan",
   "ramadan_settings_hint": "Mode auto, ajustement du jour, imsak et rappels",
   "tarteel_settings": "Réglages du Tarteel",
+  "tajweed_check": "Vérifier mon tajwid",
+  "tajweed_check_hint":
+      "Récitez un verset et je vous écoute : chaque mot est vérifié pour les voyelles, les lettres, le madd, la ghunna et la qalqala. Fonctionne hors ligne après le téléchargement.",
+  "tajweed_download_hint":
+      "Les fichiers de vérification se téléchargent une seule fois. Le Wi-Fi est préférable.",
+  "tajweed_ayah_n": "Verset {n}",
+  "tajweed_working": "J’écoute votre récitation…",
+  "tajweed_listening": "Récitez le verset puis appuyez sur Terminé",
+  "tajweed_rec_start": "Réciter",
+  "tajweed_rec_stop": "Terminé",
+  "tajweed_result": "{n} mots sur {t} sans remarque",
+  "tajweed_silent":
+      "Je n’ai pas entendu de récitation. Rapprochez le téléphone et réessayez.",
+  "tajweed_clear": "Erreur nette",
+  "tajweed_fine": "Remarque de tajwid",
+  "tajweed_tap_word": "Touchez un mot coloré pour voir la remarque",
+  "tajweed_teacher_note":
+      "Un outil pour apprendre et réviser ; il ne remplace pas un enseignant. Les remarques incertaines ne sont pas affichées. Modèle : Tajweed v2 de HisnLabs, licence Apache-2.0.",
+  "tajweed_delete": "Supprimer les fichiers de vérification",
+  "tajweed_delete_confirm":
+      "Supprimer les fichiers de vérification de ce téléphone ? Vous pourrez les retélécharger plus tard.",
+  "tajweed_failed":
+      "Je n’ai pas pu lancer la vérification. Veuillez réessayer.",
 };

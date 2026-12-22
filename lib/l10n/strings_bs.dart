@@ -1889,4 +1889,25 @@ const Map<String, String> kStringsBs = {
   "ramadan_settings_hint":
       "Automatski način, podešavanje dana, imsak i podsjetnici",
   "tarteel_settings": "Postavke tertila",
+  "tajweed_check": "Provjeri moj tedžvid",
+  "tajweed_check_hint":
+      "Prouči ajet, a ja slušam: svaka riječ se označava za harekete, harfove, medd, gunne i kalkale. Radi bez interneta nakon preuzimanja.",
+  "tajweed_download_hint":
+      "Datoteke za provjeru preuzimaju se jednom. Najbolje preko Wi-Fi mreže.",
+  "tajweed_ayah_n": "Ajet {n}",
+  "tajweed_working": "Slušam tvoje učenje…",
+  "tajweed_listening": "Prouči ajet, pa pritisni Gotovo",
+  "tajweed_rec_start": "Uči",
+  "tajweed_rec_stop": "Gotovo",
+  "tajweed_result": "{n} od {t} riječi bez napomene",
+  "tajweed_silent": "Nisam čuo učenje. Približi telefon i pokušaj ponovo.",
+  "tajweed_clear": "Jasna greška",
+  "tajweed_fine": "Tedžvidska napomena",
+  "tajweed_tap_word": "Dodirni obojenu riječ da vidiš napomenu",
+  "tajweed_teacher_note":
+      "Alat za učenje i ponavljanje; ne zamjenjuje učitelja. Nesigurne napomene se ne prikazuju. Model: Tajweed v2 od HisnLabs, licenca Apache-2.0.",
+  "tajweed_delete": "Obriši datoteke za provjeru",
+  "tajweed_delete_confirm":
+      "Obrisati datoteke za provjeru s ovog telefona? Možeš ih kasnije ponovo preuzeti.",
+  "tajweed_failed": "Provjera trenutno nije uspjela. Pokušaj ponovo.",
 };

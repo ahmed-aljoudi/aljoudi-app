@@ -1936,4 +1936,27 @@ const Map<String, String> kStringsDe = {
   "ramadan_settings": "Ramadan-Einstellungen",
   "ramadan_settings_hint": "Automodus, Tagesanpassung, Imsak und Erinnerungen",
   "tarteel_settings": "Tarteel-Einstellungen",
+  "tajweed_check": "Mein Tajwid prüfen",
+  "tajweed_check_hint":
+      "Rezitiere einen Vers und ich höre zu: Jedes Wort wird auf Vokale, Buchstaben, Madd, Ghunna und Qalqala geprüft. Funktioniert nach dem Download offline.",
+  "tajweed_download_hint":
+      "Die Prüfdateien müssen einmal heruntergeladen werden. Am besten per WLAN.",
+  "tajweed_ayah_n": "Vers {n}",
+  "tajweed_working": "Ich höre deine Rezitation an…",
+  "tajweed_listening": "Rezitiere den Vers und tippe dann auf Fertig",
+  "tajweed_rec_start": "Lesen",
+  "tajweed_rec_stop": "Fertig",
+  "tajweed_result": "{n} von {t} Wörtern ohne Anmerkung",
+  "tajweed_silent":
+      "Ich habe keine Rezitation gehört. Halte das Handy näher und versuche es erneut.",
+  "tajweed_clear": "Klarer Fehler",
+  "tajweed_fine": "Tajwid-Hinweis",
+  "tajweed_tap_word": "Tippe auf ein farbiges Wort, um den Hinweis zu sehen",
+  "tajweed_teacher_note":
+      "Ein Werkzeug zum Lernen und Wiederholen; es ersetzt keinen Lehrer. Unsichere Hinweise werden nicht gezeigt. Modell: Tajweed v2 von HisnLabs, Lizenz Apache-2.0.",
+  "tajweed_delete": "Prüfdateien löschen",
+  "tajweed_delete_confirm":
+      "Die Prüfdateien von diesem Handy löschen? Du kannst sie später erneut herunterladen.",
+  "tajweed_failed":
+      "Die Prüfung konnte gerade nicht laufen. Bitte versuche es erneut.",
 };

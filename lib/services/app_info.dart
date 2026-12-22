@@ -82,6 +82,21 @@ class AppInfo {
         'Based on OpenAI Whisper (MIT License, Copyright (c) 2022 OpenAI).\n\n'
         '$apache',
       );
+      yield LicenseEntryWithLineBreaks(
+        ['نموذج ملاحظات التجويد - Tajweed v2 (HisnLabs)'],
+        'نموذج ملاحظات التجويد: Tajweed v2 من HisnLabs، رخصة Apache-2.0. '
+        'أداة للتعلّم والمراجعة، لا تغني عن المعلّم.\n'
+        'Tajweed check model "Tajweed v2" by HisnLabs '
+        '(https://huggingface.co/HisnLabs/tajweed-v2), licensed under the '
+        'Apache License 2.0. The model file is unchanged; its rule engine '
+        '(imam.py) was ported to Dart, and the expected phonetic script of each '
+        'ayah was generated with it and the quran-transcript phonetizer (MIT '
+        'License). The files are downloaded to the phone only if the user '
+        'chooses them. HisnLabs does not endorse this app.\n'
+        'Runs with ONNX Runtime (MIT License, Copyright (c) Microsoft '
+        'Corporation) through flutter_onnxruntime (MIT License).\n\n'
+        '$apache',
+      );
       yield const LicenseEntryWithLineBreaks(
         ['نص القرآن الكريم - Tanzil Quran Text'],
         'Quran text: Tanzil Quran Text (Simple), Tanzil Project - https://tanzil.net\n'

@@ -1917,4 +1917,26 @@ const Map<String, String> kStringsPt = {
   "ramadan_settings": "Ajustes do Ramadã",
   "ramadan_settings_hint": "Modo automático, ajuste do dia, imsak e lembretes",
   "tarteel_settings": "Ajustes do Tarteel",
+  "tajweed_check": "Verificar o meu tajwid",
+  "tajweed_check_hint":
+      "Recite um versículo e eu ouço: cada palavra é marcada quanto às vogais, letras, madd, ghunna e qalqala. Funciona sem internet depois do download.",
+  "tajweed_download_hint":
+      "Os ficheiros de verificação descarregam-se uma vez. Melhor com Wi-Fi.",
+  "tajweed_ayah_n": "Versículo {n}",
+  "tajweed_working": "A ouvir a sua recitação…",
+  "tajweed_listening": "Recite o versículo e depois toque em Concluído",
+  "tajweed_rec_start": "Recitar",
+  "tajweed_rec_stop": "Concluído",
+  "tajweed_result": "{n} de {t} palavras sem observações",
+  "tajweed_silent":
+      "Não ouvi nenhuma recitação. Aproxime o telemóvel e tente de novo.",
+  "tajweed_clear": "Erro claro",
+  "tajweed_fine": "Observação de tajwid",
+  "tajweed_tap_word": "Toque numa palavra colorida para ver a observação",
+  "tajweed_teacher_note":
+      "Uma ferramenta para aprender e rever; não substitui um professor. Observações incertas não são mostradas. Modelo: Tajweed v2 da HisnLabs, licença Apache-2.0.",
+  "tajweed_delete": "Apagar os ficheiros de verificação",
+  "tajweed_delete_confirm":
+      "Apagar os ficheiros de verificação deste telemóvel? Pode descarregá-los de novo mais tarde.",
+  "tajweed_failed": "Não consegui fazer a verificação agora. Tente de novo.",
 };

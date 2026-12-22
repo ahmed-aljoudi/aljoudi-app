@@ -1902,4 +1902,25 @@ const Map<String, String> kStringsHa = {
   "ramadan_settings": "Saitunan Ramadan",
   "ramadan_settings_hint": "Yanayin kai tsaye, gyaran rana, imsak da tunatarwa",
   "tarteel_settings": "Saitunan tartili",
+  "tajweed_check": "Duba tajwidina",
+  "tajweed_check_hint":
+      "Karanta aya ɗaya ni kuma in saurara: kowace kalma za a yi mata alama kan wasula, haruffa, madd, gunna da ƙalƙala. Yana aiki ba tare da intanet ba bayan saukewa.",
+  "tajweed_download_hint":
+      "Fayilolin dubawa ana sauke su sau ɗaya. Wi-Fi ya fi kyau.",
+  "tajweed_ayah_n": "Aya ta {n}",
+  "tajweed_working": "Ina sauraron karatunka…",
+  "tajweed_listening": "Karanta ayar, sannan danna An gama",
+  "tajweed_rec_start": "Karanta",
+  "tajweed_rec_stop": "An gama",
+  "tajweed_result": "Kalmomi {n} cikin {t} babu gyara",
+  "tajweed_silent": "Ban ji karatu ba. Kusantar da wayar ka sake gwadawa.",
+  "tajweed_clear": "Kuskure bayyananne",
+  "tajweed_fine": "Gyaran tajwidi",
+  "tajweed_tap_word": "Taɓa kalma mai launi don ganin gyaran",
+  "tajweed_teacher_note":
+      "Kayan koyo ne da maimaitawa; ba ya maye gurbin malami. Ba a nuna gyaran da ba a tabbatar ba. Samfuri: Tajweed v2 daga HisnLabs, lasisin Apache-2.0.",
+  "tajweed_delete": "Goge fayilolin dubawa",
+  "tajweed_delete_confirm":
+      "A goge fayilolin dubawa daga wannan wayar? Za ka iya sake sauke su daga baya.",
+  "tajweed_failed": "Ban iya gudanar da dubawa yanzu ba. Ka sake gwadawa.",
 };

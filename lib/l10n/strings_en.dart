@@ -1808,4 +1808,26 @@ const Map<String, String> kStringsEn = {
   "ramadan_settings": "Ramadan settings",
   "ramadan_settings_hint": "Auto mode, day adjustment, imsak and reminders",
   "tarteel_settings": "Tarteel settings",
+  "tajweed_check": "Check my tajweed",
+  "tajweed_check_hint":
+      "Recite an ayah and I will listen: each word is marked for vowels, letters, madd, ghunnah and qalqalah. Works offline after the download.",
+  "tajweed_download_hint":
+      "The checking files need one download. Wi-Fi is best.",
+  "tajweed_ayah_n": "Ayah {n}",
+  "tajweed_working": "Listening to your recitation…",
+  "tajweed_listening": "Recite the ayah, then press Done",
+  "tajweed_rec_start": "Recite",
+  "tajweed_rec_stop": "Done",
+  "tajweed_result": "{n} of {t} words with no remarks",
+  "tajweed_silent":
+      "I did not hear a recitation. Bring the phone closer and try again.",
+  "tajweed_clear": "Clear mistake",
+  "tajweed_fine": "Tajweed remark",
+  "tajweed_tap_word": "Tap a coloured word to see the remark",
+  "tajweed_teacher_note":
+      "A tool for learning and review; it does not replace a teacher. Remarks I am not sure of are not shown. Model: Tajweed v2 by HisnLabs, Apache-2.0 licence.",
+  "tajweed_delete": "Delete the checking files",
+  "tajweed_delete_confirm":
+      "Delete the checking files from this phone? You can download them again later.",
+  "tajweed_failed": "I could not run the check just now. Please try again.",
 };

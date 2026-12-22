@@ -1868,4 +1868,25 @@ const Map<String, String> kStringsTr = {
   "ramadan_settings": "Ramazan ayarları",
   "ramadan_settings_hint": "Otomatik mod, gün ayarı, imsak ve hatırlatmalar",
   "tarteel_settings": "Tertil ayarları",
+  "tajweed_check": "Tecvidimi kontrol et",
+  "tajweed_check_hint":
+      "Bir ayet oku, ben dinleyeyim: her kelime harekeler, harfler, med, gunne ve kalkale için işaretlenir. İndirdikten sonra internetsiz çalışır.",
+  "tajweed_download_hint":
+      "Kontrol dosyalarının bir kez indirilmesi gerekir. En iyisi Wi-Fi ile.",
+  "tajweed_ayah_n": "Ayet {n}",
+  "tajweed_working": "Okuyuşunu dinliyorum…",
+  "tajweed_listening": "Ayeti oku, sonra Bitti’ye bas",
+  "tajweed_rec_start": "Oku",
+  "tajweed_rec_stop": "Bitti",
+  "tajweed_result": "{t} kelimeden {n} tanesi notsuz",
+  "tajweed_silent": "Okuma duymadım. Telefonu yaklaştırıp tekrar dene.",
+  "tajweed_clear": "Açık hata",
+  "tajweed_fine": "Tecvid notu",
+  "tajweed_tap_word": "Notu görmek için renkli kelimeye dokun",
+  "tajweed_teacher_note":
+      "Öğrenme ve tekrar aracıdır; hocanın yerini tutmaz. Emin olunmayan notlar gösterilmez. Model: HisnLabs Tajweed v2, Apache-2.0 lisansı.",
+  "tajweed_delete": "Kontrol dosyalarını sil",
+  "tajweed_delete_confirm":
+      "Kontrol dosyaları bu telefondan silinsin mi? Daha sonra yeniden indirebilirsin.",
+  "tajweed_failed": "Kontrolü şu an çalıştıramadım. Lütfen tekrar dene.",
 };

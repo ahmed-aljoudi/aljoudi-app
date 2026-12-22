@@ -1859,4 +1859,24 @@ const Map<String, String> kStringsPs = {
   "ramadan_settings": "د رمضان تنظیمات",
   "ramadan_settings_hint": "اتومات حالت، د ورځې سمون، امساک او یادونې",
   "tarteel_settings": "د ترتیل تنظیمات",
+  "tajweed_check": "زما تجوید وګوره",
+  "tajweed_check_hint":
+      "یو آیت ولولئ زه یې اورم: په هره کلمه حرکات، توري، مد، غنه او قلقله نښه کیږي. له ډاونلوډ وروسته بې انټرنیټه کار کوي.",
+  "tajweed_download_hint": "د کتنې فایلونه یو ځل ډاونلوډ کیږي. وای فای ښه دی.",
+  "tajweed_ayah_n": "آیت {n}",
+  "tajweed_working": "ستاسو تلاوت اورم…",
+  "tajweed_listening": "آیت ولولئ، بیا «بشپړ» کېکاږئ",
+  "tajweed_rec_start": "ولولئ",
+  "tajweed_rec_stop": "بشپړ",
+  "tajweed_result": "له {t} کلمو څخه {n} پرته له یادونې",
+  "tajweed_silent": "تلاوت مې وانه ورېده. موبایل نږدې کړئ او بیا هڅه وکړئ.",
+  "tajweed_clear": "ښکاره تېروتنه",
+  "tajweed_fine": "د تجوید یادونه",
+  "tajweed_tap_word": "د یادونې لیدو لپاره په رنګینه کلمه ټک وکړئ",
+  "tajweed_teacher_note":
+      "د زده کړې او تکرار وسیله ده، د استاد ځای نه نیسي. ناڅرګندې یادونې نه ښودل کیږي. ماډل: د HisnLabs Tajweed v2، جواز Apache-2.0.",
+  "tajweed_delete": "د کتنې فایلونه ړنګ کړئ",
+  "tajweed_delete_confirm":
+      "د کتنې فایلونه له دې موبایل څخه ړنګ شي؟ وروسته یې بیا ډاونلوډ کولی شئ.",
+  "tajweed_failed": "اوس مې کتنه ونه چلولای شوه. بیا هڅه وکړئ.",
 };

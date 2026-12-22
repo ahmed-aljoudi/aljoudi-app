@@ -1906,4 +1906,27 @@ const Map<String, String> kStringsUz = {
   "ramadan_settings": "Ramazon sozlamalari",
   "ramadan_settings_hint": "Avto rejim, kun tuzatish, imsok va eslatmalar",
   "tarteel_settings": "Tartil sozlamalari",
+  "tajweed_check": "Tajvidimni tekshirish",
+  "tajweed_check_hint":
+      "Bir oyat o‘qing, men tinglayman: har bir so‘z harakatlar, harflar, madd, g‘unna va qalqala bo‘yicha belgilanadi. Yuklab olingandan so‘ng internetsiz ishlaydi.",
+  "tajweed_download_hint":
+      "Tekshiruv fayllarini bir marta yuklab olish kerak. Wi-Fi orqali yaxshiroq.",
+  "tajweed_ayah_n": "{n}-oyat",
+  "tajweed_working": "Tilovatingizni tinglayapman…",
+  "tajweed_listening": "Oyatni o‘qing, so‘ng Tayyor tugmasini bosing",
+  "tajweed_rec_start": "O‘qish",
+  "tajweed_rec_stop": "Tayyor",
+  "tajweed_result": "{t} so‘zdan {n} tasi izohsiz",
+  "tajweed_silent":
+      "Tilovat eshitilmadi. Telefonni yaqinroq tutib, qayta urinib ko‘ring.",
+  "tajweed_clear": "Aniq xato",
+  "tajweed_fine": "Tajvid izohi",
+  "tajweed_tap_word": "Izohni ko‘rish uchun rangli so‘zga bosing",
+  "tajweed_teacher_note":
+      "O‘rganish va takrorlash vositasi; ustozning o‘rnini bosmaydi. Ishonchsiz izohlar ko‘rsatilmaydi. Model: HisnLabs Tajweed v2, Apache-2.0 litsenziyasi.",
+  "tajweed_delete": "Tekshiruv fayllarini o‘chirish",
+  "tajweed_delete_confirm":
+      "Tekshiruv fayllari bu telefondan o‘chirilsinmi? Keyinroq qayta yuklab olishingiz mumkin.",
+  "tajweed_failed":
+      "Tekshiruvni hozir ishga tushira olmadim. Qayta urinib ko‘ring.",
 };

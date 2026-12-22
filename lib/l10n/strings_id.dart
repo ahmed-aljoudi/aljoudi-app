@@ -1921,4 +1921,26 @@ const Map<String, String> kStringsId = {
   "ramadan_settings_hint":
       "Mode otomatis, penyesuaian hari, imsak dan pengingat",
   "tarteel_settings": "Pengaturan tartil",
+  "tajweed_check": "Periksa tajwidku",
+  "tajweed_check_hint":
+      "Bacalah satu ayat dan aku mendengarkan: setiap kata ditandai untuk harakat, huruf, mad, dengung dan qalqalah. Bekerja tanpa internet setelah diunduh.",
+  "tajweed_download_hint":
+      "File pemeriksaan perlu diunduh sekali. Sebaiknya lewat Wi-Fi.",
+  "tajweed_ayah_n": "Ayat {n}",
+  "tajweed_working": "Mendengarkan bacaanmu…",
+  "tajweed_listening": "Bacalah ayatnya, lalu tekan Selesai",
+  "tajweed_rec_start": "Baca",
+  "tajweed_rec_stop": "Selesai",
+  "tajweed_result": "{n} dari {t} kata tanpa catatan",
+  "tajweed_silent":
+      "Aku tidak mendengar bacaan. Dekatkan ponsel dan coba lagi.",
+  "tajweed_clear": "Kesalahan jelas",
+  "tajweed_fine": "Catatan tajwid",
+  "tajweed_tap_word": "Ketuk kata berwarna untuk melihat catatannya",
+  "tajweed_teacher_note":
+      "Alat untuk belajar dan mengulang; tidak menggantikan guru. Catatan yang belum pasti tidak ditampilkan. Model: Tajweed v2 dari HisnLabs, lisensi Apache-2.0.",
+  "tajweed_delete": "Hapus file pemeriksaan",
+  "tajweed_delete_confirm":
+      "Hapus file pemeriksaan dari ponsel ini? Kamu bisa mengunduhnya lagi nanti.",
+  "tajweed_failed": "Pemeriksaan belum bisa dijalankan. Silakan coba lagi.",
 };

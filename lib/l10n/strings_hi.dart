@@ -1878,4 +1878,25 @@ const Map<String, String> kStringsHi = {
   "ramadan_settings": "रमज़ान सेटिंग",
   "ramadan_settings_hint": "ऑटो मोड, दिन समायोजन, इमसाक और रिमाइंडर",
   "tarteel_settings": "तर्तील सेटिंग",
+  "tajweed_check": "मेरा तजवीद जाँचें",
+  "tajweed_check_hint":
+      "एक आयत पढ़ें और मैं सुनूँगा: हर शब्द पर हरकात, अक्षर, मद, ग़ुन्ना और क़ल्क़ला चिह्नित होंगे। डाउनलोड के बाद बिना इंटरनेट चलता है।",
+  "tajweed_download_hint":
+      "जाँच की फ़ाइलें एक बार डाउनलोड करनी होंगी। वाई-फ़ाई बेहतर है।",
+  "tajweed_ayah_n": "आयत {n}",
+  "tajweed_working": "आपकी तिलावत सुन रहा हूँ…",
+  "tajweed_listening": "आयत पढ़ें, फिर «हो गया» दबाएँ",
+  "tajweed_rec_start": "पढ़ें",
+  "tajweed_rec_stop": "हो गया",
+  "tajweed_result": "{t} में से {n} शब्द बिना टिप्पणी",
+  "tajweed_silent": "मुझे तिलावत सुनाई नहीं दी। फ़ोन पास लाकर फिर कोशिश करें।",
+  "tajweed_clear": "स्पष्ट ग़लती",
+  "tajweed_fine": "तजवीद टिप्पणी",
+  "tajweed_tap_word": "टिप्पणी देखने के लिए रंगीन शब्द पर टैप करें",
+  "tajweed_teacher_note":
+      "सीखने और दोहराने का साधन है, उस्ताद का विकल्प नहीं। अनिश्चित टिप्पणियाँ नहीं दिखाई जातीं। मॉडल: HisnLabs का Tajweed v2, लाइसेंस Apache-2.0।",
+  "tajweed_delete": "जाँच की फ़ाइलें हटाएँ",
+  "tajweed_delete_confirm":
+      "इस फ़ोन से जाँच की फ़ाइलें हटाएँ? बाद में फिर डाउनलोड कर सकते हैं।",
+  "tajweed_failed": "अभी जाँच नहीं चल सकी। फिर कोशिश करें।",
 };

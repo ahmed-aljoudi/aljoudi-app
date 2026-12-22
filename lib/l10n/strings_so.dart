@@ -1942,4 +1942,27 @@ const Map<String, String> kStringsSo = {
   "ramadan_settings_hint":
       "Hab toos ah, hagaajinta maalinta, imsaak iyo xasuusin",
   "tarteel_settings": "Dejinta tartiilka",
+  "tajweed_check": "Hubi tajwiidkayga",
+  "tajweed_check_hint":
+      "Akhri aayad aniguna waan dhegaysanayaa: eray kasta waxaa lagu calaameynayaa shakalka, xarfaha, madda, gunnada iyo qalqalada. Wuxuu shaqeeyaa internet la’aan kadib soo dejinta.",
+  "tajweed_download_hint":
+      "Faylasha hubinta hal mar ayaa la soo dejiyaa. Wi-Fi ayaa ugu wanaagsan.",
+  "tajweed_ayah_n": "Aayadda {n}",
+  "tajweed_working": "Waxaan dhegaysanayaa akhriskaaga…",
+  "tajweed_listening": "Akhri aayadda, kadibna riix Dhammaad",
+  "tajweed_rec_start": "Akhri",
+  "tajweed_rec_stop": "Dhammaad",
+  "tajweed_result": "{n} ka mid ah {t} eray aan faallo lahayn",
+  "tajweed_silent":
+      "Ma maqlin akhris. Taleefanka u soo dhowee oo isku day mar kale.",
+  "tajweed_clear": "Qalad cad",
+  "tajweed_fine": "Faallo tajwiid",
+  "tajweed_tap_word": "Taabo erayga midabka leh si aad u aragto faallada",
+  "tajweed_teacher_note":
+      "Waa qalab waxbarasho iyo dib-u-eegis; ma beddelo macallinka. Faallooyinka aan la hubin lama muujiyo. Moodeelka: Tajweed v2 ee HisnLabs, shatiga Apache-2.0.",
+  "tajweed_delete": "Tirtir faylasha hubinta",
+  "tajweed_delete_confirm":
+      "Ma laga tirtiraa faylasha hubinta taleefankan? Mar dambe ayaad dib u soo dejin kartaa.",
+  "tajweed_failed":
+      "Hadda ma aanan socodsiin karin hubinta. Fadlan isku day mar kale.",
 };

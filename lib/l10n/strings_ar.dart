@@ -1745,4 +1745,25 @@ const Map<String, String> kStringsAr = {
   "ramadan_settings": "إعدادات رمضان",
   "ramadan_settings_hint": "الوضع التلقائي، تعديل اليوم، الإمساك، والتذكيرات",
   "tarteel_settings": "إعدادات الترتيل",
+  "tajweed_check": "صحّح تجويدي",
+  "tajweed_check_hint":
+      "اقرأ آية وأنا أسمعك: أعلّم على كل كلمة الحركات والحروف والمدود والغنة والقلقلة. يشتغل بدون نت بعد التنزيل.",
+  "tajweed_download_hint":
+      "يحتاج تنزيل ملفات التصحيح مرة وحدة. الأفضل على واي فاي.",
+  "tajweed_ayah_n": "الآية {n}",
+  "tajweed_working": "دا أسمع قراءتك…",
+  "tajweed_listening": "اقرأ الآية، ولمّا تخلص اضغط «خلصت»",
+  "tajweed_rec_start": "اقرأ",
+  "tajweed_rec_stop": "خلصت",
+  "tajweed_result": "{n} من {t} كلمة بدون ملاحظات",
+  "tajweed_silent": "ما سمعت قراءة. قرّب الموبايل وأعد.",
+  "tajweed_clear": "غلط واضح",
+  "tajweed_fine": "ملاحظة تجويد",
+  "tajweed_tap_word": "اضغط على الكلمة الملوّنة تشوف الملاحظة",
+  "tajweed_teacher_note":
+      "أداة للتعلّم والمراجعة، ما تغني عن المعلّم. الملاحظة اللي ما متأكد منها ما أعرضها. النموذج: Tajweed v2 من HisnLabs، رخصة Apache-2.0.",
+  "tajweed_delete": "امسح ملفات التصحيح",
+  "tajweed_delete_confirm":
+      "تمسح ملفات التصحيح من الموبايل؟ تكدر تنزلها مرة ثانية بعدين.",
+  "tajweed_failed": "ما كدرت أشغّل التصحيح هسه. جرّب مرة ثانية.",
 };

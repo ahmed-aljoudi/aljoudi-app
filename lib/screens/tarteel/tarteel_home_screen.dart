@@ -8,6 +8,7 @@ import '../../theme/app_theme.dart';
 import '../quran/hifz_screen.dart';
 import '../quran/quran_reader_screen.dart';
 import '../quran/recite_engine_screen.dart';
+import 'tajweed_check_screen.dart';
 import 'tarteel_recordings_screen.dart';
 import 'tarteel_screens.dart';
 import 'tarteel_voice_screen.dart';
@@ -310,6 +311,14 @@ class TarteelHomeScreen extends StatelessWidget {
                 title: context.tr('recite_engine'),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const ReciteEngineScreen()),
+                ),
+              ),
+              _Tile(
+                key: const Key('tarteel_tile_tajweed'),
+                icon: Icons.record_voice_over_rounded,
+                title: context.tr('tajweed_check'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const TajweedCheckScreen()),
                 ),
               ),
               _Tile(

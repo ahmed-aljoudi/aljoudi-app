@@ -1922,4 +1922,26 @@ const Map<String, String> kStringsIt = {
   "ramadan_settings_hint":
       "Modalità auto, regolazione del giorno, imsak e promemoria",
   "tarteel_settings": "Impostazioni Tarteel",
+  "tajweed_check": "Controlla il mio tajwid",
+  "tajweed_check_hint":
+      "Recita un versetto e ti ascolto: ogni parola viene controllata per vocali, lettere, madd, ghunna e qalqala. Funziona offline dopo il download.",
+  "tajweed_download_hint":
+      "I file di controllo vanno scaricati una volta. Meglio con il Wi-Fi.",
+  "tajweed_ayah_n": "Versetto {n}",
+  "tajweed_working": "Sto ascoltando la tua recitazione…",
+  "tajweed_listening": "Recita il versetto, poi premi Fatto",
+  "tajweed_rec_start": "Recita",
+  "tajweed_rec_stop": "Fatto",
+  "tajweed_result": "{n} parole su {t} senza osservazioni",
+  "tajweed_silent":
+      "Non ho sentito una recitazione. Avvicina il telefono e riprova.",
+  "tajweed_clear": "Errore evidente",
+  "tajweed_fine": "Osservazione di tajwid",
+  "tajweed_tap_word": "Tocca una parola colorata per vedere l’osservazione",
+  "tajweed_teacher_note":
+      "Uno strumento per imparare e ripassare; non sostituisce un insegnante. Le osservazioni incerte non vengono mostrate. Modello: Tajweed v2 di HisnLabs, licenza Apache-2.0.",
+  "tajweed_delete": "Elimina i file di controllo",
+  "tajweed_delete_confirm":
+      "Eliminare i file di controllo da questo telefono? Potrai scaricarli di nuovo più tardi.",
+  "tajweed_failed": "Non sono riuscito a eseguire il controllo. Riprova.",
 };

@@ -1885,4 +1885,25 @@ const Map<String, String> kStringsAz = {
   "ramadan_settings": "Ramazan ayarları",
   "ramadan_settings_hint": "Avto rejim, gün düzəlişi, imsak və xatırlatmalar",
   "tarteel_settings": "Tərtil ayarları",
+  "tajweed_check": "Təcvidimi yoxla",
+  "tajweed_check_hint":
+      "Bir ayə oxu, mən dinləyim: hər söz hərəkələr, hərflər, mədd, ğunnə və qalqalə üçün işarələnir. Yüklədikdən sonra internetsiz işləyir.",
+  "tajweed_download_hint":
+      "Yoxlama faylları bir dəfə yüklənməlidir. Ən yaxşısı Wi-Fi ilə.",
+  "tajweed_ayah_n": "Ayə {n}",
+  "tajweed_working": "Oxunuşunu dinləyirəm…",
+  "tajweed_listening": "Ayəni oxu, sonra Bitdi düyməsini bas",
+  "tajweed_rec_start": "Oxu",
+  "tajweed_rec_stop": "Bitdi",
+  "tajweed_result": "{t} sözdən {n} qeydsiz",
+  "tajweed_silent": "Oxunuş eşitmədim. Telefonu yaxınlaşdırıb yenidən cəhd et.",
+  "tajweed_clear": "Aşkar səhv",
+  "tajweed_fine": "Təcvid qeydi",
+  "tajweed_tap_word": "Qeydi görmək üçün rəngli sözə toxun",
+  "tajweed_teacher_note":
+      "Öyrənmə və təkrar vasitəsidir; müəllimi əvəz etmir. Əmin olunmayan qeydlər göstərilmir. Model: HisnLabs Tajweed v2, Apache-2.0 lisenziyası.",
+  "tajweed_delete": "Yoxlama fayllarını sil",
+  "tajweed_delete_confirm":
+      "Yoxlama faylları bu telefondan silinsin? Sonra yenidən yükləyə bilərsən.",
+  "tajweed_failed": "Yoxlamanı indi işə sala bilmədim. Yenidən cəhd et.",
 };

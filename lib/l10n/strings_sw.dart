@@ -1910,4 +1910,25 @@ const Map<String, String> kStringsSw = {
   "ramadan_settings_hint":
       "Hali ya otomatiki, kurekebisha siku, imsak na vikumbusho",
   "tarteel_settings": "Mipangilio ya tartili",
+  "tajweed_check": "Kagua tajwidi yangu",
+  "tajweed_check_hint":
+      "Soma aya moja nami nisikilize: kila neno linawekwa alama kwa irabu, herufi, madd, ghunna na qalqala. Inafanya kazi bila mtandao baada ya kupakua.",
+  "tajweed_download_hint":
+      "Faili za ukaguzi zinapakuliwa mara moja. Ni bora kwa Wi-Fi.",
+  "tajweed_ayah_n": "Aya {n}",
+  "tajweed_working": "Ninasikiliza kisomo chako…",
+  "tajweed_listening": "Soma aya, kisha bonyeza Imekamilika",
+  "tajweed_rec_start": "Soma",
+  "tajweed_rec_stop": "Imekamilika",
+  "tajweed_result": "Maneno {n} kati ya {t} bila maoni",
+  "tajweed_silent": "Sikusikia kisomo. Sogeza simu karibu ujaribu tena.",
+  "tajweed_clear": "Kosa la wazi",
+  "tajweed_fine": "Maoni ya tajwidi",
+  "tajweed_tap_word": "Gusa neno lenye rangi kuona maoni",
+  "tajweed_teacher_note":
+      "Ni chombo cha kujifunza na kurudia; hakichukui nafasi ya mwalimu. Maoni yasiyo na uhakika hayaonyeshwi. Modeli: Tajweed v2 ya HisnLabs, leseni Apache-2.0.",
+  "tajweed_delete": "Futa faili za ukaguzi",
+  "tajweed_delete_confirm":
+      "Futa faili za ukaguzi kwenye simu hii? Unaweza kuzipakua tena baadaye.",
+  "tajweed_failed": "Sikuweza kufanya ukaguzi sasa. Tafadhali jaribu tena.",
 };

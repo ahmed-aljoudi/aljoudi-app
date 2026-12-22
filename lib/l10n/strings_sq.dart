@@ -1902,4 +1902,25 @@ const Map<String, String> kStringsSq = {
   "ramadan_settings_hint":
       "Mënyra automatike, rregullimi i ditës, imsaku dhe kujtesat",
   "tarteel_settings": "Cilësimet e tertilit",
+  "tajweed_check": "Kontrollo texhvidin tim",
+  "tajweed_check_hint":
+      "Lexo një ajet dhe unë dëgjoj: çdo fjalë shënohet për zanoret, shkronjat, meddin, gunnën dhe kalkalën. Punon pa internet pas shkarkimit.",
+  "tajweed_download_hint":
+      "Skedarët e kontrollit shkarkohen një herë. Më mirë me Wi-Fi.",
+  "tajweed_ayah_n": "Ajeti {n}",
+  "tajweed_working": "Po dëgjoj leximin tënd…",
+  "tajweed_listening": "Lexo ajetin, pastaj shtyp Mbaroi",
+  "tajweed_rec_start": "Lexo",
+  "tajweed_rec_stop": "Mbaroi",
+  "tajweed_result": "{n} nga {t} fjalë pa vërejtje",
+  "tajweed_silent": "Nuk dëgjova lexim. Afro telefonin dhe provo sërish.",
+  "tajweed_clear": "Gabim i qartë",
+  "tajweed_fine": "Vërejtje texhvidi",
+  "tajweed_tap_word": "Prek një fjalë me ngjyrë për të parë vërejtjen",
+  "tajweed_teacher_note":
+      "Mjet për të mësuar dhe përsëritur; nuk e zëvendëson mësuesin. Vërejtjet e pasigurta nuk shfaqen. Modeli: Tajweed v2 nga HisnLabs, licenca Apache-2.0.",
+  "tajweed_delete": "Fshi skedarët e kontrollit",
+  "tajweed_delete_confirm":
+      "Të fshihen skedarët e kontrollit nga ky telefon? Mund t’i shkarkosh sërish më vonë.",
+  "tajweed_failed": "Nuk munda ta kryej kontrollin tani. Provo sërish.",
 };

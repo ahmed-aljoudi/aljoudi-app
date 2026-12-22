@@ -21,6 +21,9 @@ import 'package:aljoodi/screens/settings_screen.dart';
 import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
+import 'package:aljoodi/screens/tarteel/tajweed_check_screen.dart';
+import 'package:aljoodi/services/tajweed_check/tajweed_checker.dart';
+import 'dart:typed_data';
 import 'package:aljoodi/services/ayah_audio_store.dart';
 import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/widgets/quran_font_picker.dart';
@@ -649,5 +652,83 @@ void main() {
       await t.drag(find.byType(Scrollable).last, const Offset(0, -900));
       await t.pump(const Duration(milliseconds: 500));
     }, extra: {'uiStyle': '3d', 'clockStyle': 'hourglass'}),
+  );
+
+  // «صحّح تجويدي»: آية غافر ٢٦ والكلمة الرابعة ما انقرأت (مخرجات النموذج
+  // الحقيقية محفوظة بملف الفحص)
+  Future<void> tajweedShot(
+    WidgetTester t,
+    String name,
+    String kase, {
+    bool sheet = false,
+  }) async {
+    final dir = Directory.systemTemp.createTempSync('tjp');
+    TarteelModels.debugDir = dir;
+    for (final f in TajweedFiles.all) {
+      File('${dir.path}/${f.file}').writeAsBytesSync(Uint8List(f.bytes));
+    }
+    final fx =
+        jsonDecode(
+              utf8.decode(
+                gzip.decode(
+                  File(
+                    'test/tajweed_check/fixtures/tajweed_ghafir26.json.gz',
+                  ).readAsBytesSync(),
+                ),
+              ),
+            )
+            as Map<String, dynamic>;
+    final c = (fx['cases'] as List).cast<Map>().firstWhere(
+      (c) => c['name'] == kase,
+    );
+    final lp = [for (final v in c['lp'] as List) (v as num).toDouble()];
+    TajweedChecker.debugInfer = (_, _) async => lp;
+    TajweedChecker.debugSurah = (_) =>
+        List.filled(26, (fx['refs'] as Map)[c['ref']]);
+    TajweedCheckScreen.debugRecord = () async =>
+        Float32List((c['samples'] as int) - 12800);
+    addTearDown(() {
+      TarteelModels.debugDir = null;
+      TajweedChecker.debugInfer = null;
+      TajweedChecker.debugSurah = null;
+      TajweedCheckScreen.debugRecord = null;
+    });
+    await shot(
+      t,
+      name,
+      const TajweedCheckScreen(surah: 40, ayah: 26),
+      () async {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await t.pump(const Duration(milliseconds: 300));
+        await t.tap(find.byKey(const Key('tajweed_record')));
+        for (
+          var i = 0;
+          i < 60 && find.byKey(const Key('tajweed_result')).evaluate().isEmpty;
+          i++
+        ) {
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 200)),
+          );
+          await t.pump(const Duration(milliseconds: 100));
+        }
+        if (sheet) {
+          final w = find.byKey(const Key('tajweed_w_3'));
+          await t.ensureVisible(w);
+          await t.tap(w);
+          await t.pump(const Duration(milliseconds: 800));
+        }
+      },
+    );
+  }
+
+  testWidgets(
+    '122_tajweed_skipped',
+    (t) => tajweedShot(t, '122_tajweed_skipped', 'skipped', sheet: true),
+  );
+  testWidgets(
+    '123_tajweed_mixed',
+    (t) => tajweedShot(t, '123_tajweed_mixed', 'mixed'),
   );
 }

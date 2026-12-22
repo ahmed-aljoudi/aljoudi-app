@@ -1926,4 +1926,26 @@ const Map<String, String> kStringsMs = {
   "ramadan_settings_hint":
       "Mod automatik, pelarasan hari, imsak dan peringatan",
   "tarteel_settings": "Tetapan tartil",
+  "tajweed_check": "Semak tajwid saya",
+  "tajweed_check_hint":
+      "Bacalah satu ayat dan saya mendengar: setiap perkataan ditanda untuk baris, huruf, mad, dengung dan qalqalah. Berfungsi tanpa internet selepas dimuat turun.",
+  "tajweed_download_hint":
+      "Fail semakan perlu dimuat turun sekali. Lebih baik melalui Wi-Fi.",
+  "tajweed_ayah_n": "Ayat {n}",
+  "tajweed_working": "Mendengar bacaan anda…",
+  "tajweed_listening": "Bacalah ayat itu, kemudian tekan Selesai",
+  "tajweed_rec_start": "Baca",
+  "tajweed_rec_stop": "Selesai",
+  "tajweed_result": "{n} daripada {t} perkataan tanpa catatan",
+  "tajweed_silent":
+      "Saya tidak mendengar bacaan. Dekatkan telefon dan cuba lagi.",
+  "tajweed_clear": "Kesalahan jelas",
+  "tajweed_fine": "Catatan tajwid",
+  "tajweed_tap_word": "Ketik perkataan berwarna untuk melihat catatan",
+  "tajweed_teacher_note":
+      "Alat untuk belajar dan mengulang kaji; tidak menggantikan guru. Catatan yang tidak pasti tidak dipaparkan. Model: Tajweed v2 oleh HisnLabs, lesen Apache-2.0.",
+  "tajweed_delete": "Padam fail semakan",
+  "tajweed_delete_confirm":
+      "Padam fail semakan daripada telefon ini? Anda boleh memuat turunnya semula nanti.",
+  "tajweed_failed": "Semakan tidak dapat dijalankan sekarang. Sila cuba lagi.",
 };
