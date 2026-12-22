@@ -51,10 +51,26 @@ object AdhanAlarms {
         }
     }
 
-    /** الأذان اللي وقته هسه (لحد دقيقتين بعد وقته) */
+    /** وقت آخر أذان اشتغل. ما نعيد أذان قريب منه (حتى لو انضبط الوقت بعده
+     *  بدقايق، أو انعادت الجدولة) حتى ما يطلع الأذان مرتين. */
+    private const val SAME_ADHAN_MS = 20 * 60_000L
+
+    private fun lastFired(ctx: Context): Long =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("lastFired", 0L)
+
+    fun markFired(ctx: Context, t: Long) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putLong("lastFired", t).apply()
+    }
+
+    private fun fresh(ctx: Context): List<JSONObject> {
+        val last = lastFired(ctx)
+        return alarms(ctx).filter { kotlin.math.abs(it.optLong("t") - last) >= SAME_ADHAN_MS }
+    }
+
+    /** الأذان اللي وقته هسه (لحد دقيقتين بعد وقته)، إذا بعده ما اشتغل */
     fun due(ctx: Context): JSONObject? {
         val now = System.currentTimeMillis()
-        return alarms(ctx).filter { val t = it.optLong("t"); t <= now + 30_000 && t > now - 120_000 }
+        return fresh(ctx).filter { val t = it.optLong("t"); t <= now + 30_000 && t > now - 120_000 }
             .maxByOrNull { it.optLong("t") }
     }
 
@@ -70,7 +86,7 @@ object AdhanAlarms {
         val pi = fireIntent(ctx)
         am.cancel(pi)
         val now = System.currentTimeMillis()
-        val next = alarms(ctx).map { it.optLong("t") }.filter { it > now + 1_000 }.minOrNull() ?: return
+        val next = fresh(ctx).map { it.optLong("t") }.filter { it > now + 1_000 }.minOrNull() ?: return
         try {
             val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
             if (exact) {
@@ -137,6 +153,7 @@ class AdhanReceiver : BroadcastReceiver() {
         if (intent.action == AdhanAlarms.ACTION_FIRE) {
             val a = AdhanAlarms.due(ctx)
             if (a != null) {
+                AdhanAlarms.markFired(ctx, a.optLong("t"))
                 val svc = Intent(ctx, AdhanService::class.java)
                     .setAction(AdhanService.ACTION_PLAY)
                     .putExtra("alarm", a.toString())

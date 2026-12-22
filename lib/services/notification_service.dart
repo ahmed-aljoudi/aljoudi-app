@@ -213,8 +213,18 @@ class NotificationService {
     await SystemService.setSilentWindows(windows, s.silentMode);
   }
 
-  /// يمسح التنبيهات القديمة ويجدول الجديدة حسب الإعدادات الحالية
-  static Future<void> reschedule(SettingsService s) async {
+  /// يمسح التنبيهات القديمة ويجدول الجديدة حسب الإعدادات الحالية.
+  /// الطلبات تمشي وحدة ورا الثانية: إذا اثنين اشتغلوا سوه، الثاني يمسح
+  /// نص شغل الأول ويبقى أذان مكرر. هيج كل جدولة تكمل قبل اللي بعدها.
+  static Future<void> reschedule(SettingsService s) {
+    final next = _chain.then((_) => _reschedule(s));
+    _chain = next.catchError((_) {});
+    return next;
+  }
+
+  static Future<void> _chain = Future.value();
+
+  static Future<void> _reschedule(SettingsService s) async {
     if (!_supported) return;
     try {
       await init();
