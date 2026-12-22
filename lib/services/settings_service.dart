@@ -216,6 +216,14 @@ class SettingsService extends ChangeNotifier {
   /// شكل التطبيق: 'system' يتبع الموبايل، 'light' نهاري، 'dark' ليلي
   String appTheme = 'system';
 
+  /// المصحف المطبوع: صفحات مصحف المدينة من مجمع الملك فهد بدل الخط
+  /// (اختياري، والصفحات تنزل بس لمن يختارها)
+  bool get printedMushaf => _prefs.getBool('printedMushaf') ?? false;
+  Future<void> setPrintedMushaf(bool v) async {
+    await _prefs.setBool('printedMushaf', v);
+    notifyListeners();
+  }
+
   /// ليلي أسود كامل بدل الليلي الملوّن (اختياري، لشاشات AMOLED)
   bool get blackNight => _prefs.getBool('blackNight') ?? false;
   Future<void> setBlackNight(bool v) async {

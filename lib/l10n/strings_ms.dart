@@ -1998,4 +1998,18 @@ const Map<String, String> kStringsMs = {
   "a11y_next_ayah": "Ayat seterusnya",
   "tarteel_fallback_silent":
       "Tarteel tidak menangkap sebarang perkataan, jadi kami beralih ke perkhidmatan telefon. Teruskan bacaan.",
+  "printed_title": "Mushaf bercetak (halaman Kompleks Raja Fahd)",
+  "printed_hint":
+      "Halaman Mushaf Madinah sama seperti cetakan. Muat turun sekali, kemudian berfungsi tanpa internet.",
+  "printed_size": "{n} MB",
+  "printed_download": "Muat turun halaman",
+  "printed_downloading": "Memuat turun {p}%",
+  "printed_cancel": "Batal",
+  "printed_failed": "Halaman tidak dimuat turun. Cuba lagi.",
+  "printed_unavailable":
+      "Halaman hanya tersedia dalam versi Google Play aplikasi.",
+  "printed_remove": "Padam halaman dari telefon",
+  "printed_remove_msg":
+      "Halaman akan dipadam dari telefon dan Mushaf kembali ke fon. Anda boleh memuat turunnya semula kemudian.",
+  "printed_pick_ayah": "Ayat di halaman ini",
 };

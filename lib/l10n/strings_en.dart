@@ -1881,4 +1881,18 @@ const Map<String, String> kStringsEn = {
   "a11y_next_ayah": "Next ayah",
   "tarteel_fallback_silent":
       "Tarteel didn't catch any words, so we switched to the phone service. Keep reciting.",
+  "printed_title": "Printed Mushaf (King Fahd Complex pages)",
+  "printed_hint":
+      "Madinah Mushaf pages exactly as printed. Download once, then they work offline.",
+  "printed_size": "{n} MB",
+  "printed_download": "Download pages",
+  "printed_downloading": "Downloading {p}%",
+  "printed_cancel": "Cancel",
+  "printed_failed": "The pages didn't download. Try again.",
+  "printed_unavailable":
+      "The pages are only available in the Google Play version of the app.",
+  "printed_remove": "Remove pages from phone",
+  "printed_remove_msg":
+      "The pages will be removed from the phone and the Mushaf goes back to the font. You can download them again later.",
+  "printed_pick_ayah": "Verses on this page",
 };

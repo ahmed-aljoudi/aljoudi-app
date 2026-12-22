@@ -1940,4 +1940,17 @@ const Map<String, String> kStringsUr = {
   "a11y_next_ayah": "اگلی آیت",
   "tarteel_fallback_silent":
       "ترتیل نے کوئی لفظ نہیں پہچانا، اس لیے فون کی سروس پر منتقل کر دیا۔ تلاوت جاری رکھیں۔",
+  "printed_title": "چھپا ہوا مصحف (شاہ فہد کمپلیکس کے صفحات)",
+  "printed_hint":
+      "مصحفِ مدینہ کے صفحات بالکل چھپے ہوئے جیسے۔ ایک بار ڈاؤن لوڈ کریں، پھر بغیر انٹرنیٹ چلیں گے۔",
+  "printed_size": "{n} MB",
+  "printed_download": "صفحات ڈاؤن لوڈ کریں",
+  "printed_downloading": "ڈاؤن لوڈ {p}٪",
+  "printed_cancel": "منسوخ",
+  "printed_failed": "صفحات ڈاؤن لوڈ نہیں ہوئے۔ دوبارہ کوشش کریں۔",
+  "printed_unavailable": "صفحات صرف ایپ کے Google Play ورژن میں دستیاب ہیں۔",
+  "printed_remove": "صفحات فون سے حذف کریں",
+  "printed_remove_msg":
+      "صفحات فون سے حذف ہو جائیں گے اور مصحف فونٹ پر واپس آ جائے گا۔ بعد میں دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔",
+  "printed_pick_ayah": "اس صفحے کی آیات",
 };

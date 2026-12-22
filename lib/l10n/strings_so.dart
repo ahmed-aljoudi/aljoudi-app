@@ -2017,4 +2017,18 @@ const Map<String, String> kStringsSo = {
   "a11y_next_ayah": "Aayadda xigta",
   "tarteel_fallback_silent":
       "Tarteel ma aqoonsan wax eray ah, sidaas darteed waxaan u wareegnay adeegga taleefanka. Sii wad akhriska.",
+  "printed_title": "Kitaabka Qur'aanka la daabacay (bogagga King Fahd Complex)",
+  "printed_hint":
+      "Bogagga Kitaabka Madiina sida loo daabacay. Hal mar soo deji, kadibna internet la'aan ayay shaqeeyaan.",
+  "printed_size": "{n} MB",
+  "printed_download": "Soo deji bogagga",
+  "printed_downloading": "Waa la soo dejinayaa {p}%",
+  "printed_cancel": "Jooji",
+  "printed_failed": "Bogaggu lama soo dejin. Isku day mar kale.",
+  "printed_unavailable":
+      "Bogaggu waxay ku jiraan oo keliya nooca Google Play ee app-ka.",
+  "printed_remove": "Ka tirtir bogagga taleefanka",
+  "printed_remove_msg":
+      "Bogagga waa laga tirtirayaa taleefanka, Kitaabkuna wuxuu ku noqonayaa farta. Mar kale ayaad soo dejin kartaa.",
+  "printed_pick_ayah": "Aayadaha boggan",
 };

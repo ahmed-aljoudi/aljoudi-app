@@ -1996,4 +1996,18 @@ const Map<String, String> kStringsIt = {
   "a11y_next_ayah": "Versetto successivo",
   "tarteel_fallback_silent":
       "Tarteel non ha riconosciuto parole, quindi siamo passati al servizio del telefono. Continua a recitare.",
+  "printed_title": "Mushaf stampato (pagine del Complesso Re Fahd)",
+  "printed_hint":
+      "Pagine del Mushaf di Medina come stampate. Si scaricano una volta e poi funzionano offline.",
+  "printed_size": "{n} MB",
+  "printed_download": "Scarica le pagine",
+  "printed_downloading": "Download {p}%",
+  "printed_cancel": "Annulla",
+  "printed_failed": "Le pagine non sono state scaricate. Riprova.",
+  "printed_unavailable":
+      "Le pagine sono disponibili solo nella versione Google Play dell'app.",
+  "printed_remove": "Elimina le pagine dal telefono",
+  "printed_remove_msg":
+      "Le pagine verranno eliminate dal telefono e il Mushaf tornerà al carattere. Potrai scaricarle di nuovo.",
+  "printed_pick_ayah": "Versetti di questa pagina",
 };

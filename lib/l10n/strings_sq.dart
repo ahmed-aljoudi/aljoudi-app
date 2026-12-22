@@ -1973,4 +1973,18 @@ const Map<String, String> kStringsSq = {
   "a11y_next_ayah": "Ajeti tjetër",
   "tarteel_fallback_silent":
       "Tarteel nuk njohu asnjë fjalë, prandaj kaluam te shërbimi i telefonit. Vazhdoni leximin.",
+  "printed_title": "Mushafi i shtypur (faqet e Kompleksit Mbreti Fahd)",
+  "printed_hint":
+      "Faqet e Mushafit të Medinës ashtu si janë shtypur. Shkarkohen një herë, pastaj punojnë pa internet.",
+  "printed_size": "{n} MB",
+  "printed_download": "Shkarko faqet",
+  "printed_downloading": "Po shkarkohet {p}%",
+  "printed_cancel": "Anulo",
+  "printed_failed": "Faqet nuk u shkarkuan. Provo përsëri.",
+  "printed_unavailable":
+      "Faqet janë vetëm në versionin Google Play të aplikacionit.",
+  "printed_remove": "Fshi faqet nga telefoni",
+  "printed_remove_msg":
+      "Faqet do të fshihen nga telefoni dhe Mushafi kthehet te shkronja. Mund t'i shkarkoni sërish më vonë.",
+  "printed_pick_ayah": "Ajetet e kësaj faqeje",
 };

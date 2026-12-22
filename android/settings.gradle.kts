@@ -24,3 +24,5 @@ plugins {
 }
 
 include(":app")
+// صفحات المصحف المطبوع: تنزل من Google Play بس لمن يختارها
+include(":mushaf_pages")

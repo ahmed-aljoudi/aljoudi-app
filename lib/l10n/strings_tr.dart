@@ -1940,4 +1940,18 @@ const Map<String, String> kStringsTr = {
   "a11y_next_ayah": "Sonraki ayet",
   "tarteel_fallback_silent":
       "Tarteel hiçbir kelimeyi anlamadı, bu yüzden telefon hizmetine geçtik. Okumaya devam edin.",
+  "printed_title": "Basılı Mushaf (Kral Fahd Kompleksi sayfaları)",
+  "printed_hint":
+      "Medine Mushafı sayfaları basıldığı gibi. Bir kez indirilir, sonra internetsiz çalışır.",
+  "printed_size": "{n} MB",
+  "printed_download": "Sayfaları indir",
+  "printed_downloading": "İndiriliyor %{p}",
+  "printed_cancel": "İptal",
+  "printed_failed": "Sayfalar inmedi. Tekrar deneyin.",
+  "printed_unavailable":
+      "Sayfalar yalnızca uygulamanın Google Play sürümünde var.",
+  "printed_remove": "Sayfaları telefondan sil",
+  "printed_remove_msg":
+      "Sayfalar telefondan silinir ve Mushaf yazı tipine döner. Sonra tekrar indirebilirsiniz.",
+  "printed_pick_ayah": "Bu sayfanın ayetleri",
 };

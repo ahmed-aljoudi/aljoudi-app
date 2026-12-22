@@ -1993,4 +1993,18 @@ const Map<String, String> kStringsId = {
   "a11y_next_ayah": "Ayat berikutnya",
   "tarteel_fallback_silent":
       "Tarteel tidak menangkap satu kata pun, jadi kami beralih ke layanan ponsel. Lanjutkan bacaan.",
+  "printed_title": "Mushaf cetak (halaman Kompleks Raja Fahd)",
+  "printed_hint":
+      "Halaman Mushaf Madinah persis seperti cetakan. Unduh sekali, lalu bisa tanpa internet.",
+  "printed_size": "{n} MB",
+  "printed_download": "Unduh halaman",
+  "printed_downloading": "Mengunduh {p}%",
+  "printed_cancel": "Batal",
+  "printed_failed": "Halaman tidak terunduh. Coba lagi.",
+  "printed_unavailable":
+      "Halaman hanya tersedia di versi Google Play aplikasi ini.",
+  "printed_remove": "Hapus halaman dari ponsel",
+  "printed_remove_msg":
+      "Halaman akan dihapus dari ponsel dan Mushaf kembali ke huruf. Anda bisa mengunduhnya lagi nanti.",
+  "printed_pick_ayah": "Ayat di halaman ini",
 };

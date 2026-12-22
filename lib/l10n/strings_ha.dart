@@ -1976,4 +1976,18 @@ const Map<String, String> kStringsHa = {
   "a11y_next_ayah": "Aya ta gaba",
   "tarteel_fallback_silent":
       "Tarteel bai gane ko kalma ɗaya ba, don haka mun koma sabis na waya. Ci gaba da karatu.",
+  "printed_title": "Mus'hafi da aka buga (shafukan King Fahd Complex)",
+  "printed_hint":
+      "Shafukan Mus'hafin Madina daidai kamar yadda aka buga. Sauke sau ɗaya, sannan su yi aiki ba tare da intanet ba.",
+  "printed_size": "MB {n}",
+  "printed_download": "Sauke shafuka",
+  "printed_downloading": "Ana saukewa {p}%",
+  "printed_cancel": "Soke",
+  "printed_failed": "Shafukan ba su sauka ba. Sake gwadawa.",
+  "printed_unavailable":
+      "Shafukan suna nan ne kawai a sigar Google Play ta manhajar.",
+  "printed_remove": "Goge shafukan daga waya",
+  "printed_remove_msg":
+      "Za a goge shafukan daga waya, Mus'hafi zai koma rubutu. Za ka iya sake saukewa daga baya.",
+  "printed_pick_ayah": "Ayoyin wannan shafi",
 };

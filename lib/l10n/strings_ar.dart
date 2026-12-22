@@ -1813,4 +1813,17 @@ const Map<String, String> kStringsAr = {
   "a11y_next_ayah": "الآية الجاية",
   "tarteel_fallback_silent":
       "ما انفهمت ولا كلمة بنموذج ترتيل، فبدّلنا لخدمة الموبايل. كمّل قراءتك.",
+  "printed_title": "المصحف المطبوع (صفحات مجمع الملك فهد)",
+  "printed_hint":
+      "صفحات مصحف المدينة مثل الورق تماماً. تنزل مرة وحدة، وبعدها تشتغل بدون نت.",
+  "printed_size": "{n} ميغا",
+  "printed_download": "تنزيل الصفحات",
+  "printed_downloading": "ينزل {p}٪",
+  "printed_cancel": "إلغاء",
+  "printed_failed": "ما نزلت الصفحات. جرّب مرة ثانية.",
+  "printed_unavailable": "الصفحات تنزل بس بنسخة Google Play من التطبيق.",
+  "printed_remove": "مسح الصفحات من الموبايل",
+  "printed_remove_msg":
+      "الصفحات تنمسح من الموبايل، والمصحف يرجع بالخط. تكدر تنزلها مرة ثانية بعدين.",
+  "printed_pick_ayah": "آيات هاي الصفحة",
 };

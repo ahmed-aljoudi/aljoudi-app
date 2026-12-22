@@ -1980,4 +1980,18 @@ const Map<String, String> kStringsUz = {
   "a11y_next_ayah": "Keyingi oyat",
   "tarteel_fallback_silent":
       "Tarteel birorta so'zni tanimadi, shuning uchun telefon xizmatiga o'tdik. O'qishni davom ettiring.",
+  "printed_title": "Bosma Mushaf (Qirol Fahd majmuasi sahifalari)",
+  "printed_hint":
+      "Madina Mushafi sahifalari xuddi bosmadagidek. Bir marta yuklang, keyin internetsiz ishlaydi.",
+  "printed_size": "{n} MB",
+  "printed_download": "Sahifalarni yuklash",
+  "printed_downloading": "Yuklanmoqda {p}%",
+  "printed_cancel": "Bekor qilish",
+  "printed_failed": "Sahifalar yuklanmadi. Qayta urinib ko'ring.",
+  "printed_unavailable":
+      "Sahifalar faqat ilovaning Google Play versiyasida mavjud.",
+  "printed_remove": "Sahifalarni telefondan o'chirish",
+  "printed_remove_msg":
+      "Sahifalar telefondan o'chiriladi va Mushaf shriftga qaytadi. Keyin yana yuklab olishingiz mumkin.",
+  "printed_pick_ayah": "Ushbu sahifadagi oyatlar",
 };

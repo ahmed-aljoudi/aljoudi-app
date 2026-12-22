@@ -1930,4 +1930,17 @@ const Map<String, String> kStringsPs = {
   "a11y_next_ayah": "بل آیت",
   "tarteel_fallback_silent":
       "ترتیل هېڅ کلمه ونه پېژندله، نو د تلیفون خدمت ته واوښتو. تلاوت ته دوام ورکړئ.",
+  "printed_title": "چاپ شوی مصحف (د ملک فهد مجتمع پاڼې)",
+  "printed_hint":
+      "د مدینې مصحف پاڼې لکه چاپي. یو ځل یې ښکته کړئ، بیا پرته له انټرنېټه کار کوي.",
+  "printed_size": "{n} MB",
+  "printed_download": "پاڼې ښکته کړئ",
+  "printed_downloading": "ښکته کېږي {p}٪",
+  "printed_cancel": "لغوه",
+  "printed_failed": "پاڼې ښکته نشوې. بیا هڅه وکړئ.",
+  "printed_unavailable": "پاڼې یوازې د اپ په Google Play نسخه کې شته.",
+  "printed_remove": "پاڼې له تلیفون څخه ړنګې کړئ",
+  "printed_remove_msg":
+      "پاڼې له تلیفون څخه ړنګېږي او مصحف بېرته فونټ ته ځي. وروسته یې بیا ښکته کولی شئ.",
+  "printed_pick_ayah": "د دې پاڼې آیتونه",
 };

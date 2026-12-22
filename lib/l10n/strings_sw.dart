@@ -1982,4 +1982,18 @@ const Map<String, String> kStringsSw = {
   "a11y_next_ayah": "Aya inayofuata",
   "tarteel_fallback_silent":
       "Tarteel haikutambua neno lolote, kwa hiyo tumehamia huduma ya simu. Endelea kusoma.",
+  "printed_title": "Msahafu uliochapishwa (kurasa za King Fahd Complex)",
+  "printed_hint":
+      "Kurasa za Msahafu wa Madina kama zilivyochapishwa. Pakua mara moja, kisha zinafanya kazi bila mtandao.",
+  "printed_size": "MB {n}",
+  "printed_download": "Pakua kurasa",
+  "printed_downloading": "Inapakua {p}%",
+  "printed_cancel": "Ghairi",
+  "printed_failed": "Kurasa hazikupakuliwa. Jaribu tena.",
+  "printed_unavailable":
+      "Kurasa zinapatikana tu kwenye toleo la Google Play la programu.",
+  "printed_remove": "Futa kurasa kwenye simu",
+  "printed_remove_msg":
+      "Kurasa zitafutwa kwenye simu na Msahafu utarudi kwenye fonti. Unaweza kuzipakua tena baadaye.",
+  "printed_pick_ayah": "Aya za ukurasa huu",
 };

@@ -12,6 +12,7 @@ import 'services/app_info.dart';
 import 'services/ayah_audio_store.dart';
 import 'services/notification_service.dart';
 import 'services/player_service.dart';
+import 'services/printed_mushaf.dart';
 import 'services/quran_service.dart';
 import 'services/settings_service.dart';
 import 'services/widget_service.dart';
@@ -31,6 +32,8 @@ Future<void> main() async {
   await QuranService.load();
   // مجلد أصوات الآيات النازلة (حتى التشغيل يعرفها بدون انتظار)
   unawaited(AyahAudioStore.init());
+  // صفحات المصحف المطبوع: نازلة لو لا (من Google Play)
+  unawaited(PrintedMushaf.refresh());
   if (settings.quranFontId == AppTheme.madinahFontId) {
     try {
       await QuranService.loadHafs();

@@ -54,6 +54,16 @@ class AppInfo {
         'unmodified, in a free app.',
       );
       yield const LicenseEntryWithLineBreaks(
+        ['المصحف المطبوع - مصحف المدينة النبوية، مجمع الملك فهد'],
+        'صفحات مصحف المدينة النبوية (رواية حفص، إصدار 1441هـ) من مجمع الملك فهد '
+        'لطباعة المصحف الشريف - https://qurancomplex.gov.sa/mushaf-printing\n'
+        'يمكن استخدام النسخة المذكورة مجاناً في المجالات الشخصية والأعمال الفردية '
+        'كافة ومواقع الإنترنت والبرامج الحاسوبية وغيرها، داخل المملكة العربية '
+        'السعودية وخارجها.\n'
+        'الصفحات معروضة كما هي من ملف المجمع الرسمي بدون أي تعديل، ونتأكد من '
+        'بصمة الملف (SHA-256) قبل تجهيزها.',
+      );
+      yield const LicenseEntryWithLineBreaks(
         ['الأذان داخل التطبيق - Built-in adhan recordings'],
         'Calm adhan: "Beautiful adhan" by Adam-synagda, Wikimedia Commons, CC0 1.0.\n'
         'Fajr adhan, Masjid al-Haram: by forrecordings, Internet Archive, CC0 1.0.',

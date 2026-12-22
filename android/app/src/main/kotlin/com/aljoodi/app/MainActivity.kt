@@ -29,6 +29,7 @@ class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         systemChannel(flutterEngine)
+        PrintedMushaf.register(this, flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/app_icon")
             .setMethodCallHandler { call, result ->
                 try {

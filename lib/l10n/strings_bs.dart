@@ -1961,4 +1961,18 @@ const Map<String, String> kStringsBs = {
   "a11y_next_ayah": "Sljedeći ajet",
   "tarteel_fallback_silent":
       "Tarteel nije prepoznao nijednu riječ, pa smo prešli na uslugu telefona. Nastavite učiti.",
+  "printed_title": "Štampani mushaf (stranice Kompleksa kralja Fahda)",
+  "printed_hint":
+      "Stranice Medinskog mushafa tačno kao štampane. Preuzmite jednom, zatim rade bez interneta.",
+  "printed_size": "{n} MB",
+  "printed_download": "Preuzmi stranice",
+  "printed_downloading": "Preuzimanje {p}%",
+  "printed_cancel": "Otkaži",
+  "printed_failed": "Stranice nisu preuzete. Pokušajte ponovo.",
+  "printed_unavailable":
+      "Stranice su dostupne samo u Google Play verziji aplikacije.",
+  "printed_remove": "Obriši stranice s telefona",
+  "printed_remove_msg":
+      "Stranice će biti obrisane s telefona i mushaf se vraća na font. Možete ih kasnije ponovo preuzeti.",
+  "printed_pick_ayah": "Ajeti na ovoj stranici",
 };

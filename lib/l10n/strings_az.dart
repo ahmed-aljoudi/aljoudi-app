@@ -1957,4 +1957,18 @@ const Map<String, String> kStringsAz = {
   "a11y_next_ayah": "Növbəti ayə",
   "tarteel_fallback_silent":
       "Tarteel heç bir sözü tanımadı, ona görə telefon xidmətinə keçdik. Oxumağa davam edin.",
+  "printed_title": "Çap Mushafı (Kral Fəhd Kompleksinin səhifələri)",
+  "printed_hint":
+      "Mədinə Mushafının səhifələri çap olunduğu kimi. Bir dəfə yüklənir, sonra internetsiz işləyir.",
+  "printed_size": "{n} MB",
+  "printed_download": "Səhifələri yüklə",
+  "printed_downloading": "Yüklənir {p}%",
+  "printed_cancel": "Ləğv et",
+  "printed_failed": "Səhifələr yüklənmədi. Yenidən cəhd edin.",
+  "printed_unavailable":
+      "Səhifələr yalnız tətbiqin Google Play versiyasında var.",
+  "printed_remove": "Səhifələri telefondan sil",
+  "printed_remove_msg":
+      "Səhifələr telefondan silinəcək və Mushaf şriftə qayıdacaq. Sonra yenidən yükləyə bilərsiniz.",
+  "printed_pick_ayah": "Bu səhifənin ayələri",
 };

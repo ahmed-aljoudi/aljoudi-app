@@ -1937,4 +1937,17 @@ const Map<String, String> kStringsFa = {
   "a11y_next_ayah": "آیهٔ بعدی",
   "tarteel_fallback_silent":
       "ترتیل هیچ کلمه‌ای را تشخیص نداد، پس به سرویس گوشی رفتیم. به تلاوت ادامه دهید.",
+  "printed_title": "مصحف چاپی (صفحات مجتمع ملک فهد)",
+  "printed_hint":
+      "صفحات مصحف مدینه دقیقاً مانند چاپی. یک بار دانلود کنید، سپس بدون اینترنت کار می‌کند.",
+  "printed_size": "{n} مگابایت",
+  "printed_download": "دانلود صفحات",
+  "printed_downloading": "دانلود {p}٪",
+  "printed_cancel": "لغو",
+  "printed_failed": "صفحات دانلود نشد. دوباره امتحان کنید.",
+  "printed_unavailable": "صفحات فقط در نسخهٔ Google Play برنامه در دسترس است.",
+  "printed_remove": "حذف صفحات از گوشی",
+  "printed_remove_msg":
+      "صفحات از گوشی حذف می‌شود و مصحف به قلم برمی‌گردد. بعداً می‌توانید دوباره دانلود کنید.",
+  "printed_pick_ayah": "آیات این صفحه",
 };
