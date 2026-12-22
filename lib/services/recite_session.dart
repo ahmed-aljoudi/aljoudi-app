@@ -31,6 +31,10 @@ class ReciteChunk {
 ///
 /// المنطق (المطابقة والتقدم) بدالة [hear] حتى ينفحص بدون ميكروفون،
 /// والاستماع الحقيقي بـ [start] و[pause].
+/// كم جلسة سماع فاضية ورا بعض (كل وحدة حوالي ٤ ثواني سكوت) قبل ما نوقف
+/// المايك وحده: حوالي نص دقيقة، حتى ما يبقى شغال على الفاضي.
+const int kIdleSessionsBeforePause = 8;
+
 class ReciteSession extends ChangeNotifier {
   ReciteSession(this.chunks, {this.voice})
     : total = chunks.fold(0, (n, c) => n + c.words.length) {
@@ -452,8 +456,13 @@ class ReciteSession extends ChangeNotifier {
     if (!_disposed) notifyListeners();
   }
 
+  /// هل الشخص يريد السماع يكمل؟ يبقى صح لما تخلص الصفحة، حتى الصفحة
+  /// الجاية تكمل تسمع وحدها. يصير غلط بس لما يوقف هو أو يسكت طويلاً.
+  bool keepOn = false;
+
   Future<void> start() async {
     if (done) return;
+    keepOn = true;
     silent = false;
     if (voice != null) {
       // التلاوة لازم توقف قبل السماع (حتى المايك ما يسمعها)
@@ -536,7 +545,9 @@ class ReciteSession extends ChangeNotifier {
   }
 
   Future<void> pause() async {
+    keepOn = false;
     _wantListen = false;
+    _restart?.cancel();
     _watch.stop();
     if (voice != null) await voice!.stop();
     if (_sttReady) await _stt!.stop();
@@ -546,10 +557,30 @@ class ReciteSession extends ChangeNotifier {
 
   void _stopListening() {
     _wantListen = false;
+    _restart?.cancel();
     _watch.stop();
     listening = false;
     if (voice != null) unawaited(voice!.stop());
     if (_sttReady) unawaited(_stt!.stop());
+  }
+
+  /// السماع يرجع يشتغل وحده بعد كل سكتة أو خطأ بسيط، حتى ما يحتاج يضغط
+  /// على المايك كل مرة. إذا الخدمة بعدها مشغولة نعيد المحاولة بعد شوية.
+  Timer? _restart;
+  int _restartTries = 0;
+
+  void _scheduleRestart([int ms = 300]) {
+    if (_disposed || !_wantListen || done) return;
+    _restart?.cancel();
+    _restart = Timer(Duration(milliseconds: ms), () async {
+      if (_disposed || !_wantListen || done) return;
+      if (_stt!.isListening) {
+        if (++_restartTries <= 10) _scheduleRestart(400);
+        return;
+      }
+      _restartTries = 0;
+      await _listen();
+    });
   }
 
   Future<void> _listen() async {
@@ -593,18 +624,22 @@ class ReciteSession extends ChangeNotifier {
         status == SpeechToText.notListeningStatus) {
       listening = false;
       notifyListeners();
-      if (status != SpeechToText.doneStatus) return;
-      // سكت ٣ جلسات ورا بعض: نوقف حتى ما يبقى الميكروفون شغال على الفاضي
-      _idleSessions = _heard ? 0 : _idleSessions + 1;
-      if (_idleSessions >= 3) {
-        _wantListen = false;
-        _watch.stop();
-        _say('hifz_paused');
-        return;
+      // بعض الموبايلات ترسل «notListening» بس بدون «done»: نرجّع السماع
+      // بالحالتين، والجدولة وحدة فما يصير سماعين سوه
+      if (status == SpeechToText.doneStatus) {
+        // سكت حوالي نص دقيقة ورا بعض: نوقف حتى ما يبقى الميكروفون شغال
+        _idleSessions = _heard ? 0 : _idleSessions + 1;
+        _heard = false;
+        if (_idleSessions >= kIdleSessionsBeforePause) {
+          keepOn = false;
+          _wantListen = false;
+          _restart?.cancel();
+          _watch.stop();
+          _say('hifz_paused');
+          return;
+        }
       }
-      if (_wantListen && !done) {
-        Future.delayed(const Duration(milliseconds: 300), _listen);
-      }
+      _scheduleRestart();
     }
   }
 
@@ -620,6 +655,9 @@ class ReciteSession extends ChangeNotifier {
     } else if (m.contains('language')) {
       _wantListen = false;
       _say('hifz_voice_no_ar', warn: true);
+    } else {
+      // سكتة، ما فهم كلمة، أو الخدمة مشغولة: نكمّل نسمع وحدنا
+      _scheduleRestart(500);
     }
   }
 
@@ -627,6 +665,7 @@ class ReciteSession extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _wantListen = false;
+    _restart?.cancel();
     _watch.stop();
     // مصدر الصوت يبقى لصاحبه (شاشة المصحف) حتى ينعاد استعماله بالصفحة الجاية
     if (voice != null) unawaited(voice!.stop());

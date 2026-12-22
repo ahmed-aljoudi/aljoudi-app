@@ -295,7 +295,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       // أول ما ينفتح: الأزرار تبين شوية حتى يعرف وين هي، وبعدين تختفي
       if (s.quranFullScreen && !widget.tarteel) _scheduleHide();
       setState(() => _readSecs = s.quranReadToday());
-      if (widget.tarteel) _startRecite();
+      // الترتيل: يجهّز التسميع، والمايك يشتغل لما هو يضغط عليه
+      if (widget.tarteel) _startRecite(listen: false);
     });
     PlayerService.playingAyah.addListener(_followAudio);
   }
@@ -630,7 +631,10 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   }
 
   void _onPageChanged(int index) {
-    final wasListening = _recite?.listening ?? false;
+    // يكمل يسمع بالصفحة الجاية إذا كان بالتسميع (حتى بين سكتة وسكتة،
+    // أو لما خلصت الصفحة)، إلا إذا هو وقّفه
+    final wasListening =
+        (_recite?.listening ?? false) || (_recite?.keepOn ?? false);
     if (_recite != null && _recitePage != index + _base) _endRecite();
     setState(() => _page = index + _base);
     final s = AppScope.read(context);
