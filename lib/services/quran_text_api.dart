@@ -35,6 +35,12 @@ class QuranTextApi {
     return d;
   }
 
+  @visibleForTesting
+  static void clearMemory() {
+    _memory.clear();
+    qencVersions.clear();
+  }
+
   /// للاختبار والمعاينة فقط: نحط نص سورة بالذاكرة بدون نت
   @visibleForTesting
   static void seed(String editionId, int surah, List<String> ayahs) =>
@@ -50,27 +56,23 @@ class QuranTextApi {
       final list = List<String>.from(
         jsonDecode(await file.readAsString()) as List,
       );
+      // QuranEnc: إذا طلع إصدار أحدث نجيبه (شرط من شروطهم)، وإذا ماكو نت
+      // نبقى على النسخة اللي بالموبايل
+      if (isQenc(editionId) && await _qencStale(editionId, surah)) {
+        try {
+          final fresh = await _fetchQenc(editionId, surah);
+          await file.writeAsString(jsonEncode(fresh));
+          await _markQenc(editionId, surah);
+          _memory[key] = fresh;
+          return fresh;
+        } catch (_) {}
+      }
       _memory[key] = list;
       return list;
     }
     final List<String> list;
     if (isQenc(editionId)) {
-      final key = editionId.substring(LibraryConfig.qencPrefix.length);
-      final res = await http
-          .get(
-            Uri.parse(
-              '${LibraryConfig.qencApi}/translation/sura/$key/$surah'
-              '?without_footnotes_symbols=1',
-            ),
-          )
-          .timeout(const Duration(seconds: 40));
-      if (res.statusCode != 200) throw HttpException('${res.statusCode}');
-      final count = QuranService.isLoaded
-          ? QuranService.surah(surah).ayahCount
-          : 0;
-      list = parseQencSurah(utf8.decode(res.bodyBytes), count);
-      if (list.every((e) => e.isEmpty)) throw const HttpException('empty');
-      unawaited(_qencVersion(key));
+      list = await _fetchQenc(editionId, surah);
     } else if (isLibrary(editionId)) {
       final slug = editionId.substring(LibraryConfig.tafsirPrefix.length);
       final res = await http
@@ -90,8 +92,55 @@ class QuranTextApi {
       list = parseSurah(utf8.decode(res.bodyBytes));
     }
     await file.writeAsString(jsonEncode(list));
+    if (isQenc(editionId)) await _markQenc(editionId, surah);
     _memory[key] = list;
     return list;
+  }
+
+  static Future<List<String>> _fetchQenc(String editionId, int surah) async {
+    final key = editionId.substring(LibraryConfig.qencPrefix.length);
+    final List<String> list;
+    final res = await http
+        .get(
+          Uri.parse(
+            '${LibraryConfig.qencApi}/translation/sura/$key/$surah'
+            '?without_footnotes_symbols=1',
+          ),
+        )
+        .timeout(const Duration(seconds: 40));
+    if (res.statusCode != 200) throw HttpException('${res.statusCode}');
+    final count = QuranService.isLoaded
+        ? QuranService.surah(surah).ayahCount
+        : 0;
+    list = parseQencSurah(utf8.decode(res.bodyBytes), count);
+    if (list.every((e) => e.isEmpty)) throw const HttpException('empty');
+    await _qencVersion(key);
+    return list;
+  }
+
+  /// إصدار QuranEnc اللي انحفظت بيه السورة على الموبايل
+  static Future<File> _qencMarkFile(String editionId, int surah) async =>
+      File('${(await _dir()).path}/${editionId}_$surah.v');
+
+  static Future<void> _markQenc(String editionId, int surah) async {
+    final v =
+        qencVersions[editionId.substring(LibraryConfig.qencPrefix.length)];
+    if (v == null || v.isEmpty) return;
+    try {
+      await (await _qencMarkFile(editionId, surah)).writeAsString(v);
+    } catch (_) {}
+  }
+
+  /// السورة المحفوظة أقدم من آخر إصدار نعرفه؟
+  static Future<bool> _qencStale(String editionId, int surah) async {
+    final key = editionId.substring(LibraryConfig.qencPrefix.length);
+    await _qencVersion(key, offline: true);
+    // نتأكد من آخر إصدار بالخلفية (كل ٣٠ يوم)، بدون ما ننتظر النت
+    unawaited(_qencVersion(key));
+    final v = qencVersions[key];
+    if (v == null || v.isEmpty) return false;
+    final f = await _qencMarkFile(editionId, surah);
+    return !f.existsSync() || f.readAsStringSync().trim() != v;
   }
 
   /// من QuranEnc.com (المختصر وغيره)
@@ -120,7 +169,10 @@ class QuranTextApi {
 
   /// رقم الإصدار (شرط من شروط QuranEnc): ينجاب مرة ويتحفظ
   static final Map<String, String> qencVersions = {};
-  static Future<void> _qencVersion(String key) async {
+
+  /// [offline]: نقرا المحفوظ بس بدون نت. القائمة تتحدث كل ٣٠ يوم حتى
+  /// نعرف إذا طلع إصدار أحدث.
+  static Future<void> _qencVersion(String key, {bool offline = false}) async {
     try {
       final f = File('${(await _dir()).path}/_qenc_versions.json');
       if (qencVersions.isEmpty && f.existsSync()) {
@@ -128,7 +180,11 @@ class QuranTextApi {
           Map<String, String>.from(jsonDecode(await f.readAsString()) as Map),
         );
       }
-      if (qencVersions.containsKey(key)) return;
+      if (offline) return;
+      final old =
+          f.existsSync() &&
+          DateTime.now().difference(f.lastModifiedSync()).inDays >= 30;
+      if (qencVersions.containsKey(key) && !old) return;
       final res = await http
           .get(Uri.parse('${LibraryConfig.qencApi}/translations/list/ar'))
           .timeout(const Duration(seconds: 20));
@@ -332,6 +388,8 @@ class QuranTextApi {
     for (var n = 1; n <= 114; n++) {
       final f = File('${dir.path}/${editionId}_$n.json');
       if (f.existsSync()) await f.delete();
+      final v = File('${dir.path}/${editionId}_$n.v');
+      if (v.existsSync()) await v.delete();
     }
   }
 

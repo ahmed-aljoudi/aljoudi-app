@@ -100,8 +100,20 @@ class AppInfo {
       yield const LicenseEntryWithLineBreaks(
         ['نص القرآن الكريم - Tanzil Quran Text'],
         'Quran text: Tanzil Quran Text (Simple), Tanzil Project - https://tanzil.net\n'
+        'Copyright (C) 2007-2021 Tanzil Project\n'
         'License: Creative Commons Attribution 3.0 (CC BY 3.0).\n'
         'The text is included verbatim, without any change.',
+      );
+      yield const LicenseEntryWithLineBreaks(
+        ['ترجمات وتفاسير موسوعة القرآن الكريم - QuranEnc.com'],
+        'المختصر في تفسير القرآن الكريم وغيره من QuranEnc.com (موسوعة القرآن '
+        'الكريم)، بشروط الموقع: النص بدون تعديل، ويظهر تحته اسم الجهة والمصدر '
+        'ورقم الإصدار، ويتحدث لآخر إصدار.\n'
+        'Translations and tafsir from QuranEnc.com (Encyclopedia of the Noble '
+        "Qur'an) - https://quranenc.com\n"
+        'Shown unchanged, with the publisher, source and version number under '
+        'each text, and kept up to date with the latest version, under the '
+        "site's terms of use.",
       );
     });
   }
