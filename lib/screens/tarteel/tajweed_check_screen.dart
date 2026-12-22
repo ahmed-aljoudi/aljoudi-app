@@ -7,7 +7,6 @@ import 'package:record/record.dart';
 
 import '../../l10n/strings.dart';
 import '../../services/quran_service.dart';
-import '../../services/tajweed_check/imam.dart';
 import '../../services/tajweed_check/tajweed_checker.dart';
 import '../../services/tarteel_model.dart';
 import '../../theme/app_theme.dart';
