@@ -1920,4 +1920,17 @@ const Map<String, String> kStringsTr = {
       "Güneşin doğmasına {min} dakika var ({time}), sabah namazını kılmadıysan",
   "st_black_night": "Tam siyah gece modu",
   "st_black_night_hint": "Gözü yormaz, modern ekranlarda pil tasarrufu sağlar",
+  "backup_title": "Verilerim",
+  "backup_save": "Verilerimin bir kopyasını kaydet",
+  "backup_save_hint":
+      "Ayarlar, işaretler, tesbih, hatim, oruç ve hedefler tek dosyada; istediğin yerde sakla",
+  "backup_restore": "Verilerimi geri yükle",
+  "backup_restore_hint":
+      "Daha önce kaydettiğin dosyadan, örneğin telefon değiştirince",
+  "backup_restore_title": "Verilerin bu dosyadan geri yüklensin mi?",
+  "backup_restore_msg":
+      "Mevcut ayarların ve kayıtların dosyadakilerle değişir ve geri gelmez.",
+  "backup_restored": "Verilerin geri yüklendi",
+  "backup_bad_file": "Bu dosya bir Aljoodi kopyası değil, hiçbir şey değişmedi",
+  "backup_failed": "Kaydedilemedi, tekrar dene",
 };

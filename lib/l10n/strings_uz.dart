@@ -1960,4 +1960,17 @@ const Map<String, String> kStringsUz = {
   "st_black_night": "To‘liq qora tungi rejim",
   "st_black_night_hint":
       "Ko‘zni charchatmaydi va zamonaviy ekranlarda batareyani tejaydi",
+  "backup_title": "Mening ma’lumotlarim",
+  "backup_save": "Ma’lumotlarim nusxasini saqlash",
+  "backup_save_hint":
+      "Sozlamalar, belgilar, tasbeh, xatm, ro‘za va maqsadlar bitta faylda, xohlagan joyingda saqla",
+  "backup_restore": "Ma’lumotlarimni tiklash",
+  "backup_restore_hint":
+      "Oldin saqlagan faylingdan, masalan telefon almashtirgandan keyin",
+  "backup_restore_title": "Ma’lumotlar shu fayldan tiklansinmi?",
+  "backup_restore_msg":
+      "Hozirgi sozlama va yozuvlaring fayldagilar bilan almashadi va qaytmaydi.",
+  "backup_restored": "Ma’lumotlaring tiklandi",
+  "backup_bad_file": "Bu fayl Aljoodi nusxasi emas, hech narsa o‘zgarmadi",
+  "backup_failed": "Saqlanmadi, qayta urinib ko‘r",
 };

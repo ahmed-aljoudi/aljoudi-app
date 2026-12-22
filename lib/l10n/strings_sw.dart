@@ -1962,4 +1962,17 @@ const Map<String, String> kStringsSw = {
   "st_black_night": "Hali ya usiku nyeusi kabisa",
   "st_black_night_hint":
       "Hupumzisha macho na huokoa betri kwenye skrini za kisasa",
+  "backup_title": "Data zangu",
+  "backup_save": "Hifadhi nakala ya data zangu",
+  "backup_save_hint":
+      "Mipangilio, alama, tasbihi, khitma, saumu na malengo katika faili moja, ihifadhi popote",
+  "backup_restore": "Rejesha data zangu",
+  "backup_restore_hint":
+      "Kutoka faili uliloihifadhi awali, mfano baada ya kubadilisha simu",
+  "backup_restore_title": "Rejesha data kutoka faili hili?",
+  "backup_restore_msg":
+      "Mipangilio na rekodi zako za sasa zitabadilishwa na za faili, na hazitarudi.",
+  "backup_restored": "Data zako zimerejeshwa",
+  "backup_bad_file": "Faili hili si nakala ya Aljoodi, hakuna kilichobadilika",
+  "backup_failed": "Imeshindikana kuhifadhi, jaribu tena",
 };

@@ -1955,4 +1955,18 @@ const Map<String, String> kStringsHa = {
   "st_black_night": "Yanayin dare baƙi ƙirin",
   "st_black_night_hint":
       "Yana hutar da ido kuma yana adana baturi a sabbin fuska",
+  "backup_title": "Bayanai na",
+  "backup_save": "Ajiye kwafin bayanai na",
+  "backup_save_hint":
+      "Saituna, alamomi, tasbihi, khatma, azumi da manufofi a fayil ɗaya, ajiye shi inda kake so",
+  "backup_restore": "Mayar da bayanai na",
+  "backup_restore_hint":
+      "Daga fayil ɗin da ka ajiye a baya, misali bayan ka canza waya",
+  "backup_restore_title": "A mayar da bayanai daga wannan fayil?",
+  "backup_restore_msg":
+      "Za a maye gurbin saitunanka da bayananka na yanzu da na fayil ɗin, kuma ba za su dawo ba.",
+  "backup_restored": "An mayar da bayananka",
+  "backup_bad_file":
+      "Wannan fayil ba kwafin Aljoodi ba ne, babu abin da ya canza",
+  "backup_failed": "Ba a ajiye ba, sake gwadawa",
 };

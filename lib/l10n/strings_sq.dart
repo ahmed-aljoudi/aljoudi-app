@@ -1953,4 +1953,17 @@ const Map<String, String> kStringsSq = {
       "Edhe {min} minuta deri në lindjen e diellit ({time}), nëse s’e ke falur ende sabahun",
   "st_black_night": "Modaliteti i natës krejt i zi",
   "st_black_night_hint": "Çlodh sytë dhe kursen baterinë në ekranet moderne",
+  "backup_title": "Të dhënat e mia",
+  "backup_save": "Ruaj një kopje të të dhënave të mia",
+  "backup_save_hint":
+      "Cilësimet, shënuesit, tesbihu, hatmja, agjërimi dhe synimet në një skedar që e ruan ku të duash",
+  "backup_restore": "Rikthe të dhënat e mia",
+  "backup_restore_hint":
+      "Nga një skedar i ruajtur më parë, p.sh. pas ndërrimit të telefonit",
+  "backup_restore_title": "Të rikthehen të dhënat nga ky skedar?",
+  "backup_restore_msg":
+      "Cilësimet dhe regjistrimet aktuale do të zëvendësohen me ato të skedarit dhe nuk kthehen.",
+  "backup_restored": "Të dhënat u rikthyen",
+  "backup_bad_file": "Ky skedar nuk është kopje e Aljoodi, asgjë nuk ndryshoi",
+  "backup_failed": "Ruajtja nuk u krye, provo përsëri",
 };

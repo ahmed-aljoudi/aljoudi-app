@@ -1978,4 +1978,17 @@ const Map<String, String> kStringsMs = {
       "{min} minit lagi syuruk ({time}), jika belum solat Subuh",
   "st_black_night": "Mod malam hitam penuh",
   "st_black_night_hint": "Selesa untuk mata dan jimat bateri pada skrin moden",
+  "backup_title": "Data saya",
+  "backup_save": "Simpan salinan data saya",
+  "backup_save_hint":
+      "Tetapan, penanda, tasbih, khatam, puasa dan sasaran dalam satu fail, simpan di mana-mana",
+  "backup_restore": "Pulihkan data saya",
+  "backup_restore_hint":
+      "Daripada fail yang disimpan sebelum ini, contohnya selepas tukar telefon",
+  "backup_restore_title": "Pulihkan data daripada fail ini?",
+  "backup_restore_msg":
+      "Tetapan dan rekod semasa akan diganti dengan isi fail, dan tidak boleh dikembalikan.",
+  "backup_restored": "Data anda telah dipulihkan",
+  "backup_bad_file": "Fail ini bukan salinan Aljoodi, tiada yang berubah",
+  "backup_failed": "Gagal menyimpan, cuba lagi",
 };

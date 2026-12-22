@@ -1970,4 +1970,17 @@ const Map<String, String> kStringsPt = {
       "Faltam {min} minutos para o nascer do sol ({time}), se ainda não rezou o Fajr",
   "st_black_night": "Modo noturno preto puro",
   "st_black_night_hint": "Descansa os olhos e poupa bateria em telas modernas",
+  "backup_title": "Meus dados",
+  "backup_save": "Salvar uma cópia dos meus dados",
+  "backup_save_hint":
+      "Configurações, marcadores, tasbih, khatma, jejum e metas num arquivo que você guarda onde quiser",
+  "backup_restore": "Restaurar meus dados",
+  "backup_restore_hint":
+      "De um arquivo salvo antes, por exemplo ao trocar de celular",
+  "backup_restore_title": "Restaurar seus dados deste arquivo?",
+  "backup_restore_msg":
+      "Suas configurações e registros atuais serão substituídos pelos do arquivo, sem volta.",
+  "backup_restored": "Seus dados foram restaurados",
+  "backup_bad_file": "Este arquivo não é uma cópia do Aljoodi; nada mudou",
+  "backup_failed": "Não foi possível salvar, tente de novo",
 };

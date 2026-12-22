@@ -8,6 +8,7 @@ import '../data/ayah_reciters.dart';
 import '../l10n/strings.dart';
 import 'quran/verse_sheet.dart' show pickAyahReciter;
 import '../services/audio_downloads.dart';
+import '../services/backup_service.dart';
 import '../services/notification_service.dart';
 import '../services/prayer_service.dart';
 import '../services/quran_text_api.dart';
@@ -473,6 +474,29 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
 
+          // ---------------- بياناتي (نسخة احتياطية) ----------------
+          _Group(
+            title: context.tr('backup_title'),
+            children: [
+              _HubRow(
+                key: const ValueKey('backup_save'),
+                icon: Icons.save_alt_rounded,
+                tint: const Color(0xFF5E9C8F),
+                title: context.tr('backup_save'),
+                subtitle: context.tr('backup_save_hint'),
+                onTap: () => _saveBackup(context),
+              ),
+              _HubRow(
+                key: const ValueKey('backup_restore'),
+                icon: Icons.settings_backup_restore_rounded,
+                tint: const Color(0xFFB0846A),
+                title: context.tr('backup_restore'),
+                subtitle: context.tr('backup_restore_hint'),
+                onTap: () => _restoreBackup(context),
+              ),
+            ],
+          ),
+
           // ---------------- عن التطبيق ----------------
           _Group(
             title: context.tr('about_title'),
@@ -497,6 +521,42 @@ class SettingsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  static Future<void> _saveBackup(BuildContext context) async {
+    final s = AppScope.of(context);
+    try {
+      await BackupService.share(s.prefs, subject: context.tr('backup_title'));
+    } catch (_) {
+      if (context.mounted) showSnack(context, context.tr('backup_failed'));
+    }
+  }
+
+  static Future<void> _restoreBackup(BuildContext context) async {
+    final s = AppScope.of(context);
+    String? text;
+    try {
+      text = await BackupService.pick();
+    } catch (_) {
+      text = '';
+    }
+    if (text == null || !context.mounted) return;
+    if (BackupService.parse(text) == null) {
+      showSnack(context, context.tr('backup_bad_file'));
+      return;
+    }
+    final ok = await confirmDanger(
+      context,
+      titleKey: 'backup_restore_title',
+      messageKey: 'backup_restore_msg',
+    );
+    if (!ok) return;
+    final n = await BackupService.restore(s.prefs, text, check: s.reloadAll);
+    if (n < 0) {
+      if (context.mounted) showSnack(context, context.tr('backup_bad_file'));
+      return;
+    }
+    if (context.mounted) showSnack(context, context.tr('backup_restored'));
   }
 
   static String _editionLabel(BuildContext context, TextEdition e) {

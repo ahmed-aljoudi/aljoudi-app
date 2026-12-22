@@ -1940,4 +1940,18 @@ const Map<String, String> kStringsBs = {
       "Još {min} minuta do izlaska sunca ({time}), ako još nisi klanjao sabah",
   "st_black_night": "Potpuno crni noćni način",
   "st_black_night_hint": "Odmara oči i štedi bateriju na modernim ekranima",
+  "backup_title": "Moji podaci",
+  "backup_save": "Sačuvaj kopiju mojih podataka",
+  "backup_save_hint":
+      "Postavke, oznake, tespih, hatma, post i ciljevi u jednoj datoteci, čuvaj je gdje želiš",
+  "backup_restore": "Vrati moje podatke",
+  "backup_restore_hint":
+      "Iz ranije sačuvane datoteke, npr. nakon promjene telefona",
+  "backup_restore_title": "Vratiti podatke iz ove datoteke?",
+  "backup_restore_msg":
+      "Trenutne postavke i zapisi bit će zamijenjeni onima iz datoteke i ne mogu se vratiti.",
+  "backup_restored": "Tvoji podaci su vraćeni",
+  "backup_bad_file":
+      "Ova datoteka nije Aljoodi kopija, ništa nije promijenjeno",
+  "backup_failed": "Spremanje nije uspjelo, pokušaj ponovo",
 };

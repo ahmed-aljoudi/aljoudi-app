@@ -1987,4 +1987,18 @@ const Map<String, String> kStringsFr = {
   "st_black_night": "Mode nuit noir pur",
   "st_black_night_hint":
       "Repose les yeux et économise la batterie sur les écrans modernes",
+  "backup_title": "Mes données",
+  "backup_save": "Enregistrer une copie de mes données",
+  "backup_save_hint":
+      "Réglages, signets, tasbih, khatma, jeûne et objectifs dans un fichier que tu gardes où tu veux",
+  "backup_restore": "Restaurer mes données",
+  "backup_restore_hint":
+      "Depuis un fichier enregistré avant, par exemple après un changement de téléphone",
+  "backup_restore_title": "Restaurer tes données depuis ce fichier ?",
+  "backup_restore_msg":
+      "Tes réglages et données actuels seront remplacés par ceux du fichier, sans retour possible.",
+  "backup_restored": "Tes données sont restaurées",
+  "backup_bad_file":
+      "Ce fichier n’est pas une copie d’Aljoodi ; rien n’a changé",
+  "backup_failed": "L’enregistrement a échoué, réessaie",
 };

@@ -1997,4 +1997,17 @@ const Map<String, String> kStringsSo = {
   "st_black_night": "Habeen madow buuxa",
   "st_black_night_hint":
       "Indhaha ayuu u fudud yahay, batariguna wuu kaydiyaa shaashadaha casriga ah",
+  "backup_title": "Xogtayda",
+  "backup_save": "Kaydi nuqul ka mid ah xogtayda",
+  "backup_save_hint":
+      "Dejinta, calaamadaha, tasbiixa, khatmiga, soonka iyo hadafyada hal fayl, meel kasta ku kaydi",
+  "backup_restore": "Soo celi xogtayda",
+  "backup_restore_hint":
+      "Fayl aad hore u kaydisay, tusaale ahaan markaad beddesho taleefanka",
+  "backup_restore_title": "Xogta ma laga soo celiyaa faylkan?",
+  "backup_restore_msg":
+      "Dejintaada iyo diiwaannadaada hadda waxaa beddeli doona kuwa faylka, dibna uma soo noqon doonaan.",
+  "backup_restored": "Xogtaada waa la soo celiyay",
+  "backup_bad_file": "Faylkan ma aha nuqul Aljoodi, waxba isma beddelin",
+  "backup_failed": "Lama kaydin, mar kale isku day",
 };

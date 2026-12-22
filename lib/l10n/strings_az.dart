@@ -1938,4 +1938,16 @@ const Map<String, String> kStringsAz = {
   "st_black_night": "Tam qara gecə rejimi",
   "st_black_night_hint":
       "Gözü yormur, müasir ekranlarda batareyaya qənaət edir",
+  "backup_title": "Məlumatlarım",
+  "backup_save": "Məlumatlarımın surətini saxla",
+  "backup_save_hint":
+      "Ayarlar, əlfəcinlər, təsbeh, xətm, oruc və hədəflər bir faylda, istədiyin yerdə saxla",
+  "backup_restore": "Məlumatlarımı bərpa et",
+  "backup_restore_hint": "Əvvəl saxladığın fayldan, məsələn telefonu dəyişəndə",
+  "backup_restore_title": "Məlumatların bu fayldan bərpa olunsun?",
+  "backup_restore_msg":
+      "Hazırkı ayarların və qeydlərin fayldakılarla əvəz olunur və geri qayıtmır.",
+  "backup_restored": "Məlumatların bərpa olundu",
+  "backup_bad_file": "Bu fayl Aljoodi surəti deyil, heç nə dəyişmədi",
+  "backup_failed": "Saxlanılmadı, yenidən cəhd et",
 };

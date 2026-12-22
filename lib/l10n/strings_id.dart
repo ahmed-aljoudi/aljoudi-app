@@ -1973,4 +1973,17 @@ const Map<String, String> kStringsId = {
       "{min} menit lagi syuruk ({time}), jika belum salat Subuh",
   "st_black_night": "Mode malam hitam pekat",
   "st_black_night_hint": "Nyaman di mata dan hemat baterai di layar modern",
+  "backup_title": "Data saya",
+  "backup_save": "Simpan salinan data saya",
+  "backup_save_hint":
+      "Pengaturan, penanda, tasbih, khatam, puasa dan target dalam satu berkas, simpan di mana saja",
+  "backup_restore": "Pulihkan data saya",
+  "backup_restore_hint":
+      "Dari berkas yang disimpan sebelumnya, misalnya setelah ganti ponsel",
+  "backup_restore_title": "Pulihkan data dari berkas ini?",
+  "backup_restore_msg":
+      "Pengaturan dan catatanmu sekarang diganti dengan isi berkas, dan tidak bisa dikembalikan.",
+  "backup_restored": "Data kamu sudah dipulihkan",
+  "backup_bad_file": "Berkas ini bukan salinan Aljoodi, tidak ada yang berubah",
+  "backup_failed": "Gagal menyimpan, coba lagi",
 };

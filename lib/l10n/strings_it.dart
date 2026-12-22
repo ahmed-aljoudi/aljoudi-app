@@ -1976,4 +1976,17 @@ const Map<String, String> kStringsIt = {
   "st_black_night": "Modalità notte nero puro",
   "st_black_night_hint":
       "Riposa la vista e risparmia batteria sugli schermi moderni",
+  "backup_title": "I miei dati",
+  "backup_save": "Salva una copia dei miei dati",
+  "backup_save_hint":
+      "Impostazioni, segnalibri, tasbih, khatma, digiuno e obiettivi in un file da conservare dove vuoi",
+  "backup_restore": "Ripristina i miei dati",
+  "backup_restore_hint":
+      "Da un file salvato prima, ad esempio dopo aver cambiato telefono",
+  "backup_restore_title": "Ripristinare i dati da questo file?",
+  "backup_restore_msg":
+      "Le impostazioni e i registri attuali saranno sostituiti da quelli del file e non potranno essere recuperati.",
+  "backup_restored": "I tuoi dati sono stati ripristinati",
+  "backup_bad_file": "Questo file non è una copia di Aljoodi; nulla è cambiato",
+  "backup_failed": "Salvataggio non riuscito, riprova",
 };

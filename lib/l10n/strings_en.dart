@@ -1861,4 +1861,17 @@ const Map<String, String> kStringsEn = {
   "st_black_night": "Pure black night mode",
   "st_black_night_hint":
       "Easier on the eyes and saves battery on modern screens",
+  "backup_title": "My data",
+  "backup_save": "Save a copy of my data",
+  "backup_save_hint":
+      "Settings, bookmarks, tasbeeh, khatma, fasting and goals in one file you keep wherever you like",
+  "backup_restore": "Restore my data",
+  "backup_restore_hint":
+      "From a file you saved before, for example after changing phones",
+  "backup_restore_title": "Restore your data from this file?",
+  "backup_restore_msg":
+      "Your current settings and records will be replaced by the file’s, and can’t be brought back.",
+  "backup_restored": "Your data is restored",
+  "backup_bad_file": "This file isn’t an Aljoodi copy, so nothing changed",
+  "backup_failed": "Saving didn’t work, please try again",
 };

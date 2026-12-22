@@ -140,6 +140,16 @@ class TarteelLog {
     return DateTime(int.parse(p[0]), int.parse(p[1]), int.parse(p[2]));
   }
 
+  /// بعد استرجاع نسخة احتياطية
+  void reload() {
+    days.clear();
+    mistakes.clear();
+    pages.clear();
+    goalPages = 1;
+    lastPage = 0;
+    _load();
+  }
+
   void _load() {
     goalPages = _prefs.getInt('tarteelGoal') ?? 1;
     lastPage = _prefs.getInt('tarteelLastPage') ?? 0;

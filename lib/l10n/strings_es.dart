@@ -1975,4 +1975,18 @@ const Map<String, String> kStringsEs = {
   "st_black_night": "Modo noche negro puro",
   "st_black_night_hint":
       "Descansa la vista y ahorra batería en pantallas modernas",
+  "backup_title": "Mis datos",
+  "backup_save": "Guardar una copia de mis datos",
+  "backup_save_hint":
+      "Ajustes, marcadores, tasbih, jatma, ayuno y metas en un archivo que guardas donde quieras",
+  "backup_restore": "Restaurar mis datos",
+  "backup_restore_hint":
+      "Desde un archivo guardado antes, por ejemplo al cambiar de móvil",
+  "backup_restore_title": "¿Restaurar tus datos desde este archivo?",
+  "backup_restore_msg":
+      "Tus ajustes y registros actuales se sustituirán por los del archivo y no se podrán recuperar.",
+  "backup_restored": "Tus datos se han restaurado",
+  "backup_bad_file":
+      "Este archivo no es una copia de Aljoodi; no se cambió nada",
+  "backup_failed": "No se pudo guardar, inténtalo de nuevo",
 };

@@ -137,6 +137,16 @@ class SettingsService extends ChangeNotifier {
 
   final SharedPreferences _prefs;
 
+  /// للنسخة الاحتياطية بس
+  SharedPreferences get prefs => _prefs;
+
+  /// بعد استرجاع نسخة احتياطية: يقرا كل شي من جديد
+  void reloadAll() {
+    _load();
+    tarteel.reload();
+    notifyListeners();
+  }
+
   int cityIndex = 0;
   City?
   customPlace; // مكان من البحث أو من موقع الجهاز (null = مدينة عراقية من القائمة)
