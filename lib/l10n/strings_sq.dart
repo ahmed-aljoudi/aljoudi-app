@@ -1971,36 +1971,4 @@ const Map<String, String> kStringsSq = {
   "a11y_clear_search": "Pastro kërkimin",
   "a11y_prev_ayah": "Ajeti i mëparshëm",
   "a11y_next_ayah": "Ajeti tjetër",
-  "tarteel_fallback_silent":
-      "Tarteel nuk njohu asnjë fjalë, prandaj kaluam te shërbimi i telefonit. Vazhdoni leximin.",
-  "printed_title": "Mushafi i shtypur (faqet e Kompleksit Mbreti Fahd)",
-  "printed_hint":
-      "Faqet e Mushafit të Medinës ashtu si janë shtypur. Shkarkohen një herë, pastaj punojnë pa internet.",
-  "printed_size": "{n} MB",
-  "printed_download": "Shkarko faqet",
-  "printed_downloading": "Po shkarkohet {p}%",
-  "printed_cancel": "Anulo",
-  "printed_failed": "Faqet nuk u shkarkuan. Provo përsëri.",
-  "printed_unavailable":
-      "Faqet janë vetëm në versionin Google Play të aplikacionit.",
-  "printed_remove": "Fshi faqet nga telefoni",
-  "printed_remove_msg":
-      "Faqet do të fshihen nga telefoni dhe Mushafi kthehet te shkronja. Mund t'i shkarkoni sërish më vonë.",
-  "printed_pick_ayah": "Ajetet e kësaj faqeje",
-  "lockscreen_title": "Ekrani Aljoodi mbi kyçjen",
-  "lockscreen_hint":
-      "Sa herë ndizni telefonin, shfaqen një orë e madhe për namazin e radhës dhe tesbihu. Rrëshqit lart për kyçjen normale.",
-  "lockscreen_need_perm":
-      "Aktivizoni \"Shfaq mbi aplikacionet e tjera\" për Aljoodi.",
-  "lockscreen_allow": "Lejo",
-  "lockscreen_face": "Stili i orës",
-  "lockscreen_face_dial": "Fushë me hark me ngjyrë",
-  "lockscreen_face_hourglass": "Orë rëre",
-  "lockscreen_face_digital": "Shifra të mëdha",
-  "lockscreen_color": "Ngjyra e orës",
-  "lockscreen_preview": "Shiko tani",
-  "lock_open_app": "Hap Aljoodi",
-  "lock_swipe_up": "Rrëshqit lart",
-  "lock_tasbeeh_page": "Ora dhe tesbihu",
-  "lock_next_title": "Namazi i radhës",
 };

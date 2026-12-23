@@ -20,8 +20,6 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    // صفحات المصحف المطبوع (حزمة عند الطلب، ما تنزل ويا التطبيق)
-    assetPacks += listOf(":mushaf_pages")
     namespace = "com.aljoodi.app"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
@@ -82,7 +80,6 @@ android {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
-    implementation("com.google.android.play:asset-delivery:2.3.0")
 }
 
 kotlin {

@@ -2010,36 +2010,4 @@ const Map<String, String> kStringsDe = {
   "a11y_clear_search": "Suche löschen",
   "a11y_prev_ayah": "Vorheriger Vers",
   "a11y_next_ayah": "Nächster Vers",
-  "tarteel_fallback_silent":
-      "Tarteel hat keine Wörter erkannt, daher wurde zum Telefondienst gewechselt. Lies einfach weiter.",
-  "printed_title": "Gedruckter Mushaf (Seiten des König-Fahd-Komplexes)",
-  "printed_hint":
-      "Seiten des Medina-Mushafs genau wie gedruckt. Einmal laden, dann offline nutzbar.",
-  "printed_size": "{n} MB",
-  "printed_download": "Seiten laden",
-  "printed_downloading": "Lädt {p} %",
-  "printed_cancel": "Abbrechen",
-  "printed_failed": "Die Seiten wurden nicht geladen. Bitte erneut versuchen.",
-  "printed_unavailable":
-      "Die Seiten gibt es nur in der Google-Play-Version der App.",
-  "printed_remove": "Seiten vom Telefon löschen",
-  "printed_remove_msg":
-      "Die Seiten werden vom Telefon gelöscht und der Mushaf nutzt wieder die Schrift. Du kannst sie später erneut laden.",
-  "printed_pick_ayah": "Verse auf dieser Seite",
-  "lockscreen_title": "Aljoodi-Bildschirm über der Sperre",
-  "lockscreen_hint":
-      "Beim Einschalten erscheinen eine große Uhr für das nächste Gebet und der Tasbih. Nach oben wischen für die normale Sperre.",
-  "lockscreen_need_perm":
-      "Aktiviere „Über anderen Apps einblenden“ für Aljoodi.",
-  "lockscreen_allow": "Erlauben",
-  "lockscreen_face": "Uhrstil",
-  "lockscreen_face_dial": "Zifferblatt mit Farbbogen",
-  "lockscreen_face_hourglass": "Sanduhr",
-  "lockscreen_face_digital": "Große Ziffern",
-  "lockscreen_color": "Uhrfarbe",
-  "lockscreen_preview": "Jetzt ansehen",
-  "lock_open_app": "Aljoodi öffnen",
-  "lock_swipe_up": "Nach oben wischen",
-  "lock_tasbeeh_page": "Uhr und Tasbih",
-  "lock_next_title": "Nächstes Gebet",
 };

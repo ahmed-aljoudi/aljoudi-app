@@ -10,7 +10,6 @@ import '../../data/ayah_reciters.dart';
 import '../../l10n/strings.dart';
 import '../../services/media_api.dart';
 import '../../services/player_service.dart';
-import '../../services/printed_mushaf.dart';
 import '../../widgets/mini_player.dart';
 import '../../services/quran_service.dart';
 import '../../services/quran_text_api.dart';
@@ -296,8 +295,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       // أول ما ينفتح: الأزرار تبين شوية حتى يعرف وين هي، وبعدين تختفي
       if (s.quranFullScreen && !widget.tarteel) _scheduleHide();
       setState(() => _readSecs = s.quranReadToday());
-      // الترتيل: يجهّز التسميع، والمايك يشتغل لما هو يضغط عليه
-      if (widget.tarteel) _startRecite(listen: false);
+      if (widget.tarteel) _startRecite();
     });
     PlayerService.playingAyah.addListener(_followAudio);
   }
@@ -632,10 +630,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   }
 
   void _onPageChanged(int index) {
-    // يكمل يسمع بالصفحة الجاية إذا كان بالتسميع (حتى بين سكتة وسكتة،
-    // أو لما خلصت الصفحة)، إلا إذا هو وقّفه
-    final wasListening =
-        (_recite?.listening ?? false) || (_recite?.keepOn ?? false);
+    final wasListening = _recite?.listening ?? false;
     if (_recite != null && _recitePage != index + _base) _endRecite();
     setState(() => _page = index + _base);
     final s = AppScope.read(context);
@@ -688,15 +683,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   ReciteVoice? _voice;
   String? _voicePath;
 
-  /// النموذج فهم كلام بهذي القراءة، أو ما فهم شي وبدّلنا لخدمة الموبايل
-  bool _voiceProven = false;
-  bool _voiceSilent = false;
-
   Future<ReciteVoice?> _reciteVoice() async {
     final s = AppScope.read(context);
     if (s.reciteEngine != 'tarteel') return null;
-    // النموذج ما فهم شي بهذي القراءة: نكمل بخدمة الموبايل لآخرها
-    if (_voiceSilent) return null;
     final path = await TarteelModels.pathIfReady(
       TarteelModels.byId(s.tarteelModel),
     );
@@ -716,9 +705,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     await _closeTape();
     final voice = await _reciteVoice();
     if (!mounted) return;
-    final r = ReciteSession(reciteChunksFor(_segmentsOf(_page)), voice: voice)
-      ..watchVoice = !_voiceProven
-      ..onVoiceSilent = () => _voiceSilent = true;
+    final r = ReciteSession(reciteChunksFor(_segmentsOf(_page)), voice: voice);
     final s = AppScope.read(context);
     if (widget.tarteel && s.tarteelSaveVoice && voice is TarteelVoice) {
       final tape = _tape = await VoiceTape.open(_page);
@@ -732,7 +719,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     _maxPos = 0;
     _maxAyat = 0;
     r.addListener(() {
-      if (r.voiceHeard) _voiceProven = true;
       if (r.recitedWords > _maxPos) _maxPos = r.recitedWords;
       final ay = r.ayatCompleted;
       if (ay > _maxAyat) _maxAyat = ay;
@@ -1743,96 +1729,8 @@ class _MushafPageState extends State<_MushafPage> {
     showSnack(context, msg);
   }
 
-  /// المصحف المطبوع: صورة صفحة المجمع بدل النص (بالقراءة العادية بس،
-  /// التسميع والترتيل والتمرير يبقون على النص لأنهم يحتاجون الكلمات)
-  bool get _printed {
-    final s = AppScope.read(context);
-    return s.printedMushaf &&
-        PrintedMushaf.ready &&
-        widget.recite == null &&
-        !widget.tarteel &&
-        !widget.scroll &&
-        widget.onlySurah == null &&
-        !widget.tajweed;
-  }
-
-  /// دكّة على الصفحة المطبوعة: قائمة آيات الصفحة، وتختار وحدة
-  void _printedTap() {
-    final verses = <(int, int)>[
-      for (final seg in QuranService.page(widget.page))
-        for (var a = seg.start; a <= seg.end; a++) (seg.surah, a),
-    ];
-    showModalBottomSheet(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      builder: (ctx) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(ctx).size.height * 0.7,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                context.tr('printed_pick_ayah'),
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    for (final (su, a) in verses)
-                      ListTile(
-                        key: ValueKey('printed_ayah_${su}_$a'),
-                        leading: CircleAvatar(
-                          radius: 15,
-                          backgroundColor: AppColors.primarySoft,
-                          child: Text(
-                            context.num(a),
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
-                        title: Text(
-                          QuranService.verse(su, a, stripBasmala: true),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textDirection: TextDirection.rtl,
-                          style: TextStyle(
-                            fontFamily: AppTheme.quranFont,
-                            fontSize: 18,
-                          ),
-                        ),
-                        subtitle: Text(QuranService.surah(su).name),
-                        onTap: () {
-                          Navigator.pop(ctx);
-                          _verseActions(su, a);
-                        },
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    if (_printed) {
-      return PrintedPage(
-        page: widget.page,
-        palette: widget.palette,
-        onTap: _printedTap,
-      );
-    }
     final r = widget.recite;
     if (r != null) {
       return ListenableBuilder(
@@ -2566,62 +2464,4 @@ class _RecitePanel extends StatelessWidget {
 class QuranReaderScreenDebug {
   QuranReaderScreenDebug._();
   static ReciteVoice Function(String path)? voice;
-}
-
-/// صفحة من المصحف المطبوع (صورة صفحة مجمع الملك فهد كما هي). الصورة ما
-/// تتغيّر، بس لونها يتبع لون الورقة المختار، وبالليلي تنعكس (خلفية غامقة).
-class PrintedPage extends StatelessWidget {
-  const PrintedPage({
-    super.key,
-    required this.page,
-    required this.palette,
-    this.onTap,
-  });
-
-  final int page;
-  final MushafPalette palette;
-  final VoidCallback? onTap;
-
-  /// عكس الألوان مع تدوير الصبغة نص دورة: الأبيض يصير أسود، والأخضر يبقى
-  /// أخضر تقريباً (حتى زخرفة الإطار ما يتغيّر لونها كلش)
-  static const List<double> nightMatrix = [
-    0.574, -1.43, -0.144, 0, 255, //
-    -0.426, -0.43, -0.144, 0, 255, //
-    -0.426, -1.43, 0.856, 0, 255, //
-    0, 0, 0, 1, 0,
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final dark = palette.page.computeLuminance() < 0.3;
-    Widget img = Image.file(
-      PrintedMushaf.pageFile(page),
-      key: ValueKey('printed_page_$page'),
-      fit: BoxFit.contain,
-      filterQuality: FilterQuality.medium,
-      errorBuilder: (_, _, _) => const SizedBox.shrink(),
-    );
-    img = dark
-        ? ColorFiltered(
-            colorFilter: const ColorFilter.matrix(nightMatrix),
-            child: img,
-          )
-        : ColorFiltered(
-            colorFilter: ColorFilter.mode(palette.page, BlendMode.multiply),
-            child: img,
-          );
-    return Semantics(
-      label: '${context.tr('printed_title')} ${context.num(page)}',
-      button: onTap != null,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          color: dark ? Colors.black : palette.page,
-          alignment: Alignment.center,
-          child: img,
-        ),
-      ),
-    );
-  }
 }

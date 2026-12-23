@@ -1938,36 +1938,4 @@ const Map<String, String> kStringsTr = {
   "a11y_clear_search": "Aramayı temizle",
   "a11y_prev_ayah": "Önceki ayet",
   "a11y_next_ayah": "Sonraki ayet",
-  "tarteel_fallback_silent":
-      "Tarteel hiçbir kelimeyi anlamadı, bu yüzden telefon hizmetine geçtik. Okumaya devam edin.",
-  "printed_title": "Basılı Mushaf (Kral Fahd Kompleksi sayfaları)",
-  "printed_hint":
-      "Medine Mushafı sayfaları basıldığı gibi. Bir kez indirilir, sonra internetsiz çalışır.",
-  "printed_size": "{n} MB",
-  "printed_download": "Sayfaları indir",
-  "printed_downloading": "İndiriliyor %{p}",
-  "printed_cancel": "İptal",
-  "printed_failed": "Sayfalar inmedi. Tekrar deneyin.",
-  "printed_unavailable":
-      "Sayfalar yalnızca uygulamanın Google Play sürümünde var.",
-  "printed_remove": "Sayfaları telefondan sil",
-  "printed_remove_msg":
-      "Sayfalar telefondan silinir ve Mushaf yazı tipine döner. Sonra tekrar indirebilirsiniz.",
-  "printed_pick_ayah": "Bu sayfanın ayetleri",
-  "lockscreen_title": "Kilit üstünde Aljoodi ekranı",
-  "lockscreen_hint":
-      "Telefonu her açtığınızda sonraki namaz için büyük saat ve tesbih çıkar. Normal kilide dönmek için yukarı kaydırın.",
-  "lockscreen_need_perm":
-      "Aljoodi için \"Diğer uygulamaların üzerinde göster\"i açın.",
-  "lockscreen_allow": "İzin ver",
-  "lockscreen_face": "Saat stili",
-  "lockscreen_face_dial": "Renkli yaylı kadran",
-  "lockscreen_face_hourglass": "Kum saati",
-  "lockscreen_face_digital": "Büyük rakamlar",
-  "lockscreen_color": "Saat rengi",
-  "lockscreen_preview": "Şimdi önizle",
-  "lock_open_app": "Aljoodi'yi aç",
-  "lock_swipe_up": "Yukarı kaydır",
-  "lock_tasbeeh_page": "Saat ve tesbih",
-  "lock_next_title": "Sonraki namaz",
 };

@@ -1946,35 +1946,4 @@ const Map<String, String> kStringsHi = {
   "a11y_clear_search": "खोज साफ़ करें",
   "a11y_prev_ayah": "पिछली आयत",
   "a11y_next_ayah": "अगली आयत",
-  "tarteel_fallback_silent":
-      "तरतील ने कोई शब्द नहीं पहचाना, इसलिए हमने फ़ोन की सेवा पर स्विच किया। तिलावत जारी रखें।",
-  "printed_title": "छपा हुआ मुसहफ़ (किंग फ़हद कॉम्प्लेक्स के पन्ने)",
-  "printed_hint":
-      "मदीना मुसहफ़ के पन्ने बिल्कुल छपे जैसे। एक बार डाउनलोड करें, फिर बिना इंटरनेट चलेंगे।",
-  "printed_size": "{n} MB",
-  "printed_download": "पन्ने डाउनलोड करें",
-  "printed_downloading": "डाउनलोड {p}%",
-  "printed_cancel": "रद्द करें",
-  "printed_failed": "पन्ने डाउनलोड नहीं हुए। फिर कोशिश करें।",
-  "printed_unavailable":
-      "पन्ने सिर्फ़ ऐप के Google Play संस्करण में मिलते हैं।",
-  "printed_remove": "फ़ोन से पन्ने हटाएँ",
-  "printed_remove_msg":
-      "पन्ने फ़ोन से हट जाएँगे और मुसहफ़ फ़ॉन्ट पर लौट आएगा। बाद में फिर डाउनलोड कर सकते हैं।",
-  "printed_pick_ayah": "इस पन्ने की आयतें",
-  "lockscreen_title": "लॉक के ऊपर अलजूदी स्क्रीन",
-  "lockscreen_hint":
-      "फ़ोन चालू करते ही अगली नमाज़ की बड़ी घड़ी और तस्बीह दिखेगी। सामान्य लॉक के लिए ऊपर स्वाइप करें।",
-  "lockscreen_need_perm": "अलजूदी के लिए «दूसरे ऐप्स के ऊपर दिखाएँ» चालू करें।",
-  "lockscreen_allow": "अनुमति दें",
-  "lockscreen_face": "घड़ी की शैली",
-  "lockscreen_face_dial": "रंगीन चाप वाला डायल",
-  "lockscreen_face_hourglass": "रेत घड़ी",
-  "lockscreen_face_digital": "बड़े अंक",
-  "lockscreen_color": "घड़ी का रंग",
-  "lockscreen_preview": "अभी देखें",
-  "lock_open_app": "अलजूदी खोलें",
-  "lock_swipe_up": "ऊपर स्वाइप करें",
-  "lock_tasbeeh_page": "घड़ी और तस्बीह",
-  "lock_next_title": "अगली नमाज़",
 };

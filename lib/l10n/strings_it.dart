@@ -1994,35 +1994,4 @@ const Map<String, String> kStringsIt = {
   "a11y_clear_search": "Cancella ricerca",
   "a11y_prev_ayah": "Versetto precedente",
   "a11y_next_ayah": "Versetto successivo",
-  "tarteel_fallback_silent":
-      "Tarteel non ha riconosciuto parole, quindi siamo passati al servizio del telefono. Continua a recitare.",
-  "printed_title": "Mushaf stampato (pagine del Complesso Re Fahd)",
-  "printed_hint":
-      "Pagine del Mushaf di Medina come stampate. Si scaricano una volta e poi funzionano offline.",
-  "printed_size": "{n} MB",
-  "printed_download": "Scarica le pagine",
-  "printed_downloading": "Download {p}%",
-  "printed_cancel": "Annulla",
-  "printed_failed": "Le pagine non sono state scaricate. Riprova.",
-  "printed_unavailable":
-      "Le pagine sono disponibili solo nella versione Google Play dell'app.",
-  "printed_remove": "Elimina le pagine dal telefono",
-  "printed_remove_msg":
-      "Le pagine verranno eliminate dal telefono e il Mushaf tornerà al carattere. Potrai scaricarle di nuovo.",
-  "printed_pick_ayah": "Versetti di questa pagina",
-  "lockscreen_title": "Schermata Aljoodi sopra il blocco",
-  "lockscreen_hint":
-      "A ogni accensione compaiono un grande orologio per la prossima preghiera e il tasbih. Scorri in alto per tornare al blocco.",
-  "lockscreen_need_perm": "Attiva «Mostra sopra altre app» per Aljoodi.",
-  "lockscreen_allow": "Consenti",
-  "lockscreen_face": "Stile orologio",
-  "lockscreen_face_dial": "Quadrante con arco colorato",
-  "lockscreen_face_hourglass": "Clessidra",
-  "lockscreen_face_digital": "Cifre grandi",
-  "lockscreen_color": "Colore orologio",
-  "lockscreen_preview": "Anteprima",
-  "lock_open_app": "Apri Aljoodi",
-  "lock_swipe_up": "Scorri in alto",
-  "lock_tasbeeh_page": "Orologio e tasbih",
-  "lock_next_title": "Prossima preghiera",
 };

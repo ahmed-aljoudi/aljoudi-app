@@ -216,30 +216,6 @@ class SettingsService extends ChangeNotifier {
   /// شكل التطبيق: 'system' يتبع الموبايل، 'light' نهاري، 'dark' ليلي
   String appTheme = 'system';
 
-  /// «شاشة الجودي» فوق قفل الموبايل (اختيارية، مطفأة بالأصل): ساعة كبيرة
-  /// للصلاة القادمة والمسبحة، تطلع كل ما يشتغل الموبايل.
-  bool get lockScreenOn => _prefs.getBool('lockScreenOn') ?? false;
-
-  /// إشعار الأوقات العادي بقفل الشاشة: يختفي لما «شاشة الجودي» شغالة،
-  /// لأن إشعارها الكبير يبين نفس الأوقات (حتى ما يطلعون مرتين)
-  bool get lockTimesShown => lockTimesOn && !lockScreenOn;
-  String get lockScreenFace => _prefs.getString('lockScreenFace') ?? 'dial';
-  String get lockScreenColor => _prefs.getString('lockScreenColor') ?? 'red';
-  Future<void> setLockScreen({bool? on, String? face, String? color}) async {
-    if (on != null) await _prefs.setBool('lockScreenOn', on);
-    if (face != null) await _prefs.setString('lockScreenFace', face);
-    if (color != null) await _prefs.setString('lockScreenColor', color);
-    notifyListeners();
-  }
-
-  /// المصحف المطبوع: صفحات مصحف المدينة من مجمع الملك فهد بدل الخط
-  /// (اختياري، والصفحات تنزل بس لمن يختارها)
-  bool get printedMushaf => _prefs.getBool('printedMushaf') ?? false;
-  Future<void> setPrintedMushaf(bool v) async {
-    await _prefs.setBool('printedMushaf', v);
-    notifyListeners();
-  }
-
   /// ليلي أسود كامل بدل الليلي الملوّن (اختياري، لشاشات AMOLED)
   bool get blackNight => _prefs.getBool('blackNight') ?? false;
   Future<void> setBlackNight(bool v) async {

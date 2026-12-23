@@ -1978,36 +1978,4 @@ const Map<String, String> kStringsUz = {
   "a11y_clear_search": "Qidiruvni tozalash",
   "a11y_prev_ayah": "Oldingi oyat",
   "a11y_next_ayah": "Keyingi oyat",
-  "tarteel_fallback_silent":
-      "Tarteel birorta so'zni tanimadi, shuning uchun telefon xizmatiga o'tdik. O'qishni davom ettiring.",
-  "printed_title": "Bosma Mushaf (Qirol Fahd majmuasi sahifalari)",
-  "printed_hint":
-      "Madina Mushafi sahifalari xuddi bosmadagidek. Bir marta yuklang, keyin internetsiz ishlaydi.",
-  "printed_size": "{n} MB",
-  "printed_download": "Sahifalarni yuklash",
-  "printed_downloading": "Yuklanmoqda {p}%",
-  "printed_cancel": "Bekor qilish",
-  "printed_failed": "Sahifalar yuklanmadi. Qayta urinib ko'ring.",
-  "printed_unavailable":
-      "Sahifalar faqat ilovaning Google Play versiyasida mavjud.",
-  "printed_remove": "Sahifalarni telefondan o'chirish",
-  "printed_remove_msg":
-      "Sahifalar telefondan o'chiriladi va Mushaf shriftga qaytadi. Keyin yana yuklab olishingiz mumkin.",
-  "printed_pick_ayah": "Ushbu sahifadagi oyatlar",
-  "lockscreen_title": "Qulf ustida Aljoodi ekrani",
-  "lockscreen_hint":
-      "Telefon yoqilganda keyingi namoz uchun katta soat va tasbeh chiqadi. Oddiy qulfga qaytish uchun yuqoriga suring.",
-  "lockscreen_need_perm":
-      "Aljoodi uchun \"Boshqa ilovalar ustidan ko'rsatish\"ni yoqing.",
-  "lockscreen_allow": "Ruxsat",
-  "lockscreen_face": "Soat ko'rinishi",
-  "lockscreen_face_dial": "Rangli yoyli siferblat",
-  "lockscreen_face_hourglass": "Qum soati",
-  "lockscreen_face_digital": "Katta raqamlar",
-  "lockscreen_color": "Soat rangi",
-  "lockscreen_preview": "Hozir ko'rish",
-  "lock_open_app": "Aljoodi-ni ochish",
-  "lock_swipe_up": "Yuqoriga suring",
-  "lock_tasbeeh_page": "Soat va tasbeh",
-  "lock_next_title": "Keyingi namoz",
 };

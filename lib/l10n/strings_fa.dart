@@ -1935,35 +1935,4 @@ const Map<String, String> kStringsFa = {
   "a11y_clear_search": "پاک‌کردن جست‌وجو",
   "a11y_prev_ayah": "آیهٔ قبلی",
   "a11y_next_ayah": "آیهٔ بعدی",
-  "tarteel_fallback_silent":
-      "ترتیل هیچ کلمه‌ای را تشخیص نداد، پس به سرویس گوشی رفتیم. به تلاوت ادامه دهید.",
-  "printed_title": "مصحف چاپی (صفحات مجتمع ملک فهد)",
-  "printed_hint":
-      "صفحات مصحف مدینه دقیقاً مانند چاپی. یک بار دانلود کنید، سپس بدون اینترنت کار می‌کند.",
-  "printed_size": "{n} مگابایت",
-  "printed_download": "دانلود صفحات",
-  "printed_downloading": "دانلود {p}٪",
-  "printed_cancel": "لغو",
-  "printed_failed": "صفحات دانلود نشد. دوباره امتحان کنید.",
-  "printed_unavailable": "صفحات فقط در نسخهٔ Google Play برنامه در دسترس است.",
-  "printed_remove": "حذف صفحات از گوشی",
-  "printed_remove_msg":
-      "صفحات از گوشی حذف می‌شود و مصحف به قلم برمی‌گردد. بعداً می‌توانید دوباره دانلود کنید.",
-  "printed_pick_ayah": "آیات این صفحه",
-  "lockscreen_title": "صفحهٔ الجودی روی قفل",
-  "lockscreen_hint":
-      "هر بار که گوشی روشن شود، ساعت بزرگ نماز بعدی و تسبیح نمایش داده می‌شود. برای قفل معمولی به بالا بکشید.",
-  "lockscreen_need_perm":
-      "«نمایش روی برنامه‌های دیگر» را برای الجودی روشن کنید.",
-  "lockscreen_allow": "اجازه",
-  "lockscreen_face": "شکل ساعت",
-  "lockscreen_face_dial": "صفحه با کمان رنگی",
-  "lockscreen_face_hourglass": "ساعت شنی",
-  "lockscreen_face_digital": "اعداد بزرگ",
-  "lockscreen_color": "رنگ ساعت",
-  "lockscreen_preview": "اکنون ببینید",
-  "lock_open_app": "باز کردن الجودی",
-  "lock_swipe_up": "به بالا بکشید",
-  "lock_tasbeeh_page": "ساعت و تسبیح",
-  "lock_next_title": "نماز بعدی",
 };

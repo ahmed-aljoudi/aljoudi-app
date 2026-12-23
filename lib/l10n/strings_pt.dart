@@ -1988,35 +1988,4 @@ const Map<String, String> kStringsPt = {
   "a11y_clear_search": "Limpar pesquisa",
   "a11y_prev_ayah": "Versículo anterior",
   "a11y_next_ayah": "Próximo versículo",
-  "tarteel_fallback_silent":
-      "O Tarteel não reconheceu nenhuma palavra, por isso mudamos para o serviço do telefone. Continue a recitar.",
-  "printed_title": "Mushaf impresso (páginas do Complexo Rei Fahd)",
-  "printed_hint":
-      "Páginas do Mushaf de Medina tal como impressas. Baixe uma vez e use sem internet.",
-  "printed_size": "{n} MB",
-  "printed_download": "Baixar páginas",
-  "printed_downloading": "Baixando {p}%",
-  "printed_cancel": "Cancelar",
-  "printed_failed": "As páginas não foram baixadas. Tente de novo.",
-  "printed_unavailable":
-      "As páginas só estão disponíveis na versão do Google Play.",
-  "printed_remove": "Apagar páginas do telefone",
-  "printed_remove_msg":
-      "As páginas serão apagadas do telefone e o Mushaf volta à fonte. Pode baixá-las de novo depois.",
-  "printed_pick_ayah": "Versículos desta página",
-  "lockscreen_title": "Tela Aljoodi sobre o bloqueio",
-  "lockscreen_hint":
-      "Sempre que liga o telefone, aparecem um relógio grande da próxima oração e o tasbih. Deslize para cima para voltar ao bloqueio.",
-  "lockscreen_need_perm": "Ative «Sobrepor a outros apps» para o Aljoodi.",
-  "lockscreen_allow": "Permitir",
-  "lockscreen_face": "Estilo do relógio",
-  "lockscreen_face_dial": "Mostrador com arco colorido",
-  "lockscreen_face_hourglass": "Ampulheta",
-  "lockscreen_face_digital": "Dígitos grandes",
-  "lockscreen_color": "Cor do relógio",
-  "lockscreen_preview": "Ver agora",
-  "lock_open_app": "Abrir Aljoodi",
-  "lock_swipe_up": "Deslize para cima",
-  "lock_tasbeeh_page": "Relógio e tasbih",
-  "lock_next_title": "Próxima oração",
 };

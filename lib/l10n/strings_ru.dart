@@ -1966,35 +1966,4 @@ const Map<String, String> kStringsRu = {
   "a11y_clear_search": "Очистить поиск",
   "a11y_prev_ayah": "Предыдущий аят",
   "a11y_next_ayah": "Следующий аят",
-  "tarteel_fallback_silent":
-      "Tarteel не распознал ни слова, поэтому мы переключились на сервис телефона. Продолжайте чтение.",
-  "printed_title": "Печатный мусхаф (страницы Комплекса короля Фахда)",
-  "printed_hint":
-      "Страницы Мединского мусхафа точно как в печати. Скачайте один раз, затем работают без интернета.",
-  "printed_size": "{n} МБ",
-  "printed_download": "Скачать страницы",
-  "printed_downloading": "Загрузка {p}%",
-  "printed_cancel": "Отмена",
-  "printed_failed": "Страницы не скачались. Попробуйте снова.",
-  "printed_unavailable":
-      "Страницы доступны только в версии приложения из Google Play.",
-  "printed_remove": "Удалить страницы с телефона",
-  "printed_remove_msg":
-      "Страницы будут удалены с телефона, мусхаф вернётся к шрифту. Позже их можно скачать снова.",
-  "printed_pick_ayah": "Аяты этой страницы",
-  "lockscreen_title": "Экран Aljoodi поверх блокировки",
-  "lockscreen_hint":
-      "При каждом включении появляются большие часы до следующего намаза и тасбих. Проведите вверх, чтобы вернуться к обычной блокировке.",
-  "lockscreen_need_perm": "Включите «Поверх других приложений» для Aljoodi.",
-  "lockscreen_allow": "Разрешить",
-  "lockscreen_face": "Вид часов",
-  "lockscreen_face_dial": "Циферблат с цветной дугой",
-  "lockscreen_face_hourglass": "Песочные часы",
-  "lockscreen_face_digital": "Крупные цифры",
-  "lockscreen_color": "Цвет часов",
-  "lockscreen_preview": "Посмотреть",
-  "lock_open_app": "Открыть Aljoodi",
-  "lock_swipe_up": "Проведите вверх",
-  "lock_tasbeeh_page": "Часы и тасбих",
-  "lock_next_title": "Следующий намаз",
 };

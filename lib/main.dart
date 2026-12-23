@@ -8,13 +8,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import 'app.dart';
-import 'lock/lock_app.dart';
 import 'services/app_info.dart';
 import 'services/ayah_audio_store.dart';
-import 'services/lock_screen_service.dart';
 import 'services/notification_service.dart';
 import 'services/player_service.dart';
-import 'services/printed_mushaf.dart';
 import 'services/quran_service.dart';
 import 'services/settings_service.dart';
 import 'services/widget_service.dart';
@@ -34,8 +31,6 @@ Future<void> main() async {
   await QuranService.load();
   // مجلد أصوات الآيات النازلة (حتى التشغيل يعرفها بدون انتظار)
   unawaited(AyahAudioStore.init());
-  // «شاشة الجودي» فوق القفل: ترجع تشتغل إذا كانت مشغّلة (مطفأة بالأصل: ما نسوي شي)
-  if (settings.lockScreenOn) unawaited(LockScreenService.apply(settings));
   if (settings.quranFontId == AppTheme.madinahFontId) {
     try {
       await QuranService.loadHafs();
@@ -54,32 +49,6 @@ Future<void> main() async {
   }
 
   runApp(AljoodiApp(settings: settings));
-  // صفحات المصحف المطبوع: نازلة لو لا (من Google Play). بعد ما تطلع الواجهة،
-  // حتى أي خلل بخدمة Google Play ما يوقف فتح التطبيق.
-  unawaited(
-    Future<void>.delayed(const Duration(seconds: 3), PrintedMushaf.refresh),
-  );
-}
-
-/// «شاشة الجودي» فوق قفل الموبايل: محرّك لحاله يشتغل من الخدمة
-/// (يبقى جاهز حتى الشاشة تطلع فوراً لما يشتغل الموبايل).
-@pragma('vm:entry-point')
-Future<void> lockMain() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  tzdata.initializeTimeZones();
-  await initializeDateFormatting();
-  HijriCalendar.setLocal('ar');
-  final prefs = await SharedPreferences.getInstance();
-  final settings = SettingsService(prefs);
-  // كل ما تطلع الشاشة نقرا آخر الإعدادات والعدّاد من التطبيق
-  const MethodChannel('aljoodi/lock_screen').setMethodCallHandler((c) async {
-    if (c.method == 'refresh') {
-      await prefs.reload();
-      settings.reloadAll();
-    }
-    return null;
-  });
-  runApp(LockApp(settings: settings));
 }
 
 /// يشتغل بالخلفية بدون واجهة (من الموبايل نفسه): كل يوم تقريباً، بعد إعادة التشغيل،

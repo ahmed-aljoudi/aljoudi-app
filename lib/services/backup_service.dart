@@ -22,8 +22,6 @@ class BackupService {
     'tarteelModel',
     'updateCheckedAt',
     'reliabilityNudgeAfter',
-    // يحتاج إذن «الظهور فوق التطبيقات» بنفس الموبايل
-    'lockScreenOn',
   };
 
   static bool _keep(String k) => !deviceOnly.contains(k);

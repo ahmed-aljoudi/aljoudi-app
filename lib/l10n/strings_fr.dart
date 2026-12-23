@@ -2006,36 +2006,4 @@ const Map<String, String> kStringsFr = {
   "a11y_clear_search": "Effacer la recherche",
   "a11y_prev_ayah": "Verset précédent",
   "a11y_next_ayah": "Verset suivant",
-  "tarteel_fallback_silent":
-      "Tarteel n'a reconnu aucun mot, nous sommes passés au service du téléphone. Continuez la récitation.",
-  "printed_title": "Mushaf imprimé (pages du Complexe Roi Fahd)",
-  "printed_hint":
-      "Les pages du Mushaf de Médine comme imprimées. Un seul téléchargement, puis hors ligne.",
-  "printed_size": "{n} Mo",
-  "printed_download": "Télécharger les pages",
-  "printed_downloading": "Téléchargement {p} %",
-  "printed_cancel": "Annuler",
-  "printed_failed": "Les pages n'ont pas été téléchargées. Réessayez.",
-  "printed_unavailable":
-      "Les pages ne sont disponibles que dans la version Google Play de l'application.",
-  "printed_remove": "Supprimer les pages du téléphone",
-  "printed_remove_msg":
-      "Les pages seront supprimées du téléphone et le Mushaf revient à la police. Vous pourrez les retélécharger plus tard.",
-  "printed_pick_ayah": "Versets de cette page",
-  "lockscreen_title": "Écran Aljoodi sur le verrouillage",
-  "lockscreen_hint":
-      "À chaque allumage, une grande horloge de la prochaine prière et le tasbih apparaissent. Glissez vers le haut pour le verrouillage normal.",
-  "lockscreen_need_perm":
-      "Activez « Superposition sur d'autres applis » pour Aljoodi.",
-  "lockscreen_allow": "Autoriser",
-  "lockscreen_face": "Style d'horloge",
-  "lockscreen_face_dial": "Cadran à arc coloré",
-  "lockscreen_face_hourglass": "Sablier",
-  "lockscreen_face_digital": "Grands chiffres",
-  "lockscreen_color": "Couleur de l'horloge",
-  "lockscreen_preview": "Aperçu",
-  "lock_open_app": "Ouvrir Aljoodi",
-  "lock_swipe_up": "Glissez vers le haut",
-  "lock_tasbeeh_page": "Horloge et tasbih",
-  "lock_next_title": "Prochaine prière",
 };

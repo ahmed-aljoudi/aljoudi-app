@@ -29,33 +29,6 @@ class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         systemChannel(flutterEngine)
-        PrintedMushaf.register(this, flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/lock_screen")
-            .setMethodCallHandler { call, result ->
-                try {
-                    when (call.method) {
-                        "canOverlay" -> result.success(LockScreen.canOverlay(this))
-                        "openOverlaySettings" -> {
-                            LockScreen.openOverlaySettings(this)
-                            result.success(true)
-                        }
-                        "start" -> {
-                            LockScreen.start(this)
-                            result.success(true)
-                        }
-                        "stop" -> {
-                            LockScreen.stop(this)
-                            result.success(true)
-                        }
-                        else -> result.notImplemented()
-                    }
-                } catch (e: Throwable) {
-                    try {
-                        result.error("lock_screen", e.message, null)
-                    } catch (ignored: Throwable) {
-                    }
-                }
-            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/app_icon")
             .setMethodCallHandler { call, result ->
                 try {

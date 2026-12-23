@@ -50,10 +50,3 @@ app.*.map.json
 # الأذان اللي داخل التطبيق ينزل وقت البناء بـ Codemagic
 android/app/src/main/res/raw/adhan_builtin.*
 android/app/src/main/res/raw/adhan_fajr.*
-
-# صفحات المصحف المطبوع تنسوّى وقت البناء من ملف مجمع الملك فهد الرسمي
-android/mushaf_pages/src/main/assets/mushaf/*.webp
-android/mushaf_pages/src/main/assets/mushaf/info.json
-
-# معاينات فيها صفحات المصحف المطبوع (ما تنرفع للمستودع)
-tool/screenshots/preview_private/

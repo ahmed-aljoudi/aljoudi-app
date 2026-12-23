@@ -1991,36 +1991,4 @@ const Map<String, String> kStringsId = {
   "a11y_clear_search": "Hapus pencarian",
   "a11y_prev_ayah": "Ayat sebelumnya",
   "a11y_next_ayah": "Ayat berikutnya",
-  "tarteel_fallback_silent":
-      "Tarteel tidak menangkap satu kata pun, jadi kami beralih ke layanan ponsel. Lanjutkan bacaan.",
-  "printed_title": "Mushaf cetak (halaman Kompleks Raja Fahd)",
-  "printed_hint":
-      "Halaman Mushaf Madinah persis seperti cetakan. Unduh sekali, lalu bisa tanpa internet.",
-  "printed_size": "{n} MB",
-  "printed_download": "Unduh halaman",
-  "printed_downloading": "Mengunduh {p}%",
-  "printed_cancel": "Batal",
-  "printed_failed": "Halaman tidak terunduh. Coba lagi.",
-  "printed_unavailable":
-      "Halaman hanya tersedia di versi Google Play aplikasi ini.",
-  "printed_remove": "Hapus halaman dari ponsel",
-  "printed_remove_msg":
-      "Halaman akan dihapus dari ponsel dan Mushaf kembali ke huruf. Anda bisa mengunduhnya lagi nanti.",
-  "printed_pick_ayah": "Ayat di halaman ini",
-  "lockscreen_title": "Layar Aljoodi di atas kunci",
-  "lockscreen_hint":
-      "Setiap ponsel dinyalakan, jam besar salat berikutnya dan tasbih muncul. Geser ke atas untuk kembali ke kunci biasa.",
-  "lockscreen_need_perm":
-      "Aktifkan \"Tampilkan di atas aplikasi lain\" untuk Aljoodi.",
-  "lockscreen_allow": "Izinkan",
-  "lockscreen_face": "Gaya jam",
-  "lockscreen_face_dial": "Dial dengan busur berwarna",
-  "lockscreen_face_hourglass": "Jam pasir",
-  "lockscreen_face_digital": "Angka besar",
-  "lockscreen_color": "Warna jam",
-  "lockscreen_preview": "Lihat sekarang",
-  "lock_open_app": "Buka Aljoodi",
-  "lock_swipe_up": "Geser ke atas",
-  "lock_tasbeeh_page": "Jam dan tasbih",
-  "lock_next_title": "Salat berikutnya",
 };

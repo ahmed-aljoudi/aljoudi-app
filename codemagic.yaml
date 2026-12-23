@@ -86,13 +86,6 @@ workflows:
           }
           get adhan_builtin.ogg "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg" 500000
           get adhan_fajr.mp3 "https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3" 2000000
-      - name: تجهيز صفحات المصحف المطبوع
-        # صفحات مصحف المدينة من ملف مجمع الملك فهد الرسمي (مسموح بالبرامج
-        # مجاناً). نتأكد من بصمة الملف، ونرسم كل صفحة كما هي. تنزل من Google
-        # Play بس لمن يختارها. إذا ما تجهزت، البناء يكمل بدونها.
-        script: |
-          brew install poppler webp >/dev/null 2>&1 || echo "تنبيه: ما تنصّبت أدوات رسم الصفحات"
-          bash "$CM_BUILD_DIR/tool/mushaf_pages.sh" "$CM_BUILD_DIR/android/mushaf_pages/src/main/assets/mushaf"
       - name: تجهيز ملف التوقيع
         script: |
           cat > "$CM_BUILD_DIR/android/key.properties" <<EOF

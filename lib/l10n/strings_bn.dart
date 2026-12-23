@@ -1938,35 +1938,4 @@ const Map<String, String> kStringsBn = {
   "a11y_clear_search": "অনুসন্ধান মুছুন",
   "a11y_prev_ayah": "আগের আয়াত",
   "a11y_next_ayah": "পরের আয়াত",
-  "tarteel_fallback_silent":
-      "তারতিল কোনো শব্দ চিনতে পারেনি, তাই ফোনের সেবায় চলে গেছি। তিলাওয়াত চালিয়ে যান।",
-  "printed_title": "মুদ্রিত মুসহাফ (বাদশাহ ফাহাদ কমপ্লেক্সের পৃষ্ঠা)",
-  "printed_hint":
-      "মদিনা মুসহাফের পৃষ্ঠা হুবহু ছাপার মতো। একবার ডাউনলোড করুন, তারপর ইন্টারনেট ছাড়াই চলবে।",
-  "printed_size": "{n} MB",
-  "printed_download": "পৃষ্ঠা ডাউনলোড করুন",
-  "printed_downloading": "ডাউনলোড {p}%",
-  "printed_cancel": "বাতিল",
-  "printed_failed": "পৃষ্ঠা ডাউনলোড হয়নি। আবার চেষ্টা করুন।",
-  "printed_unavailable":
-      "পৃষ্ঠাগুলো শুধু অ্যাপের Google Play সংস্করণে পাওয়া যায়।",
-  "printed_remove": "ফোন থেকে পৃষ্ঠা মুছুন",
-  "printed_remove_msg":
-      "পৃষ্ঠাগুলো ফোন থেকে মুছে যাবে, মুসহাফ আবার ফন্টে ফিরবে। পরে আবার ডাউনলোড করতে পারবেন।",
-  "printed_pick_ayah": "এই পৃষ্ঠার আয়াত",
-  "lockscreen_title": "লকের উপর আলজুদি স্ক্রিন",
-  "lockscreen_hint":
-      "ফোন চালু করলেই পরবর্তী নামাজের বড় ঘড়ি ও তাসবিহ আসবে। সাধারণ লকে ফিরতে উপরে সোয়াইপ করুন।",
-  "lockscreen_need_perm": "আলজুদির জন্য «অন্য অ্যাপের উপরে দেখান» চালু করুন।",
-  "lockscreen_allow": "অনুমতি দিন",
-  "lockscreen_face": "ঘড়ির ধরন",
-  "lockscreen_face_dial": "রঙিন বৃত্তচাপসহ ডায়াল",
-  "lockscreen_face_hourglass": "বালিঘড়ি",
-  "lockscreen_face_digital": "বড় সংখ্যা",
-  "lockscreen_color": "ঘড়ির রং",
-  "lockscreen_preview": "এখন দেখুন",
-  "lock_open_app": "আলজুদি খুলুন",
-  "lock_swipe_up": "উপরে সোয়াইপ করুন",
-  "lock_tasbeeh_page": "ঘড়ি ও তাসবিহ",
-  "lock_next_title": "পরবর্তী নামাজ",
 };

@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/widget_themes.dart';
 import '../../l10n/strings.dart';
-import '../../lock/lock_screen.dart';
-import '../../services/lock_screen_service.dart';
 import '../../services/settings_service.dart';
 import '../../services/system_service.dart';
 import '../../services/widget_service.dart';
@@ -238,7 +236,6 @@ class WidgetScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
-          if (SystemService.android) const LockScreenCard(),
           Card(
             child: Column(
               children: [
@@ -446,165 +443,6 @@ class _ThemeTile extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// «شاشة الجودي» فوق قفل الموبايل: تشغيل، شكل الساعة، ولونها
-class LockScreenCard extends StatefulWidget {
-  const LockScreenCard({super.key});
-
-  @override
-  State<LockScreenCard> createState() => _LockScreenCardState();
-}
-
-class _LockScreenCardState extends State<LockScreenCard>
-    with WidgetsBindingObserver {
-  bool _allowed = true;
-  bool _wantOn = false;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _check();
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  // رجع من صفحة الإذن: إذا وافق نكمّل التشغيل
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _check();
-  }
-
-  Future<void> _check() async {
-    final ok = await LockScreenService.canShow();
-    if (!mounted) return;
-    setState(() => _allowed = ok);
-    final s = AppScope.read(context);
-    if (ok && _wantOn) {
-      _wantOn = false;
-      await s.setLockScreen(on: true);
-    }
-    await LockScreenService.apply(s);
-  }
-
-  Future<void> _toggle(bool v) async {
-    final s = AppScope.read(context);
-    if (v && !await LockScreenService.canShow()) {
-      _wantOn = true;
-      await LockScreenService.askPermission();
-      return;
-    }
-    await s.setLockScreen(on: v);
-    await LockScreenService.apply(s);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context);
-    final on = s.lockScreenOn;
-    return Card(
-      key: const ValueKey('lock_screen_card'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SwitchListTile(
-            key: const ValueKey('lock_screen_switch'),
-            secondary: const Icon(Icons.phonelink_lock_outlined),
-            title: Text(context.tr('lockscreen_title')),
-            subtitle: Text(context.tr('lockscreen_hint')),
-            value: on,
-            onChanged: _toggle,
-          ),
-          if (on && !_allowed)
-            ListTile(
-              leading: const Icon(Icons.warning_amber_rounded),
-              title: Text(context.tr('lockscreen_need_perm')),
-              trailing: TextButton(
-                onPressed: LockScreenService.askPermission,
-                child: Text(context.tr('lockscreen_allow')),
-              ),
-            ),
-          if (on)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(context.tr('lockscreen_face')),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      for (final f in LockScreenPage.faces)
-                        ChoiceChip(
-                          key: ValueKey('lockscreen_face_$f'),
-                          label: Text(context.tr('lockscreen_face_$f')),
-                          selected: s.lockScreenFace == f,
-                          onSelected: (_) => s.setLockScreen(face: f),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Text(context.tr('lockscreen_color')),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 8,
-                    children: [
-                      for (final e in LockScreenPage.colors.entries)
-                        Semantics(
-                          button: true,
-                          selected: s.lockScreenColor == e.key,
-                          label: e.key,
-                          child: InkWell(
-                            key: ValueKey('lockscreen_color_${e.key}'),
-                            customBorder: const CircleBorder(),
-                            onTap: () => s.setLockScreen(color: e.key),
-                            child: Container(
-                              width: 34,
-                              height: 34,
-                              decoration: BoxDecoration(
-                                color: e.value,
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: s.lockScreenColor == e.key
-                                      ? AppColors.text
-                                      : Colors.transparent,
-                                  width: 3,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    key: const ValueKey('lockscreen_preview'),
-                    icon: const Icon(Icons.visibility_outlined),
-                    label: Text(context.tr('lockscreen_preview')),
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (ctx) => LockScreenPage(
-                          onClose: () => Navigator.of(ctx).pop(),
-                          onOpenApp: () => Navigator.of(ctx).pop(),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
       ),
     );
   }

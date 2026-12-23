@@ -185,64 +185,6 @@ void main() {
       expect(v.disposed, isFalse);
     });
 
-    test('النموذج ما فهم ولا كلمة: يبدّل وحده لخدمة الموبايل', () async {
-      ReciteSession.voiceSilentAfter = const Duration(milliseconds: 60);
-      addTearDown(
-        () => ReciteSession.voiceSilentAfter = const Duration(seconds: 10),
-      );
-      final v = FakeVoice();
-      var switched = 0;
-      final r = ReciteSession(reciteChunksFor(QuranService.page(604)), voice: v)
-        ..onVoiceSilent = () => switched++;
-      await r.start();
-      expect(r.offline, isTrue);
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-      expect(switched, 1);
-      expect(r.offline, isFalse);
-      expect(v.stops, greaterThanOrEqualTo(1));
-      r.dispose();
-    });
-
-    test('النموذج فهم كلام: يبقى عليه حتى لو سكت بعدين', () async {
-      ReciteSession.voiceSilentAfter = const Duration(milliseconds: 60);
-      addTearDown(
-        () => ReciteSession.voiceSilentAfter = const Duration(seconds: 10),
-      );
-      final v = FakeVoice();
-      var switched = 0;
-      final r = ReciteSession(reciteChunksFor(QuranService.page(604)), voice: v)
-        ..onVoiceSilent = () => switched++;
-      await r.start();
-      v.onText!('بسم الله', false);
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-      expect(r.voiceHeard, isTrue);
-      expect(switched, 0);
-      expect(r.offline, isTrue);
-      // بعد إيقاف ورجوع ما نراقبه مرة ثانية
-      await r.pause();
-      await r.start();
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-      expect(switched, 0);
-      r.dispose();
-    });
-
-    test('شاشة فهم بيها النموذج قبل: ما تراقب الصفحة الجاية', () async {
-      ReciteSession.voiceSilentAfter = const Duration(milliseconds: 60);
-      addTearDown(
-        () => ReciteSession.voiceSilentAfter = const Duration(seconds: 10),
-      );
-      final v = FakeVoice();
-      var switched = 0;
-      final r = ReciteSession(reciteChunksFor(QuranService.page(604)), voice: v)
-        ..watchVoice = false
-        ..onVoiceSilent = () => switched++;
-      await r.start();
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-      expect(switched, 0);
-      expect(r.offline, isTrue);
-      r.dispose();
-    });
-
     test('إذن المايك مرفوض: يطلب الموافقة', () async {
       final r = ReciteSession(
         reciteChunksFor(QuranService.page(604)),

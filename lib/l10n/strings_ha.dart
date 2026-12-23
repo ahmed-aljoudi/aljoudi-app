@@ -1974,35 +1974,4 @@ const Map<String, String> kStringsHa = {
   "a11y_clear_search": "Share bincike",
   "a11y_prev_ayah": "Aya ta baya",
   "a11y_next_ayah": "Aya ta gaba",
-  "tarteel_fallback_silent":
-      "Tarteel bai gane ko kalma ɗaya ba, don haka mun koma sabis na waya. Ci gaba da karatu.",
-  "printed_title": "Mus'hafi da aka buga (shafukan King Fahd Complex)",
-  "printed_hint":
-      "Shafukan Mus'hafin Madina daidai kamar yadda aka buga. Sauke sau ɗaya, sannan su yi aiki ba tare da intanet ba.",
-  "printed_size": "MB {n}",
-  "printed_download": "Sauke shafuka",
-  "printed_downloading": "Ana saukewa {p}%",
-  "printed_cancel": "Soke",
-  "printed_failed": "Shafukan ba su sauka ba. Sake gwadawa.",
-  "printed_unavailable":
-      "Shafukan suna nan ne kawai a sigar Google Play ta manhajar.",
-  "printed_remove": "Goge shafukan daga waya",
-  "printed_remove_msg":
-      "Za a goge shafukan daga waya, Mus'hafi zai koma rubutu. Za ka iya sake saukewa daga baya.",
-  "printed_pick_ayah": "Ayoyin wannan shafi",
-  "lockscreen_title": "Allon Aljoodi a kan kulle",
-  "lockscreen_hint":
-      "Duk lokacin da ka kunna waya, babban agogon sallah mai zuwa da carbi suna bayyana. Ja sama don komawa kulle na yau da kullum.",
-  "lockscreen_need_perm": "Kunna \"Nuna a kan sauran manhajoji\" don Aljoodi.",
-  "lockscreen_allow": "Ba da izini",
-  "lockscreen_face": "Salon agogo",
-  "lockscreen_face_dial": "Fuskar agogo mai baka mai launi",
-  "lockscreen_face_hourglass": "Agogon yashi",
-  "lockscreen_face_digital": "Manyan lambobi",
-  "lockscreen_color": "Launin agogo",
-  "lockscreen_preview": "Duba yanzu",
-  "lock_open_app": "Bude Aljoodi",
-  "lock_swipe_up": "Ja sama",
-  "lock_tasbeeh_page": "Agogo da carbi",
-  "lock_next_title": "Sallah mai zuwa",
 };

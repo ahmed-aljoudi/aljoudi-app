@@ -1879,35 +1879,4 @@ const Map<String, String> kStringsEn = {
   "a11y_clear_search": "Clear search",
   "a11y_prev_ayah": "Previous ayah",
   "a11y_next_ayah": "Next ayah",
-  "tarteel_fallback_silent":
-      "Tarteel didn't catch any words, so we switched to the phone service. Keep reciting.",
-  "printed_title": "Printed Mushaf (King Fahd Complex pages)",
-  "printed_hint":
-      "Madinah Mushaf pages exactly as printed. Download once, then they work offline.",
-  "printed_size": "{n} MB",
-  "printed_download": "Download pages",
-  "printed_downloading": "Downloading {p}%",
-  "printed_cancel": "Cancel",
-  "printed_failed": "The pages didn't download. Try again.",
-  "printed_unavailable":
-      "The pages are only available in the Google Play version of the app.",
-  "printed_remove": "Remove pages from phone",
-  "printed_remove_msg":
-      "The pages will be removed from the phone and the Mushaf goes back to the font. You can download them again later.",
-  "printed_pick_ayah": "Verses on this page",
-  "lockscreen_title": "Aljoodi screen over the lock",
-  "lockscreen_hint":
-      "Each time you turn on the phone, a big clock for the next prayer and the tasbeeh appear. Swipe up to get back to the normal lock.",
-  "lockscreen_need_perm": "Turn on \"Display over other apps\" for Aljoodi.",
-  "lockscreen_allow": "Allow",
-  "lockscreen_face": "Clock style",
-  "lockscreen_face_dial": "Dial with colored arc",
-  "lockscreen_face_hourglass": "Hourglass",
-  "lockscreen_face_digital": "Big digits",
-  "lockscreen_color": "Clock color",
-  "lockscreen_preview": "Preview now",
-  "lock_open_app": "Open Aljoodi",
-  "lock_swipe_up": "Swipe up",
-  "lock_tasbeeh_page": "Clock and tasbeeh",
-  "lock_next_title": "Next prayer",
 };
