@@ -2734,8 +2734,52 @@ class PrintedPage extends StatelessWidget {
         child: Container(
           color: dark ? Colors.black : palette.page,
           alignment: Alignment.center,
-          child: img,
+          child: _PinchZoom(child: img),
         ),
+      ),
+    );
+  }
+}
+
+/// تكبير الصفحة المطبوعة بالأصبعين. لما ما مكبّرة، السحب يقلب الصفحة عادي.
+/// دكّتين ترجّع الصفحة لحجمها.
+class _PinchZoom extends StatefulWidget {
+  const _PinchZoom({required this.child});
+  final Widget child;
+  @override
+  State<_PinchZoom> createState() => _PinchZoomState();
+}
+
+class _PinchZoomState extends State<_PinchZoom> {
+  final _c = TransformationController();
+  bool _zoomed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _c.addListener(() {
+      final z = _c.value.getMaxScaleOnAxis() > 1.01;
+      if (z != _zoomed) setState(() => _zoomed = z);
+    });
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onDoubleTap: _zoomed ? () => _c.value = Matrix4.identity() : null,
+      child: InteractiveViewer(
+        key: const ValueKey('printed_zoom'),
+        transformationController: _c,
+        minScale: 1,
+        maxScale: 3,
+        panEnabled: _zoomed,
+        child: widget.child,
       ),
     );
   }
