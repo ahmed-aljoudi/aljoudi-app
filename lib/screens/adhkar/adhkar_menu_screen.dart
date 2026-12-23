@@ -10,6 +10,7 @@ import '../tasbeeh_screen.dart';
 import 'adhkar_list_screen.dart';
 import 'after_prayer_hub_screen.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// قائمة أقسام الأذكار، مقسّمة مجموعات: اليوم والليلة، الصلاة، المناسبات، الأدعية.
 /// شكلين يختار بيناتهم: بطاقات بمناظر هادئة (الافتراضي) أو قائمة.
@@ -527,6 +528,7 @@ class AdhkarGroupScreen extends StatelessWidget {
     final hub = group == AdhkarGroup.prayer;
     final cards = AppScope.of(context).adhkarCards;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(
         title: Text(context.tr(AdhkarMenuScreen._groupKeys[group]!)),
       ),

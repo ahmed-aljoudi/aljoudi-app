@@ -9,6 +9,7 @@ import '../../theme/scenes.dart';
 import '../../widgets/common.dart';
 import '../../widgets/rainbow_picker.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// اختيار مجموعة ألوان التطبيق: دوائر ملوّنة، الضغط عليها يغيّر الألوان فوراً
 class PaletteChooser extends StatelessWidget {
@@ -498,6 +499,7 @@ class _AppIconScreenState extends State<AppIconScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('icon_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),

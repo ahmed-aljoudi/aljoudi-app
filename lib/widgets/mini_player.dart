@@ -131,3 +131,22 @@ class MiniPlayer extends StatelessWidget {
     );
   }
 }
+
+/// شريط التشغيل لأي شاشة: يطلع بس إذا اكو صوت شغّال، حتى الإيقاف يكون
+/// دائماً بنفس الشاشة اللي هو بيها (بدون ما يرجع لورا يدوّر عليه)
+class PlayerBar extends StatelessWidget {
+  const PlayerBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<NowPlaying?>(
+      valueListenable: PlayerService.now,
+      builder: (context, np, _) => np == null
+          ? const SizedBox.shrink()
+          : const SafeArea(
+              top: false,
+              child: MiniPlayer(key: ValueKey('screen_player')),
+            ),
+    );
+  }
+}

@@ -6,6 +6,7 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../adhkar/adhkar_menu_screen.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// هدف يومي: اسمه وأيقونته، ووين يوديك إذا ضغطت السهم (إذا اكو)
 class DailyGoal {
@@ -65,6 +66,7 @@ class GoalsScreen extends StatelessWidget {
     final count = goals.where((g) => done.contains(g.id)).length;
     final streak = s.goalsStreak();
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(
         title: Text(context.tr('goals_title')),
         actions: [

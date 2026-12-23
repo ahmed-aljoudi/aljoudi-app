@@ -8,6 +8,7 @@ import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/app_bar.dart';
+import '../widgets/mini_player.dart';
 
 /// عن التطبيق + سياسة الخصوصية + المصادر والتراخيص
 class AboutScreen extends StatelessWidget {
@@ -17,6 +18,7 @@ class AboutScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final appName = context.isAr ? AppConfig.appNameAr : AppConfig.appNameEn;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('about_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),

@@ -9,6 +9,7 @@ import '../../services/system_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// تأكد إن الأذان يوصل بوقته حتى لو الجهاز مقفول
 class ReliabilityScreen extends StatefulWidget {
@@ -85,6 +86,7 @@ class _ReliabilityScreenState extends State<ReliabilityScreen>
     final st = _st;
     final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('reliability_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),

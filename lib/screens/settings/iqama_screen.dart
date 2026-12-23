@@ -8,6 +8,7 @@ import '../../widgets/common.dart';
 import '../settings_screen.dart' show pickOption;
 import 'alert_sounds_screen.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// تنبيه الإقامة: اختياري، وكل صلاة تحدد بعد كم دقيقة من الأذان
 class IqamaScreen extends StatelessWidget {
@@ -19,6 +20,7 @@ class IqamaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('iqama_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),

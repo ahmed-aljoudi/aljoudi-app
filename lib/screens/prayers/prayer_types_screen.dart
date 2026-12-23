@@ -7,6 +7,7 @@ import '../adhkar/adhkar_menu_screen.dart';
 import '../friday/friday_screen.dart';
 import 'forbidden_times_screen.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// «أنواع الصلوات»: بطاقة لكل صلاة (متى، كم ركعة)، وتنفتح على دليلها ومصدره.
 class PrayerTypesScreen extends StatelessWidget {
@@ -15,6 +16,7 @@ class PrayerTypesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('pt_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),

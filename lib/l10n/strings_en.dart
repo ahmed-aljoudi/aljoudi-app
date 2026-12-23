@@ -1930,4 +1930,8 @@ const Map<String, String> kStringsEn = {
       "The printed mushaf is downloading and will show by itself when done",
   "quran_font_smaller": "Smaller text",
   "quran_font_bigger": "Bigger text",
+  "surah_search_hint": "Type a surah name or number, e.g. Al-Kahf",
+  "listen_pick_surah": "Pick a surah and listen",
+  "listen_mode_mushaf": "With the mushaf (pages turn)",
+  "listen_mode_audio": "Audio only",
 };

@@ -14,6 +14,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'tarteel_widgets.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 class TarteelVoiceScreen extends StatefulWidget {
   const TarteelVoiceScreen({super.key});
@@ -87,6 +88,7 @@ class _TarteelVoiceScreenState extends State<TarteelVoiceScreen> {
   Widget build(BuildContext context) {
     final files = _files;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(
         title: Text(context.tr('tarteel_my_voice')),
         actions: [

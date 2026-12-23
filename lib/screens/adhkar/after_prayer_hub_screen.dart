@@ -9,6 +9,7 @@ import '../../widgets/scene_art.dart';
 import '../prayer_tasbeeh_screen.dart';
 import 'adhkar_list_screen.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// «أذكار بعد الصلاة»: صفحة وحدة بيها التسبيح وأذكار كل صلاة من الخمس،
 /// ويم كل صلاة شكد خلصت اليوم وعلامة ✓ إذا كملتها. العداد يرجع صفر كل يوم.
@@ -48,6 +49,7 @@ class _AfterPrayerHubScreenState extends State<AfterPrayerHubScreen> {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('adhkar_hub_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(0, 8, 0, 20),

@@ -7,6 +7,7 @@ import '../../services/player_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// البث المباشر: قنوات فيديو (القرآن الكريم والسنة النبوية من الحرمين)
 /// وإذاعات صوتية للقرآن الكريم
@@ -54,6 +55,7 @@ class _LiveScreenState extends State<LiveScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('live_title'))),
       body: FutureBuilder<(List<LiveStation>, List<LiveStation>)>(
         future: _future,
@@ -207,6 +209,7 @@ class _LiveVideoScreenState extends State<LiveVideoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       backgroundColor: Colors.black,
       appBar: JAppBar(title: Text(widget.station.name)),
       body: Center(

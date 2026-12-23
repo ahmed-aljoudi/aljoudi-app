@@ -6,6 +6,7 @@ import '../../services/tarteel_model.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// اختيار طريقة التسميع بالصوت: خدمة الموبايل (الأساس)، أو نموذج ترتيل
 /// يشتغل على الموبايل نفسه بدون نت (ينزل مرة وحدة إذا الشخص يريده).
@@ -78,6 +79,7 @@ class _ReciteEngineScreenState extends State<ReciteEngineScreen> {
     final chosen = TarteelModels.byId(s.tarteelModel);
     final chosenReady = _ready[chosen.id] ?? false;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('tarteel_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 10, 14, 30),

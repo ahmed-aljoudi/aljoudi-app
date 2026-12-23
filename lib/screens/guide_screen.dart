@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_bar.dart';
+import '../widgets/mini_player.dart';
 
 /// سؤال من دليل الاستخدام: أيقونته، ومفتاح السؤال وخطواته
 class GuideItem {
@@ -33,6 +34,7 @@ class GuideScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('guide_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),

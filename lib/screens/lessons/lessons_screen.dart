@@ -9,6 +9,7 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// سؤال اختيار من متعدد
 class LessonQuestion {
@@ -112,6 +113,7 @@ class _LessonsScreenState extends State<LessonsScreen> {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('lessons_title'))),
       body: FutureBuilder<List<Lesson>>(
         future: _future,
@@ -245,6 +247,7 @@ class _LessonScreenState extends State<LessonScreen> {
     final s = AppScope.of(context);
     final done = s.lessonsDone.contains(l.id);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(l.title)),
       body: Directionality(
         textDirection: TextDirection.rtl,

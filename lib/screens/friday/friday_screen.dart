@@ -12,6 +12,7 @@ import '../adhkar/adhkar_menu_screen.dart';
 import '../quran/quran_reader_screen.dart';
 import '../tasbeeh_screen.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// «سنن يوم الجمعة»: قائمة بالترتيب من مغرب الخميس لمغرب الجمعة.
 /// كل سنّة يأشّر عليها من يسويها، والعلامات ترجع فاضية كل جمعة جديدة.
@@ -138,6 +139,7 @@ class FridayScreen extends StatelessWidget {
       );
 
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('fri_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 28),

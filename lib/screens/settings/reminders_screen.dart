@@ -10,6 +10,7 @@ import '../../widgets/common.dart';
 import 'alert_sounds_screen.dart';
 import 'dhikr_voice_sheet.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// التذكيرات: الأذكار، الاستغفار، الفجر، قيام الليل، الضحى، الوتر، السنن، حديث اليوم
 class RemindersScreen extends StatelessWidget {
@@ -74,6 +75,7 @@ class RemindersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('reminders_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),

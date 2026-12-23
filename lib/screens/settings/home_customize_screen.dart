@@ -6,6 +6,7 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// تخصيص الرئيسية: يخفي أو يرجّع أي قسم أو بطاقة، يرتّبها، ويختار كم مربع بالسطر
 class HomeCustomizeScreen extends StatelessWidget {
@@ -16,6 +17,7 @@ class HomeCustomizeScreen extends StatelessWidget {
     final s = AppScope.of(context);
     final tiles = orderedHomeTiles(s.homeOrder);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('home_custom_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),

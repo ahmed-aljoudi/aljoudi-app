@@ -15,6 +15,7 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../settings_screen.dart' show pickOption;
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// يقسّم الآية لكلمات. علامات الوقف والرموز الصغيرة تلتصق بالكلمة اللي قبلها
 /// حتى ما تنحسب كلمة لوحدها.
@@ -371,6 +372,7 @@ class _HifzScreenState extends State<HifzScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('hifz_title'))),
       body: SafeArea(
         child: _idx < 0

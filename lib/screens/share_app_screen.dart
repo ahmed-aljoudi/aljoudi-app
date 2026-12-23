@@ -7,6 +7,7 @@ import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/app_bar.dart';
+import '../widgets/mini_player.dart';
 
 /// صفحة "شارك التطبيق" حتى الناس تنشره
 class ShareAppScreen extends StatelessWidget {
@@ -15,6 +16,7 @@ class ShareAppScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('share_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),

@@ -16,6 +16,7 @@ import '../services/share_service.dart';
 import '../widgets/common.dart';
 import '../widgets/qibla_extras.dart';
 import '../widgets/app_bar.dart';
+import '../widgets/mini_player.dart';
 
 /// اتجاه القبلة بالبوصلة.
 /// الاتجاه ينحسب من إحداثيات المدينة المختارة بالإعدادات (من الشمال الحقيقي)،
@@ -791,6 +792,7 @@ class QiblaSettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('qibla_options'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),

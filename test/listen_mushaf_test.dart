@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/services/quran_service.dart';
+import 'package:aljoodi/services/settings_service.dart';
+import 'package:aljoodi/widgets/surah_search_picker.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -44,5 +47,79 @@ void main() {
     ).readAsStringSync();
     expect(sheet.contains("'rest'"), isTrue);
     expect(sheet.contains('resume: true'), isTrue);
+  });
+
+  testWidgets(
+    'اختيار السورة بالبحث: «الكهف» تطلع وحدها وبعدين ويا المصحف أو صوت بس',
+    (t) async {
+      SharedPreferences.setMockInitialValues({'language': 'ar'});
+      final st = SettingsService(await SharedPreferences.getInstance());
+      int? picked;
+      await t.pumpWidget(
+        AppScope(
+          settings: st,
+          child: MaterialApp(
+            home: Directionality(
+              textDirection: TextDirection.rtl,
+              child: Builder(
+                builder: (c) => Scaffold(
+                  body: Center(
+                    child: TextButton(
+                      onPressed: () async =>
+                          picked = await showSurahSearchPicker(c),
+                      child: const Text('go'),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.text('go'));
+      await t.pumpAndSettle();
+      await t.enterText(
+        find.byKey(const ValueKey('surah_search_field')),
+        'الكهف',
+      );
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('surah_pick_18')), findsOneWidget);
+      expect(find.byKey(const ValueKey('surah_pick_1')), findsNothing);
+      await t.enterText(find.byKey(const ValueKey('surah_search_field')), '١٨');
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('surah_pick_18')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('surah_pick_18')));
+      await t.pumpAndSettle();
+      expect(picked, 18);
+      final listen = File(
+        'lib/screens/audio/listen_screen.dart',
+      ).readAsStringSync();
+      expect(listen.contains("ValueKey('listen_pick_surah')"), isTrue);
+      expect(listen.contains("ValueKey('listen_mode_mushaf')"), isTrue);
+      expect(listen.contains("ValueKey('listen_mode_audio')"), isTrue);
+    },
+  );
+
+  test('شريط التشغيل بكل شاشة فيها شريط فوق (الإيقاف بنفس الشاشة)', () {
+    final roots = [
+      'home_screen.dart',
+      'surah_list_screen.dart',
+      'adhkar_menu_screen.dart',
+      'qibla_screen.dart',
+      'shell.dart',
+      'quran_reader_screen.dart',
+      'listen_screen.dart',
+    ];
+    for (final f in Directory('lib/screens').listSync(recursive: true)) {
+      if (f is! File || !f.path.endsWith('.dart')) continue;
+      if (roots.any(f.path.endsWith)) continue;
+      final s = f.readAsStringSync();
+      if (!s.contains('JAppBar(')) continue;
+      expect(
+        s.contains('PlayerBar()') || s.contains('bottomNavigationBar'),
+        isTrue,
+        reason: f.path,
+      );
+    }
   });
 }

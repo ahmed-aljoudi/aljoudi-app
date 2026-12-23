@@ -37,6 +37,7 @@ import 'qibla_screen.dart' show QiblaSettingsPage;
 import 'tasbeeh_screen.dart' show showTasbeehFeelSheet;
 import 'tarteel/tarteel_home_screen.dart' show showTarteelPlanSheet;
 import '../widgets/app_bar.dart';
+import '../widgets/mini_player.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -51,6 +52,7 @@ class SettingsScreen extends StatelessWidget {
     final android = defaultTargetPlatform == TargetPlatform.android;
     final palette = paletteById(s.colorTheme);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('settings_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
@@ -823,6 +825,7 @@ class _LookPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('st_g_look_row'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
@@ -853,6 +856,7 @@ class _OffsetsPage extends StatelessWidget {
     final s = AppScope.of(context);
     final today = PrayerService.today(s);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('st_offsets'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
@@ -915,6 +919,7 @@ class _FontPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('st_font'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),

@@ -1861,4 +1861,8 @@ const Map<String, String> kStringsAr = {
   "printed_offer_started": "المصحف المطبوع دا ينزل، ومن يخلص يطلع وحده",
   "quran_font_smaller": "خط أصغر",
   "quran_font_bigger": "خط أكبر",
+  "surah_search_hint": "اكتب اسم السورة أو رقمها، مثل الكهف",
+  "listen_pick_surah": "اختار سورة واسمعها",
+  "listen_mode_mushaf": "ويا المصحف (الصفحة تقلب)",
+  "listen_mode_audio": "صوت بس",
 };

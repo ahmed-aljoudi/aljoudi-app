@@ -9,6 +9,7 @@ import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// صفحة القارئ: يختار نوع التلاوة (مرتل، مجود...) ويشغّل أي سورة
 class ReciterScreen extends StatefulWidget {
@@ -59,6 +60,7 @@ class _ReciterScreenState extends State<ReciterScreen> {
     final isMine = s.reciterId == r.id && s.moshafId == _moshaf.id;
     final surahs = _moshaf.surahs.toList()..sort();
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(r.name)),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),

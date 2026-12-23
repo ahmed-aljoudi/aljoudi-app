@@ -14,6 +14,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../quran/verse_sheet.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// «ركن الأطفال»: أقسام كبيرة وملوّنة، خط كبير، ورسوم مرسومة بالكود.
 /// كلشي اختياري، وكل حديث أو دعاء بيه مصدره.
@@ -54,6 +55,7 @@ class KidsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('kid_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 6, 14, 28),
@@ -376,6 +378,7 @@ class _KidStepsScreenState extends State<KidStepsScreen> {
     final total = steps.length + 1; // آخر صفحة: المصادر
     final last = _i == total - 1;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr(widget.titleKey))),
       body: Column(
         children: [
@@ -624,6 +627,7 @@ class KidSurahsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('kid_surahs'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
@@ -726,6 +730,7 @@ class _KidSurahScreenState extends State<KidSurahScreen> {
     final sura = QuranService.surah(widget.surah);
     final rec = ayahReciterById(s.ayahReciter);
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text('سورة ${sura.name}')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -924,6 +929,7 @@ class KidPillarsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('kid_pillars'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 4, 14, 24),
@@ -944,6 +950,7 @@ class KidDuasScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('kid_duas'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
@@ -1025,6 +1032,7 @@ class KidProphetsScreen extends StatelessWidget {
       _ => p.$1,
     };
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('kid_prophets'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
@@ -1114,6 +1122,7 @@ class KidStarsScreen extends StatelessWidget {
     final count = kKidStars.where((x) => done.contains(x.$1)).length;
     final all = count == kKidStars.length;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('kid_stars'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),

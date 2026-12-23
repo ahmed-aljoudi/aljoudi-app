@@ -2010,4 +2010,8 @@ const Map<String, String> kStringsTr = {
       "Basılı mushaf iniyor, bitince kendiliğinden görünecek",
   "quran_font_smaller": "Daha küçük yazı",
   "quran_font_bigger": "Daha büyük yazı",
+  "surah_search_hint": "Sure adı veya numarası yazın, örn. Kehf",
+  "listen_pick_surah": "Bir sure seçip dinle",
+  "listen_mode_mushaf": "Mushafla (sayfa döner)",
+  "listen_mode_audio": "Sadece ses",
 };

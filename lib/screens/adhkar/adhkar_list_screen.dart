@@ -15,6 +15,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../prayer_tasbeeh_screen.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// قائمة أذكار قسم واحد، كل ذكر بيه عداد.
 /// اضغط على البطاقة حتى تعدّ، والعداد ينحفظ لحد نهاية اليوم.
@@ -111,6 +112,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
         if ((_progress[i] ?? 0) >= items[i].count) i,
     ].length;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(
         title: Text(widget.category.titleFor(context.isAr)),
         actions: [

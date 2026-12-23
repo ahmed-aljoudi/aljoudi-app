@@ -11,6 +11,8 @@ import '../quran/quran_reader_screen.dart';
 import 'live_screen.dart';
 import 'reciter_screen.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
+import '../../widgets/surah_search_picker.dart';
 
 /// تبويب الاستماع: القرّاء (مشهورين، من العراق، الكل) والبث المباشر
 class ListenScreen extends StatefulWidget {
@@ -40,6 +42,10 @@ class _ListenScreenState extends State<ListenScreen> {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
+      // من تنفتح من مكان ثاني (مو من الشريط السفلي): شريط التشغيل هنا
+      bottomNavigationBar: ModalRoute.of(context)?.canPop ?? false
+          ? const PlayerBar()
+          : null,
       appBar: JAppBar(title: Text(context.tr('listen_title'))),
       body: FutureBuilder<List<Reciter>>(
         future: _future,
@@ -298,6 +304,83 @@ class MushafListenCardState extends State<MushafListenCard> {
     );
   }
 
+  /// يختار سورة بالبحث، وبعدين: ويا المصحف (الصفحة تقلب) أو صوت بس
+  Future<void> _pickSurah() async {
+    final n = await showSurahSearchPicker(context);
+    if (n == null || !mounted) return;
+    final name = context.surahName(n, QuranService.surah(n).name);
+    final mode = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                name,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 21,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                key: const ValueKey('listen_mode_mushaf'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                ),
+                onPressed: () => Navigator.pop(ctx, 'mushaf'),
+                icon: const Icon(Icons.auto_stories_rounded, size: 28),
+                label: Text(
+                  ctx.tr('listen_mode_mushaf'),
+                  style: const TextStyle(fontSize: 18),
+                ),
+              ),
+              const SizedBox(height: 10),
+              FilledButton.tonalIcon(
+                key: const ValueKey('listen_mode_audio'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                ),
+                onPressed: () => Navigator.pop(ctx, 'audio'),
+                icon: const Icon(Icons.headphones_rounded, size: 28),
+                label: Text(
+                  ctx.tr('listen_mode_audio'),
+                  style: const TextStyle(fontSize: 18),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (mode == null || !mounted) return;
+    if (mode == 'mushaf') {
+      _openMushaf((n, 1));
+      return;
+    }
+    // صوت بس: آخر قارئ سمعه، وإذا ما اكو أول قارئ بالقائمة
+    final m = _last;
+    final r =
+        widget.reciters.where((x) => x.id == m?['reciter']).firstOrNull ??
+        widget.reciters.firstOrNull;
+    if (r == null) return;
+    final mo =
+        r.moshafs.where((x) => x.id == m?['moshaf']).firstOrNull ??
+        r.defaultMoshaf;
+    try {
+      await PlayerService.playSurah(r, mo, n);
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
   /// يكمل من وين وقف: ويا المصحف آية آية، أو السورة من نفس الثانية
   Future<void> _resume(Map<String, dynamic> m) async {
     final s = (m['s'] as num?)?.toInt() ?? 1;
@@ -372,6 +455,19 @@ class MushafListenCardState extends State<MushafListenCard> {
                 icon: const Icon(Icons.play_arrow_rounded),
                 label: Text('${context.tr('listen_resume')}: $where'),
               ),
+            const SizedBox(height: 6),
+            FilledButton.tonalIcon(
+              key: const ValueKey('listen_pick_surah'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+              ),
+              onPressed: _pickSurah,
+              icon: const Icon(Icons.search_rounded),
+              label: Text(
+                context.tr('listen_pick_surah'),
+                style: const TextStyle(fontSize: 17),
+              ),
+            ),
             const SizedBox(height: 6),
             OutlinedButton.icon(
               key: const ValueKey('listen_from_start'),

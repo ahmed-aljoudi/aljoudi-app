@@ -10,6 +10,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/arabic.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// المكتبة: السيرة النبوية، كتب الحديث والرقائق، والتفاسير المشهورة والنادرة.
 /// كل شي ينفتح بالنت أول مرة وينحفظ، والتنزيل الكامل اختياري بضغطة وحدة.
@@ -21,6 +22,7 @@ class LibraryScreen extends StatelessWidget {
     void open(Widget w) =>
         Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('library_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
@@ -347,6 +349,7 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
     final b = widget.book;
     final name = context.isAr ? b.nameAr : b.nameEn;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(
         title: Text(
           widget.title == null ? name : LibraryApi.label(widget.title!),
@@ -454,6 +457,7 @@ class TafsirBookScreen extends StatelessWidget {
     final e = edition;
     final name = context.isAr ? e.nameAr : e.nameEn;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(name, overflow: TextOverflow.ellipsis)),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
@@ -540,6 +544,7 @@ class _TafsirSurahScreenState extends State<TafsirSurahScreen> {
     final su = QuranService.surah(widget.surah);
     final e = widget.edition;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(
         title: Text(context.surahName(su.number, su.name)),
         actions: [_SizeButtons(onChanged: () => setState(() {}))],

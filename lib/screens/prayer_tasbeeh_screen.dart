@@ -9,6 +9,7 @@ import '../widgets/tasbeeh_looks.dart';
 import '../theme/app_theme.dart';
 import 'tasbeeh_screen.dart';
 import '../widgets/app_bar.dart';
+import '../widgets/mini_player.dart';
 
 /// خطوة وحدة من التسبيح: النص وعدده
 class TasbeehStep {
@@ -119,6 +120,7 @@ class _PrayerTasbeehScreenState extends State<PrayerTasbeehScreen> {
     final steps = _form.steps;
     final step = _done ? null : steps[_step];
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(
         title: Text(context.tr('ptas_title')),
         actions: [

@@ -10,6 +10,7 @@ import '../../services/widget_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// الويدجت وقفل الشاشة بمكان واحد: شنو الويدجت، إضافته، ألوانه،
 /// وأوقات الصلاة والساعة بقفل الشاشة. كلشي اختياري.
@@ -56,6 +57,7 @@ class WidgetScreen extends StatelessWidget {
     final s = AppScope.of(context);
     final android = SystemService.android;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr(titleKey()))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),

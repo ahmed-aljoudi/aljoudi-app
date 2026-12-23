@@ -2026,4 +2026,8 @@ const Map<String, String> kStringsCkb = {
       "قورئانی چاپکراو دادەبەزێت و کە تەواو بوو خۆی دەردەکەوێت",
   "quran_font_smaller": "نووسینی بچووکتر",
   "quran_font_bigger": "نووسینی گەورەتر",
+  "surah_search_hint": "ناو یان ژمارەی سوورەت بنووسە، وەک کەهف",
+  "listen_pick_surah": "سوورەتێک هەڵبژێرە و گوێ بگرە",
+  "listen_mode_mushaf": "لەگەڵ قورئان (لاپەڕە هەڵدەگەڕێتەوە)",
+  "listen_mode_audio": "تەنها دەنگ",
 };

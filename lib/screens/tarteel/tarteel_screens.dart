@@ -12,6 +12,7 @@ import 'tarteel_home_screen.dart';
 import 'tarteel_play_sheet.dart';
 import 'tarteel_widgets.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 String _surahOfPage(BuildContext context, int page) {
   final seg = QuranService.page(page).first;
@@ -64,6 +65,7 @@ class TarteelReviewScreen extends StatelessWidget {
             .toList()
           ..sort((a, b) => a.due.compareTo(b.due));
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('tarteel_review'))),
       body: due.isEmpty && soon.isEmpty
           ? const _Empty(Icons.event_available_rounded, 'tarteel_review_empty')
@@ -178,6 +180,7 @@ class _TarteelMistakesScreenState extends State<TarteelMistakesScreen> {
     final repeated = log.repeatedMistakes;
     final list = _repeatedOnly ? repeated : all;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(
         title: Text(context.tr('tarteel_my_mistakes')),
         actions: [
@@ -402,6 +405,7 @@ class TarteelStatsScreen extends StatelessWidget {
           ),
         );
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('tarteel_stats'))),
       body: ListView(
         padding: const EdgeInsets.all(12),
@@ -582,6 +586,7 @@ class TarteelRepeatScreen extends StatelessWidget {
     final last = s.tarteel.lastPage > 0 ? s.tarteel.lastPage : 1;
     final seg = QuranService.page(last).first;
     return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('tarteel_listen_repeat'))),
       body: TarteelPlayPanel(
         page: last,

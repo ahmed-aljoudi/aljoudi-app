@@ -11,6 +11,7 @@ import '../../widgets/common.dart';
 import 'tarteel_play_sheet.dart';
 import 'tarteel_widgets.dart';
 import '../../widgets/app_bar.dart';
+import '../../widgets/mini_player.dart';
 
 /// إدارة التسجيلات: تنزّل صوت القارئ آية بآية (سورة، جزء، أو المصحف كله)
 /// حتى التلاوة والتكرار يشتغلون بلا نت، وتشوف حجم كل قارئ وتمسحه.
@@ -22,6 +23,7 @@ class TarteelRecordingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    bottomNavigationBar: const PlayerBar(),
     appBar: JAppBar(title: Text(context.tr('tarteel_recordings'))),
     body: ValueListenableBuilder<int>(
       valueListenable: AyahAudioStore.changed,
