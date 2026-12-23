@@ -12,6 +12,7 @@ import '../../widgets/common.dart';
 import '../quran/quran_reader_screen.dart';
 import '../../services/quran_service.dart';
 import 'fasting_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// رمضان: السحور والإفطار، جدول الشهر، الأحاديث والأدعية، والتذكيرات
 class RamadanScreen extends StatefulWidget {
@@ -49,7 +50,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
     final inRamadan = Fasting.isRamadan(today, s.hijriOffset);
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('ramadan_title'))),
+      appBar: JAppBar(title: Text(context.tr('ramadan_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [
@@ -385,7 +386,7 @@ class RamadanSettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('ramadan_settings'))),
+      appBar: JAppBar(title: Text(context.tr('ramadan_settings'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [

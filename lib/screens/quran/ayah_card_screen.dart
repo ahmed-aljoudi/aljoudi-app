@@ -10,6 +10,7 @@ import '../../config/app_config.dart';
 import '../../l10n/strings.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/app_bar.dart';
 
 /// تصميم للبطاقة: خلفية ولون كتابة
 class _CardStyle {
@@ -101,7 +102,7 @@ class _AyahCardScreenState extends State<AyahCardScreen> {
     final st = _styles[_style];
     final long = widget.text.length > 260;
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('ayah_card'))),
+      appBar: JAppBar(title: Text(context.tr('ayah_card'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

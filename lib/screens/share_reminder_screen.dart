@@ -12,6 +12,7 @@ import '../services/prayer_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../widgets/app_bar.dart';
 
 /// "ذكّر شخص بالصلاة": بطاقة حلوة بوقت الصلاة تنرسل بالواتساب أو غيره،
 /// ويا ملف تقويم (.ics) ينضاف لموبايل الشخص الثاني حتى يرن بوقتها.
@@ -130,7 +131,7 @@ class _ShareReminderScreenState extends State<ShareReminderScreen> {
     final picked = _pick(s);
     final msgKey = _messages[_message];
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('remind_title'))),
+      appBar: JAppBar(title: Text(context.tr('remind_title'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

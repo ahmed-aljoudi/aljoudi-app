@@ -5,6 +5,7 @@ import '../../services/quran_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/app_bar.dart';
 
 /// متابعة ختمة القرآن: يختار عدد الأيام، ويشوف وين وصل وورد اليوم
 class KhatmaScreen extends StatelessWidget {
@@ -17,7 +18,7 @@ class KhatmaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('khatma'))),
+      appBar: JAppBar(title: Text(context.tr('khatma'))),
       body: s.hasKhatma ? _progress(context, s) : _start(context, s),
     );
   }

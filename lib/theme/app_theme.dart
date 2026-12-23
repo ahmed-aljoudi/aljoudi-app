@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../widgets/app_bar.dart';
 
 /// مجموعة ألوان يختارها المستخدم من الإعدادات. الافتراضية: "دافئ".
 class AppPalette {
@@ -656,6 +657,10 @@ class AppTheme {
         displayColor: AppColors.text,
         fontFamily: font,
         fontFamilyFallback: font == null ? null : uiFallback,
+      ),
+      // سهم الرجوع بارز (دائرة خفيفة وراه) حتى الكبار بالعمر يلكونه بسهولة
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (context) => prominentBackIcon(context),
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.primary,

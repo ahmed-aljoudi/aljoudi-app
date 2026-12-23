@@ -15,6 +15,7 @@ import '../theme/app_theme.dart';
 import '../services/share_service.dart';
 import '../widgets/common.dart';
 import '../widgets/qibla_extras.dart';
+import '../widgets/app_bar.dart';
 
 /// اتجاه القبلة بالبوصلة.
 /// الاتجاه ينحسب من إحداثيات المدينة المختارة بالإعدادات (من الشمال الحقيقي)،
@@ -732,7 +733,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
       length: 3,
       initialIndex: widget.initialTab.clamp(0, 2),
       child: Scaffold(
-        appBar: AppBar(
+        appBar: JAppBar(
           title: Text(context.tr('qibla_title')),
           bottom: TabBar(
             labelColor: AppColors.white,
@@ -790,7 +791,7 @@ class QiblaSettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('qibla_options'))),
+      appBar: JAppBar(title: Text(context.tr('qibla_options'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [

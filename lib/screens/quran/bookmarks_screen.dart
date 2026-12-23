@@ -5,6 +5,7 @@ import '../../services/quran_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/app_bar.dart';
 
 /// العلامات المحفوظة بالمصحف
 class BookmarksScreen extends StatelessWidget {
@@ -17,7 +18,7 @@ class BookmarksScreen extends StatelessWidget {
     final list = [...s.bookmarks]..sort((a, b) => b.date.compareTo(a.date));
     final favs = [...s.favAyahs]..sort((a, b) => b.date.compareTo(a.date));
     return Scaffold(
-      appBar: AppBar(
+      appBar: JAppBar(
         title: Text(context.tr('my_saved')),
         actions: [
           if (list.isNotEmpty)

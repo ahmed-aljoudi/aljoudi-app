@@ -10,6 +10,7 @@ import '../../services/settings_service.dart';
 import '../../services/tajweed.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/app_bar.dart';
 
 /// أحكام التجويد: ثلاث تبويبات (الكل، الأحكام، علامات الوقف).
 /// كل حكم بلونه وشرح مبسّط ومثال ملوّن تقدر تسمعه، وكل علامة وقف بمعناها.
@@ -40,7 +41,7 @@ class TajweedScreen extends StatelessWidget {
       length: 3,
       initialIndex: initialTab.clamp(0, 2),
       child: Scaffold(
-        appBar: AppBar(
+        appBar: JAppBar(
           title: Text(context.tr('tajweed_lessons')),
           bottom: TabBar(
             tabs: [

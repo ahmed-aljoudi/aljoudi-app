@@ -10,6 +10,7 @@ import '../adhkar/adhkar_list_screen.dart';
 import '../quran/quran_reader_screen.dart';
 import '../tasbeeh_screen.dart';
 import 'goals_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// «إنجاز اليوم»: الصلوات (يأشّر عليها بنفسه)، الأذكار، القراءة، التسبيح،
 /// وأهدافه، ونسبة للتشجيع وآخر ٧ أيام. كله على الجهاز ويبدي من جديد كل يوم.
@@ -45,7 +46,7 @@ class _TodayScreenState extends State<TodayScreen> {
     final quranMin = d.quranSecs ~/ 60;
     final goalMin = d.quranGoalSecs ~/ 60;
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('today_title'))),
+      appBar: JAppBar(title: Text(context.tr('today_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [

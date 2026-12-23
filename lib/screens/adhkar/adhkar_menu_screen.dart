@@ -9,6 +9,7 @@ import '../../widgets/scene_art.dart';
 import '../tasbeeh_screen.dart';
 import 'adhkar_list_screen.dart';
 import 'after_prayer_hub_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// قائمة أقسام الأذكار، مقسّمة مجموعات: اليوم والليلة، الصلاة، المناسبات، الأدعية.
 /// شكلين يختار بيناتهم: بطاقات بمناظر هادئة (الافتراضي) أو قائمة.
@@ -91,7 +92,7 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
     final s = AppScope.of(context);
     final cards = s.adhkarCards;
     return Scaffold(
-      appBar: AppBar(
+      appBar: JAppBar(
         title: Text(context.tr('adhkar_title')),
         actions: [
           IconButton(
@@ -526,7 +527,7 @@ class AdhkarGroupScreen extends StatelessWidget {
     final hub = group == AdhkarGroup.prayer;
     final cards = AppScope.of(context).adhkarCards;
     return Scaffold(
-      appBar: AppBar(
+      appBar: JAppBar(
         title: Text(context.tr(AdhkarMenuScreen._groupKeys[group]!)),
       ),
       body: cards

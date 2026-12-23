@@ -1851,4 +1851,5 @@ const Map<String, String> kStringsAr = {
   "lock_next_title": "الصلاة القادمة",
   "lock_sound_on": "الصوت شغّال",
   "lock_sound_off": "الصوت مطفي",
+  "exit_app": "خروج من التطبيق",
 };

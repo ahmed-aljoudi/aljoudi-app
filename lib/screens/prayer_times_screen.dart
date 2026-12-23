@@ -10,6 +10,7 @@ import 'prayers/forbidden_times_screen.dart';
 import 'settings/reminders_screen.dart';
 import 'settings_screen.dart';
 import 'share_reminder_screen.dart';
+import '../widgets/app_bar.dart';
 
 /// مواقيت الصلاة لسبعة أيام
 class PrayerTimesScreen extends StatelessWidget {
@@ -25,7 +26,7 @@ class PrayerTimesScreen extends StatelessWidget {
           PrayerService.forDate(DateTime(now.year, now.month, now.day + i), s),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('prayers_title'))),
+      appBar: JAppBar(title: Text(context.tr('prayers_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [

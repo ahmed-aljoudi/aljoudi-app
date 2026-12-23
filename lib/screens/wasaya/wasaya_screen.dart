@@ -5,6 +5,7 @@ import '../../l10n/strings.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
 import '../prayers/prayer_types_screen.dart' show PrayerProofView;
+import '../../widgets/app_bar.dart';
 
 /// «وصايا نبوية»: بطاقات تنفتح، وكل نص بمصدره
 class WasayaScreen extends StatelessWidget {
@@ -13,7 +14,7 @@ class WasayaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('home_wasaya'))),
+      appBar: JAppBar(title: Text(context.tr('home_wasaya'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 24),
         children: [

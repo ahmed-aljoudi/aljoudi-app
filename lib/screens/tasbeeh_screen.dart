@@ -12,6 +12,7 @@ import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/tasbeeh_looks.dart';
+import '../widgets/app_bar.dart';
 
 class TasbeehPhrase {
   final String key;
@@ -315,7 +316,7 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
     ]..sort();
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: JAppBar(
         title: Text(context.tr('tasbeeh_title')),
         actions: [
           IconButton(

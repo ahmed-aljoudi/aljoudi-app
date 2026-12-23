@@ -8,6 +8,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../adhkar/adhkar_menu_screen.dart';
 import 'reminders_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// صفحة دعاء الركوب بالسيارة: شرح بسيط، الزر، الأجهزة، والدعاء نفسه
 class CarDuaScreen extends StatelessWidget {
@@ -18,7 +19,7 @@ class CarDuaScreen extends StatelessWidget {
     final s = AppScope.of(context);
     final dua = kAdhkar.firstWhere((c) => c.id == 'travel').items.first;
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('car_dua_notif'))),
+      appBar: JAppBar(title: Text(context.tr('car_dua_notif'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [

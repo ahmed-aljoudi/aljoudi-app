@@ -9,6 +9,7 @@ import '../../theme/app_theme.dart';
 import '../adhkar/adhkar_list_screen.dart';
 import '../adhkar/adhkar_menu_screen.dart';
 import '../settings/car_dua_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// «تذكير بالأماكن»: السيارة والبيت والمسجد بمكان واحد.
 /// البيت والمسجد بدكّة وحدة، بدون موقع وبدون أي إذن.
@@ -66,7 +67,7 @@ class PlacesScreen extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('places_title'))),
+      appBar: JAppBar(title: Text(context.tr('places_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [

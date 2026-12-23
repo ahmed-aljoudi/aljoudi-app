@@ -37,6 +37,7 @@ import '../tarteel/tarteel_screens.dart';
 import '../tarteel/tarteel_widgets.dart';
 import '../tarteel/voice_search_screen.dart';
 import 'verse_sheet.dart';
+import '../../widgets/app_bar.dart';
 
 /// قطع التسميع لصفحة: كلمات كل سورة بالصفحة ورا بعض، بنفس تقسيم العرض
 /// (حتى كل كلمة تطلع بمكانها بالضبط).
@@ -147,7 +148,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     final marked = s.isBookmarked(_page);
     final today = s.tarteel.dayOf(DateTime.now()).pages;
     final r = _recite;
-    return AppBar(
+    return JAppBar(
       key: const Key('tarteel_appbar'),
       titleSpacing: 0,
       title: ListenableBuilder(
@@ -1111,7 +1112,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           ? _tarteelAppBar(context, s, first)
           : !showBars
           ? null
-          : AppBar(
+          : JAppBar(
               title: Text(
                 context.surahName(first.surah, surahName),
                 overflow: TextOverflow.ellipsis,

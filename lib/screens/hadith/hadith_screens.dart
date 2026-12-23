@@ -6,6 +6,7 @@ import '../../services/hadith_api.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/app_bar.dart';
 
 /// موسوعة الأحاديث: الأقسام الرئيسية
 class HadithHomeScreen extends StatelessWidget {
@@ -38,7 +39,7 @@ class _HadithCategoryScreenState extends State<HadithCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title ?? context.tr('hadith_title'))),
+      appBar: JAppBar(title: Text(widget.title ?? context.tr('hadith_title'))),
       body: FutureBuilder<List<HadithCategory>>(
         future: _future,
         builder: (context, snap) {
@@ -179,7 +180,7 @@ class _HadithListScreenState extends State<HadithListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: JAppBar(title: Text(widget.title)),
       body: _items.isEmpty && _error
           ? NetErrorView(onRetry: _more)
           : NotificationListener<ScrollNotification>(
@@ -268,7 +269,7 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('hadith_title'))),
+      appBar: JAppBar(title: Text(context.tr('hadith_title'))),
       body: FutureBuilder<HadithDetail>(
         future: _future,
         builder: (context, snap) {

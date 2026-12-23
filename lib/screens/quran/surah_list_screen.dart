@@ -9,6 +9,7 @@ import 'bookmarks_screen.dart';
 import 'khatma_screen.dart';
 import 'quran_reader_screen.dart';
 import '../tarteel/tarteel_home_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// فهرس السور مع البحث، وزر "أكمل القراءة"
 class SurahListScreen extends StatefulWidget {
@@ -106,7 +107,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
     final results = _search(context);
     final ayat = QuranService.searchAyat(_query);
     return Scaffold(
-      appBar: AppBar(
+      appBar: JAppBar(
         title: Text(context.tr('quran_title')),
         actions: [
           IconButton(

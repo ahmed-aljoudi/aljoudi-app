@@ -46,6 +46,7 @@ import 'prayer_times_screen.dart';
 import 'settings_screen.dart';
 import 'share_app_screen.dart';
 import 'tasbeeh_screen.dart';
+import '../widgets/app_bar.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.onOpenTab});
@@ -138,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final remaining = next.time.difference(now);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: JAppBar(
         title: Text(context.isAr ? AppConfig.appNameAr : AppConfig.appNameEn),
         leading: IconButton(
           tooltip: context.tr('home_share_app'),

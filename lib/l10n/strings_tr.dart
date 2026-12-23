@@ -1999,4 +1999,5 @@ const Map<String, String> kStringsTr = {
       "Sayfalar yakında hazır olacak ve güncelleme gerekmeden burada görünecek.",
   "lock_sound_on": "Ses açık",
   "lock_sound_off": "Ses kapalı",
+  "exit_app": "Uygulamadan çık",
 };

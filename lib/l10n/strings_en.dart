@@ -1919,4 +1919,5 @@ const Map<String, String> kStringsEn = {
   "lock_next_title": "Next prayer",
   "lock_sound_on": "Sound on",
   "lock_sound_off": "Sound off",
+  "exit_app": "Exit the app",
 };

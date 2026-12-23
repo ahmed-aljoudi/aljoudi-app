@@ -6,6 +6,7 @@ import '../../services/prayer_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import 'prayer_types_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// أوقات النهي عن صلاة النافلة لليوم: بعد صلاة الفجر لحد ارتفاع الشمس،
 /// ووقت الاستواء قبل الظهر، وبعد صلاة العصر لحد المغرب.
@@ -81,7 +82,7 @@ class ForbiddenTimesScreen extends StatelessWidget {
     final s = AppScope.of(context);
     final w = ForbiddenWindows.today(s);
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('fb_title'))),
+      appBar: JAppBar(title: Text(context.tr('fb_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [

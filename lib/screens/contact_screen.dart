@@ -5,6 +5,7 @@ import '../l10n/strings.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../widgets/app_bar.dart';
 
 /// صفحة التواصل: الروابط تتعدّل من ملف lib/config/app_config.dart
 class ContactScreen extends StatelessWidget {
@@ -72,7 +73,7 @@ class ContactScreen extends StatelessWidget {
         ),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('contact_title'))),
+      appBar: JAppBar(title: Text(context.tr('contact_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),
         children: [

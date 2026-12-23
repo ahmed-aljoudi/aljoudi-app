@@ -12,6 +12,7 @@ import '../../services/tarteel_model.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'tarteel_widgets.dart';
+import '../../widgets/app_bar.dart';
 
 /// «صحّح تجويدي»: يختار آية، يقرأها، ويشوف على كل كلمة ملاحظة المعلّم:
 /// أحمر للغلط الواضح (حرف، حركة، كلمة ساقطة)، برتقالي لملاحظة تجويد
@@ -245,7 +246,7 @@ class _TajweedCheckScreenState extends State<TajweedCheckScreen> {
     final r = _result;
     final s = QuranService.surah(_surah);
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('tajweed_check'))),
+      appBar: JAppBar(title: Text(context.tr('tajweed_check'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [

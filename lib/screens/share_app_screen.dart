@@ -6,6 +6,7 @@ import '../l10n/strings.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../widgets/app_bar.dart';
 
 /// صفحة "شارك التطبيق" حتى الناس تنشره
 class ShareAppScreen extends StatelessWidget {
@@ -14,7 +15,7 @@ class ShareAppScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('share_title'))),
+      appBar: JAppBar(title: Text(context.tr('share_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),
         children: [

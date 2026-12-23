@@ -9,6 +9,7 @@ import '../../utils/arabic.dart';
 import '../../widgets/common.dart';
 import 'hijri_calendar.dart';
 import 'ramadan_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// الصيام المستحب: كل مناسبة ويا حديثها ومصدرها وتذكير اختياري
 class FastingScreen extends StatelessWidget {
@@ -26,7 +27,7 @@ class FastingScreen extends StatelessWidget {
       s.fastRemindMinute % 60,
     );
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('fasting_title'))),
+      appBar: JAppBar(title: Text(context.tr('fasting_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 30),
         children: [

@@ -14,6 +14,7 @@ import '../../services/voice_search.dart';
 import '../../theme/app_theme.dart';
 import '../quran/quran_reader_screen.dart';
 import 'tarteel_widgets.dart';
+import '../../widgets/app_bar.dart';
 
 /// البحث عن آية بالصوت: تقرا جزء منها ويطلعلك وين هي.
 /// بنموذج ترتيل بدون نت إذا نازل ومختار، وإلا بخدمة الموبايل.
@@ -151,7 +152,7 @@ class _VoiceSearchScreenState extends State<VoiceSearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('tarteel_voice_search'))),
+      appBar: JAppBar(title: Text(context.tr('tarteel_voice_search'))),
       body: ListView(
         padding: const EdgeInsets.all(18),
         children: [

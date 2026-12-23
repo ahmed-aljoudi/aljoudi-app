@@ -14,6 +14,7 @@ import 'tarteel_screens.dart';
 import 'tarteel_voice_screen.dart';
 import 'tarteel_widgets.dart';
 import 'voice_search_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// قسم «الترتيل»: عالم الحفظ والمراجعة لحاله، والقراءة العادية تبقى بسيطة.
 /// كل شي بيه اختياري، ومحفوظ على الموبايل بس.
@@ -78,7 +79,7 @@ class TarteelHomeScreen extends StatelessWidget {
         ? log.lastPage
         : (s.lastQuranPage > 0 ? s.lastQuranPage : 1);
     return Scaffold(
-      appBar: AppBar(
+      appBar: JAppBar(
         title: Text(context.tr('tarteel_section')),
         actions: [
           IconButton(

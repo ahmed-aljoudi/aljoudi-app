@@ -7,6 +7,7 @@ import '../../services/system_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../settings_screen.dart' show pickOption;
+import '../../widgets/app_bar.dart';
 
 /// الصامت التلقائي وقت الصلاة: اختياري، الموبايل يصير اهتزاز أو صامت
 /// بعد الأذان بشوية، ويرجع طبيعي وحده.
@@ -50,7 +51,7 @@ class _SilentScreenState extends State<SilentScreen>
     final s = AppScope.of(context);
     String mins(int n) => context.tr('minutes_n', {'n': context.num(n)});
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('silent_title'))),
+      appBar: JAppBar(title: Text(context.tr('silent_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [

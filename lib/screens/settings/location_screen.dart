@@ -8,6 +8,7 @@ import '../../services/location_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/app_bar.dart';
 
 /// اختيار المكان: موقع الجهاز، أو بحث عن أي مدينة بالعالم، أو مدن العراق
 class LocationScreen extends StatefulWidget {
@@ -154,7 +155,7 @@ class _LocationScreenState extends State<LocationScreen> {
     final s = AppScope.of(context);
     final searching = _search.text.trim().length >= 2;
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('location_title'))),
+      appBar: JAppBar(title: Text(context.tr('location_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [

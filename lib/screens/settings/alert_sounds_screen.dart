@@ -14,6 +14,7 @@ import '../../services/settings_service.dart';
 import '../../services/system_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/app_bar.dart';
 
 /// صوت التنبيه لكل صلاة (أذان، نغمة، صوت الجهاز، أو بدون صوت)
 class AlertSoundsScreen extends StatelessWidget {
@@ -316,7 +317,7 @@ class AlertSoundsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('alert_sounds_title'))),
+      appBar: JAppBar(title: Text(context.tr('alert_sounds_title'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [

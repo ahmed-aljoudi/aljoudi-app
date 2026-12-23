@@ -10,6 +10,7 @@ import '../../widgets/common.dart';
 import '../quran/quran_reader_screen.dart';
 import 'live_screen.dart';
 import 'reciter_screen.dart';
+import '../../widgets/app_bar.dart';
 
 /// تبويب الاستماع: القرّاء (مشهورين، من العراق، الكل) والبث المباشر
 class ListenScreen extends StatefulWidget {
@@ -39,7 +40,7 @@ class _ListenScreenState extends State<ListenScreen> {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('listen_title'))),
+      appBar: JAppBar(title: Text(context.tr('listen_title'))),
       body: FutureBuilder<List<Reciter>>(
         future: _future,
         builder: (context, snap) {
