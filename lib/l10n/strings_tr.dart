@@ -2008,4 +2008,6 @@ const Map<String, String> kStringsTr = {
   "printed_offer_no": "Şimdi değil",
   "printed_offer_started":
       "Basılı mushaf iniyor, bitince kendiliğinden görünecek",
+  "quran_font_smaller": "Daha küçük yazı",
+  "quran_font_bigger": "Daha büyük yazı",
 };

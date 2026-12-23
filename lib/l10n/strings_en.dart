@@ -1928,4 +1928,6 @@ const Map<String, String> kStringsEn = {
   "printed_offer_no": "Not now",
   "printed_offer_started":
       "The printed mushaf is downloading and will show by itself when done",
+  "quran_font_smaller": "Smaller text",
+  "quran_font_bigger": "Bigger text",
 };

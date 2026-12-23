@@ -2024,4 +2024,6 @@ const Map<String, String> kStringsCkb = {
   "printed_offer_no": "ئێستا نا",
   "printed_offer_started":
       "قورئانی چاپکراو دادەبەزێت و کە تەواو بوو خۆی دەردەکەوێت",
+  "quran_font_smaller": "نووسینی بچووکتر",
+  "quran_font_bigger": "نووسینی گەورەتر",
 };

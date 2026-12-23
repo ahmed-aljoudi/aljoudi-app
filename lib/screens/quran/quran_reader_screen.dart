@@ -1367,6 +1367,54 @@ class _ViewSettingsSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // أسهل شي للقارئ: كبّر وصغّر الخط بزرين كبار، والليلي، والتجويد
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    key: const ValueKey('quran_font_smaller'),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                    ),
+                    onPressed: s.quranFontSize <= 20
+                        ? null
+                        : () => s.setQuranFontSize(s.quranFontSize - 2),
+                    icon: const Icon(Icons.text_decrease_rounded, size: 28),
+                    label: Text(
+                      context.tr('quran_font_smaller'),
+                      style: const TextStyle(fontSize: 17),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    key: const ValueKey('quran_font_bigger'),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                    ),
+                    onPressed: s.quranFontSize >= 48
+                        ? null
+                        : () => s.setQuranFontSize(s.quranFontSize + 2),
+                    icon: const Icon(Icons.text_increase_rounded, size: 28),
+                    label: Text(
+                      context.tr('quran_font_bigger'),
+                      style: const TextStyle(fontSize: 17),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            SwitchListTile(
+              key: const ValueKey('reader_tajweed_switch'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.tr('tajweed_colors')),
+              subtitle: Text(context.tr('tajweed_colors_hint')),
+              secondary: const Icon(Icons.palette_outlined),
+              value: s.tajweedColors,
+              onChanged: s.setTajweedColors,
+            ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(context.tr('large_print')),

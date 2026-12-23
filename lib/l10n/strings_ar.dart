@@ -1859,4 +1859,6 @@ const Map<String, String> kStringsAr = {
   "printed_offer_yes": "نزّلها",
   "printed_offer_no": "مو هسه",
   "printed_offer_started": "المصحف المطبوع دا ينزل، ومن يخلص يطلع وحده",
+  "quran_font_smaller": "خط أصغر",
+  "quran_font_bigger": "خط أكبر",
 };
