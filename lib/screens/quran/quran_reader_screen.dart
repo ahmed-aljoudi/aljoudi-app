@@ -312,8 +312,39 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       }
       // الترتيل: يجهّز التسميع، والمايك يشتغل لما هو يضغط عليه
       if (widget.tarteel) _startRecite(listen: false);
+      // أول مرة يفتح المصحف: سؤال واحد بس، ينزّل المصحف المطبوع؟
+      if (!widget.tarteel && !s.printedMushaf && !s.printedOffered) {
+        unawaited(_offerPrinted(s));
+      }
     });
     PlayerService.playingAyah.addListener(_followAudio);
+    PrintedMushaf.state.addListener(_onPrinted);
+  }
+
+  void _onPrinted() {
+    if (mounted) setState(() {});
+  }
+
+  /// المصحف المطبوع (صفحات مصحف المدينة) هو الأسهل للقارئ، بس صفحاته تنزل
+  /// بس باختياره. نسأله مرة وحدة، ولحد ما تنزل يبين المصحف بالخط نظيف.
+  Future<void> _offerPrinted(SettingsService s) async {
+    await s.setPrintedOffered();
+    if (!mounted) return;
+    final mb = PrintedMushaf.totalBytes > 0
+        ? (PrintedMushaf.totalBytes / 1048576).round()
+        : 52;
+    final yes = await confirmAction(
+      context,
+      title: context.tr('printed_offer_title'),
+      message: context.tr('printed_offer_msg', {'n': context.num(mb)}),
+      confirmLabel: context.tr('printed_offer_yes'),
+      cancelLabel: context.tr('printed_offer_no'),
+      danger: false,
+    );
+    if (!yes || !mounted) return;
+    await s.setPrintedMushaf(true);
+    unawaited(PrintedMushaf.download());
+    if (mounted) showSnack(context, context.tr('printed_offer_started'));
   }
 
   /// إذا آخر آية محفوظة مو بهاي الصفحة، نخليها أول آية بالصفحة
@@ -629,6 +660,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     _auto?.cancel();
     if (_wakeOn || _auto != null) WakelockPlus.disable().catchError((_) {});
     PlayerService.playingAyah.removeListener(_followAudio);
+    PrintedMushaf.state.removeListener(_onPrinted);
     _logTarteel();
     final rr = _recite;
     if (widget.tarteel && rr != null && rr.total > 0 && rr.pos > 0) {

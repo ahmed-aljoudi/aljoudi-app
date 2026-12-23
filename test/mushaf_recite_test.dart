@@ -156,7 +156,7 @@ void main() {
 
   group('السجل اليومي', () {
     test('عدد صفحات اليوم والأيام ورا بعض', () async {
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'printedOffered': true});
       final s = SettingsService(await SharedPreferences.getInstance());
       final d = DateTime(2026, 12, 19, 8);
       expect(s.reciteStreak(d), 0);
@@ -175,6 +175,7 @@ void main() {
   group('الشاشة', () {
     Future<SettingsService> pump(WidgetTester tester, Widget home) async {
       SharedPreferences.setMockInitialValues({
+        'printedOffered': true,
         'language': 'ar',
         'onboardingDone': true,
         'quranFullScreen': false,
@@ -310,6 +311,7 @@ void main() {
           },
         );
         SharedPreferences.setMockInitialValues({
+          'printedOffered': true,
           'language': 'en',
           'onboardingDone': true,
           'quranFullScreen': false,

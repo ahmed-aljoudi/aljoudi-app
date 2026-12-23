@@ -2000,4 +2000,12 @@ const Map<String, String> kStringsTr = {
   "lock_sound_on": "Ses açık",
   "lock_sound_off": "Ses kapalı",
   "exit_app": "Uygulamadan çık",
+  "verse_more": "Daha fazla (paylaş, meal, tekrar)",
+  "printed_offer_title": "Basılı mushaf",
+  "printed_offer_msg":
+      "Medine Mushafı sayfaları, tam kağıt mushaf gibi, kolay ve net. {n} MB, bir kez inerler. Şimdi indirilsin mi?",
+  "printed_offer_yes": "İndir",
+  "printed_offer_no": "Şimdi değil",
+  "printed_offer_started":
+      "Basılı mushaf iniyor, bitince kendiliğinden görünecek",
 };

@@ -1852,4 +1852,11 @@ const Map<String, String> kStringsAr = {
   "lock_sound_on": "الصوت شغّال",
   "lock_sound_off": "الصوت مطفي",
   "exit_app": "خروج من التطبيق",
+  "verse_more": "المزيد (المشاركة والترجمة والتكرار)",
+  "printed_offer_title": "المصحف المطبوع",
+  "printed_offer_msg":
+      "صفحات مصحف المدينة مثل المصحف الورقي بالضبط، سهلة وواضحة. حجمها {n} ميغا وتنزل مرة وحدة. تنزّلها هسه؟",
+  "printed_offer_yes": "نزّلها",
+  "printed_offer_no": "مو هسه",
+  "printed_offer_started": "المصحف المطبوع دا ينزل، ومن يخلص يطلع وحده",
 };

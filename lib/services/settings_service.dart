@@ -242,6 +242,10 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// سألناه مرة وحدة ينزّل المصحف المطبوع لو لا (حتى ما نعيد السؤال)
+  bool get printedOffered => _prefs.getBool('printedOffered') ?? false;
+  Future<void> setPrintedOffered() => _prefs.setBool('printedOffered', true);
+
   /// المصحف المطبوع: صفحات مصحف المدينة من مجمع الملك فهد بدل الخط
   /// (اختياري، والصفحات تنزل بس لمن يختارها)
   bool get printedMushaf => _prefs.getBool('printedMushaf') ?? false;

@@ -1920,4 +1920,12 @@ const Map<String, String> kStringsEn = {
   "lock_sound_on": "Sound on",
   "lock_sound_off": "Sound off",
   "exit_app": "Exit the app",
+  "verse_more": "More (share, translation, repeat)",
+  "printed_offer_title": "Printed mushaf",
+  "printed_offer_msg":
+      "Madinah Mushaf pages, exactly like the paper mushaf, easy and clear. They are {n} MB and download once. Download them now?",
+  "printed_offer_yes": "Download",
+  "printed_offer_no": "Not now",
+  "printed_offer_started":
+      "The printed mushaf is downloading and will show by itself when done",
 };

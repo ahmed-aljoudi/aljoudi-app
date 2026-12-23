@@ -40,8 +40,108 @@ enum _Tab { verse, tafsir, translation }
 class _VerseSheetState extends State<VerseSheet> {
   _Tab _tab = _Tab.verse;
 
+  /// أول ما تنفتح: ثلاث أزرار كبيرة بس (استمع، التفسير، علامة) و«المزيد».
+  /// «المزيد» يفتح نفس النافذة كاملة بمكانها (بدون نافذة ثانية مكررة).
+  bool _full = false;
+
+  Future<void> _listen() async {
+    final s = AppScope.read(context);
+    final nav = Navigator.of(context);
+    try {
+      await PlayerService.playAyahs(
+        ayahReciterById(s.ayahReciter),
+        widget.surah,
+        widget.ayah,
+        widget.ayah,
+        saveData: s.ayahSaveData,
+      );
+      nav.pop();
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
+  Widget _quick(BuildContext context) {
+    ButtonStyle big() => FilledButton.styleFrom(
+      minimumSize: const Size.fromHeight(56),
+      textStyle: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+    );
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: Column(
+          key: const ValueKey('verse_quick'),
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              widget.reference,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            // تلاوة شغالة: الإيقاف هنا نفسه
+            ValueListenableBuilder<NowPlaying?>(
+              valueListenable: PlayerService.now,
+              builder: (context, np, _) => np == null || np.isLive
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: FilledButton.icon(
+                        key: const ValueKey('sheet_stop_audio'),
+                        style: big(),
+                        onPressed: PlayerService.stop,
+                        icon: const Icon(Icons.stop_rounded, size: 30),
+                        label: Text(context.tr('player_stop')),
+                      ),
+                    ),
+            ),
+            FilledButton.icon(
+              key: const ValueKey('verse_quick_listen'),
+              style: big(),
+              onPressed: _listen,
+              icon: const Icon(Icons.play_arrow_rounded, size: 30),
+              label: Text(context.tr('ayah_listen')),
+            ),
+            const SizedBox(height: 10),
+            FilledButton.tonalIcon(
+              key: const ValueKey('verse_quick_tafsir'),
+              style: big(),
+              onPressed: () => setState(() {
+                _full = true;
+                _tab = _Tab.tafsir;
+              }),
+              icon: const Icon(Icons.menu_book_rounded, size: 28),
+              label: Text(context.tr('tafsir_tab')),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 56,
+              child: _StopMarkButton(surah: widget.surah, ayah: widget.ayah),
+            ),
+            const SizedBox(height: 6),
+            TextButton.icon(
+              key: const ValueKey('verse_quick_more'),
+              onPressed: () => setState(() => _full = true),
+              icon: const Icon(Icons.more_horiz_rounded),
+              label: Text(
+                context.tr('verse_more'),
+                style: const TextStyle(fontSize: 17),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (!_full) return _quick(context);
     final s = AppScope.of(context);
     final maxH = MediaQuery.of(context).size.height * 0.45;
     return SafeArea(

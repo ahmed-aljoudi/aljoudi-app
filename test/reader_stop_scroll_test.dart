@@ -24,6 +24,7 @@ void main() {
     Map<String, Object> prefs = const {},
   }) async {
     SharedPreferences.setMockInitialValues({
+      'printedOffered': true,
       'language': 'ar',
       'onboardingDone': true,
       'quranFullScreen': false,
@@ -83,6 +84,12 @@ void main() {
     );
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(s.hasStopMark, isFalse);
+    // أول شي ثلاث أزرار كبيرة، و«المزيد» يفتح الباقي بنفس النافذة
+    expect(find.byKey(const ValueKey('verse_quick')), findsOneWidget);
+    expect(find.byKey(const ValueKey('verse_quick_listen')), findsOneWidget);
+    expect(find.byKey(const ValueKey('verse_quick_tafsir')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('verse_quick_more')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.byKey(const ValueKey('fav_ayah_btn')), findsOneWidget);
     // المفضلة
     await tester.tap(find.byKey(const ValueKey('fav_ayah_btn')));
@@ -143,6 +150,23 @@ void main() {
     PlayerService.now.value = null;
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const ValueKey('reader_player')), findsNothing);
+    await finish(tester);
+  });
+
+  testWidgets('أول مرة يفتح المصحف: سؤال واحد عن المصحف المطبوع، وما يتكرر', (
+    tester,
+  ) async {
+    final s = await pump(
+      tester,
+      const QuranReaderScreen(initialPage: 604, surah: 112),
+      prefs: {'printedOffered': false},
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('المصحف المطبوع'), findsWidgets);
+    await tester.tap(find.text('مو هسه'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(s.printedMushaf, isFalse);
+    expect(s.printedOffered, isTrue);
     await finish(tester);
   });
 }

@@ -275,6 +275,7 @@ void main() {
       Map<String, Object> prefs = const {},
     ]) async {
       SharedPreferences.setMockInitialValues({
+        'printedOffered': true,
         'language': 'ar',
         'onboardingDone': true,
         'quranFullScreen': false,
