@@ -62,10 +62,9 @@ class _VerseSheetState extends State<VerseSheet> {
   }
 
   Widget _quick(BuildContext context) {
-    ButtonStyle big() => FilledButton.styleFrom(
-      minimumSize: const Size.fromHeight(56),
-      textStyle: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
-    );
+    ButtonStyle big() =>
+        FilledButton.styleFrom(minimumSize: const Size.fromHeight(56));
+    const bigText = TextStyle(fontSize: 19, fontWeight: FontWeight.w700);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
@@ -96,7 +95,7 @@ class _VerseSheetState extends State<VerseSheet> {
                         style: big(),
                         onPressed: PlayerService.stop,
                         icon: const Icon(Icons.stop_rounded, size: 30),
-                        label: Text(context.tr('player_stop')),
+                        label: Text(context.tr('player_stop'), style: bigText),
                       ),
                     ),
             ),
@@ -105,7 +104,7 @@ class _VerseSheetState extends State<VerseSheet> {
               style: big(),
               onPressed: _listen,
               icon: const Icon(Icons.play_arrow_rounded, size: 30),
-              label: Text(context.tr('ayah_listen')),
+              label: Text(context.tr('ayah_listen'), style: bigText),
             ),
             const SizedBox(height: 10),
             FilledButton.tonalIcon(
@@ -116,7 +115,7 @@ class _VerseSheetState extends State<VerseSheet> {
                 _tab = _Tab.tafsir;
               }),
               icon: const Icon(Icons.menu_book_rounded, size: 28),
-              label: Text(context.tr('tafsir_tab')),
+              label: Text(context.tr('tafsir_tab'), style: bigText),
             ),
             const SizedBox(height: 10),
             SizedBox(
