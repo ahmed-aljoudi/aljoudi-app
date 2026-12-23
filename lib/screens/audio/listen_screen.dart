@@ -65,7 +65,7 @@ class _ListenScreenState extends State<ListenScreen> {
                     context,
                   ).push(MaterialPageRoute(builder: (_) => const LiveScreen())),
                 ),
-                if (!searching) _MushafListenCard(reciters: all),
+                if (!searching) MushafListenCard(reciters: all),
                 if (s.reciterId != null && !searching) ...[
                   SectionTitle(context.tr('my_reciter'), icon: Icons.favorite),
                   for (final r in all.where((r) => r.id == s.reciterId))
@@ -267,15 +267,15 @@ class ReciterTile extends StatelessWidget {
 }
 
 /// «استمع ويا المصحف» و«كمل من وين وقفت»: نفس المشغّل، والمصحف يتابع الصوت
-class _MushafListenCard extends StatefulWidget {
-  const _MushafListenCard({required this.reciters});
+class MushafListenCard extends StatefulWidget {
+  const MushafListenCard({super.key, required this.reciters});
   final List<Reciter> reciters;
 
   @override
-  State<_MushafListenCard> createState() => _MushafListenCardState();
+  State<MushafListenCard> createState() => MushafListenCardState();
 }
 
-class _MushafListenCardState extends State<_MushafListenCard> {
+class MushafListenCardState extends State<MushafListenCard> {
   Map<String, dynamic>? _last;
 
   @override

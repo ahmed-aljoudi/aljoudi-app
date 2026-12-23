@@ -293,7 +293,7 @@ class _LessonScreenState extends State<LessonScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                context.tr('lessons_refs', {'r': l.refs}),
+                context.tr('lessons_refs', {'r': context.num(l.refs)}),
                 style: TextStyle(fontSize: 14, color: AppColors.textSoft),
               ),
             ),

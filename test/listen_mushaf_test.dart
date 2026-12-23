@@ -37,7 +37,7 @@ void main() {
     final listen = File(
       'lib/screens/audio/listen_screen.dart',
     ).readAsStringSync();
-    expect(listen.contains('_MushafListenCard'), isTrue);
+    expect(listen.contains('MushafListenCard'), isTrue);
     expect(listen.contains("ValueKey('listen_resume')"), isTrue);
     final sheet = File(
       'lib/screens/tarteel/tarteel_play_sheet.dart',
