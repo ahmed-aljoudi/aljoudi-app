@@ -2012,5 +2012,5 @@ const Map<String, String> kStringsCkb = {
   "listen_resume_ayah": "{surah}، ئایەتی {a}",
   "listen_from_start": "لە سەرەتاوە",
   "printed_unavailable":
-      "ئێستا ناتوانرێت لاپەڕەکان لەسەر ئەم مۆبایلە دابەزێنرێن.",
+      "لاپەڕەکان بەم زووانە بەردەست دەبن و خۆیان لێرە دەردەکەون، بێ نوێکردنەوە.",
 };

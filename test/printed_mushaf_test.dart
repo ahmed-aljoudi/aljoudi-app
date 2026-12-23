@@ -200,6 +200,23 @@ void main() {
       expect(File('${store.path}/mushaf/p604.webp').existsSync(), isTrue);
     });
 
+    test(
+      'الصفحات مو مرفوعة بعد: «قريباً» بدل زر يفشل، ومن تنرفع يطلع الزر',
+      () async {
+        PrintedMushaf.state.value = PrintedState.notDownloaded;
+        PrintedMushaf.debugClient = MockClient(
+          (r) async => http.Response('', r.method == 'HEAD' ? 404 : 404),
+        );
+        await PrintedMushaf.refresh();
+        expect(PrintedMushaf.state.value, PrintedState.unavailable);
+        PrintedMushaf.debugClient = MockClient(
+          (r) async => http.Response('', 200),
+        );
+        await PrintedMushaf.refresh();
+        expect(PrintedMushaf.state.value, PrintedState.notDownloaded);
+      },
+    );
+
     test('صفحة بصمتها غلط: ترفض والتنزيل يفشل', () async {
       PrintedMushaf.debugClient = MockClient((r) async {
         final name = r.url.pathSegments.last;

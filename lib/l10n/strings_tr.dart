@@ -1995,5 +1995,6 @@ const Map<String, String> kStringsTr = {
   "listen_resume": "Kaldığın yerden devam et",
   "listen_resume_ayah": "{surah}, {a}. ayet",
   "listen_from_start": "Baştan",
-  "printed_unavailable": "Sayfalar şu anda bu telefona indirilemiyor.",
+  "printed_unavailable":
+      "Sayfalar yakında hazır olacak ve güncelleme gerekmeden burada görünecek.",
 };

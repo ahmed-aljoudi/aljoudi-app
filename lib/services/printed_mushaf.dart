@@ -158,11 +158,30 @@ class PrintedMushaf {
         _dir = root;
         state.value = PrintedState.ready;
         progress.value = 1;
+      } else if (!await _online(m)) {
+        // الصفحات بعدها مو مرفوعة (أو ماكو نت): نكول «قريباً» بدل زر يفشل.
+        // أول ما تنرفع، الزر يطلع وحده بدون تحديث للتطبيق.
+        state.value = PrintedState.unavailable;
       } else if (state.value != PrintedState.failed) {
         state.value = PrintedState.notDownloaded;
       }
     } catch (_) {
       state.value = PrintedState.unavailable;
+    }
+  }
+
+  /// الصفحات موجودة على الإنترنت؟ (نسأل عن أول صفحة بس)
+  static Future<bool> _online(_Manifest m) async {
+    final client = debugClient ?? http.Client();
+    try {
+      final r = await client
+          .head(Uri.parse('$baseUrl/${m.tag}/${_name(1)}'))
+          .timeout(const Duration(seconds: 8));
+      return r.statusCode == 200;
+    } catch (_) {
+      return false;
+    } finally {
+      if (debugClient == null) client.close();
     }
   }
 
