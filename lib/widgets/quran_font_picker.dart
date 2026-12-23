@@ -26,11 +26,8 @@ class QuranFontPicker extends StatelessWidget {
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
-        // المصحف المطبوع: صفحات المجمع نفسها (اختيار واحد ويا الخطوط)
-        const Padding(
-          padding: EdgeInsets.only(bottom: 8),
-          child: PrintedMushafOption(),
-        ),
+        // المصحف المطبوع (صفحات المجمع) راجع بتحديث جاي بطريقة تنزيل أأمن:
+        // طريقة Google Play للتنزيل كانت سبب تسكير 1.10 عند الفتح.
         for (final (id, family, key) in AppTheme.quranFonts)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),

@@ -14,7 +14,6 @@ import 'services/ayah_audio_store.dart';
 import 'services/lock_screen_service.dart';
 import 'services/notification_service.dart';
 import 'services/player_service.dart';
-import 'services/printed_mushaf.dart';
 import 'services/quran_service.dart';
 import 'services/settings_service.dart';
 import 'services/widget_service.dart';
@@ -54,11 +53,6 @@ Future<void> main() async {
   }
 
   runApp(AljoodiApp(settings: settings));
-  // صفحات المصحف المطبوع: نازلة لو لا (من Google Play). بعد ما تطلع الواجهة،
-  // حتى أي خلل بخدمة Google Play ما يوقف فتح التطبيق.
-  unawaited(
-    Future<void>.delayed(const Duration(seconds: 3), PrintedMushaf.refresh),
-  );
 }
 
 /// «شاشة الجودي» فوق قفل الموبايل: محرّك لحاله يشتغل من الخدمة

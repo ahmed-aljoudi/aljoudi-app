@@ -78,7 +78,9 @@ void main() {
     return SettingsService(await SharedPreferences.getInstance());
   }
 
-  testWidgets('اختياره من قائمة الخطوط، والخط يرجّع النص', (tester) async {
+  testWidgets('المطبوع مخفي من قائمة الخطوط لحد ما ترجع طريقة تنزيل أأمن', (
+    tester,
+  ) async {
     fill();
     await tester.runAsync(PrintedMushaf.refresh);
     final s = await settingsWith({});
@@ -97,41 +99,28 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.text(kStringsAr['printed_title']!), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('printed_option')));
-    await tester.pump();
-    expect(s.printedMushaf, isTrue);
-    await tester.tap(find.text(kStringsAr['qfont_naskh']!));
-    await tester.pump();
-    expect(s.printedMushaf, isFalse);
+    expect(find.byKey(const ValueKey('printed_option')), findsNothing);
+    expect(find.text(kStringsAr['qfont_naskh']!), findsOneWidget);
     await tester.binding.setSurfaceSize(null);
   });
 
-  testWidgets('ما نازلة: زر التنزيل بس، وما ينختار', (tester) async {
-    await tester.runAsync(PrintedMushaf.refresh);
-    PrintedMushaf.state.value = PrintedState.notDownloaded;
-    final s = await settingsWith({});
-    await tester.binding.setSurfaceSize(const Size(412, 2400));
-    await tester.pumpWidget(
-      AppScope(
-        settings: s,
-        child: const MaterialApp(
-          home: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Scaffold(
-              body: SingleChildScrollView(child: QuranFontPicker()),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.pump();
-    expect(find.byKey(const ValueKey('printed_download')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('printed_option')));
-    await tester.pump();
-    expect(s.printedMushaf, isFalse);
-    await tester.binding.setSurfaceSize(null);
-  });
+  test(
+    'ماكو Google Play Asset Delivery ولا حزمة صفحات بالبناء (سبب تسكير 1.10)',
+    () {
+      final app = File('android/app/build.gradle.kts').readAsStringSync();
+      final settings = File('android/settings.gradle.kts').readAsStringSync();
+      expect(app.contains('asset-delivery'), isFalse);
+      expect(app.contains('assetPacks'), isFalse);
+      expect(settings.contains('mushaf_pages'), isFalse);
+      expect(Directory('android/mushaf_pages').existsSync(), isFalse);
+      expect(
+        File(
+          'android/app/src/main/kotlin/com/aljoodi/app/MainActivity.kt',
+        ).readAsStringSync().contains('PrintedMushaf'),
+        isFalse,
+      );
+    },
+  );
 
   testWidgets('المصحف يعرض الصفحة المطبوعة، والدكة تفتح آيات الصفحة', (
     tester,
