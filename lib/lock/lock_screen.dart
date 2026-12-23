@@ -412,6 +412,7 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
     final all = allTasbeeh(s);
     final p = all[_i % all.length];
     final count = s.tasbeehCount(p.key);
+    final total = all.fold<int>(0, (a, x) => a + s.tasbeehCount(x.key));
     final target = tasbeehTargetFor(s, p);
     final look = const ['ring', 'disc', 'amber'].contains(s.tasbeehLook)
         ? s.tasbeehLook
@@ -472,12 +473,13 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
                 size: big,
                 color: Color(SettingsService.beadColors[s.beadColor]!),
                 onTap: () => tasbeehCount(s, p.key, target: target),
+                plain: true,
               ),
             ),
           ),
-          // الدورة الحالية (٣٢ / ٣٣) تبين بالسبحة نفسها، فهنا المجموع الكلي بس
+          // العدّاد (هذا الذكر) بالسبحة نفسها، وهنا مجموع كل الأذكار سوا
           Text(
-            '${context.tr('tasbeeh_total')}: ${context.num(count)}',
+            '${context.tr('tasbeeh_total')}: ${context.num(total)}',
             key: const ValueKey('lock_tasbeeh_total'),
             style: TextStyle(
               color: Colors.white,

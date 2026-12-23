@@ -174,6 +174,8 @@ void main() {
       findsNothing,
     );
     expect(find.byKey(const ValueKey('lock_tasbeeh_total')), findsOneWidget);
+    // بس عدّاد ومجموع: بدون «/ ٣٣»
+    expect(find.textContaining('/'), findsNothing);
     // الضغطة الأولى تفتح التأكيد بس، ما تصفّر
     await t.tap(find.byKey(const ValueKey('lock_tasbeeh_reset')));
     await t.pumpAndSettle();

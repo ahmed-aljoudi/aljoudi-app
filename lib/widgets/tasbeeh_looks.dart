@@ -68,7 +68,11 @@ class TasbeehLookView extends StatefulWidget {
     required this.color,
     required this.onTap,
     this.size = 300,
+    this.plain = false,
   });
+
+  /// بس العدّاد (بدون «/ ٣٣» ونقاط الدورات): مسبحة شاشة القفل
+  final bool plain;
 
   /// ring / disc / amber
   final String look;
@@ -120,9 +124,13 @@ class _TasbeehLookViewState extends State<TasbeehLookView>
     final number = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(context.num(inRound), key: const Key('look_count'), style: big),
-        Text('/ ${context.num(t)}', style: small),
-        if (rounds > 0)
+        Text(
+          context.num(widget.plain ? widget.count : inRound),
+          key: const Key('look_count'),
+          style: big,
+        ),
+        if (!widget.plain) Text('/ ${context.num(t)}', style: small),
+        if (!widget.plain && rounds > 0)
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Row(
