@@ -267,6 +267,37 @@ class Tajweed {
       i++;
     }
     flush();
+    return _keepMarksWithLetters(out);
+  }
+
+  /// علامة تتركّب على الحرف اللي قبلها (حركة، ألف صغيرة، مدّ، علامات المصحف)
+  static final _mark = RegExp(
+    r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]',
+  );
+
+  /// إذا قطعة ملوّنة تبدي بعلامة (مثل الألف الصغيرة بـ ٱلصَّلَوٰةَ)،
+  /// الشاشة ترسمها على دائرة منقطة لأنها انفصلت عن حرفها.
+  /// فنسحب الحرف (ويا علاماته) من القطعة اللي قبلها لهاي القطعة،
+  /// حتى العلامة تبقى ويا حرفها دائماً. النص نفسه ما يتغير ولا حرف.
+  static List<TajweedPiece> _keepMarksWithLetters(List<TajweedPiece> pieces) {
+    final out = <TajweedPiece>[];
+    for (final p in pieces) {
+      var text = p.text;
+      if (out.isNotEmpty && text.isNotEmpty && _mark.hasMatch(text[0])) {
+        final prev = out.removeLast();
+        final t = prev.text;
+        // آخر حرف أساسي بالقطعة اللي قبل، ويا كل العلامات اللي بعده
+        var cut = t.length;
+        while (cut > 0 && _mark.hasMatch(t[cut - 1])) {
+          cut--;
+        }
+        if (cut > 0) cut--;
+        final head = t.substring(0, cut);
+        text = t.substring(cut) + text;
+        if (head.isNotEmpty) out.add(TajweedPiece(head, prev.rule));
+      }
+      out.add(TajweedPiece(text, p.rule));
+    }
     return out;
   }
 

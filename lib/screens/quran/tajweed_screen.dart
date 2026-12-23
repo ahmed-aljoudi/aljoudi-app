@@ -145,6 +145,7 @@ Future<void> showTajweedRuleSheet(
   BuildContext context,
   TajweedRule rule, {
   VoidCallback? onVerse,
+  (int, int)? at,
 }) {
   return showModalBottomSheet(
     context: context,
@@ -158,7 +159,7 @@ Future<void> showTajweedRuleSheet(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TajweedRuleCard(rule: rule),
+            TajweedRuleCard(rule: rule, at: at),
             Wrap(
               alignment: WrapAlignment.spaceBetween,
               children: [
@@ -191,8 +192,11 @@ Future<void> showTajweedRuleSheet(
 }
 
 class TajweedRuleCard extends StatefulWidget {
-  const TajweedRuleCard({super.key, required this.rule});
+  const TajweedRuleCard({super.key, required this.rule, this.at});
   final TajweedRule rule;
+
+  /// الآية اللي ضغطها (سورة، آية): تنعرض وتنسمع هي بدل مثال الحكم
+  final (int, int)? at;
   @override
   State<TajweedRuleCard> createState() => _TajweedRuleCardState();
 }
@@ -208,7 +212,7 @@ class _TajweedRuleCardState extends State<TajweedRuleCard> {
   }
 
   Future<void> _load() async {
-    final (surah, ayah) = widget.rule.example;
+    final (surah, ayah) = widget.at ?? widget.rule.example;
     try {
       final txt = await QuranTextApi.ayah(Tajweed.edition, surah, ayah);
       var p = Tajweed.parse(txt);
@@ -223,7 +227,7 @@ class _TajweedRuleCardState extends State<TajweedRuleCard> {
 
   Future<void> _play() async {
     final s = AppScope.read(context);
-    final (surah, ayah) = widget.rule.example;
+    final (surah, ayah) = widget.at ?? widget.rule.example;
     try {
       await PlayerService.playAyahs(
         ayahReciterById(s.ayahReciter),
@@ -241,7 +245,7 @@ class _TajweedRuleCardState extends State<TajweedRuleCard> {
   Widget build(BuildContext context) {
     final r = widget.rule;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final (surah, ayah) = r.example;
+    final (surah, ayah) = widget.at ?? r.example;
     final base = Theme.of(context).textTheme.bodyLarge?.color;
     return Card(
       margin: const EdgeInsets.only(bottom: 12),

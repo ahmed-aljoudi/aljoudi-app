@@ -2036,6 +2036,7 @@ class _MushafPageState extends State<_MushafPage> {
                   ..onTap = () => showTajweedRuleSheet(
                     context,
                     rule,
+                    at: (seg.surah, a),
                     onVerse: () => _verseActions(seg.surah, a),
                   );
                 _recognizers.add(t);
