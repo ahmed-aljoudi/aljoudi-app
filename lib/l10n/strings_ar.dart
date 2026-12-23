@@ -1865,4 +1865,6 @@ const Map<String, String> kStringsAr = {
   "listen_pick_surah": "اختار سورة واسمعها",
   "listen_mode_mushaf": "ويا المصحف (الصفحة تقلب)",
   "listen_mode_audio": "صوت بس",
+  "adhkar_auto_next": "انتقال تلقائي للذكر التالي",
+  "adhkar_auto_next_hint": "من تخلص عدد الذكر، الشاشة تنزل للي بعده",
 };

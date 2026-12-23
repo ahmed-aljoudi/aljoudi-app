@@ -283,6 +283,15 @@ class SettingsScreen extends StatelessWidget {
                 subtitle: context.tr('st_reminders_hint'),
                 page: const RemindersScreen(),
               ),
+              _HubSwitch(
+                key: const ValueKey('adhkar_auto_next'),
+                icon: Icons.keyboard_double_arrow_down_rounded,
+                tint: const Color(0xFF7E6BC4),
+                title: context.tr('adhkar_auto_next'),
+                subtitle: context.tr('adhkar_auto_next_hint'),
+                value: s.adhkarAutoNext,
+                onChanged: s.setAdhkarAutoNext,
+              ),
               if (SystemService.android)
                 _HubRow(
                   key: const ValueKey('hub_car_dua'),

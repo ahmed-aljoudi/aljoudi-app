@@ -28,6 +28,58 @@ class AdhkarListScreen extends StatefulWidget {
 
 class _AdhkarListScreenState extends State<AdhkarListScreen> {
   late Map<int, int> _progress;
+  final _keys = <int, GlobalKey>{};
+  GlobalKey _keyOf(int i) => _keys.putIfAbsent(i, GlobalKey.new);
+
+  /// خلص الذكر رقم i: ننزل للذكر اللي بعده اللي بعده ما خلص
+  void _goNext(int i, int total, int Function(int) countOf) {
+    int? next;
+    for (var k = i + 1; k < total; k++) {
+      if ((_progress[k] ?? 0) < countOf(k)) {
+        next = k;
+        break;
+      }
+    }
+    if (next == null) return;
+    final n = next;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final ctx = _keys[n]?.currentContext;
+      if (ctx != null) {
+        await Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.04,
+          duration: const Duration(milliseconds: 450),
+          curve: Curves.easeOutCubic,
+        );
+        return;
+      }
+      // الذكر اللي بعده بعده ما انبنى (الذكر الحالي طويل): ننزل لآخر الذكر الحالي
+      final cur = _keys[i]?.currentContext;
+      if (cur == null) return;
+      final box = cur.findRenderObject() as RenderBox?;
+      final scroll = Scrollable.maybeOf(cur);
+      final viewBox = scroll?.context.findRenderObject() as RenderBox?;
+      if (box == null || scroll == null || viewBox == null) return;
+      final bottom = box
+          .localToGlobal(Offset(0, box.size.height), ancestor: viewBox)
+          .dy;
+      final pos = scroll.position;
+      final to = (pos.pixels + bottom).clamp(
+        pos.minScrollExtent,
+        pos.maxScrollExtent,
+      );
+      await pos.animateTo(
+        to,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic,
+      );
+      final again = _keys[n]?.currentContext;
+      if (again != null && again.mounted) {
+        await Scrollable.ensureVisible(again, alignment: 0.04);
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -60,6 +112,10 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
     }
     setState(() => _progress[i] = done + 1);
     AppScope.read(context).saveAdhkarProgress(widget.category.id, _progress);
+    final all = [...widget.category.items, ...widget.category.more];
+    if (done + 1 == d.count && s.adhkarAutoNext) {
+      _goNext(i, all.length, (k) => all[k].count);
+    }
     // علامة الإنجاز: لما يكمل كل أذكار القسم الأساسية نهنّيه مرة وحدة
     final items = widget.category.items;
     if (done + 1 == d.count &&
@@ -187,6 +243,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
             key: Key('dhikr_card_$i'),
             color: done ? AppColors.primarySoft : AppColors.surface,
             child: InkWell(
+              key: _keyOf(i),
               borderRadius: BorderRadius.circular(18),
               onTap: () => _tap(i, d),
               child: Padding(

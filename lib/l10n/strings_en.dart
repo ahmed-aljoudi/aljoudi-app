@@ -1934,4 +1934,7 @@ const Map<String, String> kStringsEn = {
   "listen_pick_surah": "Pick a surah and listen",
   "listen_mode_mushaf": "With the mushaf (pages turn)",
   "listen_mode_audio": "Audio only",
+  "adhkar_auto_next": "Move to the next dhikr",
+  "adhkar_auto_next_hint":
+      "When a dhikr's count is done, the screen scrolls to the next one",
 };

@@ -242,6 +242,13 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// الأذكار: من يخلص عدد ذكر، الشاشة تنزل للذكر اللي بعده (مشغّل من الأساس)
+  bool get adhkarAutoNext => _prefs.getBool('adhkarAutoNext') ?? true;
+  Future<void> setAdhkarAutoNext(bool v) async {
+    await _prefs.setBool('adhkarAutoNext', v);
+    notifyListeners();
+  }
+
   /// سألناه مرة وحدة ينزّل المصحف المطبوع لو لا (حتى ما نعيد السؤال)
   bool get printedOffered => _prefs.getBool('printedOffered') ?? false;
   Future<void> setPrintedOffered() => _prefs.setBool('printedOffered', true);

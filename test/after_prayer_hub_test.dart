@@ -118,6 +118,34 @@ void main() {
     expect(find.byKey(Key('dhikr_done_$i')), findsOneWidget);
   });
 
+  Future<double> finishFirst(WidgetTester tester, AdhkarCategory c) async {
+    for (var k = 0; k < c.items.first.count; k++) {
+      await tester.tap(find.byKey(const Key('dhikr_card_0')));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.pumpAndSettle();
+    return tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position
+        .pixels;
+  }
+
+  testWidgets('من يخلص الذكر الشاشة تنزل للذكر اللي بعده', (tester) async {
+    final c = adhkarById('morning')!;
+    await pump(tester, AdhkarListScreen(category: c));
+    expect(await finishFirst(tester, c), greaterThan(0));
+    final top = tester.getTopLeft(find.byKey(const Key('dhikr_card_1'))).dy;
+    expect(top, lessThan(250), reason: 'next dhikr is at the top');
+  });
+
+  testWidgets('الانتقال التلقائي يتطفّى من الإعدادات', (tester) async {
+    final c = adhkarById('morning')!;
+    final s = await pump(tester, AdhkarListScreen(category: c));
+    await s.setAdhkarAutoNext(false);
+    await tester.pump();
+    expect(await finishFirst(tester, c), 0);
+  });
+
   test('أذكار الصلاة أول مجموعة، وكل المجموعات موجودة', () {
     expect(kAdhkarGroupOrder.first, AdhkarGroup.prayer);
     expect(kAdhkarGroupOrder.toSet(), AdhkarGroup.values.toSet());

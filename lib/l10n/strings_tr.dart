@@ -2014,4 +2014,6 @@ const Map<String, String> kStringsTr = {
   "listen_pick_surah": "Bir sure seçip dinle",
   "listen_mode_mushaf": "Mushafla (sayfa döner)",
   "listen_mode_audio": "Sadece ses",
+  "adhkar_auto_next": "Sonraki zikre geç",
+  "adhkar_auto_next_hint": "Bir zikrin sayısı bitince ekran sonrakine kayar",
 };

@@ -2030,4 +2030,7 @@ const Map<String, String> kStringsCkb = {
   "listen_pick_surah": "سوورەتێک هەڵبژێرە و گوێ بگرە",
   "listen_mode_mushaf": "لەگەڵ قورئان (لاپەڕە هەڵدەگەڕێتەوە)",
   "listen_mode_audio": "تەنها دەنگ",
+  "adhkar_auto_next": "چوونە سەر زیکری دواتر",
+  "adhkar_auto_next_hint":
+      "کاتێک ژمارەی زیکرێک تەواو بوو، شاشەکە دەچێتە سەر دواتر",
 };
