@@ -357,6 +357,28 @@ class LockActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // صوت وهزّة المسبحة: نفس قناة الشاشة الرئيسية (بس هذول الثنين)،
+        // حتى طقّة الخرزة والهزّة تشتغل فوق القفل مثل داخل التطبيق
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/system")
+            .setMethodCallHandler { call, result ->
+                try {
+                    when (call.method) {
+                        "feel" -> result.success(
+                            Feel.vibrate(this, call.argument<String>("level") ?: "light")
+                        )
+                        "beadClick" -> result.success(
+                            Feel.click(
+                                this,
+                                call.argument<String>("kind") ?: "wood",
+                                (call.argument<Double>("vol") ?: 0.7).toFloat(),
+                            )
+                        )
+                        else -> result.notImplemented()
+                    }
+                } catch (e: Exception) {
+                    result.error("feel", e.message, null)
+                }
+            }
     }
 
     override fun onResume() {

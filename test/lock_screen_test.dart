@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:aljoodi/l10n/strings_ar.dart';
 import 'package:aljoodi/lock/lock_screen.dart';
 import 'package:aljoodi/screens/settings/widget_screen.dart';
+import 'package:aljoodi/services/feel_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:flutter/services.dart';
@@ -185,4 +186,42 @@ void main() {
     expect(s.tasbeehCount('subhan'), 0);
     expect(t.takeException(), isNull);
   });
+
+  test(
+    'lock screen engine answers the tasbeeh sound and vibration channel',
+    () {
+      final kt = File(
+        'android/app/src/main/kotlin/com/aljoodi/app/LockScreen.kt',
+      ).readAsStringSync();
+      final lock = kt.substring(kt.indexOf('class LockActivity'));
+      expect(lock.contains('"aljoodi/system"'), isTrue);
+      expect(lock.contains('"beadClick"'), isTrue);
+      expect(lock.contains('"feel"'), isTrue);
+    },
+  );
+
+  testWidgets(
+    'مسبحة القفل: طقّة الخرزة شغّالة من الأساس وتطفّى من نفس الشاشة',
+    (t) async {
+      FeelService.debugLog = [];
+      addTearDown(() => FeelService.debugLog = null);
+      final s = await settingsWith({'lockScreenOn': true});
+      expect(s.beadSound, 'off');
+      expect(s.lockTasbeehBead, 'wood');
+      await pump(t, s, const LockScreenPage());
+      await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('lock_tasbeeh')));
+      await t.pump();
+      expect(FeelService.debugLog, contains('click'));
+      await t.tap(find.byKey(const ValueKey('lock_tasbeeh_sound')));
+      await t.pumpAndSettle();
+      expect(s.lockTasbeehSound, isFalse);
+      FeelService.debugLog!.clear();
+      await t.tap(find.byKey(const ValueKey('lock_tasbeeh')));
+      await t.pump();
+      expect(FeelService.debugLog, isNot(contains('click')));
+      expect(t.takeException(), isNull);
+    },
+  );
 }

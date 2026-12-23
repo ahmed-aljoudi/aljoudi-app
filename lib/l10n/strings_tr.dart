@@ -1997,4 +1997,6 @@ const Map<String, String> kStringsTr = {
   "listen_from_start": "Baştan",
   "printed_unavailable":
       "Sayfalar yakında hazır olacak ve güncelleme gerekmeden burada görünecek.",
+  "lock_sound_on": "Ses açık",
+  "lock_sound_off": "Ses kapalı",
 };

@@ -1917,4 +1917,6 @@ const Map<String, String> kStringsEn = {
   "lock_swipe_up": "Swipe up",
   "lock_tasbeeh_page": "Clock and tasbeeh",
   "lock_next_title": "Next prayer",
+  "lock_sound_on": "Sound on",
+  "lock_sound_off": "Sound off",
 };

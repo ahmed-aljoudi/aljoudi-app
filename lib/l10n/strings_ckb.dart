@@ -2013,4 +2013,6 @@ const Map<String, String> kStringsCkb = {
   "listen_from_start": "لە سەرەتاوە",
   "printed_unavailable":
       "لاپەڕەکان بەم زووانە بەردەست دەبن و خۆیان لێرە دەردەکەون، بێ نوێکردنەوە.",
+  "lock_sound_on": "دەنگ کارە",
+  "lock_sound_off": "دەنگ کوژاوە",
 };

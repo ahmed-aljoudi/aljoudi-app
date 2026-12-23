@@ -767,7 +767,8 @@ class _AddTasbeehDialogState extends State<_AddTasbeehDialog> {
 }
 
 /// يزيد العدّ ويعطي الإحساس اللي اختاره المستخدم (نبضة أقوى عند الهدف).
-void tasbeehCount(SettingsService s, String key, {int? target}) {
+/// [sound]: نوع طقّة الخرزة (null = اختيار المستخدم بالإعدادات، 'off' = بلا صوت)
+void tasbeehCount(SettingsService s, String key, {int? target, String? sound}) {
   final next = s.tasbeehCount(key) + 1;
   final t = (target ?? s.tasbeehTarget).clamp(1, 1 << 30);
   if (next % t == 0) {
@@ -775,8 +776,9 @@ void tasbeehCount(SettingsService s, String key, {int? target}) {
   } else {
     FeelService.tick(s.tasbeehHaptic);
   }
-  if (s.beadSound != 'off') {
-    FeelService.click(s.beadSound, s.soundsVolume);
+  final bead = sound ?? s.beadSound;
+  if (bead != 'off') {
+    FeelService.click(bead, s.soundsVolume);
   }
   s.setTasbeehCount(key, next);
 }

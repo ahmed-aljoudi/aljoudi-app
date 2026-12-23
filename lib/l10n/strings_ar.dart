@@ -1849,4 +1849,6 @@ const Map<String, String> kStringsAr = {
   "lock_swipe_up": "اسحب لفوق",
   "lock_tasbeeh_page": "الساعة والمسبحة",
   "lock_next_title": "الصلاة القادمة",
+  "lock_sound_on": "الصوت شغّال",
+  "lock_sound_off": "الصوت مطفي",
 };

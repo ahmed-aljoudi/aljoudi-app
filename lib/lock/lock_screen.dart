@@ -422,7 +422,8 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
     return GestureDetector(
       key: const ValueKey('lock_tasbeeh'),
       behavior: HitTestBehavior.opaque,
-      onTap: () => tasbeehCount(s, p.key, target: target),
+      onTap: () =>
+          tasbeehCount(s, p.key, target: target, sound: s.lockTasbeehBead),
       child: Column(
         children: [
           const SizedBox(height: 16),
@@ -472,7 +473,12 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
                 target: target,
                 size: big,
                 color: Color(SettingsService.beadColors[s.beadColor]!),
-                onTap: () => tasbeehCount(s, p.key, target: target),
+                onTap: () => tasbeehCount(
+                  s,
+                  p.key,
+                  target: target,
+                  sound: s.lockTasbeehBead,
+                ),
                 plain: true,
               ),
             ),
@@ -487,15 +493,44 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
               fontWeight: FontWeight.w300,
             ),
           ),
-          // تصفير العدّاد: ضغطة هنا، وبعدها تأكيد بالرسالة (ضغطتين وتأكيد)
-          TextButton.icon(
-            key: const ValueKey('lock_tasbeeh_reset'),
-            onPressed: count == 0 ? null : () => _reset(s, p),
-            icon: const Icon(Icons.restart_alt_rounded, color: Colors.white70),
-            label: Text(
-              context.tr('tasbeeh_reset'),
-              style: const TextStyle(color: Colors.white70, fontSize: 16),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // تصفير العدّاد: ضغطة هنا، وبعدها تأكيد بالرسالة (ضغطتين وتأكيد)
+              TextButton.icon(
+                key: const ValueKey('lock_tasbeeh_reset'),
+                onPressed: count == 0 ? null : () => _reset(s, p),
+                icon: const Icon(
+                  Icons.restart_alt_rounded,
+                  color: Colors.white70,
+                ),
+                label: Text(
+                  context.tr('tasbeeh_reset'),
+                  style: const TextStyle(color: Colors.white70, fontSize: 16),
+                ),
+              ),
+              const SizedBox(width: 12),
+              // صوت الطقّة: يشتغل ويطفّى من هنا نفسه
+              TextButton.icon(
+                key: const ValueKey('lock_tasbeeh_sound'),
+                onPressed: () async {
+                  await s.setLockTasbeehSound(!s.lockTasbeehSound);
+                  if (mounted) setState(() {});
+                },
+                icon: Icon(
+                  s.lockTasbeehSound
+                      ? Icons.volume_up_rounded
+                      : Icons.volume_off_rounded,
+                  color: Colors.white70,
+                ),
+                label: Text(
+                  context.tr(
+                    s.lockTasbeehSound ? 'lock_sound_on' : 'lock_sound_off',
+                  ),
+                  style: const TextStyle(color: Colors.white70, fontSize: 16),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
         ],

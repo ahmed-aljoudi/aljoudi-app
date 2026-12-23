@@ -232,6 +232,16 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// صوت طقّة الخرزة لمسبحة شاشة القفل (مشغّل من الأساس، ويطفّى من زر بنفس الشاشة).
+  /// النوع نفسه اللي اختاره بالإعدادات، وإذا مطفي هناك: خشب.
+  bool get lockTasbeehSound => _prefs.getBool('lockTasbeehSound') ?? true;
+  String get lockTasbeehBead =>
+      !lockTasbeehSound ? 'off' : (beadSound == 'off' ? 'wood' : beadSound);
+  Future<void> setLockTasbeehSound(bool v) async {
+    await _prefs.setBool('lockTasbeehSound', v);
+    notifyListeners();
+  }
+
   /// المصحف المطبوع: صفحات مصحف المدينة من مجمع الملك فهد بدل الخط
   /// (اختياري، والصفحات تنزل بس لمن يختارها)
   bool get printedMushaf => _prefs.getBool('printedMushaf') ?? false;
