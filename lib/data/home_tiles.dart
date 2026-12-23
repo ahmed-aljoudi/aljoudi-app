@@ -12,6 +12,7 @@ class HomeTileDef {
 const List<HomeTileDef> kHomeTiles = [
   HomeTileDef('quran', Icons.menu_book_rounded, 'home_quran'),
   HomeTileDef('hadith', Icons.auto_stories_rounded, 'home_hadith'),
+  HomeTileDef('lessons', Icons.school_rounded, 'lessons_title'),
   HomeTileDef('library', Icons.local_library_rounded, 'home_library'),
   HomeTileDef('tajweed', Icons.palette_rounded, 'home_tajweed'),
   HomeTileDef('adhkar', Icons.wb_twilight_rounded, 'home_adhkar'),

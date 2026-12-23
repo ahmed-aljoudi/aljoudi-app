@@ -1,3 +1,4 @@
+import 'lessons/lessons_screen.dart';
 import 'library/library_screen.dart';
 import 'dart:async';
 
@@ -82,6 +83,8 @@ class _HomeScreenState extends State<HomeScreen> {
         _push(const HadithHomeScreen());
       case 'library':
         _push(const LibraryScreen());
+      case 'lessons':
+        _push(const LessonsScreen());
       case 'tajweed':
         _push(const TajweedScreen());
       case 'adhkar':

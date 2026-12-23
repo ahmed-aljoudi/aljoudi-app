@@ -146,4 +146,23 @@ const Map<String, String> kCoreStringsAr = {
   'share_rate': 'قيّم التطبيق بالمتجر',
   'share_where':
       'تقدر تشاركه على واتساب، فيسبوك، انستغرام، تليكرام، أو أي تطبيق عندك.',
+  'lessons_title': "دروس الجودي",
+  'lessons_hint': "درس قصير كل يوم، وبعده ٣ أسئلة. على راحتك وبدون أي إلزام.",
+  'lessons_progress': "خلّصت {n} من {t}",
+  'lessons_next': "الدرس الجاي",
+  'lessons_sec_arkan': "الأركان والإيمان",
+  'lessons_sec_prophets': "قصص الأنبياء",
+  'lessons_sec_seerah': "السيرة النبوية",
+  'lessons_sec_surahs': "معاني سور قصيرة",
+  'lessons_ayah': "آية الدرس",
+  'lessons_refs': "مواضع بالمصحف: {r}",
+  'lessons_quiz': "اختبر نفسك",
+  'lessons_right': "صح، بارك الله فيك",
+  'lessons_wrong': "الجواب الصحيح: {a}",
+  'lessons_done': "خلّصت الدرس",
+  'lessons_done_all': "خلّصت كل الدروس، الحمد لله",
+  'lessons_reset': "إعادة الدروس من البداية",
+  'lessons_reset_msg': "راح ترجع كل الدروس مو مخلّصة. متأكد؟",
+  'lessons_source':
+      "دروس من فريق الجودي، والآيات من مصحف المدينة (مجمع الملك فهد).",
 };

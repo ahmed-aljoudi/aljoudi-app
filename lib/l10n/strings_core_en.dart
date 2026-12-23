@@ -150,4 +150,23 @@ const Map<String, String> kCoreStringsEn = {
   'share_rate': 'Rate the app in the store',
   'share_where':
       'You can share it on WhatsApp, Facebook, Instagram, Telegram, or any app you have.',
+  'lessons_title': "Aljoodi lessons",
+  'lessons_hint': "One short lesson a day, then 3 questions. At your own pace.",
+  'lessons_progress': "{n} of {t} done",
+  'lessons_next': "Next lesson",
+  'lessons_sec_arkan': "Pillars and faith",
+  'lessons_sec_prophets': "Stories of the prophets",
+  'lessons_sec_seerah': "The Prophet's life",
+  'lessons_sec_surahs': "Meanings of short surahs",
+  'lessons_ayah': "Verse of the lesson",
+  'lessons_refs': "In the Mushaf: {r}",
+  'lessons_quiz': "Test yourself",
+  'lessons_right': "Correct, well done",
+  'lessons_wrong': "The right answer: {a}",
+  'lessons_done': "Lesson done",
+  'lessons_done_all': "All lessons done, alhamdulillah",
+  'lessons_reset': "Start the lessons again",
+  'lessons_reset_msg': "All lessons will be marked not done. Are you sure?",
+  'lessons_source':
+      "Lessons by the Aljoodi team; verses from the Madinah Mushaf (King Fahd Complex). The lessons are in Arabic.",
 };

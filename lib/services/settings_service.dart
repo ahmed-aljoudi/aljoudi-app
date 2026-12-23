@@ -2684,6 +2684,28 @@ class SettingsService extends ChangeNotifier {
     onboardingDone = true;
     await _prefs.setBool('onboardingDone', true);
   }
+
+  // ---------- دروس الجودي ----------
+  /// الدروس اللي خلّصها (أرقامها)
+  Set<int> get lessonsDone => {
+    for (final x in _prefs.getStringList('lessonsDone') ?? const <String>[])
+      ?int.tryParse(x),
+  };
+
+  Future<void> setLessonDone(int id, {bool done = true}) async {
+    final all = lessonsDone;
+    done ? all.add(id) : all.remove(id);
+    await _prefs.setStringList('lessonsDone', [
+      for (final x in all.toList()..sort()) '$x',
+    ]);
+    notifyListeners();
+  }
+
+  /// يرجع الدروس كلها من جديد (بعد تأكيد)
+  Future<void> resetLessons() async {
+    await _prefs.remove('lessonsDone');
+    notifyListeners();
+  }
 }
 
 /// علامة مرجعية بالمصحف
