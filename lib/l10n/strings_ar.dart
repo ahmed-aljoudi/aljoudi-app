@@ -1821,7 +1821,7 @@ const Map<String, String> kStringsAr = {
   "printed_downloading": "ينزل {p}٪",
   "printed_cancel": "إلغاء",
   "printed_failed": "ما نزلت الصفحات. جرّب مرة ثانية.",
-  "printed_unavailable": "الصفحات تنزل بس بنسخة Google Play من التطبيق.",
+  "printed_unavailable": "ما نكدر ننزل الصفحات على هذا الموبايل هسه.",
   "printed_remove": "مسح الصفحات من الموبايل",
   "printed_remove_msg":
       "الصفحات تنمسح من الموبايل، والمصحف يرجع بالخط. تكدر تنزلها مرة ثانية بعدين.",

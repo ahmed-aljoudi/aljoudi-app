@@ -1890,7 +1890,7 @@ const Map<String, String> kStringsEn = {
   "printed_cancel": "Cancel",
   "printed_failed": "The pages didn't download. Try again.",
   "printed_unavailable":
-      "The pages are only available in the Google Play version of the app.",
+      "The pages can't be downloaded on this phone right now.",
   "printed_remove": "Remove pages from phone",
   "printed_remove_msg":
       "The pages will be removed from the phone and the Mushaf goes back to the font. You can download them again later.",

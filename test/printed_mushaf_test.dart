@@ -8,7 +8,10 @@ import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:aljoodi/widgets/quran_font_picker.dart';
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -78,7 +81,7 @@ void main() {
     return SettingsService(await SharedPreferences.getInstance());
   }
 
-  testWidgets('المطبوع مخفي من قائمة الخطوط لحد ما ترجع طريقة تنزيل أأمن', (
+  testWidgets('المطبوع يرجع بقائمة الخطوط (تنزيل من داخل التطبيق)', (
     tester,
   ) async {
     fill();
@@ -99,7 +102,7 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.byKey(const ValueKey('printed_option')), findsNothing);
+    expect(find.byKey(const ValueKey('printed_option')), findsOneWidget);
     expect(find.text(kStringsAr['qfont_naskh']!), findsOneWidget);
     await tester.binding.setSurfaceSize(null);
   });
@@ -150,5 +153,68 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
     await tester.binding.setSurfaceSize(null);
+  });
+
+  group('التنزيل من GitHub مع التأكد من البصمة', () {
+    late Directory store;
+    final pages = <String, List<int>>{
+      for (var p = 1; p <= PrintedMushaf.pageCount; p++)
+        'p${p.toString().padLeft(3, '0')}.webp': [...tinyWebp, p % 256],
+    };
+    final sha = {
+      for (final e in pages.entries) e.key: sha256.convert(e.value).toString(),
+    };
+
+    setUp(() {
+      PrintedMushaf.debugDir = null;
+      store = Directory.systemTemp.createTempSync('store');
+      PrintedMushaf.debugStoreDir = store.path;
+      PrintedMushaf.debugSetManifest(sha, tag: 'mushaf-pages-test');
+    });
+
+    tearDown(() {
+      PrintedMushaf.debugClient = null;
+      PrintedMushaf.debugStoreDir = null;
+      PrintedMushaf.debugSetManifest(null);
+      store.deleteSync(recursive: true);
+    });
+
+    test('كل الصفحات سليمة: جاهز، ومن نفس المكان', () async {
+      final asked = <String>{};
+      PrintedMushaf.debugClient = MockClient((r) async {
+        asked.add(r.url.path);
+        final name = r.url.pathSegments.last;
+        return http.Response.bytes(pages[name]!, 200);
+      });
+      await PrintedMushaf.download();
+      expect(PrintedMushaf.state.value, PrintedState.ready);
+      expect(asked.length, PrintedMushaf.pageCount);
+      expect(
+        asked.every(
+          (p) => p.startsWith(
+            '/ahmed-aljoudi/aljoudi-app/releases/download/mushaf-pages-test/',
+          ),
+        ),
+        isTrue,
+      );
+      expect(File('${store.path}/mushaf/p604.webp').existsSync(), isTrue);
+    });
+
+    test('صفحة بصمتها غلط: ترفض والتنزيل يفشل', () async {
+      PrintedMushaf.debugClient = MockClient((r) async {
+        final name = r.url.pathSegments.last;
+        final b = name == 'p300.webp' ? [1, 2, 3] : pages[name]!;
+        return http.Response.bytes(b, 200);
+      });
+      await PrintedMushaf.download();
+      expect(PrintedMushaf.state.value, PrintedState.failed);
+      expect(File('${store.path}/mushaf/p300.webp').existsSync(), isFalse);
+      expect(File('${store.path}/mushaf/info.json').existsSync(), isFalse);
+    }, timeout: const Timeout(Duration(minutes: 1)));
+  });
+
+  test('فتح التطبيق ما ينزّل الصفحات', () {
+    final main = File('lib/main.dart').readAsStringSync();
+    expect(main.contains('PrintedMushaf'), isFalse);
   });
 }

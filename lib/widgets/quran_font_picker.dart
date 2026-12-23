@@ -26,8 +26,13 @@ class QuranFontPicker extends StatelessWidget {
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
-        // المصحف المطبوع (صفحات المجمع) راجع بتحديث جاي بطريقة تنزيل أأمن:
-        // طريقة Google Play للتنزيل كانت سبب تسكير 1.10 عند الفتح.
+        // المصحف المطبوع: صفحات المجمع نفسها (اختيار واحد ويا الخطوط).
+        // تنزل من داخل التطبيق بس لمن يختارها (بدون Google Play Asset Delivery
+        // اللي جانت سبب تسكير 1.10 عند الفتح).
+        const Padding(
+          padding: EdgeInsets.only(bottom: 8),
+          child: PrintedMushafOption(),
+        ),
         for (final (id, family, key) in AppTheme.quranFonts)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -150,7 +155,7 @@ class _PrintedMushafOptionState extends State<PrintedMushafOption> {
   String _size(BuildContext context) {
     final mb = PrintedMushaf.totalBytes > 0
         ? (PrintedMushaf.totalBytes / 1048576).round()
-        : 55;
+        : 52;
     return context.tr('printed_size', {'n': context.num(mb)});
   }
 

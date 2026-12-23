@@ -296,6 +296,12 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       // أول ما ينفتح: الأزرار تبين شوية حتى يعرف وين هي، وبعدين تختفي
       if (s.quranFullScreen && !widget.tarteel) _scheduleHide();
       setState(() => _readSecs = s.quranReadToday());
+      // المصحف المطبوع مختار: نتأكد الصفحات موجودة (ملفات بس، بدون إنترنت)
+      if (s.printedMushaf && !PrintedMushaf.ready) {
+        PrintedMushaf.refresh().then((_) {
+          if (mounted) setState(() {});
+        });
+      }
       // الترتيل: يجهّز التسميع، والمايك يشتغل لما هو يضغط عليه
       if (widget.tarteel) _startRecite(listen: false);
     });
