@@ -53,14 +53,14 @@ object LockScreen {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(i)
             else ctx.startService(i)
-        } catch (ignored: Exception) {
+        } catch (ignored: Throwable) {
         }
     }
 
     fun stop(ctx: Context) {
         try {
             ctx.stopService(Intent(ctx, LockScreenService::class.java))
-        } catch (ignored: Exception) {
+        } catch (ignored: Throwable) {
         }
     }
 

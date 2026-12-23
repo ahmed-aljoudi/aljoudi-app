@@ -49,8 +49,11 @@ class MainActivity : AudioServiceActivity() {
                         }
                         else -> result.notImplemented()
                     }
-                } catch (e: Exception) {
-                    result.error("lock_screen", e.message, null)
+                } catch (e: Throwable) {
+                    try {
+                        result.error("lock_screen", e.message, null)
+                    } catch (ignored: Throwable) {
+                    }
                 }
             }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/app_icon")

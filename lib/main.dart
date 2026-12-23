@@ -34,10 +34,8 @@ Future<void> main() async {
   await QuranService.load();
   // مجلد أصوات الآيات النازلة (حتى التشغيل يعرفها بدون انتظار)
   unawaited(AyahAudioStore.init());
-  // صفحات المصحف المطبوع: نازلة لو لا (من Google Play)
-  unawaited(PrintedMushaf.refresh());
-  // «شاشة الجودي» فوق القفل: ترجع تشتغل إذا كانت مشغّلة
-  unawaited(LockScreenService.apply(settings));
+  // «شاشة الجودي» فوق القفل: ترجع تشتغل إذا كانت مشغّلة (مطفأة بالأصل: ما نسوي شي)
+  if (settings.lockScreenOn) unawaited(LockScreenService.apply(settings));
   if (settings.quranFontId == AppTheme.madinahFontId) {
     try {
       await QuranService.loadHafs();
@@ -56,6 +54,11 @@ Future<void> main() async {
   }
 
   runApp(AljoodiApp(settings: settings));
+  // صفحات المصحف المطبوع: نازلة لو لا (من Google Play). بعد ما تطلع الواجهة،
+  // حتى أي خلل بخدمة Google Play ما يوقف فتح التطبيق.
+  unawaited(
+    Future<void>.delayed(const Duration(seconds: 3), PrintedMushaf.refresh),
+  );
 }
 
 /// «شاشة الجودي» فوق قفل الموبايل: محرّك لحاله يشتغل من الخدمة

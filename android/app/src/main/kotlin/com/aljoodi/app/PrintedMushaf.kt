@@ -27,19 +27,22 @@ object PrintedMushaf {
                         "path" -> result.success(manager.getPackLocation(PACK)?.assetsPath())
                         "state" -> manager.getPackStates(listOf(PACK))
                             .addOnSuccessListener { states ->
-                                val st = states.packStates()[PACK]
-                                if (st == null) {
-                                    result.success(mapOf("status" to "none"))
-                                } else {
-                                    result.success(
+                                val reply = try {
+                                    val st = states.packStates()[PACK]
+                                    if (st == null) {
+                                        mapOf("status" to "none")
+                                    } else {
                                         mapOf(
                                             "status" to statusName(st.status()),
                                             "done" to st.bytesDownloaded(),
                                             "total" to st.totalBytesToDownload(),
                                             "error" to st.errorCode(),
                                         )
-                                    )
+                                    }
+                                } catch (e: Throwable) {
+                                    mapOf("status" to "none")
                                 }
+                                result.success(reply)
                             }
                             // نسخة ما منزلة من Google Play (نسخة تجربة مثلاً)
                             .addOnFailureListener { result.success(mapOf("status" to "none")) }
@@ -59,8 +62,12 @@ object PrintedMushaf {
                             .addOnFailureListener { result.success(false) }
                         else -> result.notImplemented()
                     }
-                } catch (e: Exception) {
-                    result.error("printed_mushaf", e.message, null)
+                } catch (e: Throwable) {
+                    // أي خلل بمكتبة Google Play (حتى لو مو Exception) ما يسكّر التطبيق
+                    try {
+                        result.error("printed_mushaf", e.message, null)
+                    } catch (ignored: Throwable) {
+                    }
                 }
             }
     }
