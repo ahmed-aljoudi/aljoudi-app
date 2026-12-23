@@ -524,7 +524,7 @@ class PrayerClockWidget : AppWidgetProvider() {
                 for (i in 0 until days.length()) {
                     val t = days.getJSONObject(i).getJSONArray("t")
                     for (j in 0 until t.length()) {
-                        val x = t.getLong(j) + 30_000
+                        val x = t.getLong(j) + 2_000
                         if (x > now && x < next) next = x
                     }
                 }
@@ -532,11 +532,13 @@ class PrayerClockWidget : AppWidgetProvider() {
                 return
             }
             if (next == Long.MAX_VALUE) return
-            // الساعة الرملية: الرمل ينزل، فنحدّثها كل ربع ساعة تقريباً (بدون ما نصحّي الموبايل)
-            if (d.optString("clock") == "hourglass") {
-                next = minOf(next, now + 15 * 60_000L)
+            // الساعة الرملية: الرمل ينزل، فنحدّثها كل ربع ساعة تقريباً (بدون ما نصحّي الموبايل)،
+            // ووقت الصلاة نفسه بالضبط حتى العدّاد والتأشير ينتقلون للصلاة الجاية
+            if (d.optString("clock") == "hourglass" && now + 15 * 60_000L < next) {
+                am.setAndAllowWhileIdle(AlarmManager.RTC, now + 15 * 60_000L, pi)
+                return
             }
-            am.setAndAllowWhileIdle(AlarmManager.RTC, next, pi)
+            PrayerWidget.setRefreshAlarm(ctx, am, next, pi)
         }
     }
 }

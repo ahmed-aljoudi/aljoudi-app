@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:aljoodi/l10n/strings_ar.dart';
 import 'package:aljoodi/lock/lock_screen.dart';
 import 'package:aljoodi/screens/settings/widget_screen.dart';
@@ -107,4 +109,78 @@ void main() {
       expect(s.lockTimesShown, isFalse);
     },
   );
+
+  // 1.10.3: محرّك شاشة القفل ما يسجّل كل الإضافات (مشغّل التلاوة بالخلفية
+  // بمحرّكين بنفس العملية كان يعلّك التطبيق عند الفتح)
+  test('lock engine registers only the plugins it needs', () {
+    final kt = File(
+      'android/app/src/main/kotlin/com/aljoodi/app/LockScreen.kt',
+    ).readAsStringSync();
+    expect(kt.contains('FlutterEngine(app, null, false)'), isTrue);
+    expect(kt.contains('e.plugins.add(SharedPreferencesPlugin())'), isTrue);
+    expect(RegExp(r'FlutterEngine\(app\)').hasMatch(kt), isFalse);
+    expect(kt.contains('GeneratedPluginRegistrant'), isFalse);
+    expect(kt.contains('provideFlutterEngine'), isTrue);
+  });
+
+  test('app start never waits forever on the player', () {
+    final main = File('lib/main.dart').readAsStringSync();
+    expect(
+      main.contains('PlayerService.init().timeout(const Duration(seconds: 6))'),
+      isTrue,
+    );
+  });
+
+  // 1.10.3: الويدجت يتحدّث بوقت الصلاة بالضبط (العدّاد ما يكمل بالسالب)
+  test('widgets refresh exactly at prayer time', () {
+    final w = File(
+      'android/app/src/main/kotlin/com/aljoodi/app/PrayerWidget.kt',
+    ).readAsStringSync();
+    final c = File(
+      'android/app/src/main/kotlin/com/aljoodi/app/PrayerClockWidget.kt',
+    ).readAsStringSync();
+    expect(
+      w.contains('setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP'),
+      isTrue,
+    );
+    expect(
+      c.contains('PrayerWidget.setRefreshAlarm(ctx, am, next, pi)'),
+      isTrue,
+    );
+    expect(w.contains('+ 30_000'), isFalse);
+    expect(c.contains('+ 30_000'), isFalse);
+  });
+
+  testWidgets('تصفير مسبحة القفل: ضغطة وتأكيد، والمجموع يبين مرة وحدة', (
+    t,
+  ) async {
+    final s = await settingsWith({
+      'tasbeehLook': 'amber',
+      'tasbeeh_subhan': 131,
+    });
+    await pump(t, s, const LockScreenPage());
+    await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+    await t.pumpAndSettle();
+    if (s.tasbeehCount('subhan') == 0) {
+      for (var i = 0; i < 5; i++) {
+        await t.tap(find.byKey(const ValueKey('lock_tasbeeh')));
+        await t.pump();
+      }
+    }
+    final before = s.tasbeehCount('subhan');
+    expect(before, greaterThan(0));
+    expect(
+      find.textContaining('/ ${kStringsAr['tasbeeh_total']}'),
+      findsNothing,
+    );
+    expect(find.byKey(const ValueKey('lock_tasbeeh_total')), findsOneWidget);
+    // الضغطة الأولى تفتح التأكيد بس، ما تصفّر
+    await t.tap(find.byKey(const ValueKey('lock_tasbeeh_reset')));
+    await t.pumpAndSettle();
+    expect(s.tasbeehCount('subhan'), before);
+    await t.tap(find.text('صفّر'));
+    await t.pumpAndSettle();
+    expect(s.tasbeehCount('subhan'), 0);
+    expect(t.takeException(), isNull);
+  });
 }

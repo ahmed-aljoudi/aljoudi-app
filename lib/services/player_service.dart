@@ -44,8 +44,15 @@ class PlayerService {
   static List<(int, int)?> _queueAyahs = const [];
   static void Function(int surah, int ayah)? onAyahHeard;
 
-  static Future<void> init() async {
-    if (_ready || kIsWeb) return;
+  static Future<void>? _initing;
+
+  /// تجهيز المشغّل مرة وحدة (اللي يطلبه بعدين ينتظر نفس التجهيز)
+  static Future<void> init() {
+    if (_ready || kIsWeb) return Future.value();
+    return _initing ??= _init();
+  }
+
+  static Future<void> _init() async {
     try {
       await JustAudioBackground.init(
         androidNotificationChannelId: 'com.aljoodi.app.audio',
@@ -65,6 +72,7 @@ class PlayerService {
       _ready = true;
     } catch (e) {
       debugPrint('player init: $e');
+      _initing = null;
     }
   }
 

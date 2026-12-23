@@ -45,7 +45,9 @@ Future<void> main() async {
   await NotificationService.init();
   // مشغّل التلاوة والإذاعة (يشتغل بالخلفية ويظهر بشاشة القفل)
   try {
-    await PlayerService.init();
+    // ما ننتظر أكثر من ثواني: لو المشغّل ما جاوب، التطبيق ينفتح عادي
+    // والمشغّل يكمل تجهيزه وحده (التلاوة تنتظره لما تبدي)
+    await PlayerService.init().timeout(const Duration(seconds: 6));
     // صوت القرآن من داخل التطبيق (مستقل عن صوت الموبايل)
     unawaited(PlayerService.player.setVolume(settings.quranVolume));
   } catch (_) {

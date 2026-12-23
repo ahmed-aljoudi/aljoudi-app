@@ -196,7 +196,7 @@ class PrayerWidget : AppWidgetProvider() {
                 for (i in 0 until days.length()) {
                     val t = days.getJSONObject(i).getJSONArray("t")
                     for (j in 0 until t.length()) {
-                        val x = t.getLong(j) + 30_000
+                        val x = t.getLong(j) + 2_000
                         if (x > now && x < next) next = x
                     }
                 }
@@ -204,8 +204,25 @@ class PrayerWidget : AppWidgetProvider() {
                 return
             }
             if (next == Long.MAX_VALUE) return
-            // ما يحتاج دقة المنبّه: يكفي يتحدّث قريب من وقت الصلاة
-            am.setAndAllowWhileIdle(AlarmManager.RTC, next, pi)
+            setRefreshAlarm(ctx, am, next, pi)
+        }
+
+        /**
+         * منبّه تحديث الويدجت بوقت الصلاة بالضبط (حتى لو الموبايل نايم):
+         * بدونه، العدّاد يوصل صفر ويكمل بالسالب والتأشير يبقى على الصلاة اللي فاتت
+         * لحد ما الموبايل يصحى ويسمح (وبعض الموبايلات تأخّره كثير).
+         */
+        fun setRefreshAlarm(ctx: Context, am: AlarmManager, at: Long, pi: PendingIntent) {
+            try {
+                val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
+                if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+                else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+            } catch (e: Exception) {
+                try {
+                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+                } catch (ignored: Exception) {
+                }
+            }
         }
     }
 }

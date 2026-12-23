@@ -29,6 +29,7 @@ import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin
 import org.json.JSONObject
 
 /**
@@ -91,7 +92,11 @@ object LockScreen {
         val loader = FlutterInjector.instance().flutterLoader()
         loader.startInitialization(app)
         loader.ensureInitializationComplete(app, null)
-        val e = FlutterEngine(app)
+        // بدون تسجيل كل الإضافات تلقائياً: لو تتسجّل كلها (منها مشغّل التلاوة
+        // بالخلفية) بمحرّك ثاني بنفس العملية، التطبيق نفسه يعلك عند الفتح.
+        // شاشة القفل تحتاج بس الإعدادات المحفوظة (نفس طريقة BackgroundRefresh).
+        val e = FlutterEngine(app, null, false)
+        e.plugins.add(SharedPreferencesPlugin())
         e.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint(loader.findAppBundlePath(), "lockMain")
         )

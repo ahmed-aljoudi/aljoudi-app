@@ -10,6 +10,7 @@ import '../services/prayer_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/arabic.dart';
+import '../widgets/common.dart';
 import '../widgets/tasbeeh_looks.dart';
 import '../widgets/hourglass.dart';
 
@@ -393,6 +394,18 @@ class _LockTasbeeh extends StatefulWidget {
 class _LockTasbeehState extends State<_LockTasbeeh> {
   int _i = 0;
 
+  Future<void> _reset(SettingsService s, TasbeehPhrase p) async {
+    final ok = await confirmAction(
+      context,
+      title: context.tr('tasbeeh_reset_title'),
+      message: context.tr('tasbeeh_reset_message', {'name': p.text}),
+      confirmLabel: context.tr('tasbeeh_reset_confirm'),
+    );
+    if (!ok) return;
+    await s.setTasbeehCount(p.key, 0);
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = widget.settings;
@@ -462,12 +475,24 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
               ),
             ),
           ),
+          // الدورة الحالية (٣٢ / ٣٣) تبين بالسبحة نفسها، فهنا المجموع الكلي بس
           Text(
-            '${context.num(count)} / ${context.num(target)}',
+            '${context.tr('tasbeeh_total')}: ${context.num(count)}',
+            key: const ValueKey('lock_tasbeeh_total'),
             style: TextStyle(
               color: Colors.white,
-              fontSize: big * 0.16,
+              fontSize: big * 0.09,
               fontWeight: FontWeight.w300,
+            ),
+          ),
+          // تصفير العدّاد: ضغطة هنا، وبعدها تأكيد بالرسالة (ضغطتين وتأكيد)
+          TextButton.icon(
+            key: const ValueKey('lock_tasbeeh_reset'),
+            onPressed: count == 0 ? null : () => _reset(s, p),
+            icon: const Icon(Icons.restart_alt_rounded, color: Colors.white70),
+            label: Text(
+              context.tr('tasbeeh_reset'),
+              style: const TextStyle(color: Colors.white70, fontSize: 16),
             ),
           ),
           const SizedBox(height: 8),
