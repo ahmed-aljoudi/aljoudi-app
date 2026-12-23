@@ -343,33 +343,6 @@ class SettingsScreen extends StatelessWidget {
                 },
               ),
               _HubSwitch(
-                key: const ValueKey('tajweed_colors_hub'),
-                icon: Icons.palette_outlined,
-                tint: const Color(0xFF2E9E6B),
-                title: context.tr('tajweed_colors'),
-                subtitle: context.tr('tajweed_colors_hint'),
-                value: s.tajweedColors,
-                onChanged: s.setTajweedColors,
-              ),
-              if (s.tajweedColors)
-                _HubRow(
-                  icon: Icons.contrast_rounded,
-                  tint: const Color(0xFF2E9E6B),
-                  title: context.tr('tajweed_colors'),
-                  value: context.tr(
-                    s.tajweedCalm ? 'tajweed_calm' : 'tajweed_vivid',
-                  ),
-                  onTap: () async {
-                    final i = await pickOption(
-                      context,
-                      context.tr('tajweed_colors'),
-                      [context.tr('tajweed_calm'), context.tr('tajweed_vivid')],
-                      s.tajweedCalm ? 0 : 1,
-                    );
-                    if (i != null) s.setTajweedCalm(i == 0);
-                  },
-                ),
-              _HubSwitch(
                 icon: Icons.menu_book_rounded,
                 tint: const Color(0xFF6F8A9E),
                 title: context.tr('follow_audio'),
@@ -951,33 +924,6 @@ class _FontPage extends StatelessWidget {
                     selected: {s.textScale},
                     onSelectionChanged: (v) => s.setTextScale(v.first),
                     showSelectedIcon: false,
-                  ),
-                  const SizedBox(height: 18),
-                  Text(
-                    context.tr('st_font_quran', {
-                      'n': context.num(s.quranFontSize.round()),
-                    }),
-                    style: const TextStyle(
-                      fontSize: 19,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Slider(
-                    value: s.quranFontSize,
-                    min: 20,
-                    max: 48,
-                    divisions: 14,
-                    activeColor: AppColors.primary,
-                    onChanged: s.setQuranFontSize,
-                  ),
-                  Text(
-                    'بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ',
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(
-                      fontFamily: AppTheme.quranFont,
-                      fontSize: s.quranFontSize,
-                    ),
                   ),
                   const SizedBox(height: 18),
                   const QuranFontPicker(),

@@ -1415,6 +1415,26 @@ class _ViewSettingsSheet extends StatelessWidget {
               value: s.tajweedColors,
               onChanged: s.setTajweedColors,
             ),
+            if (s.tajweedColors)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: SegmentedButton<bool>(
+                  key: const ValueKey('reader_tajweed_tone'),
+                  segments: [
+                    ButtonSegment(
+                      value: true,
+                      label: Text(context.tr('tajweed_calm')),
+                    ),
+                    ButtonSegment(
+                      value: false,
+                      label: Text(context.tr('tajweed_vivid')),
+                    ),
+                  ],
+                  selected: {s.tajweedCalm},
+                  onSelectionChanged: (v) => s.setTajweedCalm(v.first),
+                  showSelectedIcon: false,
+                ),
+              ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(context.tr('large_print')),
