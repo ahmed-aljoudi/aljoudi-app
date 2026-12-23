@@ -1480,6 +1480,13 @@ const Map<String, String> kStringsAr = {
   "tarteel_quick_surah": "سورة",
   "tarteel_quick_juz": "جزء",
   "tarteel_quick_all": "الكل",
+  "tarteel_quick_rest": "من هنا للآخر",
+  "listen_with_mushaf": "استمع ويا المصحف",
+  "listen_with_mushaf_hint":
+      "القارئ يقرا لآخر المصحف بدون توقف، والصفحة تقلب وحدها والآية اللي تنقرا تتلوّن. توقفه وتكمله وقت ما تريد.",
+  "listen_resume": "كمل من وين وقفت",
+  "listen_resume_ayah": "{surah}، الآية {a}",
+  "listen_from_start": "من أول المصحف",
   "tarteel_audio_settings": "إعدادات التشغيل الصوتي",
   "tarteel_reciter": "القارئ",
   "tarteel_speed": "سرعة التلاوة",

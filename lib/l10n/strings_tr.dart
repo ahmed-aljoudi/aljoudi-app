@@ -1948,8 +1948,6 @@ const Map<String, String> kStringsTr = {
   "printed_downloading": "İndiriliyor %{p}",
   "printed_cancel": "İptal",
   "printed_failed": "Sayfalar inmedi. Tekrar deneyin.",
-  "printed_unavailable":
-      "Sayfalar yalnızca uygulamanın Google Play sürümünde var.",
   "printed_remove": "Sayfaları telefondan sil",
   "printed_remove_msg":
       "Sayfalar telefondan silinir ve Mushaf yazı tipine döner. Sonra tekrar indirebilirsiniz.",
@@ -1970,4 +1968,32 @@ const Map<String, String> kStringsTr = {
   "lock_swipe_up": "Yukarı kaydır",
   "lock_tasbeeh_page": "Saat ve tesbih",
   "lock_next_title": "Sonraki namaz",
+  "lessons_title": "Aljoodi dersleri",
+  "lessons_hint": "Her gün kısa bir ders, ardından 3 soru. Kendi hızında.",
+  "lessons_progress": "{t} dersten {n} tamamlandı",
+  "lessons_next": "Sıradaki ders",
+  "lessons_sec_arkan": "Şartlar ve iman",
+  "lessons_sec_prophets": "Peygamber kıssaları",
+  "lessons_sec_seerah": "Peygamberimizin hayatı",
+  "lessons_sec_surahs": "Kısa surelerin anlamları",
+  "lessons_ayah": "Dersin ayeti",
+  "lessons_refs": "Mushaf'ta: {r}",
+  "lessons_quiz": "Kendini dene",
+  "lessons_right": "Doğru, maşallah",
+  "lessons_wrong": "Doğru cevap: {a}",
+  "lessons_done": "Ders tamamlandı",
+  "lessons_done_all": "Tüm dersler tamamlandı, elhamdülillah",
+  "lessons_reset": "Dersleri baştan başlat",
+  "lessons_reset_msg":
+      "Tüm dersler tamamlanmamış olarak işaretlenecek. Emin misin?",
+  "lessons_source":
+      "Dersler Aljoodi ekibinden; ayetler Medine Mushafı'ndan (Kral Fahd Kompleksi). Dersler Arapçadır.",
+  "tarteel_quick_rest": "Buradan sona kadar",
+  "listen_with_mushaf": "Mushaf ile dinle",
+  "listen_with_mushaf_hint":
+      "Kâri Kur'an'ın sonuna kadar okur; sayfa kendiliğinden döner ve okunan ayet renklenir. İstediğin zaman durdur ve devam et.",
+  "listen_resume": "Kaldığın yerden devam et",
+  "listen_resume_ayah": "{surah}, {a}. ayet",
+  "listen_from_start": "Baştan",
+  "printed_unavailable": "Sayfalar şu anda bu telefona indirilemiyor.",
 };

@@ -2,9 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/strings.dart';
 import '../../services/media_api.dart';
+import '../../services/player_service.dart';
+import '../../services/quran_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../quran/quran_reader_screen.dart';
 import 'live_screen.dart';
 import 'reciter_screen.dart';
 
@@ -62,6 +65,7 @@ class _ListenScreenState extends State<ListenScreen> {
                     context,
                   ).push(MaterialPageRoute(builder: (_) => const LiveScreen())),
                 ),
+                if (!searching) _MushafListenCard(reciters: all),
                 if (s.reciterId != null && !searching) ...[
                   SectionTitle(context.tr('my_reciter'), icon: Icons.favorite),
                   for (final r in all.where((r) => r.id == s.reciterId))
@@ -257,6 +261,128 @@ class ReciterTile extends StatelessWidget {
           style: TextStyle(fontSize: 14, color: AppColors.textSoft),
         ),
         trailing: const GoChevron(),
+      ),
+    );
+  }
+}
+
+/// «استمع ويا المصحف» و«كمل من وين وقفت»: نفس المشغّل، والمصحف يتابع الصوت
+class _MushafListenCard extends StatefulWidget {
+  const _MushafListenCard({required this.reciters});
+  final List<Reciter> reciters;
+
+  @override
+  State<_MushafListenCard> createState() => _MushafListenCardState();
+}
+
+class _MushafListenCardState extends State<_MushafListenCard> {
+  Map<String, dynamic>? _last;
+
+  @override
+  void initState() {
+    super.initState();
+    PlayerService.lastSession().then((m) {
+      if (mounted) setState(() => _last = m);
+    });
+  }
+
+  void _openMushaf((int, int) from) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => QuranReaderScreen(
+          initialPage: QuranService.pageOf(from.$1, from.$2),
+          listenFrom: from,
+        ),
+      ),
+    );
+  }
+
+  /// يكمل من وين وقف: ويا المصحف آية آية، أو السورة من نفس الثانية
+  Future<void> _resume(Map<String, dynamic> m) async {
+    final s = (m['s'] as num?)?.toInt() ?? 1;
+    if (m['type'] == 'ayah') {
+      _openMushaf((s, (m['a'] as num?)?.toInt() ?? 1));
+      return;
+    }
+    final r = widget.reciters.where((x) => x.id == m['reciter']).firstOrNull;
+    if (r == null) return;
+    final mo =
+        r.moshafs.where((x) => x.id == m['moshaf']).firstOrNull ??
+        r.defaultMoshaf;
+    try {
+      await PlayerService.playSurah(
+        r,
+        mo,
+        s,
+        at: Duration(milliseconds: (m['ms'] as num?)?.toInt() ?? 0),
+      );
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final m = _last;
+    final s = (m?['s'] as num?)?.toInt();
+    String? where;
+    if (m != null && s != null && s >= 1 && s <= 114) {
+      final name = context.surahName(s, QuranService.surah(s).name);
+      where = m['type'] == 'ayah'
+          ? context.tr('listen_resume_ayah', {
+              'surah': name,
+              'a': context.num((m['a'] as num?)?.toInt() ?? 1),
+            })
+          : name;
+    }
+    return Card(
+      key: const ValueKey('listen_mushaf_card'),
+      margin: const EdgeInsets.fromLTRB(14, 10, 14, 4),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.menu_book_rounded, color: AppColors.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.tr('listen_with_mushaf'),
+                    style: const TextStyle(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              context.tr('listen_with_mushaf_hint'),
+              style: TextStyle(color: AppColors.textSoft),
+            ),
+            const SizedBox(height: 10),
+            if (where != null)
+              FilledButton.icon(
+                key: const ValueKey('listen_resume'),
+                onPressed: () => _resume(m!),
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: Text('${context.tr('listen_resume')}: $where'),
+              ),
+            const SizedBox(height: 6),
+            OutlinedButton.icon(
+              key: const ValueKey('listen_from_start'),
+              onPressed: () => _openMushaf((1, 1)),
+              icon: const Icon(Icons.auto_stories_rounded),
+              label: Text(
+                '${context.tr('listen_with_mushaf')}: '
+                '${context.tr('listen_from_start')}',
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

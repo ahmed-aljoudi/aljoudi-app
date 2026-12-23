@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/ayah_reciters.dart';
 import 'audio_downloads.dart';
@@ -44,6 +46,18 @@ class PlayerService {
   static List<(int, int)?> _queueAyahs = const [];
   static void Function(int surah, int ayah)? onAyahHeard;
 
+  /// الاستماع الطويل (للآخر أو المصحف كله) ينقسم سورة سورة، وهذا الباقي
+  static _RangeCont? _cont;
+
+  /// نحفظ وين وقف بس للاستماع ويا المصحف (مو للحفظ والتكرار)
+  static String? _resumeAyahReciter;
+  static Moshaf? _moshaf;
+  static StreamSubscription<Duration>? _posSub;
+  static DateTime _lastPosSave = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// مفتاح «وين وقف» بالإعدادات
+  static const String lastKey = 'listenLast';
+
   static Future<void>? _initing;
 
   /// تجهيز المشغّل مرة وحدة (اللي يطلبه بعدين ينتظر نفس التجهيز)
@@ -62,7 +76,26 @@ class PlayerService {
       final session = await AudioSession.instance;
       await session.configure(const AudioSessionConfiguration.speech());
       _indexSub = player.currentIndexStream.listen(_onIndex);
+      _posSub = player.positionStream.listen(_onPosition);
       player.processingStateStream.listen((st) {
+        // الاستماع الطويل: خلصت السورة، نكمل اللي بعدها
+        if (st == ProcessingState.completed && _cont != null) {
+          final c = _cont!;
+          _cont = null;
+          unawaited(
+            playRange(
+              c.reciter,
+              c.fromS,
+              1,
+              c.toS,
+              c.toA,
+              speed: c.speed,
+              saveData: c.saveData,
+              resume: c.resume,
+            ).catchError((_) {}),
+          );
+          return;
+        }
         // خلصت التلاوة: الشريط يختفي وحده
         if (st == ProcessingState.completed) {
           playingAyah.value = null;
@@ -80,7 +113,15 @@ class PlayerService {
     if (_queueAyahs.isNotEmpty) {
       final a = (i != null && i < _queueAyahs.length) ? _queueAyahs[i] : null;
       playingAyah.value = a;
-      if (a != null) onAyahHeard?.call(a.$1, a.$2);
+      if (a != null) {
+        onAyahHeard?.call(a.$1, a.$2);
+        final rid = _resumeAyahReciter;
+        if (rid != null) {
+          unawaited(
+            _saveLast({'type': 'ayah', 'reciter': rid, 's': a.$1, 'a': a.$2}),
+          );
+        }
+      }
       return;
     }
     final r = _reciter;
@@ -92,15 +133,70 @@ class PlayerService {
       reciterId: r.id,
       surah: surah,
     );
+    _saveSurahSession(surah, Duration.zero);
+  }
+
+  static void _saveSurahSession(int surah, Duration pos) {
+    final r = _reciter;
+    final m = _moshaf;
+    if (r == null || m == null) return;
+    unawaited(
+      _saveLast({
+        'type': 'surah',
+        'reciter': r.id,
+        'moshaf': m.id,
+        's': surah,
+        'ms': pos.inMilliseconds,
+      }),
+    );
+  }
+
+  /// كل ربع دقيقة نحفظ وين وصل بالسورة (حتى يكمل منها بعدين)
+  static void _onPosition(Duration p) {
+    final i = player.currentIndex;
+    if (_reciter == null || i == null || i >= _queueSurahs.length) return;
+    final now = DateTime.now();
+    if (now.difference(_lastPosSave).inSeconds < 15) return;
+    _lastPosSave = now;
+    _saveSurahSession(_queueSurahs[i], p);
+  }
+
+  static Future<void> _saveLast(Map<String, Object> m) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setString(lastKey, jsonEncode(m));
+    } catch (_) {}
+  }
+
+  /// وين وقف آخر مرة (null إذا ما سمع شي قبل)
+  static Future<Map<String, dynamic>?> lastSession() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      final raw = p.getString(lastKey);
+      if (raw == null) return null;
+      return (jsonDecode(raw) as Map).cast<String, dynamic>();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// أي تشغيل ثاني يوقف الاستماع الطويل وحفظ مكانه
+  static void _resetLong() {
+    _cont = null;
+    _resumeAyahReciter = null;
+    _moshaf = null;
   }
 
   /// يشغّل سورة، ويكمل بالسور اللي بعدها تلقائياً
   static Future<void> playSurah(
     Reciter reciter,
     Moshaf moshaf,
-    int surah,
-  ) async {
+    int surah, {
+    Duration at = Duration.zero,
+  }) async {
     await init();
+    _resetLong();
+    _moshaf = moshaf;
     final list = moshaf.surahs.toList()..sort();
     final start = list.indexOf(surah);
     if (start < 0) throw StateError('surah not available');
@@ -130,13 +226,18 @@ class PlayerService {
     _onIndex(start);
     await player.setLoopMode(LoopMode.off);
     await player.setSpeed(1);
-    await player.setAudioSources(sources, initialIndex: start);
+    await player.setAudioSources(
+      sources,
+      initialIndex: start,
+      initialPosition: at,
+    );
     unawaited(player.play());
   }
 
   /// يشغّل بث مباشر (إذاعة)
   static Future<void> playLive(LiveStation station) async {
     await init();
+    _resetLong();
     _reciter = null;
     _queueSurahs = const [];
     _queueAyahs = const [];
@@ -178,6 +279,7 @@ class PlayerService {
     String title = '',
   }) async {
     await init();
+    _resetLong();
     final count = QuranService.surah(surah).verses.length;
     from = from.clamp(1, count);
     to = to.clamp(from, count);
@@ -247,8 +349,20 @@ class PlayerService {
     int rangeRepeat = 1,
     double speed = 1,
     bool saveData = false,
+    bool resume = false,
   }) async {
     await init();
+    _resetLong();
+    // استماع طويل (أكثر من سورة، بدون تكرار): سورة سورة حتى يبدي بسرعة
+    // وما يحمّل آلاف الملفات مرة وحدة، ويكمل وحده لحد الآخر
+    final part = firstPart(fromS, toS, toA, ayahRepeat, rangeRepeat);
+    if (part.$3) {
+      _cont = _RangeCont(reciter, fromS + 1, toS, toA, speed, saveData, resume);
+    }
+    toS = part.$1;
+    toA = part.$2;
+    final cont = _cont;
+    if (resume) _resumeAyahReciter = reciter.id;
     final list = rangeAyahs(fromS, fromA, toS, toA);
     if (list.isEmpty) return;
     final sources = <AudioSource>[];
@@ -295,6 +409,7 @@ class PlayerService {
     _reciter = null;
     _queueSurahs = const [];
     _queueAyahs = ayahs;
+    _cont = cont;
     final first = QuranService.surah(fromS).name;
     now.value = NowPlaying(
       fromS == toS
@@ -316,6 +431,22 @@ class PlayerService {
     unawaited(player.play());
   }
 
+  /// الجزء الأول من استماع طويل: (لحد السورة، لحد الآية، يكمل بعده؟).
+  /// أكثر من سورة وبدون تكرار = السورة الأولى بس، والباقي يكمل وحده.
+  @visibleForTesting
+  static (int, int, bool) firstPart(
+    int fromS,
+    int toS,
+    int toA,
+    int ayahRepeat,
+    int rangeRepeat,
+  ) {
+    if (toS > fromS && ayahRepeat == 1 && rangeRepeat == 1) {
+      return (fromS, QuranService.surah(fromS).verses.length, true);
+    }
+    return (toS, toA, false);
+  }
+
   /// كل الآيات من ([fromS]:[fromA]) إلى ([toS]:[toA]) بالترتيب
   static List<(int, int)> rangeAyahs(int fromS, int fromA, int toS, int toA) {
     fromS = fromS.clamp(1, 114);
@@ -335,6 +466,7 @@ class PlayerService {
   /// يشغّل مقطع قصير مرة وحدة من ملفات التطبيق (مثل تسجيل دعاء)
   static Future<void> playClip(String asset, String title) async {
     await init();
+    _resetLong();
     _reciter = null;
     _queueSurahs = const [];
     _queueAyahs = const [];
@@ -354,6 +486,7 @@ class PlayerService {
   /// يسمّع ملف صوت من النت مرة وحدة (مثلاً تجربة أذان قبل تنزيله)
   static Future<void> playUrl(String url, String title) async {
     await init();
+    _resetLong();
     _reciter = null;
     _queueSurahs = const [];
     _queueAyahs = const [];
@@ -379,6 +512,7 @@ class PlayerService {
   }
 
   static Future<void> stop() async {
+    _resetLong();
     await player.stop();
     await player.setLoopMode(LoopMode.off);
     await player.setSpeed(1);
@@ -391,7 +525,28 @@ class PlayerService {
   static Future<void> previous() => player.seekToPrevious();
 
   static Future<void> dispose() async {
+    await _posSub?.cancel();
     await _indexSub?.cancel();
     await player.dispose();
   }
+}
+
+/// باقي الاستماع الطويل (السور اللي بعد السورة الحالية)
+class _RangeCont {
+  const _RangeCont(
+    this.reciter,
+    this.fromS,
+    this.toS,
+    this.toA,
+    this.speed,
+    this.saveData,
+    this.resume,
+  );
+  final AyahReciter reciter;
+  final int fromS;
+  final int toS;
+  final int toA;
+  final double speed;
+  final bool saveData;
+  final bool resume;
 }

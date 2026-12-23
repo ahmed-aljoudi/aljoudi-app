@@ -1537,6 +1537,13 @@ const Map<String, String> kStringsEn = {
   "tarteel_quick_surah": "Surah",
   "tarteel_quick_juz": "Juz",
   "tarteel_quick_all": "All",
+  "tarteel_quick_rest": "From here to the end",
+  "listen_with_mushaf": "Listen with the Mushaf",
+  "listen_with_mushaf_hint":
+      "The reciter goes on to the end of the Quran; the page turns by itself and the verse being read is highlighted. Pause and resume any time.",
+  "listen_resume": "Continue where you stopped",
+  "listen_resume_ayah": "{surah}, verse {a}",
+  "listen_from_start": "From the start",
   "tarteel_audio_settings": "Audio settings",
   "tarteel_reciter": "Reciter",
   "tarteel_speed": "Recital speed",

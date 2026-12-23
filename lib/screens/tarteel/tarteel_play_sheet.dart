@@ -106,6 +106,10 @@ class _TarteelPlayPanelState extends State<TarteelPlayPanel> {
           final r = tarteelJuzRange(QuranService.juzOfPage(widget.page));
           _from = r.$1;
           _to = r.$2;
+        case 'rest':
+          // من أول الصفحة لآخر المصحف (يكمل سورة سورة بدون توقف)
+          _from = tarteelPageRange(widget.page).$1;
+          _to = (114, QuranService.surah(114).ayahCount);
         default:
           _from = (1, 1);
           _to = (114, QuranService.surah(114).ayahCount);
@@ -265,6 +269,7 @@ class _TarteelPlayPanelState extends State<TarteelPlayPanel> {
         rangeRepeat: s.tarteelRangeRep,
         speed: s.tarteelSpeed,
         saveData: s.ayahSaveData,
+        resume: true,
       );
       if (widget.asSheet && nav.canPop()) nav.pop();
     } catch (_) {
@@ -319,7 +324,7 @@ class _TarteelPlayPanelState extends State<TarteelPlayPanel> {
               ),
               _heading('tarteel_quick'),
               _chips<String>(
-                values: const ['page', 'surah', 'juz', 'all'],
+                values: const ['page', 'surah', 'juz', 'rest', 'all'],
                 selected: _quick ?? '',
                 label: (v) => context.tr('tarteel_quick_$v'),
                 onTap: _setQuick,

@@ -70,8 +70,13 @@ class QuranReaderScreen extends StatefulWidget {
     required this.initialPage,
     this.surah,
     this.tarteel = false,
+    this.listenFrom,
   });
   final int initialPage;
+
+  /// «استمع ويا المصحف»: القارئ يبدي من هاي الآية ويكمل لآخر المصحف،
+  /// والصفحة تقلب ويا الصوت والآية اللي تنقرا تتلوّن
+  final (int, int)? listenFrom;
 
   /// قسم الترتيل: التسميع يبدي لوحده على كل صفحة، والكلمة اللي يقراها هسه
   /// خضرة والغلط أحمر، وشريط تحت بعدد الأغلاط والوقت والرجوع.
@@ -296,6 +301,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       // أول ما ينفتح: الأزرار تبين شوية حتى يعرف وين هي، وبعدين تختفي
       if (s.quranFullScreen && !widget.tarteel) _scheduleHide();
       setState(() => _readSecs = s.quranReadToday());
+      final lf = widget.listenFrom;
+      if (lf != null) unawaited(_listenFrom(lf));
       // المصحف المطبوع مختار: نتأكد الصفحات موجودة (ملفات بس، بدون إنترنت)
       if (s.printedMushaf && !PrintedMushaf.ready) {
         PrintedMushaf.refresh().then((_) {
@@ -1021,6 +1028,25 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     unawaited(s.setTarteelView(hide: !_hidden));
   }
 
+  /// «استمع ويا المصحف»: من الآية [from] لآخر المصحف بدون توقف
+  Future<void> _listenFrom((int, int) from) async {
+    final s = AppScope.read(context);
+    try {
+      await PlayerService.playRange(
+        ayahReciterById(s.ayahReciter),
+        from.$1,
+        from.$2,
+        114,
+        QuranService.surah(114).ayahCount,
+        speed: s.tarteelSpeed,
+        saveData: s.ayahSaveData,
+        resume: true,
+      );
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
   /// وضع «استمع»: يشغّل الصفحة من أول آية بيها بإعدادات الاستماع
   Future<void> _playPage() async {
     final s = AppScope.read(context);
@@ -1036,6 +1062,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         rangeRepeat: s.tarteelRangeRep,
         speed: s.tarteelSpeed,
         saveData: s.ayahSaveData,
+        resume: true,
       );
     } catch (_) {
       if (mounted) showSnack(context, context.tr('net_error'));
