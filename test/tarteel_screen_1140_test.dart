@@ -72,13 +72,13 @@ void main() {
     expect(s.isBookmarked(2), isTrue, reason: s.bookmarks.toString());
   });
 
-  testWidgets('قبل البدي: «أغلاطي ٠» و«اضغط وابدأ» وسطر يكلك شلون', (t) async {
+  testWidgets('قبل البدي: «أغلاطي ٠» و«اضغط وابدأ» وبلا سطر شرح', (t) async {
     await open(t);
     expect(find.text('أغلاطي ٠'), findsOneWidget);
     expect(find.text('اضغط وابدأ'), findsOneWidget);
     expect(
       find.text('اضغط المايك واقرأ، وكل كلمة تقرأها تنكتب بالصفحة'),
-      findsOneWidget,
+      findsNothing,
     );
   });
 

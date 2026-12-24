@@ -614,48 +614,7 @@ class _TarteelBarState extends State<TarteelBar> {
                     ),
                   ),
                 ),
-              // سطر واحد واضح بدال الكلام الحر اللي يسمعه الموبايل:
-              // قبل البدي شلون يبدي، وبالقراءة إنه يسمعه وشنو معنى الألوان
-              if (warn == null && !r.done)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Row(
-                    key: const Key('tarteel_status'),
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (r.listening) ...[
-                        Container(
-                          width: 9,
-                          height: 9,
-                          decoration: const BoxDecoration(
-                            color: TarteelColors.red,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                      ],
-                      Flexible(
-                        child: Text(
-                          context.tr(
-                            r.listening
-                                ? (r.review.isEmpty
-                                      ? 'tarteel_status_listening'
-                                      : 'tarteel_status_review')
-                                : r.startedAt == null
-                                ? 'tarteel_status_idle'
-                                : 'tarteel_status_paused',
-                          ),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w600,
-                            color: widget.textColor.withValues(alpha: 0.7),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              // سطر الشرح فوك الأزرار انشال (أحمد ٢٤ ك١): الصفحة أكبر
               if (r.done)
                 _DonePanel(
                   mistakes: r.mistakes,
