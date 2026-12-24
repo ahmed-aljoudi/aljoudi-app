@@ -171,6 +171,8 @@ void main() {
         await t.pump(const Duration(milliseconds: 300));
         final r = ReciteSession.debugLast!;
         r.markReview(r.pos - 3);
+        // دائرة العدد الحمرة على «أغلاطي»
+        r.mistakes = 2;
         await t.pump(const Duration(milliseconds: 300));
       },
     );

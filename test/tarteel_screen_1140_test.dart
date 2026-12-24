@@ -72,9 +72,19 @@ void main() {
     expect(s.isBookmarked(2), isTrue, reason: s.bookmarks.toString());
   });
 
-  testWidgets('قبل البدي: «أغلاطي ٠» و«اضغط وابدأ» وبلا سطر شرح', (t) async {
+  testWidgets('قبل البدي: «أغلاطي» بلا صفر و«اضغط وابدأ» وبلا سطر شرح', (
+    t,
+  ) async {
     await open(t);
-    expect(find.text('أغلاطي ٠'), findsOneWidget);
+    // «أغلاطي» لوحدها، والعدد دائرة حمرة على الأيقونة بس إذا اكو غلط
+    expect(find.text('أغلاطي'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('tarteel_mistakes_btn')),
+        matching: find.text('٠'),
+      ),
+      findsNothing,
+    );
     expect(find.text('اضغط وابدأ'), findsOneWidget);
     expect(
       find.text('اضغط المايك واقرأ، وكل كلمة تقرأها تنكتب بالصفحة'),
@@ -93,7 +103,13 @@ void main() {
     expect(r.review, {1});
     expect(r.mistakes, 1);
     expect(r.erred.keys, [2]);
-    expect(find.text('أغلاطي ١'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('tarteel_mistakes_btn')),
+        matching: find.text('١'),
+      ),
+      findsOneWidget,
+    );
     r.trackedWrong();
     r.trackedWrong();
     expect(r.mistakes, 2, reason: 'نفس المكان ينحسب مرة وحدة');

@@ -474,6 +474,7 @@ class _TarteelBarState extends State<TarteelBar> {
         VoidCallback? onLongStart,
         VoidCallback? onLongEnd,
         int flex = 2,
+        int? badge,
       }) => Expanded(
         flex: flex,
         child: GestureDetector(
@@ -495,12 +496,29 @@ class _TarteelBarState extends State<TarteelBar> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    icon,
-                    size: 26,
-                    color: onTap == null
-                        ? widget.textColor.withValues(alpha: 0.3)
-                        : color ?? widget.textColor.withValues(alpha: 0.85),
+                  Badge(
+                    // عدد الأغلاط دائرة حمرة على الأيقونة. الصفر ما يبين
+                    // (الصفر العربي «٠» يبين نقطة، أحمد ٢٤ ك١)
+                    isLabelVisible: (badge ?? 0) > 0,
+                    label: Text(context.num(badge ?? 0)),
+                    textStyle: TextStyle(
+                      fontFamily: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.fontFamily,
+                      fontSize: 12.5,
+                      height: 1.1,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    backgroundColor: TarteelColors.red,
+                    textColor: Colors.white,
+                    offset: const Offset(10, -6),
+                    child: Icon(
+                      icon,
+                      size: 26,
+                      color: onTap == null
+                          ? widget.textColor.withValues(alpha: 0.3)
+                          : color ?? widget.textColor.withValues(alpha: 0.85),
+                    ),
                   ),
                   const SizedBox(height: 2),
                   // كل الأسماء بنفس الحجم وبسطر واحد
@@ -553,10 +571,11 @@ class _TarteelBarState extends State<TarteelBar> {
         children: [
           tool(
             Icons.error_outline_rounded,
-            '${context.tr('tarteel_my_mistakes')} ${context.num(r.mistakes)}',
+            context.tr('tarteel_my_mistakes'),
             widget.onMistakes,
             key: const Key('tarteel_mistakes_btn'),
             color: r.mistakes > 0 ? TarteelColors.red : null,
+            badge: r.mistakes,
           ),
           tool(
             widget.hidden
