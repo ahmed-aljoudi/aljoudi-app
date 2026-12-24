@@ -2068,4 +2068,5 @@ const Map<String, String> kStringsTr = {
   "audio_tafsir_stop": "Tefsiri durdur",
   "audio_tafsir_title": "{s} tefsiri",
   "audio_tafsir_none": "Bu sure için sesli tefsir şu an yok",
+  "tarteel_mistakes_clear_short": "Hepsini sil",
 };

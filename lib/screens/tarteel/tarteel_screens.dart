@@ -185,10 +185,14 @@ class _TarteelMistakesScreenState extends State<TarteelMistakesScreen> {
         title: Text(context.tr('tarteel_my_mistakes')),
         actions: [
           if (all.isNotEmpty)
-            IconButton(
+            // زر بكلمته (كل زر بيه اسمه)، ومسح الكل يسأل قبل
+            TextButton.icon(
               key: const Key('tarteel_mistakes_clear'),
-              tooltip: context.tr('tarteel_mistakes_clear'),
+              style: TextButton.styleFrom(
+                foregroundColor: IconTheme.of(context).color,
+              ),
               icon: const Icon(Icons.delete_sweep_outlined),
+              label: Text(context.tr('tarteel_mistakes_clear_short')),
               onPressed: () async {
                 final ok = await confirmDanger(
                   context,

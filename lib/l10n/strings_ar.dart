@@ -1916,4 +1916,5 @@ const Map<String, String> kStringsAr = {
   "audio_tafsir_stop": "وقّف التفسير",
   "audio_tafsir_title": "تفسير سورة {s}",
   "audio_tafsir_none": "التفسير الصوتي ما متوفر لهاي السورة هسه",
+  "tarteel_mistakes_clear_short": "مسح الكل",
 };
