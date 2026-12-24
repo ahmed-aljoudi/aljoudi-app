@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/ayah_reciters.dart';
 import 'audio_downloads.dart';
+import 'ayat_timing.dart';
 import 'ayah_audio_store.dart';
 import 'media_api.dart';
 import 'quran_service.dart';
@@ -150,6 +151,9 @@ class PlayerService {
     final r = _reciter;
     if (i == null || r == null || i >= _queueSurahs.length) return;
     final surah = _queueSurahs[i];
+    // تلوين الآية وقلب الصفحة ويا السورة الكاملة، إذا عنده توقيت
+    playingAyah.value = null;
+    unawaited(_loadTiming(surah));
     now.value = NowPlaying(
       'سورة ${QuranService.surah(surah).name}',
       r.name,
@@ -175,9 +179,42 @@ class PlayerService {
   }
 
   /// كل ربع دقيقة نحفظ وين وصل بالسورة (حتى يكمل منها بعدين)
+  /// توقيت آيات السورة الشغّالة (إذا القارئ عنده توقيت): (السورة، الآيات)
+  static (int, List<(int, int, int)>)? _timed;
+
+  /// للاختبار: يمثّل توقيت سورة شغّالة
+  @visibleForTesting
+  static void debugTimed(int surah, List<(int, int, int)> t, Duration p) {
+    _timed = (surah, t);
+    _followTiming(p);
+  }
+
+  static void _followTiming(Duration p) {
+    final t = _timed;
+    if (t == null) return;
+    final a = AyatTiming.ayahAt(t.$2, p.inMilliseconds);
+    final v = a == null ? null : (t.$1, a);
+    if (playingAyah.value != v) playingAyah.value = v;
+  }
+
+  static int? _timingWant;
+
+  static Future<void> _loadTiming(int surah) async {
+    final m = _moshaf;
+    _timed = null;
+    _timingWant = surah;
+    if (m == null) return;
+    final t = await AyatTiming.forSurah(m.server, surah);
+    // ما تبدلت السورة أو المصحف وإحنا نجيب
+    if (t.isEmpty || _moshaf != m || _timingWant != surah) return;
+    _timed = (surah, t);
+    _followTiming(player.position);
+  }
+
   static void _onPosition(Duration p) {
     final i = player.currentIndex;
     if (_reciter == null || i == null || i >= _queueSurahs.length) return;
+    _followTiming(p);
     final now = DateTime.now();
     if (now.difference(_lastPosSave).inSeconds < 15) return;
     _lastPosSave = now;
@@ -206,6 +243,8 @@ class PlayerService {
   /// أي تشغيل ثاني يوقف الاستماع الطويل وحفظ مكانه
   static void _resetLong() {
     playingUrl.value = null;
+    _timed = null;
+    _timingWant = null;
     _cont = null;
     _resumeAyahReciter = null;
     _moshaf = null;
