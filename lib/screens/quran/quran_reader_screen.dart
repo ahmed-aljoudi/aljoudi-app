@@ -513,8 +513,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       (!widget.tarteel && PlayerService.playingAyah.value != null);
 
   /// المصحف يقلب ويا التلاوة آية بآية
+  bool _wasListening = false;
   void _followAudio() {
     final a = PlayerService.playingAyah.value;
+    // بدأ أو وكف الاستماع: المصحف المكتوب يبدل المطبوع (ملاحظة أحمد ٢٤ ك١)
+    if (mounted && _listening != _wasListening) {
+      _wasListening = _listening;
+      setState(() {});
+    }
     if (a == null || !mounted) return;
     if (!AppScope.read(context).followAudio) return;
     final p = QuranService.pageOf(a.$1, a.$2);
@@ -888,6 +894,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         : s.quranFontSize,
     palette: pal,
     tajweed: s.tajweedColors,
+    listening: _listening,
     recite: _recitePage == index + _base && !(widget.tarteel && _listenMode)
         ? _recite
         : null,
@@ -1066,6 +1073,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         s.printedMushaf &&
         PrintedMushaf.ready &&
         !widget.tarteel &&
+        !_listening &&
         _recite == null &&
         !s.quranScroll &&
         _only == null &&
@@ -1559,6 +1567,7 @@ class _MushafPage extends StatefulWidget {
     required this.fontSize,
     required this.palette,
     required this.tajweed,
+    this.listening = false,
     this.onlySurah,
     this.onNextSurah,
     this.scroll = false,
@@ -1598,6 +1607,10 @@ class _MushafPage extends StatefulWidget {
   final double fontSize;
   final MushafPalette palette;
   final bool tajweed;
+
+  /// يسمع ويا المصحف: دائماً المصحف المكتوب (الخط يكبر، والآية تتلوّن)،
+  /// مو صورة الصفحة المطبوعة
+  final bool listening;
   @override
   State<_MushafPage> createState() => _MushafPageState();
 }
@@ -1706,6 +1719,7 @@ class _MushafPageState extends State<_MushafPage> {
     return s.printedMushaf &&
         PrintedMushaf.ready &&
         widget.recite == null &&
+        !widget.listening &&
         !widget.tarteel &&
         !widget.scroll &&
         widget.onlySurah == null &&

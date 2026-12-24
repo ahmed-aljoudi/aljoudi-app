@@ -41,7 +41,11 @@ void main() {
     tmp.deleteSync(recursive: true);
   });
 
-  Future<SettingsService> pump(WidgetTester t, Size size) async {
+  Future<SettingsService> pump(
+    WidgetTester t,
+    Size size, {
+    (int, int)? listenFrom,
+  }) async {
     SharedPreferences.setMockInitialValues({
       'language': 'ar',
       'onboardingDone': true,
@@ -55,9 +59,9 @@ void main() {
         settings: s,
         child: MaterialApp(
           theme: AppTheme.light(font: AppTheme.fontFor('ar')),
-          home: const Directionality(
+          home: Directionality(
             textDirection: TextDirection.rtl,
-            child: QuranReaderScreen(initialPage: 187),
+            child: QuranReaderScreen(initialPage: 187, listenFrom: listenFrom),
           ),
         ),
       ),
@@ -114,6 +118,33 @@ void main() {
     ).readAsStringSync();
     expect(src.contains("ValueKey('back_to_playing')"), isTrue);
     expect(src.contains('_goTo(p, animate: true)'), isTrue);
+    await finish(t);
+  });
+
+  testWidgets('صوت مع مصحف: المصحف المكتوب مو صورة، والتكبير يكبّر الخط', (
+    t,
+  ) async {
+    final s = await pump(t, const Size(412, 900), listenFrom: (9, 1));
+    expect(find.byKey(const ValueKey('printed_page_187')), findsNothing);
+    expect(find.byType(PrintedPage), findsNothing);
+    final before = s.quranFontSize;
+    await t.tap(find.byKey(const ValueKey('quran_font_bigger')));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(s.quranFontSize, greaterThan(before));
+    await finish(t);
+  });
+
+  testWidgets('قراءة لحالها وبدت التلاوة: يتحول للمكتوب، ووكفت: يرجع المطبوع', (
+    t,
+  ) async {
+    await pump(t, const Size(412, 900));
+    expect(find.byType(PrintedPage), findsOneWidget);
+    PlayerService.playingAyah.value = (9, 1);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byType(PrintedPage), findsNothing);
+    PlayerService.playingAyah.value = null;
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byType(PrintedPage), findsOneWidget);
     await finish(t);
   });
 }
