@@ -1358,7 +1358,12 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                       onMistakes: () => Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const TarteelMistakesScreen(),
+                          builder: (_) => TarteelMistakesScreen(
+                            current: {
+                              for (final e in _recite!.mistakeLog.entries)
+                                e.key: List.of(e.value),
+                            },
+                          ),
                         ),
                       ),
                       onNext: _page < _base + _count - 1

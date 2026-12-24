@@ -441,12 +441,16 @@ class ReciteSession extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// مساعدة: تطلع الكلمة الجاية (وتنحسب)
+  /// كم مرة كشف كلمة أو آية (عدد لوحده، مو غلط). الكلمة المكشوفة تنضاف
+  /// لقائمة المراجعة بس ما تنحسب بـ«أغلاطي» (أحمد ٢٤ ك١)
+  int helps = 0;
+
+  /// مساعدة: تطلع الكلمة الجاية (تنحسب مساعدة)
   void help() {
     if (done) return;
     startedAt ??= pos;
     helped.add(pos);
-    mistakes++;
+    helps++;
     _logMistake(pos);
     pos++;
     wrongAt = null;
@@ -467,12 +471,12 @@ class ReciteSession extends ChangeNotifier {
     }
   }
 
-  /// مساعدة: تكشف باقي الآية مرة وحدة (تنحسب غلطة وحدة)
+  /// مساعدة: تكشف باقي الآية مرة وحدة (تنحسب مساعدة وحدة)
   void helpAyah() {
     if (done) return;
     startedAt ??= pos;
     final a = ayahAt(pos);
-    mistakes++;
+    helps++;
     while (!done && ayahAt(pos) == a) {
       helped.add(pos);
       _logMistake(pos);

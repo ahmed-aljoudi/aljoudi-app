@@ -142,4 +142,38 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     expect(s.tarteelFontSize, 40);
   });
+
+  testWidgets(
+    '1.14.2: «اكشف كلمة» مساعدة مو غلطة، و«أغلاطي» يبين أغلاط الصفحة',
+    (t) async {
+      await open(t);
+      await t.tap(find.byKey(const Key('tarteel_help')));
+      await t.pump(const Duration(milliseconds: 300));
+      final r = ReciteSession.debugLast!;
+      expect(r.helps, 1);
+      expect(r.mistakes, 0);
+      // «أغلاطي» بقت صح خضرة، والكشف عدده على المصباح
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('tarteel_mistakes_btn')),
+          matching: find.byIcon(Icons.check_rounded),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('tarteel_help')),
+          matching: find.text('١'),
+        ),
+        findsOneWidget,
+      );
+      // القائمة تبين كلمة هاي الصفحة حتى قبل ما تنحفظ
+      await t.tap(find.byKey(const Key('tarteel_mistakes_btn')));
+      for (var i = 0; i < 4; i++) {
+        await t.pump(const Duration(milliseconds: 250));
+      }
+      expect(find.textContaining('ماكو أغلاط'), findsNothing);
+      expect(find.textContaining('البقرة'), findsWidgets);
+    },
+  );
 }

@@ -271,9 +271,9 @@ class Tajweed {
   }
 
   /// علامة تتركّب على الحرف اللي قبلها (حركة، ألف صغيرة، مدّ، علامات المصحف)
-  static final _mark = RegExp(
-    r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]',
-  );
+  /// كل علامة تتركّب (\p{M}) وكل حرف خفي (\p{Cf} مثل ZWJ وCGJ):
+  /// ما تقدر تبدي قطعة لوحدها، وإلا الشاشة ترسم دائرة منقطة
+  static final _mark = RegExp(r'[\p{M}\p{Cf}]', unicode: true);
 
   /// إذا قطعة ملوّنة تبدي بعلامة (مثل الألف الصغيرة بـ ٱلصَّلَوٰةَ)،
   /// الشاشة ترسمها على دائرة منقطة لأنها انفصلت عن حرفها.
@@ -283,12 +283,13 @@ class Tajweed {
     final out = <TajweedPiece>[];
     for (final p in pieces) {
       var text = p.text;
-      if (out.isNotEmpty && text.isNotEmpty && _mark.hasMatch(text[0])) {
+      // «while» مو «if»: إذا القطعة اللي قبل كلها علامات، نرجع لورا أكثر
+      while (out.isNotEmpty && _startsWithMark(text)) {
         final prev = out.removeLast();
         final t = prev.text;
         // آخر حرف أساسي بالقطعة اللي قبل، ويا كل العلامات اللي بعده
         var cut = t.length;
-        while (cut > 0 && _mark.hasMatch(t[cut - 1])) {
+        while (cut > 0 && _isMark(t.codeUnitAt(cut - 1))) {
           cut--;
         }
         if (cut > 0) cut--;
@@ -299,6 +300,19 @@ class Tajweed {
       out.add(TajweedPiece(text, p.rule));
     }
     return out;
+  }
+
+  static bool _isMark(int unit) => _mark.hasMatch(String.fromCharCode(unit));
+
+  static bool _startsWithMark(String t) =>
+      t.isNotEmpty && _mark.hasMatch(String.fromCharCode(t.runes.first));
+
+  /// للفحص: هل اكو قطعة (غير الأولى) تبدي بعلامة أو حرف خفي؟
+  static bool hasOrphanMark(List<TajweedPiece> pieces) {
+    for (var i = 1; i < pieces.length; i++) {
+      if (_startsWithMark(pieces[i].text)) return true;
+    }
+    return false;
   }
 
   /// يشيل البسملة (أول ٤ كلمات) من الآية الأولى بالسور

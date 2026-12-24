@@ -146,7 +146,11 @@ class _PageRow extends StatelessWidget {
 
 /// أغلاطي: الآيات اللي غلط بيها، الأكثر أول، وكل وحدة تنفتح تسميعها
 class TarteelMistakesScreen extends StatefulWidget {
-  const TarteelMistakesScreen({super.key});
+  const TarteelMistakesScreen({super.key, this.current = const {}});
+
+  /// أغلاط الصفحة المفتوحة هسه (بعدها ما انحفظت بالسجل): تطلع ويا الباقي
+  /// حتى العدد الأحمر بالشريط والقائمة هنا يتطابقون
+  final Map<(int, int), List<String>> current;
 
   @override
   State<TarteelMistakesScreen> createState() => _TarteelMistakesScreenState();
@@ -176,7 +180,19 @@ class _TarteelMistakesScreenState extends State<TarteelMistakesScreen> {
   @override
   Widget build(BuildContext context) {
     final log = AppScope.of(context).tarteel;
-    final all = log.mistakeList;
+    final all = [
+      // أغلاط هاي الصفحة أول شي (وإذا نفس الآية بالسجل، تنجمع وياها)
+      for (final e in widget.current.entries)
+        if (!log.mistakes.containsKey('${e.key.$1}:${e.key.$2}'))
+          TarteelMistake(
+            e.key.$1,
+            e.key.$2,
+            count: e.value.isEmpty ? 1 : e.value.length,
+            times: 1,
+            words: List.of(e.value),
+          ),
+      ...log.mistakeList,
+    ];
     final repeated = log.repeatedMistakes;
     final list = _repeatedOnly ? repeated : all;
     return Scaffold(

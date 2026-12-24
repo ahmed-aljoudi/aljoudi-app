@@ -142,12 +142,18 @@ void main() {
       r.dispose();
     });
 
-    test('المساعدة تكشف الكلمة الجاية وتنحسب', () {
+    test('المساعدة تكشف الكلمة الجاية وتنحسب مساعدة مو غلطة', () {
       final r = ReciteSession(reciteChunksFor(QuranService.page(604)));
       r.help();
       expect(r.pos, 1);
       expect(r.helped, {0});
-      expect(r.mistakes, 1);
+      expect(r.mistakes, 0);
+      expect(r.helps, 1);
+      // الكلمة تنضاف لقائمة المراجعة
+      expect(r.mistakeLog, isNotEmpty);
+      r.helpAyah();
+      expect(r.helps, 2);
+      expect(r.mistakes, 0);
       r.dispose();
     });
   });

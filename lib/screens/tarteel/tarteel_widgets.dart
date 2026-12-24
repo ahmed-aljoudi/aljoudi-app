@@ -475,6 +475,7 @@ class _TarteelBarState extends State<TarteelBar> {
         VoidCallback? onLongEnd,
         int flex = 2,
         int? badge,
+        int hints = 0,
       }) => Expanded(
         flex: flex,
         child: GestureDetector(
@@ -543,12 +544,28 @@ class _TarteelBarState extends State<TarteelBar> {
                             ),
                     )
                   else
-                    Icon(
-                      icon,
-                      size: 26,
-                      color: onTap == null
-                          ? widget.textColor.withValues(alpha: 0.3)
-                          : color ?? widget.textColor.withValues(alpha: 0.85),
+                    Badge(
+                      // «اكشف كلمة»: كم مرة كشف (مساعدات، مو أغلاط)
+                      isLabelVisible: hints > 0,
+                      label: Text(context.num(hints)),
+                      textStyle: TextStyle(
+                        fontFamily: Theme.of(
+                          context,
+                        ).textTheme.bodyMedium?.fontFamily,
+                        fontSize: 12,
+                        height: 1.1,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      backgroundColor: const Color(0xFFB7791F),
+                      textColor: Colors.white,
+                      offset: const Offset(10, -6),
+                      child: Icon(
+                        icon,
+                        size: 26,
+                        color: onTap == null
+                            ? widget.textColor.withValues(alpha: 0.3)
+                            : color ?? widget.textColor.withValues(alpha: 0.85),
+                      ),
                     ),
                   const SizedBox(height: 2),
                   // كل الأسماء بنفس الحجم وبسطر واحد
@@ -626,6 +643,7 @@ class _TarteelBarState extends State<TarteelBar> {
             r.done ? null : r.help,
             key: const Key('tarteel_help'),
             color: const Color(0xFFE8B21E),
+            hints: r.helps,
           ),
           tool(
             Icons.replay_rounded,
