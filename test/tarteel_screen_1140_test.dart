@@ -1,0 +1,101 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+// 1.14.0: شاشة الترتيل الجديدة، ضغطة ضغطة
+import 'package:aljoodi/app.dart';
+import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
+import 'package:aljoodi/services/quran_service.dart';
+import 'package:aljoodi/services/recite_session.dart';
+import 'package:aljoodi/services/settings_service.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hijri/hijri_calendar.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+void main() {
+  setUpAll(() async {
+    tzdata.initializeTimeZones();
+    await initializeDateFormatting();
+    HijriCalendar.setLocal('ar');
+    await QuranService.load();
+  });
+
+  Future<SettingsService> open(WidgetTester t) async {
+    t.view.physicalSize = const Size(360 * 3, 720 * 3);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'onboardingDone': true,
+      'language': 'ar',
+      'quranFullScreen': false,
+      'tarteelHide': true,
+    });
+    QuranReaderScreenDebug.trackReady = false;
+    addTearDown(() => QuranReaderScreenDebug.trackReady = null);
+    final s = SettingsService(await SharedPreferences.getInstance());
+    await t.runAsync(() async {
+      await t.pumpWidget(AljoodiApp(settings: s));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await t.pump(const Duration(milliseconds: 500));
+    final ctx = t.element(find.byType(Scaffold).first);
+    Navigator.of(ctx).push(
+      MaterialPageRoute(
+        builder: (_) => const QuranReaderScreen(initialPage: 2, tarteel: true),
+      ),
+    );
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    return s;
+  }
+
+  testWidgets('«المزيد» بمكان واحد، وبيه الحفظ والإعدادات', (t) async {
+    final s = await open(t);
+    expect(find.byKey(const Key('tarteel_top_more')), findsNothing);
+    expect(find.text('المزيد'), findsOneWidget);
+    await t.tap(find.byKey(const Key('tarteel_more')));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const Key('tarteel_mark')), findsOneWidget);
+    expect(find.byKey(const Key('tarteel_settings')), findsOneWidget);
+    // خط الفحص أكبر من خط التطبيق، فالقائمة تنسحب لحد الزر
+    await t.ensureVisible(find.byKey(const Key('tarteel_mark')));
+    await t.pump(const Duration(milliseconds: 200));
+    await t.tap(find.byKey(const Key('tarteel_mark')));
+    for (var i = 0; i < 4; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text('انحفظت العلامة'), findsOneWidget);
+    expect(s.isBookmarked(2), isTrue, reason: s.bookmarks.toString());
+  });
+
+  testWidgets('قبل البدي: «أغلاطي ٠» و«اضغط وابدأ» وسطر يكلك شلون', (t) async {
+    await open(t);
+    expect(find.text('أغلاطي ٠'), findsOneWidget);
+    expect(find.text('اضغط وابدأ'), findsOneWidget);
+    expect(
+      find.text('اضغط المايك واقرأ، وكل كلمة تقرأها تنكتب بالصفحة'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('الكلمة الذهبية «راجعها» ما تنحسب غلطة', (t) async {
+    await open(t);
+    final r = ReciteSession.debugLast!;
+    r.acceptTracked(0, 0);
+    r.acceptTracked(1, 1, review: true);
+    r.acceptTracked(2, 2, missed: true);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(r.pos, 3);
+    expect(r.review, {1});
+    expect(r.mistakes, 1);
+    expect(r.erred.keys, [2]);
+    expect(find.text('أغلاطي ١'), findsOneWidget);
+    r.trackedWrong();
+    r.trackedWrong();
+    expect(r.mistakes, 2, reason: 'نفس المكان ينحسب مرة وحدة');
+  });
+}

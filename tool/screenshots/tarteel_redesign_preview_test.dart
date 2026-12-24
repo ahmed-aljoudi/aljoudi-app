@@ -175,4 +175,16 @@ void main() {
       },
     );
   });
+
+  testWidgets('tr_07_more_menu', (t) async {
+    await shot(
+      t,
+      'tr_07_more_menu',
+      const QuranReaderScreen(initialPage: 2, tarteel: true),
+      () async {
+        await t.tap(find.byKey(const Key('tarteel_more')));
+        await t.pump(const Duration(milliseconds: 500));
+      },
+    );
+  });
 }
