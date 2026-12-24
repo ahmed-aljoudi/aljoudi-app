@@ -1912,4 +1912,8 @@ const Map<String, String> kStringsAr = {
   "tarteel_zoom_out": "صغّر",
   "tarteel_word_btn": "اكشف كلمة",
   "lessons_hadith": "من السنة: {h}",
+  "audio_tafsir_play": "اسمع تفسير السورة",
+  "audio_tafsir_stop": "وقّف التفسير",
+  "audio_tafsir_title": "تفسير سورة {s}",
+  "audio_tafsir_none": "التفسير الصوتي ما متوفر لهاي السورة هسه",
 };

@@ -227,4 +227,83 @@ class MediaApi {
     _tv = list;
     return list;
   }
+
+  // ---------------- التفسير الصوتي (mp3quran.net) ----------------
+
+  /// التفاسير الصوتية: [(رقم، اسم)]. نقرا الشكل بحذر لأن الواجهة ممكن تتغير
+  static List<(int, String)> parseAudioTafsirs(Object? data) {
+    final out = <(int, String)>[];
+    final list = data is Map
+        ? (data['tafasir'] ?? data['tafsir'] ?? data['data'])
+        : data;
+    final items = list is Map ? (list['soar'] ?? list.values.toList()) : list;
+    if (items is! List) return out;
+    for (final e in items) {
+      if (e is! Map) continue;
+      final id = int.tryParse('${e['id'] ?? e['tafsir_id'] ?? ''}');
+      final name = '${e['name'] ?? e['title'] ?? ''}'.trim();
+      if (id == null || name.isEmpty) continue;
+      out.add((id, name));
+    }
+    return out;
+  }
+
+  /// رابط ملف تفسير السورة من جواب الواجهة. يدور بكل الجواب على رابط mp3
+  /// يخص السورة (sura_id أو اسم الملف ١١٤.mp3)
+  static String? parseAudioTafsirUrl(Object? data, int surah) {
+    final found = <Map>[];
+    void walk(Object? x) {
+      if (x is Map) {
+        final u = x['url'];
+        if (u is String && u.toLowerCase().endsWith('.mp3')) found.add(x);
+        for (final v in x.values) {
+          walk(v);
+        }
+      } else if (x is List) {
+        for (final v in x) {
+          walk(v);
+        }
+      }
+    }
+
+    walk(data);
+    final three = surah.toString().padLeft(3, '0');
+    bool fits(Map m) {
+      final id = int.tryParse(
+        '${m['sura_id'] ?? m['surah'] ?? m['sura'] ?? ''}',
+      );
+      if (id != null) return id == surah;
+      final u = '${m['url']}';
+      return u.endsWith('/$three.mp3') || u.endsWith('/$surah.mp3');
+    }
+
+    for (final m in found) {
+      if (fits(m)) {
+        final u = '${m['url']}';
+        return u.startsWith('http://') ? 'https://${u.substring(7)}' : u;
+      }
+    }
+    return null;
+  }
+
+  static List<(int, String)>? _audioTafsirs;
+
+  static Future<List<(int, String)>> audioTafsirs() async {
+    if (_audioTafsirs != null) return _audioTafsirs!;
+    final data = await _getJson('/tafasir?language=ar', 'tafasir_audio');
+    return _audioTafsirs = parseAudioTafsirs(data);
+  }
+
+  /// رابط تفسير السورة الصوتي (أول تفسير بالقائمة)، أو null إذا ما متوفر
+  static Future<(String, String)?> audioTafsirFor(int surah) async {
+    final list = await audioTafsirs();
+    if (list.isEmpty) return null;
+    final (id, name) = list.first;
+    final data = await _getJson(
+      '/tafsir?tafsir=$id&sura=$surah&language=ar',
+      'tafsir_audio_${id}_$surah',
+    );
+    final url = parseAudioTafsirUrl(data, surah);
+    return url == null ? null : (url, name);
+  }
 }

@@ -47,6 +47,9 @@ class PlayerService {
   /// الصوت شغّال هسه (مو موقّف). الموقّف ما يحسب استماع، حتى ترجع القراءة
   /// تحفظ «آخر صفحة» وتبين المصحف اللي يقرا بيه
   static final ValueNotifier<bool> isPlaying = ValueNotifier(false);
+
+  /// الرابط اللي شغّلته playUrl (حتى زر «اسمع التفسير» يعرف إنه هو اللي شغّال)
+  static final ValueNotifier<String?> playingUrl = ValueNotifier(null);
   static List<(int, int)?> _queueAyahs = const [];
   static void Function(int surah, int ayah)? onAyahHeard;
 
@@ -104,6 +107,7 @@ class PlayerService {
         // خلصت التلاوة: الشريط يختفي وحده
         if (st == ProcessingState.completed) {
           playingAyah.value = null;
+          playingUrl.value = null;
           now.value = null;
         }
       });
@@ -201,6 +205,7 @@ class PlayerService {
 
   /// أي تشغيل ثاني يوقف الاستماع الطويل وحفظ مكانه
   static void _resetLong() {
+    playingUrl.value = null;
     _cont = null;
     _resumeAyahReciter = null;
     _moshaf = null;
@@ -502,15 +507,21 @@ class PlayerService {
     unawaited(player.play());
   }
 
-  /// يسمّع ملف صوت من النت مرة وحدة (مثلاً تجربة أذان قبل تنزيله)
-  static Future<void> playUrl(String url, String title) async {
+  /// يسمّع ملف صوت من النت مرة وحدة (مثلاً تجربة أذان قبل تنزيله).
+  /// [subtitle] إذا انطى، يطلع بالمشغّل الصغير ويوكّفه منه (مثل التفسير)
+  static Future<void> playUrl(
+    String url,
+    String title, {
+    String? subtitle,
+  }) async {
     await init();
     _resetLong();
     _reciter = null;
     _queueSurahs = const [];
     _queueAyahs = const [];
     playingAyah.value = null;
-    now.value = null;
+    now.value = subtitle == null ? null : NowPlaying(title, subtitle);
+    playingUrl.value = url;
     await player.setLoopMode(LoopMode.off);
     await player.setSpeed(1);
     await player.setAudioSource(

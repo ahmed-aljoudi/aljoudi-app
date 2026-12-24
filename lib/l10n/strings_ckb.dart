@@ -2080,4 +2080,8 @@ const Map<String, String> kStringsCkb = {
   "tarteel_zoom_out": "بچووک",
   "tarteel_word_btn": "وشەی دواتر",
   "lessons_hadith": "لە سوننەت: {h}",
+  "audio_tafsir_play": "گوێ لە تەفسیری سوورەت بگرە",
+  "audio_tafsir_stop": "تەفسیر ڕاگرە",
+  "audio_tafsir_title": "تەفسیری {s}",
+  "audio_tafsir_none": "تەفسیری دەنگی بۆ ئەم سوورەتە ئێستا نییە",
 };

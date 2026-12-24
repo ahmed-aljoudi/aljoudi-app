@@ -1,0 +1,125 @@
+// 1.14.1: «اسمع تفسير السورة» من mp3quran.net (التفسير الصوتي)
+import 'package:aljoodi/screens/quran/verse_sheet.dart';
+import 'package:aljoodi/services/media_api.dart';
+import 'package:aljoodi/services/quran_service.dart';
+import 'package:aljoodi/services/settings_service.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await QuranService.load();
+  });
+
+  test('قائمة التفاسير الصوتية: الشكل المكتوب بالواجهة وأشكال قريبة', () {
+    expect(
+      MediaApi.parseAudioTafsirs({
+        'tafasir': [
+          {'id': 1, 'name': 'الخلاصة من تفسير الطبري', 'url': 'x'},
+          {'id': '2', 'name': ' تفسير ثاني '},
+          {'name': 'بلا رقم'},
+        ],
+      }),
+      [(1, 'الخلاصة من تفسير الطبري'), (2, 'تفسير ثاني')],
+    );
+    expect(
+      MediaApi.parseAudioTafsirs({
+        'tafasir': {
+          'soar': [
+            {'id': 1, 'name': 'الطبري'},
+          ],
+        },
+      }),
+      [(1, 'الطبري')],
+    );
+    expect(MediaApi.parseAudioTafsirs({'x': 1}), isEmpty);
+    expect(MediaApi.parseAudioTafsirs(null), isEmpty);
+  });
+
+  test('رابط تفسير السورة: نختار ملف السورة نفسها بس', () {
+    final data = {
+      'tafasir': {
+        'name': 'الطبري',
+        'soar': [
+          {
+            'id': 1,
+            'tafsir_id': 1,
+            'name': 'الفلق',
+            'url': 'https://server17.mp3quran.net/tafseer/tabri/113.mp3',
+            'sura_id': 113,
+          },
+          {
+            'id': 2,
+            'tafsir_id': 1,
+            'name': 'الناس',
+            'url': 'http://server17.mp3quran.net/tafseer/tabri/114.mp3',
+            'sura_id': 114,
+          },
+        ],
+      },
+    };
+    expect(
+      MediaApi.parseAudioTafsirUrl(data, 114),
+      'https://server17.mp3quran.net/tafseer/tabri/114.mp3',
+    );
+    expect(
+      MediaApi.parseAudioTafsirUrl(data, 113),
+      'https://server17.mp3quran.net/tafseer/tabri/113.mp3',
+    );
+    expect(MediaApi.parseAudioTafsirUrl(data, 2), isNull);
+    // بدون sura_id: من اسم الملف
+    expect(
+      MediaApi.parseAudioTafsirUrl([
+        {'url': 'https://s.mp3quran.net/t/001.mp3'},
+      ], 1),
+      'https://s.mp3quran.net/t/001.mp3',
+    );
+    expect(MediaApi.parseAudioTafsirUrl({'tafasir': []}, 1), isNull);
+  });
+
+  testWidgets('زر «اسمع تفسير السورة» بتبويب التفسير، وبلا نت يكول ما متوفر', (
+    t,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'language': 'ar',
+      'onboardingDone': true,
+    });
+    final s = SettingsService(await SharedPreferences.getInstance());
+    await t.binding.setSurfaceSize(const Size(412, 1400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      AppScope(
+        settings: s,
+        child: MaterialApp(
+          home: Scaffold(
+            body: VerseSheet(
+              surah: 114,
+              ayah: 1,
+              text: 'قل أعوذ برب الناس',
+              reference: 'الناس ١',
+              onShare: (_) async {},
+              onCopy: () async {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pump();
+    expect(find.byKey(const ValueKey('audio_tafsir')), findsNothing);
+    await t.tap(find.byKey(const ValueKey('verse_quick_tafsir')));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('audio_tafsir')), findsOneWidget);
+    expect(find.text('اسمع تفسير السورة'), findsOneWidget);
+    await t.runAsync(() async {
+      await t.tap(find.byKey(const ValueKey('audio_tafsir')));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
+    await t.pump(const Duration(milliseconds: 300));
+    expect(
+      find.text('التفسير الصوتي ما متوفر لهاي السورة هسه'),
+      findsOneWidget,
+    );
+  });
+}

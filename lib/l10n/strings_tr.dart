@@ -2064,4 +2064,8 @@ const Map<String, String> kStringsTr = {
   "tarteel_zoom_out": "Küçült",
   "tarteel_word_btn": "Sonraki kelime",
   "lessons_hadith": "Sünnetten: {h}",
+  "audio_tafsir_play": "Surenin tefsirini dinle",
+  "audio_tafsir_stop": "Tefsiri durdur",
+  "audio_tafsir_title": "{s} tefsiri",
+  "audio_tafsir_none": "Bu sure için sesli tefsir şu an yok",
 };

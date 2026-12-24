@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../config/media_config.dart';
 import '../../data/ayah_reciters.dart';
+import '../../services/media_api.dart';
 import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
 import '../../config/library_config.dart';
@@ -331,20 +332,28 @@ class _VerseSheetState extends State<VerseSheet> {
                       height: 2,
                     ),
                   ),
-                  _Tab.tafsir => _EditionText(
-                    key: ValueKey('t${s.tafsirId}'),
-                    editions: [
-                      // المختصر أول شي، وترجمته بلغة التطبيق إذا موجودة
-                      LibraryConfig.mukhtasar,
-                      ...QuranTextApi.mukhtasarTranslations(s.language),
-                      ...MediaConfig.tafsirs,
-                      ...LibraryConfig.tafsirs.skip(1).take(3),
+                  _Tab.tafsir => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // تفسير السورة بالصوت، والتشغيل والإيقاف بنفس الزر
+                      _AudioTafsirButton(surah: widget.surah),
+                      const SizedBox(height: 8),
+                      _EditionText(
+                        key: ValueKey('t${s.tafsirId}'),
+                        editions: [
+                          // المختصر أول شي، وترجمته بلغة التطبيق إذا موجودة
+                          LibraryConfig.mukhtasar,
+                          ...QuranTextApi.mukhtasarTranslations(s.language),
+                          ...MediaConfig.tafsirs,
+                          ...LibraryConfig.tafsirs.skip(1).take(3),
+                        ],
+                        type: 'tafsir',
+                        selected: s.tafsirId,
+                        onSelect: s.setTafsirId,
+                        surah: widget.surah,
+                        ayah: widget.ayah,
+                      ),
                     ],
-                    type: 'tafsir',
-                    selected: s.tafsirId,
-                    onSelect: s.setTafsirId,
-                    surah: widget.surah,
-                    ayah: widget.ayah,
                   ),
                   _Tab.translation => _EditionText(
                     key: ValueKey('r${s.translationId}'),
@@ -922,4 +931,75 @@ class _AyahRulesSheetState extends State<AyahRulesSheet> {
       ),
     );
   }
+}
+
+/// «اسمع تفسير السورة»: تفسير صوتي من mp3quran.net. نفس الزر يشغّل ويوكّف
+class _AudioTafsirButton extends StatefulWidget {
+  const _AudioTafsirButton({required this.surah});
+  final int surah;
+  @override
+  State<_AudioTafsirButton> createState() => _AudioTafsirButtonState();
+}
+
+class _AudioTafsirButtonState extends State<_AudioTafsirButton> {
+  bool _busy = false;
+  String? _url;
+
+  Future<void> _tap() async {
+    final mine = _url != null && PlayerService.playingUrl.value == _url;
+    if (mine) {
+      await PlayerService.stop();
+      return;
+    }
+    setState(() => _busy = true);
+    (String, String)? t;
+    try {
+      t = await MediaApi.audioTafsirFor(widget.surah);
+    } catch (_) {
+      t = null;
+    }
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (t == null) {
+      showSnack(context, context.tr('audio_tafsir_none'));
+      return;
+    }
+    _url = t.$1;
+    final name = context.surahName(
+      widget.surah,
+      QuranService.surah(widget.surah).name,
+    );
+    try {
+      await PlayerService.playUrl(
+        t.$1,
+        context.tr('audio_tafsir_title', {'s': name}),
+        subtitle: t.$2,
+      );
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<String?>(
+    valueListenable: PlayerService.playingUrl,
+    builder: (context, playing, _) {
+      final on = _url != null && playing == _url;
+      return OutlinedButton.icon(
+        key: const ValueKey('audio_tafsir'),
+        onPressed: _busy ? null : _tap,
+        icon: _busy
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Icon(on ? Icons.stop_rounded : Icons.headphones_rounded),
+        label: Text(
+          context.tr(on ? 'audio_tafsir_stop' : 'audio_tafsir_play'),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+      );
+    },
+  );
 }

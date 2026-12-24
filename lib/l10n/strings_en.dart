@@ -1984,4 +1984,8 @@ const Map<String, String> kStringsEn = {
   "tarteel_zoom_out": "Smaller",
   "tarteel_word_btn": "Next word",
   "lessons_hadith": "From the Sunnah: {h}",
+  "audio_tafsir_play": "Listen to the surah's tafsir",
+  "audio_tafsir_stop": "Stop the tafsir",
+  "audio_tafsir_title": "Tafsir of {s}",
+  "audio_tafsir_none": "Audio tafsir isn't available for this surah right now",
 };
