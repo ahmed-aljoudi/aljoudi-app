@@ -89,16 +89,20 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('الشريط فوك ثابت ما يختفي حتى لو الشاشة الكاملة مختارة', (
+  testWidgets('الشاشة كلها للقرآن: الشريط يختفي، ودكّة خفيفة ترجّعه', (
     tester,
   ) async {
     await pumpReader(tester, page: 50);
+    // أول ما ينفتح يبين الشريط حتى يعرف مكانه
     expect(find.byType(AppBar), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
-    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(AppBar), findsNothing);
     await tester.tapAt(const Offset(3, 450));
     await tester.pump();
     expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byKey(const ValueKey('exit_app')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.byType(AppBar), findsNothing);
     await finish(tester);
   });
 
@@ -133,10 +137,12 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('الشاشة كاملة مطفية: الأزرار تبقى', (tester) async {
-    await pumpReader(tester, page: 50, prefs: {'quranFullScreen': false});
-    await tester.pump(const Duration(seconds: 5));
+  testWidgets('دكّة ثانية والشريط ظاهر: يختفي', (tester) async {
+    await pumpReader(tester, page: 50);
     expect(find.byType(AppBar), findsOneWidget);
+    await tester.tapAt(const Offset(3, 450));
+    await tester.pump();
+    expect(find.byType(AppBar), findsNothing);
     await finish(tester);
   });
 }

@@ -14,6 +14,7 @@ class JAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.bottom,
     this.leading,
     this.titleSpacing,
+    this.toolbarHeight,
   });
 
   final Widget? title;
@@ -22,9 +23,13 @@ class JAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? leading;
   final double? titleSpacing;
 
+  /// شريط أوطى (مثل المصحف بالوضع العرضي)
+  final double? toolbarHeight;
+
   @override
-  Size get preferredSize =>
-      Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0));
+  Size get preferredSize => Size.fromHeight(
+    (toolbarHeight ?? kToolbarHeight) + (bottom?.preferredSize.height ?? 0),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +37,7 @@ class JAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: title,
       leading: leading,
       titleSpacing: titleSpacing,
+      toolbarHeight: toolbarHeight,
       bottom: bottom,
       actions: [...?actions, const ExitAppButton()],
     );

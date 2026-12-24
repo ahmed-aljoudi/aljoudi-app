@@ -146,36 +146,40 @@ void main() {
     expect(style.contains('TextDecoration.underline'), isFalse);
   });
 
-  test('الشريط بترتيب الفيديو، والنموذج الأدق ينعرض على الواي فاي بس', () {
-    final w = File(
-      'lib/screens/tarteel/tarteel_widgets.dart',
-    ).readAsStringSync();
-    final order = [
-      'tarteel_mistakes_btn',
-      'tarteel_show_ayah',
-      'tarteel_eye',
-      "Key('tarteel_back')",
-      'tarteel_back_page',
-      'tarteel_more',
-    ].map(w.indexOf).toList();
-    expect(order.every((i) => i > 0), isTrue);
-    for (var i = 1; i < order.length; i++) {
-      expect(order[i], greaterThan(order[i - 1]));
-    }
-    final r = File(
-      'lib/screens/quran/quran_reader_screen.dart',
-    ).readAsStringSync();
-    expect(r, contains('SystemService.onWifi()'));
-    expect(r, contains('tarteelBaseOffered'));
-    final m = File(
-      'android/app/src/main/kotlin/com/aljoodi/app/MainActivity.kt',
-    ).readAsStringSync();
-    expect(m, contains('"onWifi"'));
-    expect(
-      File('android/app/src/main/AndroidManifest.xml').readAsStringSync(),
-      contains('ACCESS_NETWORK_STATE'),
-    );
-  });
+  test(
+    'الشريط صف واحد مرتّب (أحمد ٢٤ ك١)، والنموذج الأدق على الواي فاي بس',
+    () {
+      final w = File(
+        'lib/screens/tarteel/tarteel_widgets.dart',
+      ).readAsStringSync();
+      // بالصف: أغلاطي، أخفِ الآيات، المايك بالنص، رجوع آية، المزيد
+      final rowAt = w.indexOf('final row = Row(');
+      final order = [
+        'tarteel_mistakes_btn',
+        'tarteel_eye',
+        'mic,',
+        "Key('tarteel_back')",
+        'more,',
+      ].map((k) => w.indexOf(k, rowAt)).toList();
+      expect(order.every((i) => i > 0), isTrue);
+      for (var i = 1; i < order.length; i++) {
+        expect(order[i], greaterThan(order[i - 1]));
+      }
+      final r = File(
+        'lib/screens/quran/quran_reader_screen.dart',
+      ).readAsStringSync();
+      expect(r, contains('SystemService.onWifi()'));
+      expect(r, contains('tarteelBaseOffered'));
+      final m = File(
+        'android/app/src/main/kotlin/com/aljoodi/app/MainActivity.kt',
+      ).readAsStringSync();
+      expect(m, contains('"onWifi"'));
+      expect(
+        File('android/app/src/main/AndroidManifest.xml').readAsStringSync(),
+        contains('ACCESS_NETWORK_STATE'),
+      );
+    },
+  );
 
   test('علامة التوقف وحدة: من تحطها على ١٤ تروح من ٧', () async {
     SharedPreferences.setMockInitialValues({});

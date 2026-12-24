@@ -262,6 +262,14 @@ class SettingsService extends ChangeNotifier {
 
   /// المصحف المطبوع: صفحات مصحف المدينة من مجمع الملك فهد بدل الخط
   /// (اختياري، والصفحات تنزل بس لمن يختارها)
+  /// تكبير صفحة المصحف المطبوع من أزرار الشريط فوق (١ = حجم الصفحة)
+  double get printedZoom =>
+      (_prefs.getDouble('printedZoom') ?? 1.0).clamp(1.0, 2.5).toDouble();
+  Future<void> setPrintedZoom(double v) async {
+    await _prefs.setDouble('printedZoom', v.clamp(1.0, 2.5).toDouble());
+    notifyListeners();
+  }
+
   bool get printedMushaf => _prefs.getBool('printedMushaf') ?? false;
   Future<void> setPrintedMushaf(bool v) async {
     await _prefs.setBool('printedMushaf', v);

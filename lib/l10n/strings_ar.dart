@@ -1889,4 +1889,9 @@ const Map<String, String> kStringsAr = {
   "ltile_start": "من الأول",
   "ltile_with_mushaf": "صوت مع مصحف",
   "ltile_audio_only": "صوت فقط",
+  "back_to_playing": "ارجع للآية اللي تنقرا: {surah}، الآية {a}",
+  "tbar_show": "أظهر الآيات",
+  "tbar_hide": "أخفِ الآيات",
+  "today_read_goal": "قراءة {n} من {g} د",
+  "today_tarteel_goal": "ترتيل {n} من {g} صفحة",
 };

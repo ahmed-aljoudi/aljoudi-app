@@ -1958,4 +1958,9 @@ const Map<String, String> kStringsEn = {
   "ltile_start": "From start",
   "ltile_with_mushaf": "Audio with mushaf",
   "ltile_audio_only": "Audio only",
+  "back_to_playing": "Back to the verse playing: {surah}, verse {a}",
+  "tbar_show": "Show verses",
+  "tbar_hide": "Hide verses",
+  "today_read_goal": "Reading {n} of {g} min",
+  "today_tarteel_goal": "Recitation {n} of {g} pages",
 };

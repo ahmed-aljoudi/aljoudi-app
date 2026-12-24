@@ -2055,4 +2055,9 @@ const Map<String, String> kStringsCkb = {
   "ltile_start": "لە سەرەتاوە",
   "ltile_with_mushaf": "لەگەڵ قورئان",
   "ltile_audio_only": "تەنها دەنگ",
+  "back_to_playing": "بگەڕێوە بۆ ئەو ئایەتەی دەخوێنرێتەوە: {surah}، ئایەتی {a}",
+  "tbar_show": "ئایەتەکان پیشان بدە",
+  "tbar_hide": "ئایەتەکان بشارەوە",
+  "today_read_goal": "خوێندنەوە {n} لە {g} خولەک",
+  "today_tarteel_goal": "تەرتیل {n} لە {g} لاپەڕە",
 };

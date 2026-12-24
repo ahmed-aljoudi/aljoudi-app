@@ -2037,4 +2037,9 @@ const Map<String, String> kStringsTr = {
   "ltile_start": "Baştan",
   "ltile_with_mushaf": "Mushaf ile",
   "ltile_audio_only": "Sadece ses",
+  "back_to_playing": "Okunan ayete dön: {surah}, ayet {a}",
+  "tbar_show": "Ayetleri göster",
+  "tbar_hide": "Ayetleri gizle",
+  "today_read_goal": "Okuma {n}/{g} dk",
+  "today_tarteel_goal": "Tilavet {n}/{g} sayfa",
 };

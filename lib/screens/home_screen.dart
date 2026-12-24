@@ -214,6 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 for (final t in orderedHomeTiles(s.homeOrder))
                   if (!s.homeHidden.contains(t.id))
                     BigTile(
+                      key: ValueKey('home_tile_${t.id}'),
                       icon: t.icon,
                       label: context.tr(t.labelKey),
                       onTap: () => _openTile(t.id),
@@ -770,7 +771,7 @@ class _TodayCard extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: AppColors.primaryMid),
         const SizedBox(width: 4),
-        Text(text, style: const TextStyle(fontSize: 14)),
+        Flexible(child: Text(text, style: const TextStyle(fontSize: 14))),
         if (done) ...[
           const SizedBox(width: 3),
           Icon(Icons.check_circle_rounded, size: 16, color: AppColors.primary),
@@ -821,12 +822,34 @@ class _TodayCard extends StatelessWidget {
                             d.adhkar.isNotEmpty &&
                                 d.adhkarFull == d.adhkar.length,
                           ),
+                          // هدف القراءة اليوم (صار هنا بس، مو بشريط المصحف)
                           part(
                             Icons.menu_book_rounded,
-                            context.tr('minutes_n', {
+                            context.tr('today_read_goal', {
                               'n': context.num(d.quranSecs ~/ 60),
+                              'g': context.num(d.quranGoalSecs ~/ 60),
                             }),
                             d.quranDone,
+                          ),
+                          // هدف الترتيل اليوم (كان دائرة بشريط الترتيل)
+                          Builder(
+                            builder: (context) {
+                              final done = s.tarteel
+                                  .dayOf(DateTime.now())
+                                  .pages;
+                              final goal = s.tarteel.goalPages;
+                              return KeyedSubtree(
+                                key: const ValueKey('today_tarteel'),
+                                child: part(
+                                  Icons.record_voice_over_rounded,
+                                  context.tr('today_tarteel_goal', {
+                                    'n': context.num(done),
+                                    'g': context.num(goal),
+                                  }),
+                                  goal > 0 && done >= goal,
+                                ),
+                              );
+                            },
                           ),
                           part(
                             Icons.blur_circular_rounded,

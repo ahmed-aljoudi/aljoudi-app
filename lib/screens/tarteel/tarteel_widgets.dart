@@ -271,62 +271,6 @@ class _TarteelBarState extends State<TarteelBar> {
     return '$m:${s.toString().padLeft(2, '0')}';
   }
 
-  Widget _pill({
-    required Color color,
-    required Widget child,
-    Key? key,
-    String? tip,
-  }) => Tooltip(
-    message: tip ?? '',
-    child: Container(
-      key: key,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: child,
-    ),
-  );
-
-  Widget _round(
-    IconData icon,
-    String tip,
-    VoidCallback? onTap, {
-    Key? key,
-    bool on = false,
-    Color? color,
-    VoidCallback? onLongStart,
-    VoidCallback? onLongEnd,
-  }) => Tooltip(
-    message: tip,
-    child: GestureDetector(
-      onLongPressStart: onLongStart == null ? null : (_) => onLongStart(),
-      onLongPressEnd: onLongEnd == null ? null : (_) => onLongEnd(),
-      child: Material(
-        color: on
-            ? TarteelColors.green.withValues(alpha: 0.18)
-            : AppColors.surface,
-        shape: CircleBorder(
-          side: BorderSide(color: widget.textColor.withValues(alpha: 0.18)),
-        ),
-        child: InkWell(
-          key: key,
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Icon(
-              icon,
-              size: 22,
-              color: color ?? widget.textColor.withValues(alpha: 0.8),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.session,
@@ -374,173 +318,223 @@ class _TarteelBarState extends State<TarteelBar> {
           ),
         ),
       );
-      final pills = Wrap(
-        spacing: 6,
-        runSpacing: 4,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          _pill(
-            key: const Key('tarteel_mistakes'),
-            tip: context.tr('tarteel_mistakes_tip'),
-            color: TarteelColors.red,
-            child: Row(
+      // شريط واحد مرتّب، كل الأزرار بصف واحد وكل زر بيه اسمه (طلب أحمد ٢٤ ك١):
+      // أغلاطي • إخفاء الآيات • المايك بالنص • رجوع آية • المزيد
+      Widget tool(
+        IconData icon,
+        String label,
+        VoidCallback? onTap, {
+        Key? key,
+        bool on = false,
+        Color? color,
+        VoidCallback? onLongStart,
+        VoidCallback? onLongEnd,
+      }) => Expanded(
+        child: GestureDetector(
+          onLongPressStart: onLongStart == null ? null : (_) => onLongStart(),
+          onLongPressEnd: onLongEnd == null ? null : (_) => onLongEnd(),
+          child: InkWell(
+            key: key,
+            borderRadius: BorderRadius.circular(14),
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 58),
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+              decoration: on
+                  ? BoxDecoration(
+                      color: TarteelColors.green.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(14),
+                    )
+                  : null,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    icon,
+                    size: 26,
+                    color: onTap == null
+                        ? widget.textColor.withValues(alpha: 0.3)
+                        : color ?? widget.textColor.withValues(alpha: 0.85),
+                  ),
+                  const SizedBox(height: 2),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: widget.textColor.withValues(alpha: 0.85),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      final more = Expanded(
+        child: PopupMenuButton<String>(
+          key: const Key('tarteel_more'),
+          tooltip: context.tr('tarteel_more'),
+          onSelected: (v) => switch (v) {
+            'word' => r.done ? null : r.help(),
+            'ayah' => r.done ? null : r.helpAyah(),
+            'start' => r.pos == 0 ? null : r.back(toStart: true),
+            'letter' => widget.onHintLetter(),
+            'engine' => widget.onEngine(),
+            _ => null,
+          },
+          itemBuilder: (context) => [
+            PopupMenuItem(
+              key: const Key('tarteel_timer'),
+              enabled: false,
+              child: ListTile(
+                leading: const Icon(Icons.timer_outlined),
+                title: Text(
+                  '${context.tr('tarteel_time_tip')}: '
+                  '${context.num(_clock(r.elapsed))}',
+                ),
+              ),
+            ),
+            PopupMenuItem(
+              key: const Key('tarteel_show_ayah'),
+              value: 'ayah',
+              enabled: !r.done,
+              child: ListTile(
+                leading: const Icon(Icons.menu_book_rounded),
+                title: Text(context.tr('tarteel_show_ayah')),
+              ),
+            ),
+            PopupMenuItem(
+              key: const Key('tarteel_help'),
+              value: 'word',
+              enabled: !r.done,
+              child: ListTile(
+                leading: const Icon(
+                  Icons.lightbulb_rounded,
+                  color: Color(0xFFE8B21E),
+                ),
+                title: Text(context.tr('tarteel_next_word')),
+              ),
+            ),
+            PopupMenuItem(
+              key: const Key('tarteel_back_page'),
+              value: 'start',
+              enabled: r.pos > 0,
+              child: ListTile(
+                leading: const Icon(Icons.keyboard_double_arrow_left_rounded),
+                title: Text(context.tr('tarteel_back_page')),
+              ),
+            ),
+            CheckedPopupMenuItem(
+              key: const Key('tarteel_hint'),
+              value: 'letter',
+              checked: widget.hintLetter,
+              child: Text(context.tr('tarteel_hint_letter')),
+            ),
+            PopupMenuItem(
+              key: const Key('tarteel_engine'),
+              value: 'engine',
+              child: ListTile(
+                leading: Icon(
+                  r.offline ? Icons.offline_bolt_rounded : Icons.cloud_outlined,
+                ),
+                title: Text(
+                  context.tr(
+                    r.offline
+                        ? 'recite_engine_offline'
+                        : 'recite_engine_google',
+                  ),
+                ),
+              ),
+            ),
+          ],
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 58),
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+            child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.close_rounded, size: 16, color: Colors.white),
-                const SizedBox(width: 3),
-                Text(
-                  context.num(r.mistakes),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
+                Icon(
+                  Icons.more_horiz_rounded,
+                  size: 26,
+                  color: widget.textColor.withValues(alpha: 0.85),
+                ),
+                const SizedBox(height: 2),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    context.tr('tarteel_more'),
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: widget.textColor.withValues(alpha: 0.85),
+                    ),
                   ),
                 ),
               ],
             ),
           ),
-          _pill(
-            key: const Key('tarteel_progress'),
-            tip: context.tr('tarteel_progress_tip'),
-            color: TarteelColors.greenSoft,
-            child: Text(
+        ),
+      );
+      // المايك بالنص، وتحته كم آية خلصت (بدال الحبّات الملوّنة)
+      final mic = Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            big,
+            const SizedBox(height: 3),
+            Text(
               context.tr('tarteel_ayat_of', {
                 'n': context.num(done),
                 't': context.num(all),
               }),
-              style: const TextStyle(
-                color: Colors.white,
+              key: const Key('tarteel_progress'),
+              style: TextStyle(
+                fontSize: 12.5,
                 fontWeight: FontWeight.w700,
+                color: TarteelColors.green,
               ),
             ),
-          ),
-          _pill(
-            key: const Key('tarteel_timer'),
-            tip: context.tr('tarteel_time_tip'),
-            color: widget.textColor.withValues(alpha: 0.10),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.circle,
-                  size: 10,
-                  color: r.listening
-                      ? TarteelColors.red
-                      : TarteelColors.red.withValues(alpha: 0.35),
-                ),
-                const SizedBox(width: 5),
-                Text(
-                  context.num(_clock(r.elapsed)),
-                  style: TextStyle(
-                    color: widget.textColor.withValues(alpha: 0.75),
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       );
-      // نفس ترتيب ومعنى الشريط بالفيديو: أغلاطي، الآية، العين، رجوع آية،
-      // رجوع للبداية، والباقي (أول حرف، كلمة، طريقة السماع) بـ «المزيد»
-      final tools = Wrap(
-        spacing: 6,
-        runSpacing: 4,
-        crossAxisAlignment: WrapCrossAlignment.center,
+      final row = Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          if (widget.onMistakes != null)
-            ActionChip(
-              key: const Key('tarteel_mistakes_btn'),
-              avatar: const Icon(
-                Icons.error_outline_rounded,
-                size: 18,
-                color: TarteelColors.red,
-              ),
-              label: Text(context.tr('tarteel_my_mistakes')),
-              onPressed: widget.onMistakes,
-              visualDensity: VisualDensity.compact,
-            ),
-          _round(
-            Icons.menu_book_rounded,
-            context.tr('tarteel_show_ayah'),
-            r.done ? null : r.helpAyah,
-            key: const Key('tarteel_show_ayah'),
+          tool(
+            Icons.error_outline_rounded,
+            r.mistakes > 0
+                ? '${context.tr('tarteel_my_mistakes')} ${context.num(r.mistakes)}'
+                : context.tr('tarteel_my_mistakes'),
+            widget.onMistakes,
+            key: const Key('tarteel_mistakes_btn'),
+            color: r.mistakes > 0 ? TarteelColors.red : null,
           ),
-          _round(
+          tool(
             widget.hidden
                 ? Icons.visibility_rounded
                 : Icons.visibility_off_rounded,
-            context.tr(
-              widget.hidden ? 'tarteel_show_page' : 'tarteel_hide_page',
-            ),
+            context.tr(widget.hidden ? 'tbar_show' : 'tbar_hide'),
             widget.onHide,
             key: const Key('tarteel_eye'),
             on: !widget.hidden,
             onLongStart: widget.hidden ? () => widget.onPeek(true) : null,
             onLongEnd: widget.hidden ? () => widget.onPeek(false) : null,
           ),
-          _round(
-            Icons.chevron_left_rounded,
+          mic,
+          tool(
+            Icons.undo_rounded,
             context.tr('tarteel_back_ayah'),
             r.pos == 0 ? null : () => r.back(),
             key: const Key('tarteel_back'),
           ),
-          _round(
-            Icons.keyboard_double_arrow_left_rounded,
-            context.tr('tarteel_back_page'),
-            r.pos == 0 ? null : () => r.back(toStart: true),
-            key: const Key('tarteel_back_page'),
-          ),
-          PopupMenuButton<String>(
-            key: const Key('tarteel_more'),
-            tooltip: context.tr('tarteel_more'),
-            icon: Icon(
-              Icons.more_horiz_rounded,
-              color: widget.textColor.withValues(alpha: 0.8),
-            ),
-            onSelected: (v) => switch (v) {
-              'word' => r.done ? null : r.help(),
-              'letter' => widget.onHintLetter(),
-              _ => widget.onEngine(),
-            },
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                key: const Key('tarteel_help'),
-                value: 'word',
-                enabled: !r.done,
-                child: ListTile(
-                  leading: const Icon(
-                    Icons.lightbulb_rounded,
-                    color: Color(0xFFE8B21E),
-                  ),
-                  title: Text(context.tr('tarteel_next_word')),
-                ),
-              ),
-              CheckedPopupMenuItem(
-                key: const Key('tarteel_hint'),
-                value: 'letter',
-                checked: widget.hintLetter,
-                child: Text(context.tr('tarteel_hint_letter')),
-              ),
-              PopupMenuItem(
-                key: const Key('tarteel_engine'),
-                value: 'engine',
-                child: ListTile(
-                  leading: Icon(
-                    r.offline
-                        ? Icons.offline_bolt_rounded
-                        : Icons.cloud_outlined,
-                  ),
-                  title: Text(
-                    context.tr(
-                      r.offline
-                          ? 'recite_engine_offline'
-                          : 'recite_engine_google',
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          more,
         ],
       );
       return Material(
@@ -599,20 +593,7 @@ class _TarteelBarState extends State<TarteelBar> {
                   hearMePlaying: widget.hearMePlaying,
                   textColor: widget.textColor,
                 ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  big,
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [pills, const SizedBox(height: 6), tools],
-                    ),
-                  ),
-                ],
-              ),
+              row,
             ],
           ),
         ),

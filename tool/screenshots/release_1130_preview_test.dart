@@ -107,11 +107,12 @@ void main() {
     Map<String, Object> prefs,
     Widget? page, {
     Future<void> Function(WidgetTester t)? before,
+    Size size = const Size(360, 720),
   }) async {
     // ظلال حقيقية بدل الخط الأسود اللي يرسمه وضع الاختبار
     debugDisableShadows = false;
     addTearDown(() => debugDisableShadows = true);
-    t.view.physicalSize = const Size(360 * 3, 720 * 3);
+    t.view.physicalSize = size * 3;
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     final s = await settings(prefs);
@@ -264,5 +265,59 @@ void main() {
       'colorTheme': 'teal',
       'listenLast': '{"type":"ayah","reciter":"ar.alafasy","s":26,"a":5}',
     }, const ListenScreen());
+  });
+
+  testWidgets('170_mushaf_full_screen', (t) async {
+    await shot(
+      t,
+      '170_mushaf_full_screen',
+      {'colorTheme': 'teal', 'printedOffered': true},
+      const QuranReaderScreen(initialPage: 2),
+      before: (t) async => t.pump(const Duration(seconds: 5)),
+    );
+  });
+
+  testWidgets('171_mushaf_tap_bar', (t) async {
+    await shot(
+      t,
+      '171_mushaf_tap_bar',
+      {'colorTheme': 'teal', 'printedOffered': true},
+      const QuranReaderScreen(initialPage: 2),
+      before: (t) async {
+        await t.pump(const Duration(seconds: 5));
+        await t.tapAt(const Offset(20, 400));
+        await t.pump(const Duration(milliseconds: 300));
+      },
+    );
+  });
+
+  testWidgets('172_mushaf_landscape', (t) async {
+    await shot(
+      t,
+      '172_mushaf_landscape',
+      {'colorTheme': 'teal', 'printedOffered': true},
+      const QuranReaderScreen(initialPage: 2),
+      size: const Size(760, 360),
+    );
+  });
+
+  testWidgets('173_tarteel_bar', (t) async {
+    await shot(t, '173_tarteel_bar', {
+      'colorTheme': 'teal',
+      'printedOffered': true,
+    }, const QuranReaderScreen(initialPage: 77, tarteel: true));
+  });
+
+  testWidgets('174_home_today', (t) async {
+    await shot(
+      t,
+      '174_home_today',
+      {'colorTheme': 'teal', 'printedOffered': true},
+      null,
+      before: (t) async {
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -900));
+        await t.pump(const Duration(milliseconds: 500));
+      },
+    );
   });
 }
