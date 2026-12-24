@@ -5,9 +5,7 @@ import 'quran/quran_reader_screen.dart' show MushafViewSettings;
 
 import '../config/media_config.dart';
 import '../l10n/lang_names.dart';
-import '../data/ayah_reciters.dart';
 import '../l10n/strings.dart';
-import 'quran/verse_sheet.dart' show pickAyahReciter;
 import '../services/audio_downloads.dart';
 import '../services/backup_service.dart';
 import '../services/notification_service.dart';
@@ -334,13 +332,7 @@ class SettingsScreen extends StatelessWidget {
                 subtitle: context.tr('mushaf_settings_hint'),
                 page: const _MushafSettingsPage(),
               ),
-              _HubRow(
-                icon: Icons.record_voice_over_rounded,
-                tint: const Color(0xFF4E8FBF),
-                title: context.tr('ayah_reciter'),
-                value: ayahReciterById(s.ayahReciter).name(s.language),
-                onTap: () => pickAyahReciter(context),
-              ),
+              // قارئ الآيات: يتغيّر من تحت «اسمع الآية» بس (مكان واحد)
               _HubRow(
                 icon: Icons.g_translate_rounded,
                 tint: const Color(0xFF5A9E8C),
