@@ -500,6 +500,14 @@ Future<void> showTarteelPlanSheet(BuildContext context) => showModalBottomSheet(
               onChanged: s.setTarteelChallenge,
             ),
             SwitchListTile(
+              key: const Key('tarteel_live_on'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(ctx.tr('tarteel_live')),
+              subtitle: Text(ctx.tr('tarteel_live_tip')),
+              value: s.tarteelLive,
+              onChanged: s.setTarteelLive,
+            ),
+            SwitchListTile(
               key: const Key('tarteel_save_voice'),
               contentPadding: EdgeInsets.zero,
               title: Text(ctx.tr('tarteel_save_voice')),

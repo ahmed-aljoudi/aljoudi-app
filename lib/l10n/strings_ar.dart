@@ -1895,4 +1895,17 @@ const Map<String, String> kStringsAr = {
   "today_read_goal": "قراءة {n} من {g} د",
   "today_tarteel_goal": "ترتيل {n} من {g} صفحة",
   "stop_chip": "علامة التوقف هنا: سورة {surah}، الآية {n}",
+  "tarteel_tap_start": "اضغط وابدأ",
+  "tarteel_status_idle": "اضغط المايك واقرأ، وكل كلمة تقرأها تنكتب بالصفحة",
+  "tarteel_status_listening": "يسمعك… الكلمة تنكتب أول ما تخلصها",
+  "tarteel_status_review": "الكلمة الذهبية راجعها، اضغطها تسمع الصحيح",
+  "tarteel_status_paused": "وكّفت، اضغط المايك وكمّل من مكانك",
+  "tarteel_live_offer_title": "متابعة أدق كلمة بكلمة؟",
+  "tarteel_live_offer_msg":
+      "الترتيل يكدر يتابعك كلمة بكلمة وانت تقرأ، ويكشف الكلمة الساقطة. يحتاج تنزيل {mb} ميغا مرة وحدة، وبعدها يشتغل بدون نت والصوت ما يطلع من موبايلك.",
+  "tarteel_live_offer_yes": "نزّله",
+  "tarteel_live_downloading": "ينزل… تكدر تكمّل قراءة",
+  "tarteel_live_ready": "المتابعة كلمة بكلمة جاهزة",
+  "tarteel_live": "المتابعة كلمة بكلمة",
+  "tarteel_live_tip": "الأدق: الكلمة تنكتب أول ما تخلصها، وتكشف الكلمة الساقطة",
 };

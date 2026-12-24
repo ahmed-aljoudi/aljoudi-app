@@ -144,6 +144,21 @@ class TajweedChecker {
     }
   }
 
+  /// النموذج على ميل جاهز (للمتابعة المباشرة بالترتيل)
+  static Future<List<double>> inferMel(Float32List mel, int frames) =>
+      _infer(mel, frames);
+
+  /// بيانات آية وحدة (الحروف الصوتية لكل كلمة)، null إذا الملف ناقص
+  static Future<TajweedAyah?> ayahData(int surah, int ayah) async {
+    try {
+      final list = await _surah(surah);
+      if (ayah < 1 || ayah > list.length) return null;
+      return TajweedAyah.fromJson(list[ayah - 1] as List, _kinds, _rules);
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// آيات السورة من ملف البيانات (سطر لكل سورة)
   static Future<List> _surah(int surah) async {
     final d = debugSurah;

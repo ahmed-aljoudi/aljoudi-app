@@ -66,6 +66,44 @@ Float32List melFilters() {
   return w;
 }
 
+/// إطار ميل واحد [t] (قبل التطبيع، لوغاريتم عشري) من [x] بنفس طريقة
+/// [logMel]. المتابعة المباشرة تحسب بس الإطارات الجديدة وتخلّي القديمة.
+Float64List logMelFrame(Float32List x, int t) {
+  _init();
+  final win = _window!, cs = _cos!, sn = _sin!, mel = _mel!;
+  final len = x.length;
+  const pad = _nFft ~/ 2;
+  final frame = Float64List(_nFft);
+  final o = t * _hop;
+  for (var n = 0; n < _nFft; n++) {
+    var j = o + n - pad;
+    if (j < 0) j = -j;
+    if (j >= len) j = 2 * (len - 1) - j;
+    frame[n] = x[j] * win[n];
+  }
+  final power = Float64List(_bins);
+  for (var k = 0; k < _bins; k++) {
+    var re = 0.0, im = 0.0;
+    final base = k * _nFft;
+    for (var n = 0; n < _nFft; n++) {
+      re += frame[n] * cs[base + n];
+      im -= frame[n] * sn[base + n];
+    }
+    power[k] = re * re + im * im;
+  }
+  final out = Float64List(nMels);
+  for (var m = 0; m < nMels; m++) {
+    var v = 0.0;
+    final base = m * _bins;
+    for (var k = 0; k < _bins; k++) {
+      final f = mel[base + k];
+      if (f != 0) v += f * power[k];
+    }
+    out[m] = math.log(v < 1e-10 ? 1e-10 : v) / math.ln10;
+  }
+  return out;
+}
+
 /// طيف ميل اللوغاريتمي: [80 × frames] (صف لكل ميل)، frames = عدد العيّنات ÷ ١٦٠
 (Float32List, int) logMel(Float32List x) {
   _init();

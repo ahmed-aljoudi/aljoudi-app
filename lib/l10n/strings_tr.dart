@@ -2043,4 +2043,21 @@ const Map<String, String> kStringsTr = {
   "today_read_goal": "Okuma {n}/{g} dk",
   "today_tarteel_goal": "Tilavet {n}/{g} sayfa",
   "stop_chip": "Durak işaretin: {surah} suresi, {n}. ayet",
+  "tarteel_tap_start": "Başlamak için dokun",
+  "tarteel_status_idle":
+      "Mikrofona dokun ve oku; okuduğun her kelime sayfada belirir",
+  "tarteel_status_listening": "Dinliyor… her kelime bitirdiğinde belirir",
+  "tarteel_status_review":
+      "Altın kelimeyi kontrol et: doğrusunu dinlemek için dokun",
+  "tarteel_status_paused":
+      "Duraklatıldı. Kaldığın yerden devam etmek için mikrofona dokun",
+  "tarteel_live_offer_title": "Kelime kelime takip?",
+  "tarteel_live_offer_msg":
+      "Tertil okurken seni kelime kelime takip edip atlanan kelimeyi yakalayabilir. Bir kerelik {mb} MB indirme gerekir; sonra internetsiz çalışır ve sesin telefonundan çıkmaz.",
+  "tarteel_live_offer_yes": "İndir",
+  "tarteel_live_downloading": "İndiriliyor… okumaya devam edebilirsin",
+  "tarteel_live_ready": "Kelime kelime takip hazır",
+  "tarteel_live": "Kelime kelime takip",
+  "tarteel_live_tip":
+      "En doğrusu: her kelime bitirince belirir, atlanan kelime yakalanır",
 };

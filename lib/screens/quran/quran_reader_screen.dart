@@ -15,7 +15,9 @@ import '../../services/quran_text_api.dart';
 import '../../services/recite_session.dart';
 import '../../services/recite_voice.dart';
 import '../../services/system_service.dart';
+import '../../services/tajweed_check/tajweed_checker.dart';
 import '../../services/tarteel_model.dart';
+import '../../services/tarteel_track_voice.dart';
 import '../../services/voice_tape.dart';
 import '../../services/tajweed.dart';
 import 'recite_engine_screen.dart';
@@ -145,7 +147,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     PageSegment first,
   ) {
     final r = _recite;
-    final marked = s.isBookmarked(_page);
     return JAppBar(
       key: const Key('tarteel_appbar'),
       titleSpacing: 0,
@@ -213,59 +214,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           );
         },
       ),
-      // بس «المزيد» بكلمة، والحفظ والإعدادات جواه بأسمائها. البحث صار
-      // داخل قائمة السور (دكّة على اسم السورة) حتى ما يتكرر.
-      // الدائرة (هدف الترتيل) صارت بملخّص اليوم بالرئيسية
-      actions: [
-        PopupMenuButton<String>(
-          key: const Key('tarteel_top_more'),
-          tooltip: context.tr('tarteel_more'),
-          onSelected: (v) async {
-            switch (v) {
-              case 'mark':
-                _toggleBookmark();
-              case 'settings':
-                _viewSettings();
-            }
-          },
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              value: 'mark',
-              child: ListTile(
-                leading: Icon(marked ? Icons.bookmark : Icons.bookmark_border),
-                title: Text(
-                  context.tr(marked ? 'bookmark_remove' : 'bookmark_add'),
-                ),
-              ),
-            ),
-            PopupMenuItem(
-              key: const Key('tarteel_settings'),
-              value: 'settings',
-              child: ListTile(
-                leading: const Icon(Icons.settings_outlined),
-                title: Text(context.tr('view_settings')),
-              ),
-            ),
-          ],
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.more_horiz_rounded),
-                const SizedBox(width: 3),
-                Text(
-                  context.tr('tarteel_more'),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
+      // «المزيد» صار بمكان واحد بس: بالشريط الجوّه (طلب أحمد: لا تكرار).
+      // الحفظ والإعدادات جواه بأسمائها، والبحث بدكّة اسم السورة
     );
   }
 
@@ -318,7 +268,10 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       final lf = widget.listenFrom;
       if (lf != null) unawaited(_listenFrom(lf));
       // الترتيل: يجهّز التسميع، والمايك يشتغل لما هو يضغط عليه
-      if (widget.tarteel) _startRecite(listen: false);
+      if (widget.tarteel) {
+        _startRecite(listen: false);
+        unawaited(_offerLive());
+      }
     });
     PlayerService.playingAyah.addListener(_followAudio);
     PlayerService.isPlaying.addListener(_followAudio);
@@ -619,6 +572,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     unawaited(_closeTape());
     unawaited(_tapePlayer?.dispose());
     unawaited(_voice?.dispose());
+    unawaited(_track?.dispose());
     _controller.dispose();
     _scroll.dispose();
     super.dispose();
@@ -684,6 +638,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   /// حتى ما ينقرى الملف من جديد بكل صفحة.
   ReciteVoice? _voice;
   String? _voicePath;
+  TrackVoice? _track;
+  bool _trackFailed = false;
 
   /// النموذج فهم كلام بهذي القراءة، أو ما فهم شي وبدّلنا لخدمة الموبايل
   bool _voiceProven = false;
@@ -694,6 +650,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     if (s.reciteEngine != 'tarteel') return null;
     // النموذج ما فهم شي بهذي القراءة: نكمل بخدمة الموبايل لآخرها
     if (_voiceSilent) return null;
+    // الترتيل: المتابعة كلمة بكلمة بنموذج التجويد إذا نازل (اختياري)
+    if (widget.tarteel &&
+        s.tarteelLive &&
+        !_trackFailed &&
+        QuranReaderScreenDebug.voice == null &&
+        (QuranReaderScreenDebug.trackReady ?? await TajweedFiles.ready())) {
+      return _track ??= TrackVoice();
+    }
     final path = await TarteelModels.pathIfReady(
       TarteelModels.byId(s.tarteelModel),
     );
@@ -717,11 +681,22 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       ..watchVoice = !_voiceProven
       ..onVoiceSilent = () => _voiceSilent = true;
     final s = AppScope.read(context);
+    if (voice is TrackVoice) {
+      // المتابعة ما ترجّع نص، فما نبدّل لخدمة الموبايل على السكوت
+      voice.session = r;
+      r.watchVoice = false;
+    }
     if (widget.tarteel && s.tarteelSaveVoice && voice is TarteelVoice) {
       final tape = _tape = await VoiceTape.open(_page);
       voice.tape = tape;
       if (!mounted) return;
+    } else if (widget.tarteel && s.tarteelSaveVoice && voice is TrackVoice) {
+      final tape = _tape = await VoiceTape.open(_page);
+      voice.tape = tape;
+      if (!mounted) return;
     } else if (voice is TarteelVoice) {
+      voice.tape = null;
+    } else if (voice is TrackVoice) {
       voice.tape = null;
     }
     var recorded = false;
@@ -754,8 +729,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     await r.start();
     // النموذج ما اشتغل بهذا الموبايل: نرجع لخدمة الموبايل بالصفحات الجاية
     if (voice != null && r.voice == null) {
-      _voice = null;
-      _voicePath = null;
+      if (voice is TrackVoice) {
+        // المتابعة ما اشتغلت: الصفحات الجاية بنموذج ترتيل العادي
+        _trackFailed = true;
+        _track = null;
+      } else {
+        _voice = null;
+        _voicePath = null;
+      }
       unawaited(voice.dispose());
     }
   }
@@ -810,6 +791,58 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       await Navigator.of(
         context,
       ).push(MaterialPageRoute(builder: (_) => const ReciteEngineScreen()));
+    }
+  }
+
+  /// الترتيل: مرة وحدة على الواي فاي نقترح تنزيل المتابعة كلمة بكلمة
+  /// (نموذج التجويد، ٢٥ ميغا تقريبًا). اختياري، وبدونه يبقى مثل قبل.
+  Future<void> _offerLive() async {
+    final s = AppScope.read(context);
+    if (!s.tarteelLive ||
+        s.tarteelLiveOffered ||
+        s.reciteEngine != 'tarteel' ||
+        QuranReaderScreenDebug.voice != null ||
+        QuranReaderScreenDebug.trackReady != null) {
+      return;
+    }
+    if (await TajweedFiles.ready()) return;
+    if (!await SystemService.onWifi() || !mounted) return;
+    await s.setTarteelLiveOffered();
+    if (!mounted) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const Key('tarteel_live_offer'),
+        title: Text(ctx.tr('tarteel_live_offer_title')),
+        content: Text(
+          ctx.tr('tarteel_live_offer_msg', {
+            'mb': ctx.num(TajweedFiles.megabytes.round()),
+          }),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.tr('tarteel_base_offer_no')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.tr('tarteel_live_offer_yes')),
+          ),
+        ],
+      ),
+    );
+    if (yes != true || !mounted) return;
+    showSnack(context, context.tr('tarteel_live_downloading'));
+    final err = await TajweedFiles.download();
+    if (!mounted) return;
+    if (err != null) {
+      if (err != 'cancel') showSnack(context, context.tr('tarteel_err_$err'));
+      return;
+    }
+    showSnack(context, context.tr('tarteel_live_ready'));
+    // الصفحة تبدي من جديد بالمتابعة الجديدة (إذا بعده ما بدا يقرأ)
+    if (_recite == null || !_recite!.listening) {
+      await _startRecite(listen: false);
     }
   }
 
@@ -1205,6 +1238,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                       onPeek: (v) => setState(() => _peek = v),
                       onAgain: _startRecite,
                       onEngine: _changeEngine,
+                      bookmarked: s.isBookmarked(_page),
+                      onBookmark: _toggleBookmark,
+                      onSettings: _viewSettings,
                       onHearMe: _lastTape == null ? null : _toggleTape,
                       hearMePlaying: _tapePlaying,
                       onMistakes: () => Navigator.push(
@@ -1743,12 +1779,27 @@ class _MushafPageState extends State<_MushafPage> {
   /// لون كلمة بالتسميع: الظاهرة بلون الصفحة، المخفية شفافة (أو باهتة)
   static const Color tarteelGreen = Color(0xFF1E9E63);
   static const Color tarteelRed = Color(0xFFD93A3A);
+  static const Color tarteelGold = Color(0xFFB7791F);
 
   TextStyle _reciteStyle(ReciteSession r, int k, MushafPalette pal) {
     if (k < r.pos) {
       if (widget.tarteel) {
         if (r.erred.containsKey(k) || r.helped.contains(k)) {
           return const TextStyle(color: tarteelRed);
+        }
+        // «راجع هاي الكلمة»: ذهبي بخلفية خفيفة، مو غلط
+        if (r.review.contains(k)) {
+          return TextStyle(
+            color: tarteelGold,
+            backgroundColor: tarteelGold.withValues(alpha: 0.16),
+          );
+        }
+        // آخر كلمة انكتبت هسه: خلفية خضرة خفيفة حتى يعرف وين وصل
+        if (r.listening && k == r.pos - 1) {
+          return TextStyle(
+            color: tarteelGreen,
+            backgroundColor: tarteelGreen.withValues(alpha: 0.14),
+          );
         }
         if (r.isCurrentAyah(k)) return const TextStyle(color: tarteelGreen);
         return TextStyle(color: pal.text);
@@ -1852,7 +1903,9 @@ class _MushafPageState extends State<_MushafPage> {
             TapGestureRecognizer? tapWord;
             if (widget.onWordTap != null &&
                 k < r.pos &&
-                (r.erred.containsKey(k) || r.helped.contains(k))) {
+                (r.erred.containsKey(k) ||
+                    r.helped.contains(k) ||
+                    r.review.contains(k))) {
               tapWord = TapGestureRecognizer()
                 ..onTap = () => widget.onWordTap!(wordNo);
               _recognizers.add(tapWord);
@@ -2396,4 +2449,7 @@ class _RecitePanel extends StatelessWidget {
 class QuranReaderScreenDebug {
   QuranReaderScreenDebug._();
   static ReciteVoice Function(String path)? voice;
+
+  /// للفحص: بدل فحص ملفات التجويد (null = الفحص الحقيقي)
+  static bool? trackReady;
 }
