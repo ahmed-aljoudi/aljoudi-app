@@ -2100,6 +2100,12 @@ class SettingsService extends ChangeNotifier {
   Future<void> setTarteelBaseOffered() =>
       _prefs.setBool('tarteelBaseOffered', true);
 
+  /// عرضنا تنزيل «المتابعة كلمة بكلمة» مرة على الواي فاي
+  bool get tarteelLiveOffered => _prefs.getBool('tarteelLiveOffered') ?? false;
+
+  Future<void> setTarteelLiveOffered() =>
+      _prefs.setBool('tarteelLiveOffered', true);
+
   // ---------- التنبيهات ----------
   /// الأذان يشتغل من التطبيق نفسه حتى أي زر جانبي (الصوت أو التشغيل)
   /// يوقفه والموبايل مقفول (أندرويد، اختياري)

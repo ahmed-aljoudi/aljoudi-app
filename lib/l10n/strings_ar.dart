@@ -1900,4 +1900,12 @@ const Map<String, String> kStringsAr = {
   "tarteel_status_listening": "يسمعك… الكلمة تنكتب أول ما تخلصها",
   "tarteel_status_review": "الكلمة الذهبية راجعها، اضغطها تسمع الصحيح",
   "tarteel_status_paused": "وكّفت، اضغط المايك وكمّل من مكانك",
+  "tarteel_live_offer_title": "متابعة أدق كلمة بكلمة؟",
+  "tarteel_live_offer_msg":
+      "الترتيل يكدر يتابعك كلمة بكلمة وانت تقرأ، ويكشف الكلمة الساقطة. يحتاج تنزيل {mb} ميغا مرة وحدة، وبعدها يشتغل بدون نت والصوت ما يطلع من موبايلك.",
+  "tarteel_live_offer_yes": "نزّله",
+  "tarteel_live_downloading": "ينزل… تگدر تكمّل قراءة",
+  "tarteel_live_ready": "المتابعة كلمة بكلمة جاهزة",
+  "tarteel_live": "المتابعة كلمة بكلمة",
+  "tarteel_live_tip": "الأدق: الكلمة تنكتب أول ما تخلصها، وتكشف الكلمة الساقطة",
 };

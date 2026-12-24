@@ -268,7 +268,10 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       final lf = widget.listenFrom;
       if (lf != null) unawaited(_listenFrom(lf));
       // الترتيل: يجهّز التسميع، والمايك يشتغل لما هو يضغط عليه
-      if (widget.tarteel) _startRecite(listen: false);
+      if (widget.tarteel) {
+        _startRecite(listen: false);
+        unawaited(_offerLive());
+      }
     });
     PlayerService.playingAyah.addListener(_followAudio);
     PlayerService.isPlaying.addListener(_followAudio);
@@ -788,6 +791,58 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       await Navigator.of(
         context,
       ).push(MaterialPageRoute(builder: (_) => const ReciteEngineScreen()));
+    }
+  }
+
+  /// الترتيل: مرة وحدة على الواي فاي نقترح تنزيل المتابعة كلمة بكلمة
+  /// (نموذج التجويد، ٢٥ ميغا تقريبًا). اختياري، وبدونه يبقى مثل قبل.
+  Future<void> _offerLive() async {
+    final s = AppScope.read(context);
+    if (!s.tarteelLive ||
+        s.tarteelLiveOffered ||
+        s.reciteEngine != 'tarteel' ||
+        QuranReaderScreenDebug.voice != null ||
+        QuranReaderScreenDebug.trackReady != null) {
+      return;
+    }
+    if (await TajweedFiles.ready()) return;
+    if (!await SystemService.onWifi() || !mounted) return;
+    await s.setTarteelLiveOffered();
+    if (!mounted) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const Key('tarteel_live_offer'),
+        title: Text(ctx.tr('tarteel_live_offer_title')),
+        content: Text(
+          ctx.tr('tarteel_live_offer_msg', {
+            'mb': ctx.num(TajweedFiles.megabytes.round()),
+          }),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.tr('tarteel_base_offer_no')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.tr('tarteel_live_offer_yes')),
+          ),
+        ],
+      ),
+    );
+    if (yes != true || !mounted) return;
+    showSnack(context, context.tr('tarteel_live_downloading'));
+    final err = await TajweedFiles.download();
+    if (!mounted) return;
+    if (err != null) {
+      if (err != 'cancel') showSnack(context, context.tr('tarteel_err_$err'));
+      return;
+    }
+    showSnack(context, context.tr('tarteel_live_ready'));
+    // الصفحة تبدي من جديد بالمتابعة الجديدة (إذا بعده ما بدا يقرأ)
+    if (_recite == null || !_recite!.listening) {
+      await _startRecite(listen: false);
     }
   }
 

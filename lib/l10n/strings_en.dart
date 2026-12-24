@@ -1971,4 +1971,13 @@ const Map<String, String> kStringsEn = {
       "Listening… each word appears as soon as you finish it",
   "tarteel_status_review": "Check the gold word: tap it to hear it right",
   "tarteel_status_paused": "Paused. Tap the mic to carry on from here",
+  "tarteel_live_offer_title": "Follow word by word?",
+  "tarteel_live_offer_msg":
+      "Tartil can follow you word by word as you recite and catch a skipped word. It needs a one-time {mb} MB download, then it works offline and your voice never leaves your phone.",
+  "tarteel_live_offer_yes": "Download",
+  "tarteel_live_downloading": "Downloading… you can keep reciting",
+  "tarteel_live_ready": "Word-by-word follow is ready",
+  "tarteel_live": "Follow word by word",
+  "tarteel_live_tip":
+      "Most accurate: each word appears as you finish it, and a skipped word is caught",
 };
