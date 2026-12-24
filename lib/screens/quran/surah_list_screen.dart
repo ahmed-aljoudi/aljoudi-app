@@ -4,11 +4,11 @@ import '../../l10n/strings.dart';
 import '../../services/quran_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/icon_tile.dart';
 import '../../widgets/common.dart';
 import 'bookmarks_screen.dart';
 import 'khatma_screen.dart';
 import 'quran_reader_screen.dart';
-import '../tarteel/tarteel_home_screen.dart';
 import '../../widgets/app_bar.dart';
 
 /// فهرس السور مع البحث، وزر "أكمل القراءة"
@@ -173,7 +173,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
               padding: const EdgeInsets.fromLTRB(10, 6, 10, 2),
               child: Row(
                 children: [
-                  _QuranTile(
+                  IconTile(
                     key: const Key('qtile_stop'),
                     icon: Icons.bookmark_added,
                     label: context.tr('qtile_stop'),
@@ -185,7 +185,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                         : () =>
                               showSnack(context, context.tr('qtile_stop_none')),
                   ),
-                  _QuranTile(
+                  IconTile(
                     key: const Key('quran_last_opened'),
                     icon: Icons.menu_book_rounded,
                     label: context.tr('qtile_last'),
@@ -193,7 +193,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     onTap: () =>
                         _open(s.lastQuranPage > 0 ? s.lastQuranPage : 1),
                   ),
-                  _QuranTile(
+                  IconTile(
                     key: const Key('qtile_khatma'),
                     icon: Icons.flag_rounded,
                     label: context.tr('khatma'),
@@ -204,7 +204,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       ),
                     ),
                   ),
-                  _QuranTile(
+                  IconTile(
                     key: const Key('quran_saved_btn'),
                     icon: Icons.bookmarks_rounded,
                     label: context.tr('my_saved'),
@@ -212,17 +212,6 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => BookmarksScreen(onOpen: _open),
-                      ),
-                    ),
-                  ),
-                  _QuranTile(
-                    key: const Key('tarteel_open'),
-                    icon: Icons.record_voice_over_rounded,
-                    label: context.tr('tarteel_section'),
-                    color: const Color(0xFF34C28A),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const TarteelHomeScreen(),
                       ),
                     ),
                   ),
@@ -397,65 +386,6 @@ class _SurahListScreenState extends State<SurahListScreen> {
 }
 
 /// أيقونة صغيرة بصفحة القرآن، والاسم مكتوب داخلها
-class _QuranTile extends StatelessWidget {
-  const _QuranTile({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.onTap,
-  });
-  final IconData icon;
-  final String label;
-  final Color color;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 3),
-        child: Material(
-          color: color,
-          borderRadius: BorderRadius.circular(16),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: onTap,
-            child: SizedBox(
-              height: 92,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(icon, color: Colors.white, size: 30),
-                  const SizedBox(height: 4),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 2),
-                    // كل كلمة بسطر، والكلمة الطويلة تصغر شوية بدل ما تنقسم
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        label.replaceAll(' ', '\n'),
-                        maxLines: 2,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          height: 1.15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _NumberBadge extends StatelessWidget {
   const _NumberBadge(this.n);
   final int n;

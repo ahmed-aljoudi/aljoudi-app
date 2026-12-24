@@ -2031,4 +2031,10 @@ const Map<String, String> kStringsTr = {
   "ayah_rules_none": "Bu ayette renkli tecvid kuralı yok.",
   "mushafs_title": "Mushaflar",
   "mushafs_hint": "Basılı mushaf ve Kuran yazı tipleri",
+  "ltile_resume": "Devam",
+  "ltile_resume_none": "Devam edilecek dinleme yok. Bir sure seçin.",
+  "ltile_pick": "Sure seç",
+  "ltile_start": "Baştan",
+  "ltile_with_mushaf": "Mushaf ile",
+  "ltile_audio_only": "Sadece ses",
 };

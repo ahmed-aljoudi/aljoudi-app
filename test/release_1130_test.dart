@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:aljoodi/screens/audio/listen_screen.dart';
 import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/quran/verse_sheet.dart';
 import 'package:aljoodi/screens/settings_screen.dart';
@@ -53,35 +56,38 @@ void main() {
     await tester.binding.setSurfaceSize(null);
   }
 
-  testWidgets('صفحة القرآن: ٥ أيقونات والاسم داخلها، بدون شرح', (tester) async {
-    await pump(tester, const SurahListScreen());
-    for (final (k, label) in [
-      ('qtile_stop', 'علامة التوقف'),
-      ('quran_last_opened', 'آخر صفحة'),
-      ('qtile_khatma', 'الختمة'),
-      ('quran_saved_btn', 'محفوظاتي'),
-      ('tarteel_open', 'الترتيل'),
-    ]) {
-      final tile = find.byKey(Key(k));
-      expect(tile, findsOneWidget, reason: k);
-      expect(
-        find.descendant(
-          of: tile,
-          matching: find.text(label.replaceAll(' ', '\n')),
-        ),
-        findsOneWidget,
-        reason: label,
-      );
-    }
-    // الشروحات القديمة راحت
-    expect(find.text('كمّل من علامة التوقف'), findsNothing);
-    expect(find.textContaining('الحفظ والمراجعة'), findsNothing);
-    // ما اكو علامة: الدوسة تقول شلون يحطها
-    await tester.tap(find.byKey(const Key('qtile_stop')));
-    await tester.pump();
-    expect(find.textContaining('دوس مطوّل على الآية'), findsOneWidget);
-    await finish(tester);
-  });
+  testWidgets(
+    'صفحة القرآن: ٤ أيقونات والاسم داخلها، بدون شرح، والترتيل صار قسم تحت',
+    (tester) async {
+      await pump(tester, const SurahListScreen());
+      for (final (k, label) in [
+        ('qtile_stop', 'علامة التوقف'),
+        ('quran_last_opened', 'آخر صفحة'),
+        ('qtile_khatma', 'الختمة'),
+        ('quran_saved_btn', 'محفوظاتي'),
+      ]) {
+        final tile = find.byKey(Key(k));
+        expect(tile, findsOneWidget, reason: k);
+        expect(
+          find.descendant(
+            of: tile,
+            matching: find.text(label.replaceAll(' ', '\n')),
+          ),
+          findsOneWidget,
+          reason: label,
+        );
+      }
+      expect(find.byKey(const Key('tarteel_open')), findsNothing);
+      // الشروحات القديمة راحت
+      expect(find.text('كمّل من علامة التوقف'), findsNothing);
+      expect(find.textContaining('الحفظ والمراجعة'), findsNothing);
+      // ما اكو علامة: الدوسة تقول شلون يحطها
+      await tester.tap(find.byKey(const Key('qtile_stop')));
+      await tester.pump();
+      expect(find.textContaining('دوس مطوّل على الآية'), findsOneWidget);
+      await finish(tester);
+    },
+  );
 
   testWidgets('السور / الأجزاء: ٣٠ جزء وكل جزء من أول صفحته', (tester) async {
     await pump(tester, const SurahListScreen());
@@ -171,5 +177,63 @@ void main() {
     // تكبير الخط بشريط المصحف بس، مو هنا
     expect(find.byKey(const ValueKey('quran_font_bigger')), findsNothing);
     await finish(tester);
+  });
+
+  testWidgets('الاستماع: ٣ أيقونات وزر «صوت مع مصحف / صوت فقط»', (
+    tester,
+  ) async {
+    final s = await pump(
+      tester,
+      const Scaffold(body: MushafListenCard(reciters: [])),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    for (final (k, label) in [
+      ('listen_resume', 'كمّل الاستماع'),
+      ('listen_pick_surah', 'اختار سورة'),
+      ('listen_live', 'بث مباشر'),
+    ]) {
+      final tile = find.byKey(ValueKey(k));
+      expect(tile, findsOneWidget, reason: k);
+      expect(
+        find.descendant(
+          of: tile,
+          matching: find.text(label.replaceAll(' ', '\n')),
+        ),
+        findsOneWidget,
+        reason: label,
+      );
+    }
+    expect(find.byKey(const ValueKey('listen_from_start')), findsNothing);
+    expect(find.text('صوت مع مصحف'), findsOneWidget);
+    expect(find.text('صوت فقط'), findsOneWidget);
+    expect(s.listenWithMushaf, isTrue);
+    await tester.tap(find.text('صوت فقط'));
+    await tester.pump();
+    expect(s.listenWithMushaf, isFalse);
+    await tester.tap(find.byKey(const ValueKey('listen_resume')));
+    await tester.pump();
+    expect(find.textContaining('ما اكو استماع سابق'), findsOneWidget);
+    await finish(tester);
+  });
+
+  test('الشريط تحت: ٥ أقسام والترتيل يم القرآن، والقبلة أيقونة بالرئيسية', () {
+    final shell = File('lib/screens/shell.dart').readAsStringSync();
+    final order = [
+      "tr('tab_home')",
+      "tr('tab_quran')",
+      "tr('tarteel_section')",
+      "tr('tab_adhkar')",
+      "tr('tab_listen')",
+    ].map(shell.indexOf).toList();
+    expect(order.every((i) => i > 0), isTrue);
+    for (var i = 1; i < order.length; i++) {
+      expect(order[i] > order[i - 1], isTrue, reason: '$i');
+    }
+    expect(shell.contains('const TarteelHomeScreen(),'), isTrue);
+    expect(shell.contains("tr('tab_qibla')"), isFalse);
+    expect(shell.contains('QiblaScreen('), isFalse);
+    final home = File('lib/screens/home_screen.dart').readAsStringSync();
+    expect(home.contains('_push(const QiblaScreen())'), isTrue);
+    expect(RegExp(r'onOpenTab\(\d').hasMatch(home), isFalse);
   });
 }

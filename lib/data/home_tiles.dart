@@ -11,6 +11,7 @@ class HomeTileDef {
 /// الأقسام بترتيبها الأصلي
 const List<HomeTileDef> kHomeTiles = [
   HomeTileDef('quran', Icons.menu_book_rounded, 'home_quran'),
+  HomeTileDef('qibla', Icons.explore_rounded, 'home_qibla'),
   HomeTileDef('hadith', Icons.auto_stories_rounded, 'home_hadith'),
   HomeTileDef('lessons', Icons.school_rounded, 'lessons_title'),
   HomeTileDef('library', Icons.local_library_rounded, 'home_library'),
@@ -23,7 +24,6 @@ const List<HomeTileDef> kHomeTiles = [
   HomeTileDef('wasaya', Icons.auto_awesome_rounded, 'home_wasaya'),
   HomeTileDef('kids', Icons.child_care_rounded, 'home_kids'),
   HomeTileDef('car', Icons.place_rounded, 'home_places'),
-  HomeTileDef('qibla', Icons.explore_rounded, 'home_qibla'),
   HomeTileDef('listen', Icons.headphones_rounded, 'tab_listen'),
   HomeTileDef('live', Icons.radio_rounded, 'live_title'),
   HomeTileDef('ramadan', Icons.nights_stay_rounded, 'ramadan_title'),

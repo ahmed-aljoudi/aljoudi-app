@@ -97,6 +97,7 @@ void main() {
       expect(listen.contains("ValueKey('listen_pick_surah')"), isTrue);
       expect(listen.contains("ValueKey('listen_mode_mushaf')"), isTrue);
       expect(listen.contains("ValueKey('listen_mode_audio')"), isTrue);
+      expect(listen.contains("ValueKey('listen_from_start')"), isFalse);
     },
   );
 

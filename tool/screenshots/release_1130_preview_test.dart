@@ -1,3 +1,4 @@
+import 'dart:convert';
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 // معاينة نسخة 1.13.0 الكاملة (صفحة القرآن، المصحف للقراءة، الضغطة المطوّلة، تنزيل مصاحف).
 //   flutter test tool/screenshots/release_1130_preview_test.dart --update-goldens
@@ -13,6 +14,9 @@ import 'package:aljoodi/services/quran_text_api.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/services/tajweed.dart';
 import 'package:flutter/services.dart';
+import 'package:aljoodi/screens/audio/listen_screen.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -27,6 +31,17 @@ Future<void> _loadFont(String family, List<String> files) async {
     loader.addFont(Future.value(ByteData.view(bytes.buffer)));
   }
   await loader.load();
+}
+
+class _Paths extends PathProviderPlatform with MockPlatformInterfaceMixin {
+  _Paths(this.dir);
+  final String dir;
+  @override
+  Future<String?> getApplicationSupportPath() async => dir;
+  @override
+  Future<String?> getApplicationDocumentsPath() async => dir;
+  @override
+  Future<String?> getTemporaryPath() async => dir;
 }
 
 void main() {
@@ -223,4 +238,31 @@ void main() {
       ),
     );
   }
+
+  testWidgets('167_listen_tab', (t) async {
+    final tmp = Directory.systemTemp.createTempSync('listen');
+    String moshaf(int id, String name, String server) => jsonEncode({
+      'id': id,
+      'name': name,
+      'server': server,
+      'surah_list': List.generate(114, (i) => i + 1).join(','),
+      'moshaf_type': 11,
+    });
+    final names = [
+      'مشاري العفاسي',
+      'عبد الباسط عبد الصمد',
+      'ماهر المعيقلي',
+      'سعد الغامدي',
+      'محمد صديق المنشاوي',
+      'ياسر الدوسري',
+    ];
+    File('${tmp.path}/reciters.json').writeAsStringSync(
+      '{"reciters":[${[for (var i = 0; i < names.length; i++) '{"id":${i + 1},"name":"${names[i]}","moshaf":[${moshaf(i + 1, 'حفص عن عاصم - مرتل', 'https://x/')}]}'].join(',')}]}',
+    );
+    PathProviderPlatform.instance = _Paths(tmp.path);
+    await shot(t, '167_listen_tab', {
+      'colorTheme': 'teal',
+      'listenLast': '{"type":"ayah","reciter":"ar.alafasy","s":26,"a":5}',
+    }, const ListenScreen());
+  });
 }

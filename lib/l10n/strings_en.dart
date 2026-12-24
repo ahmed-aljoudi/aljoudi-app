@@ -1952,4 +1952,10 @@ const Map<String, String> kStringsEn = {
   "ayah_rules_none": "No coloured tajweed rules in this verse.",
   "mushafs_title": "Mushafs",
   "mushafs_hint": "Printed mushaf and Quran fonts",
+  "ltile_resume": "Resume",
+  "ltile_resume_none": "Nothing to resume yet. Pick a surah.",
+  "ltile_pick": "Pick surah",
+  "ltile_start": "From start",
+  "ltile_with_mushaf": "Audio with mushaf",
+  "ltile_audio_only": "Audio only",
 };

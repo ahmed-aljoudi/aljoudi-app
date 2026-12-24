@@ -1883,4 +1883,10 @@ const Map<String, String> kStringsAr = {
   "ayah_rules_none": "ما بهاي الآية أحكام ملوّنة.",
   "mushafs_title": "تنزيل مصاحف",
   "mushafs_hint": "المصحف المطبوع وخطوط المصحف",
+  "ltile_resume": "كمّل الاستماع",
+  "ltile_resume_none": "ما اكو استماع سابق تكمّله. اختار سورة.",
+  "ltile_pick": "اختار سورة",
+  "ltile_start": "من الأول",
+  "ltile_with_mushaf": "صوت مع مصحف",
+  "ltile_audio_only": "صوت فقط",
 };

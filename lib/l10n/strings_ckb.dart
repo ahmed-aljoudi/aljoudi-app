@@ -2049,4 +2049,10 @@ const Map<String, String> kStringsCkb = {
   "ayah_rules_none": "لەم ئایەتەدا حوکمی ڕەنگکراو نییە.",
   "mushafs_title": "دابەزاندنی موسحەف",
   "mushafs_hint": "موسحەفی چاپکراو و فۆنتەکان",
+  "ltile_resume": "بەردەوام",
+  "ltile_resume_none": "هیچ گوێگرتنێکی پێشوو نییە. سورەتێک هەڵبژێرە.",
+  "ltile_pick": "سورەت هەڵبژێرە",
+  "ltile_start": "لە سەرەتاوە",
+  "ltile_with_mushaf": "لەگەڵ قورئان",
+  "ltile_audio_only": "تەنها دەنگ",
 };

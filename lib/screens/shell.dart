@@ -31,13 +31,21 @@ import 'fasting/fasting_screen.dart';
 import 'fasting/ramadan_screen.dart';
 import 'home_screen.dart';
 import 'prayer_times_screen.dart';
-import 'qibla_screen.dart';
 import 'settings_screen.dart' show pickOption;
 import 'quran/surah_list_screen.dart';
 import 'tasbeeh_screen.dart';
 import 'tarteel/tarteel_home_screen.dart';
 
 /// الهيكل الرئيسي: شريط سفلي بخمس أقسام
+/// أرقام الأقسام بالشريط تحت (مكان واحد حتى ما تتلخبط)
+abstract final class Tabs {
+  static const home = 0;
+  static const quran = 1;
+  static const tarteel = 2;
+  static const adhkar = 3;
+  static const listen = 4;
+}
+
 class Shell extends StatefulWidget {
   const Shell({super.key});
   @override
@@ -68,7 +76,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       if (cat != null) {
         page = AdhkarListScreen(category: cat);
       } else {
-        setState(() => _index = 2);
+        setState(() => _index = Tabs.adhkar);
       }
     } else if (payload == 'prayers') {
       page = const PrayerTimesScreen();
@@ -84,7 +92,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     } else if (payload == 'hadith') {
       page = const HadithHomeScreen();
     } else if (payload == 'tarteel') {
-      page = const TarteelHomeScreen();
+      setState(() => _index = Tabs.tarteel);
     } else if (payload == 'kahf') {
       page = QuranReaderScreen(initialPage: QuranService.firstPageOf(18));
     } else if (payload == 'khatma') {
@@ -419,9 +427,9 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     final pages = [
       HomeScreen(onOpenTab: (i) => setState(() => _index = i)),
       const SurahListScreen(),
+      const TarteelHomeScreen(),
       const AdhkarMenuScreen(),
       const ListenScreen(),
-      QiblaScreen(active: _index == 4),
     ];
     return Scaffold(
       body: IndexedStack(index: _index, children: pages),
@@ -443,16 +451,17 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                 label: context.tr('tab_quran'),
               ),
               NavigationDestination(
+                key: const ValueKey('tab_tarteel'),
+                icon: const Icon(Icons.record_voice_over_rounded),
+                label: context.tr('tarteel_section'),
+              ),
+              NavigationDestination(
                 icon: const Icon(Icons.wb_twilight_rounded),
                 label: context.tr('tab_adhkar'),
               ),
               NavigationDestination(
                 icon: const Icon(Icons.headphones_rounded),
                 label: context.tr('tab_listen'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.explore_rounded),
-                label: context.tr('tab_qibla'),
               ),
             ],
           ),

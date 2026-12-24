@@ -15,6 +15,11 @@ class Surah {
   int get ayahCount => verses.length;
 }
 
+/// أسماء السور مثل ما مكتوبة بمصحف المدينة (مجمع الملك فهد، طبعة ١٤٤١)،
+/// اللي تختلف عن قائمة تنزيل. طابقتها ويا عناوين السور بصفحات المصحف
+/// المطبوع الـ٦٠٤ كلها (٢٤ ك١ ٢٠٢٦): الباقي نفسه حرفياً.
+const Map<int, String> kMushafSurahNames = {34: 'سبإ', 78: 'النبإ'};
+
 /// قطعة من صفحة المصحف: سورة واحدة من آية لآية
 class PageSegment {
   final int surah;
@@ -47,7 +52,7 @@ class QuranService {
       final m = s as Map<String, dynamic>;
       return Surah(
         m['n'] as int,
-        m['name'] as String,
+        kMushafSurahNames[m['n']] ?? m['name'] as String,
         m['place'] as String,
         List<String>.from(m['verses'] as List),
       );

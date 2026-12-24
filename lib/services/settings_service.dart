@@ -242,6 +242,13 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// الاستماع: «ويا المصحف» (الصفحة تقلب) لو «صوت بس». الأساس ويا المصحف
+  bool get listenWithMushaf => _prefs.getBool('listenWithMushaf') ?? true;
+  Future<void> setListenWithMushaf(bool v) async {
+    await _prefs.setBool('listenWithMushaf', v);
+    notifyListeners();
+  }
+
   /// الأذكار: من يخلص عدد ذكر، الشاشة تنزل للذكر اللي بعده (مشغّل من الأساس)
   bool get adhkarAutoNext => _prefs.getBool('adhkarAutoNext') ?? true;
   Future<void> setAdhkarAutoNext(bool v) async {

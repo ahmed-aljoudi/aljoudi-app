@@ -1,3 +1,5 @@
+import 'qibla_screen.dart';
+import 'shell.dart' show Tabs;
 import 'lessons/lessons_screen.dart';
 import 'library/library_screen.dart';
 import 'dart:async';
@@ -79,7 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _openTile(String id) {
     switch (id) {
       case 'quran':
-        widget.onOpenTab(1);
+        widget.onOpenTab(Tabs.quran);
       case 'hadith':
         _push(const HadithHomeScreen());
       case 'library':
@@ -89,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'tajweed':
         _push(const TajweedScreen());
       case 'adhkar':
-        widget.onOpenTab(2);
+        widget.onOpenTab(Tabs.adhkar);
       case 'tasbeeh':
         _push(const TasbeehScreen());
       case 'goals':
@@ -106,9 +108,10 @@ class _HomeScreenState extends State<HomeScreen> {
         // «تذكير بالأماكن»: السيارة والبيت والمسجد بمكان واحد
         _push(const PlacesScreen());
       case 'qibla':
-        widget.onOpenTab(4);
+        // القبلة صارت أيقونة بالرئيسية (مو بالشريط تحت)
+        _push(const QiblaScreen());
       case 'listen':
-        widget.onOpenTab(3);
+        widget.onOpenTab(Tabs.listen);
       case 'live':
         _push(const LiveScreen());
       case 'ramadan':

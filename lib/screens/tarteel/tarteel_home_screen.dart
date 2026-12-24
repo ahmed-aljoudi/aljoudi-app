@@ -80,7 +80,10 @@ class TarteelHomeScreen extends StatelessWidget {
         ? log.lastPage
         : (s.lastQuranPage > 0 ? s.lastQuranPage : 1);
     return Scaffold(
-      bottomNavigationBar: const PlayerBar(),
+      // كقسم بالشريط تحت: شريط التشغيل بالأساس، وإذا انفتح من مكان ثاني هنا
+      bottomNavigationBar: ModalRoute.of(context)?.canPop ?? false
+          ? const PlayerBar()
+          : null,
       appBar: JAppBar(
         title: Text(context.tr('tarteel_section')),
         actions: [
