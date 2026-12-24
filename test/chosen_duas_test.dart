@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:aljoodi/data/adhkar_data.dart';
 import 'package:aljoodi/data/chosen_duas.dart';
+import 'package:aljoodi/services/quran_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// الأدعية المختارة: كل واحد له مصدر، والآيات حرفياً من نص المصحف.
@@ -11,10 +12,11 @@ void main() {
       (jsonDecode(File('assets/data/quran.json').readAsStringSync())
               as Map<String, dynamic>)['surahs']
           as List<dynamic>;
-  String verse(int s, int a) =>
-      ((surahs[s - 1] as Map<String, dynamic>)['verses'] as List<dynamic>)[a -
-              1]
-          as String;
+  // نفس نص المصحف، وعلامة الوقف لاصقة بكلمتها (بدون فراغ قبلها)
+  String verse(int s, int a) => QuranService.joinMarks(
+    ((surahs[s - 1] as Map<String, dynamic>)['verses'] as List<dynamic>)[a - 1]
+        as String,
+  );
 
   const digits = '٠١٢٣٤٥٦٧٨٩';
   int num(String s) =>

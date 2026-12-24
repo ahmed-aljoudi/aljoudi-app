@@ -238,9 +238,14 @@ class Tajweed {
   }
 
   static final _open = RegExp(r'\[([a-z])(?::\d+)?\[');
+  static final _spaceBeforeMark = RegExp(
+    r' +(?=(?:\[[a-z](?::\d+)?\[)?[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED])',
+  );
 
   /// يحوّل نص المصحف الملوّن (مثل: هُ[a:21[دًى م]ّ) لقطع ملوّنة
   static List<TajweedPiece> parse(String src) {
+    // علامة وقف بعد فراغ (حتى لو قبلها بداية لون) تلتصق بالكلمة اللي قبلها
+    src = src.replaceAll(_spaceBeforeMark, '');
     final out = <TajweedPiece>[];
     var i = 0;
     final buf = StringBuffer();

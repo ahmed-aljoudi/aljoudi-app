@@ -6,6 +6,7 @@ import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/screens/friday/friday_screen.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
+import 'package:aljoodi/services/quran_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -51,7 +52,9 @@ void main() {
 
   test('آية الجمعة نفس نص المصحف حرف بحرف', () {
     final q = jsonDecode(File('assets/data/quran.json').readAsStringSync());
-    final ayah = (q['surahs'][61]['verses'] as List)[8] as String;
+    final ayah = QuranService.joinMarks(
+      (q['surahs'][61]['verses'] as List)[8] as String,
+    );
     final item = kFridaySunan.firstWhere((x) => x.id == 'jumuah');
     expect(item.proofs.single.text, ayah);
   });

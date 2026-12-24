@@ -54,7 +54,7 @@ class QuranService {
         m['n'] as int,
         kMushafSurahNames[m['n']] ?? m['name'] as String,
         m['place'] as String,
-        List<String>.from(m['verses'] as List),
+        [for (final v in m['verses'] as List) joinMarks(v as String)],
       );
     }).toList();
     _pages = (data['pages'] as List)
@@ -77,6 +77,14 @@ class QuranService {
 
   /// يشتغل لما يكون الخط المختار «مصحف المدينة» ونصّه محمّل.
   static bool useUthmani = false;
+
+  /// علامة الوقف بنص Tanzil تجي بعد فراغ (مثل البقرة ٢)، والشاشة ترسمها
+  /// على دائرة منقطة لأن ما قبلها حرف. نلصقها بالكلمة اللي قبلها مثل مصحف
+  /// المدينة. الحروف والحركات نفسها ما تتغير، بس الفراغ.
+  static String joinMarks(String v) => v.replaceAll(_spaceMark, '');
+  static final RegExp _spaceMark = RegExp(
+    r' +(?=[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED])',
+  );
 
   static bool get isHafsLoaded => _hafs != null;
 
