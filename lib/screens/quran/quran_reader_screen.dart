@@ -145,7 +145,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     PageSegment first,
   ) {
     final r = _recite;
-    final marked = s.isBookmarked(_page);
     return JAppBar(
       key: const Key('tarteel_appbar'),
       titleSpacing: 0,
@@ -213,59 +212,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           );
         },
       ),
-      // بس «المزيد» بكلمة، والحفظ والإعدادات جواه بأسمائها. البحث صار
-      // داخل قائمة السور (دكّة على اسم السورة) حتى ما يتكرر.
-      // الدائرة (هدف الترتيل) صارت بملخّص اليوم بالرئيسية
-      actions: [
-        PopupMenuButton<String>(
-          key: const Key('tarteel_top_more'),
-          tooltip: context.tr('tarteel_more'),
-          onSelected: (v) async {
-            switch (v) {
-              case 'mark':
-                _toggleBookmark();
-              case 'settings':
-                _viewSettings();
-            }
-          },
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              value: 'mark',
-              child: ListTile(
-                leading: Icon(marked ? Icons.bookmark : Icons.bookmark_border),
-                title: Text(
-                  context.tr(marked ? 'bookmark_remove' : 'bookmark_add'),
-                ),
-              ),
-            ),
-            PopupMenuItem(
-              key: const Key('tarteel_settings'),
-              value: 'settings',
-              child: ListTile(
-                leading: const Icon(Icons.settings_outlined),
-                title: Text(context.tr('view_settings')),
-              ),
-            ),
-          ],
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.more_horiz_rounded),
-                const SizedBox(width: 3),
-                Text(
-                  context.tr('tarteel_more'),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
+      // «المزيد» صار بمكان واحد بس: بالشريط الجوّه (طلب أحمد: لا تكرار).
+      // الحفظ والإعدادات جواه بأسمائها، والبحث بدكّة اسم السورة
     );
   }
 
@@ -1205,6 +1153,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                       onPeek: (v) => setState(() => _peek = v),
                       onAgain: _startRecite,
                       onEngine: _changeEngine,
+                      bookmarked: s.isBookmarked(_page),
+                      onBookmark: _toggleBookmark,
+                      onSettings: _viewSettings,
                       onHearMe: _lastTape == null ? null : _toggleTape,
                       hearMePlaying: _tapePlaying,
                       onMistakes: () => Navigator.push(
@@ -1743,12 +1694,27 @@ class _MushafPageState extends State<_MushafPage> {
   /// لون كلمة بالتسميع: الظاهرة بلون الصفحة، المخفية شفافة (أو باهتة)
   static const Color tarteelGreen = Color(0xFF1E9E63);
   static const Color tarteelRed = Color(0xFFD93A3A);
+  static const Color tarteelGold = Color(0xFFB7791F);
 
   TextStyle _reciteStyle(ReciteSession r, int k, MushafPalette pal) {
     if (k < r.pos) {
       if (widget.tarteel) {
         if (r.erred.containsKey(k) || r.helped.contains(k)) {
           return const TextStyle(color: tarteelRed);
+        }
+        // «راجع هاي الكلمة»: ذهبي بخلفية خفيفة، مو غلط
+        if (r.review.contains(k)) {
+          return TextStyle(
+            color: tarteelGold,
+            backgroundColor: tarteelGold.withValues(alpha: 0.16),
+          );
+        }
+        // آخر كلمة انكتبت هسه: خلفية خضرة خفيفة حتى يعرف وين وصل
+        if (r.listening && k == r.pos - 1) {
+          return TextStyle(
+            color: tarteelGreen,
+            backgroundColor: tarteelGreen.withValues(alpha: 0.14),
+          );
         }
         if (r.isCurrentAyah(k)) return const TextStyle(color: tarteelGreen);
         return TextStyle(color: pal.text);
@@ -1852,7 +1818,9 @@ class _MushafPageState extends State<_MushafPage> {
             TapGestureRecognizer? tapWord;
             if (widget.onWordTap != null &&
                 k < r.pos &&
-                (r.erred.containsKey(k) || r.helped.contains(k))) {
+                (r.erred.containsKey(k) ||
+                    r.helped.contains(k) ||
+                    r.review.contains(k))) {
               tapWord = TapGestureRecognizer()
                 ..onTap = () => widget.onWordTap!(wordNo);
               _recognizers.add(tapWord);

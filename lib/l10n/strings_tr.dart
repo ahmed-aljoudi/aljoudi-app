@@ -2043,4 +2043,12 @@ const Map<String, String> kStringsTr = {
   "today_read_goal": "Okuma {n}/{g} dk",
   "today_tarteel_goal": "Tilavet {n}/{g} sayfa",
   "stop_chip": "Durak işaretin: {surah} suresi, {n}. ayet",
+  "tarteel_tap_start": "Başlamak için dokun",
+  "tarteel_status_idle":
+      "Mikrofona dokun ve oku; okuduğun her kelime sayfada belirir",
+  "tarteel_status_listening": "Dinliyor… her kelime bitirdiğinde belirir",
+  "tarteel_status_review":
+      "Altın kelimeyi kontrol et: doğrusunu dinlemek için dokun",
+  "tarteel_status_paused":
+      "Duraklatıldı. Kaldığın yerden devam etmek için mikrofona dokun",
 };

@@ -2061,4 +2061,10 @@ const Map<String, String> kStringsCkb = {
   "today_read_goal": "خوێندنەوە {n} لە {g} خولەک",
   "today_tarteel_goal": "تەرتیل {n} لە {g} لاپەڕە",
   "stop_chip": "نیشانەی وەستان: سورەتی {surah}، ئایەتی {n}",
+  "tarteel_tap_start": "دابگرە و دەست پێبکە",
+  "tarteel_status_idle":
+      "مایکەکە دابگرە و بخوێنە، هەر وشەیەک بخوێنیت لە پەڕەکەدا دەنووسرێت",
+  "tarteel_status_listening": "گوێت لێدەگرێت… وشە کە تەواوت کرد دەنووسرێت",
+  "tarteel_status_review": "وشە زێڕینەکە پێدابچەوە، دایبگرە و ڕاستەکەی ببیستە",
+  "tarteel_status_paused": "وەستا، مایکەکە دابگرە و لە شوێنی خۆت بەردەوام بە",
 };

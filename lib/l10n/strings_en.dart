@@ -1964,4 +1964,11 @@ const Map<String, String> kStringsEn = {
   "today_read_goal": "Reading {n} of {g} min",
   "today_tarteel_goal": "Recitation {n} of {g} pages",
   "stop_chip": "Your stop mark: Surah {surah}, verse {n}",
+  "tarteel_tap_start": "Tap to start",
+  "tarteel_status_idle":
+      "Tap the mic and recite; each word you read appears on the page",
+  "tarteel_status_listening":
+      "Listening… each word appears as soon as you finish it",
+  "tarteel_status_review": "Check the gold word: tap it to hear it right",
+  "tarteel_status_paused": "Paused. Tap the mic to carry on from here",
 };

@@ -81,6 +81,16 @@ class ReciteSession extends ChangeNotifier {
   /// وشنو سمع الموبايل بمكانها (إذا يعرف)
   final Map<int, String?> erred = {};
 
+  /// كلمات قراها بس الموبايل ما تأكد منها (صوت واطي أو غنّة طويلة):
+  /// تطلع بلون ذهبي «راجع هاي الكلمة»، مو غلط ولا تنحسب بالأغلاط
+  final Set<int> review = {};
+
+  /// يعلّم كلمة «راجع» (من محرّك المتابعة لما ثقته بالكلمة واطية)
+  void markReview(int k) {
+    if (k < 0 || k >= total || erred.containsKey(k)) return;
+    if (review.add(k)) notifyListeners();
+  }
+
   /// كل غلطة صارت بالجلسة: (السورة، الآية) ← كلمات المصحف اللي غلط بيها.
   /// يبقى حتى لو رجع وعاد، حتى ينحفظ بسجل الأغلاط.
   final Map<(int, int), List<String>> mistakeLog = {};
@@ -187,6 +197,7 @@ class ReciteSession extends ChangeNotifier {
     }
     helped.removeWhere((k) => k >= to);
     erred.removeWhere((k, _) => k >= to);
+    review.removeWhere((k) => k >= to);
     wrongAt = null;
     heardWrong = null;
     _sessionStart = pos;

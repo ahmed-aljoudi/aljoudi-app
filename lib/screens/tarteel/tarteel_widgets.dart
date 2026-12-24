@@ -203,6 +203,9 @@ class TarteelBar extends StatefulWidget {
     this.onMistakes,
     this.onHearMe,
     this.hearMePlaying = false,
+    this.bookmarked = false,
+    this.onBookmark,
+    this.onSettings,
   });
   final ReciteSession session;
   final Color pageColor;
@@ -227,6 +230,11 @@ class TarteelBar extends StatefulWidget {
   /// «اسمع تلاوتك»: يشغّل صوتك المحفوظ (يبين بس إذا انحفظ)
   final VoidCallback? onHearMe;
   final bool hearMePlaying;
+
+  /// حفظ الصفحة والإعدادات: صارت بـ«المزيد» هنا بس (ما تتكرر فوگ)
+  final bool bookmarked;
+  final VoidCallback? onBookmark;
+  final VoidCallback? onSettings;
 
   @override
   State<TarteelBar> createState() => _TarteelBarState();
@@ -385,6 +393,8 @@ class _TarteelBarState extends State<TarteelBar> {
             'start' => r.pos == 0 ? null : r.back(toStart: true),
             'letter' => widget.onHintLetter(),
             'engine' => widget.onEngine(),
+            'mark' => widget.onBookmark?.call(),
+            'settings' => widget.onSettings?.call(),
             _ => null,
           },
           itemBuilder: (context) => [
@@ -435,6 +445,30 @@ class _TarteelBarState extends State<TarteelBar> {
               checked: widget.hintLetter,
               child: Text(context.tr('tarteel_hint_letter')),
             ),
+            if (widget.onBookmark != null)
+              PopupMenuItem(
+                key: const Key('tarteel_mark'),
+                value: 'mark',
+                child: ListTile(
+                  leading: Icon(
+                    widget.bookmarked ? Icons.bookmark : Icons.bookmark_border,
+                  ),
+                  title: Text(
+                    context.tr(
+                      widget.bookmarked ? 'bookmark_remove' : 'bookmark_add',
+                    ),
+                  ),
+                ),
+              ),
+            if (widget.onSettings != null)
+              PopupMenuItem(
+                key: const Key('tarteel_settings'),
+                value: 'settings',
+                child: ListTile(
+                  leading: const Icon(Icons.settings_outlined),
+                  title: Text(context.tr('view_settings')),
+                ),
+              ),
             PopupMenuItem(
               key: const Key('tarteel_engine'),
               value: 'engine',
@@ -490,10 +524,12 @@ class _TarteelBarState extends State<TarteelBar> {
             big,
             const SizedBox(height: 3),
             Text(
-              context.tr('tarteel_ayat_of', {
-                'n': context.num(done),
-                't': context.num(all),
-              }),
+              r.startedAt == null && !r.listening && !r.done
+                  ? context.tr('tarteel_tap_start')
+                  : context.tr('tarteel_ayat_of', {
+                      'n': context.num(done),
+                      't': context.num(all),
+                    }),
               key: const Key('tarteel_progress'),
               style: TextStyle(
                 fontSize: 12.5,
@@ -509,9 +545,7 @@ class _TarteelBarState extends State<TarteelBar> {
         children: [
           tool(
             Icons.error_outline_rounded,
-            r.mistakes > 0
-                ? '${context.tr('tarteel_my_mistakes')} ${context.num(r.mistakes)}'
-                : context.tr('tarteel_my_mistakes'),
+            '${context.tr('tarteel_my_mistakes')} ${context.num(r.mistakes)}',
             widget.onMistakes,
             key: const Key('tarteel_mistakes_btn'),
             color: r.mistakes > 0 ? TarteelColors.red : null,
@@ -529,7 +563,7 @@ class _TarteelBarState extends State<TarteelBar> {
           ),
           mic,
           tool(
-            Icons.undo_rounded,
+            Icons.replay_rounded,
             context.tr('tarteel_back_ayah'),
             r.pos == 0 ? null : () => r.back(),
             key: const Key('tarteel_back'),
@@ -565,22 +599,46 @@ class _TarteelBarState extends State<TarteelBar> {
                     ),
                   ),
                 ),
-              if (r.listening && r.heard.isNotEmpty && !r.done)
+              // سطر واحد واضح بدال الكلام الحر اللي يسمعه الموبايل:
+              // قبل البدي شلون يبدي، وبالقراءة إنه يسمعه وشنو معنى الألوان
+              if (warn == null && !r.done)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Text(
-                    r.heard.length > 60
-                        ? '…${r.heard.substring(r.heard.length - 60)}'
-                        : r.heard,
-                    key: const Key('tarteel_heard'),
-                    maxLines: 1,
-                    overflow: TextOverflow.fade,
-                    softWrap: false,
-                    textAlign: TextAlign.start,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: widget.textColor.withValues(alpha: 0.45),
-                    ),
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    key: const Key('tarteel_status'),
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (r.listening) ...[
+                        Container(
+                          width: 9,
+                          height: 9,
+                          decoration: const BoxDecoration(
+                            color: TarteelColors.red,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                      ],
+                      Flexible(
+                        child: Text(
+                          context.tr(
+                            r.listening
+                                ? (r.review.isEmpty
+                                      ? 'tarteel_status_listening'
+                                      : 'tarteel_status_review')
+                                : r.startedAt == null
+                                ? 'tarteel_status_idle'
+                                : 'tarteel_status_paused',
+                          ),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w600,
+                            color: widget.textColor.withValues(alpha: 0.7),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               if (r.done)
