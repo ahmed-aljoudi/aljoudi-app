@@ -2050,6 +2050,11 @@ class _MushafPageState extends State<_MushafPage> {
           if (a == 1 && seg.surah != 1 && Tajweed.startsWithBasmala(pieces)) {
             pieces = Tajweed.stripBasmala(pieces);
           }
+          // حماية أخيرة: إذا بقت علامة منفصلة (دائرة منقطة)، الآية تنعرض
+          // بلون واحد بدل ما تطلع مكسورة
+          if (Tajweed.hasOrphanMark(pieces)) {
+            pieces = [TajweedPiece(Tajweed.plain(pieces), null)];
+          }
           // الحرف الملوّن: شرح حكمه من «شرح الأحكام» بالضغطة المطوّلة
           for (final p in pieces) {
             spans.add(
