@@ -72,18 +72,18 @@ void main() {
     expect(s.isBookmarked(2), isTrue, reason: s.bookmarks.toString());
   });
 
-  testWidgets('قبل البدي: «أغلاطي» بلا صفر و«اضغط وابدأ» وبلا سطر شرح', (
+  testWidgets('قبل البدي: «أغلاطي» بدائرة ٠ و«اضغط وابدأ» وبلا سطر شرح', (
     t,
   ) async {
     await open(t);
-    // «أغلاطي» لوحدها، والعدد دائرة حمرة على الأيقونة بس إذا اكو غلط
+    // «أغلاطي» تحت دائرة بيها العدد (٠ هادئ، وحمرة من يصير غلط)
     expect(find.text('أغلاطي'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byKey(const Key('tarteel_mistakes_btn')),
         matching: find.text('٠'),
       ),
-      findsNothing,
+      findsOneWidget,
     );
     expect(find.text('اضغط وابدأ'), findsOneWidget);
     expect(

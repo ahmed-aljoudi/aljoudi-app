@@ -496,30 +496,51 @@ class _TarteelBarState extends State<TarteelBar> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Badge(
-                    // عدد الأغلاط دائرة حمرة على الأيقونة. الصفر ما يبين
-                    // (الصفر العربي «٠» يبين نقطة، أحمد ٢٤ ك١)
-                    isLabelVisible: (badge ?? 0) > 0,
-                    label: Text(context.num(badge ?? 0)),
-                    textStyle: TextStyle(
-                      fontFamily: Theme.of(
-                        context,
-                      ).textTheme.bodyMedium?.fontFamily,
-                      fontSize: 12.5,
-                      height: 1.1,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    backgroundColor: TarteelColors.red,
-                    textColor: Colors.white,
-                    offset: const Offset(10, -6),
-                    child: Icon(
+                  if (badge != null)
+                    // «أغلاطي»: العدد نفسه بداخل دائرة بدل علامة التعجب (أحمد ٢٤ ك١).
+                    // هادئة بالصفر، وحمرة من يصير غلط
+                    Container(
+                      width: 28,
+                      height: 28,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: badge > 0
+                            ? TarteelColors.red
+                            : TarteelColors.green.withValues(alpha: 0.12),
+                        border: Border.all(
+                          color: badge > 0
+                              ? TarteelColors.red
+                              : TarteelColors.green.withValues(alpha: 0.7),
+                          width: 2,
+                        ),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          child: Text(
+                            context.num(badge),
+                            style: TextStyle(
+                              fontSize: 14,
+                              height: 1.1,
+                              fontWeight: FontWeight.w800,
+                              color: badge > 0
+                                  ? Colors.white
+                                  : TarteelColors.green,
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  else
+                    Icon(
                       icon,
                       size: 26,
                       color: onTap == null
                           ? widget.textColor.withValues(alpha: 0.3)
                           : color ?? widget.textColor.withValues(alpha: 0.85),
                     ),
-                  ),
                   const SizedBox(height: 2),
                   // كل الأسماء بنفس الحجم وبسطر واحد
                   FittedBox(
