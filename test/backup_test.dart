@@ -78,4 +78,24 @@ void main() {
     expect(p.getInt('qadaOwed'), 2);
     expect(s.qadaOwed, 2);
   });
+
+  test('1.14.1: الترتيل ينتقل، وعرض التنزيل يرجع بالموبايل الجديد', () async {
+    SharedPreferences.setMockInitialValues({
+      'tarteelFontSize': 26.0,
+      'tarteelLive': false,
+      'tarteelLastPage': 50,
+      'tarteelLiveOffered': true,
+      'printedOffered': true,
+      'tarteelBaseOffered': true,
+    });
+    final p = await SharedPreferences.getInstance();
+    final data = BackupService.export(p)['data'] as Map;
+    expect(
+      data.keys,
+      containsAll(['tarteelFontSize', 'tarteelLive', 'tarteelLastPage']),
+    );
+    expect(data.containsKey('tarteelLiveOffered'), isFalse);
+    expect(data.containsKey('printedOffered'), isFalse);
+    expect(data.containsKey('tarteelBaseOffered'), isFalse);
+  });
 }

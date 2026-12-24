@@ -24,6 +24,11 @@ class BackupService {
     'reliabilityNudgeAfter',
     // يحتاج إذن «الظهور فوق التطبيقات» بنفس الموبايل
     'lockScreenOn',
+    // عرض التنزيل (المصحف المطبوع ونموذج الترتيل) ينعرض من جديد بالموبايل
+    // الجديد، لأن الملفات المنزّلة ما تنتقل ويا النسخة
+    'printedOffered',
+    'tarteelBaseOffered',
+    'tarteelLiveOffered',
   };
 
   static bool _keep(String k) => !deviceOnly.contains(k);
