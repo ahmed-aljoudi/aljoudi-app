@@ -515,23 +515,32 @@ class _TarteelBarState extends State<TarteelBar> {
                           width: 2,
                         ),
                       ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 3),
-                          child: Text(
-                            context.num(badge),
-                            style: TextStyle(
-                              fontSize: 14,
-                              height: 1.1,
-                              fontWeight: FontWeight.w800,
-                              color: badge > 0
-                                  ? Colors.white
-                                  : TarteelColors.green,
+                      // بلا أغلاط: صح خضرة (أحمد: حلوه الفكرة)
+                      child: badge == 0
+                          ? const Icon(
+                              Icons.check_rounded,
+                              size: 20,
+                              color: TarteelColors.green,
+                            )
+                          : FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 3,
+                                ),
+                                child: Text(
+                                  context.num(badge),
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    height: 1.1,
+                                    fontWeight: FontWeight.w800,
+                                    color: badge > 0
+                                        ? Colors.white
+                                        : TarteelColors.green,
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                      ),
                     )
                   else
                     Icon(
