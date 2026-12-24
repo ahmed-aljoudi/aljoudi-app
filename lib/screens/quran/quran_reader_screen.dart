@@ -15,7 +15,9 @@ import '../../services/quran_text_api.dart';
 import '../../services/recite_session.dart';
 import '../../services/recite_voice.dart';
 import '../../services/system_service.dart';
+import '../../services/tajweed_check/tajweed_checker.dart';
 import '../../services/tarteel_model.dart';
+import '../../services/tarteel_track_voice.dart';
 import '../../services/voice_tape.dart';
 import '../../services/tajweed.dart';
 import 'recite_engine_screen.dart';
@@ -567,6 +569,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     unawaited(_closeTape());
     unawaited(_tapePlayer?.dispose());
     unawaited(_voice?.dispose());
+    unawaited(_track?.dispose());
     _controller.dispose();
     _scroll.dispose();
     super.dispose();
@@ -632,6 +635,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   /// حتى ما ينقرى الملف من جديد بكل صفحة.
   ReciteVoice? _voice;
   String? _voicePath;
+  TrackVoice? _track;
+  bool _trackFailed = false;
 
   /// النموذج فهم كلام بهذي القراءة، أو ما فهم شي وبدّلنا لخدمة الموبايل
   bool _voiceProven = false;
@@ -642,6 +647,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     if (s.reciteEngine != 'tarteel') return null;
     // النموذج ما فهم شي بهذي القراءة: نكمل بخدمة الموبايل لآخرها
     if (_voiceSilent) return null;
+    // الترتيل: المتابعة كلمة بكلمة بنموذج التجويد إذا نازل (اختياري)
+    if (widget.tarteel &&
+        s.tarteelLive &&
+        !_trackFailed &&
+        QuranReaderScreenDebug.voice == null &&
+        (QuranReaderScreenDebug.trackReady ?? await TajweedFiles.ready())) {
+      return _track ??= TrackVoice();
+    }
     final path = await TarteelModels.pathIfReady(
       TarteelModels.byId(s.tarteelModel),
     );
@@ -665,11 +678,22 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       ..watchVoice = !_voiceProven
       ..onVoiceSilent = () => _voiceSilent = true;
     final s = AppScope.read(context);
+    if (voice is TrackVoice) {
+      // المتابعة ما ترجّع نص، فما نبدّل لخدمة الموبايل على السكوت
+      voice.session = r;
+      r.watchVoice = false;
+    }
     if (widget.tarteel && s.tarteelSaveVoice && voice is TarteelVoice) {
       final tape = _tape = await VoiceTape.open(_page);
       voice.tape = tape;
       if (!mounted) return;
+    } else if (widget.tarteel && s.tarteelSaveVoice && voice is TrackVoice) {
+      final tape = _tape = await VoiceTape.open(_page);
+      voice.tape = tape;
+      if (!mounted) return;
     } else if (voice is TarteelVoice) {
+      voice.tape = null;
+    } else if (voice is TrackVoice) {
       voice.tape = null;
     }
     var recorded = false;
@@ -702,8 +726,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     await r.start();
     // النموذج ما اشتغل بهذا الموبايل: نرجع لخدمة الموبايل بالصفحات الجاية
     if (voice != null && r.voice == null) {
-      _voice = null;
-      _voicePath = null;
+      if (voice is TrackVoice) {
+        // المتابعة ما اشتغلت: الصفحات الجاية بنموذج ترتيل العادي
+        _trackFailed = true;
+        _track = null;
+      } else {
+        _voice = null;
+        _voicePath = null;
+      }
       unawaited(voice.dispose());
     }
   }
@@ -2364,4 +2394,7 @@ class _RecitePanel extends StatelessWidget {
 class QuranReaderScreenDebug {
   QuranReaderScreenDebug._();
   static ReciteVoice Function(String path)? voice;
+
+  /// للفحص: بدل فحص ملفات التجويد (null = الفحص الحقيقي)
+  static bool? trackReady;
 }

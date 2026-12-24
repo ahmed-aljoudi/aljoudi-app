@@ -56,6 +56,44 @@ class TrackHit {
   final bool erred;
 }
 
+/// كلمات العرض (الإملائي) على كلمات المصحف العثماني: «يَا أَيُّهَا» بالعرض
+/// كلمتين وبالمصحف كلمة وحدة «يَٰٓأَيُّهَا». يرجّع لكل كلمة مصحف أرقام كلمات
+/// العرض اللي بيها.
+List<List<int>> mushafGroups(List<String> shown) {
+  String bare(String w) =>
+      w.replaceAll(RegExp(r'[^\u0621-\u064A]'), '').replaceAll('أ', 'ا');
+  final out = <List<int>>[];
+  for (var i = 0; i < shown.length; i++) {
+    final b = bare(shown[i]);
+    if ((b == 'يا' || b == 'ويا' || b == 'ها') && i + 1 < shown.length) {
+      out.add([i, i + 1]);
+      i++;
+    } else {
+      out.add([i]);
+    }
+  }
+  return out;
+}
+
+/// إذا العدد بعده مختلف (خمس آيات بالقرآن كله، مثل «لَّوۡمَا» و«مَالِيَ»):
+/// نجمع أقصر كلمتين ورا بعض لحد ما يتساوى
+List<List<int>> fitGroups(List<List<int>> g, List<String> shown, int want) {
+  final out = [
+    for (final x in g) [...x],
+  ];
+  int len(List<int> x) => x.fold(0, (a, i) => a + shown[i].length);
+  while (out.length > want && out.length > 1) {
+    var best = 0;
+    for (var i = 1; i < out.length - 1; i++) {
+      if (len(out[i]) + len(out[i + 1]) < len(out[best]) + len(out[best + 1])) {
+        best = i;
+      }
+    }
+    out[best] = [...out[best], ...out.removeAt(best + 1)];
+  }
+  return out;
+}
+
 /// أقل من هذا: الكلمة ما انقرت
 const trackBad = 0.25;
 

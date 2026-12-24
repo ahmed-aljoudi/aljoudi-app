@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -354,6 +355,54 @@ class ReciteSession extends ChangeNotifier {
       _stopListening();
     }
     if (changed || done) notifyListeners();
+  }
+
+  /// المتابعة المباشرة: الكلمات من [first] لـ[last] (كلمة مصحف وحدة، يمكن
+  /// كلمتين بالعرض مثل «يَا أَيُّهَا») قراها. [missed] = سقطت بس اللي بعدها
+  /// صح (غلطة ونكمّل)، [review] = انقرت بس الموبايل ما تأكد منها.
+  void acceptTracked(
+    int first,
+    int last, {
+    bool missed = false,
+    bool review = false,
+  }) {
+    if (done || last < pos) return;
+    if (startedAt == null && first > pos) {
+      // بدا من آية بعدها بالصفحة
+      pos = first;
+      _sessionStart = first;
+      _sessionBasmala = 0;
+    }
+    if (missed) {
+      mistakes++;
+      for (var k = math.max(first, pos); k <= last; k++) {
+        erred[k] = null;
+      }
+      _logMistake(math.max(first, pos));
+      _haptic(HapticFeedback.mediumImpact);
+    } else if (review) {
+      for (var k = math.max(first, pos); k <= last; k++) {
+        this.review.add(k);
+      }
+    }
+    _apply(ReciteStep(last + 1, 0, 0), true, true, '');
+  }
+
+  /// المتابعة المباشرة: قرا غير المتوقع بمكانه هسه. نطلب الإعادة (وتنحسب
+  /// غلطة مرة وحدة بنفس المكان)
+  void trackedWrong() {
+    if (done) return;
+    if (wrongAt != pos) {
+      mistakes++;
+      erred[pos] = null;
+      _logMistake(pos);
+      _haptic(HapticFeedback.mediumImpact);
+    }
+    wrongAt = pos;
+    heardWrong = null;
+    msg = 'hifz_repeat';
+    msgWarn = true;
+    notifyListeners();
   }
 
   /// بدون صوت: تكشف الكلمات بنفسك (ما تنحسب غلط). يرجع للصوت بدكّة ثانية.

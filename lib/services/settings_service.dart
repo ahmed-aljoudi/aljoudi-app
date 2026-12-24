@@ -2070,6 +2070,14 @@ class SettingsService extends ChangeNotifier {
     );
   }
 
+  /// المتابعة المباشرة كلمة بكلمة بنموذج التجويد (إذا نازل). اختياري، شغّال
+  bool get tarteelLive => _prefs.getBool('tarteelLive') ?? true;
+
+  Future<void> setTarteelLive(bool v) async {
+    await _prefs.setBool('tarteelLive', v);
+    notifyListeners();
+  }
+
   /// «اسمع تلاوتك»: يحفظ صوتك بالجلسة على الموبايل بس (اختياري، مطفي)
   bool get tarteelSaveVoice => _prefs.getBool('tarteelSaveVoice') ?? false;
 
