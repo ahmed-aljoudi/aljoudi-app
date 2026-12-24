@@ -30,6 +30,7 @@ class Lesson {
     required this.ayah,
     required this.refs,
     required this.questions,
+    this.hadith,
   });
   final int id;
   final String section;
@@ -39,6 +40,9 @@ class Lesson {
   final int ayah;
   final String refs;
   final List<LessonQuestion> questions;
+
+  /// مرجع من السنة (رواه البخاري ٨ ...): بس اللي تأكدنا منه على صفحته
+  final String? hadith;
 }
 
 /// الدروس من ملف التطبيق (عربي، والآيات تنقرا من نص المصحف نفسه)
@@ -63,6 +67,7 @@ class Lessons {
           surah: ((m['ayah'] as List)[0] as num).toInt(),
           ayah: ((m['ayah'] as List)[1] as num).toInt(),
           refs: m['refs'] as String,
+          hadith: m['hadith'] as String?,
           questions: [
             for (final q in (m['questions'] as List).cast<Map>())
               LessonQuestion(
@@ -275,7 +280,8 @@ class _LessonScreenState extends State<LessonScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '﴿${QuranService.display(l.surah, l.ayah)}﴾',
+                      // البسملة مو من الآية (أول آية بالسورة)، ما تنعرض داخل القوسين
+                      '﴿${QuranService.display(l.surah, l.ayah, stripBasmala: true)}﴾',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: AppTheme.quranFont,
@@ -301,6 +307,15 @@ class _LessonScreenState extends State<LessonScreen> {
                 style: TextStyle(fontSize: 14, color: AppColors.textSoft),
               ),
             ),
+            if (l.hadith != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  context.tr('lessons_hadith', {'h': context.num(l.hadith!)}),
+                  key: const Key('lesson_hadith'),
+                  style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+                ),
+              ),
             const SizedBox(height: 14),
             Text(
               context.tr('lessons_quiz'),

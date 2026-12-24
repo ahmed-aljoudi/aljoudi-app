@@ -2079,4 +2079,5 @@ const Map<String, String> kStringsCkb = {
   "tarteel_zoom_in": "گەورە",
   "tarteel_zoom_out": "بچووک",
   "tarteel_word_btn": "وشەی دواتر",
+  "lessons_hadith": "لە سوننەت: {h}",
 };

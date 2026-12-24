@@ -98,4 +98,60 @@ void main() {
     expect(s.lessonsDone, isEmpty);
     await t.binding.setSurfaceSize(null);
   });
+
+  test('1.14.1: إصلاحات الدروس (البسملة، المراجع، السنة، السؤال)', () async {
+    final all = await Lessons.load();
+    final by = {for (final l in all) l.id: l};
+    // الآيات اللي بأول السورة ما تنعرض وياها البسملة
+    for (final id in [2, 16, 21, 22, 23, 25, 26]) {
+      final l = by[id]!;
+      expect(l.ayah, 1);
+      expect(
+        QuranService.display(l.surah, l.ayah, stripBasmala: true),
+        isNot(startsWith('بِسْمِ')),
+        reason: l.title,
+      );
+    }
+    expect([by[8]!.surah, by[8]!.ayah], [11, 37]);
+    expect(by[8]!.refs, contains('العنكبوت 14'));
+    expect(by[12]!.refs, contains('البقرة 251'));
+    expect(by[22]!.refs, isNot(contains('الفتح 27')));
+    expect(by[22]!.refs, contains('الإسراء 81'));
+    expect(by[23]!.title, 'سورة النبأ');
+    for (final l in all) {
+      expect(l.refs.contains('سبإ') || l.refs.contains('النبإ'), isFalse);
+    }
+    expect(by[1]!.hadith, contains('البخاري 8'));
+    expect(by[3]!.hadith, contains('البخاري 349'));
+    expect(by[6]!.hadith, contains('مسلم 8'));
+    expect(by[3]!.questions[2].q, 'ما الذي يُشترط قبل الصلاة؟');
+    expect(by[3]!.questions[2].options, isNot(contains('النوم')));
+  });
+
+  testWidgets('1.14.1: الدرس يعرض مرجع السنة تحت المواضع', (t) async {
+    final s = await settings();
+    final all = await t.runAsync(Lessons.load);
+    final l = all!.firstWhere((l) => l.id == 2);
+    final one = all.firstWhere((l) => l.id == 1);
+    await t.binding.setSurfaceSize(const Size(412, 2600));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      AppScope(
+        settings: s,
+        child: MaterialApp(home: LessonScreen(lesson: l)),
+      ),
+    );
+    await t.pump();
+    expect(find.textContaining('﴿بِسْمِ'), findsNothing);
+    expect(find.byKey(const Key('lesson_hadith')), findsNothing);
+    await t.pumpWidget(
+      AppScope(
+        settings: s,
+        child: MaterialApp(home: LessonScreen(lesson: one)),
+      ),
+    );
+    await t.pump();
+    expect(find.byKey(const Key('lesson_hadith')), findsOneWidget);
+    expect(find.textContaining('البخاري ٨'), findsOneWidget);
+  });
 }

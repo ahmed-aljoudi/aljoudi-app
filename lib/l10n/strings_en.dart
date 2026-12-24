@@ -1983,4 +1983,5 @@ const Map<String, String> kStringsEn = {
   "tarteel_zoom_in": "Bigger",
   "tarteel_zoom_out": "Smaller",
   "tarteel_word_btn": "Next word",
+  "lessons_hadith": "From the Sunnah: {h}",
 };

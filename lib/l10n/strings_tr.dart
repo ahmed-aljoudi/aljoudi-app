@@ -2063,4 +2063,5 @@ const Map<String, String> kStringsTr = {
   "tarteel_zoom_in": "Büyüt",
   "tarteel_zoom_out": "Küçült",
   "tarteel_word_btn": "Sonraki kelime",
+  "lessons_hadith": "Sünnetten: {h}",
 };

@@ -1911,4 +1911,5 @@ const Map<String, String> kStringsAr = {
   "tarteel_zoom_in": "كبّر",
   "tarteel_zoom_out": "صغّر",
   "tarteel_word_btn": "اكشف كلمة",
+  "lessons_hadith": "من السنة: {h}",
 };
