@@ -152,14 +152,14 @@ void main() {
       final w = File(
         'lib/screens/tarteel/tarteel_widgets.dart',
       ).readAsStringSync();
-      // بالصف: أغلاطي، أخفِ الآيات، المايك بالنص، رجوع آية، المزيد
+      // بالصف: أغلاطي، أخفِ الآيات، المايك بالنص، اكشف كلمة، رجوع آية
       final rowAt = w.indexOf('final row = Row(');
       final order = [
         'tarteel_mistakes_btn',
         'tarteel_eye',
         'mic,',
+        "Key('tarteel_help')",
         "Key('tarteel_back')",
-        'more,',
       ].map((k) => w.indexOf(k, rowAt)).toList();
       expect(order.every((i) => i > 0), isTrue);
       for (var i = 1; i < order.length; i++) {

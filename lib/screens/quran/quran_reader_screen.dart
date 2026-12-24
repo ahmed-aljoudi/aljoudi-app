@@ -236,6 +236,16 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
               ? null
               : () => s.setTarteelFontSize(s.tarteelFontSize - 2),
         ),
+        if (_recite != null)
+          TarteelMoreButton(
+            session: _recite!,
+            hintLetter: _hintLetter,
+            onHintLetter: () => setState(() => _hintLetter = !_hintLetter),
+            onEngine: _changeEngine,
+            bookmarked: s.isBookmarked(_page),
+            onBookmark: _toggleBookmark,
+            onSettings: _viewSettings,
+          ),
         const SizedBox(width: 4),
       ],
     );
@@ -2191,19 +2201,19 @@ class _MushafPageState extends State<_MushafPage> {
             ),
           ),
         const SizedBox(height: 10),
-        Text(
-          // رقم الصفحة والجزء على الصفحة نفسها، مثل المصحف الورقي
-          r != null
-              ? context.tr('recite_hint')
-              : '${context.tr('page_n', {'n': context.num(widget.page)})} • ${context.tr('juz_n', {'n': context.num(QuranService.juzOfPage(widget.page))})}',
-          key: r != null ? null : const Key('page_juz_footer'),
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            color: pal.text.withValues(alpha: 0.6),
+        // رقم الصفحة والجزء على الصفحة نفسها، مثل المصحف الورقي.
+        // بالترتيل سطر الشرح بالشريط الجوّه بس (أحمد: لا سطرين بنفس الحچي)
+        if (r == null)
+          Text(
+            '${context.tr('page_n', {'n': context.num(widget.page)})} • ${context.tr('juz_n', {'n': context.num(QuranService.juzOfPage(widget.page))})}',
+            key: const Key('page_juz_footer'),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: pal.text.withValues(alpha: 0.6),
+            ),
           ),
-        ),
       ],
     );
     final deco = BoxDecoration(

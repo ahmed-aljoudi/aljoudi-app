@@ -185,6 +185,140 @@ Future<void> showTarteelWordSheet(
 
 /// الشريط تحت صفحة الترتيل: عدد الأغلاط، الآيات اللي خلصت، الوقت،
 /// وأزرار المساعدة والإخفاء والرجوع، وزر كبير للبدء والوقف.
+/// «المزيد» بالترتيل: صار بالشريط الفوگاني (أحمد ٢٤ ك١)، والشريط الجوّه
+/// بس أغلاطي • أظهر الآيات • المايك • اكشف كلمة • رجوع آية
+class TarteelMoreButton extends StatelessWidget {
+  const TarteelMoreButton({
+    super.key,
+    required this.session,
+    required this.hintLetter,
+    required this.onHintLetter,
+    required this.onEngine,
+    this.bookmarked = false,
+    this.onBookmark,
+    this.onSettings,
+  });
+  final ReciteSession session;
+  final bool hintLetter;
+  final VoidCallback onHintLetter;
+  final VoidCallback onEngine;
+  final bool bookmarked;
+  final VoidCallback? onBookmark;
+  final VoidCallback? onSettings;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: session,
+    builder: (context, _) {
+      final r = session;
+      return PopupMenuButton<String>(
+        key: const Key('tarteel_more'),
+        tooltip: context.tr('tarteel_more'),
+        onSelected: (v) => switch (v) {
+          'word' => r.done ? null : r.help(),
+          'ayah' => r.done ? null : r.helpAyah(),
+          'start' => r.pos == 0 ? null : r.back(toStart: true),
+          'letter' => onHintLetter(),
+          'engine' => onEngine(),
+          'mark' => onBookmark?.call(),
+          'settings' => onSettings?.call(),
+          _ => null,
+        },
+        itemBuilder: (context) => [
+          PopupMenuItem(
+            key: const Key('tarteel_timer'),
+            enabled: false,
+            child: ListTile(
+              leading: const Icon(Icons.timer_outlined),
+              title: Text(
+                '${context.tr('tarteel_time_tip')}: '
+                '${context.num(TarteelBar._clockOf(r.elapsed))}',
+              ),
+            ),
+          ),
+          PopupMenuItem(
+            key: const Key('tarteel_show_ayah'),
+            value: 'ayah',
+            enabled: !r.done,
+            child: ListTile(
+              leading: const Icon(Icons.menu_book_rounded),
+              title: Text(context.tr('tarteel_show_ayah')),
+            ),
+          ),
+          PopupMenuItem(
+            key: const Key('tarteel_back_page'),
+            value: 'start',
+            enabled: r.pos > 0,
+            child: ListTile(
+              leading: const Icon(Icons.keyboard_double_arrow_left_rounded),
+              title: Text(context.tr('tarteel_back_page')),
+            ),
+          ),
+          CheckedPopupMenuItem(
+            key: const Key('tarteel_hint'),
+            value: 'letter',
+            checked: hintLetter,
+            child: Text(context.tr('tarteel_hint_letter')),
+          ),
+          if (onBookmark != null)
+            PopupMenuItem(
+              key: const Key('tarteel_mark'),
+              value: 'mark',
+              child: ListTile(
+                leading: Icon(
+                  bookmarked ? Icons.bookmark : Icons.bookmark_border,
+                ),
+                title: Text(
+                  context.tr(bookmarked ? 'bookmark_remove' : 'bookmark_add'),
+                ),
+              ),
+            ),
+          if (onSettings != null)
+            PopupMenuItem(
+              key: const Key('tarteel_settings'),
+              value: 'settings',
+              child: ListTile(
+                leading: const Icon(Icons.settings_outlined),
+                title: Text(context.tr('view_settings')),
+              ),
+            ),
+          PopupMenuItem(
+            key: const Key('tarteel_engine'),
+            value: 'engine',
+            child: ListTile(
+              leading: Icon(
+                r.offline ? Icons.offline_bolt_rounded : Icons.cloud_outlined,
+              ),
+              title: Text(
+                context.tr(
+                  r.offline ? 'recite_engine_offline' : 'recite_engine_google',
+                ),
+              ),
+            ),
+          ),
+        ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.more_vert_rounded, size: 24),
+              Text(
+                context.tr('tarteel_more'),
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
 class TarteelBar extends StatefulWidget {
   const TarteelBar({
     super.key,
@@ -235,6 +369,8 @@ class TarteelBar extends StatefulWidget {
   final bool bookmarked;
   final VoidCallback? onBookmark;
   final VoidCallback? onSettings;
+
+  static String _clockOf(Duration d) => _TarteelBarState._clock(d);
 
   @override
   State<TarteelBar> createState() => _TarteelBarState();
@@ -327,7 +463,7 @@ class _TarteelBarState extends State<TarteelBar> {
         ),
       );
       // شريط واحد مرتّب، كل الأزرار بصف واحد وكل زر بيه اسمه (طلب أحمد ٢٤ ك١):
-      // أغلاطي • إخفاء الآيات • المايك بالنص • رجوع آية • المزيد
+      // أغلاطي • إخفاء الآيات • المايك بالنص • اكشف كلمة • رجوع آية (المزيد فوگ)
       Widget tool(
         IconData icon,
         String label,
@@ -367,140 +503,22 @@ class _TarteelBarState extends State<TarteelBar> {
                         : color ?? widget.textColor.withValues(alpha: 0.85),
                   ),
                   const SizedBox(height: 2),
-                  // كل الأسماء بنفس الحجم، والطويل ينزل سطرين بدل ما يصغر
-                  Text(
-                    label,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 12,
-                      height: 1.15,
-                      fontWeight: FontWeight.w600,
-                      color: widget.textColor.withValues(alpha: 0.85),
+                  // كل الأسماء بنفس الحجم وبسطر واحد
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: widget.textColor.withValues(alpha: 0.85),
+                      ),
                     ),
                   ),
                 ],
               ),
-            ),
-          ),
-        ),
-      );
-      final more = Expanded(
-        flex: 2,
-        child: PopupMenuButton<String>(
-          key: const Key('tarteel_more'),
-          tooltip: context.tr('tarteel_more'),
-          onSelected: (v) => switch (v) {
-            'word' => r.done ? null : r.help(),
-            'ayah' => r.done ? null : r.helpAyah(),
-            'start' => r.pos == 0 ? null : r.back(toStart: true),
-            'letter' => widget.onHintLetter(),
-            'engine' => widget.onEngine(),
-            'mark' => widget.onBookmark?.call(),
-            'settings' => widget.onSettings?.call(),
-            _ => null,
-          },
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              key: const Key('tarteel_timer'),
-              enabled: false,
-              child: ListTile(
-                leading: const Icon(Icons.timer_outlined),
-                title: Text(
-                  '${context.tr('tarteel_time_tip')}: '
-                  '${context.num(_clock(r.elapsed))}',
-                ),
-              ),
-            ),
-            PopupMenuItem(
-              key: const Key('tarteel_show_ayah'),
-              value: 'ayah',
-              enabled: !r.done,
-              child: ListTile(
-                leading: const Icon(Icons.menu_book_rounded),
-                title: Text(context.tr('tarteel_show_ayah')),
-              ),
-            ),
-            PopupMenuItem(
-              key: const Key('tarteel_back_page'),
-              value: 'start',
-              enabled: r.pos > 0,
-              child: ListTile(
-                leading: const Icon(Icons.keyboard_double_arrow_left_rounded),
-                title: Text(context.tr('tarteel_back_page')),
-              ),
-            ),
-            CheckedPopupMenuItem(
-              key: const Key('tarteel_hint'),
-              value: 'letter',
-              checked: widget.hintLetter,
-              child: Text(context.tr('tarteel_hint_letter')),
-            ),
-            if (widget.onBookmark != null)
-              PopupMenuItem(
-                key: const Key('tarteel_mark'),
-                value: 'mark',
-                child: ListTile(
-                  leading: Icon(
-                    widget.bookmarked ? Icons.bookmark : Icons.bookmark_border,
-                  ),
-                  title: Text(
-                    context.tr(
-                      widget.bookmarked ? 'bookmark_remove' : 'bookmark_add',
-                    ),
-                  ),
-                ),
-              ),
-            if (widget.onSettings != null)
-              PopupMenuItem(
-                key: const Key('tarteel_settings'),
-                value: 'settings',
-                child: ListTile(
-                  leading: const Icon(Icons.settings_outlined),
-                  title: Text(context.tr('view_settings')),
-                ),
-              ),
-            PopupMenuItem(
-              key: const Key('tarteel_engine'),
-              value: 'engine',
-              child: ListTile(
-                leading: Icon(
-                  r.offline ? Icons.offline_bolt_rounded : Icons.cloud_outlined,
-                ),
-                title: Text(
-                  context.tr(
-                    r.offline
-                        ? 'recite_engine_offline'
-                        : 'recite_engine_google',
-                  ),
-                ),
-              ),
-            ),
-          ],
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 58),
-            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.more_horiz_rounded,
-                  size: 26,
-                  color: widget.textColor.withValues(alpha: 0.85),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  context.tr('tarteel_more'),
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.15,
-                    fontWeight: FontWeight.w600,
-                    color: widget.textColor.withValues(alpha: 0.85),
-                  ),
-                ),
-              ],
             ),
           ),
         ),
@@ -531,7 +549,7 @@ class _TarteelBarState extends State<TarteelBar> {
         ),
       );
       final row = Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           tool(
             Icons.error_outline_rounded,
@@ -539,8 +557,6 @@ class _TarteelBarState extends State<TarteelBar> {
             widget.onMistakes,
             key: const Key('tarteel_mistakes_btn'),
             color: r.mistakes > 0 ? TarteelColors.red : null,
-            // صفّين وثلاثة: المايك يبقى بالنص بالضبط
-            flex: 3,
           ),
           tool(
             widget.hidden
@@ -552,7 +568,6 @@ class _TarteelBarState extends State<TarteelBar> {
             on: !widget.hidden,
             onLongStart: widget.hidden ? () => widget.onPeek(true) : null,
             onLongEnd: widget.hidden ? () => widget.onPeek(false) : null,
-            flex: 3,
           ),
           mic,
           // «اكشف الكلمة الجاية» طلع من «المزيد» للشريط (أحمد ٢٤ ك١)
@@ -569,7 +584,6 @@ class _TarteelBarState extends State<TarteelBar> {
             r.pos == 0 ? null : () => r.back(),
             key: const Key('tarteel_back'),
           ),
-          more,
         ],
       );
       return Material(
@@ -578,9 +592,9 @@ class _TarteelBarState extends State<TarteelBar> {
         elevation: 8,
         child: Padding(
           padding: EdgeInsets.fromLTRB(
-            10,
+            6,
             8,
-            10,
+            6,
             8 + MediaQuery.of(context).padding.bottom,
           ),
           child: Column(
