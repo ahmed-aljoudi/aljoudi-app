@@ -1982,4 +1982,5 @@ const Map<String, String> kStringsEn = {
       "Most accurate: each word appears as you finish it, and a skipped word is caught",
   "tarteel_zoom_in": "Bigger",
   "tarteel_zoom_out": "Smaller",
+  "tarteel_word_btn": "Next word",
 };

@@ -1910,4 +1910,5 @@ const Map<String, String> kStringsAr = {
   "tarteel_live_tip": "الأدق: الكلمة تنكتب أول ما تخلصها، وتكشف الكلمة الساقطة",
   "tarteel_zoom_in": "كبّر",
   "tarteel_zoom_out": "صغّر",
+  "tarteel_word_btn": "اكشف كلمة",
 };

@@ -337,7 +337,9 @@ class _TarteelBarState extends State<TarteelBar> {
         Color? color,
         VoidCallback? onLongStart,
         VoidCallback? onLongEnd,
+        int flex = 2,
       }) => Expanded(
+        flex: flex,
         child: GestureDetector(
           onLongPressStart: onLongStart == null ? null : (_) => onLongStart(),
           onLongPressEnd: onLongEnd == null ? null : (_) => onLongEnd(),
@@ -365,16 +367,16 @@ class _TarteelBarState extends State<TarteelBar> {
                         : color ?? widget.textColor.withValues(alpha: 0.85),
                   ),
                   const SizedBox(height: 2),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: widget.textColor.withValues(alpha: 0.85),
-                      ),
+                  // كل الأسماء بنفس الحجم، والطويل ينزل سطرين بدل ما يصغر
+                  Text(
+                    label,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.15,
+                      fontWeight: FontWeight.w600,
+                      color: widget.textColor.withValues(alpha: 0.85),
                     ),
                   ),
                 ],
@@ -384,6 +386,7 @@ class _TarteelBarState extends State<TarteelBar> {
         ),
       );
       final more = Expanded(
+        flex: 2,
         child: PopupMenuButton<String>(
           key: const Key('tarteel_more'),
           tooltip: context.tr('tarteel_more'),
@@ -416,18 +419,6 @@ class _TarteelBarState extends State<TarteelBar> {
               child: ListTile(
                 leading: const Icon(Icons.menu_book_rounded),
                 title: Text(context.tr('tarteel_show_ayah')),
-              ),
-            ),
-            PopupMenuItem(
-              key: const Key('tarteel_help'),
-              value: 'word',
-              enabled: !r.done,
-              child: ListTile(
-                leading: const Icon(
-                  Icons.lightbulb_rounded,
-                  color: Color(0xFFE8B21E),
-                ),
-                title: Text(context.tr('tarteel_next_word')),
               ),
             ),
             PopupMenuItem(
@@ -498,16 +489,15 @@ class _TarteelBarState extends State<TarteelBar> {
                   color: widget.textColor.withValues(alpha: 0.85),
                 ),
                 const SizedBox(height: 2),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    context.tr('tarteel_more'),
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      color: widget.textColor.withValues(alpha: 0.85),
-                    ),
+                Text(
+                  context.tr('tarteel_more'),
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.15,
+                    fontWeight: FontWeight.w600,
+                    color: widget.textColor.withValues(alpha: 0.85),
                   ),
                 ),
               ],
@@ -541,7 +531,7 @@ class _TarteelBarState extends State<TarteelBar> {
         ),
       );
       final row = Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           tool(
             Icons.error_outline_rounded,
@@ -549,6 +539,8 @@ class _TarteelBarState extends State<TarteelBar> {
             widget.onMistakes,
             key: const Key('tarteel_mistakes_btn'),
             color: r.mistakes > 0 ? TarteelColors.red : null,
+            // صفّين وثلاثة: المايك يبقى بالنص بالضبط
+            flex: 3,
           ),
           tool(
             widget.hidden
@@ -560,8 +552,17 @@ class _TarteelBarState extends State<TarteelBar> {
             on: !widget.hidden,
             onLongStart: widget.hidden ? () => widget.onPeek(true) : null,
             onLongEnd: widget.hidden ? () => widget.onPeek(false) : null,
+            flex: 3,
           ),
           mic,
+          // «اكشف الكلمة الجاية» طلع من «المزيد» للشريط (أحمد ٢٤ ك١)
+          tool(
+            Icons.lightbulb_rounded,
+            context.tr('tarteel_word_btn'),
+            r.done ? null : r.help,
+            key: const Key('tarteel_help'),
+            color: const Color(0xFFE8B21E),
+          ),
           tool(
             Icons.replay_rounded,
             context.tr('tarteel_back_ayah'),

@@ -2078,4 +2078,5 @@ const Map<String, String> kStringsCkb = {
       "وردترین: وشە کە تەواوت کرد دەنووسرێت و وشەی کەوتوو دەدۆزرێتەوە",
   "tarteel_zoom_in": "گەورە",
   "tarteel_zoom_out": "بچووک",
+  "tarteel_word_btn": "وشەی دواتر",
 };
