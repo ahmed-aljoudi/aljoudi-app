@@ -71,7 +71,7 @@ void main() {
         rp.text.visitChildren((span) {
           if (span is TextSpan) {
             final len = span.text?.length ?? 0;
-            if (len > 0 && span.recognizer is TapGestureRecognizer) {
+            if (len > 0 && span.recognizer is LongPressGestureRecognizer) {
               ranges.add((offset, offset + len, span));
             }
             offset += len;
@@ -107,6 +107,7 @@ void main() {
     print(
       'checked $checked tap points on ${list.length} pages, bad ${bad.length}',
     );
+    expect(checked, greaterThan(100));
     expect(bad, isEmpty, reason: bad.take(10).join('\n'));
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));

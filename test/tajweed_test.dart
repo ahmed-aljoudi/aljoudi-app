@@ -58,18 +58,14 @@ void main() {
     });
   });
 
-  test(
-    'tapping a colored letter shows and plays the pressed ayah, not the example',
-    () {
-      final reader = File(
-        'lib/screens/quran/quran_reader_screen.dart',
-      ).readAsStringSync();
-      expect(reader.contains('at: (seg.surah, a),'), isTrue);
-      final card = File(
-        'lib/screens/quran/tajweed_screen.dart',
-      ).readAsStringSync();
-      expect('widget.at ?? widget.rule.example'.allMatches(card).length, 2);
-      expect(card.contains('widget.at ?? r.example'), isTrue);
-    },
-  );
+  test('the rule sheet shows and plays the pressed ayah, not the example', () {
+    // «شرح الأحكام» بالضغطة المطوّلة يفتح الحكم على نفس الآية
+    final sheet = File('lib/screens/quran/verse_sheet.dart').readAsStringSync();
+    expect(sheet.contains('at: (widget.surah, widget.ayah),'), isTrue);
+    final card = File(
+      'lib/screens/quran/tajweed_screen.dart',
+    ).readAsStringSync();
+    expect('widget.at ?? widget.rule.example'.allMatches(card).length, 2);
+    expect(card.contains('widget.at ?? r.example'), isTrue);
+  });
 }

@@ -73,24 +73,39 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('الخيار مطفي: الدكّة على الرقم تفتح قائمة الآية', (tester) async {
+  testWidgets('الخيار مطفي: الضغطة المطوّلة على الرقم تفتح كل مساعدات الآية', (
+    tester,
+  ) async {
     final s = await pump(
       tester,
       const QuranReaderScreen(initialPage: 604, surah: 112),
       prefs: {'quranTapNumberStop': false},
     );
-    await tester.tap(
-      find.byWidgetPredicate((w) => w is AyahMarker && w.number == 1),
+    final marker = find.byWidgetPredicate(
+      (w) => w is AyahMarker && w.number == 1,
     );
+    // الدكّة العادية ما تفتح شي (للقراءة بس)
+    await tester.tap(marker);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey('verse_quick')), findsNothing);
+    await tester.longPress(marker);
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(s.hasStopMark, isFalse);
-    // أول شي ثلاث أزرار كبيرة، و«المزيد» يفتح الباقي بنفس النافذة
-    expect(find.byKey(const ValueKey('verse_quick')), findsOneWidget);
-    expect(find.byKey(const ValueKey('verse_quick_listen')), findsOneWidget);
-    expect(find.byKey(const ValueKey('verse_quick_tafsir')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('verse_quick_more')));
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
-    expect(find.byKey(const ValueKey('fav_ayah_btn')), findsOneWidget);
+    // كل شي ظاهر سوه، بدون «المزيد»
+    for (final k in [
+      'verse_quick',
+      'verse_quick_listen',
+      'verse_reciter_line',
+      'verse_quick_tafsir',
+      'verse_quick_rules',
+      'verse_quick_translation',
+      'verse_quick_repeat',
+      'verse_quick_share',
+      'fav_ayah_btn',
+    ]) {
+      expect(find.byKey(ValueKey(k)), findsOneWidget, reason: k);
+    }
+    expect(find.byKey(const ValueKey('verse_quick_more')), findsNothing);
     // المفضلة
     await tester.tap(find.byKey(const ValueKey('fav_ayah_btn')));
     await tester.pump(const Duration(milliseconds: 300));
@@ -127,8 +142,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(s.lastQuranPage, 300);
-    final n = find.text('صفحة ٣٠٠');
-    expect(n, findsWidgets);
+    // رقم الصفحة والجزء على الصفحة نفسها
+    expect(find.textContaining('• الجزء', skipOffstage: false), findsWidgets);
     await finish(tester);
   });
 

@@ -8,7 +8,6 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../data/ayah_reciters.dart';
 import '../../l10n/strings.dart';
-import '../../services/media_api.dart';
 import '../../services/player_service.dart';
 import '../../services/printed_mushaf.dart';
 import '../../widgets/mini_player.dart';
@@ -29,7 +28,6 @@ import '../../utils/arabic.dart';
 import '../../widgets/rainbow_picker.dart';
 import '../../widgets/ayah_marker.dart';
 import '../../widgets/common.dart';
-import '../audio/listen_screen.dart';
 import 'hifz_screen.dart' show hifzWords;
 import '../tarteel/tarteel_play_sheet.dart';
 import '../tarteel/tarteel_nav_sheet.dart';
@@ -145,9 +143,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     SettingsService s,
     PageSegment first,
   ) {
-    final marked = s.isBookmarked(_page);
     final today = s.tarteel.dayOf(DateTime.now()).pages;
     final r = _recite;
+    final marked = s.isBookmarked(_page);
     return JAppBar(
       key: const Key('tarteel_appbar'),
       titleSpacing: 0,
@@ -299,8 +297,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       _syncLastAyah(s);
       _applyOrientation(s.quranOrientation);
       if (s.quranScroll) _goTo(_page);
-      // أول ما ينفتح: الأزرار تبين شوية حتى يعرف وين هي، وبعدين تختفي
-      if (s.quranFullScreen && !widget.tarteel) _scheduleHide();
+      // الشريط ثابت ما يختفي، فما نخفي شي تلقائياً
       setState(() => _readSecs = s.quranReadToday());
       final lf = widget.listenFrom;
       if (lf != null) unawaited(_listenFrom(lf));
@@ -387,7 +384,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
 
   /// دكّة على الشاشة: تطلع الأزرار أو تخفيها
   void _onScreenTap() {
-    if (!AppScope.read(context).quranFullScreen) return;
+    // الشريط فوك ثابت: الدكّة على الصفحة ما تخفيه
+    if (!widget.tarteel || !AppScope.read(context).quranFullScreen) return;
     if (_chrome) {
       _setChrome(false);
     } else {
@@ -512,94 +510,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     super.didChangeDependencies();
     _settings = AppScope.read(context);
     _syncWakelock(AppScope.of(context).keepScreenOn);
-  }
-
-  /// يشغّل أو يوقف التصفح التلقائي
-  Future<void> _toggleAuto() async {
-    if (_auto != null) {
-      _stopAuto();
-      showSnack(context, context.tr('auto_turn_off'));
-      return;
-    }
-    final s = AppScope.read(context);
-    const options = [20, 30, 45, 60, 90, 120, 180];
-    final picked = await showModalBottomSheet<int>(
-      context: context,
-      showDragHandle: true,
-      backgroundColor: AppColors.surface,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                ctx.tr('auto_turn_title'),
-                style: TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(ctx.tr('auto_turn_msg'), textAlign: TextAlign.center),
-              const SizedBox(height: 14),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                alignment: WrapAlignment.center,
-                children: [
-                  for (final o in options)
-                    ChoiceChip(
-                      label: Text(ctx.tr('auto_turn_secs', {'n': ctx.num(o)})),
-                      selected: o == s.autoTurnSecs,
-                      onSelected: (_) => Navigator.pop(ctx, o),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (picked == null || !mounted) return;
-    await s.setAutoTurnSecs(picked);
-    _auto = Timer.periodic(Duration(seconds: picked), (_) {
-      if (_scrollMode) {
-        // بالتمرير: ينزل شاشة إلا شوية كل مرة
-        if (!_scroll.hasClients ||
-            _scroll.offset >= _scroll.position.maxScrollExtent - 1) {
-          _stopAuto();
-          return;
-        }
-        final pos = _scroll.position;
-        _scroll.animateTo(
-          (pos.pixels + pos.viewportDimension * 0.85).clamp(
-            0.0,
-            pos.maxScrollExtent,
-          ),
-          duration: const Duration(milliseconds: 900),
-          curve: Curves.easeInOut,
-        );
-        return;
-      }
-      if (!_controller.hasClients || _page >= _base + _count - 1) {
-        _stopAuto();
-        return;
-      }
-      _controller.nextPage(
-        duration: const Duration(milliseconds: 600),
-        curve: Curves.easeInOut,
-      );
-    });
-    WakelockPlus.enable().catchError((_) {});
-    if (mounted) {
-      setState(() {});
-      showSnack(
-        context,
-        context.tr('auto_turn_on', {'n': context.num(picked)}),
-      );
-    }
   }
 
   void _stopAuto() {
@@ -925,58 +835,13 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     }
   }
 
-  /// يشغّل السورة الحالية بصوت القارئ المختار
-  Future<void> _listen() async {
-    final s = AppScope.read(context);
-    final surah = _firstSeg.surah;
-    if (s.reciterId == null) {
-      final go = await confirmAction(
-        context,
-        title: context.tr('choose_reciter_title'),
-        message: context.tr('choose_reciter_msg'),
-        confirmLabel: context.tr('choose_reciter_go'),
-        cancelLabel: context.tr('confirm_no'),
-        danger: false,
-      );
-      if (go && mounted) {
-        Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => const ListenScreen()));
-      }
-      return;
-    }
-    try {
-      final all = await MediaApi.reciters();
-      final r = all.firstWhere((x) => x.id == s.reciterId);
-      final m = r.moshafs.firstWhere(
-        (x) => x.id == s.moshafId,
-        orElse: () => r.defaultMoshaf,
-      );
-      if (!m.surahs.contains(surah)) {
-        if (mounted) showSnack(context, context.tr('surah_not_with_reciter'));
-        return;
-      }
-      await PlayerService.playSurah(r, m, surah);
-      if (mounted) {
-        showSnack(context, context.tr('now_listening', {'name': r.name}));
-      }
-    } catch (_) {
-      if (mounted) showSnack(context, context.tr('net_error'));
-    }
-  }
-
   void _viewSettings() {
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
       backgroundColor: AppColors.surface,
-      builder: (ctx) => _ViewSettingsSheet(
+      builder: (ctx) => MushafViewSettings(
         onScroll: _setScroll,
-        onFullScreen: (v) {
-          AppScope.read(context).setQuranFullScreen(v);
-          _setChrome(true);
-          if (v) _scheduleHide();
-        },
         onSurahAlone: widget.surah == null
             ? null
             : (v) {
@@ -1134,10 +999,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     final s = AppScope.of(context);
     final pal = s.mushafNight ? kMushafNight : s.mushafPalette;
     final first = _firstSeg;
-    final stopIndex = _indexOf(QuranService.pageOf(s.stopSurah, s.stopAyah));
     final surahName = QuranService.surah(first.surah).name;
-    final marked = s.isBookmarked(_page);
-    final showBars = !s.quranFullScreen || _chrome || _recite != null;
+    // الشريط فوك ثابت ما يختفي (ملاحظة أحمد: شريط خفيف ثابت)
+    final showBars = !widget.tarteel || _chrome || _recite != null;
     return Scaffold(
       backgroundColor: pal.background,
       appBar: widget.tarteel
@@ -1145,35 +1009,33 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           : !showBars
           ? null
           : JAppBar(
-              title: Text(
-                context.surahName(first.surah, surahName),
-                overflow: TextOverflow.ellipsis,
+              // اسم السورة كامل (يصغر إذا طويل بدل ما ينقطع)
+              title: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  context.surahName(first.surah, surahName),
+                  key: const Key('reader_title'),
+                  maxLines: 1,
+                ),
               ),
+              // بس تكبير وتصغير الخط، ويا سهم الرجوع والخروج
               actions: [
-                if (s.hasStopMark &&
-                    stopIndex != null &&
-                    stopIndex != _page - _base)
-                  IconButton(
-                    tooltip: context.tr('stop_mark_go'),
-                    icon: const Icon(Icons.bookmark_added),
-                    onPressed: () => _goTo(stopIndex + _base),
-                  ),
                 IconButton(
-                  tooltip: context.tr('listen'),
-                  icon: const Icon(Icons.headphones),
-                  onPressed: _listen,
+                  key: const ValueKey('quran_font_bigger'),
+                  tooltip: context.tr('quran_font_bigger'),
+                  icon: const Icon(Icons.zoom_in_rounded, size: 28),
+                  onPressed: s.quranFontSize >= 48
+                      ? null
+                      : () => s.setQuranFontSize(s.quranFontSize + 2),
                 ),
                 IconButton(
-                  tooltip: context.tr(
-                    marked ? 'bookmark_remove' : 'bookmark_add',
-                  ),
-                  icon: Icon(marked ? Icons.bookmark : Icons.bookmark_border),
-                  onPressed: _toggleBookmark,
-                ),
-                IconButton(
-                  tooltip: context.tr('view_settings'),
-                  icon: const Icon(Icons.tune),
-                  onPressed: _viewSettings,
+                  key: const ValueKey('quran_font_smaller'),
+                  tooltip: context.tr('quran_font_smaller'),
+                  icon: const Icon(Icons.zoom_out_rounded, size: 28),
+                  onPressed: s.quranFontSize <= 20
+                      ? null
+                      : () => s.setQuranFontSize(s.quranFontSize - 2),
                 ),
               ],
               bottom: s.quranGoalMin > 0
@@ -1256,8 +1118,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                           ? () => _goTo(_page + 1, animate: true)
                           : null,
                     ))
-            : !showBars
-            ? null
             : _recite != null
             ? _RecitePanel(
                 session: _recite!,
@@ -1274,86 +1134,20 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                 color: s.mushafNight ? pal.banner : AppColors.primary,
                 onEngine: _changeEngine,
               )
-            : Container(
-                color: s.mushafNight ? pal.banner : AppColors.primary,
-                padding: EdgeInsets.fromLTRB(
-                  16,
-                  10,
-                  16,
-                  10 + MediaQuery.of(context).padding.bottom,
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      marked ? Icons.bookmark : Icons.menu_book,
-                      color: AppColors.accent,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        context.tr('page_n', {'n': context.num(_page)}),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      key: const Key('recite_start'),
-                      tooltip: context.tr('recite_start'),
-                      visualDensity: VisualDensity.compact,
-                      icon: Icon(
-                        Icons.mic_rounded,
-                        color: AppColors.accent,
-                        size: 28,
-                      ),
-                      onPressed: _startRecite,
-                    ),
-                    IconButton(
-                      tooltip: context.tr(
-                        _auto == null ? 'auto_turn' : 'auto_turn_stop',
-                      ),
-                      visualDensity: VisualDensity.compact,
-                      icon: Icon(
-                        _auto == null
-                            ? Icons.play_circle_outline_rounded
-                            : Icons.pause_circle_filled_rounded,
-                        color: AppColors.accent,
-                        size: 30,
-                      ),
-                      onPressed: _toggleAuto,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      context.tr('juz_n', {
-                        'n': context.num(QuranService.juzOfPage(_page)),
-                      }),
-                      maxLines: 1,
-                      style: const TextStyle(
-                        color: Color(0xFFFCEBC4),
-                        fontSize: 18,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            : null,
       ),
     );
   }
 }
 
 /// إعدادات العرض: حجم الخط، الوضع الليلي، لون الصفحة، الشاشة شغالة، الترجمة
-class _ViewSettingsSheet extends StatelessWidget {
-  const _ViewSettingsSheet({
-    required this.onFullScreen,
+class MushafViewSettings extends StatelessWidget {
+  const MushafViewSettings({
+    super.key,
     required this.onScroll,
     this.onSurahAlone,
   });
 
-  final ValueChanged<bool> onFullScreen;
   final ValueChanged<bool> onScroll;
 
   /// يطلع بس إذا السورة انفتحت من قائمة السور
@@ -1367,45 +1161,6 @@ class _ViewSettingsSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // أسهل شي للقارئ: كبّر وصغّر الخط بزرين كبار، والليلي، والتجويد
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton.tonalIcon(
-                    key: const ValueKey('quran_font_smaller'),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                    ),
-                    onPressed: s.quranFontSize <= 20
-                        ? null
-                        : () => s.setQuranFontSize(s.quranFontSize - 2),
-                    icon: const Icon(Icons.text_decrease_rounded, size: 28),
-                    label: Text(
-                      context.tr('quran_font_smaller'),
-                      style: const TextStyle(fontSize: 17),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: FilledButton.tonalIcon(
-                    key: const ValueKey('quran_font_bigger'),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                    ),
-                    onPressed: s.quranFontSize >= 48
-                        ? null
-                        : () => s.setQuranFontSize(s.quranFontSize + 2),
-                    icon: const Icon(Icons.text_increase_rounded, size: 28),
-                    label: Text(
-                      context.tr('quran_font_bigger'),
-                      style: const TextStyle(fontSize: 17),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
             SwitchListTile(
               key: const ValueKey('reader_tajweed_switch'),
               contentPadding: EdgeInsets.zero,
@@ -1543,14 +1298,6 @@ class _ViewSettingsSheet extends StatelessWidget {
               value: s.quranTapNumberStop,
               onChanged: s.setQuranTapNumberStop,
             ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(context.tr('quran_full_screen')),
-              subtitle: Text(context.tr('quran_full_screen_sub')),
-              secondary: const Icon(Icons.fullscreen),
-              value: s.quranFullScreen,
-              onChanged: onFullScreen,
-            ),
             if (onSurahAlone != null)
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
@@ -1652,7 +1399,7 @@ class _ViewSettingsSheet extends StatelessWidget {
               ),
             const SizedBox(height: 6),
             Text(
-              context.tr('tap_verse_hint'),
+              context.tr('longpress_verse_hint'),
               style: TextStyle(color: AppColors.textSoft, fontSize: 14),
             ),
           ],
@@ -1778,7 +1525,7 @@ class _MushafPage extends StatefulWidget {
 }
 
 class _MushafPageState extends State<_MushafPage> {
-  final List<TapGestureRecognizer> _recognizers = [];
+  final List<GestureRecognizer> _recognizers = [];
   // نص المصحف الملوّن لكل سورة بالصفحة (ينجاب مرة وينحفظ)
   final Map<int, List<String>> _tajweed = {};
   bool _tajweedError = false;
@@ -1857,10 +1604,7 @@ class _MushafPageState extends State<_MushafPage> {
   /// دكّة على رقم الآية: «وصلت هنا» (ودكّة ثانية تشيلها)
   Future<void> _numberTap(int surahNo, int ayah) async {
     final s = AppScope.read(context);
-    if (!s.quranTapNumberStop) {
-      _verseActions(surahNo, ayah);
-      return;
-    }
+    if (!s.quranTapNumberStop) return;
     HapticFeedback.selectionClick();
     final here = s.isStopMark(surahNo, ayah);
     final msg = here
@@ -2064,8 +1808,9 @@ class _MushafPageState extends State<_MushafPage> {
       }
       final spans = <InlineSpan>[];
       for (var a = seg.start; a <= seg.end; a++) {
-        final tap = TapGestureRecognizer()
-          ..onTap = () => _verseActions(seg.surah, a);
+        // ضغطة مطوّلة على الآية تطلع مساعداتها (الضغطة العادية للقراءة بس)
+        final GestureRecognizer tap = LongPressGestureRecognizer()
+          ..onLongPress = () => _verseActions(seg.surah, a);
         _recognizers.add(tap);
         // الآية اللي تنقرى هسه تتلوّن، وآخر آية وقفت عندها عليها لون خفيف
         final isPlaying =
@@ -2126,28 +1871,12 @@ class _MushafPageState extends State<_MushafPage> {
           if (a == 1 && seg.surah != 1 && Tajweed.startsWithBasmala(pieces)) {
             pieces = Tajweed.stripBasmala(pieces);
           }
-          // الحرف الملوّن: من تضغطه يطلع شرح الحكم ومثاله
-          final ruleTaps = <String, TapGestureRecognizer>{};
+          // الحرف الملوّن: شرح حكمه من «شرح الأحكام» بالضغطة المطوّلة
           for (final p in pieces) {
-            final rule = p.rule;
-            TapGestureRecognizer? rr;
-            if (rule != null) {
-              rr = ruleTaps.putIfAbsent(rule.code, () {
-                final t = TapGestureRecognizer()
-                  ..onTap = () => showTajweedRuleSheet(
-                    context,
-                    rule,
-                    at: (seg.surah, a),
-                    onVerse: () => _verseActions(seg.surah, a),
-                  );
-                _recognizers.add(t);
-                return t;
-              });
-            }
             spans.add(
               TextSpan(
                 text: AppTheme.qt(p.text),
-                recognizer: rr ?? tap,
+                recognizer: tap,
                 style: TextStyle(
                   color: p.rule?.colorOn(dark),
                   backgroundColor: bg,
@@ -2168,9 +1897,12 @@ class _MushafPageState extends State<_MushafPage> {
         }
         final stopHere = s.isStopMark(seg.surah, a);
         if (s.ayahMarker == 'classic') {
-          final nr = TapGestureRecognizer()
-            ..onTap = () => _numberTap(seg.surah, a);
-          _recognizers.add(nr);
+          // رقم الآية: دكّة تحط علامة التوقف بس إذا مختارها بالإعدادات،
+          // وإلا مثل الآية: ضغطة مطوّلة للمساعدات
+          final GestureRecognizer nr = s.quranTapNumberStop
+              ? (TapGestureRecognizer()..onTap = () => _numberTap(seg.surah, a))
+              : tap;
+          if (s.quranTapNumberStop) _recognizers.add(nr);
           spans.add(
             TextSpan(
               text: ' ﴿${Arabic.digits(a)}﴾ ',
@@ -2191,7 +1923,12 @@ class _MushafPageState extends State<_MushafPage> {
             WidgetSpan(
               alignment: PlaceholderAlignment.middle,
               child: GestureDetector(
-                onTap: r != null ? null : () => _numberTap(seg.surah, a),
+                onTap: r != null || !s.quranTapNumberStop
+                    ? null
+                    : () => _numberTap(seg.surah, a),
+                onLongPress: r != null
+                    ? null
+                    : () => _verseActions(seg.surah, a),
                 child: Semantics(
                   label: stopHere ? context.tr('stop_mark') : Arabic.digits(a),
                   child: Padding(
@@ -2291,17 +2028,16 @@ class _MushafPageState extends State<_MushafPage> {
           ),
         const SizedBox(height: 10),
         Text(
+          // رقم الصفحة والجزء على الصفحة نفسها، مثل المصحف الورقي
           r != null
               ? context.tr('recite_hint')
-              : widget.scroll
-              ? context.tr('page_n', {'n': context.num(widget.page)})
-              : context.tr(
-                  s.quranTapNumberStop ? 'tap_verse_hint2' : 'tap_verse_hint',
-                ),
+              : '${context.tr('page_n', {'n': context.num(widget.page)})} • ${context.tr('juz_n', {'n': context.num(QuranService.juzOfPage(widget.page))})}',
+          key: r != null ? null : const Key('page_juz_footer'),
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 14,
-            color: pal.text.withValues(alpha: 0.55),
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: pal.text.withValues(alpha: 0.6),
           ),
         ),
       ],
@@ -2750,7 +2486,8 @@ class PrintedPage extends StatelessWidget {
       button: onTap != null,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: onTap,
+        // ضغطة مطوّلة على الصفحة تطلع آياتها، مثل المصحف بالخط
+        onLongPress: onTap,
         child: Container(
           color: dark ? Colors.black : palette.page,
           alignment: Alignment.center,

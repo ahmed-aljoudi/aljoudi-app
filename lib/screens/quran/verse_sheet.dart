@@ -12,6 +12,8 @@ import '../../l10n/strings.dart';
 import '../../services/quran_text_api.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
+import '../../services/tajweed.dart';
+import 'tajweed_screen.dart' show showTajweedRuleSheet;
 
 /// نافذة الآية: النص، التفسير الميسّر، ترجمة المعاني، مشاركة ونسخ
 class VerseSheet extends StatefulWidget {
@@ -40,8 +42,8 @@ enum _Tab { verse, tafsir, translation }
 class _VerseSheetState extends State<VerseSheet> {
   _Tab _tab = _Tab.verse;
 
-  /// أول ما تنفتح: ثلاث أزرار كبيرة بس (استمع، التفسير، علامة) و«المزيد».
-  /// «المزيد» يفتح نفس النافذة كاملة بمكانها (بدون نافذة ثانية مكررة).
+  /// أول ما تنفتح (بالضغطة المطوّلة): كل المساعدات ظاهرة سوه. التفسير
+  /// والترجمة يفتحون نفس النافذة كاملة بمكانها (بدون نافذة ثانية مكررة).
   bool _full = false;
 
   Future<void> _listen() async {
@@ -61,12 +63,56 @@ class _VerseSheetState extends State<VerseSheet> {
     }
   }
 
+  /// التكرار: يختار لحد أي آية وكم مرة، ويشغّل
+  Future<void> _repeat() async {
+    final r = await showModalBottomSheet<(int, int, int)>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (_) => _RangeSheet(surah: widget.surah, from: widget.ayah),
+    );
+    if (r == null || !mounted) return;
+    final s = AppScope.read(context);
+    final nav = Navigator.of(context);
+    try {
+      await PlayerService.playAyahs(
+        ayahReciterById(s.ayahReciter),
+        widget.surah,
+        widget.ayah,
+        r.$1,
+        ayahRepeat: r.$2,
+        rangeRepeat: r.$3,
+        saveData: s.ayahSaveData,
+      );
+      nav.pop();
+    } catch (_) {
+      if (mounted) showSnack(context, context.tr('net_error'));
+    }
+  }
+
+  /// شرح الأحكام: أحكام التجويد اللي بهاي الآية، وكل حكم يفتح شرحه
+  /// (نفس شروحات التطبيق، والتلوين من نسخة المصحف الملوّن)
+  void _rules() {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => AyahRulesSheet(surah: widget.surah, ayah: widget.ayah),
+    );
+  }
+
   Widget _quick(BuildContext context) {
+    final s = AppScope.of(context);
     ButtonStyle big() =>
         FilledButton.styleFrom(minimumSize: const Size.fromHeight(56));
+    ButtonStyle small() =>
+        FilledButton.styleFrom(minimumSize: const Size.fromHeight(52));
     const bigText = TextStyle(fontSize: 19, fontWeight: FontWeight.w700);
+    const smallText = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
+    final rec = ayahReciterById(s.ayahReciter);
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
         child: Column(
           key: const ValueKey('verse_quick'),
@@ -106,7 +152,18 @@ class _VerseSheetState extends State<VerseSheet> {
               icon: const Icon(Icons.play_arrow_rounded, size: 30),
               label: Text(context.tr('ayah_listen'), style: bigText),
             ),
-            const SizedBox(height: 10),
+            // اسم القارئ تحت الزر: دوسة تغيّره، والاختيار ينحفظ
+            TextButton.icon(
+              key: const ValueKey('verse_reciter_line'),
+              onPressed: () => pickAyahReciter(context),
+              icon: const Icon(Icons.record_voice_over, size: 18),
+              label: Text(
+                '${rec.name(s.language)} • ${context.tr('change')}',
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 15),
+              ),
+            ),
+            const SizedBox(height: 4),
             FilledButton.tonalIcon(
               key: const ValueKey('verse_quick_tafsir'),
               style: big(),
@@ -118,19 +175,68 @@ class _VerseSheetState extends State<VerseSheet> {
               label: Text(context.tr('tafsir_tab'), style: bigText),
             ),
             const SizedBox(height: 10),
+            FilledButton.tonalIcon(
+              key: const ValueKey('verse_quick_rules'),
+              style: big(),
+              onPressed: _rules,
+              icon: const Icon(Icons.palette_outlined, size: 28),
+              label: Text(context.tr('ayah_rules'), style: bigText),
+            ),
+            const SizedBox(height: 10),
             SizedBox(
               height: 56,
               child: _StopMarkButton(surah: widget.surah, ayah: widget.ayah),
             ),
-            const SizedBox(height: 6),
-            TextButton.icon(
-              key: const ValueKey('verse_quick_more'),
-              onPressed: () => setState(() => _full = true),
-              icon: const Icon(Icons.more_horiz_rounded),
-              label: Text(
-                context.tr('verse_more'),
-                style: const TextStyle(fontSize: 17),
-              ),
+            const SizedBox(height: 10),
+            // الباقي ظاهر هنا نفسه (بدون «المزيد»)
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.tonal(
+                    key: const ValueKey('verse_quick_translation'),
+                    style: small(),
+                    onPressed: () => setState(() {
+                      _full = true;
+                      _tab = _Tab.translation;
+                    }),
+                    child: Text(
+                      context.tr('translation_tab'),
+                      style: smallText,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.tonal(
+                    key: const ValueKey('verse_quick_repeat'),
+                    style: small(),
+                    onPressed: _repeat,
+                    child: Text(context.tr('ayah_repeat'), style: smallText),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: Builder(
+                    builder: (btnCtx) => FilledButton.tonalIcon(
+                      key: const ValueKey('verse_quick_share'),
+                      style: small(),
+                      onPressed: () => widget.onShare(btnCtx),
+                      icon: const Icon(Icons.share),
+                      label: Text(context.tr('share_verse'), style: smallText),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  height: 52,
+                  width: 64,
+                  child: _FavAyahButton(surah: widget.surah, ayah: widget.ayah),
+                ),
+              ],
             ),
           ],
         ),
@@ -673,6 +779,133 @@ class _FavAyahButton extends StatelessWidget {
         );
         if (context.mounted) showSnack(context, now ? added : removed);
       },
+    );
+  }
+}
+
+/// أحكام التجويد اللي بآية وحدة: كل حكم بلونه، ودوسة تفتح شرحه ومثاله من
+/// نفس الآية
+class AyahRulesSheet extends StatefulWidget {
+  const AyahRulesSheet({super.key, required this.surah, required this.ayah});
+  final int surah;
+  final int ayah;
+  @override
+  State<AyahRulesSheet> createState() => _AyahRulesSheetState();
+}
+
+class _AyahRulesSheetState extends State<AyahRulesSheet> {
+  late Future<List<TajweedRule>> _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = _load();
+  }
+
+  Future<List<TajweedRule>> _load() async {
+    final list = await QuranTextApi.surah(Tajweed.edition, widget.surah);
+    if (widget.ayah - 1 >= list.length) return const [];
+    var pieces = Tajweed.parse(list[widget.ayah - 1]);
+    if (widget.ayah == 1 &&
+        widget.surah != 1 &&
+        Tajweed.startsWithBasmala(pieces)) {
+      pieces = Tajweed.stripBasmala(pieces);
+    }
+    final seen = <String>{};
+    return [
+      for (final p in pieces)
+        if (p.rule != null && seen.add(p.rule!.code)) p.rule!,
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              context.tr('ayah_rules'),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(height: 10),
+            FutureBuilder<List<TajweedRule>>(
+              future: _future,
+              builder: (context, snap) {
+                if (snap.connectionState != ConnectionState.done) {
+                  return const Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+                if (snap.hasError) {
+                  return Column(
+                    children: [
+                      Text(
+                        context.tr('text_needs_net'),
+                        textAlign: TextAlign.center,
+                      ),
+                      TextButton.icon(
+                        onPressed: () => setState(() => _future = _load()),
+                        icon: const Icon(Icons.refresh),
+                        label: Text(context.tr('retry')),
+                      ),
+                    ],
+                  );
+                }
+                final rules = snap.data ?? const [];
+                if (rules.isEmpty) {
+                  return Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      context.tr('ayah_rules_none'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 17),
+                    ),
+                  );
+                }
+                return Column(
+                  children: [
+                    for (final r in rules)
+                      Card(
+                        child: ListTile(
+                          key: ValueKey('ayah_rule_${r.code}'),
+                          minTileHeight: 56,
+                          leading: CircleAvatar(
+                            radius: 12,
+                            backgroundColor: r.shown,
+                          ),
+                          title: Text(
+                            r.name(s.language),
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          trailing: const GoChevron(),
+                          onTap: () => showTajweedRuleSheet(
+                            context,
+                            r,
+                            at: (widget.surah, widget.ayah),
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

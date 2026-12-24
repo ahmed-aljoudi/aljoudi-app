@@ -2033,4 +2033,20 @@ const Map<String, String> kStringsCkb = {
   "adhkar_auto_next": "چوونە سەر زیکری دواتر",
   "adhkar_auto_next_hint":
       "کاتێک ژمارەی زیکرێک تەواو بوو، شاشەکە دەچێتە سەر دواتر",
+  "qtile_stop": "نیشانەی وەستان",
+  "qtile_stop_none":
+      "هێشتا نیشانەی وەستان نییە. دەست لەسەر ئایەتەکە بهێڵە بۆ دانانی.",
+  "qtile_last": "دوا لاپەڕە",
+  "quran_tab_surahs": "سوورەتەکان",
+  "quran_tab_juz": "جوزئەکان",
+  "longpress_verse_hint":
+      "دەست لەسەر هەر ئایەتێک بهێڵە بۆ گوێگرتن و بینینی تەفسیر و حوکمەکانی",
+  "mushaf_settings": "ڕێکخستنەکانی موسحەف",
+  "mushaf_settings_hint": "تەجوید، چاپی گەورە، شەو، ڕەنگی لاپەڕە",
+  "change": "گۆڕین",
+  "ayah_repeat": "دووبارەکردنەوە",
+  "ayah_rules": "ڕوونکردنەوەی حوکمەکان",
+  "ayah_rules_none": "لەم ئایەتەدا حوکمی ڕەنگکراو نییە.",
+  "mushafs_title": "دابەزاندنی موسحەف",
+  "mushafs_hint": "موسحەفی چاپکراو و فۆنتەکان",
 };

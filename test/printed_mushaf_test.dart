@@ -146,7 +146,11 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byType(PrintedPage), findsWidgets);
+    // الدكّة العادية للقراءة بس، والضغطة المطوّلة تطلع آيات الصفحة
     await tester.tap(find.byType(PrintedPage).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text(kStringsAr['printed_pick_ayah']!), findsNothing);
+    await tester.longPress(find.byType(PrintedPage).first);
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text(kStringsAr['printed_pick_ayah']!), findsOneWidget);
     expect(find.byKey(const ValueKey('printed_ayah_112_1')), findsOneWidget);

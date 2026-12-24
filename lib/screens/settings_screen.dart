@@ -1,6 +1,7 @@
 import 'settings/home_customize_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'quran/quran_reader_screen.dart' show MushafViewSettings;
 
 import '../config/media_config.dart';
 import '../l10n/lang_names.dart';
@@ -316,6 +317,22 @@ class SettingsScreen extends StatelessWidget {
                     ? context.tr('st_reciter_none')
                     : s.reciterName,
                 page: const ListenScreen(),
+              ),
+              _HubRow(
+                key: const ValueKey('mushafs_hub'),
+                icon: Icons.download_for_offline_rounded,
+                tint: const Color(0xFF3F8F7A),
+                title: context.tr('mushafs_title'),
+                subtitle: context.tr('mushafs_hint'),
+                page: const _MushafsPage(),
+              ),
+              _HubRow(
+                key: const ValueKey('mushaf_settings_hub'),
+                icon: Icons.chrome_reader_mode_rounded,
+                tint: const Color(0xFF9A6A3A),
+                title: context.tr('mushaf_settings'),
+                subtitle: context.tr('mushaf_settings_hint'),
+                page: const _MushafSettingsPage(),
               ),
               _HubRow(
                 icon: Icons.record_voice_over_rounded,
@@ -934,8 +951,6 @@ class _FontPage extends StatelessWidget {
                     onSelectionChanged: (v) => s.setTextScale(v.first),
                     showSelectedIcon: false,
                   ),
-                  const SizedBox(height: 18),
-                  const QuranFontPicker(),
                 ],
               ),
             ),
@@ -1320,6 +1335,40 @@ class _OffsetRow extends StatelessWidget {
             icon: const Icon(Icons.add),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// إعدادات المصحف بمكان واحد (شريط المصحف صار بس رجوع وتكبير وتصغير وخروج)
+class _MushafSettingsPage extends StatelessWidget {
+  const _MushafSettingsPage();
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
+      appBar: JAppBar(title: Text(context.tr('mushaf_settings'))),
+      body: Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: MushafViewSettings(onScroll: s.setQuranScroll),
+      ),
+    );
+  }
+}
+
+/// «تنزيل مصاحف»: كل المصاحف بمكان واحد. المطبوع ينزل من التطبيق، والخطوط
+/// موجودة داخله. بس المصاحف المسموح بيها ومتأكدين منها.
+class _MushafsPage extends StatelessWidget {
+  const _MushafsPage();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
+      appBar: JAppBar(title: Text(context.tr('mushafs_title'))),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: const [QuranFontPicker()],
       ),
     );
   }

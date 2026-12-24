@@ -1867,4 +1867,20 @@ const Map<String, String> kStringsAr = {
   "listen_mode_audio": "صوت بس",
   "adhkar_auto_next": "انتقال تلقائي للذكر التالي",
   "adhkar_auto_next_hint": "من تخلص عدد الذكر، الشاشة تنزل للي بعده",
+  "qtile_stop": "علامة التوقف",
+  "qtile_stop_none":
+      "ما حاطّ علامة توقف. دوس مطوّل على الآية وخليها علامة توقف.",
+  "qtile_last": "آخر صفحة",
+  "quran_tab_surahs": "السور",
+  "quran_tab_juz": "الأجزاء",
+  "longpress_verse_hint":
+      "دوس مطوّل على أي آية حتى تسمعها وتشوف تفسيرها وأحكامها",
+  "mushaf_settings": "إعدادات المصحف",
+  "mushaf_settings_hint": "التجويد، الطباعة الكبيرة، الليلي، لون الصفحة",
+  "change": "تغيير",
+  "ayah_repeat": "التكرار",
+  "ayah_rules": "شرح الأحكام",
+  "ayah_rules_none": "ما بهاي الآية أحكام ملوّنة.",
+  "mushafs_title": "تنزيل مصاحف",
+  "mushafs_hint": "المصحف المطبوع وخطوط المصحف",
 };

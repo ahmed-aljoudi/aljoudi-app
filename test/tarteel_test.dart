@@ -368,35 +368,5 @@ void main() {
       );
       expect(s.reciteEngine, 'google');
     });
-
-    testWidgets('المصحف: إذا ترتيل مختار ونازل، التسميع يشتغل بيه', (
-      tester,
-    ) async {
-      fakeReady(TarteelModels.tiny);
-      final v = FakeVoice();
-      QuranReaderScreenDebug.voice = (path) {
-        expect(path, endsWith(TarteelModels.tiny.file));
-        return v;
-      };
-      await pump(tester, const QuranReaderScreen(initialPage: 604), {
-        'reciteEngine': 'tarteel',
-        'tarteelModel': 'tiny',
-      });
-      await tester.tap(find.byKey(const Key('recite_start')));
-      for (var i = 0; i < 10 && !v.listening; i++) {
-        await tester.pump(const Duration(milliseconds: 300));
-      }
-      expect(find.byKey(const Key('recite_panel')), findsOneWidget);
-      expect(v.listening, isTrue, reason: '${ReciteSession.debugLast?.msg}');
-      expect(find.text('السماع: ترتيل بدون نت'), findsOneWidget);
-      v.onText!('بسم الله الرحمن الرحيم قل هو الله أحد', true);
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(ReciteSession.debugLast!.pos, 4);
-      await tester.tap(find.byKey(const Key('recite_close')));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 5));
-      expect(v.disposed, isTrue);
-    });
   });
 }

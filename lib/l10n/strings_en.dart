@@ -1937,4 +1937,19 @@ const Map<String, String> kStringsEn = {
   "adhkar_auto_next": "Move to the next dhikr",
   "adhkar_auto_next_hint":
       "When a dhikr's count is done, the screen scrolls to the next one",
+  "qtile_stop": "Stop mark",
+  "qtile_stop_none": "No stop mark yet. Long-press a verse to set it.",
+  "qtile_last": "Last page",
+  "quran_tab_surahs": "Surahs",
+  "quran_tab_juz": "Juz",
+  "longpress_verse_hint":
+      "Long-press any verse to listen, see its tafsir and its tajweed rules",
+  "mushaf_settings": "Mushaf settings",
+  "mushaf_settings_hint": "Tajweed, large print, night mode, page colour",
+  "change": "Change",
+  "ayah_repeat": "Repeat",
+  "ayah_rules": "Tajweed rules",
+  "ayah_rules_none": "No coloured tajweed rules in this verse.",
+  "mushafs_title": "Mushafs",
+  "mushafs_hint": "Printed mushaf and Quran fonts",
 };

@@ -3,8 +3,6 @@ import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/recite_session.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
-import 'package:aljoodi/widgets/ayah_marker.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -200,143 +198,19 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
     }
 
-    /// كل كلمات الصفحة المكتوبة كـ TextSpan: (النص، شفافة؟)
-    List<(String, bool)> wordSpans(WidgetTester tester) {
-      final out = <(String, bool)>[];
-      for (final rt in tester.widgetList<RichText>(find.byType(RichText))) {
-        rt.text.visitChildren((span) {
-          if (span is TextSpan &&
-              span.text != null &&
-              span.text!.trim().isNotEmpty &&
-              span.children == null) {
-            final c = span.style?.color;
-            out.add((span.text!, c != null && c.a == 0));
-          }
-          return true;
-        });
-      }
-      return out;
-    }
-
-    testWidgets('زر المايك يخفي الصفحة، وأرقام الآيات تبقى بمكانها', (
+    testWidgets('المصحف للقراءة بس: لا مايك ولا تشغيل ولا شريط تحت', (
       tester,
     ) async {
-      // التعرّف على الكلام مو موجود بالفحص: يطلع تنبيه ويبقى بدون صوت
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        const MethodChannel('plugin.csdcorp.com/speech_to_text'),
-        (call) async => call.method == 'initialize'
-            ? false
-            : call.method == 'has_permission'
-            ? true
-            : null,
-      );
       await pump(tester, const QuranReaderScreen(initialPage: 604));
-      final markers = find.byType(AyahMarker).evaluate().length;
-      expect(markers, greaterThan(10));
-      expect(find.byKey(const Key('recite_start')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('recite_start')));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byKey(const Key('recite_panel')), findsOneWidget);
-      // أرقام الآيات نفسها، والكلمات كلها مخفية (شفافة)
-      expect(find.byType(AyahMarker).evaluate().length, markers);
-      final hidden = wordSpans(tester).where((w) => w.$2).length;
-      expect(hidden, greaterThan(20));
-      // ما بيه تعرّف على الكلام: يطلب منه بدون صوت
-      expect(find.textContaining('مو متوفر'), findsOneWidget);
-
-      // بدون صوت: يكشف آية كاملة بمكانها
-      await tester.tap(find.byKey(const Key('recite_silent')));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byKey(const Key('recite_ayah')));
-      await tester.pump(const Duration(milliseconds: 300));
-      final after = wordSpans(tester);
-      // قل هو الله أحد (٤ كلمات) + سطر البسملة يطلع لما يبدي بالسورة
-      expect(after.where((w) => w.$2).length, hidden - 5);
-      // أول كلمة ظاهرة هي «قل» بمكانها (أول الصفحة بعد البسملة)
-      final shown = after.where((w) => !w.$2).map((w) => plain(w.$1).trim());
-      expect(shown, contains('قل'));
-      // إنهاء: الصفحة ترجع طبيعية
-      await tester.tap(find.byKey(const Key('recite_close')));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byKey(const Key('recite_panel')), findsNothing);
-      expect(wordSpans(tester).where((w) => w.$2), isEmpty);
+      expect(find.byKey(const Key('recite_start')), findsNothing);
+      expect(find.byIcon(Icons.mic_rounded), findsNothing);
+      expect(find.byIcon(Icons.play_circle_outline_rounded), findsNothing);
+      expect(find.byIcon(Icons.headphones), findsNothing);
+      expect(find.byKey(const ValueKey('quran_font_bigger')), findsOneWidget);
+      expect(find.byKey(const ValueKey('quran_font_smaller')), findsOneWidget);
+      expect(find.byKey(const ValueKey('exit_app')), findsOneWidget);
+      expect(find.byKey(const Key('page_juz_footer')), findsWidgets);
       await finish(tester);
     });
-
-    testWidgets('خلّص الصفحة بدون صوت: تنحسب باليوم ويطلع زر الصفحة الجاية', (
-      tester,
-    ) async {
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        const MethodChannel('plugin.csdcorp.com/speech_to_text'),
-        (call) async => call.method == 'initialize'
-            ? false
-            : call.method == 'has_permission'
-            ? true
-            : null,
-      );
-      final s = await pump(tester, const QuranReaderScreen(initialPage: 603));
-      await tester.tap(find.byKey(const Key('recite_start')));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byKey(const Key('recite_silent')));
-      await tester.pump(const Duration(milliseconds: 300));
-      for (
-        var i = 0;
-        i < 40 && find.byKey(const Key('recite_ayah')).evaluate().isNotEmpty;
-        i++
-      ) {
-        await tester.tap(find.byKey(const Key('recite_ayah')));
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(find.byKey(const Key('recite_today')), findsOneWidget);
-      expect(s.recitePagesOn(DateTime.now()), 1);
-      expect(find.byKey(const Key('recite_next')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('recite_next')));
-      for (var i = 0; i < 10; i++) {
-        await tester.pump(const Duration(milliseconds: 200));
-      }
-      expect(find.byKey(const Key('recite_panel')), findsNothing);
-      expect(s.lastQuranPage, 604);
-      await finish(tester);
-    });
-
-    testWidgets(
-      'الميكروفون مرفوض: يطلب الموافقة، والشريط ما يطفح بموبايل صغير',
-      (tester) async {
-        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-          const MethodChannel('plugin.csdcorp.com/speech_to_text'),
-          (call) async => switch (call.method) {
-            'initialize' => false,
-            'has_permission' => false,
-            _ => null,
-          },
-        );
-        SharedPreferences.setMockInitialValues({
-          'printedOffered': true,
-          'language': 'en',
-          'onboardingDone': true,
-          'quranFullScreen': false,
-        });
-        final s = SettingsService(await SharedPreferences.getInstance());
-        await tester.binding.setSurfaceSize(const Size(340, 640));
-        await tester.pumpWidget(
-          AppScope(
-            settings: s,
-            child: MaterialApp(
-              theme: AppTheme.light(font: AppTheme.fontFor('en')),
-              home: const QuranReaderScreen(initialPage: 50),
-            ),
-          ),
-        );
-        await tester.pump(const Duration(milliseconds: 200));
-        await tester.tap(find.byKey(const Key('recite_start')));
-        await tester.pump(const Duration(milliseconds: 300));
-        expect(find.textContaining('microphone permission'), findsOneWidget);
-        await tester.tap(find.byKey(const Key('recite_silent')));
-        await tester.pump(const Duration(milliseconds: 300));
-        expect(find.byKey(const Key('recite_word')), findsOneWidget);
-        expect(tester.takeException(), isNull);
-        await finish(tester);
-      },
-    );
   });
 }

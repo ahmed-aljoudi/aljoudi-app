@@ -89,22 +89,24 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('الشاشة كاملة: الأزرار تختفي وترجع بدكّة', (tester) async {
+  testWidgets('الشريط فوك ثابت ما يختفي حتى لو الشاشة الكاملة مختارة', (
+    tester,
+  ) async {
     await pumpReader(tester, page: 50);
     expect(find.byType(AppBar), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
-    expect(find.byType(AppBar), findsNothing);
-    // الحافة جنب الصفحة (مو على آية)
+    expect(find.byType(AppBar), findsOneWidget);
     await tester.tapAt(const Offset(3, 450));
     await tester.pump();
     expect(find.byType(AppBar), findsOneWidget);
     await finish(tester);
   });
 
-  testWidgets('دكّة على آية تفتح الآية، مو الأزرار', (tester) async {
+  testWidgets('دكّة على آية ما تفتح شي، والضغطة المطوّلة تفتح الآية', (
+    tester,
+  ) async {
     await pumpReader(tester, page: 50);
     await tester.pump(const Duration(seconds: 5));
-    expect(find.byType(AppBar), findsNothing);
     final t = find
         .byType(RichText)
         .evaluate()
@@ -122,8 +124,12 @@ void main() {
     await tester.tapAt(t.localToGlobal(word));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(BottomSheet), findsNothing);
+    await tester.longPressAt(t.localToGlobal(word));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(BottomSheet), findsOneWidget);
-    expect(find.byType(AppBar), findsNothing);
+    expect(find.byType(AppBar), findsOneWidget);
     await finish(tester);
   });
 
