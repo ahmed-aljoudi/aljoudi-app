@@ -215,8 +215,102 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         },
       ),
       // «المزيد» صار بمكان واحد بس: بالشريط الجوّه (طلب أحمد: لا تكرار).
-      // الحفظ والإعدادات جواه بأسمائها، والبحث بدكّة اسم السورة
+      // الحفظ والإعدادات جواه بأسمائها، والبحث بدكّة اسم السورة.
+      // تكبير وتصغير الخط بأسمائها (وبالإصبعين هم)
+      actions: [
+        _zoomButton(
+          context,
+          key: const Key('tarteel_zoom_in'),
+          icon: Icons.zoom_in_rounded,
+          label: context.tr('tarteel_zoom_in'),
+          onTap: s.tarteelFontSize >= 40
+              ? null
+              : () => s.setTarteelFontSize(s.tarteelFontSize + 2),
+        ),
+        _zoomButton(
+          context,
+          key: const Key('tarteel_zoom_out'),
+          icon: Icons.zoom_out_rounded,
+          label: context.tr('tarteel_zoom_out'),
+          onTap: s.tarteelFontSize <= 16
+              ? null
+              : () => s.setTarteelFontSize(s.tarteelFontSize - 2),
+        ),
+        const SizedBox(width: 4),
+      ],
     );
+  }
+
+  Widget _zoomButton(
+    BuildContext context, {
+    required Key key,
+    required IconData icon,
+    required String label,
+    required VoidCallback? onTap,
+  }) => InkWell(
+    key: key,
+    borderRadius: BorderRadius.circular(12),
+    onTap: onTap,
+    child: Opacity(
+      opacity: onTap == null ? 0.4 : 1,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 24),
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  // الترتيل: تكبير وتصغير بالإصبعين. Listener ما ياخذ السحب من قلب الصفحات
+  final Map<int, Offset> _fingers = {};
+  double? _pinchStart, _pinchBase, _pinchSize;
+
+  double _span() {
+    final p = _fingers.values.toList();
+    return (p[0] - p[1]).distance;
+  }
+
+  void _pinchDown(PointerDownEvent e) {
+    _fingers[e.pointer] = e.position;
+    if (_fingers.length == 2) {
+      _pinchStart = _span();
+      _pinchBase = AppScope.read(context).tarteelFontSize;
+    }
+  }
+
+  void _pinchMove(PointerMoveEvent e) {
+    if (!_fingers.containsKey(e.pointer)) return;
+    _fingers[e.pointer] = e.position;
+    final a = _pinchStart, b = _pinchBase;
+    if (_fingers.length != 2 || a == null || b == null || a < 20) return;
+    final v = (b * _span() / a / 2).round() * 2.0;
+    final next = v.clamp(16, 40).toDouble();
+    if (next != _pinchSize) setState(() => _pinchSize = next);
+  }
+
+  void _pinchUp(PointerEvent e) {
+    _fingers.remove(e.pointer);
+    if (_fingers.length < 2 && _pinchStart != null) {
+      final v = _pinchSize;
+      _pinchStart = null;
+      _pinchBase = null;
+      if (v != null) {
+        unawaited(AppScope.read(context).setTarteelFontSize(v));
+        setState(() => _pinchSize = null);
+      }
+    }
   }
 
   /// السورة المعروضة لوحدها (null = المصحف كامل صفحة صفحة)
@@ -938,7 +1032,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     scroll: scroll,
     onNextSurah: _only != null && _only! < 114 ? _nextSurah : null,
     // الطباعة الكبيرة: خط أكبر وكلمات أقل بكل سطر
-    fontSize: s.quranLargePrint
+    fontSize: widget.tarteel
+        ? (_pinchSize ?? s.tarteelFontSize)
+        : s.quranLargePrint
         ? (s.quranFontSize * 1.45).clamp(36, 70).toDouble()
         : s.quranFontSize,
     palette: pal,
@@ -1161,54 +1257,63 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                   ? 44
                   : 52,
             ),
-      body: GestureDetector(
-        // دكّة على مكان فاضي: تطلع الأزرار أو تخفيها (الدكّة على آية تفتح الآية)
-        behavior: HitTestBehavior.translucent,
-        onTap: _onScreenTap,
-        child: SafeArea(
-          top: !showBars,
-          bottom: false,
-          // العرضي: أزرار التلفون على الجنب ما تغطّي الصفحة
-          left: true,
-          right: true,
-          child: Directionality(
-            // المصحف دائماً من اليمين لليسار حتى لو الواجهة إنكليزية
-            textDirection: TextDirection.rtl,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: s.quranScroll
-                      ? NotificationListener<ScrollNotification>(
-                          onNotification: (_) {
-                            _updateVisiblePage();
-                            return false;
-                          },
-                          child: ListView.builder(
-                            key: _listKey,
-                            controller: _scroll,
-                            itemCount: _count,
-                            itemBuilder: (context, index) => KeyedSubtree(
-                              key: _itemKeys.putIfAbsent(index, GlobalKey.new),
-                              child: _page_(s, pal, index, scroll: true),
+      body: Listener(
+        onPointerDown: widget.tarteel ? _pinchDown : null,
+        onPointerMove: widget.tarteel ? _pinchMove : null,
+        onPointerUp: widget.tarteel ? _pinchUp : null,
+        onPointerCancel: widget.tarteel ? _pinchUp : null,
+        child: GestureDetector(
+          // دكّة على مكان فاضي: تطلع الأزرار أو تخفيها (الدكّة على آية تفتح الآية)
+          behavior: HitTestBehavior.translucent,
+          onTap: _onScreenTap,
+          child: SafeArea(
+            top: !showBars,
+            bottom: false,
+            // العرضي: أزرار التلفون على الجنب ما تغطّي الصفحة
+            left: true,
+            right: true,
+            child: Directionality(
+              // المصحف دائماً من اليمين لليسار حتى لو الواجهة إنكليزية
+              textDirection: TextDirection.rtl,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: s.quranScroll
+                        ? NotificationListener<ScrollNotification>(
+                            onNotification: (_) {
+                              _updateVisiblePage();
+                              return false;
+                            },
+                            child: ListView.builder(
+                              key: _listKey,
+                              controller: _scroll,
+                              itemCount: _count,
+                              itemBuilder: (context, index) => KeyedSubtree(
+                                key: _itemKeys.putIfAbsent(
+                                  index,
+                                  GlobalKey.new,
+                                ),
+                                child: _page_(s, pal, index, scroll: true),
+                              ),
                             ),
+                          )
+                        : PageView.builder(
+                            controller: _controller,
+                            itemCount: _count,
+                            onPageChanged: _onPageChanged,
+                            itemBuilder: (context, index) =>
+                                _page_(s, pal, index),
                           ),
-                        )
-                      : PageView.builder(
-                          controller: _controller,
-                          itemCount: _count,
-                          onPageChanged: _onPageChanged,
-                          itemBuilder: (context, index) =>
-                              _page_(s, pal, index),
-                        ),
-                ),
-                if (_showStopChip(s))
-                  Positioned(
-                    top: 10,
-                    left: 0,
-                    right: 0,
-                    child: Center(child: _stopChip(s)),
                   ),
-              ],
+                  if (_showStopChip(s))
+                    Positioned(
+                      top: 10,
+                      left: 0,
+                      right: 0,
+                      child: Center(child: _stopChip(s)),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

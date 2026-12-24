@@ -98,4 +98,32 @@ void main() {
     r.trackedWrong();
     expect(r.mistakes, 2, reason: 'نفس المكان ينحسب مرة وحدة');
   });
+
+  testWidgets('1.14.1: تكبير وتصغير خط الترتيل بالزرين وبالإصبعين', (t) async {
+    final s = await open(t);
+    expect(s.tarteelFontSize, 22);
+    expect(find.text('كبّر'), findsOneWidget);
+    expect(find.text('صغّر'), findsOneWidget);
+    await t.tap(find.byKey(const Key('tarteel_zoom_out')));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(s.tarteelFontSize, 20);
+    await t.tap(find.byKey(const Key('tarteel_zoom_in')));
+    await t.tap(find.byKey(const Key('tarteel_zoom_in')));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(s.tarteelFontSize, 24);
+    // المصحف العادي ما يتأثر
+    expect(s.quranFontSize, 28);
+    // بالإصبعين: نفتح المسافة للضعف تقريباً
+    final c = t.getCenter(find.byType(QuranReaderScreen));
+    final a = await t.startGesture(c - const Offset(40, 0), pointer: 7);
+    final b = await t.startGesture(c + const Offset(40, 0), pointer: 8);
+    await t.pump();
+    await a.moveTo(c - const Offset(65, 0));
+    await b.moveTo(c + const Offset(65, 0));
+    await t.pump();
+    await a.up();
+    await b.up();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(s.tarteelFontSize, 40);
+  });
 }

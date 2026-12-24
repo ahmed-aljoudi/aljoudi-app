@@ -2060,4 +2060,6 @@ const Map<String, String> kStringsTr = {
   "tarteel_live": "Kelime kelime takip",
   "tarteel_live_tip":
       "En doğrusu: her kelime bitirince belirir, atlanan kelime yakalanır",
+  "tarteel_zoom_in": "Büyüt",
+  "tarteel_zoom_out": "Küçült",
 };

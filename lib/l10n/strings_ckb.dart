@@ -2076,4 +2076,6 @@ const Map<String, String> kStringsCkb = {
   "tarteel_live": "بەدواداچوونی وشە بە وشە",
   "tarteel_live_tip":
       "وردترین: وشە کە تەواوت کرد دەنووسرێت و وشەی کەوتوو دەدۆزرێتەوە",
+  "tarteel_zoom_in": "گەورە",
+  "tarteel_zoom_out": "بچووک",
 };

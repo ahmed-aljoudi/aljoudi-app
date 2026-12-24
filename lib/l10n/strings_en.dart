@@ -1980,4 +1980,6 @@ const Map<String, String> kStringsEn = {
   "tarteel_live": "Follow word by word",
   "tarteel_live_tip":
       "Most accurate: each word appears as you finish it, and a skipped word is caught",
+  "tarteel_zoom_in": "Bigger",
+  "tarteel_zoom_out": "Smaller",
 };

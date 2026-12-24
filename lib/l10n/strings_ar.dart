@@ -1908,4 +1908,6 @@ const Map<String, String> kStringsAr = {
   "tarteel_live_ready": "المتابعة كلمة بكلمة جاهزة",
   "tarteel_live": "المتابعة كلمة بكلمة",
   "tarteel_live_tip": "الأدق: الكلمة تنكتب أول ما تخلصها، وتكشف الكلمة الساقطة",
+  "tarteel_zoom_in": "كبّر",
+  "tarteel_zoom_out": "صغّر",
 };

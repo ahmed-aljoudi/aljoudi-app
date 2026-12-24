@@ -2198,6 +2198,14 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// حجم خط الترتيل (لوحده، أصغر من المصحف حتى تبين الصفحة كلها)
+  double get tarteelFontSize => _prefs.getDouble('tarteelFontSize') ?? 22;
+
+  Future<void> setTarteelFontSize(double v) async {
+    await _prefs.setDouble('tarteelFontSize', v.clamp(16, 40).toDouble());
+    notifyListeners();
+  }
+
   Future<void> setQuranFontSize(double v) async {
     quranFontSize = v.clamp(20, 48);
     await _prefs.setDouble('quranFontSize', quranFontSize);
