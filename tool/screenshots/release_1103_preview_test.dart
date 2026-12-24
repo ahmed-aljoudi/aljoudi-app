@@ -11,7 +11,6 @@ import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/quran_text_api.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/services/tajweed.dart';
-import 'package:aljoodi/widgets/quran_font_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hijri/hijri_calendar.dart';
@@ -149,22 +148,6 @@ void main() {
       const Scaffold(
         body: SafeArea(
           child: SingleChildScrollView(child: MushafListenCard(reciters: [])),
-        ),
-      ),
-    ),
-  );
-  testWidgets(
-    '143_printed_option',
-    (t) => shot(
-      t,
-      '143_printed_option',
-      {'colorTheme': 'teal'},
-      const Scaffold(
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.all(16),
-            child: QuranFontPicker(),
-          ),
         ),
       ),
     ),

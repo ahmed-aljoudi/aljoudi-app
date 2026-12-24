@@ -46,6 +46,17 @@ class _VerseSheetState extends State<VerseSheet> {
   /// والترجمة يفتحون نفس النافذة كاملة بمكانها (بدون نافذة ثانية مكررة).
   bool _full = false;
 
+  @override
+  void initState() {
+    super.initState();
+    // قائمة ترجمات المختصر (من QuranEnc نفسه): أول مرة تنجاب
+    if (QuranTextApi.qencInfo.isEmpty) {
+      QuranTextApi.loadQencList().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
+  }
+
   Future<void> _listen() async {
     final s = AppScope.read(context);
     final nav = Navigator.of(context);
@@ -323,8 +334,11 @@ class _VerseSheetState extends State<VerseSheet> {
                   _Tab.tafsir => _EditionText(
                     key: ValueKey('t${s.tafsirId}'),
                     editions: [
+                      // المختصر أول شي، وترجمته بلغة التطبيق إذا موجودة
+                      LibraryConfig.mukhtasar,
+                      ...QuranTextApi.mukhtasarTranslations(s.language),
                       ...MediaConfig.tafsirs,
-                      ...LibraryConfig.tafsirs.take(4),
+                      ...LibraryConfig.tafsirs.skip(1).take(3),
                     ],
                     type: 'tafsir',
                     selected: s.tafsirId,

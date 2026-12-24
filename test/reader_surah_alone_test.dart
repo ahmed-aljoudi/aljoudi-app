@@ -93,9 +93,7 @@ void main() {
     tester,
   ) async {
     await pumpReader(tester, page: 50);
-    // أول ما ينفتح يبين الشريط حتى يعرف مكانه
-    expect(find.byType(AppBar), findsOneWidget);
-    await tester.pump(const Duration(seconds: 5));
+    // أول ما ينفتح: الشاشة كلها للقرآن، بدون شريط
     expect(find.byType(AppBar), findsNothing);
     await tester.tapAt(const Offset(3, 450));
     await tester.pump();
@@ -139,6 +137,8 @@ void main() {
 
   testWidgets('دكّة ثانية والشريط ظاهر: يختفي', (tester) async {
     await pumpReader(tester, page: 50);
+    await tester.tapAt(const Offset(3, 450));
+    await tester.pump();
     expect(find.byType(AppBar), findsOneWidget);
     await tester.tapAt(const Offset(3, 450));
     await tester.pump();

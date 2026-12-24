@@ -200,18 +200,6 @@ void main() {
       },
     ),
   );
-  testWidgets(
-    '154_printed_offer',
-    (t) => shot(
-      t,
-      '154_printed_offer',
-      {'colorTheme': 'teal', 'quranFullScreen': false},
-      const QuranReaderScreen(initialPage: 293),
-      before: (t) async {
-        await t.pump(const Duration(milliseconds: 900));
-      },
-    ),
-  );
   testWidgets('155_surah_search', (t) async {
     await shot(
       t,

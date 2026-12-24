@@ -2042,4 +2042,5 @@ const Map<String, String> kStringsTr = {
   "tbar_hide": "Ayetleri gizle",
   "today_read_goal": "Okuma {n}/{g} dk",
   "today_tarteel_goal": "Tilavet {n}/{g} sayfa",
+  "stop_chip": "Durak işaretin: {surah} suresi, {n}. ayet",
 };

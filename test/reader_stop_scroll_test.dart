@@ -160,6 +160,9 @@ void main() {
     expect(find.byKey(const ValueKey('reader_player')), findsNothing);
     PlayerService.now.value = const NowPlaying('سورة الإخلاص', 'الآية ١');
     await tester.pump(const Duration(milliseconds: 300));
+    // الشاشة كلها للقرآن: دكّة خفيفة تطلع الشريط وأزرار التشغيل
+    await tester.tapAt(const Offset(3, 450));
+    await tester.pump();
     expect(find.byKey(const ValueKey('reader_player')), findsOneWidget);
     expect(find.byIcon(Icons.stop_rounded), findsWidgets);
     PlayerService.now.value = null;
@@ -168,7 +171,7 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('أول مرة يفتح المصحف: سؤال واحد عن المصحف المطبوع، وما يتكرر', (
+  testWidgets('أول مرة يفتح المصحف: ما اكو سؤال عن صور مصحف مطبوع', (
     tester,
   ) async {
     final s = await pump(
@@ -177,11 +180,9 @@ void main() {
       prefs: {'printedOffered': false},
     );
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
-    expect(find.text('المصحف المطبوع'), findsWidgets);
-    await tester.tap(find.text('مو هسه'));
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    // صور المصحف المطبوع انشالت (أحمد ٢٤ ك١): ما اكو سؤال عنها
+    expect(find.text('المصحف المطبوع'), findsNothing);
     expect(s.printedMushaf, isFalse);
-    expect(s.printedOffered, isTrue);
     await finish(tester);
   });
 }

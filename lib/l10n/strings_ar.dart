@@ -1894,4 +1894,5 @@ const Map<String, String> kStringsAr = {
   "tbar_hide": "أخفِ الآيات",
   "today_read_goal": "قراءة {n} من {g} د",
   "today_tarteel_goal": "ترتيل {n} من {g} صفحة",
+  "stop_chip": "علامة التوقف هنا: سورة {surah}، الآية {n}",
 };

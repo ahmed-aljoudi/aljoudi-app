@@ -9,7 +9,6 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../data/ayah_reciters.dart';
 import '../../l10n/strings.dart';
 import '../../services/player_service.dart';
-import '../../services/printed_mushaf.dart';
 import '../../widgets/mini_player.dart';
 import '../../services/quran_service.dart';
 import '../../services/quran_text_api.dart';
@@ -69,8 +68,12 @@ class QuranReaderScreen extends StatefulWidget {
     this.surah,
     this.tarteel = false,
     this.listenFrom,
+    this.fromStopMark = false,
   });
   final int initialPage;
+
+  /// انفتح من أيقونة «علامة التوقف»: يبين فوق الصفحة وين العلامة بالضبط
+  final bool fromStopMark;
 
   /// «استمع ويا المصحف»: القارئ يبدي من هاي الآية ويكمل لآخر المصحف،
   /// والصفحة تقلب ويا الصوت والآية اللي تنقرا تتلوّن
@@ -294,12 +297,15 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       (_) => _tickRead(),
     );
     _only = widget.surah;
+    // المصحف والاستماع: الشاشة كلها للقرآن من أول ما ينفتح (أحمد ٢٤ ك١)
+    _chrome = widget.tarteel;
     _page = widget.initialPage.clamp(_base, _base + _count - 1);
     _controller = PageController(initialPage: _page - _base);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final s = AppScope.read(context);
       if (_only != null && !s.quranSurahAlone) _setAlone(false);
-      if (!_listening) {
+      // فتحها من «علامة التوقف» ما يغيّر «آخر صفحة» إلا لما يقلّب ويقرا
+      if (!_listening && !widget.fromStopMark) {
         s.setLastQuranPage(_page);
         s.recordKhatmaPage(_page);
         _syncLastAyah(s);
@@ -308,50 +314,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       if (s.quranScroll) _goTo(_page);
       // المصحف والاستماع: الشاشة كلها للقرآن. الشريط يبين أول ثواني
       // حتى يعرف مكانه، وبعدين يختفي، ودكّة خفيفة ترجّعه (طلب أحمد ٢٤ ك١)
-      if (!widget.tarteel) _scheduleHide();
+      if (!widget.tarteel) _setChrome(false);
       final lf = widget.listenFrom;
       if (lf != null) unawaited(_listenFrom(lf));
-      // المصحف المطبوع مختار: نتأكد الصفحات موجودة (ملفات بس، بدون إنترنت)
-      if (s.printedMushaf && !PrintedMushaf.ready) {
-        PrintedMushaf.refresh().then((_) {
-          if (mounted) setState(() {});
-        });
-      }
       // الترتيل: يجهّز التسميع، والمايك يشتغل لما هو يضغط عليه
       if (widget.tarteel) _startRecite(listen: false);
-      // أول مرة يفتح المصحف: سؤال واحد بس، ينزّل المصحف المطبوع؟
-      if (!widget.tarteel && !s.printedMushaf && !s.printedOffered) {
-        unawaited(_offerPrinted(s));
-      }
     });
     PlayerService.playingAyah.addListener(_followAudio);
-    PrintedMushaf.state.addListener(_onPrinted);
-  }
-
-  void _onPrinted() {
-    if (mounted) setState(() {});
-  }
-
-  /// المصحف المطبوع (صفحات مصحف المدينة) هو الأسهل للقارئ، بس صفحاته تنزل
-  /// بس باختياره. نسأله مرة وحدة، ولحد ما تنزل يبين المصحف بالخط نظيف.
-  Future<void> _offerPrinted(SettingsService s) async {
-    await s.setPrintedOffered();
-    if (!mounted) return;
-    final mb = PrintedMushaf.totalBytes > 0
-        ? (PrintedMushaf.totalBytes / 1048576).round()
-        : 52;
-    final yes = await confirmAction(
-      context,
-      title: context.tr('printed_offer_title'),
-      message: context.tr('printed_offer_msg', {'n': context.num(mb)}),
-      confirmLabel: context.tr('printed_offer_yes'),
-      cancelLabel: context.tr('printed_offer_no'),
-      danger: false,
-    );
-    if (!yes || !mounted) return;
-    await s.setPrintedMushaf(true);
-    unawaited(PrintedMushaf.download());
-    if (mounted) showSnack(context, context.tr('printed_offer_started'));
+    PlayerService.isPlaying.addListener(_followAudio);
   }
 
   /// إذا آخر آية محفوظة مو بهاي الصفحة، نخليها أول آية بالصفحة
@@ -510,10 +480,56 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   /// يسمع ويا المصحف (مو يقرا هو)
   bool get _listening =>
       widget.listenFrom != null ||
-      (!widget.tarteel && PlayerService.playingAyah.value != null);
+      (!widget.tarteel &&
+          PlayerService.playingAyah.value != null &&
+          PlayerService.isPlaying.value);
 
   /// المصحف يقلب ويا التلاوة آية بآية
   bool _wasListening = false;
+  bool _stopChipGone = false;
+
+  bool _showStopChip(SettingsService s) =>
+      widget.fromStopMark &&
+      !_stopChipGone &&
+      s.hasStopMark &&
+      QuranService.pageOf(s.stopSurah, s.stopAyah) == _page;
+
+  Widget _stopChip(SettingsService s) => Material(
+    key: const ValueKey('stop_chip'),
+    color: const Color(0xFFA8742F),
+    shape: const StadiumBorder(),
+    elevation: 3,
+    child: InkWell(
+      customBorder: const StadiumBorder(),
+      onTap: () => setState(() => _stopChipGone = true),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.bookmark_added, color: Colors.white, size: 20),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                context.tr('stop_chip', {
+                  'surah': context.surahName(
+                    s.stopSurah,
+                    QuranService.surah(s.stopSurah).name,
+                  ),
+                  'n': context.num(s.stopAyah),
+                }),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
   void _followAudio() {
     final a = PlayerService.playingAyah.value;
     // بدأ أو وكف الاستماع: المصحف المكتوب يبدل المطبوع (ملاحظة أحمد ٢٤ ك١)
@@ -591,7 +607,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     _auto?.cancel();
     if (_wakeOn || _auto != null) WakelockPlus.disable().catchError((_) {});
     PlayerService.playingAyah.removeListener(_followAudio);
-    PrintedMushaf.state.removeListener(_onPrinted);
+    PlayerService.isPlaying.removeListener(_followAudio);
     _logTarteel();
     final rr = _recite;
     if (widget.tarteel && rr != null && rr.total > 0 && rr.pos > 0) {
@@ -894,7 +910,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
         : s.quranFontSize,
     palette: pal,
     tajweed: s.tajweedColors,
-    listening: _listening,
+    // بس «صوت مع مصحف» يبين المكتوب. «اسمع الآية» وهو يقرا ما يبدّل المصحف
+    listening: widget.listenFrom != null,
     recite: _recitePage == index + _base && !(widget.tarteel && _listenMode)
         ? _recite
         : null,
@@ -1068,16 +1085,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     final surahName = QuranService.surah(first.surah).name;
     // الشريط فوك ثابت ما يختفي (ملاحظة أحمد: شريط خفيف ثابت)
     final showBars = _chrome || _recite != null;
-    // نفس شرط الصفحة المطبوعة بـ _MushafPage: التكبير يكبّر الصورة مو الخط
-    final printedOn =
-        s.printedMushaf &&
-        PrintedMushaf.ready &&
-        !widget.tarteel &&
-        !_listening &&
-        _recite == null &&
-        !s.quranScroll &&
-        _only == null &&
-        !s.tajweedColors;
     return Scaffold(
       backgroundColor: pal.background,
       appBar: widget.tarteel
@@ -1101,11 +1108,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                   key: const ValueKey('quran_font_bigger'),
                   tooltip: context.tr('quran_font_bigger'),
                   icon: const Icon(Icons.zoom_in_rounded, size: 28),
-                  onPressed: printedOn
-                      ? (s.printedZoom >= 2.5
-                            ? null
-                            : () => s.setPrintedZoom(s.printedZoom + 0.25))
-                      : s.quranFontSize >= 48
+                  onPressed: s.quranFontSize >= 48
                       ? null
                       : () => s.setQuranFontSize(s.quranFontSize + 2),
                 ),
@@ -1113,11 +1116,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                   key: const ValueKey('quran_font_smaller'),
                   tooltip: context.tr('quran_font_smaller'),
                   icon: const Icon(Icons.zoom_out_rounded, size: 28),
-                  onPressed: printedOn
-                      ? (s.printedZoom <= 1.0
-                            ? null
-                            : () => s.setPrintedZoom(s.printedZoom - 0.25))
-                      : s.quranFontSize <= 20
+                  onPressed: s.quranFontSize <= 20
                       ? null
                       : () => s.setQuranFontSize(s.quranFontSize - 2),
                 ),
@@ -1142,28 +1141,42 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           child: Directionality(
             // المصحف دائماً من اليمين لليسار حتى لو الواجهة إنكليزية
             textDirection: TextDirection.rtl,
-            child: s.quranScroll
-                ? NotificationListener<ScrollNotification>(
-                    onNotification: (_) {
-                      _updateVisiblePage();
-                      return false;
-                    },
-                    child: ListView.builder(
-                      key: _listKey,
-                      controller: _scroll,
-                      itemCount: _count,
-                      itemBuilder: (context, index) => KeyedSubtree(
-                        key: _itemKeys.putIfAbsent(index, GlobalKey.new),
-                        child: _page_(s, pal, index, scroll: true),
-                      ),
-                    ),
-                  )
-                : PageView.builder(
-                    controller: _controller,
-                    itemCount: _count,
-                    onPageChanged: _onPageChanged,
-                    itemBuilder: (context, index) => _page_(s, pal, index),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: s.quranScroll
+                      ? NotificationListener<ScrollNotification>(
+                          onNotification: (_) {
+                            _updateVisiblePage();
+                            return false;
+                          },
+                          child: ListView.builder(
+                            key: _listKey,
+                            controller: _scroll,
+                            itemCount: _count,
+                            itemBuilder: (context, index) => KeyedSubtree(
+                              key: _itemKeys.putIfAbsent(index, GlobalKey.new),
+                              child: _page_(s, pal, index, scroll: true),
+                            ),
+                          ),
+                        )
+                      : PageView.builder(
+                          controller: _controller,
+                          itemCount: _count,
+                          onPageChanged: _onPageChanged,
+                          itemBuilder: (context, index) =>
+                              _page_(s, pal, index),
+                        ),
+                ),
+                if (_showStopChip(s))
+                  Positioned(
+                    top: 10,
+                    left: 0,
+                    right: 0,
+                    child: Center(child: _stopChip(s)),
                   ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1712,98 +1725,8 @@ class _MushafPageState extends State<_MushafPage> {
     showSnack(context, msg);
   }
 
-  /// المصحف المطبوع: صورة صفحة المجمع بدل النص (بالقراءة العادية بس،
-  /// التسميع والترتيل والتمرير يبقون على النص لأنهم يحتاجون الكلمات)
-  bool get _printed {
-    final s = AppScope.read(context);
-    return s.printedMushaf &&
-        PrintedMushaf.ready &&
-        widget.recite == null &&
-        !widget.listening &&
-        !widget.tarteel &&
-        !widget.scroll &&
-        widget.onlySurah == null &&
-        !widget.tajweed;
-  }
-
-  /// دكّة على الصفحة المطبوعة: قائمة آيات الصفحة، وتختار وحدة
-  void _printedTap() {
-    final verses = <(int, int)>[
-      for (final seg in QuranService.page(widget.page))
-        for (var a = seg.start; a <= seg.end; a++) (seg.surah, a),
-    ];
-    showModalBottomSheet(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      builder: (ctx) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(ctx).size.height * 0.7,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                context.tr('printed_pick_ayah'),
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    for (final (su, a) in verses)
-                      ListTile(
-                        key: ValueKey('printed_ayah_${su}_$a'),
-                        leading: CircleAvatar(
-                          radius: 15,
-                          backgroundColor: AppColors.primarySoft,
-                          child: Text(
-                            context.num(a),
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
-                        title: Text(
-                          QuranService.verse(su, a, stripBasmala: true),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textDirection: TextDirection.rtl,
-                          style: TextStyle(
-                            fontFamily: AppTheme.quranFont,
-                            fontSize: 18,
-                          ),
-                        ),
-                        subtitle: Text(QuranService.surah(su).name),
-                        onTap: () {
-                          Navigator.pop(ctx);
-                          _verseActions(su, a);
-                        },
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    if (_printed) {
-      return PrintedPage(
-        page: widget.page,
-        palette: widget.palette,
-        zoom: AppScope.of(context).printedZoom,
-        onTap: _printedTap,
-      );
-    }
     final r = widget.recite;
     if (r != null) {
       return ListenableBuilder(
@@ -2473,156 +2396,4 @@ class _RecitePanel extends StatelessWidget {
 class QuranReaderScreenDebug {
   QuranReaderScreenDebug._();
   static ReciteVoice Function(String path)? voice;
-}
-
-/// صفحة من المصحف المطبوع (صورة صفحة مجمع الملك فهد كما هي). الصورة ما
-/// تتغيّر، بس لونها يتبع لون الورقة المختار، وبالليلي تنعكس (خلفية غامقة).
-/// نسبة عرض صفحة المصحف المطبوع لطولها (صور المجمع ١٠٦٣×١٥٢٠)
-const double kPrintedAspect = 1063 / 1520;
-
-class PrintedPage extends StatelessWidget {
-  const PrintedPage({
-    super.key,
-    required this.page,
-    required this.palette,
-    this.zoom = 1.0,
-    this.onTap,
-  });
-
-  final int page;
-  final MushafPalette palette;
-
-  /// تكبير الصفحة من أزرار الشريط فوق (١ = الصفحة كاملة)
-  final double zoom;
-  final VoidCallback? onTap;
-
-  /// عكس الألوان مع تدوير الصبغة نص دورة: الأبيض يصير أسود، والأخضر يبقى
-  /// أخضر تقريباً (حتى زخرفة الإطار ما يتغيّر لونها كلش)
-  static const List<double> nightMatrix = [
-    0.574, -1.43, -0.144, 0, 255, //
-    -0.426, -0.43, -0.144, 0, 255, //
-    -0.426, -1.43, 0.856, 0, 255, //
-    0, 0, 0, 1, 0,
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final dark = palette.page.computeLuminance() < 0.3;
-    Widget img = Image.file(
-      PrintedMushaf.pageFile(page),
-      key: ValueKey('printed_page_$page'),
-      fit: BoxFit.contain,
-      filterQuality: FilterQuality.medium,
-      errorBuilder: (_, _, _) => const SizedBox.shrink(),
-    );
-    img = dark
-        ? ColorFiltered(
-            colorFilter: const ColorFilter.matrix(nightMatrix),
-            child: img,
-          )
-        : ColorFiltered(
-            colorFilter: ColorFilter.mode(palette.page, BlendMode.multiply),
-            child: img,
-          );
-    return Semantics(
-      label: '${context.tr('printed_title')} ${context.num(page)}',
-      button: onTap != null,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        // ضغطة مطوّلة على الصفحة تطلع آياتها، مثل المصحف بالخط
-        onLongPress: onTap,
-        child: Container(
-          color: dark ? Colors.black : palette.page,
-          alignment: Alignment.center,
-          child: LayoutBuilder(
-            builder: (context, box) {
-              // التلفون عرضي: الصفحة تاخذ العرض كله وتنسحب لفوق ولتحت،
-              // حتى ما تصير صغيرة بالنص
-              if (box.maxWidth > box.maxHeight) {
-                final w = box.maxWidth;
-                return Scrollbar(
-                  child: SingleChildScrollView(
-                    key: const ValueKey('printed_scroll'),
-                    child: SizedBox(
-                      width: w,
-                      height: w / kPrintedAspect,
-                      child: img,
-                    ),
-                  ),
-                );
-              }
-              // عمودي: تكبير من أزرار الشريط فوق أو بالأصبعين
-              return _PinchZoom(zoom: zoom, width: box.maxWidth, child: img);
-            },
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// تكبير الصفحة المطبوعة بالأصبعين. لما ما مكبّرة، السحب يقلب الصفحة عادي.
-/// دكّتين ترجّع الصفحة لحجمها.
-class _PinchZoom extends StatefulWidget {
-  const _PinchZoom({required this.child, this.zoom = 1.0, this.width = 0});
-  final Widget child;
-
-  /// تكبير من الأزرار فوق: يبدي من أعلى يمين الصفحة
-  final double zoom;
-  final double width;
-  @override
-  State<_PinchZoom> createState() => _PinchZoomState();
-}
-
-class _PinchZoomState extends State<_PinchZoom> {
-  final _c = TransformationController();
-  bool _zoomed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _c.addListener(() {
-      final z = _c.value.getMaxScaleOnAxis() > 1.01;
-      if (z != _zoomed) setState(() => _zoomed = z);
-    });
-    _applyZoom();
-  }
-
-  @override
-  void didUpdateWidget(_PinchZoom old) {
-    super.didUpdateWidget(old);
-    if (old.zoom != widget.zoom) _applyZoom();
-  }
-
-  void _applyZoom() {
-    final z = widget.zoom;
-    _c.value = z <= 1.0
-        ? Matrix4.identity()
-        : (Matrix4.identity()
-            // يبدي من يمين الصفحة فوق (بداية السطر بالعربي)، ويسحب لليسار
-            ..translateByDouble(-(z - 1) * widget.width, 0, 0, 1)
-            ..scaleByDouble(z, z, 1, 1));
-    _zoomed = z > 1.01;
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onDoubleTap: _zoomed ? () => _c.value = Matrix4.identity() : null,
-      child: InteractiveViewer(
-        key: const ValueKey('printed_zoom'),
-        transformationController: _c,
-        minScale: 1,
-        maxScale: 3,
-        panEnabled: _zoomed,
-        child: widget.child,
-      ),
-    );
-  }
 }

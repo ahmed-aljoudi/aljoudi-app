@@ -14,6 +14,7 @@ import 'services/ayah_audio_store.dart';
 import 'services/lock_screen_service.dart';
 import 'services/notification_service.dart';
 import 'services/player_service.dart';
+import 'services/printed_mushaf.dart';
 import 'services/quran_service.dart';
 import 'services/settings_service.dart';
 import 'services/widget_service.dart';
@@ -31,6 +32,8 @@ Future<void> main() async {
 
   await AppInfo.init();
   await QuranService.load();
+  // صور المصحف المطبوع انشالت: نمسح اللي نزل قبل حتى المساحة ترجع
+  unawaited(PrintedMushaf.purgeOld(prefs));
   // مجلد أصوات الآيات النازلة (حتى التشغيل يعرفها بدون انتظار)
   unawaited(AyahAudioStore.init());
   // «شاشة الجودي» فوق القفل: ترجع تشتغل إذا كانت مشغّلة (مطفأة بالأصل: ما نسوي شي)

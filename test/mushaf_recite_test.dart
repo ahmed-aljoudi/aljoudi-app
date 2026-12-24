@@ -206,6 +206,9 @@ void main() {
       expect(find.byIcon(Icons.mic_rounded), findsNothing);
       expect(find.byIcon(Icons.play_circle_outline_rounded), findsNothing);
       expect(find.byIcon(Icons.headphones), findsNothing);
+      // الشاشة كلها للقرآن: دكّة خفيفة تطلع الشريط فوق
+      await tester.tapAt(const Offset(3, 450));
+      await tester.pump();
       expect(find.byKey(const ValueKey('quran_font_bigger')), findsOneWidget);
       expect(find.byKey(const ValueKey('quran_font_smaller')), findsOneWidget);
       expect(find.byKey(const ValueKey('exit_app')), findsOneWidget);

@@ -23,6 +23,8 @@ class QuranTextApi {
         ...MediaConfig.translations,
         ...MediaConfig.tafsirs,
         ...LibraryConfig.tafsirs,
+        for (final l in {for (final v in qencInfo.values) v['iso'] ?? ''})
+          ...mukhtasarTranslations(l),
       ].firstWhere(
         (e) => e.id == id,
         orElse: () => TextEdition(id, id, id, id.split('.').first, id),
@@ -174,10 +176,18 @@ class QuranTextApi {
   /// نعرف إذا طلع إصدار أحدث.
   static Future<void> _qencVersion(String key, {bool offline = false}) async {
     try {
-      final f = File('${(await _dir()).path}/_qenc_versions.json');
+      final d = (await _dir()).path;
+      final f = File('$d/_qenc_versions.json');
+      final fi = File('$d/_qenc_info.json');
       if (qencVersions.isEmpty && f.existsSync()) {
         qencVersions.addAll(
           Map<String, String>.from(jsonDecode(await f.readAsString()) as Map),
+        );
+      }
+      if (qencInfo.isEmpty && fi.existsSync()) {
+        final m = jsonDecode(await fi.readAsString()) as Map;
+        m.forEach(
+          (k, v) => qencInfo['$k'] = Map<String, String>.from(v as Map),
         );
       }
       if (offline) return;
@@ -194,17 +204,44 @@ class QuranTextApi {
       for (final t in list) {
         if (t is Map && t['key'] != null) {
           qencVersions['${t['key']}'] = '${t['version'] ?? ''}';
+          qencInfo['${t['key']}'] = {
+            'iso': '${t['language_iso_code'] ?? ''}',
+            'title': '${t['title'] ?? ''}',
+          };
         }
       }
       await f.writeAsString(jsonEncode(qencVersions));
+      await fi.writeAsString(jsonEncode(qencInfo));
     } catch (_) {}
   }
+
+  /// لغة كل ترجمة بـ QuranEnc واسمها، من قائمتهم الرسمية نفسها
+  static final Map<String, Map<String, String>> qencInfo = {};
+
+  /// نجيب قائمة QuranEnc (مرة كل ٣٠ يوم) حتى نعرف ترجمات المختصر وإصداراتها
+  static Future<void> loadQencList() => _qencVersion('arabic_mokhtasar');
+
+  /// ترجمات «المختصر في تفسير القرآن الكريم» بلغة [lang]، مثل ما ينشرها
+  /// مركز تفسير ويا QuranEnc (من قائمتهم، بدون تخمين أسماء)
+  static List<TextEdition> mukhtasarTranslations(String lang) => [
+    for (final e in qencInfo.entries)
+      if (e.key.contains('mokhtasar') &&
+          e.key != 'arabic_mokhtasar' &&
+          e.value['iso'] == lang)
+        TextEdition(
+          '${LibraryConfig.qencPrefix}${e.key}',
+          e.value['title'] ?? e.key,
+          e.value['title'] ?? e.key,
+          lang,
+          LibraryConfig.mukhtasarCredit,
+        ),
+  ];
 
   /// سطر المصدر تحت التفسير: الاسم، وبـ QuranEnc رقم الإصدار إذا انعرف
   static String credit(TextEdition e) {
     if (!isQenc(e.id)) return e.author;
     final v = qencVersions[e.id.substring(LibraryConfig.qencPrefix.length)];
-    return v == null || v.isEmpty ? e.author : '${e.author} (v$v)';
+    return v == null || v.isEmpty ? e.author : '${e.author}، الإصدار $v';
   }
 
   /// تفسير من المكتبة (مو من alquran.cloud)

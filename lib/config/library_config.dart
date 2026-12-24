@@ -112,12 +112,18 @@ class LibraryConfig {
   static const String qencApi = 'https://quranenc.com/api/v1';
   static const String qencPrefix = 'qenc:';
 
+  /// سطر المصدر بالضبط مثل ما طلب مركز تفسير بموافقته (٢٤ ك١ 2026):
+  /// النص بدون أي تغيير، ويا اسم المركز ورقم الإصدار، ونتبع تحديثاتهم
+  static const String mukhtasarCredit =
+      'المختصر في تفسير القرآن الكريم – مركز تفسير للدراسات القرآنية '
+      '(عبر QuranEnc.com)';
+
   static const TextEdition mukhtasar = TextEdition(
     '${qencPrefix}arabic_mokhtasar',
     'المختصر في تفسير القرآن الكريم',
     'Al-Mukhtasar (Concise Tafsir)',
     'ar',
-    'مركز تفسير للدراسات القرآنية — QuranEnc.com',
+    mukhtasarCredit,
   );
 
   /// التفاسير المشهورة أول شي، بعدين النادرة

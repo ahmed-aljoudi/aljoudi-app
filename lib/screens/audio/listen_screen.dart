@@ -225,6 +225,20 @@ class MushafListenCardState extends State<MushafListenCard> {
   @override
   void initState() {
     super.initState();
+    _reload();
+    // «كمّل الاستماع» يتحدث وحده لما يسمع آية جديدة أو يوكّف
+    PlayerService.playingAyah.addListener(_reload);
+    PlayerService.now.addListener(_reload);
+  }
+
+  @override
+  void dispose() {
+    PlayerService.playingAyah.removeListener(_reload);
+    PlayerService.now.removeListener(_reload);
+    super.dispose();
+  }
+
+  void _reload() {
     PlayerService.lastSession().then((m) {
       if (mounted) setState(() => _last = m);
     });

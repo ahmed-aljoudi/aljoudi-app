@@ -6,7 +6,6 @@ import 'dart:io';
 
 import 'package:aljoodi/app.dart';
 import 'package:aljoodi/lock/lock_screen.dart';
-import 'package:aljoodi/services/printed_mushaf.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'dart:convert';
 
@@ -811,95 +810,6 @@ void main() {
   );
 
   // ---------- المصحف المطبوع (صفحات المجمع: المعاينة ما تنرفع للمستودع) ----------
-  Future<void> printedShot(
-    WidgetTester t,
-    String name,
-    Widget page, {
-    Future<void> Function()? act,
-    Map<String, Object> extra = const {},
-  }) async {
-    const dir = '/home/user/scratch/mpout_root';
-    if (!Directory('$dir/mushaf').existsSync()) {
-      markTestSkipped('ما بيه صفحات مطبوعة بهالجهاز');
-      return;
-    }
-    PrintedMushaf.debugDir = dir;
-    addTearDown(() => PrintedMushaf.debugDir = null);
-    await t.runAsync(PrintedMushaf.refresh);
-    debugDisableShadows = false;
-    addTearDown(() => debugDisableShadows = true);
-    t.view.physicalSize = const Size(360 * 3, 720 * 3);
-    t.view.devicePixelRatio = 3;
-    addTearDown(t.view.reset);
-    SharedPreferences.setMockInitialValues({
-      'onboardingDone': true,
-      'language': 'ar',
-      'colorTheme': 'teal',
-      ...extra,
-    });
-    final s = SettingsService(await SharedPreferences.getInstance());
-    await t.runAsync(() async {
-      await t.pumpWidget(AljoodiApp(settings: s));
-      await Future<void>.delayed(const Duration(milliseconds: 300));
-    });
-    await t.pump(const Duration(milliseconds: 500));
-    final ctx = t.element(find.byType(Scaffold).first);
-    Navigator.of(ctx).push(MaterialPageRoute(builder: (_) => page));
-    await t.pump();
-    // الصور ما تنرسم بالاختبار (فك الصور يحتاج المحرّك الحقيقي): صورة الصفحة
-    // تنحط بمكانها بعدين من ملف الصفحة نفسه (tool/screenshots/printed_compose.py)
-    await t.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    await t.pump(const Duration(milliseconds: 800));
-    if (act != null) await act();
-    await t.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 500)),
-    );
-    await t.pump(const Duration(milliseconds: 600));
-    await expectLater(
-      find.byType(AljoodiApp),
-      matchesGoldenFile('preview_private/$name.png'),
-    );
-  }
-
-  testWidgets(
-    '129_printed_page',
-    (t) => printedShot(
-      t,
-      '129_printed_page',
-      const QuranReaderScreen(initialPage: 3),
-      extra: {'printedMushaf': true, 'quranFullScreen': true},
-    ),
-  );
-
-  testWidgets(
-    '130_printed_night',
-    (t) => printedShot(
-      t,
-      '130_printed_night',
-      const QuranReaderScreen(initialPage: 3),
-      extra: {
-        'printedMushaf': true,
-        'quranFullScreen': true,
-        'nightMode': true,
-      },
-    ),
-  );
-
-  testWidgets(
-    '131_printed_picker',
-    (t) => printedShot(
-      t,
-      '131_printed_picker',
-      const Scaffold(
-        body: SingleChildScrollView(
-          padding: EdgeInsets.all(12),
-          child: QuranFontPicker(),
-        ),
-      ),
-    ),
-  );
 
   // ---------- شاشة الجودي فوق القفل ----------
   testWidgets(

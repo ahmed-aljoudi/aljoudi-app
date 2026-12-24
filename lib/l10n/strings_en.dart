@@ -1963,4 +1963,5 @@ const Map<String, String> kStringsEn = {
   "tbar_hide": "Hide verses",
   "today_read_goal": "Reading {n} of {g} min",
   "today_tarteel_goal": "Recitation {n} of {g} pages",
+  "stop_chip": "Your stop mark: Surah {surah}, verse {n}",
 };

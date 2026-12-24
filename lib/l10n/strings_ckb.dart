@@ -2060,4 +2060,5 @@ const Map<String, String> kStringsCkb = {
   "tbar_hide": "ئایەتەکان بشارەوە",
   "today_read_goal": "خوێندنەوە {n} لە {g} خولەک",
   "today_tarteel_goal": "تەرتیل {n} لە {g} لاپەڕە",
+  "stop_chip": "نیشانەی وەستان: سورەتی {surah}، ئایەتی {n}",
 };

@@ -160,7 +160,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('تنزيل مصاحف'), findsWidgets);
     expect(find.byType(QuranFontPicker), findsOneWidget);
-    expect(find.byType(PrintedMushafOption), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
     final v = find.byKey(const ValueKey('mushaf_settings_hub'));

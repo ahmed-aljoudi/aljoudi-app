@@ -80,6 +80,7 @@ void main() {
 
   Future<void> finish(WidgetTester t) async {
     PlayerService.playingAyah.value = null;
+    PlayerService.isPlaying.value = false;
     PlayerService.now.value = null;
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 6));
@@ -138,6 +139,7 @@ void main() {
     // يسمع ويا المصحف من سورة التوبة: الصفحة تقلب ويا التلاوة
     PlayerService.now.value = const NowPlaying('سورة التوبة', 'مشاري العفاسي');
     PlayerService.playingAyah.value = (9, 1);
+    PlayerService.isPlaying.value = true;
     final nav = t.state<NavigatorState>(find.byType(Navigator).first);
     nav.push(
       MaterialPageRoute(
@@ -149,6 +151,7 @@ void main() {
     );
     await t.pump(const Duration(milliseconds: 800));
     PlayerService.playingAyah.value = (9, 7);
+    PlayerService.isPlaying.value = true;
     for (var i = 0; i < 10; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
@@ -156,6 +159,7 @@ void main() {
     expect(find.textContaining('١٨٨', skipOffstage: false), findsWidgets);
     nav.pop();
     PlayerService.playingAyah.value = null;
+    PlayerService.isPlaying.value = false;
     PlayerService.now.value = null;
     await t.pump(const Duration(milliseconds: 600));
     expect(s.lastQuranPage, 77);

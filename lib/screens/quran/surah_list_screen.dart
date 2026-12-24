@@ -37,10 +37,14 @@ class _SurahListScreenState extends State<SurahListScreen> {
     super.dispose();
   }
 
-  Future<void> _open(int page, {int? surah}) async {
+  Future<void> _open(int page, {int? surah, bool fromStop = false}) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => QuranReaderScreen(initialPage: page, surah: surah),
+        builder: (_) => QuranReaderScreen(
+          initialPage: page,
+          surah: surah,
+          fromStopMark: fromStop,
+        ),
       ),
     );
     if (mounted) AppScope.read(context).refreshLastPage();
@@ -181,6 +185,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     onTap: s.hasStopMark
                         ? () => _open(
                             QuranService.pageOf(s.stopSurah, s.stopAyah),
+                            fromStop: true,
                           )
                         : () =>
                               showSnack(context, context.tr('qtile_stop_none')),

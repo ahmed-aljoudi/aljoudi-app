@@ -43,6 +43,10 @@ class PlayerService {
 
   /// الآية اللي تنقرى هسه بالتلاوة آية بآية (حتى تتلوّن بالمصحف)
   static final ValueNotifier<(int, int)?> playingAyah = ValueNotifier(null);
+
+  /// الصوت شغّال هسه (مو موقّف). الموقّف ما يحسب استماع، حتى ترجع القراءة
+  /// تحفظ «آخر صفحة» وتبين المصحف اللي يقرا بيه
+  static final ValueNotifier<bool> isPlaying = ValueNotifier(false);
   static List<(int, int)?> _queueAyahs = const [];
   static void Function(int surah, int ayah)? onAyahHeard;
 
@@ -77,6 +81,7 @@ class PlayerService {
       await session.configure(const AudioSessionConfiguration.speech());
       _indexSub = player.currentIndexStream.listen(_onIndex);
       _posSub = player.positionStream.listen(_onPosition);
+      player.playingStream.listen((p) => isPlaying.value = p);
       player.processingStateStream.listen((st) {
         // الاستماع الطويل: خلصت السورة، نكمل اللي بعدها
         if (st == ProcessingState.completed && _cont != null) {
@@ -109,14 +114,28 @@ class PlayerService {
     }
   }
 
+  /// للاختبار: يمثّل وصول المشغّل لآية بقائمة آيات
+  @visibleForTesting
+  static void debugHear(
+    List<(int, int)?> queue,
+    int i, {
+    String? resumeReciter,
+  }) {
+    _queueAyahs = queue;
+    _resumeAyahReciter = resumeReciter;
+    _onIndex(i);
+  }
+
   static void _onIndex(int? i) {
     if (_queueAyahs.isNotEmpty) {
       final a = (i != null && i < _queueAyahs.length) ? _queueAyahs[i] : null;
       playingAyah.value = a;
       if (a != null) {
-        onAyahHeard?.call(a.$1, a.$2);
         final rid = _resumeAyahReciter;
+        // مكان الاستماع يتحفظ من الاستماع بس، مو من «اسمع الآية» وهو يقرا
+        // (أحمد ٢٤ ك١: القراءة والاستماع كل واحد مكانه وحده)
         if (rid != null) {
+          onAyahHeard?.call(a.$1, a.$2);
           unawaited(
             _saveLast({'type': 'ayah', 'reciter': rid, 's': a.$1, 'a': a.$2}),
           );

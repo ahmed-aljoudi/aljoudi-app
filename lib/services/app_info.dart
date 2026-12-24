@@ -115,10 +115,12 @@ class AppInfo {
         'The text is included verbatim, without any change.',
       );
       yield const LicenseEntryWithLineBreaks(
-        ['ترجمات وتفاسير موسوعة القرآن الكريم - QuranEnc.com'],
-        'المختصر في تفسير القرآن الكريم وغيره من QuranEnc.com (موسوعة القرآن '
-        'الكريم)، بشروط الموقع: النص بدون تعديل، ويظهر تحته اسم الجهة والمصدر '
-        'ورقم الإصدار، ويتحدث لآخر إصدار.\n'
+        ['المختصر في تفسير القرآن الكريم – مركز تفسير للدراسات القرآنية'],
+        'المختصر في تفسير القرآن الكريم – مركز تفسير للدراسات القرآنية، '
+        'وترجماته، بموافقة المركز (٢٤ كانون الأول 2026): مجاني لكل المستخدمين، '
+        'والنص منقول بدون أي تغيير من موسوعة القرآن الكريم QuranEnc.com اللي '
+        'تنشره ويا المركز، ورقم الإصدار يظهر تحت كل تفسير، ويتحدث لآخر إصدار '
+        'وتصحيحاتهم.\n'
         'Translations and tafsir from QuranEnc.com (Encyclopedia of the Noble '
         "Qur'an) - https://quranenc.com\n"
         'Shown unchanged, with the publisher, source and version number under '
