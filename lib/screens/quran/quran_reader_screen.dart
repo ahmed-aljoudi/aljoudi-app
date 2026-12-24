@@ -1031,11 +1031,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     onlySurah: _only,
     scroll: scroll,
     onNextSurah: _only != null && _only! < 114 ? _nextSurah : null,
-    // الطباعة الكبيرة: خط أكبر وكلمات أقل بكل سطر
     fontSize: widget.tarteel
         ? (_pinchSize ?? s.tarteelFontSize)
-        : s.quranLargePrint
-        ? (s.quranFontSize * 1.45).clamp(36, 70).toDouble()
         : s.quranFontSize,
     palette: pal,
     tajweed: s.tajweedColors,
@@ -1430,14 +1427,7 @@ class MushafViewSettings extends StatelessWidget {
                   showSelectedIcon: false,
                 ),
               ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(context.tr('large_print')),
-              subtitle: Text(context.tr('large_print_hint')),
-              secondary: const Icon(Icons.format_size),
-              value: s.quranLargePrint,
-              onChanged: s.setQuranLargePrint,
-            ),
+            // «طباعة كبيرة» انشالت (أحمد 24/12): التكبير والتصغير فوك يكفي
             const SizedBox(height: 4),
             Text(
               context.tr('ayah_marker'),
@@ -2151,11 +2141,11 @@ class _MushafPageState extends State<_MushafPage> {
       children.add(
         Text.rich(
           TextSpan(children: spans),
-          textAlign: s.quranLargePrint ? TextAlign.center : TextAlign.justify,
+          textAlign: TextAlign.justify,
           style: TextStyle(
             fontFamily: AppTheme.quranFont,
             fontSize: widget.fontSize,
-            height: s.quranLargePrint ? 2.3 : 2.1,
+            height: 2.1,
             color: pal.text,
           ),
         ),
