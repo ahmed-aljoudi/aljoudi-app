@@ -513,4 +513,28 @@ void main() {
       },
     ),
   );
+  testWidgets(
+    'lock_style_soft_clock',
+    (t) => shot(t, 'lock_style_soft_clock', {
+      'colorTheme': 'teal',
+      'lockScreenStyle': 'soft',
+    }, const LockScreenPage()),
+  );
+  testWidgets(
+    'lock_style_soft_tasbeeh',
+    (t) => shot(
+      t,
+      'lock_style_soft_tasbeeh',
+      {
+        'colorTheme': 'teal',
+        'lockScreenStyle': 'soft',
+        'tasbeeh': '{"subhan":21,"hamd":33,"akbar":12}',
+      },
+      const LockScreenPage(),
+      before: (t) async {
+        await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+        await t.pump(const Duration(milliseconds: 900));
+      },
+    ),
+  );
 }

@@ -15,6 +15,7 @@ import '../utils/arabic.dart';
 import '../widgets/common.dart';
 import '../widgets/tasbeeh_looks.dart';
 import '../widgets/hourglass.dart';
+import 'lock_soft.dart';
 
 /// «شاشة الجودي» فوق قفل الموبايل: تطلع كل ما يشتغل الموبايل (اختيارية).
 /// صفحتين بالسحب يمين ويسار: الساعة الكبيرة للصلاة القادمة، والمسبحة نفسها
@@ -192,6 +193,17 @@ class LockStyle {
       panel: [Color(0x38FFFFFF), Color(0x14FFFFFF)],
       dialEdge: Color(0x66FFFFFF),
     ),
+    // مربعات: مربعات بارزة موزّعة بعمودين على رمادي فاتح (lock_soft.dart)
+    LockStyle(
+      id: 'soft',
+      bg: [SoftLook.bg, SoftLook.bg],
+      accent: SoftLook.navy,
+      dial: [Color(0xFFF7F8FB), Color(0xFFD8DCE6)],
+      tickLong: Color(0xFF7D86A8),
+      tickShort: Color(0xFFBFC4D4),
+      fg: SoftLook.ink,
+      fgSoft: SoftLook.soft,
+    ),
   ];
 
   static LockStyle of(String id) =>
@@ -257,9 +269,15 @@ class _LockScreenPageState extends State<LockScreenPage> {
                   child: PageView(
                     controller: _pages,
                     children: [
-                      _ClockFace(settings: s, color: color, style: style),
+                      if (style.id == 'soft')
+                        SoftClockFace(settings: s, onOpenApp: widget.onOpenApp)
+                      else
+                        _ClockFace(settings: s, color: color, style: style),
                       // نفس مسبحة التطبيق (نفس العدّاد والشكل)، بحجم كبير
-                      _LockTasbeeh(settings: s, color: color, style: style),
+                      if (style.id == 'soft')
+                        SoftTasbeeh(settings: s)
+                      else
+                        _LockTasbeeh(settings: s, color: color, style: style),
                     ],
                   ),
                 ),
