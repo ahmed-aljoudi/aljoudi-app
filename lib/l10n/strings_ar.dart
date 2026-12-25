@@ -1939,4 +1939,10 @@ const Map<String, String> kStringsAr = {
   "soft_q_qibla": "القبلة",
   "soft_q_adhkar": "الأذكار",
   "lockscreen_style_soft": "مربعات",
+  "soft_listen_title": "استماع القرآن",
+  "soft_listen_open": "افتح الاستماع",
+  "soft_listen_prev": "السابق",
+  "soft_listen_next": "التالي",
+  "soft_listen_play": "تشغيل",
+  "soft_listen_pause": "إيقاف",
 };

@@ -2107,4 +2107,10 @@ const Map<String, String> kStringsCkb = {
   "soft_q_qibla": "قیبلە",
   "soft_q_adhkar": "زیکرەکان",
   "lockscreen_style_soft": "چوارگۆشەکان",
+  "soft_listen_title": "گوێگرتن لە قورئان",
+  "soft_listen_open": "کردنەوەی گوێگرتن",
+  "soft_listen_prev": "پێشوو",
+  "soft_listen_next": "دواتر",
+  "soft_listen_play": "لێدان",
+  "soft_listen_pause": "وەستان",
 };

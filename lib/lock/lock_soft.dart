@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:hijri/hijri_calendar.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/fasting_data.dart';
@@ -60,7 +62,6 @@ class SoftClockFace extends StatelessWidget {
     final next = PrayerService.next(s);
     var left = next.time.difference(now);
     if (left.isNegative) left = Duration.zero;
-    final frac = PrayerService.elapsedFraction(s).clamp(0.0, 1.0);
     final hijri =
         Fasting.hijri(now, s.hijriOffset) ??
         HijriCalendar.fromDate(DateTime(now.year, now.month, now.day));
@@ -155,13 +156,19 @@ class SoftClockFace extends StatelessWidget {
                   key: const ValueKey('soft_clock_card'),
                   Row(
                     children: [
-                      Text(
-                        context.time(now),
-                        style: const TextStyle(
-                          color: SoftLook.ink,
-                          fontSize: 42,
-                          fontWeight: FontWeight.w300,
-                          height: 1.1,
+                      // ١١:٣٠ م أعرض من ٦:٣٥ م: تصغر بدل ما تطلع برة المربع
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            context.time(now),
+                            style: const TextStyle(
+                              color: SoftLook.ink,
+                              fontSize: 42,
+                              fontWeight: FontWeight.w300,
+                              height: 1.1,
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -243,16 +250,26 @@ class SoftClockFace extends StatelessWidget {
                           ],
                         ),
                       ),
-                      // بالعربي: الساعة يمين، بعدها الدقيقة، والثانية يسار
-                      Row(
-                        key: const ValueKey('soft_countdown'),
-                        children: [
-                          pill(left.inHours, context.tr('soft_hours')),
-                          const SizedBox(width: 6),
-                          pill(left.inMinutes % 60, context.tr('soft_minutes')),
-                          const SizedBox(width: 6),
-                          pill(left.inSeconds % 60, context.tr('soft_seconds')),
-                        ],
+                      // مثل الساعة فوك: الساعات يسار، بعدها الدقايق، والثواني يمين
+                      // (أحمد ٢٥ ك١: «الدقاق والثواني بالعكس»)
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Row(
+                          key: const ValueKey('soft_countdown'),
+                          children: [
+                            pill(left.inHours, context.tr('soft_hours')),
+                            const SizedBox(width: 6),
+                            pill(
+                              left.inMinutes % 60,
+                              context.tr('soft_minutes'),
+                            ),
+                            const SizedBox(width: 6),
+                            pill(
+                              left.inSeconds % 60,
+                              context.tr('soft_seconds'),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -261,36 +278,14 @@ class SoftClockFace extends StatelessWidget {
                 // ٣. قوس الوقت الباقي، والشروق (فكرة مني: نهاية وقت الفجر)
                 Row(
                   children: [
+                    // مكان النسبة (أحمد ٢٥ ك١: «خلي مكانها استماع»): تشغيل
+                    // وإيقاف التلاوة من فوق القفل، بنفس مشغّل التطبيق
                     Expanded(
                       child: card(
-                        key: const ValueKey('soft_ring_card'),
+                        key: const ValueKey('soft_listen_card'),
                         SizedBox(
                           height: 104,
-                          child: CustomPaint(
-                            painter: _RingPainter(1 - frac),
-                            child: Center(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    '${context.num(((1 - frac) * 100).round())}٪',
-                                    style: const TextStyle(
-                                      color: SoftLook.navy,
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  Text(
-                                    context.tr('home_time_left'),
-                                    style: const TextStyle(
-                                      color: SoftLook.soft,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                          child: SoftListenTile(onOpenApp: onOpenApp),
                         ),
                       ),
                     ),
@@ -355,8 +350,14 @@ class SoftClockFace extends StatelessWidget {
                               fit: BoxFit.scaleDown,
                               child: _PrayerChip(
                                 name: context.prayer(p),
+                                // الصلاة الجاية بنفس وقت بطاقتها فوك (بعد العشاء
+                                // الجاية فجر باجر، مو فجر اليوم)
                                 time: context
-                                    .time(today.times[p]!)
+                                    .time(
+                                      p == next.prayer
+                                          ? next.time
+                                          : today.times[p]!,
+                                    )
                                     .split(' ')
                                     .first,
                                 next: p == next.prayer,
@@ -405,44 +406,180 @@ class SoftClockFace extends StatelessWidget {
   }
 }
 
-/// قوس كحلي على مربع غاطس: كم باقي من وقت الصلاة الحالية
-class _RingPainter extends CustomPainter {
-  _RingPainter(this.remaining);
-  final double remaining;
+/// مربع الاستماع: اسم السورة والقارئ، وأزرار السابق والتشغيل والتالي.
+/// الأوامر تروح لمشغّل التطبيق نفسه (ماكو مشغّل ثاني). إذا ماكو تلاوة محمّلة
+/// أو التطبيق مسكّر، يطلع زر «افتح الاستماع» يفتح قسم الاستماع.
+class SoftListenTile extends StatefulWidget {
+  const SoftListenTile({super.key, this.onOpenApp});
+  final void Function(String section)? onOpenApp;
+
+  static const channel = MethodChannel('aljoodi/lock_media');
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.shortestSide / 2 - 6;
-    canvas.drawCircle(
-      c,
-      r,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 9
-        ..color = const Color(0xFFD2D6DF),
-    );
-    canvas.drawArc(
-      Rect.fromCircle(center: c, radius: r),
-      -math.pi / 2,
-      2 * math.pi * remaining.clamp(0.0, 1.0),
-      false,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 9
-        ..strokeCap = StrokeCap.round
-        ..color = SoftLook.navy,
-    );
-    final a = -math.pi / 2 + 2 * math.pi * remaining.clamp(0.0, 1.0);
-    canvas.drawCircle(
-      c + Offset(math.cos(a), math.sin(a)) * r,
-      6,
-      Paint()..color = SoftLook.yellow,
-    );
+  State<SoftListenTile> createState() => _SoftListenTileState();
+}
+
+class _SoftListenTileState extends State<SoftListenTile> {
+  Map<Object?, Object?>? _state;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _read();
+    _timer = Timer.periodic(const Duration(seconds: 2), (_) => _read());
   }
 
   @override
-  bool shouldRepaint(_RingPainter old) => old.remaining != remaining;
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _read() async {
+    Map<Object?, Object?>? st;
+    try {
+      st = await SoftListenTile.channel.invokeMethod<Map<Object?, Object?>>(
+        'state',
+      );
+    } catch (_) {
+      st = null;
+    }
+    if (mounted) setState(() => _state = st);
+  }
+
+  Future<void> _send(String m) async {
+    try {
+      await SoftListenTile.channel.invokeMethod(m);
+    } catch (_) {}
+    await _read();
+  }
+
+  Widget _btn(IconData icon, String label, String key, VoidCallback? onTap) =>
+      InkWell(
+        key: ValueKey(key),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: SoftLook.raised(12),
+                child: Icon(
+                  icon,
+                  color: onTap == null
+                      ? SoftLook.soft.withValues(alpha: 0.4)
+                      : SoftLook.navy,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                label,
+                style: const TextStyle(color: SoftLook.soft, fontSize: 10),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final st = _state;
+    final head = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.graphic_eq_rounded, color: SoftLook.yellow, size: 18),
+        const SizedBox(width: 4),
+        Text(
+          context.tr('soft_listen_title'),
+          style: const TextStyle(
+            color: SoftLook.ink,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+    if (st == null) {
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            head,
+            const SizedBox(height: 6),
+            _btn(
+              Icons.play_arrow_rounded,
+              context.tr('soft_listen_open'),
+              'soft_listen_open',
+              widget.onOpenApp == null
+                  ? null
+                  : () => widget.onOpenApp!('listen'),
+            ),
+          ],
+        ),
+      );
+    }
+    final playing = st['playing'] == true;
+    final live = st['live'] == true;
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          head,
+          SizedBox(
+            width: 150,
+            child: Text(
+              '${st['title'] ?? ''}',
+              key: const ValueKey('soft_listen_now'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: SoftLook.navy, fontSize: 12),
+            ),
+          ),
+          const SizedBox(height: 2),
+          // مثل أي مشغّل: السابق يسار والتالي يمين
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _btn(
+                  Icons.skip_previous_rounded,
+                  context.tr('soft_listen_prev'),
+                  'soft_listen_prev',
+                  live || st['hasPrevious'] != true
+                      ? null
+                      : () => _send('previous'),
+                ),
+                _btn(
+                  playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                  context.tr(
+                    playing ? 'soft_listen_pause' : 'soft_listen_play',
+                  ),
+                  'soft_listen_toggle',
+                  () => _send('toggle'),
+                ),
+                _btn(
+                  Icons.skip_next_rounded,
+                  context.tr('soft_listen_next'),
+                  'soft_listen_next',
+                  live || st['hasNext'] != true ? null : () => _send('next'),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _PrayerChip extends StatelessWidget {

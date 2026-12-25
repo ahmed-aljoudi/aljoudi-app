@@ -2071,6 +2071,8 @@ class _MushafPageState extends State<_MushafPage> {
           if (a == 1 && seg.surah != 1 && Tajweed.startsWithBasmala(pieces)) {
             pieces = Tajweed.stripBasmala(pieces);
           }
+          // خط مصحف المدينة: الألوان على نص المجمع نفسه (بدون دائرة منقطة)
+          pieces = Tajweed.forDisplay(pieces, seg.surah, a);
           // حماية أخيرة: إذا بقت علامة منفصلة (دائرة منقطة)، الآية تنعرض
           // بلون واحد بدل ما تطلع مكسورة
           if (Tajweed.hasOrphanMark(pieces)) {

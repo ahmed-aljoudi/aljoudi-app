@@ -358,6 +358,28 @@ class LockActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // مربع الاستماع (أحمد ٢٥ ك١): تشغيل وإيقاف وسابق وتالي للتلاوة من
+        // فوق القفل. الأوامر تروح لمشغّل التطبيق نفسه (محرّكه الرئيسي)، وإذا
+        // التطبيق مسكّر نرجّع null والمربع يطلع زر «افتح الاستماع».
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/lock_media")
+            .setMethodCallHandler { call, result ->
+                val main = MainActivity.mainEngine
+                if (main == null) {
+                    result.success(null)
+                } else {
+                    try {
+                        MethodChannel(main.dartExecutor.binaryMessenger, "aljoodi/media")
+                            .invokeMethod(call.method, call.arguments, object : MethodChannel.Result {
+                                override fun success(value: Any?) = result.success(value)
+                                override fun error(code: String, message: String?, details: Any?) =
+                                    result.success(null)
+                                override fun notImplemented() = result.success(null)
+                            })
+                    } catch (e: Throwable) {
+                        result.success(null)
+                    }
+                }
+            }
         // صوت وهزّة المسبحة: نفس قناة الشاشة الرئيسية (بس هذول الثنين)،
         // حتى طقّة الخرزة والهزّة تشتغل فوق القفل مثل داخل التطبيق
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/system")

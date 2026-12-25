@@ -7,6 +7,7 @@ import 'package:aljoodi/app.dart';
 import 'package:aljoodi/lock/lock_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/services/player_service.dart';
+import 'package:aljoodi/services/prayer_service.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/quran_text_api.dart';
 import 'package:aljoodi/services/settings_service.dart';
@@ -42,10 +43,21 @@ void main() {
     String tag(String v) => v
         .replaceAll('\u0670', '[n[\u0640\u0670]')
         .replaceAllMapped(RegExp('([قطبجد])\u0652'), (m) => '[q[${m[0]}]');
+    // البقرة ١-٥ بنفس شكل نص خدمة التجويد (سكون عادي، «ـٰ»، ألف وصل ولام
+    // شمسية ملوّنة، واو الصلوة رمادية): هذا اللي طلّع الدائرة بخط المدينة
+    const real = [
+      'الٓمٓ',
+      'ذَ[n[ـٰ]لِكَ [h:1[ٱ][l[ل]ْكِتَ[n[ـٰ]بُ لَا رَيْبَ ۛ فِيهِ ۛ هُ[f:2[دًى ل]ِّلْمُتَّقِينَ',
+      '[h:3[ٱ]لَّذِينَ يُؤْمِنُونَ بِ[h:4[ٱ][l[ل]ْغَيْبِ وَيُقِيمُونَ [h:5[ٱ][l[ل]صَّلَ[s[و][n[ـٰ]ةَ وَمِ[g[مّ]َا رَزَقْنَ[n[ـٰ]هُمْ يُ[f:6[نف]ِقُونَ',
+      '[h:7[ٱ]لَّذِينَ يُؤْمِنُونَ بِمَ[p[آ] أُ[f:8[نز]ِلَ إِلَيْكَ وَمَ[p[آ] أُ[f:9[نز]ِلَ مِن قَبْلِكَ وَبِ[h:10[ٱ]لْءَاخِرَةِ هُمْ يُوقِنُونَ',
+      'أُو۟لَ[n[ـٰ][p[ٓ]ئِكَ عَلَىٰ هُ[f:11[دًى م]ِّن رَّبِّهِمْ ۖ وَأُو۟لَ[n[ـٰ][p[ٓ]ئِكَ هُمُ [h:12[ٱ]لْمُفْلِحُونَ',
+    ];
     for (final s in [1, 2]) {
       QuranTextApi.seed(Tajweed.edition, s, [
         for (var a = 1; a <= QuranService.surah(s).verses.length; a++)
-          tag(QuranService.display(s, a)),
+          s == 2 && a <= real.length
+              ? real[a - 1]
+              : tag(QuranService.display(s, a)),
       ]);
     }
     await _loadFont('Tajawal', [
@@ -297,6 +309,35 @@ void main() {
       },
     );
   });
+  testWidgets('dc_listen_madinah_baqara', (t) async {
+    addTearDown(() {
+      PlayerService.now.value = null;
+      PlayerService.playingAyah.value = null;
+    });
+    await shot(
+      t,
+      'dc_listen_madinah_baqara',
+      {
+        'colorTheme': 'teal',
+        'printedOffered': true,
+        'tajweedColors': true,
+        'quranFontSize': 24.0,
+      },
+      const QuranReaderScreen(initialPage: 2),
+      before: (t) async {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 400)),
+        );
+        PlayerService.now.value = const NowPlaying(
+          'سورة البقرة',
+          'مشاري العفاسي',
+          surah: 2,
+        );
+        PlayerService.playingAyah.value = (2, 3);
+        await t.pump(const Duration(milliseconds: 600));
+      },
+    );
+  });
   testWidgets(
     'lock_time_date_top',
     (t) => shot(t, 'lock_time_date_top', {
@@ -520,6 +561,41 @@ void main() {
       'lockScreenStyle': 'soft',
     }, const LockScreenPage()),
   );
+  testWidgets('lock_soft_listen_playing', (t) async {
+    final n = DateTime.now();
+    PrayerService.debugNow = DateTime(n.year, n.month, n.day, 18, 35, 26);
+    addTearDown(() => PrayerService.debugNow = null);
+    const ch = MethodChannel('aljoodi/lock_media');
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      ch,
+      (c) async => c.method == 'state'
+          ? {
+              'title': 'سورة الكهف',
+              'subtitle': 'مشاري العفاسي',
+              'playing': true,
+              'live': false,
+              'hasNext': true,
+              'hasPrevious': true,
+            }
+          : true,
+    );
+    addTearDown(
+      () => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(ch, null),
+    );
+    await shot(t, 'lock_soft_listen_playing', {
+      'colorTheme': 'teal',
+      'lockScreenStyle': 'soft',
+    }, const LockScreenPage());
+  });
+  testWidgets('lock_soft_listen_idle', (t) async {
+    final n = DateTime.now();
+    PrayerService.debugNow = DateTime(n.year, n.month, n.day, 18, 35, 26);
+    addTearDown(() => PrayerService.debugNow = null);
+    await shot(t, 'lock_soft_listen_idle', {
+      'colorTheme': 'teal',
+      'lockScreenStyle': 'soft',
+    }, const LockScreenPage());
+  });
   testWidgets(
     'lock_style_soft_tasbeeh',
     (t) => shot(

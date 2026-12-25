@@ -107,6 +107,9 @@ class QuranService {
 
   static bool get _uthmaniOn => useUthmani && _hafs != null;
 
+  /// النص المعروض هو نص مصحف المدينة (خط المجمع ونصّه محمّلين)
+  static bool get uthmaniOn => _uthmaniOn;
+
   /// نص الآية للعرض بالمصحف: بالرسم العثماني إذا الخط «مصحف المدينة»،
   /// وإلا النص العادي. (النسخ والمشاركة والبحث يبقون على النص العادي.)
   static String display(int surahNo, int ayah, {bool stripBasmala = false}) {

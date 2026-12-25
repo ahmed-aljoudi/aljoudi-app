@@ -2011,4 +2011,10 @@ const Map<String, String> kStringsEn = {
   "soft_q_qibla": "Qibla",
   "soft_q_adhkar": "Adhkar",
   "lockscreen_style_soft": "Tiles",
+  "soft_listen_title": "Quran listening",
+  "soft_listen_open": "Open listening",
+  "soft_listen_prev": "Previous",
+  "soft_listen_next": "Next",
+  "soft_listen_play": "Play",
+  "soft_listen_pause": "Pause",
 };

@@ -38,6 +38,10 @@ Future<void> main() async {
   unawaited(AyahAudioStore.init());
   // «شاشة الجودي» فوق القفل: ترجع تشتغل إذا كانت مشغّلة (مطفأة بالأصل: ما نسوي شي)
   if (settings.lockScreenOn) unawaited(LockScreenService.apply(settings));
+  // مربع الاستماع بشاشة القفل يسأل ويتحكم بنفس المشغّل
+  const MethodChannel(
+    'aljoodi/media',
+  ).setMethodCallHandler(PlayerService.handleLockMedia);
   if (settings.quranFontId == AppTheme.madinahFontId) {
     try {
       await QuranService.loadHafs();

@@ -2091,4 +2091,10 @@ const Map<String, String> kStringsTr = {
   "soft_q_qibla": "Kıble",
   "soft_q_adhkar": "Zikirler",
   "lockscreen_style_soft": "Kutular",
+  "soft_listen_title": "Kur'an dinle",
+  "soft_listen_open": "Dinlemeyi aç",
+  "soft_listen_prev": "Önceki",
+  "soft_listen_next": "Sonraki",
+  "soft_listen_play": "Oynat",
+  "soft_listen_pause": "Duraklat",
 };

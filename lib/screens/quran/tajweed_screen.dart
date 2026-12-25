@@ -222,6 +222,7 @@ class _TajweedRuleCardState extends State<TajweedRuleCard> {
       if (ayah == 1 && surah != 1 && Tajweed.startsWithBasmala(p)) {
         p = Tajweed.stripBasmala(p);
       }
+      p = Tajweed.forDisplay(p, surah, ayah);
       // ما نعرض علامة منفصلة (دائرة منقطة) أبد
       if (Tajweed.hasOrphanMark(p)) p = [TajweedPiece(Tajweed.plain(p), null)];
       if (mounted) setState(() => _pieces = p);

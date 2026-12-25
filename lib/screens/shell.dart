@@ -88,6 +88,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       page = const QiblaScreen();
     } else if (payload == 'lock:adhkar') {
       setState(() => _index = Tabs.adhkar);
+    } else if (payload == 'lock:listen') {
+      setState(() => _index = Tabs.listen);
     } else if (payload == 'prayers') {
       page = const PrayerTimesScreen();
     } else if (payload == 'fasting') {

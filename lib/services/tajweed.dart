@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../l10n/lang_base.dart';
+import 'quran_service.dart';
 
 /// حكم من أحكام التجويد: لونه واسمه وشرح مبسّط ومثال من القرآن
 class TajweedRule {
@@ -409,6 +410,128 @@ class Tajweed {
       }
     }
     return out;
+  }
+
+  /// حرف أساسي (مو علامة ولا فراغ ولا تطويل): الحروف العربية بس
+  static bool _isLetter(int c) =>
+      (c >= 0x0621 && c <= 0x063A) ||
+      (c >= 0x0641 && c <= 0x064A) ||
+      (c >= 0x0671 && c <= 0x06D3) ||
+      c == 0x06D5;
+
+  /// حروف متشابهة بالرسمين (ألف وصل/همزة، ياء/ألف مقصورة...) نعتبرها نفس الحرف
+  static int _fold(int c) {
+    if (c == 0x0671 ||
+        c == 0x0622 ||
+        c == 0x0623 ||
+        c == 0x0625 ||
+        c == 0x0627 ||
+        c == 0x0672 ||
+        c == 0x0673 ||
+        c == 0x0675) {
+      return 0x0627;
+    }
+    if (c == 0x0649 || c == 0x06CC) return 0x064A;
+    if (c == 0x06C1) return 0x0647;
+    return c;
+  }
+
+  /// ألوان التجويد على نص مصحف المدينة نفسه (نص مجمع الملك فهد).
+  ///
+  /// نص خدمة التجويد مكتوب بترميز ثاني (تطويل قبل الألف الصغيرة، علامات
+  /// بغير ترتيب)، وخط مصحف المدينة يرسم بعض هاي الأماكن دائرة منقطة على
+  /// الموبايل (ذَٰلِكَ، ٱلصَّلَوٰةَ). فهنا ناخذ بس «أي حرف عليه أي حكم» من
+  /// نص التجويد، ونلوّن حروف نص المصحف نفسه، كل حرف ويا كل علاماته بلون
+  /// واحد. فالنص المعروض هو نص المجمع حرفياً، وما اكو حد لون جوه حرف أبد.
+  /// يرجّع null إذا الحروف ما تطابقت (فالآية تنعرض بدون ألوان، بأمان).
+  static List<TajweedPiece>? onText(List<TajweedPiece> pieces, String target) {
+    // ١. حروف نص التجويد ويا حكم كل حرف (الحكم اللي على علامة أو تطويل
+    //    بعد الحرف يروح للحرف نفسه)
+    final src = <int>[];
+    final srcRule = <TajweedRule?>[];
+    for (final p in pieces) {
+      for (final c in p.text.runes) {
+        if (_isLetter(c)) {
+          src.add(_fold(c));
+          srcRule.add(p.rule);
+        } else if (p.rule != null && srcRule.isNotEmpty && c != 0x20) {
+          srcRule[srcRule.length - 1] ??= p.rule;
+        }
+      }
+    }
+    // ٢. حروف نص المصحف، ووين يبدي كل حرف (ويا علاماته) بالنص
+    final runes = target.runes.toList();
+    final dst = <int>[];
+    final dstAt = <int>[];
+    for (var i = 0; i < runes.length; i++) {
+      if (_isLetter(runes[i])) {
+        dst.add(_fold(runes[i]));
+        dstAt.add(i);
+      }
+    }
+    if (src.isEmpty || dst.isEmpty) return null;
+    // ٣. مطابقة الحرفين (أطول تسلسل مشترك)
+    final n = src.length, m = dst.length;
+    final dp = List.generate(n + 1, (_) => List<int>.filled(m + 1, 0));
+    for (var i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i][j] = src[i] == dst[j]
+            ? dp[i + 1][j + 1] + 1
+            : (dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1]);
+      }
+    }
+    // لازم تقريباً كل الحروف تتطابق، وإلا نرجع بدون ألوان
+    if (dp[0][0] < m * 0.93 || dp[0][0] < n * 0.85) return null;
+    final dstRule = List<TajweedRule?>.filled(m, null);
+    var i = 0, j = 0;
+    while (i < n && j < m) {
+      if (src[i] == dst[j]) {
+        dstRule[j] = srcRule[i];
+        i++;
+        j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        i++;
+      } else {
+        j++;
+      }
+    }
+    // ٤. القطع: كل حرف ويا علاماته (لحد الحرف الجاي) بلون حرفه
+    final out = <TajweedPiece>[];
+    void add(String t, TajweedRule? r) {
+      if (t.isEmpty) return;
+      if (out.isNotEmpty && out.last.rule == r) {
+        final prev = out.removeLast();
+        out.add(TajweedPiece(prev.text + t, r));
+      } else {
+        out.add(TajweedPiece(t, r));
+      }
+    }
+
+    add(String.fromCharCodes(runes.sublist(0, dstAt.first)), null);
+    for (var k = 0; k < m; k++) {
+      final end = k + 1 < m ? dstAt[k + 1] : runes.length;
+      // الفراغ وعلامة الوقف بعد الكلمة يبقون بدون لون
+      var cut = end;
+      final seg = runes.sublist(dstAt[k], end);
+      final sp = seg.indexOf(0x20);
+      if (sp > 0) cut = dstAt[k] + sp;
+      add(String.fromCharCodes(runes.sublist(dstAt[k], cut)), dstRule[k]);
+      add(String.fromCharCodes(runes.sublist(cut, end)), null);
+    }
+    return out;
+  }
+
+  /// القطع الجاهزة للعرض بالمصحف: إذا الخط «مصحف المدينة» الألوان تنحط على
+  /// نص المجمع نفسه، وإذا ما تطابقت الآية تنعرض بدون ألوان. باقي الخطوط على
+  /// نص التجويد مثل ما هو.
+  static List<TajweedPiece> forDisplay(
+    List<TajweedPiece> pieces,
+    int surah,
+    int ayah,
+  ) {
+    if (!QuranService.uthmaniOn) return pieces;
+    final target = QuranService.display(surah, ayah, stripBasmala: true);
+    return onText(pieces, target) ?? [TajweedPiece(target, null)];
   }
 
   /// النص بدون أي علامات (للمقارنة والاختبار)

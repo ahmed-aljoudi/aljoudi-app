@@ -61,7 +61,23 @@ class PrayerService {
     }
   }
 
-  static tz.TZDateTime now() => tz.TZDateTime.now(location);
+  /// للفحص بس: وقت ثابت بدل وقت الموبايل
+  static DateTime? debugNow;
+
+  static tz.TZDateTime now() {
+    final d = debugNow;
+    if (d == null) return tz.TZDateTime.now(location);
+    // الوقت الثابت ساعة المدينة نفسها (مو ساعة جهاز الفحص)
+    return tz.TZDateTime(
+      location,
+      d.year,
+      d.month,
+      d.day,
+      d.hour,
+      d.minute,
+      d.second,
+    );
+  }
 
   static CalculationParameters _params(SettingsService s) => paramsFor(
     methodKey: s.methodKey,

@@ -26,8 +26,20 @@ class MainActivity : AudioServiceActivity() {
     // أسماء الأيقونات (لازم تطابق activity-alias بـ AndroidManifest.xml)
     private val icons = listOf("default", "jabal", "name", "mushaf", "qubba", "classic")
 
+    companion object {
+        /** محرّك التطبيق الرئيسي (اللي بيه مشغّل التلاوة)، حتى شاشة القفل تتحكم بيه */
+        @Volatile
+        var mainEngine: FlutterEngine? = null
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        if (mainEngine === flutterEngine) mainEngine = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        mainEngine = flutterEngine
         systemChannel(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aljoodi/lock_screen")
             .setMethodCallHandler { call, result ->

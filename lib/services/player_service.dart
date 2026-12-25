@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show MethodCall;
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -588,6 +589,37 @@ class PlayerService {
     now.value = null;
     playingAyah.value = null;
     _queueAyahs = const [];
+  }
+
+  /// أوامر مربع الاستماع اللي بشاشة القفل (state، toggle، next، previous).
+  /// state يرجّع null إذا ماكو شي محمّل بالمشغّل.
+  static Future<Object?> handleLockMedia(MethodCall call) async {
+    final n = now.value;
+    switch (call.method) {
+      case 'state':
+        if (n == null) return null;
+        return {
+          'title': n.title,
+          'subtitle': n.subtitle,
+          'playing': player.playing,
+          'live': n.isLive,
+          'hasNext': player.hasNext,
+          'hasPrevious': player.hasPrevious,
+        };
+      case 'toggle':
+        if (n == null) return false;
+        await toggle();
+        return player.playing;
+      case 'next':
+        if (n == null || !player.hasNext) return false;
+        await next();
+        return true;
+      case 'previous':
+        if (n == null || !player.hasPrevious) return false;
+        await previous();
+        return true;
+    }
+    return null;
   }
 
   static Future<void> next() => player.seekToNext();

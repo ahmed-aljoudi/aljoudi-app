@@ -2,7 +2,9 @@
 import 'dart:io';
 import 'package:aljoodi/config/media_config.dart';
 import 'package:aljoodi/l10n/strings_ar.dart';
+import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/lock/lock_screen.dart';
+import 'package:aljoodi/services/prayer_service.dart';
 import 'package:aljoodi/screens/settings/widget_screen.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
@@ -83,23 +85,130 @@ void main() {
     }
   });
 
-  testWidgets('«مربعات»: العداد بالعربي الساعة يمين، والأزرار تفتح قسمها', (
+  testWidgets(
+    '«مربعات»: العداد مثل الساعة (الساعات يسار)، والأزرار تفتح قسمها',
+    (t) async {
+      final s = await settingsWith({'lockScreenStyle': 'soft'});
+      var opened = 0;
+      await pump(t, s, LockScreenPage(onOpenApp: () => opened++));
+      final h = t.getCenter(find.text(kStringsAr['soft_hours']!));
+      final m = t.getCenter(find.text(kStringsAr['soft_minutes']!));
+      final sec = t.getCenter(find.text(kStringsAr['soft_seconds']!));
+      // أحمد ٢٥ ك١: «الدقاق والثواني بالعكس» — هسه مثل الساعة اللي فوك
+      expect(
+        h.dx < m.dx && m.dx < sec.dx,
+        isTrue,
+        reason: 'ساعات ثم دقايق ثم ثواني',
+      );
+      for (final sec in ['quran', 'tasbeeh', 'qibla', 'adhkar']) {
+        await t.tap(find.byKey(ValueKey('soft_q_$sec')));
+        await t.pump();
+        expect(await s.takeLockOpen(), sec);
+      }
+      expect(opened, 4);
+      expect(find.byKey(const ValueKey('soft_sunrise_card')), findsOneWidget);
+      expect(find.byKey(const ValueKey('soft_prayers')), findsOneWidget);
+      // النسبة انشالت (أحمد: «شيل النسبه»)
+      expect(find.textContaining('٪'), findsNothing);
+    },
+  );
+
+  testWidgets('«مربعات»: بعد العشاء الفجر نفس الوقت بالبطاقة وبالصف', (
     t,
   ) async {
+    final n = DateTime.now();
+    PrayerService.debugNow = DateTime(n.year, n.month, n.day, 23, 30);
+    addTearDown(() => PrayerService.debugNow = null);
+    final s = await settingsWith({'lockScreenStyle': 'soft'});
+    await pump(t, s, const LockScreenPage());
+    final next = PrayerService.next(s);
+    expect(next.prayer, PrayerName.fajr);
+    final el = t.element(find.byKey(const ValueKey('soft_next_card')));
+    final card = el.time(next.time);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('soft_next_card')),
+        matching: find.text(card),
+      ),
+      findsOneWidget,
+    );
+    // الفجر بصف الصلوات نفس وقت البطاقة (مو فجر اليوم)
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('soft_prayers')),
+        matching: find.text(card.split(' ').first),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
+    'كل التصاميم بكل ساعات اليوم بلا نقص (١٠، ١١، ١٢ بالليل والنهار)',
+    (t) async {
+      final n = DateTime.now();
+      addTearDown(() => PrayerService.debugNow = null);
+      for (final st in LockStyle.all) {
+        final s = await settingsWith({'lockScreenStyle': st.id});
+        for (var h = 0; h < 24; h++) {
+          PrayerService.debugNow = DateTime(n.year, n.month, n.day, h, 59, 59);
+          await pump(t, s, const LockScreenPage());
+          expect(t.takeException(), isNull, reason: '${st.id} الساعة $h');
+        }
+      }
+    },
+  );
+
+  testWidgets('«مربعات»: مربع الاستماع بمكان النسبة يتحكم بالمشغّل', (t) async {
+    const ch = MethodChannel('aljoodi/lock_media');
+    final calls = <String>[];
+    Map<String, Object?>? state;
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(ch, (c) async {
+      calls.add(c.method);
+      if (c.method == 'state') return state;
+      if (c.method == 'toggle' && state != null) {
+        state = {...state!, 'playing': !(state!['playing'] as bool)};
+      }
+      return true;
+    });
+    addTearDown(
+      () => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(ch, null),
+    );
     final s = await settingsWith({'lockScreenStyle': 'soft'});
     var opened = 0;
     await pump(t, s, LockScreenPage(onOpenApp: () => opened++));
-    final h = t.getCenter(find.text(kStringsAr['soft_hours']!));
-    final sec = t.getCenter(find.text(kStringsAr['soft_seconds']!));
-    expect(h.dx > sec.dx, isTrue, reason: 'الساعة يمين الثانية');
-    for (final sec in ['quran', 'tasbeeh', 'qibla', 'adhkar']) {
-      await t.tap(find.byKey(ValueKey('soft_q_$sec')));
-      await t.pump();
-      expect(await s.takeLockOpen(), sec);
-    }
-    expect(opened, 4);
-    expect(find.byKey(const ValueKey('soft_sunrise_card')), findsOneWidget);
-    expect(find.byKey(const ValueKey('soft_prayers')), findsOneWidget);
+    await t.pump();
+    // ماكو تلاوة: زر «افتح الاستماع» يفتح قسم الاستماع
+    expect(find.byKey(const ValueKey('soft_listen_card')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('soft_listen_open')));
+    await t.pump();
+    expect(await s.takeLockOpen(), 'listen');
+    expect(opened, 1);
+    // تلاوة شغالة: اسمها، وإيقاف وتشغيل وسابق وتالي
+    state = {
+      'title': 'سورة الكهف',
+      'subtitle': 'القارئ',
+      'playing': true,
+      'live': false,
+      'hasNext': true,
+      'hasPrevious': true,
+    };
+    await t.pump(const Duration(seconds: 3));
+    expect(find.text('سورة الكهف'), findsOneWidget);
+    expect(find.text(kStringsAr['soft_listen_pause']!), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('soft_listen_toggle')));
+    await t.pump();
+    await t.pump();
+    expect(calls, contains('toggle'));
+    expect(find.text(kStringsAr['soft_listen_play']!), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('soft_listen_next')));
+    await t.pump();
+    await t.tap(find.byKey(const ValueKey('soft_listen_prev')));
+    await t.pump();
+    expect(calls, containsAll(['next', 'previous']));
+    final prev = t.getCenter(find.byKey(const ValueKey('soft_listen_prev')));
+    final next = t.getCenter(find.byKey(const ValueKey('soft_listen_next')));
+    expect(prev.dx < next.dx, isTrue, reason: 'السابق يسار والتالي يمين');
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('الإعدادات: اختيار التصميم يتغيّر بالضغط', (t) async {
