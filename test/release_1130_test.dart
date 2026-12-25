@@ -187,8 +187,8 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 300));
     for (final (k, label) in [
-      ('listen_resume', 'كمّل الاستماع'),
-      ('listen_pick_surah', 'اختار سورة'),
+      ('listen_resume', 'أكمل الاستماع'),
+      ('listen_pick_surah', 'اختر سورة'),
     ]) {
       final tile = find.byKey(ValueKey(k));
       expect(tile, findsOneWidget, reason: k);
@@ -205,7 +205,7 @@ void main() {
     expect(s.listenWithMushaf, isTrue);
     await tester.tap(find.byKey(const ValueKey('listen_resume')));
     await tester.pump();
-    expect(find.textContaining('ما اكو استماع سابق'), findsOneWidget);
+    expect(find.textContaining('لا يوجد استماع سابق'), findsOneWidget);
     await finish(tester);
   });
 

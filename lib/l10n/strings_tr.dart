@@ -2118,4 +2118,12 @@ const Map<String, String> kStringsTr = {
   "lsec_audio_hint": "Kurraların sesinden tam sureler",
   "lsec_live_hint": "Harameyn kanalları canlı",
   "lsec_radio_hint": "Kur'an radyoları",
+  "tafsir_voice_title": "Tefsiri ve sesi seçin",
+  "builtin_sounds_title": "Uygulama ezanları ve sesleri",
+  "sound_delete_title": "Sesi sil",
+  "sound_delete_msg":
+      "Bu ses tüm uygulamadan kalkar; onu kullanan yerler başka bir sese geçer. Sonra geri getirebilirsiniz.",
+  "sound_deleted": "Ses silindi",
+  "sounds_restore": "Silinen sesleri geri getir ({n})",
+  "soft_listen_twice": "Çalmak için iki kez dokunun",
 };

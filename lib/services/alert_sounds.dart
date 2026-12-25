@@ -49,7 +49,7 @@ class AlertSounds {
     AlertSound('tone_harp', 'نغمة قيثارة', 'Harp', 'tone_harp'),
     AlertSound(
       'tone_dawn',
-      'نغمة الفجر (تبدي هادئة)',
+      'نغمة الفجر (تبدأ هادئة)',
       'Dawn (gentle start)',
       'tone_dawn',
     ),
@@ -160,11 +160,18 @@ class AlertSounds {
   /// أصوات المستخدم نفسه (أذان من ملف بموبايله)، تنملي من الإعدادات
   static List<AlertSound> custom = [];
 
+  /// أصوات داخل التطبيق اللي مسحها من القائمة (ما تطلع بأي مكان)
+  /// (أحمد ٢٥ ك١: «خاصية مسح صوت او نغمه بكل التطبيق»، «مسح يختفي»)
+  static Set<String> hidden = {};
+
+  /// الأصوات اللي داخل التطبيق ويكدر يمسحها (الأذانات والنغمات)
+  static List<AlertSound> get builtInDeletable => [...adhanVoices, ...tones];
+
   static List<AlertSound> get all => [
     deviceDefault,
     ...custom,
-    ...adhanVoices,
-    ...tones,
+    for (final x in builtInDeletable)
+      if (!hidden.contains(x.id)) x,
     vibrate,
     silent,
   ];

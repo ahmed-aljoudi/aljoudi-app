@@ -286,6 +286,15 @@ class MediaApi {
     return null;
   }
 
+  /// اللي اختاره إذا موجود، وإلا «المختصر في التفسير» إذا موجود
+  /// (٢٥ ك١ أحمد)، وإلا أول تفسير
+  static (int, String) pickAudioTafsir(List<(int, String)> list, int? id) =>
+      list.where((e) => e.$1 == id).firstOrNull ??
+      list.firstWhere(
+        (e) => e.$2.contains('المختصر'),
+        orElse: () => list.first,
+      );
+
   static List<(int, String)>? _audioTafsirs;
 
   static Future<List<(int, String)>> audioTafsirs() async {
@@ -295,14 +304,14 @@ class MediaApi {
   }
 
   /// رابط تفسير السورة الصوتي (أول تفسير بالقائمة)، أو null إذا ما متوفر
-  static Future<(String, String)?> audioTafsirFor(int surah) async {
+  /// [tafsirId]: التفسير اللي اختاره بقسم التفسير (null = الأساس)
+  static Future<(String, String)?> audioTafsirFor(
+    int surah, {
+    int? tafsirId,
+  }) async {
     final list = await audioTafsirs();
     if (list.isEmpty) return null;
-    // ٢٥ ك١ (أحمد): «المختصر في التفسير» أول إذا موجود بالصوت، وإلا أول تفسير
-    final (id, name) = list.firstWhere(
-      (e) => e.$2.contains('المختصر'),
-      orElse: () => list.first,
-    );
+    final (id, name) = pickAudioTafsir(list, tafsirId);
     final data = await _getJson(
       '/tafsir?tafsir=$id&sura=$surah&language=ar',
       'tafsir_audio_${id}_$surah',

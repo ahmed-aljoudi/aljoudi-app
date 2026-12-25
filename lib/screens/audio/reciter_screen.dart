@@ -232,13 +232,16 @@ class _SurahRow extends StatelessWidget {
         ),
       );
     } else if (downloaded) {
+      // نازلة: علامة التنزيل تروح ويطلع مسح (أحمد ٢٥ ك١)
       dl = IconButton(
+        key: ValueKey('surah_delete_$number'),
         tooltip: context.tr('delete_download_title'),
-        icon: Icon(Icons.download_done_rounded, color: AppColors.primary),
+        icon: Icon(Icons.delete_outline_rounded, color: AppColors.danger),
         onPressed: onDelete,
       );
     } else {
       dl = IconButton(
+        key: ValueKey('surah_download_$number'),
         tooltip: context.tr('download_surah'),
         icon: Icon(Icons.download_rounded, color: AppColors.textSoft),
         onPressed: onDownload,

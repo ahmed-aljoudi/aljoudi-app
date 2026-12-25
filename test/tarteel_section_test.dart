@@ -450,7 +450,7 @@ void main() {
       expect(find.byKey(Key('rec_has_${r.id}_112')), findsOneWidget);
       // الزر الأول من الضغطتين (نستدعيه مباشرة لأن سطح الفحص أطول من الشاشة)
       tester
-          .widget<ButtonStyleButton>(find.byKey(Key('rec_delete_${r.id}')))
+          .widget<IconButton>(find.byKey(Key('rec_delete_${r.id}')))
           .onPressed!();
       await tester.pump(const Duration(milliseconds: 400));
       // ما ينمسح شي قبل التأكيد

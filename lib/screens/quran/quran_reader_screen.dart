@@ -1114,30 +1114,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
               );
             },
           ),
-          // وقت الاستماع: «التفسير» بالصوت للسورة اللي ديقرأها القارئ هسه،
-          // بضغطة وحدة. مكانه بالشريط تحت بدل اسم السورة (مكتوب فوق أصلاً)
           SafeArea(
             top: false,
             bottom: bar == null,
-            child: ValueListenableBuilder<(int, int)?>(
-              valueListenable: PlayerService.playingAyah,
-              builder: (context, a, _) {
-                final surah = a?.$1 ?? np.surah;
-                final hasTafsir =
-                    surah != null || PlayerService.playingUrl.value != null;
-                return MiniPlayer(
-                  key: const ValueKey('reader_player'),
-                  titleSlot: hasTafsir
-                      ? Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: AudioTafsirButton(
-                            surah: surah ?? _firstSeg.surah,
-                            compact: true,
-                          ),
-                        )
-                      : null,
-                );
-              },
+            // «التفسير» صار قسم وحده بالاستماع، فما يتكرر بالشريط (أحمد ٢٥ ك١)
+            // والشريط بلا اسم ولا دائرة (الاسم مكتوب فوق)
+            child: const MiniPlayer(
+              key: ValueKey('reader_player'),
+              titleSlot: SizedBox.shrink(),
             ),
           ),
           ?bar,

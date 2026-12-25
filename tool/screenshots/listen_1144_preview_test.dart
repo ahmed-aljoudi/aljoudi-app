@@ -11,6 +11,7 @@ import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/services/tajweed.dart';
 import 'package:flutter/services.dart';
 import 'package:aljoodi/screens/audio/listen_screen.dart';
+import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -236,6 +237,24 @@ void main() {
         for (var i = 0; i < 10; i++) {
           await t.pump(const Duration(milliseconds: 300));
         }
+      },
+    );
+  });
+
+  testWidgets('l1144_7_sounds', (t) async {
+    await shot(
+      t,
+      'l1144_7_sounds',
+      {'colorTheme': 'teal'},
+      const AlertSoundsScreen(),
+      before: (t) async {
+        final f = find.byKey(const ValueKey('builtin_sounds_card'));
+        await t.scrollUntilVisible(
+          f,
+          300,
+          scrollable: find.byType(Scrollable).last,
+        );
+        await t.pump(const Duration(milliseconds: 300));
       },
     );
   });

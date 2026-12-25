@@ -444,14 +444,21 @@ class AlertSoundsScreen extends StatelessWidget {
                                 soundId: x.id,
                               ),
                             ),
+                            IconButton(
+                              key: ValueKey('sound_delete_${x.id}'),
+                              tooltip: context.tr('custom_adhan_delete_title'),
+                              icon: Icon(
+                                Icons.delete_outline_rounded,
+                                color: AppColors.danger,
+                              ),
+                              onPressed: () => deleteCustom(context, x),
+                            ),
                             PopupMenuButton<String>(
                               onSelected: (v) async {
                                 if (v == 'fajr') {
                                   await s.setCustomFajrOnly(x.id, !x.fajrOnly);
                                 } else if (v == 'rename') {
                                   await _rename(context, x);
-                                } else if (v == 'delete') {
-                                  await deleteCustom(context, x);
                                 }
                               },
                               itemBuilder: (ctx) => [
@@ -463,12 +470,6 @@ class AlertSoundsScreen extends StatelessWidget {
                                 PopupMenuItem(
                                   value: 'rename',
                                   child: Text(ctx.tr('custom_adhan_rename')),
-                                ),
-                                PopupMenuItem(
-                                  value: 'delete',
-                                  child: Text(
-                                    ctx.tr('custom_adhan_delete_title'),
-                                  ),
                                 ),
                               ],
                             ),
@@ -497,6 +498,7 @@ class AlertSoundsScreen extends StatelessWidget {
                 ],
               ),
             ),
+          if (!kIsWeb) const _BuiltInSoundsCard(),
           if (SystemService.android &&
               MediaConfig.downloadableAdhans.isNotEmpty)
             const _DownloadableAdhans(),
@@ -801,4 +803,87 @@ class _VolumeSliderState extends State<_VolumeSlider> {
       setState(() => _drag = null);
     },
   );
+}
+
+/// أذانات ونغمات التطبيق: كل واحد بيه سماع ومسح (ضغطتين وتأكيد).
+/// المسح يشيله من كل مكان، ويكدر يرجّعهن
+class _BuiltInSoundsCard extends StatelessWidget {
+  const _BuiltInSoundsCard();
+
+  Future<void> _delete(BuildContext context, AlertSound x) async {
+    final ok = await confirmDanger(
+      context,
+      titleKey: 'sound_delete_title',
+      messageKey: 'sound_delete_msg',
+    );
+    if (!ok || !context.mounted) return;
+    await AppScope.read(context).hideSound(x.id);
+    if (context.mounted) showSnack(context, context.tr('sound_deleted'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final shown = [
+      for (final x in AlertSounds.builtInDeletable)
+        if (!AlertSounds.hidden.contains(x.id)) x,
+    ];
+    return Card(
+      key: const ValueKey('builtin_sounds_card'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListTile(
+            leading: Icon(Icons.library_music, color: AppColors.primary),
+            title: Text(
+              context.tr('builtin_sounds_title'),
+              style: const TextStyle(fontSize: 19),
+            ),
+          ),
+          for (final x in shown)
+            ListTile(
+              leading: Icon(
+                x.id.startsWith('adhan_') ? Icons.mosque : Icons.music_note,
+                color: AppColors.primaryMid,
+              ),
+              title: Text(context.isAr ? x.nameAr : x.nameEn),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: context.tr('preview_sound'),
+                    icon: const Icon(Icons.play_circle_outline),
+                    onPressed: () =>
+                        NotificationService.showTest(s, soundId: x.id),
+                  ),
+                  IconButton(
+                    key: ValueKey('sound_delete_${x.id}'),
+                    tooltip: context.tr('sound_delete_title'),
+                    icon: Icon(
+                      Icons.delete_outline_rounded,
+                      color: AppColors.danger,
+                    ),
+                    onPressed: () => _delete(context, x),
+                  ),
+                ],
+              ),
+            ),
+          if (AlertSounds.hidden.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+              child: OutlinedButton.icon(
+                key: const ValueKey('sounds_restore'),
+                onPressed: s.restoreHiddenSounds,
+                icon: const Icon(Icons.restore_rounded),
+                label: Text(
+                  context.tr('sounds_restore', {
+                    'n': context.num(AlertSounds.hidden.length),
+                  }),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

@@ -90,6 +90,19 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       setState(() => _index = Tabs.adhkar);
     } else if (payload == 'lock:listen') {
       setState(() => _index = Tabs.listen);
+    } else if (payload == 'lock:listen_play') {
+      // من مربع شاشة القفل والتطبيق كان مسكّر: يفتح «صوت فقط» ويكمل منه
+      setState(() => _index = Tabs.listen);
+      unawaited(
+        PlayerService.resumeAudioOnly().then((ok) {
+          if (ok || !mounted) return;
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => const ListenSectionScreen(mode: 'audio'),
+            ),
+          );
+        }),
+      );
     } else if (payload == 'prayers') {
       page = const PrayerTimesScreen();
     } else if (payload == 'fasting') {

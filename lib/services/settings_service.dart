@@ -263,6 +263,13 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// قسم التفسير: أي تفسير صوتي اختار (null = المختصر إذا موجود)
+  int? get tafsirAudioId => _prefs.getInt('tafsirAudioId');
+  Future<void> setTafsirAudioId(int id) async {
+    await _prefs.setInt('tafsirAudioId', id);
+    notifyListeners();
+  }
+
   /// الاستماع ثلاث أقسام، كل واحد وحده (أحمد ٢٥ ك١: «اعزل كل واحد وحد»):
   /// 'mushaf' تلاوة ويا المصحف، 'tafsir' التفسير الصوتي، 'audio' صوت فقط
   String get listenMode =>
@@ -811,6 +818,7 @@ class SettingsService extends ChangeNotifier {
       customSounds = [];
     }
     _syncCustomSounds();
+    AlertSounds.hidden = hiddenSounds;
     final iq = _prefs.getString('iqamaMinutes');
     if (iq != null) {
       final m = Map<String, dynamic>.from(jsonDecode(iq) as Map);
@@ -1528,7 +1536,11 @@ class SettingsService extends ChangeNotifier {
   /// صوت الصلاة. أذان الفجر ما ينطبق على غير الفجر (يرجع للافتراضي).
   String prayerSound(String prayerKey) {
     final id = prayerSounds[prayerKey];
-    if (id == null) return MediaConfig.defaultPrayerSound(prayerKey);
+    if (id == null) {
+      final d = MediaConfig.defaultPrayerSound(prayerKey);
+      // الأذان الأساسي انمسح: صوت الجهاز بداله
+      return AlertSounds.hidden.contains(d) ? 'default' : d;
+    }
     if (prayerKey != 'fajr' && AlertSounds.byId(id).fajrOnly) {
       return MediaConfig.defaultPrayerSound(prayerKey);
     }
@@ -1642,12 +1654,40 @@ class SettingsService extends ChangeNotifier {
     customSounds.removeWhere((c) => c['id'] == id);
     _syncCustomSounds();
     await _prefs.setString('customSounds', jsonEncode(customSounds));
+    await _dropSoundUses(id);
+    notifyListeners();
+  }
+
+  /// صوت انمسح: كل مكان مختاره يرجع لصوت موجود
+  Future<void> _dropSoundUses(String id) async {
+    String back(String want) =>
+        AlertSounds.hidden.contains(want) ? 'default' : want;
     prayerSounds.removeWhere((k, v) => v == id);
     await _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
-    if (iqamaSound == id) await setIqamaSound('tone_short');
-    if (adhkarSound == id) await setAdhkarSound('tone_soft');
-    if (dhikrSound == id) await setDhikrReminder(sound: 'tone_short');
-    if (salawatSound == id) await setSalawat(sound: 'tone_soft');
+    if (iqamaSound == id) await setIqamaSound(back('tone_short'));
+    if (adhkarSound == id) await setAdhkarSound(back('tone_soft'));
+    if (dhikrSound == id) await setDhikrReminder(sound: back('tone_short'));
+    if (salawatSound == id) await setSalawat(sound: back('tone_soft'));
+  }
+
+  /// أصوات داخل التطبيق انمسحت من القائمة
+  Set<String> get hiddenSounds =>
+      (_prefs.getStringList('hiddenSounds') ?? const []).toSet();
+
+  /// يمسح أذان أو نغمة من داخل التطبيق: تختفي من كل مكان، واللي كان مختارها
+  /// يرجع لصوت ثاني
+  Future<void> hideSound(String id) async {
+    final set = hiddenSounds..add(id);
+    await _prefs.setStringList('hiddenSounds', set.toList()..sort());
+    AlertSounds.hidden = set;
+    await _dropSoundUses(id);
+    notifyListeners();
+  }
+
+  /// يرجّع كل الأصوات اللي انمسحت من داخل التطبيق
+  Future<void> restoreHiddenSounds() async {
+    await _prefs.remove('hiddenSounds');
+    AlertSounds.hidden = {};
     notifyListeners();
   }
 

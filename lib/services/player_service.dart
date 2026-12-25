@@ -229,6 +229,7 @@ class PlayerService {
   }
 
   static void _onPosition(Duration p) {
+    _saveTafsirSpot(p);
     final i = player.currentIndex;
     if (_reciter == null || i == null || i >= _queueSurahs.length) return;
     _followTiming(p);
@@ -304,6 +305,7 @@ class PlayerService {
   /// أي تشغيل ثاني يوقف الاستماع الطويل وحفظ مكانه
   static void _resetLong() {
     _keepGen++; // أي تشغيل ثاني يوقف حفظ الآيات القديم
+    _tafsirSec = null;
     playingUrl.value = null;
     _timed = null;
     _timingWant = null;
@@ -735,6 +737,47 @@ class PlayerService {
 
   /// يسمّع ملف صوت من النت مرة وحدة (مثلاً تجربة أذان قبل تنزيله).
   /// [subtitle] إذا انطى، يطلع بالمشغّل الصغير ويوكّفه منه (مثل التفسير)
+  /// قسم التفسير: أي سورة وأي تفسير شغّال هسه، حتى «كمّل» يرجع له
+  static (int surah, int tafsirId, String url)? _tafsirSec;
+  static DateTime _lastTafsirSave = DateTime(2000);
+
+  /// يشغّل تفسير سورة من قسم التفسير ويحفظ وين وصل (من [at])
+  static Future<void> playTafsirSection(
+    String url,
+    String title, {
+    required int surah,
+    required int tafsirId,
+    String? subtitle,
+    Duration at = Duration.zero,
+  }) async {
+    await playUrl(url, title, subtitle: subtitle);
+    _tafsirSec = (surah, tafsirId, url);
+    _saveTafsirSpot(Duration.zero, force: true);
+    if (at > Duration.zero) await player.seek(at);
+  }
+
+  static void _saveTafsirSpot(Duration p, {bool force = false}) {
+    final t = _tafsirSec;
+    if (t == null || playingUrl.value != t.$3) return;
+    final now = DateTime.now();
+    if (!force && now.difference(_lastTafsirSave).inSeconds < 10) return;
+    _lastTafsirSave = now;
+    unawaited(() async {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(
+          '${lastKey}_tafsir',
+          jsonEncode({
+            'type': 'tafsir',
+            's': t.$1,
+            't': t.$2,
+            'ms': p.inMilliseconds,
+          }),
+        );
+      } catch (_) {}
+    }());
+  }
+
   static Future<void> playUrl(
     String url,
     String title, {

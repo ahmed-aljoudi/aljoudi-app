@@ -1,3 +1,7 @@
+import 'package:aljoodi/screens/tarteel/tarteel_recordings_screen.dart';
+import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
+import 'package:aljoodi/config/media_config.dart';
+import 'package:aljoodi/services/alert_sounds.dart';
 import 'dart:io';
 
 import 'package:aljoodi/data/ayah_reciters.dart';
@@ -71,7 +75,7 @@ void main() {
     expect(find.byKey(const ValueKey('listen_resume')), findsNothing);
     for (final (k, label, pick, resume) in [
       ('mushaf', 'صوت مع مصحف', true, true),
-      ('tafsir', 'التفسير', true, false),
+      ('tafsir', 'التفسير', true, true),
       ('live', 'البث المباشر', false, false),
       ('radio', 'الإذاعات', false, false),
     ]) {
@@ -161,7 +165,7 @@ void main() {
     );
 
     await pick();
-    expect(find.text('كمّل من الآية ١٠'), findsOneWidget);
+    expect(find.text('أكمل من الآية ١٠'), findsOneWidget);
     expect(find.byKey(const ValueKey('listen_from_start')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('listen_from_start')));
     await t.pump(const Duration(milliseconds: 800));
@@ -321,5 +325,87 @@ void main() {
     PlayerService.now.value = null;
     final src = File('lib/services/player_service.dart').readAsStringSync();
     expect(src.contains('final n = audioOnlyOn ? now.value : null;'), isTrue);
+  });
+
+  test('مسح أذان أو نغمة من التطبيق: يختفي من كل مكان ويرجع', () async {
+    SharedPreferences.setMockInitialValues({'iqamaSound': 'tone_bell'});
+    final s = SettingsService(await SharedPreferences.getInstance());
+    expect(AlertSounds.all.any((x) => x.id == 'tone_bell'), isTrue);
+    await s.hideSound('tone_bell');
+    expect(AlertSounds.all.any((x) => x.id == 'tone_bell'), isFalse);
+    // اللي كان مختاره يرجع لصوت ثاني
+    expect(s.iqamaSound, 'tone_short');
+    // الأذان الأساسي انمسح: الصلاة تاخذ صوت الجهاز
+    final d = MediaConfig.defaultPrayerSound('dhuhr');
+    await s.hideSound(d);
+    expect(s.prayerSound('dhuhr'), 'default');
+    // يبقى محفوظ بعد ما يسكّر التطبيق
+    final again = SettingsService(await SharedPreferences.getInstance());
+    expect(again.hiddenSounds, containsAll(['tone_bell', d]));
+    await s.restoreHiddenSounds();
+    expect(AlertSounds.hidden, isEmpty);
+    expect(AlertSounds.all.any((x) => x.id == 'tone_bell'), isTrue);
+  });
+
+  testWidgets('شاشة الأصوات: كل أذان ونغمة بيه علامة مسح بضغطتين وتأكيد', (
+    t,
+  ) async {
+    final s = await screen(t, const AlertSoundsScreen());
+    final del = find.byKey(const ValueKey('sound_delete_tone_bell'));
+    await t.scrollUntilVisible(
+      del,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await Scrollable.ensureVisible(t.element(del), alignment: 0.5);
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(del);
+    await t.pump(const Duration(milliseconds: 400));
+    // التأكيد أول
+    expect(s.hiddenSounds, isEmpty);
+    await t.tap(find.text('نعم، أكيد'));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(s.hiddenSounds, contains('tone_bell'));
+    expect(del, findsNothing);
+    expect(find.byKey(const ValueKey('sounds_restore')), findsOneWidget);
+    await s.restoreHiddenSounds();
+    await finish(t);
+  });
+
+  testWidgets('قارئ «مع المصحف»: علامة تنزيل، ومن ينزل تطلع علامة مسح', (
+    t,
+  ) async {
+    final dir = Directory.systemTemp.createTempSync('rec_icons');
+    AyahAudioStore.debugDir = dir;
+    addTearDown(() {
+      AyahAudioStore.debugDir = null;
+      dir.deleteSync(recursive: true);
+    });
+    final r = kAyahReciters.first;
+    await screen(
+      t,
+      Scaffold(
+        body: ListView(children: [AyahReciterCard(reciter: r)]),
+      ),
+    );
+    expect(find.byKey(ValueKey('rec_download_${r.id}')), findsOneWidget);
+    expect(find.byKey(ValueKey('rec_delete_${r.id}')), findsNothing);
+    // نزلت الفاتحة
+    Directory('${dir.path}/${r.id}').createSync();
+    for (var a = 1; a <= 7; a++) {
+      File('${dir.path}/${r.id}/$a.mp3').writeAsBytesSync([1, 2, 3]);
+    }
+    AyahAudioStore.changed.value++;
+    await screen(
+      t,
+      Scaffold(
+        body: ListView(children: [AyahReciterCard(reciter: r)]),
+      ),
+    );
+    expect(find.byKey(ValueKey('rec_delete_${r.id}')), findsOneWidget);
+    // بلا كلام «لم يُنزَّل شيء» أو «مختار»
+    expect(find.text('لم يُنزَّل شيء'), findsNothing);
+    expect(find.text('مختار'), findsNothing);
+    await finish(t);
   });
 }

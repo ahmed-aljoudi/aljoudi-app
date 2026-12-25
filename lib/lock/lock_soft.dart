@@ -464,43 +464,51 @@ class _SoftListenTileState extends State<SoftListenTile> {
       ok = false;
     }
     if (!ok) {
-      widget.onOpenApp?.call('listen');
+      // التطبيق مسكّر (أو ما اكو مكان): يفتح ويكمل «صوت فقط» بنفسه
+      widget.onOpenApp?.call('listen_play');
       return;
     }
     await _read();
   }
 
-  Widget _btn(IconData icon, String label, String key, VoidCallback? onTap) =>
-      InkWell(
-        key: ValueKey(key),
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: SoftLook.raised(12),
-                child: Icon(
-                  icon,
-                  color: onTap == null
-                      ? SoftLook.soft.withValues(alpha: 0.4)
-                      : SoftLook.navy,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                label,
-                style: const TextStyle(color: SoftLook.soft, fontSize: 10),
-              ),
-            ],
+  /// [twice]: يشتغل بس بضغطتين (حتى ما يشتغل بالجيب بالغلط)
+  Widget _btn(
+    IconData icon,
+    String label,
+    String key,
+    VoidCallback? onTap, {
+    bool twice = false,
+  }) => InkWell(
+    key: ValueKey(key),
+    onTap: twice ? () {} : onTap,
+    onDoubleTap: twice ? onTap : null,
+    borderRadius: BorderRadius.circular(14),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: SoftLook.raised(12),
+            child: Icon(
+              icon,
+              color: onTap == null
+                  ? SoftLook.soft.withValues(alpha: 0.4)
+                  : SoftLook.navy,
+              size: 24,
+            ),
           ),
-        ),
-      );
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: const TextStyle(color: SoftLook.soft, fontSize: 10),
+          ),
+        ],
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -533,6 +541,13 @@ class _SoftListenTileState extends State<SoftListenTile> {
               context.tr('soft_listen_open'),
               'soft_listen_open',
               _resume,
+              twice: true,
+            ),
+            const SizedBox(height: 2),
+            Text(
+              context.tr('soft_listen_twice'),
+              key: const ValueKey('soft_listen_twice'),
+              style: const TextStyle(color: SoftLook.soft, fontSize: 9),
             ),
           ],
         ),
@@ -579,6 +594,8 @@ class _SoftListenTileState extends State<SoftListenTile> {
                   ),
                   'soft_listen_toggle',
                   () => _send('toggle'),
+                  // التشغيل بضغطتين، والإيقاف بضغطة وحدة
+                  twice: !playing,
                 ),
                 _btn(
                   Icons.skip_next_rounded,

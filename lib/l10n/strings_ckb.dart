@@ -2134,4 +2134,12 @@ const Map<String, String> kStringsCkb = {
   "lsec_audio_hint": "سوورەتی تەواو بە دەنگی قورئانخوێنەکان",
   "lsec_live_hint": "کەناڵەکانی حەرەمەین ڕاستەوخۆ",
   "lsec_radio_hint": "ڕادیۆکانی قورئانی پیرۆز",
+  "tafsir_voice_title": "تەفسیر و دەنگ هەڵبژێرە",
+  "builtin_sounds_title": "بانگ و دەنگەکانی بەرنامە",
+  "sound_delete_title": "سڕینەوەی دەنگ",
+  "sound_delete_msg":
+      "ئەم دەنگە لە هەموو بەرنامەکە نامێنێت، و ئەوەی هەڵیبژاردبوو دەگەڕێتەوە بۆ دەنگێکی تر. دواتر دەتوانیت بیگەڕێنیتەوە.",
+  "sound_deleted": "دەنگەکە سڕایەوە",
+  "sounds_restore": "دەنگە سڕاوەکان بگەڕێنەوە ({n})",
+  "soft_listen_twice": "دووجار دابگرە بۆ لێدان",
 };

@@ -198,15 +198,24 @@ void main() {
     // ماكو «صوت فقط» سابق: الزر يفتح قسم الاستماع
     expect(find.byKey(const ValueKey('soft_listen_card')), findsOneWidget);
     expect(find.text('شغّل صوت فقط'), findsOneWidget);
+    // ضغطة وحدة ما تشغّل (حتى ما يشتغل بالجيب)، لازم ضغطتين
+    expect(find.text('اضغط مرتين للتشغيل'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('soft_listen_open')));
-    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    expect(calls, isNot(contains('resume')));
+    await t.tap(find.byKey(const ValueKey('soft_listen_open')));
+    await t.pump(const Duration(milliseconds: 50));
+    await t.tap(find.byKey(const ValueKey('soft_listen_open')));
+    await t.pump(const Duration(milliseconds: 400));
     expect(calls, contains('resume'));
-    expect(await s.takeLockOpen(), 'listen');
+    expect(await s.takeLockOpen(), 'listen_play');
     expect(opened, 1);
     // اكو «صوت فقط» سابق: يكمل منه بمكانه، بدون ما يفتح التطبيق
     resumeOk = true;
     await t.tap(find.byKey(const ValueKey('soft_listen_open')));
-    await t.pump();
+    await t.pump(const Duration(milliseconds: 50));
+    await t.tap(find.byKey(const ValueKey('soft_listen_open')));
+    await t.pump(const Duration(milliseconds: 400));
     expect(opened, 1);
     // تلاوة شغالة: اسمها، وإيقاف وتشغيل وسابق وتالي
     state = {
@@ -225,6 +234,11 @@ void main() {
     await t.pump();
     expect(calls, contains('toggle'));
     expect(find.text(kStringsAr['soft_listen_play']!), findsOneWidget);
+    // موقّف: التشغيل بضغطتين، ضغطة وحدة ما تسوي شي
+    final before = calls.where((c) => c == 'toggle').length;
+    await t.tap(find.byKey(const ValueKey('soft_listen_toggle')));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(calls.where((c) => c == 'toggle').length, before);
     await t.tap(find.byKey(const ValueKey('soft_listen_next')));
     await t.pump();
     await t.tap(find.byKey(const ValueKey('soft_listen_prev')));

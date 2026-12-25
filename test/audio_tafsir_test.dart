@@ -120,7 +120,7 @@ void main() {
     });
     await t.pump(const Duration(milliseconds: 300));
     expect(
-      find.text('التفسير الصوتي ما متوفر لهاي السورة هسه'),
+      find.text('التفسير الصوتي غير متوفر لهذه السورة حاليًا'),
       findsOneWidget,
     );
   });
@@ -132,14 +132,14 @@ void main() {
         {'id': 7, 'name': 'المختصر في التفسير'},
       ],
     });
-    final pick = list.firstWhere(
-      (e) => e.$2.contains('المختصر'),
-      orElse: () => list.first,
-    );
-    expect(pick.$1, 7);
+    expect(MediaApi.pickAudioTafsir(list, null).$1, 7);
+    // اللي اختاره بقسم التفسير يغلب
+    expect(MediaApi.pickAudioTafsir(list, 1).$1, 1);
+    // اختيار قديم انشال من المصدر: يرجع للمختصر
+    expect(MediaApi.pickAudioTafsir(list, 99).$1, 7);
   });
 
-  testWidgets('زر «التفسير» بالشريط الفوك يطلع بس وقت الاستماع (١.١٤.٣)', (
+  testWidgets('١.١٤.٥: «التفسير» قسم وحده، فشريط «صوت مع مصحف» بلا تفسير', (
     t,
   ) async {
     SharedPreferences.setMockInitialValues({
@@ -162,29 +162,19 @@ void main() {
       ),
     );
     await t.pump(const Duration(milliseconds: 500));
-    expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsNothing);
     PlayerService.now.value = const NowPlaying('الإخلاص', 'القارئ', surah: 112);
     PlayerService.playingAyah.value = (112, 1);
     await t.pump(const Duration(milliseconds: 300));
-    // دكّة خفيفة تطلّع الشريط الفوك
     await t.tapAt(const Offset(206, 450));
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsOneWidget);
-    expect(find.text('التفسير'), findsWidgets);
-    // ١.١٤.٤: الزر داخل شريط التشغيل نفسه بمكان اسم السورة (مكتوب فوق)
     final bar = find.byKey(const ValueKey('reader_player'));
-    expect(
-      find.descendant(
-        of: bar,
-        matching: find.byKey(const ValueKey('audio_tafsir_bar')),
-      ),
-      findsOneWidget,
-    );
+    expect(bar, findsOneWidget);
+    expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsNothing);
+    // ولا اسم السورة ولا القارئ ولا الدائرة: بس الأزرار
     expect(
       find.descendant(of: bar, matching: find.text('الإخلاص')),
       findsNothing,
     );
-    // ولا اسم القارئ ولا الدائرة: بس «التفسير» والأزرار
     expect(
       find.descendant(of: bar, matching: find.text('القارئ')),
       findsNothing,
@@ -195,6 +185,5 @@ void main() {
     );
     PlayerService.now.value = null;
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsNothing);
   });
 }

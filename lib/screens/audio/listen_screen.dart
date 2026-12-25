@@ -92,6 +92,7 @@ class _ListenSectionScreenState extends State<ListenSectionScreen> {
       'radio' => _list(const [LivePanel(part: 'radio')]),
       'tafsir' => _list([
         const MushafListenCard(reciters: [], mode: 'tafsir'),
+        const TafsirVoicePicker(),
         SectionTitle(
           context.tr('listen_tafsir_title'),
           icon: Icons.record_voice_over_rounded,
@@ -106,13 +107,6 @@ class _ListenSectionScreenState extends State<ListenSectionScreen> {
         SectionTitle(
           context.tr('listen_mushaf_reciters'),
           icon: Icons.menu_book_rounded,
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-          child: Text(
-            context.tr('listen_mushaf_reciters_hint'),
-            style: TextStyle(color: AppColors.textSoft),
-          ),
         ),
         ValueListenableBuilder<int>(
           valueListenable: AyahAudioStore.changed,
@@ -336,9 +330,9 @@ class MushafListenCardState extends State<MushafListenCard> {
     PlayerService.lastSession(
       type: mode == 'audio'
           ? 'surah'
-          : mode == 'mushaf'
-          ? 'ayah'
-          : null,
+          : mode == 'tafsir'
+          ? 'tafsir'
+          : 'ayah',
     ).then((m) {
       if (mounted) setState(() => _last = m);
     });
@@ -465,6 +459,16 @@ class MushafListenCardState extends State<MushafListenCard> {
   Future<void> _resume(Map<String, dynamic> m) async {
     final s = (m['s'] as num?)?.toInt() ?? 1;
     final mode = _mode;
+    if (mode == 'tafsir') {
+      // التفسير يكمل نفس السورة ونفس التفسير من نفس الثانية
+      await TafsirSurahTile.play(
+        context,
+        s,
+        at: Duration(milliseconds: (m['ms'] as num?)?.toInt() ?? 0),
+        tafsirId: (m['t'] as num?)?.toInt(),
+      );
+      return;
+    }
     // كل قسم يكمل بطريقته: «مع المصحف» يفتح المصحف، «صوت فقط» صوت بس
     if (mode == 'mushaf' || (mode != 'audio' && m['type'] == 'ayah')) {
       _openMushaf((
@@ -510,7 +514,6 @@ class MushafListenCardState extends State<MushafListenCard> {
     }
     final mode = _mode;
     if (mode == 'live' || mode == 'radio') return const SizedBox.shrink();
-    final tafsir = mode == 'tafsir';
     return Padding(
       key: const ValueKey('listen_mushaf_card'),
       padding: const EdgeInsets.fromLTRB(11, 12, 11, 4),
@@ -520,16 +523,15 @@ class MushafListenCardState extends State<MushafListenCard> {
           ...[
             Row(
               children: [
-                if (!tafsir)
-                  IconTile(
-                    key: const ValueKey('listen_resume'),
-                    icon: Icons.play_circle_fill_rounded,
-                    label: context.tr('ltile_resume'),
-                    color: AppColors.primary,
-                    onTap: () => where != null
-                        ? _resume(m!)
-                        : showSnack(context, context.tr('ltile_resume_none')),
-                  ),
+                IconTile(
+                  key: const ValueKey('listen_resume'),
+                  icon: Icons.play_circle_fill_rounded,
+                  label: context.tr('ltile_resume'),
+                  color: AppColors.primary,
+                  onTap: () => where != null
+                      ? _resume(m!)
+                      : showSnack(context, context.tr('ltile_resume_none')),
+                ),
                 IconTile(
                   key: const ValueKey('listen_pick_surah'),
                   icon: Icons.search_rounded,
@@ -539,7 +541,7 @@ class MushafListenCardState extends State<MushafListenCard> {
                 ),
               ],
             ),
-            if (where != null && !tafsir)
+            if (where != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
                 child: Text(
@@ -576,25 +578,40 @@ class TafsirSurahTile extends StatefulWidget {
   const TafsirSurahTile({super.key, required this.surah});
   final int surah;
 
-  /// يجيب رابط تفسير السورة ويشغّله. يرجّع الرابط (null = ما متوفر)
-  static Future<String?> play(BuildContext context, int surah) async {
+  /// يجيب رابط تفسير السورة ويشغّله (بالتفسير اللي اختاره، ومن [at]).
+  /// يرجّع الرابط (null = ما متوفر)
+  static Future<String?> play(
+    BuildContext context,
+    int surah, {
+    Duration at = Duration.zero,
+    int? tafsirId,
+  }) async {
+    final want = tafsirId ?? AppScope.read(context).tafsirAudioId;
     (String, String)? t;
+    int? id;
     try {
-      t = await MediaApi.audioTafsirFor(surah);
+      final list = await MediaApi.audioTafsirs();
+      if (list.isNotEmpty) {
+        id = MediaApi.pickAudioTafsir(list, want).$1;
+        t = await MediaApi.audioTafsirFor(surah, tafsirId: id);
+      }
     } catch (_) {
       t = null;
     }
     if (!context.mounted) return null;
-    if (t == null) {
+    if (t == null || id == null) {
       showSnack(context, context.tr('audio_tafsir_none'));
       return null;
     }
     final name = context.surahName(surah, QuranService.surah(surah).name);
     try {
-      await PlayerService.playUrl(
+      await PlayerService.playTafsirSection(
         t.$1,
         context.tr('audio_tafsir_title', {'s': name}),
+        surah: surah,
+        tafsirId: id,
         subtitle: t.$2,
+        at: at,
       );
       return t.$1;
     } catch (_) {
@@ -813,4 +830,54 @@ class ListenSections extends StatelessWidget {
         ),
     ],
   );
+}
+
+/// قسم التفسير: يختار التفسير الصوتي (القارئ) من اللي موجود بالمصدر المرخّص
+/// (أحمد ٢٥ ك١: «اختيار القارئ ايضا»)
+class TafsirVoicePicker extends StatelessWidget {
+  const TafsirVoicePicker({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return FutureBuilder<List<(int, String)>>(
+      future: MediaApi.audioTafsirs().catchError((_) => <(int, String)>[]),
+      builder: (context, snap) {
+        final list = snap.data ?? const <(int, String)>[];
+        if (list.isEmpty) return const SizedBox.shrink();
+        final cur = MediaApi.pickAudioTafsir(list, s.tafsirAudioId).$1;
+        return Padding(
+          key: const ValueKey('tafsir_voice_picker'),
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.tr('tafsir_voice_title'),
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  for (final (id, name) in list)
+                    ChoiceChip(
+                      key: ValueKey('tafsir_voice_$id'),
+                      label: Text(name),
+                      selected: id == cur,
+                      selectedColor: AppColors.accent,
+                      onSelected: (_) => s.setTafsirAudioId(id),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }

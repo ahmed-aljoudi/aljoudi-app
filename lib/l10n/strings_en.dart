@@ -2038,4 +2038,12 @@ const Map<String, String> kStringsEn = {
   "lsec_audio_hint": "Whole surahs by the reciters",
   "lsec_live_hint": "The two holy mosques, live",
   "lsec_radio_hint": "Quran radio stations",
+  "tafsir_voice_title": "Choose the tafsir and voice",
+  "builtin_sounds_title": "App adhans and tones",
+  "sound_delete_title": "Delete sound",
+  "sound_delete_msg":
+      "This sound will disappear from the whole app, and anything using it switches to another sound. You can bring it back later.",
+  "sound_deleted": "Sound deleted",
+  "sounds_restore": "Bring back deleted sounds ({n})",
+  "soft_listen_twice": "Double-tap to play",
 };
