@@ -144,39 +144,23 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('الإعدادات: «تنزيل مصاحف» و«إعدادات المصحف» بمكان واحد', (
-    tester,
-  ) async {
-    await pump(tester, const SettingsScreen());
-    final m = find.byKey(const ValueKey('mushafs_hub'));
-    await tester.scrollUntilVisible(
-      m,
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.ensureVisible(m);
-    await tester.pumpAndSettle();
-    await tester.tap(m);
-    await tester.pumpAndSettle();
-    expect(find.text('تنزيل مصاحف'), findsWidgets);
-    expect(find.byType(QuranFontPicker), findsOneWidget);
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    final v = find.byKey(const ValueKey('mushaf_settings_hub'));
-    await tester.scrollUntilVisible(
-      v,
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.ensureVisible(v);
-    await tester.pumpAndSettle();
-    await tester.tap(v);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('reader_tajweed_switch')), findsOneWidget);
-    // تكبير الخط بشريط المصحف بس، مو هنا
-    expect(find.byKey(const ValueKey('quran_font_bigger')), findsNothing);
-    await finish(tester);
-  });
+  testWidgets(
+    '«تنزيل مصاحف» بقسم القرآن (زر الإعدادات بداخله)، ومو بالإعدادات العامة',
+    (tester) async {
+      await pump(tester, const SectionSettingsScreen(kind: 'quran'));
+      final m = find.byKey(const ValueKey('mushafs_hub'));
+      await tester.tap(m);
+      await tester.pumpAndSettle();
+      expect(find.text('تنزيل مصاحف'), findsWidgets);
+      expect(find.byType(QuranFontPicker), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await pump(tester, const SettingsScreen());
+      expect(find.byKey(const ValueKey('mushafs_hub')), findsNothing);
+      expect(find.byKey(const ValueKey('mushaf_settings_hub')), findsNothing);
+      await finish(tester);
+    },
+  );
 
   testWidgets('الاستماع: ٣ أيقونات وزر «صوت مع مصحف / صوت فقط»', (
     tester,

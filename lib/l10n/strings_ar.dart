@@ -83,7 +83,7 @@ const Map<String, String> kStringsAr = {
   'st_allow_notifs': 'اسمح بالتنبيهات',
   'st_notifs_on': 'التنبيهات مفعّلة ✅',
   'st_notifs_off': 'ما انسمح بالتنبيهات. تقدر تفعّلها من إعدادات الجهاز',
-  'st_test_notif': 'جرّب تنبيه هسه',
+  'st_test_notif': 'جرّب تنبيهًا الآن',
   'st_quran': 'القرآن الكريم',
   'st_reciter': 'القارئ المختار',
   'st_reciter_none': 'بعدك ما اخترت قارئ',
@@ -387,7 +387,7 @@ const Map<String, String> kStringsAr = {
   // ---------- وصول التنبيهات والأذونات ----------
   'allow': 'اسمح',
   'continue_label': 'كمّل',
-  'reliability_title': 'تأكد إن الأذان يوصلك',
+  'reliability_title': 'تأكّد من وصول الأذان إليك',
   'reliability_hint': 'حتى يشتغل التنبيه بوقته والجهاز مقفول',
   'reliability_intro':
       'بعض الأجهزة توقف التطبيقات حتى توفّر البطارية، فيتأخر الأذان. تأكد من هاي الخطوات مرة وحدة بس.',
@@ -417,10 +417,10 @@ const Map<String, String> kStringsAr = {
   'repeat_forever': 'بلا توقف',
   'play': 'شغّل',
   'ayah_reciter': 'القارئ آية بآية',
-  'ayah_save_data': 'وفّر النت',
-  'ayah_save_data_hint': 'جودة صوت أقل حتى تصرف نت أقل',
-  'follow_audio': 'المصحف يمشي ويا التلاوة',
-  'follow_audio_hint': 'تتقلب الصفحة وتتلوّن الآية اللي تنقرى',
+  'ayah_save_data': 'توفير الإنترنت',
+  'ayah_save_data_hint': 'جودة صوت أقل لاستهلاك أقل للإنترنت',
+  'follow_audio': 'المصحف يتابع التلاوة',
+  'follow_audio_hint': 'تُقلب الصفحة وتُلوَّن الآية التي تُتلى',
   'source_ayah_audio': 'التلاوة آية بآية من خدمة alquran.cloud المفتوحة',
   'ayah_n': 'آية {n}',
   'continue_listening': 'كمّل الاستماع',
@@ -561,8 +561,9 @@ const Map<String, String> kStringsAr = {
   'update_body':
       'اكو نسخة أحدث من الجودي بـ Google Play. تنزل بالخلفية وتكدر تكمل استعمال التطبيق.',
   'update_later': 'بعدين',
-  'update_switch': 'نبهني إذا نزل تحديث',
-  'update_switch_hint': 'رسالة صغيرة بالتطبيق، والتحديث ينزل من Google Play',
+  'update_switch': 'نبّهني عند نزول تحديث',
+  'update_switch_hint':
+      'رسالة صغيرة في التطبيق، والتحديث يُنزَّل من Google Play',
   'custom_adhan_title': 'أذان بصوت تختاره أنت',
   'custom_adhan_intro':
       'اختار ملف صوت محفوظ بموبايلك: أذان بصوت أي مؤذن تحبه، أو تكبير، أو استغفار، ويصير من ضمن أصوات التنبيه. الملف يبقى عندك بالموبايل وما يطلع لأي مكان.',
@@ -764,7 +765,7 @@ const Map<String, String> kStringsAr = {
   'st_off': 'مطفّي',
   'st_g_adhkar': 'الأذكار والتذكيرات',
   'st_g_lang': 'اللغة والخط',
-  'st_auto_theme': 'تلقائي مثل الموبايل',
+  'st_auto_theme': 'تلقائي مثل الهاتف',
   'adhkar_more': 'المزيد: {n} أذكار صحيحة لنفس الوقت',
   'adhkar_g_day': 'أذكار اليوم والليلة',
   'adhkar_g_prayer': 'الصلاة',
@@ -898,7 +899,7 @@ const Map<String, String> kStringsAr = {
   'fb_after_asr': 'بعد صلاة العصر لحد المغرب',
   'fb_until': 'لحد {t}',
   'fb_from_to': 'من {a} لحد {b}',
-  'fb_show': 'أظهرها بصفحة المواقيت',
+  'fb_show': 'أظهرها في صفحة المواقيت',
   'fb_fard': 'الفريضة الفائتة تُصلّى متى ما تذكّرتها',
   'fb_approx':
       'ارتفاع الشمس بعد الشروق بحوالي ربع ساعة، والاستواء قبل الظهر بحوالي عشر دقايق.',
@@ -1986,4 +1987,10 @@ const Map<String, String> kStringsAr = {
   "tj_colors_sub": "معنى كل لون بمثال تسمعه",
   "tj_colors_switch_hint":
       "تشغيل الألوان واختيار هادئة أو زاهية من إعدادات المصحف نفسه.",
+  "st_g_calc": "طريقة الحساب والمواقيت",
+  "st_sec_prayer": "إعدادات الصلاة والأذان",
+  "st_sec_adhkar": "إعدادات الأذكار",
+  "st_sec_listen_mushaf": "إعدادات صوت مع مصحف",
+  "st_sec_listen_audio": "إعدادات صوت فقط",
+  "st_sec_quran": "المصاحف والتنزيلات",
 };

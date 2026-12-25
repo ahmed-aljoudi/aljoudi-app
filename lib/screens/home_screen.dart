@@ -39,7 +39,6 @@ import 'places/places_screen.dart';
 import 'kids/kids_screen.dart';
 import 'prayers/prayer_types_screen.dart';
 import 'guide_screen.dart';
-import 'audio/live_screen.dart';
 import 'fasting/fasting_screen.dart';
 import 'hadith/hadith_screens.dart';
 import 'fasting/ramadan_screen.dart';
@@ -110,10 +109,18 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'qibla':
         // القبلة صارت أيقونة بالرئيسية (مو بالشريط تحت)
         _push(const QiblaScreen());
-      case 'listen':
-        widget.onOpenTab(Tabs.listen);
-      case 'live':
-        _push(const LiveScreen());
+      case 'tarteel':
+        widget.onOpenTab(Tabs.tarteel);
+      case 'l_mushaf':
+        _push(const ListenSectionScreen(mode: 'mushaf'));
+      case 'l_tafsir':
+        _push(const ListenSectionScreen(mode: 'tafsir'));
+      case 'l_audio':
+        _push(const ListenSectionScreen(mode: 'audio'));
+      case 'l_live':
+        _push(const ListenSectionScreen(mode: 'live'));
+      case 'l_radio':
+        _push(const ListenSectionScreen(mode: 'radio'));
       case 'ramadan':
         _push(const RamadanScreen());
       case 'fasting':

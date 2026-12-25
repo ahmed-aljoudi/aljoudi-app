@@ -28,7 +28,10 @@ class PrayerTimesScreen extends StatelessWidget {
     );
     return Scaffold(
       bottomNavigationBar: const PlayerBar(),
-      appBar: JAppBar(title: Text(context.tr('prayers_title'))),
+      appBar: JAppBar(
+        title: Text(context.tr('prayers_title')),
+        actions: [SectionSettingsScreen.button(context, 'prayer')],
+      ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
@@ -56,9 +59,11 @@ class PrayerTimesScreen extends StatelessWidget {
                 style: const TextStyle(fontSize: 15),
               ),
               trailing: Icon(Icons.edit, color: AppColors.primary),
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const SectionSettingsScreen(kind: 'prayer'),
+                ),
+              ),
             ),
           ),
           Padding(

@@ -2139,4 +2139,10 @@ const Map<String, String> kStringsTr = {
   "tj_colors_sub": "Her rengin anlamı, dinlenebilir örnekle",
   "tj_colors_switch_hint":
       "Renkleri mushaf ayarlarından açın ve sakin ya da canlı seçin.",
+  "st_g_calc": "Hesaplama ve vakitler",
+  "st_sec_prayer": "Namaz ve ezan ayarları",
+  "st_sec_adhkar": "Zikir ayarları",
+  "st_sec_listen_mushaf": "Mushafla dinleme ayarları",
+  "st_sec_listen_audio": "Sadece ses ayarları",
+  "st_sec_quran": "Mushaflar ve indirmeler",
 };

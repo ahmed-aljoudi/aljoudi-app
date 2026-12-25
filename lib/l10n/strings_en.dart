@@ -2059,4 +2059,10 @@ const Map<String, String> kStringsEn = {
   "tj_colors_sub": "What each colour means, with an example to hear",
   "tj_colors_switch_hint":
       "Turn the colours on and pick calm or vivid in the mushaf settings.",
+  "st_g_calc": "Calculation and times",
+  "st_sec_prayer": "Prayer & adhan settings",
+  "st_sec_adhkar": "Adhkar settings",
+  "st_sec_listen_mushaf": "Audio with mushaf settings",
+  "st_sec_listen_audio": "Audio only settings",
+  "st_sec_quran": "Mushafs and downloads",
 };

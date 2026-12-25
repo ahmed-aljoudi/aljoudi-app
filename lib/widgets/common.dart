@@ -123,41 +123,60 @@ class BigTile extends StatelessWidget {
             builder: (context, c) {
               // بالشبكة الضيقة (٤ بالسطر) نصغّر الأيقونة والخط حتى ما يطفح
               final small = c.maxWidth < 90;
+              // الاسم بسطرين: الأيقونة تصغر شوية حتى يبين الاسم كامل
+              final two = !small && twoLines(label).contains('\n');
+              final badge = small ? 40.0 : (two ? 44.0 : 52.0);
               return Padding(
                 padding: EdgeInsets.symmetric(
-                  vertical: small ? 6 : 14,
+                  vertical: small ? 6 : (two ? 8 : 14),
                   horizontal: small ? 3 : 6,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     if (AppDeco.depth)
-                      Icon3D(icon, size: small ? 42 : 56)
+                      Icon3D(icon, size: small ? 42 : (two ? 46 : 56))
                     else
                       Container(
-                        width: small ? 40 : 52,
-                        height: small ? 40 : 52,
+                        width: badge,
+                        height: badge,
                         decoration: AppDeco.iconBadge(),
                         child: Icon(
                           icon,
                           color: AppColors.primary,
-                          size: small ? 23 : 30,
+                          size: small ? 23 : (two ? 26 : 30),
                         ),
                       ),
-                    SizedBox(height: small ? 4 : 8),
+                    SizedBox(height: small ? 4 : (two ? 5 : 8)),
+                    // الاسم كامل بسطرين، ويصغر شوية إذا طويل بدل ما ينقص
                     Flexible(
-                      child: Text(
-                        label,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: small ? 14 : 17,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
-                          height: small ? 1.2 : null,
-                        ),
-                      ),
+                      child: two
+                          ? FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                twoLines(label),
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                  height: 1.2,
+                                ),
+                              ),
+                            )
+                          : Text(
+                              label,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: small ? 14 : 17,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                                height: small ? 1.2 : null,
+                              ),
+                            ),
                     ),
                   ],
                 ),
@@ -320,4 +339,12 @@ Future<bool> confirmDanger(
     confirmLabel: context.tr('confirm_yes'),
     cancelLabel: context.tr('confirm_no'),
   );
+}
+
+/// يقسم الاسم على سطرين بالتساوي (كلمة بسطر للكلمتين)
+String twoLines(String label) {
+  final w = label.trim().split(RegExp(r'\s+'));
+  if (w.length < 2) return label;
+  final k = (w.length + 1) ~/ 2;
+  return '${w.take(k).join(' ')}\n${w.skip(k).join(' ')}';
 }

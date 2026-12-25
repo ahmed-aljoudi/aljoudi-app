@@ -1,0 +1,143 @@
+import 'dart:io';
+
+import 'package:aljoodi/data/home_tiles.dart';
+import 'package:aljoodi/l10n/strings.dart';
+import 'package:aljoodi/screens/settings_screen.dart';
+import 'package:aljoodi/services/quran_service.dart';
+import 'package:aljoodi/services/settings_service.dart';
+import 'package:aljoodi/theme/app_theme.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+/// كل قسم إعداداته بداخله، والإعدادات العامة وحدها، وكل إعداد بمكان واحد،
+/// والرئيسية مربع لكل قسم بدون تكرار (أحمد ٢٥ ك١).
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    tzdata.initializeTimeZones();
+    await QuranService.load();
+  });
+
+  Future<void> pump(WidgetTester t, Widget w) async {
+    SharedPreferences.setMockInitialValues({'language': 'ar'});
+    final s = SettingsService(await SharedPreferences.getInstance());
+    await t.binding.setSurfaceSize(const Size(412, 3000));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      AppScope(
+        settings: s,
+        child: MaterialApp(
+          theme: AppTheme.light(font: AppTheme.fontFor('ar')),
+          home: w,
+        ),
+      ),
+    );
+    await t.pump(const Duration(milliseconds: 300));
+  }
+
+  String tr(WidgetTester t, String k) {
+    final BuildContext c = t.element(find.byType(ListView));
+    return c.tr(k);
+  }
+
+  Future<void> done(WidgetTester t) async {
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 1));
+  }
+
+  testWidgets('الإعدادات العامة بس', (t) async {
+    await pump(t, const SettingsScreen());
+    for (final k in [
+      'st_place',
+      'st_language',
+      'st_font',
+      'backup_title',
+      'home_custom_title',
+    ]) {
+      expect(find.text(tr(t, k)), findsWidgets, reason: k);
+    }
+    for (final k in [
+      'st_method',
+      'st_notify_at_adhan',
+      'iqama_title',
+      'st_reminders',
+      'st_reciter',
+      'mushafs_title',
+      'mushaf_settings',
+      'st_translation',
+      'st_tafsir',
+      'ayah_keep',
+      'tarteel_settings',
+      'tasbeeh_settings',
+      'ramadan_settings',
+      'qibla_options',
+      'car_dua_notif',
+    ]) {
+      expect(find.text(tr(t, k)), findsNothing, reason: k);
+    }
+    await done(t);
+  });
+
+  testWidgets('كل قسم إعداداته', (t) async {
+    final want = {
+      'prayer': [
+        'st_method',
+        'st_offsets',
+        'st_notify_at_adhan',
+        'iqama_title',
+      ],
+      'adhkar': ['st_reminders', 'adhkar_auto_next'],
+      'listen_mushaf': ['follow_audio', 'ayah_keep', 'ayah_save_data'],
+      'listen_audio': ['audio_downloads'],
+      'quran': ['mushafs_title'],
+    };
+    for (final e in want.entries) {
+      await pump(t, SectionSettingsScreen(kind: e.key));
+      final BuildContext ctx = t.element(find.byType(ListView));
+      for (final k in e.value) {
+        expect(find.text(ctx.tr(k)), findsWidgets, reason: '${e.key} $k');
+      }
+      await done(t);
+    }
+  });
+
+  test('زر الإعدادات بكل قسم، والرئيسية مربع لكل قسم بلا تكرار', () {
+    String f(String p) => File(p).readAsStringSync();
+    expect(
+      f('lib/screens/prayer_times_screen.dart'),
+      contains("SectionSettingsScreen.button(context, 'prayer')"),
+    );
+    expect(
+      f('lib/screens/adhkar/adhkar_menu_screen.dart'),
+      contains("SectionSettingsScreen.button(context, 'adhkar')"),
+    );
+    expect(
+      f('lib/screens/quran/surah_list_screen.dart'),
+      contains("SectionSettingsScreen.button(context, 'quran')"),
+    );
+    final listen = f('lib/screens/audio/listen_screen.dart');
+    expect(listen, contains("button(context, 'listen_mushaf')"));
+    expect(listen, contains("button(context, 'listen_audio')"));
+    final ids = [for (final t in kHomeTiles) t.id];
+    expect(ids.toSet().length, ids.length);
+    for (final id in [
+      'l_mushaf',
+      'l_tafsir',
+      'l_audio',
+      'tajweed',
+      'l_live',
+      'l_radio',
+      'tarteel',
+    ]) {
+      expect(ids, contains(id));
+    }
+    expect(ids, isNot(contains('listen')));
+    expect(ids, isNot(contains('live')));
+    final home = f('lib/screens/home_screen.dart');
+    for (final m in ['mushaf', 'tafsir', 'audio', 'live', 'radio']) {
+      expect(home, contains("ListenSectionScreen(mode: '$m')"));
+    }
+  });
+}

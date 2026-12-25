@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../settings_screen.dart' show SectionSettingsScreen;
 
 import '../../l10n/strings.dart';
 import '../../services/quran_service.dart';
@@ -123,6 +124,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
       appBar: JAppBar(
         title: Text(context.tr('quran_title')),
         actions: [
+          SectionSettingsScreen.button(context, 'quran'),
           IconButton(
             tooltip: context.tr('go_to_page'),
             icon: const Icon(Icons.find_in_page),

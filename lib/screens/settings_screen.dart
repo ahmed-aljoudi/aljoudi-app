@@ -1,7 +1,6 @@
 import 'settings/home_customize_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'quran/quran_reader_screen.dart' show MushafViewSettings;
 
 import '../config/media_config.dart';
 import '../l10n/lang_names.dart';
@@ -16,8 +15,6 @@ import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/quran_font_picker.dart';
-import 'quran/recite_engine_screen.dart';
-import 'audio/listen_screen.dart';
 import 'settings/alert_sounds_screen.dart';
 import '../services/app_icon_service.dart';
 import 'settings/appearance_screen.dart';
@@ -27,14 +24,9 @@ import 'settings/location_screen.dart';
 import 'settings/reliability_screen.dart';
 import 'settings/reminders_screen.dart';
 import 'settings/widget_screen.dart';
-import 'settings/car_dua_screen.dart';
 import '../services/system_service.dart';
 import 'about_screen.dart';
-import 'fasting/ramadan_screen.dart' show RamadanSettingsPage;
 import 'fasting/fasting_screen.dart' show HijriOffsetTile;
-import 'qibla_screen.dart' show QiblaSettingsPage;
-import 'tasbeeh_screen.dart' show showTasbeehFeelSheet;
-import 'tarteel/tarteel_home_screen.dart' show showTarteelPlanSheet;
 import '../widgets/app_bar.dart';
 import '../widgets/mini_player.dart';
 
@@ -96,9 +88,9 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
 
-          // ---------------- المواقيت والموقع ----------------
+          // ---------------- الموقع (للمواقيت والقبلة) ----------------
           _Group(
-            title: context.tr('st_place_method'),
+            title: context.tr('st_place'),
             children: [
               _HubRow(
                 icon: Icons.location_on_rounded,
@@ -107,46 +99,6 @@ class SettingsScreen extends StatelessWidget {
                 value: s.city.localName(s.language),
                 page: const LocationScreen(),
               ),
-              _HubRow(
-                icon: Icons.calculate_rounded,
-                tint: const Color(0xFF4E8FBF),
-                title: context.tr('st_method'),
-                value: context.tr('prayers_method_${s.methodKey}'),
-                onTap: () async {
-                  final i = await pickOption(context, context.tr('st_method'), [
-                    for (final m in kCalcMethods)
-                      context.tr('prayers_method_${m.key}'),
-                  ], kCalcMethods.indexWhere((m) => m.key == s.methodKey));
-                  if (i != null) s.setMethod(kCalcMethods[i].key);
-                },
-              ),
-              _HubSwitch(
-                icon: Icons.wb_sunny_rounded,
-                tint: const Color(0xFFD4A24C),
-                title: context.tr('st_asr_later'),
-                subtitle: context.tr('st_asr_later_hint'),
-                value: s.hanafiAsr,
-                onChanged: s.setHanafiAsr,
-              ),
-              _HubRow(
-                icon: Icons.tune_rounded,
-                tint: const Color(0xFF6F8A9E),
-                title: context.tr('st_offsets'),
-                value: s.offsets.values.any((v) => v != 0)
-                    ? context.tr('st_offsets_changed')
-                    : null,
-                page: const _OffsetsPage(),
-              ),
-              // يوم زايد أو ناقص حسب إعلان بلده (للتاريخ الهجري ورمضان والصيام)
-              const HijriOffsetTile(),
-              _HubSwitch(
-                key: const ValueKey('fb_show'),
-                icon: Icons.do_not_disturb_on_rounded,
-                tint: const Color(0xFFB5654F),
-                title: context.tr('fb_show'),
-                value: s.forbiddenOn,
-                onChanged: s.setForbidden,
-              ),
             ],
           ),
 
@@ -154,97 +106,6 @@ class SettingsScreen extends StatelessWidget {
           _Group(
             title: context.tr('st_notifications'),
             children: [
-              _HubSwitch(
-                icon: Icons.campaign_rounded,
-                tint: const Color(0xFF3F8F7A),
-                title: context.tr('st_notify_at_adhan'),
-                value: s.notifyAtAdhan,
-                onChanged: s.setNotifyAtAdhan,
-              ),
-              _HubRow(
-                icon: Icons.music_note_rounded,
-                tint: const Color(0xFFC2668A),
-                title: context.tr('st_alert_sounds'),
-                page: const AlertSoundsScreen(),
-              ),
-              if (android)
-                _HubSwitch(
-                  icon: Icons.touch_app_rounded,
-                  tint: const Color(0xFF4E8FBF),
-                  title: context.tr('adhan_buttons_title'),
-                  subtitle: context.tr('adhan_buttons_hint'),
-                  value: s.adhanButtonsStop,
-                  onChanged: (v) async {
-                    await s.setAdhanButtonsStop(v);
-                    if (v && !await SystemService.exactAlarms()) {
-                      if (context.mounted) {
-                        showSnack(context, context.tr('adhan_buttons_exact'));
-                      }
-                    }
-                  },
-                ),
-              _HubSwitch(
-                icon: Icons.alarm_rounded,
-                tint: const Color(0xFFD4A24C),
-                title: context.tr('st_notify_before'),
-                subtitle: context.tr('st_before_n', {
-                  'n': context.num(s.minutesBefore),
-                }),
-                value: s.notifyBefore,
-                onChanged: s.setNotifyBefore,
-              ),
-              if (s.notifyBefore)
-                _HubRow(
-                  icon: Icons.timer_rounded,
-                  tint: const Color(0xFFD4A24C),
-                  title: context.tr('st_minutes_before'),
-                  value: context.tr('minutes_n', {
-                    'n': context.num(s.minutesBefore),
-                  }),
-                  onTap: () async {
-                    const options = [5, 10, 15, 20, 30];
-                    final i = await pickOption(
-                      context,
-                      context.tr('st_minutes_before'),
-                      [
-                        for (final o in options)
-                          context.tr('minutes_n', {'n': context.num(o)}),
-                      ],
-                      options.indexOf(s.minutesBefore),
-                    );
-                    if (i != null) s.setMinutesBefore(options[i]);
-                  },
-                ),
-              if (s.notifyBefore && android)
-                _HubSwitch(
-                  icon: Icons.light_mode_rounded,
-                  tint: const Color(0xFFD4A24C),
-                  title: context.tr('before_wake_title'),
-                  subtitle: context.tr('before_wake_hint'),
-                  value: s.beforeWake,
-                  onChanged: s.setBeforeWake,
-                ),
-              _HubRow(
-                icon: Icons.groups_rounded,
-                tint: const Color(0xFF4E8FBF),
-                title: context.tr('iqama_title'),
-                value: context.tr(s.iqamaOn ? 'st_on' : 'st_off'),
-                page: const IqamaScreen(),
-              ),
-              if (android)
-                _HubRow(
-                  icon: Icons.notifications_paused_rounded,
-                  tint: const Color(0xFF6F8A9E),
-                  title: context.tr('silent_title'),
-                  value: context.tr(s.silentOn ? 'st_on' : 'st_off'),
-                  page: const SilentScreen(),
-                ),
-              _HubRow(
-                icon: Icons.verified_rounded,
-                tint: const Color(0xFF3F8F7A),
-                title: context.tr('reliability_title'),
-                page: const ReliabilityScreen(),
-              ),
               if (!kIsWeb) ...[
                 _HubRow(
                   icon: Icons.verified_user_rounded,
@@ -268,172 +129,6 @@ class SettingsScreen extends StatelessWidget {
                   onTap: () => NotificationService.showTest(s),
                 ),
               ],
-            ],
-          ),
-
-          // ---------------- الأذكار والتذكيرات ----------------
-          _Group(
-            title: context.tr('st_g_adhkar'),
-            children: [
-              _HubRow(
-                icon: Icons.nightlight_round,
-                tint: const Color(0xFF7E6BC4),
-                title: context.tr('st_reminders'),
-                subtitle: context.tr('st_reminders_hint'),
-                page: const RemindersScreen(),
-              ),
-              _HubSwitch(
-                key: const ValueKey('adhkar_auto_next'),
-                icon: Icons.keyboard_double_arrow_down_rounded,
-                tint: const Color(0xFF7E6BC4),
-                title: context.tr('adhkar_auto_next'),
-                subtitle: context.tr('adhkar_auto_next_hint'),
-                value: s.adhkarAutoNext,
-                onChanged: s.setAdhkarAutoNext,
-              ),
-              if (SystemService.android)
-                _HubRow(
-                  key: const ValueKey('hub_car_dua'),
-                  icon: Icons.directions_car_rounded,
-                  tint: const Color(0xFF4E8FBF),
-                  title: context.tr('car_dua_notif'),
-                  value: context.tr(s.carDuaOn ? 'st_on' : 'st_off'),
-                  page: const CarDuaScreen(),
-                ),
-            ],
-          ),
-
-          // ---------------- القرآن والتلاوة ----------------
-          _Group(
-            title: context.tr('st_quran'),
-            children: [
-              _HubRow(
-                icon: Icons.headphones_rounded,
-                tint: const Color(0xFF3F8F7A),
-                title: context.tr('st_reciter'),
-                value: s.reciterName.isEmpty
-                    ? context.tr('st_reciter_none')
-                    : s.reciterName,
-                page: const ListenScreen(),
-              ),
-              _HubRow(
-                key: const ValueKey('mushafs_hub'),
-                icon: Icons.download_for_offline_rounded,
-                tint: const Color(0xFF3F8F7A),
-                title: context.tr('mushafs_title'),
-                subtitle: context.tr('mushafs_hint'),
-                page: const _MushafsPage(),
-              ),
-              _HubRow(
-                key: const ValueKey('mushaf_settings_hub'),
-                icon: Icons.chrome_reader_mode_rounded,
-                tint: const Color(0xFF9A6A3A),
-                title: context.tr('mushaf_settings'),
-                subtitle: context.tr('mushaf_settings_hint'),
-                page: const _MushafSettingsPage(),
-              ),
-              // قارئ الآيات: يتغيّر من تحت «اسمع الآية» بس (مكان واحد)
-              _HubRow(
-                icon: Icons.g_translate_rounded,
-                tint: const Color(0xFF5A9E8C),
-                title: context.tr('st_translation'),
-                value: _editionLabel(
-                  context,
-                  QuranTextApi.edition(s.translationId),
-                ),
-                onTap: () async {
-                  final id = await pickEdition(
-                    context,
-                    'translation',
-                    s.translationId,
-                  );
-                  if (id != null) s.setTranslationId(id);
-                },
-              ),
-              _HubRow(
-                icon: Icons.auto_stories_rounded,
-                tint: const Color(0xFFD4A24C),
-                title: context.tr('st_tafsir'),
-                value: _editionLabel(context, QuranTextApi.edition(s.tafsirId)),
-                onTap: () async {
-                  final id = await pickEdition(context, 'tafsir', s.tafsirId);
-                  if (id != null) s.setTafsirId(id);
-                },
-              ),
-              _HubSwitch(
-                icon: Icons.menu_book_rounded,
-                tint: const Color(0xFF6F8A9E),
-                title: context.tr('follow_audio'),
-                subtitle: context.tr('follow_audio_hint'),
-                value: s.followAudio,
-                onChanged: s.setFollowAudio,
-              ),
-              _HubSwitch(
-                key: const ValueKey('ayah_keep_switch'),
-                icon: Icons.download_for_offline_rounded,
-                tint: const Color(0xFF6F8A9E),
-                title: context.tr('ayah_keep'),
-                subtitle: context.tr('ayah_keep_hint'),
-                value: s.ayahKeep,
-                onChanged: s.setAyahKeep,
-              ),
-              _HubSwitch(
-                icon: Icons.data_saver_on_rounded,
-                tint: const Color(0xFF6F8A9E),
-                title: context.tr('ayah_save_data'),
-                subtitle: context.tr('ayah_save_data_hint'),
-                value: s.ayahSaveData,
-                onChanged: s.setAyahSaveData,
-              ),
-              _HubRow(
-                key: const ValueKey('recite_engine_hub'),
-                icon: Icons.mic_rounded,
-                tint: const Color(0xFF43A047),
-                title: context.tr('tarteel_title'),
-                value: context.tr(
-                  s.reciteEngine == 'tarteel'
-                      ? 'recite_engine_offline'
-                      : 'recite_engine_google',
-                ),
-                page: const ReciteEngineScreen(),
-              ),
-              _HubRow(
-                key: const ValueKey('tarteel_settings_hub'),
-                icon: Icons.record_voice_over_rounded,
-                tint: const Color(0xFF2E7D6B),
-                title: context.tr('tarteel_settings'),
-                onTap: () => showTarteelPlanSheet(context),
-              ),
-              _OfflineTile(ids: [s.translationId, s.tafsirId]),
-              const _AudioDownloadsTile(),
-            ],
-          ),
-
-          // ---------------- إعدادات الأقسام (كل إعداد بمكانه هنا) ----------------
-          _Group(
-            title: context.tr('st_g_sections'),
-            children: [
-              _HubRow(
-                key: const ValueKey('tasbeeh_settings_hub'),
-                icon: Icons.radio_button_checked,
-                tint: const Color(0xFFB8864B),
-                title: context.tr('tasbeeh_settings'),
-                onTap: () => showTasbeehFeelSheet(context),
-              ),
-              _HubRow(
-                key: const ValueKey('ramadan_settings_hub'),
-                icon: Icons.nights_stay_rounded,
-                tint: const Color(0xFF6A5ACD),
-                title: context.tr('ramadan_settings'),
-                page: const RamadanSettingsPage(),
-              ),
-              _HubRow(
-                key: const ValueKey('qibla_settings_hub'),
-                icon: Icons.explore_rounded,
-                tint: const Color(0xFF3F8F7A),
-                title: context.tr('qibla_options'),
-                page: const QiblaSettingsPage(),
-              ),
             ],
           ),
 
@@ -560,11 +255,6 @@ class SettingsScreen extends StatelessWidget {
       return;
     }
     if (context.mounted) showSnack(context, context.tr('backup_restored'));
-  }
-
-  static String _editionLabel(BuildContext context, TextEdition e) {
-    final name = context.isAr ? e.nameAr : e.nameEn;
-    return '${langName(e.lang)} · $name';
   }
 }
 
@@ -1341,23 +1031,6 @@ class _OffsetRow extends StatelessWidget {
   }
 }
 
-/// إعدادات المصحف بمكان واحد (شريط المصحف صار بس رجوع وتكبير وتصغير وخروج)
-class _MushafSettingsPage extends StatelessWidget {
-  const _MushafSettingsPage();
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context);
-    return Scaffold(
-      bottomNavigationBar: const PlayerBar(),
-      appBar: JAppBar(title: Text(context.tr('mushaf_settings'))),
-      body: Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: MushafViewSettings(onScroll: s.setQuranScroll),
-      ),
-    );
-  }
-}
-
 /// «تنزيل مصاحف»: كل المصاحف بمكان واحد. المطبوع ينزل من التطبيق، والخطوط
 /// موجودة داخله. بس المصاحف المسموح بيها ومتأكدين منها.
 class _MushafsPage extends StatelessWidget {
@@ -1370,6 +1043,262 @@ class _MushafsPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: const [QuranFontPicker()],
+      ),
+    );
+  }
+}
+
+/// إعدادات قسم واحد، تنفتح من زر الإعدادات بداخل القسم نفسه
+/// (أحمد ٢٥ ك١: «هوه واعداداته عدا اعدادات العامة تبقى وحدها»).
+/// [kind]: 'prayer' أوقات الصلاة، 'adhkar' الأذكار، 'listen_mushaf' صوت
+/// مع مصحف، 'listen_audio' صوت فقط، 'quran' المصاحف بقسم القرآن
+class SectionSettingsScreen extends StatelessWidget {
+  const SectionSettingsScreen({super.key, required this.kind});
+  final String kind;
+
+  /// زر الإعدادات بشريط القسم
+  static Widget button(BuildContext context, String kind) => IconButton(
+    key: ValueKey('section_settings_$kind'),
+    tooltip: context.tr('settings_title'),
+    icon: const Icon(Icons.settings_rounded),
+    onPressed: () => Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => SectionSettingsScreen(kind: kind)),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final android = defaultTargetPlatform == TargetPlatform.android;
+    final List<Widget> groups = switch (kind) {
+      'prayer' => [
+        _Group(
+          title: context.tr('st_g_calc'),
+          children: [
+            _HubRow(
+              icon: Icons.calculate_rounded,
+              tint: const Color(0xFF4E8FBF),
+              title: context.tr('st_method'),
+              value: context.tr('prayers_method_${s.methodKey}'),
+              onTap: () async {
+                final i = await pickOption(context, context.tr('st_method'), [
+                  for (final m in kCalcMethods)
+                    context.tr('prayers_method_${m.key}'),
+                ], kCalcMethods.indexWhere((m) => m.key == s.methodKey));
+                if (i != null) s.setMethod(kCalcMethods[i].key);
+              },
+            ),
+            _HubSwitch(
+              icon: Icons.wb_sunny_rounded,
+              tint: const Color(0xFFD4A24C),
+              title: context.tr('st_asr_later'),
+              subtitle: context.tr('st_asr_later_hint'),
+              value: s.hanafiAsr,
+              onChanged: s.setHanafiAsr,
+            ),
+            _HubRow(
+              icon: Icons.tune_rounded,
+              tint: const Color(0xFF6F8A9E),
+              title: context.tr('st_offsets'),
+              value: s.offsets.values.any((v) => v != 0)
+                  ? context.tr('st_offsets_changed')
+                  : null,
+              page: const _OffsetsPage(),
+            ),
+            // يوم زايد أو ناقص حسب إعلان بلده (للتاريخ الهجري ورمضان والصيام)
+            const HijriOffsetTile(),
+            _HubSwitch(
+              key: const ValueKey('fb_show'),
+              icon: Icons.do_not_disturb_on_rounded,
+              tint: const Color(0xFFB5654F),
+              title: context.tr('fb_show'),
+              value: s.forbiddenOn,
+              onChanged: s.setForbidden,
+            ),
+          ],
+        ),
+        _Group(
+          title: context.tr('st_notifications'),
+          children: [
+            _HubSwitch(
+              icon: Icons.campaign_rounded,
+              tint: const Color(0xFF3F8F7A),
+              title: context.tr('st_notify_at_adhan'),
+              value: s.notifyAtAdhan,
+              onChanged: s.setNotifyAtAdhan,
+            ),
+            _HubRow(
+              icon: Icons.music_note_rounded,
+              tint: const Color(0xFFC2668A),
+              title: context.tr('st_alert_sounds'),
+              page: const AlertSoundsScreen(),
+            ),
+            if (android)
+              _HubSwitch(
+                icon: Icons.touch_app_rounded,
+                tint: const Color(0xFF4E8FBF),
+                title: context.tr('adhan_buttons_title'),
+                subtitle: context.tr('adhan_buttons_hint'),
+                value: s.adhanButtonsStop,
+                onChanged: (v) async {
+                  await s.setAdhanButtonsStop(v);
+                  if (v && !await SystemService.exactAlarms()) {
+                    if (context.mounted) {
+                      showSnack(context, context.tr('adhan_buttons_exact'));
+                    }
+                  }
+                },
+              ),
+            _HubSwitch(
+              icon: Icons.alarm_rounded,
+              tint: const Color(0xFFD4A24C),
+              title: context.tr('st_notify_before'),
+              subtitle: context.tr('st_before_n', {
+                'n': context.num(s.minutesBefore),
+              }),
+              value: s.notifyBefore,
+              onChanged: s.setNotifyBefore,
+            ),
+            if (s.notifyBefore)
+              _HubRow(
+                icon: Icons.timer_rounded,
+                tint: const Color(0xFFD4A24C),
+                title: context.tr('st_minutes_before'),
+                value: context.tr('minutes_n', {
+                  'n': context.num(s.minutesBefore),
+                }),
+                onTap: () async {
+                  const options = [5, 10, 15, 20, 30];
+                  final i = await pickOption(
+                    context,
+                    context.tr('st_minutes_before'),
+                    [
+                      for (final o in options)
+                        context.tr('minutes_n', {'n': context.num(o)}),
+                    ],
+                    options.indexOf(s.minutesBefore),
+                  );
+                  if (i != null) s.setMinutesBefore(options[i]);
+                },
+              ),
+            if (s.notifyBefore && android)
+              _HubSwitch(
+                icon: Icons.light_mode_rounded,
+                tint: const Color(0xFFD4A24C),
+                title: context.tr('before_wake_title'),
+                subtitle: context.tr('before_wake_hint'),
+                value: s.beforeWake,
+                onChanged: s.setBeforeWake,
+              ),
+            _HubRow(
+              icon: Icons.groups_rounded,
+              tint: const Color(0xFF4E8FBF),
+              title: context.tr('iqama_title'),
+              value: context.tr(s.iqamaOn ? 'st_on' : 'st_off'),
+              page: const IqamaScreen(),
+            ),
+            if (android)
+              _HubRow(
+                icon: Icons.notifications_paused_rounded,
+                tint: const Color(0xFF6F8A9E),
+                title: context.tr('silent_title'),
+                value: context.tr(s.silentOn ? 'st_on' : 'st_off'),
+                page: const SilentScreen(),
+              ),
+            _HubRow(
+              icon: Icons.verified_rounded,
+              tint: const Color(0xFF3F8F7A),
+              title: context.tr('reliability_title'),
+              page: const ReliabilityScreen(),
+            ),
+          ],
+        ),
+      ],
+      'adhkar' => [
+        _Group(
+          title: context.tr('st_g_adhkar'),
+          children: [
+            _HubRow(
+              icon: Icons.nightlight_round,
+              tint: const Color(0xFF7E6BC4),
+              title: context.tr('st_reminders'),
+              subtitle: context.tr('st_reminders_hint'),
+              page: const RemindersScreen(),
+            ),
+            _HubSwitch(
+              key: const ValueKey('adhkar_auto_next'),
+              icon: Icons.keyboard_double_arrow_down_rounded,
+              tint: const Color(0xFF7E6BC4),
+              title: context.tr('adhkar_auto_next'),
+              subtitle: context.tr('adhkar_auto_next_hint'),
+              value: s.adhkarAutoNext,
+              onChanged: s.setAdhkarAutoNext,
+            ),
+          ],
+        ),
+      ],
+      'listen_mushaf' => [
+        _Group(
+          title: context.tr('ltile_with_mushaf'),
+          children: [
+            _HubSwitch(
+              icon: Icons.menu_book_rounded,
+              tint: const Color(0xFF6F8A9E),
+              title: context.tr('follow_audio'),
+              subtitle: context.tr('follow_audio_hint'),
+              value: s.followAudio,
+              onChanged: s.setFollowAudio,
+            ),
+            _HubSwitch(
+              key: const ValueKey('ayah_keep_switch'),
+              icon: Icons.download_for_offline_rounded,
+              tint: const Color(0xFF6F8A9E),
+              title: context.tr('ayah_keep'),
+              subtitle: context.tr('ayah_keep_hint'),
+              value: s.ayahKeep,
+              onChanged: s.setAyahKeep,
+            ),
+            _HubSwitch(
+              icon: Icons.data_saver_on_rounded,
+              tint: const Color(0xFF6F8A9E),
+              title: context.tr('ayah_save_data'),
+              subtitle: context.tr('ayah_save_data_hint'),
+              value: s.ayahSaveData,
+              onChanged: s.setAyahSaveData,
+            ),
+          ],
+        ),
+      ],
+      'listen_audio' => [
+        _Group(
+          title: context.tr('ltile_audio_only'),
+          children: const [_AudioDownloadsTile()],
+        ),
+      ],
+      'quran' => [
+        _Group(
+          title: context.tr('st_quran'),
+          children: [
+            _HubRow(
+              key: const ValueKey('mushafs_hub'),
+              icon: Icons.download_for_offline_rounded,
+              tint: const Color(0xFF3F8F7A),
+              title: context.tr('mushafs_title'),
+              subtitle: context.tr('mushafs_hint'),
+              page: const _MushafsPage(),
+            ),
+            _OfflineTile(ids: [s.translationId, s.tafsirId]),
+          ],
+        ),
+      ],
+      _ => const [],
+    };
+    return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
+      appBar: JAppBar(title: Text(context.tr('settings_title'))),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 30),
+        children: groups,
       ),
     );
   }

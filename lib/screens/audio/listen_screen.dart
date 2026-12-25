@@ -13,6 +13,7 @@ import '../../widgets/icon_tile.dart';
 import '../quran/quran_reader_screen.dart';
 import '../tarteel/tarteel_recordings_screen.dart';
 import 'live_screen.dart';
+import '../settings_screen.dart' show SectionSettingsScreen;
 import 'reciter_screen.dart';
 import 'tajweed_section.dart';
 import '../../widgets/app_bar.dart';
@@ -127,7 +128,15 @@ class _ListenSectionScreenState extends State<ListenSectionScreen> {
     };
     return Scaffold(
       bottomNavigationBar: const PlayerBar(),
-      appBar: JAppBar(title: Text(context.tr(_titleKey))),
+      appBar: JAppBar(
+        title: Text(context.tr(_titleKey)),
+        actions: [
+          if (mode == 'mushaf')
+            SectionSettingsScreen.button(context, 'listen_mushaf'),
+          if (mode == 'audio')
+            SectionSettingsScreen.button(context, 'listen_audio'),
+        ],
+      ),
       body:
           simple ??
           FutureBuilder<List<Reciter>>(

@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:aljoodi/screens/audio/listen_screen.dart';
 import 'package:aljoodi/screens/quran/verse_sheet.dart';
 import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
+import 'package:aljoodi/screens/settings_screen.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -321,6 +322,41 @@ void main() {
           await t.drag(find.byType(ListView).first, const Offset(0, -250));
           await t.pump(const Duration(milliseconds: 300));
         },
+      );
+    });
+  }
+
+  testWidgets('l1145_home', (t) async {
+    await shot(
+      t,
+      'l1145_home',
+      {'language': 'ar'},
+      null,
+      size: const Size(360, 2000),
+      before: (t) async {
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -900));
+        await t.pump(const Duration(milliseconds: 400));
+      },
+    );
+  });
+
+  for (final k in [
+    'general',
+    'prayer',
+    'adhkar',
+    'listen_mushaf',
+    'listen_audio',
+    'quran',
+  ]) {
+    testWidgets('l1145_settings_$k', (t) async {
+      await shot(
+        t,
+        'l1145_settings_$k',
+        {'language': 'ar'},
+        k == 'general'
+            ? const SettingsScreen()
+            : SectionSettingsScreen(kind: k),
+        size: Size(360, k == 'general' || k == 'prayer' ? 1500 : 720),
       );
     });
   }

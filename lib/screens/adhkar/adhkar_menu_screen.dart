@@ -4,6 +4,7 @@ import '../../data/adhkar_data.dart';
 import '../../l10n/strings.dart';
 import '../../theme/app_theme.dart';
 import '../../services/settings_service.dart';
+import '../settings_screen.dart' show SectionSettingsScreen;
 import '../../widgets/common.dart';
 import '../../widgets/scene_art.dart';
 import '../tasbeeh_screen.dart';
@@ -96,6 +97,7 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
       appBar: JAppBar(
         title: Text(context.tr('adhkar_title')),
         actions: [
+          SectionSettingsScreen.button(context, 'adhkar'),
           IconButton(
             tooltip: context.tr(
               cards ? 'adhkar_view_list' : 'adhkar_view_cards',
