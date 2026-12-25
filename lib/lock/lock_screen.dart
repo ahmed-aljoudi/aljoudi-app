@@ -291,15 +291,20 @@ class _ClockFace extends StatelessWidget {
         ),
         Text(
           context.tr('lock_next_title'),
-          style: const TextStyle(color: Colors.white70, fontSize: 18),
+          style: const TextStyle(
+            color: Colors.white70,
+            fontSize: 18,
+            height: 1.0,
+          ),
         ),
-        const SizedBox(height: 4),
+        // الصلاة القادمة واسمها ووقتها مجموعة وحدة قريبة (أحمد ٢٥ ك١)
         FittedBox(
           child: Text(
             context.prayer(next.prayer),
             style: TextStyle(
               color: color,
               fontSize: 48,
+              height: 1.15,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -309,6 +314,7 @@ class _ClockFace extends StatelessWidget {
           style: const TextStyle(
             color: Colors.white,
             fontSize: 34,
+            height: 1.0,
             fontWeight: FontWeight.w600,
           ),
         ),
