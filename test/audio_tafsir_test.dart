@@ -184,9 +184,14 @@ void main() {
       find.descendant(of: bar, matching: find.text('الإخلاص')),
       findsNothing,
     );
+    // ولا اسم القارئ ولا الدائرة: بس «التفسير» والأزرار
     expect(
       find.descendant(of: bar, matching: find.text('القارئ')),
-      findsOneWidget,
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: bar, matching: find.byType(CircleAvatar)),
+      findsNothing,
     );
     PlayerService.now.value = null;
     await t.pump(const Duration(milliseconds: 300));

@@ -807,12 +807,8 @@ class _SoftTasbeehState extends State<SoftTasbeeh> {
                   context.num(total),
                   const ValueKey('lock_tasbeeh_total'),
                 ),
-                const SizedBox(width: 14),
-                small(
-                  context.tr('soft_target'),
-                  '${context.num(inRound)} / ${context.num(t)}',
-                  const ValueKey('soft_target_card'),
-                ),
+                // مربع «الدورة» انشال (أحمد ٢٥ ك١: «خلي العدد والمجموع
+                // وتصفير وصوت وخلص»)
               ],
             ),
             const SizedBox(height: 6),

@@ -158,6 +158,22 @@ void main() {
     },
   );
 
+  testWidgets(
+    '«مربعات» السبحة: العدد والمجموع والتصفير والصوت بس (بلا الدورة)',
+    (t) async {
+      final s = await settingsWith({'lockScreenStyle': 'soft'});
+      await pump(t, s, const LockScreenPage());
+      await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('soft_target_card')), findsNothing);
+      expect(find.text(kStringsAr['soft_target']!), findsNothing);
+      expect(find.byKey(const ValueKey('lock_tasbeeh_total')), findsOneWidget);
+      expect(find.byKey(const ValueKey('lock_tasbeeh_reset')), findsOneWidget);
+      expect(find.byKey(const ValueKey('lock_tasbeeh_sound')), findsOneWidget);
+      expect(find.byKey(const ValueKey('soft_tap_button')), findsOneWidget);
+    },
+  );
+
   testWidgets('«مربعات»: مربع الاستماع بمكان النسبة يتحكم بالمشغّل', (t) async {
     const ch = MethodChannel('aljoodi/lock_media');
     final calls = <String>[];

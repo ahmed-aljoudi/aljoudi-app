@@ -30,15 +30,19 @@ class MiniPlayer extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: 20,
-                    backgroundColor: AppColors.accent,
-                    child: Icon(
-                      np.isLive ? Icons.sensors : Icons.graphic_eq,
-                      color: AppColors.primary,
+                  // بالمصحف (titleSlot): بس «التفسير» والأزرار، بلا دائرة ولا اسم
+                  // (أحمد ٢٥ ك١: «شيله الاسم وشيل دائره جوزية لي بصفها»)
+                  if (titleSlot == null) ...[
+                    CircleAvatar(
+                      radius: 20,
+                      backgroundColor: AppColors.accent,
+                      child: Icon(
+                        np.isLive ? Icons.sensors : Icons.graphic_eq,
+                        color: AppColors.primary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
+                    const SizedBox(width: 10),
+                  ],
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,15 +59,16 @@ class MiniPlayer extends StatelessWidget {
                                 color: AppColors.primary,
                               ),
                             ),
-                        Text(
-                          np.isLive ? context.tr('live_now') : np.subtitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: AppColors.textSoft,
+                        if (titleSlot == null)
+                          Text(
+                            np.isLive ? context.tr('live_now') : np.subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: AppColors.textSoft,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
