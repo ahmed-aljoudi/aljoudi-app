@@ -66,7 +66,14 @@ class AppInfo {
       yield const LicenseEntryWithLineBreaks(
         ['الأذان داخل التطبيق - Built-in adhan recordings'],
         'Calm adhan: "Beautiful adhan" by Adam-synagda, Wikimedia Commons, CC0 1.0.\n'
-        'Fajr adhan, Masjid al-Haram: by forrecordings, Internet Archive, CC0 1.0.',
+        'Fajr adhan, Masjid al-Haram: by forrecordings, Internet Archive, CC0 1.0.\n'
+        'Fajr adhan, Besim Azemi (Sweden): "Eid al-Fitr Fajr azan at Malmö '
+        'Mosque - 19 August 2012", Islamic Center Malmö, Wikimedia Commons, '
+        'CC BY 3.0 - https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm\n'
+        'Changes: audio only, the supplication after the adhan cut off, one channel.\n'
+        'Adhan, Asim Javed: "ICR Friday prayer 1st adhan, 17th May 2024" by '
+        'Asim Javed, Internet Archive, CC0 1.0 - '
+        'https://archive.org/details/icr-friday-prayer-1st-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed',
       );
       yield const LicenseEntryWithLineBreaks(
         ['أذانات تنزل بضغطة - Downloadable adhan recordings'],

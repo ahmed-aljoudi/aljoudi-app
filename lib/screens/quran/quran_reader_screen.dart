@@ -1111,6 +1111,27 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
               );
             },
           ),
+          // وقت الاستماع: «التفسير» بالصوت للسورة اللي ديقرأها القارئ هسه،
+          // بضغطة وحدة على شريط التشغيل (أحمد ٢٥ ك١)
+          ValueListenableBuilder<(int, int)?>(
+            valueListenable: PlayerService.playingAyah,
+            builder: (context, a, _) {
+              final surah = a?.$1 ?? np.surah;
+              if (surah == null && PlayerService.playingUrl.value == null) {
+                return const SizedBox.shrink();
+              }
+              return Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 12, top: 2),
+                  child: AudioTafsirButton(
+                    surah: surah ?? _firstSeg.surah,
+                    compact: true,
+                  ),
+                ),
+              );
+            },
+          ),
           SafeArea(
             top: false,
             bottom: bar == null,

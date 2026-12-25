@@ -96,7 +96,7 @@ void main() {
     ]) {
       final p = Tajweed.parse(src);
       expect(Tajweed.hasOrphanMark(p), isFalse, reason: src);
-      expect(p.any((x) => x.rule != null), isTrue, reason: src);
+      // ٢٥ ك١: المدّ بعد حرف ما يتصل ينعرض بدون لون (حتى ماكو دائرة)
     }
   });
 

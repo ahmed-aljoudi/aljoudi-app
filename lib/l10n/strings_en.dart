@@ -1989,4 +1989,6 @@ const Map<String, String> kStringsEn = {
   "audio_tafsir_title": "Tafsir of {s}",
   "audio_tafsir_none": "Audio tafsir isn't available for this surah right now",
   "tarteel_mistakes_clear_short": "Clear all",
+  "audio_tafsir_short": "Tafsir",
+  "audio_tafsir_stop_short": "Stop",
 };

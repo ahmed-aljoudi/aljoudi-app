@@ -298,7 +298,11 @@ class MediaApi {
   static Future<(String, String)?> audioTafsirFor(int surah) async {
     final list = await audioTafsirs();
     if (list.isEmpty) return null;
-    final (id, name) = list.first;
+    // ٢٥ ك١ (أحمد): «المختصر في التفسير» أول إذا موجود بالصوت، وإلا أول تفسير
+    final (id, name) = list.firstWhere(
+      (e) => e.$2.contains('المختصر'),
+      orElse: () => list.first,
+    );
     final data = await _getJson(
       '/tafsir?tafsir=$id&sura=$surah&language=ar',
       'tafsir_audio_${id}_$surah',

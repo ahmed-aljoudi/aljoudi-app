@@ -272,7 +272,71 @@ class Tajweed {
       i++;
     }
     flush();
-    return _keepMarksWithLetters(out);
+    return _noSplitAfterNonJoining(_keepMarksWithLetters(_dropBadTatweel(out)));
+  }
+
+  /// حروف ما تتصل بالحرف اللي بعدها (ا د ذ ر ز و ة ء وأخواتها)
+  static bool _nonJoining(int c) =>
+      c == 0x0621 || // ء
+      (c >= 0x0622 && c <= 0x0625) || // آ أ ؤ إ
+      c == 0x0627 || // ا
+      c == 0x0629 || // ة
+      (c >= 0x062F && c <= 0x0632) || // د ذ ر ز
+      c == 0x0648 || // و
+      c == 0x0671 || // ٱ
+      c == 0x0672 ||
+      c == 0x0673 ||
+      c == 0x0675;
+
+  /// خدمة التجويد تكتب المدّ «ـٰ» (تطويل + ألف صغيرة). بعد حرف ما يتصل
+  /// (مثل الواو بـ ٱلصَّلَوٰةَ والراء بـ إِسْرَٰٓءِيلَ والذال بـ ذَٰلِكَ) التطويل
+  /// ما إله مكان، والموبايل يرسم بداله دائرة منقطة. مصحف المدينة نفسه ما بي
+  /// تطويل هنا، فنشيله ونخلي الألف الصغيرة على حرفها.
+  static List<TajweedPiece> _dropBadTatweel(List<TajweedPiece> pieces) {
+    final out = <TajweedPiece>[];
+    var prevBase = -1;
+    for (final p in pieces) {
+      final b = StringBuffer();
+      final t = p.text;
+      for (var i = 0; i < t.length; i++) {
+        final c = t.codeUnitAt(i);
+        if (c == 0x0640 && (prevBase == -1 || _nonJoining(prevBase))) {
+          continue;
+        }
+        b.write(t[i]);
+        if (!_isMark(c) && c != 0x0640) prevBase = c;
+      }
+      if (b.isNotEmpty) out.add(TajweedPiece(b.toString(), p.rule));
+    }
+    return out;
+  }
+
+  /// حماية ثانية: قطعة ملوّنة تبدي بحرف ما يتصل ويا علاماته بس (مثل «وٰ»)
+  /// نخليها بلون الكلام اللي قبلها، حتى ماكو أي فاصل لون جوه هاي الكلمة.
+  /// الألف الصغيرة تبقى بمكانها، بس بدون لون المدّ.
+  static List<TajweedPiece> _noSplitAfterNonJoining(List<TajweedPiece> pieces) {
+    final out = <TajweedPiece>[];
+    for (final p in pieces) {
+      final t = p.text;
+      final runes = t.runes.toList();
+      final onlyOneBase =
+          runes.isNotEmpty &&
+          _nonJoining(runes.first) &&
+          runes.skip(1).every((c) => _isMark(c)) &&
+          runes.skip(1).contains(0x0670);
+      if (p.rule != null && onlyOneBase && out.isNotEmpty) {
+        final prev = out.removeLast();
+        out.add(TajweedPiece(prev.text + t, prev.rule));
+        continue;
+      }
+      if (out.isNotEmpty && out.last.rule == p.rule) {
+        final prev = out.removeLast();
+        out.add(TajweedPiece(prev.text + t, p.rule));
+        continue;
+      }
+      out.add(p);
+    }
+    return out;
   }
 
   /// علامة تتركّب على الحرف اللي قبلها (حركة، ألف صغيرة، مدّ، علامات المصحف)

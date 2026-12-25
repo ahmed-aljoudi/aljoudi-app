@@ -1,5 +1,7 @@
 // 1.14.1: «اسمع تفسير السورة» من mp3quran.net (التفسير الصوتي)
+import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/screens/quran/verse_sheet.dart';
+import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/services/media_api.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
@@ -121,5 +123,56 @@ void main() {
       find.text('التفسير الصوتي ما متوفر لهاي السورة هسه'),
       findsOneWidget,
     );
+  });
+
+  test('«المختصر» أول إذا موجود بالتفاسير الصوتية', () {
+    final list = MediaApi.parseAudioTafsirs({
+      'tafasir': [
+        {'id': 1, 'name': 'الخلاصة من تفسير الطبري'},
+        {'id': 7, 'name': 'المختصر في التفسير'},
+      ],
+    });
+    final pick = list.firstWhere(
+      (e) => e.$2.contains('المختصر'),
+      orElse: () => list.first,
+    );
+    expect(pick.$1, 7);
+  });
+
+  testWidgets('زر «التفسير» بالشريط الفوك يطلع بس وقت الاستماع (١.١٤.٣)', (
+    t,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'language': 'ar',
+      'onboardingDone': true,
+      'printedOffered': true,
+      'quranFullScreen': false,
+    });
+    final s = SettingsService(await SharedPreferences.getInstance());
+    await t.binding.setSurfaceSize(const Size(412, 900));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    addTearDown(() {
+      PlayerService.now.value = null;
+      PlayerService.playingAyah.value = null;
+    });
+    await t.pumpWidget(
+      AppScope(
+        settings: s,
+        child: const MaterialApp(home: QuranReaderScreen(initialPage: 604)),
+      ),
+    );
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsNothing);
+    PlayerService.now.value = const NowPlaying('الإخلاص', 'القارئ', surah: 112);
+    PlayerService.playingAyah.value = (112, 1);
+    await t.pump(const Duration(milliseconds: 300));
+    // دكّة خفيفة تطلّع الشريط الفوك
+    await t.tapAt(const Offset(206, 450));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsOneWidget);
+    expect(find.text('التفسير'), findsWidgets);
+    PlayerService.now.value = null;
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsNothing);
   });
 }

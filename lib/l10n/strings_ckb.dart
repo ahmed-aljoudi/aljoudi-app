@@ -2085,4 +2085,6 @@ const Map<String, String> kStringsCkb = {
   "audio_tafsir_title": "تەفسیری {s}",
   "audio_tafsir_none": "تەفسیری دەنگی بۆ ئەم سوورەتە ئێستا نییە",
   "tarteel_mistakes_clear_short": "سڕینەوەی هەموو",
+  "audio_tafsir_short": "تەفسیر",
+  "audio_tafsir_stop_short": "ڕاگرتن",
 };

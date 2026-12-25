@@ -336,7 +336,7 @@ class _VerseSheetState extends State<VerseSheet> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // تفسير السورة بالصوت، والتشغيل والإيقاف بنفس الزر
-                      _AudioTafsirButton(surah: widget.surah),
+                      AudioTafsirButton(surah: widget.surah),
                       const SizedBox(height: 8),
                       _EditionText(
                         key: ValueKey('t${s.tafsirId}'),
@@ -934,14 +934,21 @@ class _AyahRulesSheetState extends State<AyahRulesSheet> {
 }
 
 /// «اسمع تفسير السورة»: تفسير صوتي من mp3quran.net. نفس الزر يشغّل ويوكّف
-class _AudioTafsirButton extends StatefulWidget {
-  const _AudioTafsirButton({required this.surah});
+/// «اسمع تفسير السورة» بالصوت. [compact]: للشريط الفوك وقت الاستماع
+/// (أحمد ٢٥ ك١: ضغطة وحدة تشغّل تفسير السورة اللي ديقرأها القارئ هسه).
+class AudioTafsirButton extends StatefulWidget {
+  const AudioTafsirButton({
+    super.key,
+    required this.surah,
+    this.compact = false,
+  });
   final int surah;
+  final bool compact;
   @override
-  State<_AudioTafsirButton> createState() => _AudioTafsirButtonState();
+  State<AudioTafsirButton> createState() => AudioTafsirButtonState();
 }
 
-class _AudioTafsirButtonState extends State<_AudioTafsirButton> {
+class AudioTafsirButtonState extends State<AudioTafsirButton> {
   bool _busy = false;
   String? _url;
 
@@ -985,6 +992,23 @@ class _AudioTafsirButtonState extends State<_AudioTafsirButton> {
     valueListenable: PlayerService.playingUrl,
     builder: (context, playing, _) {
       final on = _url != null && playing == _url;
+      if (widget.compact) {
+        return TextButton.icon(
+          key: const ValueKey('audio_tafsir_bar'),
+          onPressed: _busy ? null : _tap,
+          icon: _busy
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Icon(on ? Icons.stop_rounded : Icons.headphones_rounded),
+          label: Text(
+            context.tr(on ? 'audio_tafsir_stop_short' : 'audio_tafsir_short'),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        );
+      }
       return OutlinedButton.icon(
         key: const ValueKey('audio_tafsir'),
         onPressed: _busy ? null : _tap,

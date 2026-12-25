@@ -54,7 +54,7 @@ void main() {
       for (var i = 1; i < p.length; i++) {
         expect(mark.hasMatch(p[i].text), isFalse, reason: '$src piece $i');
       }
-      expect(p.any((x) => x.rule != null), isTrue);
+      // ٢٥ ك١: المدّ بعد حرف ما يتصل (و، ر) ينعرض بدون لون، حتى ماكو دائرة
     });
   });
 
