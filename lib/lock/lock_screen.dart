@@ -189,7 +189,13 @@ class _ClockFace extends StatelessWidget {
     final face = LockScreenPage.faces.contains(s.lockScreenFace)
         ? s.lockScreenFace
         : 'dial';
-    final countdown = Arabic.countdown(left, arabicDigits: context.isAr);
+    // بدون صفر زايد بأول الساعات: «١:١٩:٠٤» مو «٠١:١٩:٠٤» (أحمد ٢٥ ك١)
+    var countdown = Arabic.countdown(left, arabicDigits: context.isAr);
+    if (countdown.length > 1 &&
+        (countdown.startsWith('0') || countdown.startsWith('٠')) &&
+        countdown[1] != ':') {
+      countdown = countdown.substring(1);
+    }
     final size = MediaQuery.of(context).size;
     final dial = math.min(size.width * 0.86, size.height * 0.5);
 
@@ -235,10 +241,24 @@ class _ClockFace extends StatelessWidget {
           child: CustomPaint(
             painter: LockDialPainter(remaining: 1 - frac, color: color),
             child: Center(
-              child: _BigCount(
-                text: countdown,
-                color: Colors.white,
-                size: dial * 0.2,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _BigCount(
+                    text: countdown,
+                    color: Colors.white,
+                    size: dial * 0.2,
+                  ),
+                  // «الوقت المتبقي» جوه الدائرة تحت الأرقام
+                  Text(
+                    context.tr('home_time_left'),
+                    key: const ValueKey('lock_time_left_in_dial'),
+                    style: TextStyle(
+                      color: Colors.white60,
+                      fontSize: dial * 0.055,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -323,10 +343,11 @@ class _ClockFace extends StatelessWidget {
             child: FittedBox(fit: BoxFit.scaleDown, child: clock),
           ),
         ),
-        Text(
-          context.tr('home_time_left'),
-          style: const TextStyle(color: Colors.white60, fontSize: 16),
-        ),
+        if (face != 'dial')
+          Text(
+            context.tr('home_time_left'),
+            style: const TextStyle(color: Colors.white60, fontSize: 16),
+          ),
         const SizedBox(height: 8),
       ],
     );
@@ -352,7 +373,6 @@ class _BigCount extends StatelessWidget {
       fontSize: size,
       fontWeight: FontWeight.w300,
       letterSpacing: 1.5,
-      fontFeatures: const [FontFeature.tabularFigures()],
     ),
   );
 }
