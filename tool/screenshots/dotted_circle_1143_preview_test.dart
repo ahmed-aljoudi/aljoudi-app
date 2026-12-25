@@ -413,4 +413,104 @@ void main() {
       },
     ),
   );
+  testWidgets(
+    'lock_style_neon_clock',
+    (t) => shot(t, 'lock_style_neon_clock', {
+      'colorTheme': 'teal',
+      'lockScreenFace': 'dial',
+      'lockScreenStyle': 'neon',
+    }, const LockScreenPage()),
+  );
+  testWidgets(
+    'lock_style_neon_tasbeeh',
+    (t) => shot(
+      t,
+      'lock_style_neon_tasbeeh',
+      {
+        'colorTheme': 'teal',
+        'lockScreenStyle': 'neon',
+        'tasbeeh': '{"subhan":21,"hamd":33,"akbar":12}',
+      },
+      const LockScreenPage(),
+      before: (t) async {
+        await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+        await t.pump(const Duration(milliseconds: 900));
+      },
+    ),
+  );
+  testWidgets(
+    'lock_style_gold_clock',
+    (t) => shot(t, 'lock_style_gold_clock', {
+      'colorTheme': 'teal',
+      'lockScreenFace': 'dial',
+      'lockScreenStyle': 'gold',
+    }, const LockScreenPage()),
+  );
+  testWidgets(
+    'lock_style_gold_tasbeeh',
+    (t) => shot(
+      t,
+      'lock_style_gold_tasbeeh',
+      {
+        'colorTheme': 'teal',
+        'lockScreenStyle': 'gold',
+        'tasbeeh': '{"subhan":21,"hamd":33,"akbar":12}',
+      },
+      const LockScreenPage(),
+      before: (t) async {
+        await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+        await t.pump(const Duration(milliseconds: 900));
+      },
+    ),
+  );
+  testWidgets(
+    'lock_style_day_clock',
+    (t) => shot(t, 'lock_style_day_clock', {
+      'colorTheme': 'teal',
+      'lockScreenFace': 'dial',
+      'lockScreenStyle': 'day',
+    }, const LockScreenPage()),
+  );
+  testWidgets(
+    'lock_style_day_tasbeeh',
+    (t) => shot(
+      t,
+      'lock_style_day_tasbeeh',
+      {
+        'colorTheme': 'teal',
+        'lockScreenStyle': 'day',
+        'tasbeeh': '{"subhan":21,"hamd":33,"akbar":12}',
+      },
+      const LockScreenPage(),
+      before: (t) async {
+        await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+        await t.pump(const Duration(milliseconds: 900));
+      },
+    ),
+  );
+  testWidgets(
+    'lock_style_glass_clock',
+    (t) => shot(t, 'lock_style_glass_clock', {
+      'colorTheme': 'teal',
+      'lockScreenFace': 'dial',
+      'lockScreenStyle': 'glass',
+    }, const LockScreenPage()),
+  );
+  testWidgets(
+    'lock_style_glass_tasbeeh',
+    (t) => shot(
+      t,
+      'lock_style_glass_tasbeeh',
+      {
+        'colorTheme': 'teal',
+        'lockScreenStyle': 'glass',
+        'tasbeeh': '{"subhan":21,"hamd":33,"akbar":12}',
+      },
+      const LockScreenPage(),
+      before: (t) async {
+        await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+        await t.pump(const Duration(milliseconds: 900));
+      },
+    ),
+  );
 }

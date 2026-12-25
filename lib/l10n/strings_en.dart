@@ -1997,4 +1997,8 @@ const Map<String, String> kStringsEn = {
   "lockscreen_style_men": "Classic men",
   "lockscreen_style_women": "Women",
   "lockscreen_style_color_hint": "Colours change only in the Original design",
+  "lockscreen_style_neon": "Neon",
+  "lockscreen_style_gold": "Gold",
+  "lockscreen_style_day": "Daylight",
+  "lockscreen_style_glass": "Glass",
 };

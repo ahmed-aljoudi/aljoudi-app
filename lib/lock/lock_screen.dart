@@ -59,8 +59,27 @@ class LockStyle {
     required this.tickShort,
     this.tasbeehLook,
     this.bead,
+    this.fg = Colors.white,
+    this.fgSoft = Colors.white70,
+    this.glow = false,
+    this.panel,
+    this.dialEdge = const Color(0xFF3A3A40),
   });
   final String id;
+
+  /// لون الكتابة الأساسي والخفيف (أبيض بالغامق، كحلي بالنهاري)
+  final Color fg;
+  final Color fgSoft;
+
+  /// قوس القرص يضوي (مثل النيون)
+  final bool glow;
+
+  /// خلفية مربع المسبحة (null = الغامق المعتاد)
+  final List<Color>? panel;
+  final Color dialEdge;
+
+  /// التصميم اللي ديرسم هسه (الشاشة وحدة، فيكفي واحد)
+  static LockStyle current = all.first;
 
   /// الخلفية من فوك لجوه
   final List<Color> bg;
@@ -118,6 +137,61 @@ class LockStyle {
       tasbeehLook: 'disc',
       bead: Color(0xFFF4A6BE),
     ),
+    // نيون: كحلي غامق ويا قوس بنفسجي يضوي، والمسبحة دائرة خرز سماوي
+    LockStyle(
+      id: 'neon',
+      bg: [Color(0xFF060A1C), Color(0xFF0E1433)],
+      accent: Color(0xFFB59CFF),
+      dial: [Color(0xFF151B3D), Color(0xFF070A1A)],
+      tickLong: Color(0xFF67E8F9),
+      tickShort: Color(0xFF2B3A66),
+      tasbeehLook: 'ring',
+      bead: Color(0xFF67E8F9),
+      glow: true,
+      dialEdge: Color(0xFF67E8F9),
+    ),
+    // ذهبي: أسود دافي ويا ذهبي، والمسبحة دائرة خرز ذهبي
+    LockStyle(
+      id: 'gold',
+      bg: [Color(0xFF050403), Color(0xFF16100A)],
+      accent: Color(0xFFE7B65C),
+      dial: [Color(0xFF221A10), Color(0xFF070605)],
+      tickLong: Color(0xFFB08D4E),
+      tickShort: Color(0xFF4A3B22),
+      tasbeehLook: 'ring',
+      bead: Color(0xFFE7B65C),
+      fgSoft: Color(0xFFCDBB98),
+      dialEdge: Color(0xFF6B5532),
+    ),
+    // نهاري: فاتح هادي ويا كحلي، والمسبحة خرز أصفر
+    LockStyle(
+      id: 'day',
+      bg: [Color(0xFFEEF0F5), Color(0xFFDCE0EA)],
+      accent: Color(0xFF22348C),
+      dial: [Color(0xFFF7F8FB), Color(0xFFD8DCE6)],
+      tickLong: Color(0xFF7D86A8),
+      tickShort: Color(0xFFBFC4D4),
+      tasbeehLook: 'ring',
+      bead: Color(0xFFF2B300),
+      fg: Color(0xFF1B2552),
+      fgSoft: Color(0xFF5A6286),
+      panel: [Color(0xFFF4F5F9), Color(0xFFE0E3EC)],
+      dialEdge: Color(0xFFC7CBD8),
+    ),
+    // زجاجي: أزرق رمادي ويا مربعات شفافة مثل الزجاج المضبب
+    LockStyle(
+      id: 'glass',
+      bg: [Color(0xFF6A8AA0), Color(0xFF2B4256)],
+      accent: Color(0xFF9FF0E4),
+      dial: [Color(0x40FFFFFF), Color(0x14FFFFFF)],
+      tickLong: Color(0xCCFFFFFF),
+      tickShort: Color(0x55FFFFFF),
+      tasbeehLook: 'disc',
+      bead: Color(0xFF9FF0E4),
+      fgSoft: Color(0xDDFFFFFF),
+      panel: [Color(0x38FFFFFF), Color(0x14FFFFFF)],
+      dialEdge: Color(0x66FFFFFF),
+    ),
   ];
 
   static LockStyle of(String id) =>
@@ -153,6 +227,7 @@ class _LockScreenPageState extends State<LockScreenPage> {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final style = LockStyle.of(s.lockScreenStyle);
+    LockStyle.current = style;
     final color =
         style.accent ??
         LockScreenPage.colors[s.lockScreenColor] ??
@@ -226,7 +301,7 @@ class _Bottom extends StatelessWidget {
             key: const ValueKey('lock_open_app'),
             tooltip: context.tr('lock_open_app'),
             onPressed: onOpenApp,
-            icon: const Icon(Icons.home_rounded, color: Colors.white70),
+            icon: Icon(Icons.home_rounded, color: LockStyle.current.fgSoft),
           ),
           Expanded(
             child: InkWell(
@@ -238,7 +313,10 @@ class _Bottom extends StatelessWidget {
                   Icon(Icons.keyboard_arrow_up_rounded, color: color, size: 30),
                   Text(
                     context.tr('lock_swipe_up'),
-                    style: const TextStyle(color: Colors.white70, fontSize: 14),
+                    style: TextStyle(
+                      color: LockStyle.current.fgSoft,
+                      fontSize: 14,
+                    ),
                   ),
                 ],
               ),
@@ -255,7 +333,10 @@ class _Bottom extends StatelessWidget {
                 curve: Curves.easeOut,
               );
             },
-            icon: const Icon(Icons.swap_horiz_rounded, color: Colors.white70),
+            icon: Icon(
+              Icons.swap_horiz_rounded,
+              color: LockStyle.current.fgSoft,
+            ),
           ),
         ],
       ),
@@ -319,7 +400,7 @@ class _ClockFace extends StatelessWidget {
               child: Text(
                 context.time(now),
                 style: TextStyle(
-                  color: Colors.white,
+                  color: LockStyle.current.fg,
                   fontSize: dial * 0.3,
                   fontWeight: FontWeight.w300,
                 ),
@@ -345,7 +426,7 @@ class _ClockFace extends StatelessWidget {
                 children: [
                   _BigCount(
                     text: countdown,
-                    color: Colors.white,
+                    color: LockStyle.current.fg,
                     size: dial * 0.2,
                   ),
                   // «الوقت المتبقي» جوه الدائرة تحت الأرقام
@@ -353,7 +434,7 @@ class _ClockFace extends StatelessWidget {
                     context.tr('home_time_left'),
                     key: const ValueKey('lock_time_left_in_dial'),
                     style: TextStyle(
-                      color: Colors.white60,
+                      color: LockStyle.current.fgSoft,
                       fontSize: dial * 0.055,
                     ),
                   ),
@@ -383,8 +464,8 @@ class _ClockFace extends StatelessWidget {
             child: Text(
               context.time(now),
               key: const ValueKey('lock_now_time'),
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: LockStyle.current.fg,
                 fontSize: 56,
                 fontWeight: FontWeight.w300,
               ),
@@ -394,11 +475,11 @@ class _ClockFace extends StatelessWidget {
           '${Arabic.weekdayFor(now, context.lang)}، $hijriText',
           key: const ValueKey('lock_today'),
           textAlign: TextAlign.center,
-          style: const TextStyle(color: Colors.white, fontSize: 18),
+          style: TextStyle(color: LockStyle.current.fg, fontSize: 18),
         ),
         Text(
           Arabic.gregorianFor(now, context.lang),
-          style: const TextStyle(color: Colors.white60, fontSize: 16),
+          style: TextStyle(color: LockStyle.current.fgSoft, fontSize: 16),
         ),
         // خط خفيف يعزل التاريخ عن الصلاة القادمة (أحمد ٢٥ ك١)
         Container(
@@ -406,12 +487,12 @@ class _ClockFace extends StatelessWidget {
           width: 180,
           height: 1,
           margin: const EdgeInsets.symmetric(vertical: 14),
-          color: Colors.white24,
+          color: LockStyle.current.fgSoft.withValues(alpha: .35),
         ),
         Text(
           context.tr('lock_next_title'),
-          style: const TextStyle(
-            color: Colors.white70,
+          style: TextStyle(
+            color: LockStyle.current.fgSoft,
             fontSize: 18,
             height: 1.0,
           ),
@@ -430,8 +511,8 @@ class _ClockFace extends StatelessWidget {
         ),
         Text(
           context.time(next.time),
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: LockStyle.current.fg,
             fontSize: 34,
             height: 1.0,
             fontWeight: FontWeight.w600,
@@ -445,7 +526,7 @@ class _ClockFace extends StatelessWidget {
         if (face != 'dial')
           Text(
             context.tr('home_time_left'),
-            style: const TextStyle(color: Colors.white60, fontSize: 16),
+            style: TextStyle(color: LockStyle.current.fgSoft, fontSize: 16),
           ),
         const SizedBox(height: 8),
       ],
@@ -514,7 +595,7 @@ class LockDialPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2
-        ..color = const Color(0xFF3A3A40),
+        ..color = style.dialEdge,
     );
     // الشرطات
     const ticks = 120;
@@ -545,6 +626,9 @@ class LockDialPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = r * 0.12
           ..strokeCap = StrokeCap.butt
+          ..maskFilter = style.glow
+              ? const MaskFilter.blur(BlurStyle.solid, 10)
+              : null
           ..shader = SweepGradient(
             endAngle: sweep,
             colors: [color.withValues(alpha: 0.15), color],
@@ -621,9 +705,9 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
                 tooltip: context.tr('tasbeeh_title'),
                 onPressed: () =>
                     setState(() => _i = (_i + all.length - 1) % all.length),
-                icon: const Icon(
+                icon: Icon(
                   Icons.chevron_right_rounded,
-                  color: Colors.white70,
+                  color: LockStyle.current.fgSoft,
                   size: 34,
                 ),
               ),
@@ -645,9 +729,9 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
               IconButton(
                 tooltip: context.tr('tasbeeh_title'),
                 onPressed: () => setState(() => _i = (_i + 1) % all.length),
-                icon: const Icon(
+                icon: Icon(
                   Icons.chevron_left_rounded,
-                  color: Colors.white70,
+                  color: LockStyle.current.fgSoft,
                   size: 34,
                 ),
               ),
@@ -670,6 +754,8 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
                   sound: s.lockTasbeehBead,
                 ),
                 plain: true,
+                panel: widget.style.panel,
+                ink: widget.style.fg,
               ),
             ),
           ),
@@ -678,7 +764,7 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
             '${context.tr('tasbeeh_total')}: ${context.num(total)}',
             key: const ValueKey('lock_tasbeeh_total'),
             style: TextStyle(
-              color: Colors.white,
+              color: LockStyle.current.fg,
               fontSize: big * 0.09,
               fontWeight: FontWeight.w300,
             ),
@@ -690,13 +776,16 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
               TextButton.icon(
                 key: const ValueKey('lock_tasbeeh_reset'),
                 onPressed: count == 0 ? null : () => _reset(s, p),
-                icon: const Icon(
+                icon: Icon(
                   Icons.restart_alt_rounded,
-                  color: Colors.white70,
+                  color: LockStyle.current.fgSoft,
                 ),
                 label: Text(
                   context.tr('tasbeeh_reset'),
-                  style: const TextStyle(color: Colors.white70, fontSize: 16),
+                  style: TextStyle(
+                    color: LockStyle.current.fgSoft,
+                    fontSize: 16,
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -711,13 +800,16 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
                   s.lockTasbeehSound
                       ? Icons.volume_up_rounded
                       : Icons.volume_off_rounded,
-                  color: Colors.white70,
+                  color: LockStyle.current.fgSoft,
                 ),
                 label: Text(
                   context.tr(
                     s.lockTasbeehSound ? 'lock_sound_on' : 'lock_sound_off',
                   ),
-                  style: const TextStyle(color: Colors.white70, fontSize: 16),
+                  style: TextStyle(
+                    color: LockStyle.current.fgSoft,
+                    fontSize: 16,
+                  ),
                 ),
               ),
             ],

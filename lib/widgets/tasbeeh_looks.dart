@@ -69,10 +69,16 @@ class TasbeehLookView extends StatefulWidget {
     required this.onTap,
     this.size = 300,
     this.plain = false,
+    this.panel,
+    this.ink,
   });
 
   /// بس العدّاد (بدون «/ ٣٣» ونقاط الدورات): مسبحة شاشة القفل
   final bool plain;
+
+  /// خلفية المربع ولون العدد (تصاميم شاشة القفل)، وإلا الغامق والأبيض
+  final List<Color>? panel;
+  final Color? ink;
 
   /// ring / disc / amber
   final String look;
@@ -113,13 +119,13 @@ class _TasbeehLookViewState extends State<TasbeehLookView>
     final big = TextStyle(
       fontSize: widget.size * .2,
       fontWeight: FontWeight.w700,
-      color: Colors.white,
+      color: widget.ink ?? Colors.white,
       height: 1,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
     final small = TextStyle(
       fontSize: widget.size * .055,
-      color: Colors.white.withValues(alpha: .7),
+      color: (widget.ink ?? Colors.white).withValues(alpha: .7),
     );
     final number = Column(
       mainAxisSize: MainAxisSize.min,
@@ -166,10 +172,11 @@ class _TasbeehLookViewState extends State<TasbeehLookView>
           height: h + 24,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(32),
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFF1C2026), Color(0xFF0E1013)],
+              colors:
+                  widget.panel ?? const [Color(0xFF1C2026), Color(0xFF0E1013)],
             ),
             boxShadow: const [
               BoxShadow(

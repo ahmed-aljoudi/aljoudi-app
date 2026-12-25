@@ -2077,4 +2077,8 @@ const Map<String, String> kStringsTr = {
   "lockscreen_style_men": "Erkek",
   "lockscreen_style_women": "Kadın",
   "lockscreen_style_color_hint": "Renkler yalnızca Orijinal tasarımda değişir",
+  "lockscreen_style_neon": "Neon",
+  "lockscreen_style_gold": "Altın",
+  "lockscreen_style_day": "Gündüz",
+  "lockscreen_style_glass": "Cam",
 };

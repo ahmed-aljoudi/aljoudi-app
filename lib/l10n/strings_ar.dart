@@ -1925,4 +1925,8 @@ const Map<String, String> kStringsAr = {
   "lockscreen_style_men": "رجالي",
   "lockscreen_style_women": "نسائي",
   "lockscreen_style_color_hint": "الألوان تتغير بس بالتصميم الأصلي",
+  "lockscreen_style_neon": "نيون",
+  "lockscreen_style_gold": "ذهبي",
+  "lockscreen_style_day": "نهاري",
+  "lockscreen_style_glass": "زجاجي",
 };

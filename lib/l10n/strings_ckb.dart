@@ -2093,4 +2093,8 @@ const Map<String, String> kStringsCkb = {
   "lockscreen_style_men": "پیاوانە",
   "lockscreen_style_women": "ئافرەتانە",
   "lockscreen_style_color_hint": "ڕەنگەکان تەنها لە دیزاینی ڕەسەندا دەگۆڕێن",
+  "lockscreen_style_neon": "نیۆن",
+  "lockscreen_style_gold": "زێڕین",
+  "lockscreen_style_day": "ڕۆژانە",
+  "lockscreen_style_glass": "شووشەیی",
 };
