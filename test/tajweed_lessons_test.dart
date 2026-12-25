@@ -106,6 +106,10 @@ void main() {
       ),
     );
     expect(ListenSections.all.length, 6);
+    expect(
+      [for (final e in ListenSections.all) e.$1],
+      ['mushaf', 'tafsir', 'audio', 'tajweed', 'live', 'radio'],
+    );
     expect(find.text('أحكام التجويد'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('listen_mode_tajweed')));
     expect(opened, 'tajweed');

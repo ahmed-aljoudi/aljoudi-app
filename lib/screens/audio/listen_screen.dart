@@ -754,6 +754,13 @@ class ListenSections extends StatelessWidget {
       'lsec_audio_hint',
     ),
     (
+      'tajweed',
+      Icons.school_rounded,
+      'ltile_tajweed',
+      Color(0xFF4F7A4A),
+      'lsec_tajweed_hint',
+    ),
+    (
       'live',
       Icons.live_tv_rounded,
       'ltile_live',
@@ -766,13 +773,6 @@ class ListenSections extends StatelessWidget {
       'ltile_radios',
       Color(0xFF6F8A9E),
       'lsec_radio_hint',
-    ),
-    (
-      'tajweed',
-      Icons.school_rounded,
-      'ltile_tajweed',
-      Color(0xFF4F7A4A),
-      'lsec_tajweed_hint',
     ),
   ];
 
