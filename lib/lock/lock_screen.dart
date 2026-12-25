@@ -281,7 +281,14 @@ class _ClockFace extends StatelessWidget {
           Arabic.gregorianFor(now, context.lang),
           style: const TextStyle(color: Colors.white60, fontSize: 16),
         ),
-        const SizedBox(height: 22),
+        // خط خفيف يعزل التاريخ عن الصلاة القادمة (أحمد ٢٥ ك١)
+        Container(
+          key: const ValueKey('lock_date_divider'),
+          width: 180,
+          height: 1,
+          margin: const EdgeInsets.symmetric(vertical: 14),
+          color: Colors.white24,
+        ),
         Text(
           context.tr('lock_next_title'),
           style: const TextStyle(color: Colors.white70, fontSize: 18),
