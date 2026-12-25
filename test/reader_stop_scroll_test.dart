@@ -149,7 +149,10 @@ void main() {
 
   testWidgets('صفحة السيارة تطلع وبيها الدعاء', (tester) async {
     await pump(tester, const CarDuaScreen());
-    expect(find.textContaining('سُبْحَانَ الَّذِي سَخَّرَ'), findsOneWidget);
+    expect(
+      find.textContaining('سُبْحَانَ الَّذِي سَخَّرَ', skipOffstage: false),
+      findsOneWidget,
+    );
     await finish(tester);
   });
 

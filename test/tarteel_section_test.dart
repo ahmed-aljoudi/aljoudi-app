@@ -299,7 +299,7 @@ void main() {
         const {},
         1800,
       );
-      expect(find.text('حدد الآيات'), findsOneWidget);
+      expect(find.text('حدّد الآيات'), findsOneWidget);
       await tester.ensureVisible(find.byKey(const Key('play_speed_1.25')));
       final chip = tester.widget<ChoiceChip>(
         find.byKey(const Key('play_speed_1.25')),
@@ -313,7 +313,9 @@ void main() {
       await tester.pump();
       expect(s.tarteelAyahRep, 0);
       expect(
-        find.text('الآية تبقى تتكرر لحد ما تنتقل للآية الجاية بنفسك أو توقّف'),
+        find.text(
+          'تبقى الآية تتكرر حتى تنتقل إلى الآية التالية بنفسك أو توقفها',
+        ),
         findsOneWidget,
       );
       tester
@@ -486,7 +488,7 @@ void main() {
       expect(s.isPrayerMuted('dhuhr'), isTrue);
       expect(s.isPrayerMuted('fajr'), isFalse);
       expect(s.notificationKey, isNot(key0));
-      expect(find.text('الظهر صار هزاز بلا صوت'), findsOneWidget);
+      expect(find.text('الظهر أصبح اهتزازًا دون صوت'), findsOneWidget);
       tester
           .widget<IconButton>(find.byKey(const Key('bell_dhuhr')))
           .onPressed!();

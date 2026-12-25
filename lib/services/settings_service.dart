@@ -985,7 +985,7 @@ class SettingsService extends ChangeNotifier {
     final off = kAdhkar
         .firstWhere((c) => c.id == 'travel')
         .items
-        .firstWhere((x) => x.title == 'لما ينزل بمكان', orElse: () => d);
+        .firstWhere((x) => x.title == 'عند النزول في مكان', orElse: () => d);
     await _prefs.setString(
       'carOffTitle',
       Strings.get(language, 'car_off_title'),
@@ -1603,7 +1603,7 @@ class SettingsService extends ChangeNotifier {
             c['id']!,
             c['fajr'] == '1'
                 ? 'أذان الفجر: ${c['name']}'
-                : 'من موبايلك: ${c['name']}',
+                : 'من هاتفك: ${c['name']}',
             c['fajr'] == '1'
                 ? 'Fajr adhan: ${c['name']}'
                 : 'From your phone: ${c['name']}',

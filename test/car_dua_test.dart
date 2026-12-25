@@ -34,7 +34,7 @@ void main() {
     await s.setCarDuaOn(true);
     await s.setCarOffOn(true);
     expect(prefs.getBool('carOffOn'), isTrue);
-    expect(prefs.getString('carOffTitle'), 'لما تنزل بمكان');
+    expect(prefs.getString('carOffTitle'), 'عندما تنزل في مكان');
     expect(prefs.getString('carOffText'), contains('بِكَلِمَاتِ اللَّهِ'));
     expect(SettingsService(prefs).carOffOn, isTrue);
   });

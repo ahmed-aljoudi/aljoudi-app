@@ -64,7 +64,7 @@ void main() {
     // سؤال ١ صح، سؤال ٢ غلط، سؤال ٣ صح
     await t.tap(find.byKey(const ValueKey('lesson_q0_o0')));
     await t.pump();
-    expect(find.text('صح، بارك الله فيك'), findsOneWidget);
+    expect(find.text('صحيح، بارك الله فيك'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('lesson_q1_o1')));
     await t.pump();
     expect(find.textContaining('الجواب الصحيح'), findsOneWidget);
@@ -88,7 +88,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    expect(find.text('خلّصت ١ من ٣٠'), findsOneWidget);
+    expect(find.text('أنهيت ١ من ٣٠'), findsOneWidget);
     expect(find.textContaining('الشهادتان'), findsWidgets);
     await t.tap(find.byKey(const ValueKey('lessons_reset')));
     await t.pumpAndSettle();

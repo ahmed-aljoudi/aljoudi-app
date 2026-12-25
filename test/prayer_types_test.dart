@@ -99,9 +99,14 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.byKey(const ValueKey('pt_duha')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('pt_duha')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('رواه مسلم (٧٢٠)'), findsOneWidget);
+    expect(
+      find.textContaining('رواه مسلم (٧٢٠)', skipOffstage: false),
+      findsOneWidget,
+    );
     // تذكير الضحى مكانه بالإعدادات بس (مو هنا)
     expect(find.byKey(const ValueKey('pt_duha_remind')), findsNothing);
     expect(s.duhaOn, isFalse);

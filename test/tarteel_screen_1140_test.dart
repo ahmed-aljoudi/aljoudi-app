@@ -68,7 +68,7 @@ void main() {
       );
       await t.pump(const Duration(milliseconds: 200));
     }
-    expect(find.text('انحفظت العلامة'), findsOneWidget);
+    expect(find.text('حُفظت العلامة'), findsOneWidget);
     expect(s.isBookmarked(2), isTrue, reason: s.bookmarks.toString());
   });
 
@@ -77,7 +77,7 @@ void main() {
   ) async {
     await open(t);
     // «أغلاطي» تحت دائرة: صح خضرة بلا أغلاط، وحمرة بيها العدد من يصير غلط
-    expect(find.text('أغلاطي'), findsOneWidget);
+    expect(find.text('أخطائي'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byKey(const Key('tarteel_mistakes_btn')),
@@ -87,7 +87,7 @@ void main() {
     );
     expect(find.text('اضغط وابدأ'), findsOneWidget);
     expect(
-      find.text('اضغط المايك واقرأ، وكل كلمة تقرأها تنكتب بالصفحة'),
+      find.text('اضغط الميكروفون واقرأ، وكل كلمة تقرؤها تُكتب في الصفحة'),
       findsNothing,
     );
   });

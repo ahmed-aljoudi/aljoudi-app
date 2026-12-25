@@ -215,7 +215,7 @@ void main() {
     expect(find.textContaining('الآية ٣'), findsWidgets);
     await snap('long_press_ayah3');
     // ٤. «خليها علامة توقف»
-    await t.tap(find.text('خليها علامة توقف'));
+    await t.tap(find.text('اجعلها علامة توقف'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
     expect(s.stopSurah, 9);

@@ -79,12 +79,12 @@ void main() {
       }
       expect(find.byKey(const Key('tarteel_open')), findsNothing);
       // الشروحات القديمة راحت
-      expect(find.text('كمّل من علامة التوقف'), findsNothing);
+      expect(find.text('أكمل من علامة التوقف'), findsNothing);
       expect(find.textContaining('الحفظ والمراجعة'), findsNothing);
       // ما اكو علامة: الدوسة تقول شلون يحطها
       await tester.tap(find.byKey(const Key('qtile_stop')));
       await tester.pump();
-      expect(find.textContaining('دوس مطوّل على الآية'), findsOneWidget);
+      expect(find.textContaining('اضغط مطولًا على الآية'), findsOneWidget);
       await finish(tester);
     },
   );

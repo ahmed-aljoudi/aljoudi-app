@@ -363,7 +363,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     // التأكيد أول
     expect(s.hiddenSounds, isEmpty);
-    await t.tap(find.text('نعم، أكيد'));
+    await t.tap(find.text('نعم، متأكد'));
     await t.pump(const Duration(milliseconds: 400));
     expect(s.hiddenSounds, contains('tone_bell'));
     expect(del, findsNothing);

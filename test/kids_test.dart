@@ -95,7 +95,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.textContaining('رواه البخاري (١) ومسلم'), findsOneWidget);
-    expect(find.text('خلّصت!'), findsOneWidget);
+    expect(find.text('أنهيت!'), findsOneWidget);
   });
 
   testWidgets('نجومي اليوم: الدكّة تضيف نجمة وترجع فاضية بيوم جديد', (

@@ -139,7 +139,7 @@ void main() {
     await tester.pump();
     expect(s.fridayDone, isEmpty);
     expect(
-      find.text('العلامات تشتغل من مغرب الخميس لمغرب الجمعة'),
+      find.text('تعمل العلامات من مغرب الخميس إلى مغرب الجمعة'),
       findsOneWidget,
     );
   });

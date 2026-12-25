@@ -180,59 +180,59 @@ class DailyTip {
 
 const List<DailyTip> kDailyTips = [
   DailyTip(
-    'نام بكير وخلي منبّه الفجر بعيد عن فراشك، حتى تكوم وتصلي بوقتها.',
+    'نَم مبكرًا واجعل منبّه الفجر بعيدًا عن فراشك، لتقوم وتصلي في وقتها.',
     'Sleep early and keep the Fajr alarm away from your bed so you get up for it.',
   ),
   DailyTip(
-    'اقرأ ولو صفحة وحدة من القرآن كل يوم، القليل الدائم أحسن من الكثير المنقطع.',
+    'اقرأ ولو صفحة واحدة من القرآن كل يوم، فالقليل الدائم خير من الكثير المنقطع.',
     'Read even one page of Quran every day. A little done regularly beats a lot done once.',
   ),
   DailyTip(
-    'قل أذكار الصباح بعد الفجر، تبدي يومك بطمأنينة.',
+    'قل أذكار الصباح بعد الفجر، لتبدأ يومك بطمأنينة.',
     'Say the morning adhkar after Fajr and start your day with peace of mind.',
   ),
   DailyTip(
-    'اتصل اليوم بواحد من أهلك أو أقاربك وسلم عليه.',
+    'اتصل اليوم بأحد أهلك أو أقاربك وسلّم عليه.',
     'Call a relative today, just to check on them.',
   ),
   DailyTip(
-    'تبسّم بوجه الناس، الكلمة الطيبة والوجه البشوش صدقة.',
+    'تبسّم في وجوه الناس، فالكلمة الطيبة والوجه البشوش صدقة.',
     'Smile at people. A kind word and a cheerful face are charity.',
   ),
   DailyTip(
-    'استغفر الله وأنت بالطريق أو بالسيارة، تستغل الوقت بالخير.',
+    'استغفر الله وأنت في الطريق أو في السيارة، لتستثمر الوقت في الخير.',
     'Make istighfar while walking or driving and fill the time with good.',
   ),
   DailyTip(
-    'تصدّق ولو بشي قليل، ما ينقص مال من صدقة.',
+    'تصدّق ولو بشيء قليل، فما نقص مال من صدقة.',
     'Give charity, even a little. Charity never decreases wealth.',
   ),
   DailyTip(
-    'صلّ ركعتين الضحى بعد ما ترتفع الشمس، وقتها طويل ويكفيها دقايق.',
+    'صلِّ ركعتي الضحى بعد أن ترتفع الشمس، فوقتها طويل وتكفيها دقائق.',
     'Pray two rak\'ahs of Duha after the sun rises. It takes only a few minutes.',
   ),
   DailyTip(
-    'قبل النوم سامح كل من غلط عليك، ونام وقلبك صافي.',
+    'قبل النوم سامح كل من أخطأ في حقك، ونَم وقلبك صافٍ.',
     'Before sleeping, forgive anyone who wronged you and sleep with a clear heart.',
   ),
   DailyTip(
-    'علّم أطفالك ذكر أو آية جديدة اليوم.',
+    'علّم أطفالك ذكرًا أو آية جديدة اليوم.',
     'Teach your children a new dhikr or verse today.',
   ),
   DailyTip(
-    'ادعُ لوالديك بكل صلاة، أحياء كانوا أو أموات.',
+    'ادعُ لوالديك في كل صلاة، أحياءً كانوا أو أمواتًا.',
     'Pray for your parents in every prayer, living or passed away.',
   ),
   DailyTip(
-    'شارك التطبيق ويه غيرك، الدال على الخير كفاعله.',
+    'شارك التطبيق مع غيرك، فالدال على الخير كفاعله.',
     'Share the app with others. Guiding to good earns the same reward.',
   ),
   DailyTip(
-    'خلي الوتر آخر صلاتك بالليل، ولو ركعة وحدة.',
+    'اجعل الوتر آخر صلاتك في الليل، ولو ركعة واحدة.',
     'Make Witr your last prayer of the night, even one rak\'ah.',
   ),
   DailyTip(
-    'قلل من التلفون قبل النوم واقرأ أذكار النوم.',
+    'قلّل من استخدام الهاتف قبل النوم واقرأ أذكار النوم.',
     'Put the phone down before bed and read the sleep adhkar.',
   ),
 ];

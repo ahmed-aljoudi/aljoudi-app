@@ -7,7 +7,7 @@ final List<AdhkarCategory> kPlaceHome = [
   AdhkarCategory(
     'place_home_out',
     'الخروج من البيت',
-    'من تطلع من الباب',
+    'عندما تخرج من الباب',
     [kHome[0], kHome[1]],
     titleEn: 'Leaving home',
     subtitleEn: 'As you step out',
@@ -16,7 +16,7 @@ final List<AdhkarCategory> kPlaceHome = [
   AdhkarCategory(
     'place_home_in',
     'دخول البيت',
-    'من تدخل وتسلّم على أهلك',
+    'عندما تدخل وتسلّم على أهلك',
     [kHome[2]],
     more: kHomeMore,
     titleEn: 'Entering home',
@@ -28,8 +28,8 @@ final List<AdhkarCategory> kPlaceHome = [
 final List<AdhkarCategory> kPlaceMosque = [
   AdhkarCategory(
     'place_mosque_go',
-    'بالطريق للمسجد',
-    'وأنت ماشي للصلاة',
+    'في الطريق إلى المسجد',
+    'وأنت ماشٍ إلى الصلاة',
     [kMosque[0]],
     titleEn: 'On the way to the mosque',
     subtitleEn: 'While walking to prayer',
@@ -38,7 +38,7 @@ final List<AdhkarCategory> kPlaceMosque = [
   AdhkarCategory(
     'place_mosque_in',
     'دخول المسجد',
-    'بالرجل اليمين',
+    'بالرِّجل اليمنى',
     [kMosque[1], kMosque[2]],
     more: kMosqueMore,
     titleEn: 'Entering the mosque',
@@ -48,7 +48,7 @@ final List<AdhkarCategory> kPlaceMosque = [
   AdhkarCategory(
     'place_mosque_out',
     'الخروج من المسجد',
-    'بالرجل اليسار',
+    'بالرِّجل اليسرى',
     [kMosque[3]],
     titleEn: 'Leaving the mosque',
     subtitleEn: 'Left foot first',
