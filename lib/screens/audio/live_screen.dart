@@ -11,13 +11,29 @@ import '../../widgets/mini_player.dart';
 
 /// البث المباشر: قنوات فيديو (القرآن الكريم والسنة النبوية من الحرمين)
 /// وإذاعات صوتية للقرآن الكريم
-class LiveScreen extends StatefulWidget {
+class LiveScreen extends StatelessWidget {
   const LiveScreen({super.key});
   @override
-  State<LiveScreen> createState() => _LiveScreenState();
+  Widget build(BuildContext context) => Scaffold(
+    bottomNavigationBar: const PlayerBar(),
+    appBar: JAppBar(title: Text(context.tr('live_title'))),
+    body: ListView(
+      padding: const EdgeInsets.only(bottom: 24),
+      children: const [LivePanel()],
+    ),
+  );
 }
 
-class _LiveScreenState extends State<LiveScreen> {
+/// قنوات البث المباشر و/أو الإذاعات، كقطعة داخل أي قائمة.
+/// [part]: 'tv' البث بس، 'radio' الإذاعات بس، null الاثنين
+class LivePanel extends StatefulWidget {
+  const LivePanel({super.key, this.part});
+  final String? part;
+  @override
+  State<LivePanel> createState() => _LivePanelState();
+}
+
+class _LivePanelState extends State<LivePanel> {
   late Future<(List<LiveStation>, List<LiveStation>)> _future;
   String _query = '';
 
@@ -54,58 +70,65 @@ class _LiveScreenState extends State<LiveScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      bottomNavigationBar: const PlayerBar(),
-      appBar: JAppBar(title: Text(context.tr('live_title'))),
-      body: FutureBuilder<(List<LiveStation>, List<LiveStation>)>(
-        future: _future,
-        builder: (context, snap) {
-          if (snap.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snap.hasError || snap.data == null) {
-            return NetErrorView(
-              onRetry: () => setState(() => _future = _load(refresh: true)),
-            );
-          }
-          final (tv, radios) = snap.data!;
-          final shown = MediaApi.searchStations(radios, _query);
-          return ListView(
-            padding: const EdgeInsets.only(bottom: 24),
-            children: [
-              if (tv.isNotEmpty) ...[
-                SectionTitle(context.tr('live_tv'), icon: Icons.live_tv),
-                for (final ch in tv)
-                  Card(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 4,
-                    ),
-                    child: ListTile(
-                      leading: CircleAvatar(
-                        backgroundColor: AppColors.pinkSoft,
-                        child: Icon(Icons.live_tv, color: AppColors.primary),
-                      ),
-                      title: Text(
-                        ch.name,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      subtitle: Text(context.tr('live_tv_hint')),
-                      trailing: const GoChevron(),
-                      onTap: () {
-                        PlayerService.stop();
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => LiveVideoScreen(station: ch),
-                          ),
-                        );
-                      },
-                    ),
+    final part = widget.part;
+    return FutureBuilder<(List<LiveStation>, List<LiveStation>)>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.connectionState != ConnectionState.done) {
+          return const Padding(
+            padding: EdgeInsets.all(40),
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (snap.hasError || snap.data == null) {
+          return NetErrorView(
+            onRetry: () => setState(() => _future = _load(refresh: true)),
+          );
+        }
+        final (tv, radios) = snap.data!;
+        final shown = MediaApi.searchStations(radios, _query);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (part == 'tv' && tv.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(24),
+                child: Center(child: Text(context.tr('no_results'))),
+              ),
+            if (part != 'radio' && tv.isNotEmpty) ...[
+              SectionTitle(context.tr('live_tv'), icon: Icons.live_tv),
+              for (final ch in tv)
+                Card(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 4,
                   ),
-              ],
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: AppColors.pinkSoft,
+                      child: Icon(Icons.live_tv, color: AppColors.primary),
+                    ),
+                    title: Text(
+                      ch.name,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    subtitle: Text(context.tr('live_tv_hint')),
+                    trailing: const GoChevron(),
+                    onTap: () {
+                      PlayerService.stop();
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => LiveVideoScreen(station: ch),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+            ],
+            if (part != 'tv') ...[
               SectionTitle(
                 context.tr('live_radios', {'n': context.num(radios.length)}),
                 icon: Icons.radio,
@@ -162,11 +185,11 @@ class _LiveScreenState extends State<LiveScreen> {
                   ],
                 ),
               ),
-              const SourceNote(textKey: 'source_mp3quran'),
             ],
-          );
-        },
-      ),
+            const SourceNote(textKey: 'source_mp3quran'),
+          ],
+        );
+      },
     );
   }
 }

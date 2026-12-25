@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../models/city.dart';
 import '../data/adhkar_data.dart';
 import '../l10n/strings.dart';
+import 'player_service.dart';
 import 'alert_sounds.dart';
 import 'day_summary.dart';
 import 'quran_service.dart';
@@ -180,6 +181,9 @@ class SettingsService extends ChangeNotifier {
   int lastHeardAyah = 0;
   String ayahReciter = 'ar.alafasy';
   bool ayahSaveData = false; // جودة أقل حتى يوفّر النت
+  // الآيات اللي يسمعها تنحفظ بالتلفون وهي تشتغل: المرة الجاية من الجهاز
+  // بدون نت وبدون تقطيع (أحمد ٢٥ ك١: «كان ينزل ويصير بجهاز»)
+  bool ayahKeep = true;
   bool followAudio = true; // المصحف يقلب الصفحة ويا الآية اللي تنقرى
   Map<String, int> tasbeeh = {};
 
@@ -256,6 +260,16 @@ class SettingsService extends ChangeNotifier {
   bool get listenWithMushaf => _prefs.getBool('listenWithMushaf') ?? true;
   Future<void> setListenWithMushaf(bool v) async {
     await _prefs.setBool('listenWithMushaf', v);
+    notifyListeners();
+  }
+
+  /// الاستماع ثلاث أقسام، كل واحد وحده (أحمد ٢٥ ك١: «اعزل كل واحد وحد»):
+  /// 'mushaf' تلاوة ويا المصحف، 'tafsir' التفسير الصوتي، 'audio' صوت فقط
+  String get listenMode =>
+      _prefs.getString('listenMode') ?? (listenWithMushaf ? 'mushaf' : 'audio');
+  Future<void> setListenMode(String v) async {
+    await _prefs.setString('listenMode', v);
+    if (v != 'tafsir') await _prefs.setBool('listenWithMushaf', v == 'mushaf');
     notifyListeners();
   }
 
@@ -684,6 +698,8 @@ class SettingsService extends ChangeNotifier {
     lastHeardAyah = _prefs.getInt('lastHeardAyah') ?? 0;
     ayahReciter = _prefs.getString('ayahReciter') ?? 'ar.alafasy';
     ayahSaveData = _prefs.getBool('ayahSaveData') ?? false;
+    ayahKeep = _prefs.getBool('ayahKeep') ?? true;
+    PlayerService.keepAyat = ayahKeep;
     followAudio = _prefs.getBool('followAudio') ?? true;
     tasbeehHaptic = _prefs.getString('tasbeehHaptic') ?? 'light';
     tasbeehClick = _prefs.getBool('tasbeehClick') ?? false;
@@ -2415,6 +2431,13 @@ class SettingsService extends ChangeNotifier {
   Future<void> setAyahReciter(String id) async {
     ayahReciter = id;
     await _prefs.setString('ayahReciter', id);
+    notifyListeners();
+  }
+
+  Future<void> setAyahKeep(bool v) async {
+    ayahKeep = v;
+    PlayerService.keepAyat = v;
+    await _prefs.setBool('ayahKeep', v);
     notifyListeners();
   }
 

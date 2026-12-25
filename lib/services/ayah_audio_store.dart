@@ -37,6 +37,9 @@ class AyahAudioStore {
 
   static Directory? _root;
 
+  /// اتصال جديد للتنزيل (الاختبار يبدّله)
+  static http.Client newClient() => clientFactory();
+
   /// مجلد الأصوات (ينعرف مرة وحدة عند تشغيل التطبيق)
   static Future<Directory> root() async {
     if (debugDir != null) return debugDir!;
@@ -185,6 +188,28 @@ class AyahAudioStore {
       }
     }
     return false;
+  }
+
+  /// ينزّل آية وحدة للتلفون (للحفظ وقت الاستماع). true = صارت بالجهاز
+  static Future<bool> saveOne(
+    http.Client client,
+    AyahReciter reciter,
+    int global, {
+    bool saveData = false,
+  }) async {
+    if (localFile(reciter.id, global) != null) return true;
+    try {
+      final dir = Directory('${(await root()).path}/${reciter.id}');
+      if (!dir.existsSync()) dir.createSync(recursive: true);
+      return await _one(
+        client,
+        reciter.url(global, saveData: saveData),
+        dir,
+        global,
+      );
+    } catch (_) {
+      return false;
+    }
   }
 
   /// يوقف التنزيل الجاري (اللي نزل يبقى)

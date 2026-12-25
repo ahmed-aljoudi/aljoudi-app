@@ -2017,4 +2017,20 @@ const Map<String, String> kStringsEn = {
   "soft_listen_next": "Next",
   "soft_listen_play": "Play",
   "soft_listen_pause": "Pause",
+  "ayah_keep": "Keep verses on the phone while listening",
+  "ayah_keep_hint":
+      "Next time they play from the phone, no internet and no gaps",
+  "ltile_tafsir": "Tafsir",
+  "listen_tafsir_title": "Audio tafsir (Al-Mukhtasar)",
+  "ayah_reciter_choose": "Use for listening",
+  "listen_mushaf_reciters": "Reciters with the mushaf",
+  "listen_mushaf_reciters_hint":
+      "Pick a reciter and download what you want; it then plays from the phone with no internet and no gaps",
+  "listen_from_ayah": "Continue from verse {a}",
+  "listen_tap_ayah_hint":
+      "In the mushaf, tap any verse and the reciter reads from it",
+  "ltile_radios": "Radios",
+  "ltile_live": "Live",
+  "ayah_reciter_chosen": "Chosen for listening",
+  "listen_surah_start": "From the start of the surah",
 };

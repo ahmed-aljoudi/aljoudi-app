@@ -369,6 +369,15 @@ class SettingsScreen extends StatelessWidget {
                 onChanged: s.setFollowAudio,
               ),
               _HubSwitch(
+                key: const ValueKey('ayah_keep_switch'),
+                icon: Icons.download_for_offline_rounded,
+                tint: const Color(0xFF6F8A9E),
+                title: context.tr('ayah_keep'),
+                subtitle: context.tr('ayah_keep_hint'),
+                value: s.ayahKeep,
+                onChanged: s.setAyahKeep,
+              ),
+              _HubSwitch(
                 icon: Icons.data_saver_on_rounded,
                 tint: const Color(0xFF6F8A9E),
                 title: context.tr('ayah_save_data'),

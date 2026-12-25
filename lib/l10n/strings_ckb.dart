@@ -2113,4 +2113,20 @@ const Map<String, String> kStringsCkb = {
   "soft_listen_next": "دواتر",
   "soft_listen_play": "لێدان",
   "soft_listen_pause": "وەستان",
+  "ayah_keep": "ئایەتەکان لە مۆبایلدا هەڵبگرە کاتی گوێگرتن",
+  "ayah_keep_hint":
+      "جاری داهاتوو لە مۆبایلەوە لێدەدرێت، بێ ئینتەرنێت و بێ پچڕان",
+  "ltile_tafsir": "تەفسیر",
+  "listen_tafsir_title": "تەفسیری دەنگی (المختصر)",
+  "ayah_reciter_choose": "بۆ گوێگرتن هەڵیبژێرە",
+  "listen_mushaf_reciters": "قورئانخوێنەکان لەگەڵ قورئان",
+  "listen_mushaf_reciters_hint":
+      "قورئانخوێنێک هەڵبژێرە و ئەوەی دەتەوێت دایبەزێنە، لە مۆبایلەوە بێ ئینتەرنێت و بێ پچڕان لێدەدرێت",
+  "listen_from_ayah": "لە ئایەتی {a} بەردەوام بە",
+  "listen_tap_ayah_hint":
+      "لە قورئاندا دەست لە هەر ئایەتێک بدە و قورئانخوێن لەوێوە دەخوێنێت",
+  "ltile_radios": "ڕادیۆکان",
+  "ltile_live": "ڕاستەوخۆ",
+  "ayah_reciter_chosen": "هەڵبژێردراو بۆ گوێگرتن",
+  "listen_surah_start": "لە سەرەتای سوورەتەکەوە",
 };

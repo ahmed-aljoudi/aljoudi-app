@@ -2097,4 +2097,20 @@ const Map<String, String> kStringsTr = {
   "soft_listen_next": "Sonraki",
   "soft_listen_play": "Oynat",
   "soft_listen_pause": "Duraklat",
+  "ayah_keep": "Dinlerken ayetleri telefona kaydet",
+  "ayah_keep_hint":
+      "Bir dahaki sefere internetsiz ve kesintisiz telefondan çalar",
+  "ltile_tafsir": "Tefsir",
+  "listen_tafsir_title": "Sesli tefsir (el-Muhtasar)",
+  "ayah_reciter_choose": "Dinleme için seç",
+  "listen_mushaf_reciters": "Mushafla okuyan kurralar",
+  "listen_mushaf_reciters_hint":
+      "Bir kurra seçin ve istediğinizi indirin; telefondan internetsiz ve kesintisiz çalar",
+  "listen_from_ayah": "{a}. ayetten devam et",
+  "listen_tap_ayah_hint":
+      "Mushafta herhangi bir ayete dokunun, kurra oradan okur",
+  "ltile_radios": "Radyolar",
+  "ltile_live": "Canlı yayın",
+  "ayah_reciter_chosen": "Dinleme için seçili",
+  "listen_surah_start": "Surenin başından",
 };

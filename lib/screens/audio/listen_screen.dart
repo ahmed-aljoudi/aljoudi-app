@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/ayah_reciters.dart';
 import '../../l10n/strings.dart';
+import '../../services/ayah_audio_store.dart';
 import '../../services/media_api.dart';
 import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
@@ -9,6 +11,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/icon_tile.dart';
 import '../quran/quran_reader_screen.dart';
+import '../tarteel/tarteel_recordings_screen.dart';
 import 'live_screen.dart';
 import 'reciter_screen.dart';
 import '../../widgets/app_bar.dart';
@@ -69,76 +72,46 @@ class _ListenScreenState extends State<ListenScreen> {
               padding: const EdgeInsets.only(bottom: 24),
               children: [
                 if (!searching) MushafListenCard(reciters: all),
-                if (s.reciterId != null && !searching) ...[
-                  SectionTitle(context.tr('my_reciter'), icon: Icons.favorite),
-                  for (final r in all.where((r) => r.id == s.reciterId))
-                    ReciterTile(reciter: r, onTap: () => _open(r)),
-                ],
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 14, 14, 4),
-                  child: TextField(
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.search),
-                      hintText: context.tr('search_reciter'),
-                      filled: true,
-                      fillColor: AppColors.surface,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(color: AppColors.accentSoft),
+                if (s.listenMode == 'tafsir' && !searching) ...[
+                  SectionTitle(
+                    context.tr('listen_tafsir_title'),
+                    icon: Icons.record_voice_over_rounded,
+                  ),
+                  for (var n = 1; n <= 114; n++) TafsirSurahTile(surah: n),
+                  const SourceNote(textKey: 'source_mp3quran'),
+                ] else if (s.listenMode == 'live' && !searching) ...[
+                  const LivePanel(part: 'tv'),
+                ] else if (s.listenMode == 'radio' && !searching) ...[
+                  const LivePanel(part: 'radio'),
+                ] else if (s.listenMode == 'mushaf' && !searching) ...[
+                  // قرّاء «مع المصحف» وحدهم (آية آية)، وكل قارئ ينزّل وحده
+                  // للتلفون (أحمد ٢٥ ك١: «تنزيل قرأ القرآن اني انزلها وحدها»)
+                  SectionTitle(
+                    context.tr('listen_mushaf_reciters'),
+                    icon: Icons.menu_book_rounded,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                    child: Text(
+                      context.tr('listen_mushaf_reciters_hint'),
+                      style: TextStyle(color: AppColors.textSoft),
+                    ),
+                  ),
+                  ValueListenableBuilder<int>(
+                    valueListenable: AyahAudioStore.changed,
+                    builder: (context, _, _) => Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Column(
+                        children: [
+                          const AyahDownloadProgress(),
+                          for (final r in kAyahReciters)
+                            AyahReciterCard(reciter: r),
+                        ],
                       ),
                     ),
-                    onChanged: (v) => setState(() => _query = v),
                   ),
-                ),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Row(
-                    children: [
-                      for (final t in [
-                        null,
-                        RecitationType.murattal,
-                        RecitationType.mujawwad,
-                        RecitationType.muallim,
-                      ])
-                        Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: ChoiceChip(
-                            label: Text(context.tr(_typeKey(t))),
-                            selected: _type == t,
-                            selectedColor: AppColors.accent,
-                            onSelected: (_) => setState(() => _type = t),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                if (!searching) ...[
-                  SectionTitle(
-                    context.tr('reciters_featured'),
-                    icon: Icons.star,
-                  ),
-                  for (final r in MediaApi.featured(all))
-                    ReciterTile(reciter: r, onTap: () => _open(r)),
-                  SectionTitle(context.tr('reciters_iraq'), icon: Icons.place),
-                  for (final r in MediaApi.iraqi(all))
-                    ReciterTile(reciter: r, onTap: () => _open(r)),
-                  SectionTitle(
-                    context.tr('reciters_all', {'n': all.length}),
-                    icon: Icons.library_music,
-                  ),
-                ],
-                for (final r in filtered)
-                  ReciterTile(reciter: r, onTap: () => _open(r)),
-                if (filtered.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.all(30),
-                    child: Text(
-                      context.tr('no_results'),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                const SourceNote(textKey: 'source_mp3quran'),
+                ] else
+                  ..._reciterList(context, s, all, filtered, searching),
               ],
             ),
           );
@@ -146,6 +119,78 @@ class _ListenScreenState extends State<ListenScreen> {
       ),
     );
   }
+
+  List<Widget> _reciterList(
+    BuildContext context,
+    SettingsService s,
+    List<Reciter> all,
+    List<Reciter> filtered,
+    bool searching,
+  ) => [
+    if (s.reciterId != null && !searching) ...[
+      SectionTitle(context.tr('my_reciter'), icon: Icons.favorite),
+      for (final r in all.where((r) => r.id == s.reciterId))
+        ReciterTile(reciter: r, onTap: () => _open(r)),
+    ],
+    Padding(
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 4),
+      child: TextField(
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.search),
+          hintText: context.tr('search_reciter'),
+          filled: true,
+          fillColor: AppColors.surface,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide(color: AppColors.accentSoft),
+          ),
+        ),
+        onChanged: (v) => setState(() => _query = v),
+      ),
+    ),
+    SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Row(
+        children: [
+          for (final t in [
+            null,
+            RecitationType.murattal,
+            RecitationType.mujawwad,
+            RecitationType.muallim,
+          ])
+            Padding(
+              padding: const EdgeInsets.all(4),
+              child: ChoiceChip(
+                label: Text(context.tr(_typeKey(t))),
+                selected: _type == t,
+                selectedColor: AppColors.accent,
+                onSelected: (_) => setState(() => _type = t),
+              ),
+            ),
+        ],
+      ),
+    ),
+    if (!searching) ...[
+      SectionTitle(context.tr('reciters_featured'), icon: Icons.star),
+      for (final r in MediaApi.featured(all))
+        ReciterTile(reciter: r, onTap: () => _open(r)),
+      SectionTitle(context.tr('reciters_iraq'), icon: Icons.place),
+      for (final r in MediaApi.iraqi(all))
+        ReciterTile(reciter: r, onTap: () => _open(r)),
+      SectionTitle(
+        context.tr('reciters_all', {'n': all.length}),
+        icon: Icons.library_music,
+      ),
+    ],
+    for (final r in filtered) ReciterTile(reciter: r, onTap: () => _open(r)),
+    if (filtered.isEmpty)
+      Padding(
+        padding: const EdgeInsets.all(30),
+        child: Text(context.tr('no_results'), textAlign: TextAlign.center),
+      ),
+    const SourceNote(textKey: 'source_mp3quran'),
+  ];
 
   static String _typeKey(RecitationType? t) => switch (t) {
     null => 'type_all',
@@ -255,6 +300,57 @@ class MushafListenCardState extends State<MushafListenCard> {
     );
   }
 
+  /// من وين يبدي: من أول السورة، لو من الآية اللي وقف عليها
+  Future<int?> _askWhere(int n, int at) => showModalBottomSheet<int>(
+    context: context,
+    showDragHandle: true,
+    backgroundColor: AppColors.surface,
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              ctx.surahName(n, QuranService.surah(n).name),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              key: const ValueKey('listen_from_stop'),
+              style: FilledButton.styleFrom(minimumSize: const Size(0, 54)),
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: Text(
+                ctx.tr('listen_from_ayah', {'a': ctx.num(at)}),
+                style: const TextStyle(fontSize: 17),
+              ),
+              onPressed: () => Navigator.pop(ctx, at),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const ValueKey('listen_from_start'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size(0, 54)),
+              icon: const Icon(Icons.replay_rounded),
+              label: Text(
+                ctx.tr('listen_surah_start'),
+                style: const TextStyle(fontSize: 17),
+              ),
+              onPressed: () => Navigator.pop(ctx, 1),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              ctx.tr('listen_tap_ayah_hint'),
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.textSoft),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
   /// يختار سورة بالبحث، وتشتغل حسب الزر: ويا المصحف (الصفحة تقلب) أو صوت بس
   Future<void> _pickSurah() async {
     final n = await showSurahSearchPicker(context);
@@ -265,10 +361,23 @@ class MushafListenCardState extends State<MushafListenCard> {
   /// يشغّل السورة n حسب الاختيار تحت
   Future<void> _play(int n) async {
     final m = _last;
-    if (AppScope.of(context).listenWithMushaf) {
+    final mode = AppScope.of(context).listenMode;
+    if (mode == 'tafsir') {
+      await TafsirSurahTile.play(context, n);
+      return;
+    }
+    if (mode == 'mushaf') {
       // نفس السورة اللي وقف بيها: يكمل من الآية اللي وقف عليها، مو من الأول
       // (أحمد ٢٥ ك١: «تأكد ان الصوت يبدأ من الايه لي وقفت عليها»)
-      _openMushaf((n, ListenResume.ayahFor(m, n)));
+      final at = ListenResume.ayahFor(m, n);
+      if (at <= 1) {
+        _openMushaf((n, 1));
+        return;
+      }
+      // وقف بنص هاي السورة: هو يختار من أولها لو من وين وقف
+      // (أحمد ٢٥ ك١: «اذا اريد من البداية او من اي مكان يقرأ»)
+      final from = await _askWhere(n, at);
+      if (from != null && mounted) _openMushaf((n, from));
       return;
     }
     // صوت بس، نفس السورة ونفس القارئ: يكمل من نفس الثانية
@@ -336,87 +445,41 @@ class MushafListenCardState extends State<MushafListenCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              IconTile(
-                key: const ValueKey('listen_resume'),
-                icon: Icons.play_circle_fill_rounded,
-                label: context.tr('ltile_resume'),
-                color: AppColors.primary,
-                onTap: () => where != null
-                    ? _resume(m!)
-                    : showSnack(context, context.tr('ltile_resume_none')),
-              ),
-              IconTile(
-                key: const ValueKey('listen_pick_surah'),
-                icon: Icons.search_rounded,
-                label: context.tr('ltile_pick'),
-                color: const Color(0xFFA8742F),
-                onTap: _pickSurah,
-              ),
-              IconTile(
-                key: const ValueKey('listen_live'),
-                icon: Icons.sensors,
-                label: context.tr('live_title'),
-                color: const Color(0xFF6F8A9E),
-                onTap: () => Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => const LiveScreen())),
-              ),
-            ],
-          ),
-          if (where != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
-              child: Text(
-                '${context.tr('listen_resume')}: $where',
-                key: const ValueKey('listen_resume_where'),
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.textSoft, fontSize: 15),
-              ),
+          // خمس أقسام، كل واحد وحده (أحمد ٢٥ ك١: «يعني كل قسم لوحده»)
+          ListenSections(selected: st.listenMode, onSelect: st.setListenMode),
+          if (st.listenMode != 'live' && st.listenMode != 'radio') ...[
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                IconTile(
+                  key: const ValueKey('listen_resume'),
+                  icon: Icons.play_circle_fill_rounded,
+                  label: context.tr('ltile_resume'),
+                  color: AppColors.primary,
+                  onTap: () => where != null
+                      ? _resume(m!)
+                      : showSnack(context, context.tr('ltile_resume_none')),
+                ),
+                IconTile(
+                  key: const ValueKey('listen_pick_surah'),
+                  icon: Icons.search_rounded,
+                  label: context.tr('ltile_pick'),
+                  color: const Color(0xFFA8742F),
+                  onTap: _pickSurah,
+                ),
+              ],
             ),
-          const SizedBox(height: 10),
-          SegmentedButton<bool>(
-            key: const ValueKey('listen_mode_switch'),
-            showSelectedIcon: false,
-            style: SegmentedButton.styleFrom(
-              minimumSize: const Size.fromHeight(50),
-            ),
-            segments: [
-              ButtonSegment(
-                value: true,
-                icon: const Icon(Icons.menu_book_rounded),
-                label: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    context.tr('ltile_with_mushaf'),
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    key: const ValueKey('listen_mode_mushaf'),
-                  ),
+            if (where != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+                child: Text(
+                  '${context.tr('listen_resume')}: $where',
+                  key: const ValueKey('listen_resume_where'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppColors.textSoft, fontSize: 15),
                 ),
               ),
-              ButtonSegment(
-                value: false,
-                icon: const Icon(Icons.headphones_rounded),
-                label: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    context.tr('ltile_audio_only'),
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    key: const ValueKey('listen_mode_audio'),
-                  ),
-                ),
-              ),
-            ],
-            selected: {st.listenWithMushaf},
-            onSelectionChanged: (v) => st.setListenWithMushaf(v.first),
-          ),
+          ],
         ],
       ),
     );
@@ -434,5 +497,225 @@ abstract final class ListenResume {
     // خلّص السورة: يبدي من أولها
     if (a < 1 || a >= count) return 1;
     return a;
+  }
+}
+
+/// قسم «التفسير»: سطر لكل سورة، ضغطة تشغّل تفسيرها الصوتي (المرخّص)
+/// وضغطة ثانية توكّفه. وحده، ما يختلط ويا التلاوة.
+class TafsirSurahTile extends StatefulWidget {
+  const TafsirSurahTile({super.key, required this.surah});
+  final int surah;
+
+  /// يجيب رابط تفسير السورة ويشغّله. يرجّع الرابط (null = ما متوفر)
+  static Future<String?> play(BuildContext context, int surah) async {
+    (String, String)? t;
+    try {
+      t = await MediaApi.audioTafsirFor(surah);
+    } catch (_) {
+      t = null;
+    }
+    if (!context.mounted) return null;
+    if (t == null) {
+      showSnack(context, context.tr('audio_tafsir_none'));
+      return null;
+    }
+    final name = context.surahName(surah, QuranService.surah(surah).name);
+    try {
+      await PlayerService.playUrl(
+        t.$1,
+        context.tr('audio_tafsir_title', {'s': name}),
+        subtitle: t.$2,
+      );
+      return t.$1;
+    } catch (_) {
+      if (context.mounted) showSnack(context, context.tr('net_error'));
+      return null;
+    }
+  }
+
+  @override
+  State<TafsirSurahTile> createState() => _TafsirSurahTileState();
+}
+
+class _TafsirSurahTileState extends State<TafsirSurahTile> {
+  bool _busy = false;
+  String? _url;
+
+  Future<void> _tap() async {
+    if (_url != null && PlayerService.playingUrl.value == _url) {
+      await PlayerService.stop();
+      return;
+    }
+    setState(() => _busy = true);
+    final u = await TafsirSurahTile.play(context, widget.surah);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _url = u ?? _url;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final n = widget.surah;
+    final name = context.surahName(n, QuranService.surah(n).name);
+    return ValueListenableBuilder<String?>(
+      valueListenable: PlayerService.playingUrl,
+      builder: (context, playing, _) {
+        final on = _url != null && playing == _url;
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+          child: Material(
+            color: on ? AppColors.accentSoft : AppColors.surface,
+            borderRadius: BorderRadius.circular(16),
+            child: InkWell(
+              key: ValueKey('tafsir_surah_$n'),
+              borderRadius: BorderRadius.circular(16),
+              onTap: _busy ? null : _tap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 18,
+                      backgroundColor: AppColors.accent,
+                      child: Text(
+                        context.num(n),
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        name,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    if (_busy)
+                      const SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(strokeWidth: 3),
+                      )
+                    else
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            on ? Icons.stop_rounded : Icons.play_arrow_rounded,
+                            color: AppColors.primary,
+                            size: 28,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            context.tr(on ? 'player_stop' : 'player_play'),
+                            style: TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// أقسام الاستماع الخمسة: مربع لكل قسم، بالاسم والأيقونة (٣ فوق و٢ تحت)
+class ListenSections extends StatelessWidget {
+  const ListenSections({
+    super.key,
+    required this.selected,
+    required this.onSelect,
+  });
+  final String selected;
+  final void Function(String) onSelect;
+
+  static const all = [
+    ('mushaf', Icons.menu_book_rounded, 'ltile_with_mushaf', Color(0xFF3E7C74)),
+    (
+      'tafsir',
+      Icons.record_voice_over_rounded,
+      'ltile_tafsir',
+      Color(0xFF8A6BB0),
+    ),
+    ('audio', Icons.headphones_rounded, 'ltile_audio_only', Color(0xFFA8742F)),
+    ('live', Icons.live_tv_rounded, 'ltile_live', Color(0xFFB0605A)),
+    ('radio', Icons.radio_rounded, 'ltile_radios', Color(0xFF6F8A9E)),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    Widget tile((String, IconData, String, Color) e) {
+      final (v, icon, key, color) = e;
+      final on = v == selected;
+      return Expanded(
+        child: Padding(
+          padding: const EdgeInsets.all(3),
+          child: Material(
+            color: on ? color : AppColors.surface,
+            borderRadius: BorderRadius.circular(16),
+            child: InkWell(
+              key: ValueKey('listen_mode_$v'),
+              borderRadius: BorderRadius.circular(16),
+              onTap: () => onSelect(v),
+              child: Container(
+                height: 78,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: on ? color : color.withValues(alpha: 0.45),
+                    width: on ? 2 : 1.4,
+                  ),
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, size: 28, color: on ? Colors.white : color),
+                    const SizedBox(height: 4),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        context.tr(key),
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: on ? Colors.white : AppColors.text,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      key: const ValueKey('listen_mode_switch'),
+      children: [
+        Row(children: [for (final e in all.take(3)) tile(e)]),
+        Row(children: [for (final e in all.skip(3)) tile(e)]),
+      ],
+    );
   }
 }

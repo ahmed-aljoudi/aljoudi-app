@@ -259,6 +259,7 @@ class PlayerService {
 
   /// أي تشغيل ثاني يوقف الاستماع الطويل وحفظ مكانه
   static void _resetLong() {
+    _keepGen++; // أي تشغيل ثاني يوقف حفظ الآيات القديم
     playingUrl.value = null;
     _timed = null;
     _timingWant = null;
@@ -487,6 +488,7 @@ class PlayerService {
     if (list.isEmpty) return;
     final sources = <AudioSource>[];
     final ayahs = <(int, int)?>[];
+    final items = <_QItem>[];
     AudioSource src(int global, String id, String t, String album) {
       final tag = MediaItem(
         id: id,
@@ -495,6 +497,7 @@ class PlayerService {
         album: album,
       );
       final local = AyahAudioStore.localFile(reciter.id, global);
+      items.add(_QItem(global, tag, local != null));
       return local != null
           ? AudioSource.file(local.path, tag: tag)
           : AudioSource.uri(
@@ -546,9 +549,91 @@ class PlayerService {
           : LoopMode.off,
     );
     await player.setSpeed(speed.clamp(0.5, 2.0));
+    final gen = ++_keepGen;
     await player.setAudioSources(sources, initialIndex: 0);
     _onIndex(0);
     unawaited(player.play());
+    if (keepAyat && items.any((x) => !x.local)) {
+      unawaited(_keepAhead(gen, reciter, items, saveData));
+    }
+  }
+
+  /// الآيات تنحفظ بالتلفون وهي تشتغل (يطفيها من الإعدادات)
+  static bool keepAyat = true;
+  static int _keepGen = 0;
+
+  /// كم آية قدّام اللي شغّالة ننزّلها مقدماً
+  static const keepWindow = 12;
+
+  /// وقت الاستماع من النت: ينزّل الآيات الجاية للتلفون وحدة وحدة قبل ما
+  /// يوصلها، ويبدّلها بالقائمة بنسخة الجهاز. هيچ ما يوقف يحمّل بين آية
+  /// وآية، والمرة الجاية كلها من الجهاز (بدون نت). يوقف إذا تبدّل التشغيل.
+  static Future<void> _keepAhead(
+    int gen,
+    AyahReciter reciter,
+    List<_QItem> items,
+    bool saveData,
+  ) async {
+    final client = AyahAudioStore.newClient();
+    final failed = <int>{};
+    var saved = 0;
+    try {
+      while (gen == _keepGen) {
+        final cur = player.currentIndex ?? 0;
+        int? j;
+        for (var k = cur; k < items.length && k <= cur + keepWindow; k++) {
+          final it = items[k];
+          if (!it.local && !failed.contains(it.global)) {
+            j = k;
+            break;
+          }
+        }
+        if (j == null) {
+          if (items.every((x) => x.local || failed.contains(x.global))) break;
+          await Future<void>.delayed(const Duration(seconds: 1));
+          continue;
+        }
+        final g = items[j].global;
+        final ok = await AyahAudioStore.saveOne(
+          client,
+          reciter,
+          g,
+          saveData: saveData,
+        );
+        if (gen != _keepGen) break;
+        if (!ok) {
+          failed.add(g);
+          continue;
+        }
+        saved++;
+        final f = AyahAudioStore.localFile(reciter.id, g);
+        // نفس الآية ممكن تتكرر بالقائمة (التكرار): كل مكان بعد الشغّالة
+        for (var k = 0; k < items.length; k++) {
+          final it = items[k];
+          if (it.global != g || it.local) continue;
+          // نبدّل بس اللي بعد الجاية، حتى ما نمس الشغّالة ولا اللي ديتحمّل
+          // هسه (هي تكمل من النت، والباقي من الجهاز)
+          if (f == null || k < (player.currentIndex ?? 0) + 2) {
+            it.local = true;
+            continue;
+          }
+          try {
+            await player.removeAudioSourceAt(k);
+            await player.insertAudioSource(
+              k,
+              AudioSource.file(f.path, tag: it.tag),
+            );
+            it.local = true;
+          } catch (_) {
+            it.local = true;
+          }
+          if (gen != _keepGen) break;
+        }
+      }
+    } finally {
+      client.close();
+      if (saved > 0) AyahAudioStore.changed.value++;
+    }
   }
 
   /// الجزء الأول من استماع طويل: (لحد السورة، لحد الآية، يكمل بعده؟).
@@ -751,4 +836,12 @@ class _RangeCont {
   final double speed;
   final bool saveData;
   final bool resume;
+}
+
+/// آية بقائمة التشغيل: رقمها العام، وصفها، وإذا صارت من الجهاز
+class _QItem {
+  _QItem(this.global, this.tag, this.local);
+  final int global;
+  final MediaItem tag;
+  bool local;
 }

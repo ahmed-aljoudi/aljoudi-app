@@ -30,7 +30,7 @@ class TarteelRecordingsScreen extends StatelessWidget {
       builder: (context, _, _) => ListView(
         padding: const EdgeInsets.all(12),
         children: [
-          const _CurrentDownload(),
+          const AyahDownloadProgress(),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 4, 4, 10),
             child: Text(
@@ -38,15 +38,15 @@ class TarteelRecordingsScreen extends StatelessWidget {
               style: TextStyle(color: AppColors.textSoft),
             ),
           ),
-          for (final r in kAyahReciters) _ReciterCard(reciter: r),
+          for (final r in kAyahReciters) AyahReciterCard(reciter: r),
         ],
       ),
     ),
   );
 }
 
-class _CurrentDownload extends StatelessWidget {
-  const _CurrentDownload();
+class AyahDownloadProgress extends StatelessWidget {
+  const AyahDownloadProgress({super.key});
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<AyahDownload?>(
@@ -101,8 +101,8 @@ class _CurrentDownload extends StatelessWidget {
   );
 }
 
-class _ReciterCard extends StatelessWidget {
-  const _ReciterCard({required this.reciter});
+class AyahReciterCard extends StatelessWidget {
+  const AyahReciterCard({super.key, required this.reciter});
   final AyahReciter reciter;
 
   Future<void> _get(
@@ -224,18 +224,28 @@ class _ReciterCard extends StatelessWidget {
           color: count > 0 ? TarteelColors.green : AppColors.textSoft,
         ),
         title: Text(
-          '${reciter.name(s.language)} • ${reciter.country(s.language)}',
+          reciter.name(s.language),
           style: TextStyle(
             fontWeight: chosen ? FontWeight.w800 : FontWeight.w600,
           ),
         ),
         subtitle: Text(
-          count == 0
-              ? context.tr('tarteel_rec_none')
-              : context.tr('tarteel_rec_usage', {
-                  'n': context.num(count),
-                  'm': TarteelRecordingsScreen._mb(context, bytes),
-                }),
+          [
+            reciter.country(s.language),
+            if (chosen) context.tr('ayah_reciter_chosen'),
+            count == 0
+                ? context.tr('tarteel_rec_none')
+                : context.tr('tarteel_rec_usage', {
+                    'n': context.num(count),
+                    'm': TarteelRecordingsScreen._mb(context, bytes),
+                  }),
+          ].join(' • '),
+          style: chosen
+              ? TextStyle(
+                  color: TarteelColors.green,
+                  fontWeight: FontWeight.w700,
+                )
+              : null,
         ),
         childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
         children: [
@@ -243,6 +253,13 @@ class _ReciterCard extends StatelessWidget {
             spacing: 8,
             runSpacing: 6,
             children: [
+              if (!chosen)
+                FilledButton.icon(
+                  key: Key('rec_choose_${reciter.id}'),
+                  icon: const Icon(Icons.check_circle_outline_rounded),
+                  label: Text(context.tr('ayah_reciter_choose')),
+                  onPressed: () => s.setAyahReciter(reciter.id),
+                ),
               FilledButton.tonalIcon(
                 key: Key('rec_get_surah_${reciter.id}'),
                 icon: const Icon(Icons.download_rounded),

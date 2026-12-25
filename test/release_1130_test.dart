@@ -189,7 +189,6 @@ void main() {
     for (final (k, label) in [
       ('listen_resume', 'كمّل الاستماع'),
       ('listen_pick_surah', 'اختار سورة'),
-      ('listen_live', 'بث مباشر'),
     ]) {
       final tile = find.byKey(ValueKey(k));
       expect(tile, findsOneWidget, reason: k);
@@ -202,7 +201,6 @@ void main() {
         reason: label,
       );
     }
-    expect(find.byKey(const ValueKey('listen_from_start')), findsNothing);
     expect(find.text('صوت مع مصحف'), findsOneWidget);
     expect(find.text('صوت فقط'), findsOneWidget);
     expect(s.listenWithMushaf, isTrue);

@@ -1,5 +1,4 @@
 import 'package:aljoodi/app.dart';
-import 'package:aljoodi/screens/audio/live_screen.dart';
 import 'package:aljoodi/screens/quran/bookmarks_screen.dart';
 import 'package:aljoodi/screens/quran/khatma_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
@@ -216,11 +215,9 @@ void main() {
       t.element(find.byType(QuranReaderScreen, skipOffstage: false)),
     ).pop();
     await t.pump(const Duration(milliseconds: 800));
-    await t.tap(find.byKey(const ValueKey('listen_live')));
-    await t.pump(const Duration(milliseconds: 800));
-    expect(find.byType(LiveScreen, skipOffstage: false), findsOneWidget);
-    Navigator.of(t.element(find.byType(LiveScreen, skipOffstage: false))).pop();
-    await t.pump(const Duration(milliseconds: 800));
+    // البث المباشر صار قسم وحده (١.١٤.٤)، فوق ويا باقي الأقسام
+    expect(find.byKey(const ValueKey('listen_mode_live')), findsOneWidget);
+    expect(find.byKey(const ValueKey('listen_mode_radio')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('listen_pick_surah')));
     await t.pump(const Duration(milliseconds: 800));
     expect(find.byKey(const ValueKey('surah_search_field')), findsOneWidget);

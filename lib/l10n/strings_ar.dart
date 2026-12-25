@@ -1945,4 +1945,18 @@ const Map<String, String> kStringsAr = {
   "soft_listen_next": "التالي",
   "soft_listen_play": "تشغيل",
   "soft_listen_pause": "إيقاف",
+  "ayah_keep": "احفظ الآيات بالتلفون وانت تسمع",
+  "ayah_keep_hint": "المرة الجاية تشتغل من الجهاز بدون نت وبدون تقطيع",
+  "ltile_tafsir": "التفسير",
+  "listen_tafsir_title": "التفسير الصوتي (المختصر)",
+  "ayah_reciter_choose": "اختاره للاستماع",
+  "listen_mushaf_reciters": "قرّاء التلاوة مع المصحف",
+  "listen_mushaf_reciters_hint":
+      "اختار القارئ ونزّل اللي تريده للتلفون، وتشتغل من الجهاز بدون نت وبدون تقطيع",
+  "listen_from_ayah": "كمّل من الآية {a}",
+  "listen_tap_ayah_hint": "وبالمصحف دوس على أي آية والقارئ يقرا منها",
+  "ltile_radios": "الإذاعات",
+  "ltile_live": "البث المباشر",
+  "ayah_reciter_chosen": "مختار",
+  "listen_surah_start": "من أول السورة",
 };

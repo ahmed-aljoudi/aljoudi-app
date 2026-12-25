@@ -1057,6 +1057,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     peek: _peek,
     hintLetter: _hintLetter,
     onWordTap: widget.tarteel ? _wordSheet : null,
+    onListenFrom: widget.listenFrom != null
+        ? (su, a) => unawaited(_listenFrom((su, a)))
+        : null,
   );
 
   /// لما تشتغل تلاوة (آية، من هنا، مقطع وتكرار، أو السورة) يطلع شريط
@@ -1758,8 +1761,13 @@ class _MushafPage extends StatefulWidget {
     this.peek = false,
     this.hintLetter = false,
     this.onWordTap,
+    this.onListenFrom,
   });
   final int page;
+
+  /// «تلاوة مع المصحف»: دكّة على أي آية والقارئ يقرا منها
+  /// (أحمد ٢٥ ك١: «من اروح على اي اية يقراها مو يبدي من البداية»)
+  final void Function(int surah, int ayah)? onListenFrom;
 
   /// قسم الترتيل: الآية الحالية خضرة، والغلط أحمر وينضغط
   final bool tarteel;
@@ -2007,8 +2015,13 @@ class _MushafPageState extends State<_MushafPage> {
       final spans = <InlineSpan>[];
       for (var a = seg.start; a <= seg.end; a++) {
         // ضغطة مطوّلة على الآية تطلع مساعداتها (الضغطة العادية للقراءة بس)
-        final GestureRecognizer tap = LongPressGestureRecognizer()
-          ..onLongPress = () => _verseActions(seg.surah, a);
+        final jump = widget.onListenFrom;
+        final GestureRecognizer tap = jump != null
+            ? (TapOrLongPress()
+                ..onShortTap = (() => jump(seg.surah, a))
+                ..onLongPress = () => _verseActions(seg.surah, a))
+            : (LongPressGestureRecognizer()
+                ..onLongPress = () => _verseActions(seg.surah, a));
         _recognizers.add(tap);
         // الآية اللي تنقرى هسه تتلوّن، وآخر آية وقفت عندها عليها لون خفيف
         final isPlaying =
@@ -2590,4 +2603,28 @@ class QuranReaderScreenDebug {
 
   /// للفحص: بدل فحص ملفات التجويد (null = الفحص الحقيقي)
   static bool? trackReady;
+}
+
+/// دكّة قصيرة وضغطة مطوّلة على نفس الآية: القصيرة شي، والمطوّلة شي ثاني
+/// (الدكّة تنحسب بس إذا الإصبع رفع قبل وقت الضغطة المطوّلة وبدون سحب)
+class TapOrLongPress extends LongPressGestureRecognizer {
+  VoidCallback? onShortTap;
+  bool _long = false;
+
+  @override
+  void handlePrimaryPointer(PointerEvent event) {
+    if (event is PointerDownEvent) _long = false;
+    if (event is PointerUpEvent &&
+        !_long &&
+        state == GestureRecognizerState.possible) {
+      onShortTap?.call();
+    }
+    super.handlePrimaryPointer(event);
+  }
+
+  @override
+  void didExceedDeadline() {
+    _long = true;
+    super.didExceedDeadline();
+  }
 }
