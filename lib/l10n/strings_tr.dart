@@ -2092,7 +2092,7 @@ const Map<String, String> kStringsTr = {
   "soft_q_adhkar": "Zikirler",
   "lockscreen_style_soft": "Kutular",
   "soft_listen_title": "Kur'an dinle",
-  "soft_listen_open": "Dinlemeyi aç",
+  "soft_listen_open": "Yalnız sesi çal",
   "soft_listen_prev": "Önceki",
   "soft_listen_next": "Sonraki",
   "soft_listen_play": "Oynat",
@@ -2113,4 +2113,9 @@ const Map<String, String> kStringsTr = {
   "ltile_live": "Canlı yayın",
   "ayah_reciter_chosen": "Dinleme için seçili",
   "listen_surah_start": "Surenin başından",
+  "lsec_mushaf_hint": "Kurra okur, mushaf onu takip eder",
+  "lsec_tafsir_hint": "Her surenin sesli tefsiri (el-Muhtasar)",
+  "lsec_audio_hint": "Kurraların sesinden tam sureler",
+  "lsec_live_hint": "Harameyn kanalları canlı",
+  "lsec_radio_hint": "Kur'an radyoları",
 };

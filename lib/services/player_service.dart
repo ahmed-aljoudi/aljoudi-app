@@ -241,19 +241,63 @@ class PlayerService {
   static Future<void> _saveLast(Map<String, Object> m) async {
     try {
       final p = await SharedPreferences.getInstance();
-      await p.setString(lastKey, jsonEncode(m));
+      final raw = jsonEncode(m);
+      await p.setString(lastKey, raw);
+      // كل قسم مكانه وحده: «مع المصحف» (آية) و«صوت فقط» (سورة)
+      // (أحمد ٢٥ ك١: «خصوصية الصوت كل قسم لوحده»)
+      await p.setString('${lastKey}_${m['type']}', raw);
     } catch (_) {}
   }
 
-  /// وين وقف آخر مرة (null إذا ما سمع شي قبل)
-  static Future<Map<String, dynamic>?> lastSession() async {
+  /// وين وقف آخر مرة (null إذا ما سمع شي قبل). [type]: 'ayah' مكان
+  /// «مع المصحف» بس، 'surah' مكان «صوت فقط» بس، null آخر شي سمعه
+  static Future<Map<String, dynamic>?> lastSession({String? type}) async {
     try {
       final p = await SharedPreferences.getInstance();
-      final raw = p.getString(lastKey);
-      if (raw == null) return null;
-      return (jsonDecode(raw) as Map).cast<String, dynamic>();
+      Map<String, dynamic>? read(String k) {
+        final raw = p.getString(k);
+        if (raw == null) return null;
+        return (jsonDecode(raw) as Map).cast<String, dynamic>();
+      }
+
+      if (type == null) return read(lastKey);
+      final own = read('${lastKey}_$type');
+      if (own != null) return own;
+      // من قبل ١.١٤.٤ كان مكان واحد: ينفع إذا هو من نفس القسم
+      final old = read(lastKey);
+      return old?['type'] == type ? old : null;
     } catch (_) {
       return null;
+    }
+  }
+
+  /// «صوت فقط» شغّال هسه (سورة كاملة، مو تفسير ولا إذاعة ولا ويا المصحف)
+  static bool get audioOnlyOn =>
+      _reciter != null &&
+      _queueSurahs.isNotEmpty &&
+      playingUrl.value == null &&
+      now.value?.isLive == false;
+
+  /// يكمل «صوت فقط» من وين وقف (لمربع شاشة القفل). false = ما اكو مكان
+  static Future<bool> resumeAudioOnly() async {
+    final m = await lastSession(type: 'surah');
+    if (m == null) return false;
+    try {
+      final all = await MediaApi.reciters();
+      final r = all.where((x) => x.id == m['reciter']).firstOrNull;
+      if (r == null) return false;
+      final mo =
+          r.moshafs.where((x) => x.id == m['moshaf']).firstOrNull ??
+          r.defaultMoshaf;
+      await playSurah(
+        r,
+        mo,
+        (m['s'] as num?)?.toInt() ?? 1,
+        at: Duration(milliseconds: (m['ms'] as num?)?.toInt() ?? 0),
+      );
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -780,8 +824,12 @@ class PlayerService {
   /// أوامر مربع الاستماع اللي بشاشة القفل (state، toggle، next، previous).
   /// state يرجّع null إذا ماكو شي محمّل بالمشغّل.
   static Future<Object?> handleLockMedia(MethodCall call) async {
-    final n = now.value;
+    // مربع شاشة القفل يشغّل ويتحكم بـ«صوت فقط» بس، مو باقي الأقسام
+    // (أحمد ٢٥ ك١: «تشغيل الصوت لي بفقل الشاشة فقط من قسم صوت فقط»)
+    final n = audioOnlyOn ? now.value : null;
     switch (call.method) {
+      case 'resume':
+        return resumeAudioOnly();
       case 'state':
         if (n == null) return null;
         return {

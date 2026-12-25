@@ -178,9 +178,11 @@ void main() {
     const ch = MethodChannel('aljoodi/lock_media');
     final calls = <String>[];
     Map<String, Object?>? state;
+    var resumeOk = false;
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(ch, (c) async {
       calls.add(c.method);
       if (c.method == 'state') return state;
+      if (c.method == 'resume') return resumeOk;
       if (c.method == 'toggle' && state != null) {
         state = {...state!, 'playing': !(state!['playing'] as bool)};
       }
@@ -193,11 +195,18 @@ void main() {
     var opened = 0;
     await pump(t, s, LockScreenPage(onOpenApp: () => opened++));
     await t.pump();
-    // ماكو تلاوة: زر «افتح الاستماع» يفتح قسم الاستماع
+    // ماكو «صوت فقط» سابق: الزر يفتح قسم الاستماع
     expect(find.byKey(const ValueKey('soft_listen_card')), findsOneWidget);
+    expect(find.text('شغّل صوت فقط'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('soft_listen_open')));
     await t.pump();
+    expect(calls, contains('resume'));
     expect(await s.takeLockOpen(), 'listen');
+    expect(opened, 1);
+    // اكو «صوت فقط» سابق: يكمل منه بمكانه، بدون ما يفتح التطبيق
+    resumeOk = true;
+    await t.tap(find.byKey(const ValueKey('soft_listen_open')));
+    await t.pump();
     expect(opened, 1);
     // تلاوة شغالة: اسمها، وإيقاف وتشغيل وسابق وتالي
     state = {

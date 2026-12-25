@@ -215,9 +215,7 @@ void main() {
       t.element(find.byType(QuranReaderScreen, skipOffstage: false)),
     ).pop();
     await t.pump(const Duration(milliseconds: 800));
-    // البث المباشر صار قسم وحده (١.١٤.٤)، فوق ويا باقي الأقسام
-    expect(find.byKey(const ValueKey('listen_mode_live')), findsOneWidget);
-    expect(find.byKey(const ValueKey('listen_mode_radio')), findsOneWidget);
+    // البث المباشر صار قسم وحده (١.١٤.٤) بالشاشة الأولى للاستماع
     await t.tap(find.byKey(const ValueKey('listen_pick_surah')));
     await t.pump(const Duration(milliseconds: 800));
     expect(find.byKey(const ValueKey('surah_search_field')), findsOneWidget);

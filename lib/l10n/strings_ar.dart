@@ -1940,7 +1940,7 @@ const Map<String, String> kStringsAr = {
   "soft_q_adhkar": "الأذكار",
   "lockscreen_style_soft": "مربعات",
   "soft_listen_title": "استماع القرآن",
-  "soft_listen_open": "افتح الاستماع",
+  "soft_listen_open": "شغّل صوت فقط",
   "soft_listen_prev": "السابق",
   "soft_listen_next": "التالي",
   "soft_listen_play": "تشغيل",
@@ -1959,4 +1959,9 @@ const Map<String, String> kStringsAr = {
   "ltile_live": "البث المباشر",
   "ayah_reciter_chosen": "مختار",
   "listen_surah_start": "من أول السورة",
+  "lsec_mushaf_hint": "القارئ يقرا والمصحف يقلب وياه",
+  "lsec_tafsir_hint": "تفسير كل سورة بالصوت (المختصر)",
+  "lsec_audio_hint": "سور كاملة بصوت القرّاء",
+  "lsec_live_hint": "قنوات الحرمين مباشرة",
+  "lsec_radio_hint": "إذاعات القرآن الكريم",
 };

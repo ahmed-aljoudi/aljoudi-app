@@ -201,12 +201,8 @@ void main() {
         reason: label,
       );
     }
-    expect(find.text('صوت مع مصحف'), findsOneWidget);
-    expect(find.text('صوت فقط'), findsOneWidget);
+    // «صوت مع مصحف / صوت فقط» صاروا قسمين بشاشتين (١.١٤.٤)
     expect(s.listenWithMushaf, isTrue);
-    await tester.tap(find.text('صوت فقط'));
-    await tester.pump();
-    expect(s.listenWithMushaf, isFalse);
     await tester.tap(find.byKey(const ValueKey('listen_resume')));
     await tester.pump();
     expect(find.textContaining('ما اكو استماع سابق'), findsOneWidget);

@@ -8,6 +8,7 @@ import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:http/http.dart' as http;
@@ -63,17 +64,16 @@ void main() {
     await t.binding.setSurfaceSize(null);
   }
 
-  testWidgets('خمس أقسام بالاسم، وكل واحد يختار نفسه', (t) async {
-    final s = await screen(
-      t,
-      const Scaffold(body: MushafListenCard(reciters: [])),
-    );
-    for (final (k, label) in [
-      ('mushaf', 'صوت مع مصحف'),
-      ('tafsir', 'التفسير'),
-      ('audio', 'صوت فقط'),
-      ('live', 'البث المباشر'),
-      ('radio', 'الإذاعات'),
+  testWidgets('الاستماع: خمس أقسام بس، وكل قسم يفتح شاشته وحده', (t) async {
+    final s = await screen(t, const ListenScreen());
+    // الشاشة الأولى: الأقسام بس، بلا «كمّل» ولا «اختار سورة» ولا قرّاء
+    expect(find.byKey(const ValueKey('listen_pick_surah')), findsNothing);
+    expect(find.byKey(const ValueKey('listen_resume')), findsNothing);
+    for (final (k, label, pick, resume) in [
+      ('mushaf', 'صوت مع مصحف', true, true),
+      ('tafsir', 'التفسير', true, false),
+      ('live', 'البث المباشر', false, false),
+      ('radio', 'الإذاعات', false, false),
     ]) {
       final tile = find.byKey(ValueKey('listen_mode_$k'));
       expect(tile, findsOneWidget, reason: k);
@@ -83,24 +83,49 @@ void main() {
         reason: label,
       );
       await t.tap(tile);
-      await t.pump();
-      expect(s.listenMode, k);
-      final recitation = k == 'mushaf' || k == 'tafsir' || k == 'audio';
-      // كمّل واختار سورة بس بأقسام التلاوة، مو بالبث والإذاعات
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 150));
+      }
+      final sec = find.byType(ListenSectionScreen);
+      expect(sec, findsOneWidget, reason: k);
+      expect(t.widget<ListenSectionScreen>(sec).mode, k);
+      // عنوان الشاشة اسم القسم
       expect(
-        find.byKey(const ValueKey('listen_pick_surah')),
-        recitation ? findsOneWidget : findsNothing,
+        find.descendant(of: find.byType(AppBar), matching: find.text(label)),
+        findsOneWidget,
         reason: k,
       );
+      expect(
+        find.byKey(const ValueKey('listen_pick_surah')),
+        pick ? findsOneWidget : findsNothing,
+        reason: k,
+      );
+      expect(
+        find.byKey(const ValueKey('listen_resume')),
+        resume ? findsOneWidget : findsNothing,
+        reason: k,
+      );
+      if (k == 'tafsir') {
+        expect(find.byKey(const ValueKey('tafsir_surah_1')), findsOneWidget);
+      }
+      if (k == 'mushaf') {
+        expect(
+          find.byKey(ValueKey('rec_${kAyahReciters.first.id}')),
+          findsOneWidget,
+        );
+      }
+      expect(s.listenMode, k);
+      Navigator.of(t.element(sec)).pop();
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 150));
+      }
     }
+    expect(find.byKey(const ValueKey('listen_mode_audio')), findsOneWidget);
     // صوت فقط / مع المصحف يبقى يحفظ الاختيار القديم
-    await t.tap(find.byKey(const ValueKey('listen_mode_audio')));
-    await t.pump();
+    await s.setListenMode('audio');
     expect(s.listenWithMushaf, isFalse);
-    await t.tap(find.byKey(const ValueKey('listen_mode_mushaf')));
-    await t.pump();
+    await s.setListenMode('mushaf');
     expect(s.listenWithMushaf, isTrue);
-    // الأساس: مع المصحف (المستخدم القديم ما يتغيّر عليه شي)
     SharedPreferences.setMockInitialValues({'listenWithMushaf': false});
     final old = SettingsService(await SharedPreferences.getInstance());
     expect(old.listenMode, 'audio');
@@ -244,11 +269,57 @@ void main() {
   test('قسم «مع المصحف» بيه قرّاؤه وتنزيلهم، والبث والإذاعات قسمين', () {
     final src = File('lib/screens/audio/listen_screen.dart').readAsStringSync();
     expect(src.contains('AyahReciterCard(reciter: r)'), isTrue);
-    expect(src.contains("LivePanel(part: 'tv')"), isTrue);
+    expect(
+      src.contains("'live' => _list(const [LivePanel(part: 'tv')])"),
+      isTrue,
+    );
+    expect(
+      src.contains("MushafListenCard(reciters: all, mode: 'audio')"),
+      isTrue,
+    );
     expect(src.contains("LivePanel(part: 'radio')"), isTrue);
     final reader = File(
       'lib/screens/quran/quran_reader_screen.dart',
     ).readAsStringSync();
     expect(reader.contains('onListenFrom: widget.listenFrom != null'), isTrue);
+  });
+
+  test('كل قسم مكانه وحده: «مع المصحف» آيته و«صوت فقط» سورته', () async {
+    SharedPreferences.setMockInitialValues({
+      'listenLast': '{"type":"surah","reciter":5,"moshaf":1,"s":36,"ms":9000}',
+      'listenLast_ayah': '{"type":"ayah","reciter":"ar.alafasy","s":18,"a":10}',
+      'listenLast_surah':
+          '{"type":"surah","reciter":5,"moshaf":1,"s":36,"ms":9000}',
+    });
+    expect((await PlayerService.lastSession(type: 'ayah'))?['s'], 18);
+    expect((await PlayerService.lastSession(type: 'surah'))?['s'], 36);
+    // من قبل: مكان واحد، ينفع بس لقسمه
+    SharedPreferences.setMockInitialValues({
+      'listenLast': '{"type":"ayah","reciter":"ar.alafasy","s":2,"a":5}',
+    });
+    expect((await PlayerService.lastSession(type: 'ayah'))?['a'], 5);
+    expect(await PlayerService.lastSession(type: 'surah'), isNull);
+  });
+
+  test('مربع شاشة القفل يتحكم بـ«صوت فقط» بس', () async {
+    SharedPreferences.setMockInitialValues({});
+    // تلاوة ويا المصحف أو تفسير: المربع ما يشوفها
+    PlayerService.now.value = NowPlaying('سورة الكهف • 10', 'العفاسي');
+    expect(
+      await PlayerService.handleLockMedia(const MethodCall('state')),
+      isNull,
+    );
+    expect(
+      await PlayerService.handleLockMedia(const MethodCall('toggle')),
+      isFalse,
+    );
+    // ماكو «صوت فقط» سابق: يرجّع false (المربع يفتح التطبيق)
+    expect(
+      await PlayerService.handleLockMedia(const MethodCall('resume')),
+      isFalse,
+    );
+    PlayerService.now.value = null;
+    final src = File('lib/services/player_service.dart').readAsStringSync();
+    expect(src.contains('final n = audioOnlyOn ? now.value : null;'), isTrue);
   });
 }

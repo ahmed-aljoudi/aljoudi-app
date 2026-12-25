@@ -455,6 +455,21 @@ class _SoftListenTileState extends State<SoftListenTile> {
     await _read();
   }
 
+  /// يكمل «صوت فقط» من وين وقف، وإذا ما اكو مكان يفتح قسم الاستماع
+  Future<void> _resume() async {
+    bool ok;
+    try {
+      ok = await SoftListenTile.channel.invokeMethod<bool>('resume') ?? false;
+    } catch (_) {
+      ok = false;
+    }
+    if (!ok) {
+      widget.onOpenApp?.call('listen');
+      return;
+    }
+    await _read();
+  }
+
   Widget _btn(IconData icon, String label, String key, VoidCallback? onTap) =>
       InkWell(
         key: ValueKey(key),
@@ -517,9 +532,7 @@ class _SoftListenTileState extends State<SoftListenTile> {
               Icons.play_arrow_rounded,
               context.tr('soft_listen_open'),
               'soft_listen_open',
-              widget.onOpenApp == null
-                  ? null
-                  : () => widget.onOpenApp!('listen'),
+              _resume,
             ),
           ],
         ),

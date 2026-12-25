@@ -97,8 +97,14 @@ void main() {
       expect(listen.contains("ValueKey('listen_pick_surah')"), isTrue);
       // الأقسام صارت مربعات (١.١٤.٤)، مفتاح كل واحد listen_mode_<القسم>
       expect(listen.contains(r"ValueKey('listen_mode_$v')"), isTrue);
-      expect(listen.contains("('mushaf', Icons.menu_book_rounded"), isTrue);
-      expect(listen.contains("('audio', Icons.headphones_rounded"), isTrue);
+      expect(
+        listen.contains("'mushaf',\n      Icons.menu_book_rounded"),
+        isTrue,
+      );
+      expect(
+        listen.contains("'audio',\n      Icons.headphones_rounded"),
+        isTrue,
+      );
       expect(listen.contains("ValueKey('listen_from_start')"), isTrue);
     },
   );

@@ -2108,7 +2108,7 @@ const Map<String, String> kStringsCkb = {
   "soft_q_adhkar": "زیکرەکان",
   "lockscreen_style_soft": "چوارگۆشەکان",
   "soft_listen_title": "گوێگرتن لە قورئان",
-  "soft_listen_open": "کردنەوەی گوێگرتن",
+  "soft_listen_open": "تەنها دەنگ لێبدە",
   "soft_listen_prev": "پێشوو",
   "soft_listen_next": "دواتر",
   "soft_listen_play": "لێدان",
@@ -2129,4 +2129,9 @@ const Map<String, String> kStringsCkb = {
   "ltile_live": "ڕاستەوخۆ",
   "ayah_reciter_chosen": "هەڵبژێردراو بۆ گوێگرتن",
   "listen_surah_start": "لە سەرەتای سوورەتەکەوە",
+  "lsec_mushaf_hint": "قورئانخوێن دەخوێنێت و قورئانەکە لەگەڵی دەڕوات",
+  "lsec_tafsir_hint": "تەفسیری دەنگی هەموو سوورەتێک (المختصر)",
+  "lsec_audio_hint": "سوورەتی تەواو بە دەنگی قورئانخوێنەکان",
+  "lsec_live_hint": "کەناڵەکانی حەرەمەین ڕاستەوخۆ",
+  "lsec_radio_hint": "ڕادیۆکانی قورئانی پیرۆز",
 };

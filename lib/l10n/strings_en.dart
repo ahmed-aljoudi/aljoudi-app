@@ -2012,7 +2012,7 @@ const Map<String, String> kStringsEn = {
   "soft_q_adhkar": "Adhkar",
   "lockscreen_style_soft": "Tiles",
   "soft_listen_title": "Quran listening",
-  "soft_listen_open": "Open listening",
+  "soft_listen_open": "Play audio only",
   "soft_listen_prev": "Previous",
   "soft_listen_next": "Next",
   "soft_listen_play": "Play",
@@ -2033,4 +2033,9 @@ const Map<String, String> kStringsEn = {
   "ltile_live": "Live",
   "ayah_reciter_chosen": "Chosen for listening",
   "listen_surah_start": "From the start of the surah",
+  "lsec_mushaf_hint": "The reciter reads and the mushaf follows",
+  "lsec_tafsir_hint": "Audio tafsir of every surah (Al-Mukhtasar)",
+  "lsec_audio_hint": "Whole surahs by the reciters",
+  "lsec_live_hint": "The two holy mosques, live",
+  "lsec_radio_hint": "Quran radio stations",
 };

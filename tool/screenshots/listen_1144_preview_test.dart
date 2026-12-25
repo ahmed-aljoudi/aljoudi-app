@@ -182,6 +182,10 @@ void main() {
     PathProviderPlatform.instance = _Paths(tmp.path);
   });
 
+  testWidgets('l1144_0_main', (t) async {
+    await shot(t, 'l1144_0_main', {'colorTheme': 'teal'}, const ListenScreen());
+  });
+
   for (final (name, mode) in [
     ('l1144_1_mushaf', 'mushaf'),
     ('l1144_2_tafsir', 'tafsir'),
@@ -198,7 +202,7 @@ void main() {
           'listenMode': mode,
           'listenLast': '{"type":"ayah","reciter":"ar.alafasy","s":1,"a":3}',
         },
-        const ListenScreen(),
+        ListenSectionScreen(mode: mode),
         before: (t) async {
           for (var i = 0; i < 20; i++) {
             await t.runAsync(
@@ -217,10 +221,9 @@ void main() {
       'l1144_6_from_where',
       {
         'colorTheme': 'teal',
-        'listenMode': 'mushaf',
         'listenLast': '{"type":"ayah","reciter":"ar.alafasy","s":18,"a":10}',
       },
-      const ListenScreen(),
+      const ListenSectionScreen(mode: 'mushaf'),
       before: (t) async {
         await t.tap(find.byKey(const ValueKey('listen_pick_surah')));
         await t.pump(const Duration(milliseconds: 800));
