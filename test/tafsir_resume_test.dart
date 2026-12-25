@@ -2,10 +2,27 @@
 // التفسير يحفظ وين وصلت التلاوة، ولما يخلص التفسير أو يوكّفه ترجع من نفس الآية.
 import 'dart:io';
 
+import 'package:aljoodi/screens/audio/listen_screen.dart';
 import 'package:aljoodi/services/player_service.dart';
+import 'package:aljoodi/services/quran_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await QuranService.load();
+  });
+
+  test('يختار نفس السورة اللي وقف بيها: يكمل من نفس الآية، مو من الأول', () {
+    final last = {'type': 'ayah', 'reciter': 'x', 's': 3, 'a': 7};
+    expect(ListenResume.ayahFor(last, 3), 7); // آل عمران من آية ٧
+    expect(ListenResume.ayahFor(last, 4), 1); // سورة ثانية: من أولها
+    expect(ListenResume.ayahFor(null, 3), 1);
+    // خلّص السورة: يبدي من أولها
+    expect(ListenResume.ayahFor({'type': 'ayah', 's': 112, 'a': 4}, 112), 1);
+    expect(ListenResume.ayahFor({'type': 'surah', 's': 3, 'ms': 5000}, 3), 1);
+  });
+
   tearDown(() {
     PlayerService.debugSnap = null;
     PlayerService.now.value = null;

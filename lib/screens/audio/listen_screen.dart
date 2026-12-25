@@ -264,12 +264,19 @@ class MushafListenCardState extends State<MushafListenCard> {
 
   /// يشغّل السورة n حسب الاختيار تحت
   Future<void> _play(int n) async {
+    final m = _last;
     if (AppScope.of(context).listenWithMushaf) {
-      _openMushaf((n, 1));
+      // نفس السورة اللي وقف بيها: يكمل من الآية اللي وقف عليها، مو من الأول
+      // (أحمد ٢٥ ك١: «تأكد ان الصوت يبدأ من الايه لي وقفت عليها»)
+      _openMushaf((n, ListenResume.ayahFor(m, n)));
+      return;
+    }
+    // صوت بس، نفس السورة ونفس القارئ: يكمل من نفس الثانية
+    if (m != null && m['type'] == 'surah' && m['s'] == n) {
+      await _resume(m);
       return;
     }
     // صوت بس: آخر قارئ سمعه، وإذا ما اكو أول قارئ بالقائمة
-    final m = _last;
     final r =
         widget.reciters.where((x) => x.id == m?['reciter']).firstOrNull ??
         widget.reciters.firstOrNull;
@@ -413,5 +420,19 @@ class MushafListenCardState extends State<MushafListenCard> {
         ],
       ),
     );
+  }
+}
+
+/// وين يبدي الاستماع لما يختار سورة: إذا هي نفس السورة اللي وقف بيها آخر
+/// مرة (آية آية)، يكمل من نفس الآية. وإلا من أولها.
+abstract final class ListenResume {
+  static int ayahFor(Map<String, dynamic>? last, int surah) {
+    if (last == null || last['type'] != 'ayah') return 1;
+    if ((last['s'] as num?)?.toInt() != surah) return 1;
+    final a = (last['a'] as num?)?.toInt() ?? 1;
+    final count = QuranService.surah(surah).ayahCount;
+    // خلّص السورة: يبدي من أولها
+    if (a < 1 || a >= count) return 1;
+    return a;
   }
 }
