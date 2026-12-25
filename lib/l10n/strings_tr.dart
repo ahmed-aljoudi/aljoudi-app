@@ -2071,4 +2071,10 @@ const Map<String, String> kStringsTr = {
   "tarteel_mistakes_clear_short": "Hepsini sil",
   "audio_tafsir_short": "Tefsir",
   "audio_tafsir_stop_short": "Durdur",
+  "lockscreen_style": "Tasarım",
+  "lockscreen_style_classic": "Orijinal",
+  "lockscreen_style_youth": "Genç",
+  "lockscreen_style_men": "Erkek",
+  "lockscreen_style_women": "Kadın",
+  "lockscreen_style_color_hint": "Renkler yalnızca Orijinal tasarımda değişir",
 };

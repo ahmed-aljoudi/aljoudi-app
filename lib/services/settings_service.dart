@@ -225,8 +225,18 @@ class SettingsService extends ChangeNotifier {
   bool get lockTimesShown => lockTimesOn && !lockScreenOn;
   String get lockScreenFace => _prefs.getString('lockScreenFace') ?? 'dial';
   String get lockScreenColor => _prefs.getString('lockScreenColor') ?? 'red';
-  Future<void> setLockScreen({bool? on, String? face, String? color}) async {
+
+  /// تصميم «شاشة الجودي»: الأصلي، شبابي، رجالي، نسائي (lib/lock/lock_screen.dart)
+  String get lockScreenStyle =>
+      _prefs.getString('lockScreenStyle') ?? 'classic';
+  Future<void> setLockScreen({
+    bool? on,
+    String? face,
+    String? color,
+    String? style,
+  }) async {
     if (on != null) await _prefs.setBool('lockScreenOn', on);
+    if (style != null) await _prefs.setString('lockScreenStyle', style);
     if (face != null) await _prefs.setString('lockScreenFace', face);
     if (color != null) await _prefs.setString('lockScreenColor', color);
     notifyListeners();

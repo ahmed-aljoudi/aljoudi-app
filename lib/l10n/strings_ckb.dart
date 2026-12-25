@@ -2087,4 +2087,10 @@ const Map<String, String> kStringsCkb = {
   "tarteel_mistakes_clear_short": "سڕینەوەی هەموو",
   "audio_tafsir_short": "تەفسیر",
   "audio_tafsir_stop_short": "ڕاگرتن",
+  "lockscreen_style": "دیزاین",
+  "lockscreen_style_classic": "ڕەسەن",
+  "lockscreen_style_youth": "گەنجانە",
+  "lockscreen_style_men": "پیاوانە",
+  "lockscreen_style_women": "ئافرەتانە",
+  "lockscreen_style_color_hint": "ڕەنگەکان تەنها لە دیزاینی ڕەسەندا دەگۆڕێن",
 };

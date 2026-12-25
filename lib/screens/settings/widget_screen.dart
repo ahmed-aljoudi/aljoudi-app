@@ -541,6 +541,29 @@ class _LockScreenCardState extends State<LockScreenCard>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Text(context.tr('lockscreen_style')),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final st in LockStyle.all)
+                        ChoiceChip(
+                          key: ValueKey('lockscreen_style_${st.id}'),
+                          avatar: CircleAvatar(
+                            radius: 8,
+                            backgroundColor:
+                                st.accent ??
+                                LockScreenPage.colors[s.lockScreenColor] ??
+                                Colors.red,
+                          ),
+                          label: Text(context.tr('lockscreen_style_${st.id}')),
+                          selected: s.lockScreenStyle == st.id,
+                          onSelected: (_) => s.setLockScreen(style: st.id),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
                   Text(context.tr('lockscreen_face')),
                   const SizedBox(height: 6),
                   Wrap(
@@ -557,7 +580,11 @@ class _LockScreenCardState extends State<LockScreenCard>
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Text(context.tr('lockscreen_color')),
+                  Text(
+                    s.lockScreenStyle == 'classic'
+                        ? context.tr('lockscreen_color')
+                        : context.tr('lockscreen_style_color_hint'),
+                  ),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 10,

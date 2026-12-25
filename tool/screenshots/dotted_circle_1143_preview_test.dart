@@ -305,4 +305,112 @@ void main() {
       'lockScreenFace': 'dial',
     }, const LockScreenPage()),
   );
+  testWidgets(
+    'lock_style_classic_clock',
+    (t) => shot(t, 'lock_style_classic_clock', {
+      'colorTheme': 'teal',
+      'lockScreenColor': 'red',
+      'lockScreenFace': 'dial',
+      'lockScreenStyle': 'classic',
+    }, const LockScreenPage()),
+  );
+  testWidgets(
+    'lock_style_classic_tasbeeh',
+    (t) => shot(
+      t,
+      'lock_style_classic_tasbeeh',
+      {
+        'colorTheme': 'teal',
+        'lockScreenColor': 'red',
+        'lockScreenStyle': 'classic',
+        'tasbeeh': '{"subhan":21,"hamd":33,"akbar":12}',
+      },
+      const LockScreenPage(),
+      before: (t) async {
+        await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+        await t.pump(const Duration(milliseconds: 900));
+      },
+    ),
+  );
+  testWidgets(
+    'lock_style_youth_clock',
+    (t) => shot(t, 'lock_style_youth_clock', {
+      'colorTheme': 'teal',
+      'lockScreenColor': 'red',
+      'lockScreenFace': 'dial',
+      'lockScreenStyle': 'youth',
+    }, const LockScreenPage()),
+  );
+  testWidgets(
+    'lock_style_youth_tasbeeh',
+    (t) => shot(
+      t,
+      'lock_style_youth_tasbeeh',
+      {
+        'colorTheme': 'teal',
+        'lockScreenColor': 'red',
+        'lockScreenStyle': 'youth',
+        'tasbeeh': '{"subhan":21,"hamd":33,"akbar":12}',
+      },
+      const LockScreenPage(),
+      before: (t) async {
+        await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+        await t.pump(const Duration(milliseconds: 900));
+      },
+    ),
+  );
+  testWidgets(
+    'lock_style_men_clock',
+    (t) => shot(t, 'lock_style_men_clock', {
+      'colorTheme': 'teal',
+      'lockScreenColor': 'red',
+      'lockScreenFace': 'dial',
+      'lockScreenStyle': 'men',
+    }, const LockScreenPage()),
+  );
+  testWidgets(
+    'lock_style_men_tasbeeh',
+    (t) => shot(
+      t,
+      'lock_style_men_tasbeeh',
+      {
+        'colorTheme': 'teal',
+        'lockScreenColor': 'red',
+        'lockScreenStyle': 'men',
+        'tasbeeh': '{"subhan":21,"hamd":33,"akbar":12}',
+      },
+      const LockScreenPage(),
+      before: (t) async {
+        await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+        await t.pump(const Duration(milliseconds: 900));
+      },
+    ),
+  );
+  testWidgets(
+    'lock_style_women_clock',
+    (t) => shot(t, 'lock_style_women_clock', {
+      'colorTheme': 'teal',
+      'lockScreenColor': 'red',
+      'lockScreenFace': 'dial',
+      'lockScreenStyle': 'women',
+    }, const LockScreenPage()),
+  );
+  testWidgets(
+    'lock_style_women_tasbeeh',
+    (t) => shot(
+      t,
+      'lock_style_women_tasbeeh',
+      {
+        'colorTheme': 'teal',
+        'lockScreenColor': 'red',
+        'lockScreenStyle': 'women',
+        'tasbeeh': '{"subhan":21,"hamd":33,"akbar":12}',
+      },
+      const LockScreenPage(),
+      before: (t) async {
+        await t.tap(find.byKey(const ValueKey('lock_switch_page')));
+        await t.pump(const Duration(milliseconds: 900));
+      },
+    ),
+  );
 }

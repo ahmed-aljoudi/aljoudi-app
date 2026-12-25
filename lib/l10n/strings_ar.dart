@@ -1919,4 +1919,10 @@ const Map<String, String> kStringsAr = {
   "tarteel_mistakes_clear_short": "مسح الكل",
   "audio_tafsir_short": "التفسير",
   "audio_tafsir_stop_short": "وقّف",
+  "lockscreen_style": "التصميم",
+  "lockscreen_style_classic": "الأصلي",
+  "lockscreen_style_youth": "شبابي",
+  "lockscreen_style_men": "رجالي",
+  "lockscreen_style_women": "نسائي",
+  "lockscreen_style_color_hint": "الألوان تتغير بس بالتصميم الأصلي",
 };

@@ -46,6 +46,84 @@ class LockScreenPage extends StatefulWidget {
   State<LockScreenPage> createState() => _LockScreenPageState();
 }
 
+/// تصاميم «شاشة الجودي» (أحمد ٢٥ ك١: كم تصميم اختياري، شبابي ورجالي ونسائي).
+/// «الأصلي» هو اللي اعتمده (أسود، ولونه يختاره من الألوان). الباقي لكل واحد
+/// خلفيته ولونه، ويا شكل المسبحة اللي يناسبه.
+class LockStyle {
+  const LockStyle({
+    required this.id,
+    required this.bg,
+    this.accent,
+    required this.dial,
+    required this.tickLong,
+    required this.tickShort,
+    this.tasbeehLook,
+    this.bead,
+  });
+  final String id;
+
+  /// الخلفية من فوك لجوه
+  final List<Color> bg;
+
+  /// لون الصلاة والقوس والذكر (null = اللون اللي يختاره)
+  final Color? accent;
+
+  /// القرص: من النص للحافة
+  final List<Color> dial;
+  final Color tickLong;
+  final Color tickShort;
+
+  /// شكل المسبحة ولون خرزها بهذا التصميم (null = اختياره بالمسبحة)
+  final String? tasbeehLook;
+  final Color? bead;
+
+  static const all = <LockStyle>[
+    LockStyle(
+      id: 'classic',
+      bg: [Colors.black, Colors.black],
+      dial: [Color(0xFF2A2A2E), Color(0xFF0B0B0D)],
+      tickLong: Color(0xFF8A8A92),
+      tickShort: Color(0xFF55555C),
+    ),
+    // شبابي: كحلي وبنفسجي غامق ويا لون سماوي حي
+    LockStyle(
+      id: 'youth',
+      bg: [Color(0xFF0B1026), Color(0xFF1E1456)],
+      accent: Color(0xFF22D3EE),
+      dial: [Color(0xFF1F2552), Color(0xFF0A0E24)],
+      tickLong: Color(0xFF7C86D8),
+      tickShort: Color(0xFF3A417A),
+      tasbeehLook: 'ring',
+      bead: Color(0xFF22D3EE),
+    ),
+    // رجالي: فحمي وزيتوني غامق ويا ذهبي هادي، والمسبحة خرز كهرمان
+    LockStyle(
+      id: 'men',
+      bg: [Color(0xFF101210), Color(0xFF23261C)],
+      accent: Color(0xFFC9A55A),
+      dial: [Color(0xFF2C2D25), Color(0xFF101110)],
+      tickLong: Color(0xFF9A9476),
+      tickShort: Color(0xFF4C4B3D),
+      tasbeehLook: 'amber',
+      bead: Color(0xFFC98A3A),
+    ),
+    // نسائي: برقوقي ووردي غامق ويا وردي ناعم
+    LockStyle(
+      id: 'women',
+      bg: [Color(0xFF2A1323), Color(0xFF4C2242)],
+      accent: Color(0xFFF4A6BE),
+      dial: [Color(0xFF41213A), Color(0xFF1C0D18)],
+      tickLong: Color(0xFFC193AE),
+      tickShort: Color(0xFF704B64),
+      tasbeehLook: 'disc',
+      bead: Color(0xFFF4A6BE),
+    ),
+  ];
+
+  static LockStyle of(String id) =>
+      all.firstWhere((e) => e.id == id, orElse: () => all.first);
+}
+
 class _LockScreenPageState extends State<LockScreenPage> {
   Timer? _tick;
   final _pages = PageController();
@@ -74,38 +152,50 @@ class _LockScreenPageState extends State<LockScreenPage> {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
+    final style = LockStyle.of(s.lockScreenStyle);
     final color =
+        style.accent ??
         LockScreenPage.colors[s.lockScreenColor] ??
         LockScreenPage.colors['red']!;
     return Scaffold(
       backgroundColor: Colors.black,
-      body: GestureDetector(
-        behavior: HitTestBehavior.translucent,
-        onVerticalDragUpdate: (d) => _drag += d.delta.dy,
-        onVerticalDragEnd: (_) {
-          if (_drag < -90) _close();
-          _drag = 0;
-        },
-        child: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: PageView(
-                  controller: _pages,
-                  children: [
-                    _ClockFace(settings: s, color: color),
-                    // نفس مسبحة التطبيق (نفس العدّاد والشكل)، بحجم كبير
-                    _LockTasbeeh(settings: s, color: color),
-                  ],
+      body: DecoratedBox(
+        key: ValueKey('lock_style_${style.id}'),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: style.bg,
+          ),
+        ),
+        child: GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onVerticalDragUpdate: (d) => _drag += d.delta.dy,
+          onVerticalDragEnd: (_) {
+            if (_drag < -90) _close();
+            _drag = 0;
+          },
+          child: SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: PageView(
+                    controller: _pages,
+                    children: [
+                      _ClockFace(settings: s, color: color, style: style),
+                      // نفس مسبحة التطبيق (نفس العدّاد والشكل)، بحجم كبير
+                      _LockTasbeeh(settings: s, color: color, style: style),
+                    ],
+                  ),
                 ),
-              ),
-              _Bottom(
-                color: color,
-                onClose: _close,
-                onOpenApp: widget.onOpenApp,
-                pages: _pages,
-              ),
-            ],
+                _Bottom(
+                  color: color,
+                  onClose: _close,
+                  onOpenApp: widget.onOpenApp,
+                  pages: _pages,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -175,9 +265,14 @@ class _Bottom extends StatelessWidget {
 
 /// الساعة الكبيرة: الصلاة القادمة ووقتها، والباقي لها
 class _ClockFace extends StatelessWidget {
-  const _ClockFace({required this.settings, required this.color});
+  const _ClockFace({
+    required this.settings,
+    required this.color,
+    required this.style,
+  });
   final SettingsService settings;
   final Color color;
+  final LockStyle style;
 
   @override
   Widget build(BuildContext context) {
@@ -239,7 +334,11 @@ class _ClockFace extends StatelessWidget {
           width: dial,
           height: dial,
           child: CustomPaint(
-            painter: LockDialPainter(remaining: 1 - frac, color: color),
+            painter: LockDialPainter(
+              remaining: 1 - frac,
+              color: color,
+              style: style,
+            ),
             child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -380,9 +479,20 @@ class _BigCount extends StatelessWidget {
 /// قرص أسود بشرطات حوله، وقوس ملوّن بقدر الوقت الباقي للصلاة القادمة
 /// (مثل الفيديو اللي دزّه: القوس يصغر كل ما يقرب الأذان).
 class LockDialPainter extends CustomPainter {
-  LockDialPainter({required this.remaining, required this.color});
+  LockDialPainter({
+    required this.remaining,
+    required this.color,
+    this.style = const LockStyle(
+      id: 'classic',
+      bg: [Colors.black, Colors.black],
+      dial: [Color(0xFF2A2A2E), Color(0xFF0B0B0D)],
+      tickLong: Color(0xFF8A8A92),
+      tickShort: Color(0xFF55555C),
+    ),
+  });
   final double remaining;
   final Color color;
+  final LockStyle style;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -394,7 +504,7 @@ class LockDialPainter extends CustomPainter {
       r,
       Paint()
         ..shader = RadialGradient(
-          colors: const [Color(0xFF2A2A2E), Color(0xFF0B0B0D)],
+          colors: style.dial,
           stops: const [0.2, 1],
         ).createShader(Rect.fromCircle(center: c, radius: r)),
     );
@@ -414,7 +524,7 @@ class LockDialPainter extends CustomPainter {
       final long = i % 10 == 0;
       final inner = r * (long ? 0.80 : 0.85);
       tick
-        ..color = long ? const Color(0xFF8A8A92) : const Color(0xFF55555C)
+        ..color = long ? style.tickLong : style.tickShort
         ..strokeWidth = long ? 2.4 : 1.2;
       canvas.drawLine(
         c + Offset(math.cos(a), math.sin(a)) * inner,
@@ -446,15 +556,22 @@ class LockDialPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(LockDialPainter old) =>
-      old.remaining != remaining || old.color != color;
+      old.remaining != remaining ||
+      old.color != color ||
+      old.style.id != style.id;
 }
 
 /// المسبحة بقفل الشاشة: الذكر بخط كبير، والخرز كبير، والدكّة بأي مكان تعدّ.
 /// العدّاد نفسه اللي بالتطبيق.
 class _LockTasbeeh extends StatefulWidget {
-  const _LockTasbeeh({required this.settings, required this.color});
+  const _LockTasbeeh({
+    required this.settings,
+    required this.color,
+    required this.style,
+  });
   final SettingsService settings;
   final Color color;
+  final LockStyle style;
 
   @override
   State<_LockTasbeeh> createState() => _LockTasbeehState();
@@ -483,9 +600,11 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
     final count = s.tasbeehCount(p.key);
     final total = all.fold<int>(0, (a, x) => a + s.tasbeehCount(x.key));
     final target = tasbeehTargetFor(s, p);
-    final look = const ['ring', 'disc', 'amber'].contains(s.tasbeehLook)
-        ? s.tasbeehLook
-        : 'amber';
+    final look =
+        widget.style.tasbeehLook ??
+        (const ['ring', 'disc', 'amber'].contains(s.tasbeehLook)
+            ? s.tasbeehLook
+            : 'amber');
     final size = MediaQuery.of(context).size;
     final big = math.min(size.width * 0.82, size.height * 0.46);
     return GestureDetector(
@@ -541,7 +660,9 @@ class _LockTasbeehState extends State<_LockTasbeeh> {
                 count: count,
                 target: target,
                 size: big,
-                color: Color(SettingsService.beadColors[s.beadColor]!),
+                color:
+                    widget.style.bead ??
+                    Color(SettingsService.beadColors[s.beadColor]!),
                 onTap: () => tasbeehCount(
                   s,
                   p.key,

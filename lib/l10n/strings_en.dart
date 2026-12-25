@@ -1991,4 +1991,10 @@ const Map<String, String> kStringsEn = {
   "tarteel_mistakes_clear_short": "Clear all",
   "audio_tafsir_short": "Tafsir",
   "audio_tafsir_stop_short": "Stop",
+  "lockscreen_style": "Design",
+  "lockscreen_style_classic": "Original",
+  "lockscreen_style_youth": "Youthful",
+  "lockscreen_style_men": "Classic men",
+  "lockscreen_style_women": "Women",
+  "lockscreen_style_color_hint": "Colours change only in the Original design",
 };
