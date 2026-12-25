@@ -41,18 +41,6 @@ workflows:
           }
           get adhan_builtin.ogg "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg" 500000
           get adhan_fajr.mp3 "https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3" 2000000
-          # بسيم عزمي (CC BY 3.0): الصوت بس من الفيديو، من 11.5 ث لحد 235 ث (بعدها دعاء).
-          # بـ aac (ffmpeg بـ Codemagic ما بي libvorbis)
-          TMP="$(mktemp -d)"
-          if curl -fsSL -A "AljoodiAppBuild/1.0" -o "$TMP/besim.webm" "https://commons.wikimedia.org/wiki/Special:FilePath/Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm"; then
-            command -v ffmpeg >/dev/null || brew install ffmpeg >/dev/null 2>&1 || true
-            ffmpeg -nostdin -loglevel error -y -i "$TMP/besim.webm" -ss 11.5 -to 235 -vn -ac 1 -c:a aac -b:a 96k "$RAW/adhan_besim.m4a" || rm -f "$RAW/adhan_besim.m4a"
-          fi
-          [ -s "$RAW/adhan_besim.m4a" ] && echo "adhan_besim.m4a: $(wc -c < "$RAW/adhan_besim.m4a") bytes" || echo "تنبيه: ما نزل أذان بسيم عزمي"
-          # عاصم جاويد (CC0): نجيب اسم ملف mp3 من بيانات الصفحة الرسمية
-          ASIM_ID="icr-friday-prayer-1st-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed"
-          ASIM_MP3=$(curl -fsSL -A "AljoodiAppBuild/1.0" "https://archive.org/metadata/$ASIM_ID" | python3 -c "import sys,json,urllib.parse; f=[x['name'] for x in json.load(sys.stdin).get('files',[]) if x.get('name','').lower().endswith('.mp3')]; print(urllib.parse.quote(f[0]) if f else '')" 2>/dev/null)
-          if [ -n "$ASIM_MP3" ]; then get adhan_asim.mp3 "https://archive.org/download/$ASIM_ID/$ASIM_MP3" 1000000; else echo "تنبيه: ما لكينا ملف أذان عاصم جاويد"; fi
       - name: تجهيز ملف التوقيع
         script: |
           cat > "$CM_BUILD_DIR/android/key.properties" <<EOF
@@ -98,18 +86,6 @@ workflows:
           }
           get adhan_builtin.ogg "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg" 500000
           get adhan_fajr.mp3 "https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3" 2000000
-          # بسيم عزمي (CC BY 3.0): الصوت بس من الفيديو، من 11.5 ث لحد 235 ث (بعدها دعاء).
-          # بـ aac (ffmpeg بـ Codemagic ما بي libvorbis)
-          TMP="$(mktemp -d)"
-          if curl -fsSL -A "AljoodiAppBuild/1.0" -o "$TMP/besim.webm" "https://commons.wikimedia.org/wiki/Special:FilePath/Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm"; then
-            command -v ffmpeg >/dev/null || brew install ffmpeg >/dev/null 2>&1 || true
-            ffmpeg -nostdin -loglevel error -y -i "$TMP/besim.webm" -ss 11.5 -to 235 -vn -ac 1 -c:a aac -b:a 96k "$RAW/adhan_besim.m4a" || rm -f "$RAW/adhan_besim.m4a"
-          fi
-          [ -s "$RAW/adhan_besim.m4a" ] && echo "adhan_besim.m4a: $(wc -c < "$RAW/adhan_besim.m4a") bytes" || echo "تنبيه: ما نزل أذان بسيم عزمي"
-          # عاصم جاويد (CC0): نجيب اسم ملف mp3 من بيانات الصفحة الرسمية
-          ASIM_ID="icr-friday-prayer-1st-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed"
-          ASIM_MP3=$(curl -fsSL -A "AljoodiAppBuild/1.0" "https://archive.org/metadata/$ASIM_ID" | python3 -c "import sys,json,urllib.parse; f=[x['name'] for x in json.load(sys.stdin).get('files',[]) if x.get('name','').lower().endswith('.mp3')]; print(urllib.parse.quote(f[0]) if f else '')" 2>/dev/null)
-          if [ -n "$ASIM_MP3" ]; then get adhan_asim.mp3 "https://archive.org/download/$ASIM_ID/$ASIM_MP3" 1000000; else echo "تنبيه: ما لكينا ملف أذان عاصم جاويد"; fi
       - name: تجهيز ملف التوقيع
         script: |
           cat > "$CM_BUILD_DIR/android/key.properties" <<EOF

@@ -1,9 +1,9 @@
 // 1.14.3: فحص بالضغط لكل شي جديد (أحمد ٢٥ ك١: «اهم شي مابي اغلاط»)
+import 'dart:io';
 import 'package:aljoodi/config/media_config.dart';
 import 'package:aljoodi/l10n/strings_ar.dart';
 import 'package:aljoodi/lock/lock_screen.dart';
 import 'package:aljoodi/screens/settings/widget_screen.dart';
-import 'package:aljoodi/services/alert_sounds.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:flutter/services.dart';
@@ -128,21 +128,21 @@ void main() {
     }
   });
 
-  test('الأذانين الجداد: الاسم والبلد، وأذان الفجر للفجر بس', () {
+  test('أذان بسيم عزمي وعاصم جاويد مشالين (ما عجبوه)، والأذانات بلا مذهب', () {
     final ids = MediaConfig.adhanVoices.map((v) => v.id).toList();
-    expect(ids, containsAll(['fajr_besim', 'asim']));
-    AlertSounds.missingBuiltIn = {};
-    final besim = AlertSounds.adhanVoices.firstWhere(
-      (a) => a.file == 'adhan_besim',
+    expect(ids, isNot(contains('fajr_besim')));
+    expect(ids, isNot(contains('asim')));
+    final files = MediaConfig.adhanVoices.map((v) => v.file).toList();
+    expect(files, isNot(contains('adhan_besim')));
+    expect(files, isNot(contains('adhan_asim')));
+    expect(
+      File('codemagic.yaml').readAsStringSync().contains('adhan_besim'),
+      isFalse,
     );
-    expect(besim.fajrOnly, isTrue);
-    expect(besim.nameAr.contains('بسيم عزمي'), isTrue);
-    expect(besim.nameAr.contains('السويد'), isTrue);
-    final asim = AlertSounds.adhanVoices.firstWhere(
-      (a) => a.file == 'adhan_asim',
+    expect(
+      File('codemagic.yaml').readAsStringSync().contains('adhan_asim'),
+      isFalse,
     );
-    expect(asim.fajrOnly, isFalse);
-    expect(asim.nameAr.contains('عاصم جاويد'), isTrue);
     // ولا مذهب بالأسماء
     for (final v in MediaConfig.adhanVoices) {
       expect(RegExp('سني|شيعي|سنة|شيعة').hasMatch(v.nameAr), isFalse);
