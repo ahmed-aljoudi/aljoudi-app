@@ -67,6 +67,15 @@ class PlayerService {
   /// مفتاح «وين وقف» بالإعدادات
   static const String lastKey = 'listenLast';
 
+  /// يحفظ وين وصلت التلاوة هسه، ويرجّع شلون نرجّعها من نفس المكان
+  /// (يتسجّل بكل تشغيل تلاوة)
+  static Future<void> Function() Function()? _snap;
+
+  /// بعد التفسير الصوتي: التلاوة ترجع من نفس الآية (أحمد ٢٥ ك١: «اية ٤٠
+  /// ادوس عل تفسير يرجع من الاول»)
+  static Future<void> Function()? _afterTafsir;
+  static String? _tafsirUrl;
+
   static Future<void>? _initing;
 
   /// تجهيز المشغّل مرة وحدة (اللي يطلبه بعدين ينتظر نفس التجهيز)
@@ -104,6 +113,13 @@ class PlayerService {
               resume: c.resume,
             ).catchError((_) {}),
           );
+          return;
+        }
+        // خلص التفسير الصوتي: التلاوة ترجع من نفس الآية
+        if (st == ProcessingState.completed &&
+            _tafsirUrl != null &&
+            playingUrl.value == _tafsirUrl) {
+          unawaited(endTafsir());
           return;
         }
         // خلصت التلاوة: الشريط يختفي وحده
@@ -288,6 +304,13 @@ class PlayerService {
       );
     }
     _onIndex(start);
+    _snap = () {
+      final i = player.currentIndex ?? start;
+      final cur = i < list.length ? list[i] : surah;
+      final pos = player.position;
+      return () => playSurah(reciter, moshaf, cur, at: pos);
+    };
+    _tafsirUrl = null;
     await player.setLoopMode(LoopMode.off);
     await player.setSpeed(1);
     await player.setAudioSources(
@@ -302,6 +325,7 @@ class PlayerService {
   static Future<void> playLive(LiveStation station) async {
     await init();
     _resetLong();
+    _snap = null;
     _reciter = null;
     _queueSurahs = const [];
     _queueAyahs = const [];
@@ -387,6 +411,21 @@ class PlayerService {
     _reciter = null;
     _queueSurahs = const [];
     _queueAyahs = ayahs;
+    _snap = () {
+      final at = playingAyah.value;
+      final a = at != null && at.$1 == surah ? at.$2 : from;
+      return () => playAyahs(
+        reciter,
+        surah,
+        a,
+        to,
+        ayahRepeat: ayahRepeat,
+        rangeRepeat: rangeRepeat,
+        saveData: saveData,
+        title: title,
+      );
+    };
+    _tafsirUrl = null;
     now.value = NowPlaying(
       title.isEmpty ? 'سورة $name • $from${to > from ? '-$to' : ''}' : title,
       reciter.nameAr,
@@ -417,6 +456,23 @@ class PlayerService {
   }) async {
     await init();
     _resetLong();
+    final endS = toS, endA = toA;
+    _snap = () {
+      final at = playingAyah.value;
+      return () => playRange(
+        reciter,
+        at?.$1 ?? fromS,
+        at?.$2 ?? fromA,
+        endS,
+        endA,
+        ayahRepeat: ayahRepeat,
+        rangeRepeat: rangeRepeat,
+        speed: speed,
+        saveData: saveData,
+        resume: resume,
+      );
+    };
+    _tafsirUrl = null;
     // استماع طويل (أكثر من سورة، بدون تكرار): سورة سورة حتى يبدي بسرعة
     // وما يحمّل آلاف الملفات مرة وحدة، ويكمل وحده لحد الآخر
     final part = firstPart(fromS, toS, toA, ayahRepeat, rangeRepeat);
@@ -531,6 +587,7 @@ class PlayerService {
   static Future<void> playClip(String asset, String title) async {
     await init();
     _resetLong();
+    _snap = null;
     _reciter = null;
     _queueSurahs = const [];
     _queueAyahs = const [];
@@ -573,6 +630,48 @@ class PlayerService {
     unawaited(player.play());
   }
 
+  /// يشغّل التفسير الصوتي، ويحفظ وين وصلت التلاوة حتى ترجع من نفس الآية
+  /// (أو نفس الثانية بالسورة الكاملة) لما يخلص التفسير أو يوكّفه.
+  static Future<void> playTafsir(
+    String url,
+    String title, {
+    String? subtitle,
+  }) async {
+    final back = captureForTafsir();
+    await playUrl(url, title, subtitle: subtitle);
+    _tafsirUrl = url;
+    _afterTafsir = back;
+  }
+
+  /// وين وصلت التلاوة هسه (null إذا ماكو تلاوة: إذاعة، مقطع، أو ولا شي)
+  static Future<void> Function()? captureForTafsir() {
+    final hadRecitation = now.value != null && playingUrl.value == null;
+    return hadRecitation ? _snap?.call() : null;
+  }
+
+  @visibleForTesting
+  static set debugSnap(Future<void> Function() Function()? f) => _snap = f;
+
+  /// يوكّف التفسير الصوتي ويرجّع التلاوة من نفس مكانها (إذا كانت شغالة قبله)
+  static Future<void> endTafsir() async {
+    final back = _afterTafsir;
+    _afterTafsir = null;
+    _tafsirUrl = null;
+    if (back == null) {
+      await stop();
+      return;
+    }
+    try {
+      await back();
+    } catch (_) {
+      await stop();
+    }
+  }
+
+  /// للفحص: هل اكو تلاوة تنتظر ترجع بعد التفسير؟
+  @visibleForTesting
+  static bool get debugWillResumeAfterTafsir => _afterTafsir != null;
+
   static Future<void> toggle() async {
     if (player.playing) {
       await player.pause();
@@ -583,6 +682,8 @@ class PlayerService {
 
   static Future<void> stop() async {
     _resetLong();
+    _afterTafsir = null;
+    _tafsirUrl = null;
     await player.stop();
     await player.setLoopMode(LoopMode.off);
     await player.setSpeed(1);

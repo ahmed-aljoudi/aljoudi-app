@@ -955,7 +955,8 @@ class AudioTafsirButtonState extends State<AudioTafsirButton> {
   Future<void> _tap() async {
     final mine = _url != null && PlayerService.playingUrl.value == _url;
     if (mine) {
-      await PlayerService.stop();
+      // «وقّف»: التفسير يوكّف والتلاوة ترجع من نفس الآية
+      await PlayerService.endTafsir();
       return;
     }
     setState(() => _busy = true);
@@ -977,7 +978,7 @@ class AudioTafsirButtonState extends State<AudioTafsirButton> {
       QuranService.surah(widget.surah).name,
     );
     try {
-      await PlayerService.playUrl(
+      await PlayerService.playTafsir(
         t.$1,
         context.tr('audio_tafsir_title', {'s': name}),
         subtitle: t.$2,
