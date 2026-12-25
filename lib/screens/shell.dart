@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/adhkar_data.dart';
 import '../data/fasting_data.dart';
+import 'qibla_screen.dart';
 import '../l10n/strings.dart';
 import '../models/city.dart';
 import '../services/location_service.dart';
@@ -78,6 +79,15 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       } else {
         setState(() => _index = Tabs.adhkar);
       }
+    } else if (payload == 'lock:quran') {
+      final s = AppScope.read(context);
+      page = QuranReaderScreen(
+        initialPage: s.lastQuranPage > 0 ? s.lastQuranPage : 1,
+      );
+    } else if (payload == 'lock:qibla') {
+      page = const QiblaScreen();
+    } else if (payload == 'lock:adhkar') {
+      setState(() => _index = Tabs.adhkar);
     } else if (payload == 'prayers') {
       page = const PrayerTimesScreen();
     } else if (payload == 'fasting') {
@@ -110,6 +120,14 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     }
   }
 
+  /// زر سريع من شاشة القفل: المصحف، السبحة، القبلة، الأذكار
+  Future<void> _openFromLock() async {
+    final s = _settings ?? AppScope.read(context);
+    final v = await s.takeLockOpen();
+    if (v == null || !mounted) return;
+    _openFromNotification(v == 'tasbeeh' ? 'dhikr' : 'lock:$v');
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -134,6 +152,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // كل ما يرجع المستخدم للتطبيق نجدد التنبيهات للأيام الجاية
     if (state == AppLifecycleState.resumed && _settings != null) {
+      _openFromLock();
       _lastScheduleKey = '';
       _settings!.reloadTasbeehFromLock();
       _onSettingsChanged();
@@ -351,6 +370,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     if (s.onboardingDone) _autoLocate();
     _maybeAskReview(s);
     _maybeCheckUpdate(s);
+    _openFromLock();
     final launch = NotificationService.launchPayload;
     if (launch != null) {
       NotificationService.launchPayload = null;

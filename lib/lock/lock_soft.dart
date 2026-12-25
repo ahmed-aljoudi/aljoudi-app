@@ -49,7 +49,9 @@ class SoftLook {
 class SoftClockFace extends StatelessWidget {
   const SoftClockFace({super.key, required this.settings, this.onOpenApp});
   final SettingsService settings;
-  final VoidCallback? onOpenApp;
+
+  /// يفتح التطبيق على القسم (quran، tasbeeh، qibla، adhkar)
+  final void Function(String section)? onOpenApp;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +111,9 @@ class SoftClockFace extends StatelessWidget {
     Widget quick(IconData icon, String label, String key) => Expanded(
       child: InkWell(
         key: ValueKey(key),
-        onTap: onOpenApp,
+        onTap: onOpenApp == null
+            ? null
+            : () => onOpenApp!(key.replaceFirst('soft_q_', '')),
         borderRadius: BorderRadius.circular(16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -121,262 +125,281 @@ class SoftClockFace extends StatelessWidget {
               child: Icon(icon, color: SoftLook.navy, size: 24),
             ),
             const SizedBox(height: 3),
-            Text(
-              label,
-              maxLines: 1,
-              style: const TextStyle(color: SoftLook.ink, fontSize: 12),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: const TextStyle(color: SoftLook.ink, fontSize: 12),
+              ),
             ),
           ],
         ),
       ),
     );
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 8, 18, 4),
-      child: Column(
-        children: [
-          // ١. الساعة والتاريخ ويا شريط اليوم
-          card(
-            key: const ValueKey('soft_clock_card'),
-            Row(
+    // إذا الشاشة صغيرة أو الخط مكبّر، كل المربعات تصغر سوا بدل ما تنقص
+    return LayoutBuilder(
+      builder: (context, box) => Padding(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 4),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            width: math.max(0, box.maxWidth - 36),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  context.time(now),
-                  style: const TextStyle(
-                    color: SoftLook.ink,
-                    fontSize: 42,
-                    fontWeight: FontWeight.w300,
-                    height: 1.1,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                // ١. الساعة والتاريخ ويا شريط اليوم
+                card(
+                  key: const ValueKey('soft_clock_card'),
+                  Row(
                     children: [
                       Text(
-                        '${Arabic.weekdayFor(now, context.lang)}، $hijriText',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        context.time(now),
                         style: const TextStyle(
                           color: SoftLook.ink,
-                          fontSize: 15,
+                          fontSize: 42,
+                          fontWeight: FontWeight.w300,
+                          height: 1.1,
                         ),
                       ),
-                      Text(
-                        Arabic.gregorianFor(now, context.lang),
-                        style: const TextStyle(
-                          color: SoftLook.soft,
-                          fontSize: 13,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Container(
-                        height: 8,
-                        decoration: SoftLook.inset(8),
-                        alignment: AlignmentDirectional.centerStart,
-                        child: FractionallySizedBox(
-                          widthFactor: dayFrac.clamp(0.03, 1.0),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: SoftLook.navy,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: gap),
-          // ٢. الصلاة القادمة ووقتها، والعدّاد بحبّات كحلية
-          card(
-            key: const ValueKey('soft_next_card'),
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.tr('lock_next_title'),
-                        style: const TextStyle(
-                          color: SoftLook.soft,
-                          fontSize: 13,
-                        ),
-                      ),
-                      Text(
-                        context.prayer(next.prayer),
-                        style: const TextStyle(
-                          color: SoftLook.navy,
-                          fontSize: 32,
-                          fontWeight: FontWeight.w800,
-                          height: 1.2,
-                        ),
-                      ),
-                      Text(
-                        context.time(next.time),
-                        style: const TextStyle(
-                          color: SoftLook.ink,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Row(
-                    key: const ValueKey('soft_countdown'),
-                    children: [
-                      pill(left.inHours, context.tr('soft_hours')),
-                      const SizedBox(width: 6),
-                      pill(left.inMinutes % 60, context.tr('soft_minutes')),
-                      const SizedBox(width: 6),
-                      pill(left.inSeconds % 60, context.tr('soft_seconds')),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: gap),
-          // ٣. قوس الوقت الباقي، والشروق (فكرة مني: نهاية وقت الفجر)
-          Row(
-            children: [
-              Expanded(
-                child: card(
-                  key: const ValueKey('soft_ring_card'),
-                  SizedBox(
-                    height: 104,
-                    child: CustomPaint(
-                      painter: _RingPainter(1 - frac),
-                      child: Center(
+                      const SizedBox(width: 12),
+                      Expanded(
                         child: Column(
-                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${context.num(((1 - frac) * 100).round())}٪',
+                              '${Arabic.weekdayFor(now, context.lang)}، $hijriText',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: SoftLook.navy,
-                                fontSize: 22,
-                                fontWeight: FontWeight.w700,
+                                color: SoftLook.ink,
+                                fontSize: 15,
                               ),
                             ),
                             Text(
-                              context.tr('home_time_left'),
+                              Arabic.gregorianFor(now, context.lang),
                               style: const TextStyle(
                                 color: SoftLook.soft,
-                                fontSize: 11,
+                                fontSize: 13,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Container(
+                              height: 8,
+                              decoration: SoftLook.inset(8),
+                              alignment: AlignmentDirectional.centerStart,
+                              child: FractionallySizedBox(
+                                widthFactor: dayFrac.clamp(0.03, 1.0),
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: SoftLook.navy,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(width: gap),
-              Expanded(
-                child: card(
-                  key: const ValueKey('soft_sunrise_card'),
-                  SizedBox(
-                    height: 104,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
+                const SizedBox(height: gap),
+                // ٢. الصلاة القادمة ووقتها، والعدّاد بحبّات كحلية
+                card(
+                  key: const ValueKey('soft_next_card'),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              context.tr('lock_next_title'),
+                              style: const TextStyle(
+                                color: SoftLook.soft,
+                                fontSize: 13,
+                              ),
+                            ),
+                            Text(
+                              context.prayer(next.prayer),
+                              style: const TextStyle(
+                                color: SoftLook.navy,
+                                fontSize: 32,
+                                fontWeight: FontWeight.w800,
+                                height: 1.2,
+                              ),
+                            ),
+                            Text(
+                              context.time(next.time),
+                              style: const TextStyle(
+                                color: SoftLook.ink,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      // بالعربي: الساعة يمين، بعدها الدقيقة، والثانية يسار
+                      Row(
+                        key: const ValueKey('soft_countdown'),
                         children: [
-                          const Icon(
-                            Icons.wb_twilight_rounded,
-                            color: SoftLook.yellow,
-                            size: 34,
-                          ),
-                          Text(
-                            context.prayer(PrayerName.sunrise),
-                            style: const TextStyle(
-                              color: SoftLook.soft,
-                              fontSize: 13,
-                            ),
-                          ),
-                          Text(
-                            context.time(sunrise),
-                            style: const TextStyle(
-                              color: SoftLook.ink,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            context.tr('soft_sunrise_hint'),
-                            style: const TextStyle(
-                              color: SoftLook.soft,
-                              fontSize: 11,
-                            ),
-                          ),
+                          pill(left.inHours, context.tr('soft_hours')),
+                          const SizedBox(width: 6),
+                          pill(left.inMinutes % 60, context.tr('soft_minutes')),
+                          const SizedBox(width: 6),
+                          pill(left.inSeconds % 60, context.tr('soft_seconds')),
                         ],
                       ),
-                    ),
+                    ],
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: gap),
-          // ٤. الصلوات الخمس، والقادمة بالأصفر
-          card(
-            key: const ValueKey('soft_prayers'),
-            pad: 10,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                for (final p in PrayerName.values)
-                  if (p.isPrayer)
-                    _PrayerChip(
-                      name: context.prayer(p),
-                      time: context.time(today.times[p]!).split(' ').first,
-                      next: p == next.prayer,
+                const SizedBox(height: gap),
+                // ٣. قوس الوقت الباقي، والشروق (فكرة مني: نهاية وقت الفجر)
+                Row(
+                  children: [
+                    Expanded(
+                      child: card(
+                        key: const ValueKey('soft_ring_card'),
+                        SizedBox(
+                          height: 104,
+                          child: CustomPaint(
+                            painter: _RingPainter(1 - frac),
+                            child: Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    '${context.num(((1 - frac) * 100).round())}٪',
+                                    style: const TextStyle(
+                                      color: SoftLook.navy,
+                                      fontSize: 22,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    context.tr('home_time_left'),
+                                    style: const TextStyle(
+                                      color: SoftLook.soft,
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
+                    const SizedBox(width: gap),
+                    Expanded(
+                      child: card(
+                        key: const ValueKey('soft_sunrise_card'),
+                        SizedBox(
+                          height: 104,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.wb_twilight_rounded,
+                                  color: SoftLook.yellow,
+                                  size: 34,
+                                ),
+                                Text(
+                                  context.prayer(PrayerName.sunrise),
+                                  style: const TextStyle(
+                                    color: SoftLook.soft,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                                Text(
+                                  context.time(sunrise),
+                                  style: const TextStyle(
+                                    color: SoftLook.ink,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  context.tr('soft_sunrise_hint'),
+                                  style: const TextStyle(
+                                    color: SoftLook.soft,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: gap),
+                // ٤. الصلوات الخمس، والقادمة بالأصفر
+                card(
+                  key: const ValueKey('soft_prayers'),
+                  pad: 10,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      for (final p in PrayerName.values)
+                        if (p.isPrayer)
+                          Expanded(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: _PrayerChip(
+                                name: context.prayer(p),
+                                time: context
+                                    .time(today.times[p]!)
+                                    .split(' ')
+                                    .first,
+                                next: p == next.prayer,
+                              ),
+                            ),
+                          ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: gap),
+                // ٥. أزرار سريعة تفتح التطبيق
+                card(
+                  key: const ValueKey('soft_quick'),
+                  pad: 10,
+                  Row(
+                    children: [
+                      quick(
+                        Icons.menu_book_rounded,
+                        context.tr('soft_q_quran'),
+                        'soft_q_quran',
+                      ),
+                      quick(
+                        Icons.blur_circular_rounded,
+                        context.tr('soft_q_tasbeeh'),
+                        'soft_q_tasbeeh',
+                      ),
+                      quick(
+                        Icons.explore_rounded,
+                        context.tr('soft_q_qibla'),
+                        'soft_q_qibla',
+                      ),
+                      quick(
+                        Icons.auto_stories_rounded,
+                        context.tr('soft_q_adhkar'),
+                        'soft_q_adhkar',
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
-          const SizedBox(height: gap),
-          // ٥. أزرار سريعة تفتح التطبيق
-          card(
-            key: const ValueKey('soft_quick'),
-            pad: 10,
-            Row(
-              children: [
-                quick(
-                  Icons.menu_book_rounded,
-                  context.tr('soft_q_quran'),
-                  'soft_q_quran',
-                ),
-                quick(
-                  Icons.blur_circular_rounded,
-                  context.tr('soft_q_tasbeeh'),
-                  'soft_q_tasbeeh',
-                ),
-                quick(
-                  Icons.explore_rounded,
-                  context.tr('soft_q_qibla'),
-                  'soft_q_qibla',
-                ),
-                quick(
-                  Icons.auto_stories_rounded,
-                  context.tr('soft_q_adhkar'),
-                  'soft_q_adhkar',
-                ),
-              ],
-            ),
-          ),
-          const Spacer(),
-        ],
+        ),
       ),
     );
   }
@@ -656,56 +679,65 @@ class _SoftTasbeehState extends State<SoftTasbeeh> {
               ],
             ),
             const SizedBox(height: 6),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                TextButton.icon(
-                  key: const ValueKey('lock_tasbeeh_reset'),
-                  onPressed: count == 0
-                      ? null
-                      : () async {
-                          final ok = await confirmAction(
-                            context,
-                            title: context.tr('tasbeeh_reset_title'),
-                            message: context.tr('tasbeeh_reset_message', {
-                              'name': p.text,
-                            }),
-                            confirmLabel: context.tr('tasbeeh_reset_confirm'),
-                          );
-                          if (!ok) return;
-                          await s.setTasbeehCount(p.key, 0);
-                          if (mounted) setState(() {});
-                        },
-                  icon: const Icon(
-                    Icons.restart_alt_rounded,
-                    color: SoftLook.soft,
-                  ),
-                  label: Text(
-                    context.tr('tasbeeh_reset'),
-                    style: const TextStyle(color: SoftLook.soft, fontSize: 16),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                TextButton.icon(
-                  key: const ValueKey('lock_tasbeeh_sound'),
-                  onPressed: () async {
-                    await s.setLockTasbeehSound(!s.lockTasbeehSound);
-                    if (mounted) setState(() {});
-                  },
-                  icon: Icon(
-                    s.lockTasbeehSound
-                        ? Icons.volume_up_rounded
-                        : Icons.volume_off_rounded,
-                    color: SoftLook.soft,
-                  ),
-                  label: Text(
-                    context.tr(
-                      s.lockTasbeehSound ? 'lock_sound_on' : 'lock_sound_off',
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton.icon(
+                    key: const ValueKey('lock_tasbeeh_reset'),
+                    onPressed: count == 0
+                        ? null
+                        : () async {
+                            final ok = await confirmAction(
+                              context,
+                              title: context.tr('tasbeeh_reset_title'),
+                              message: context.tr('tasbeeh_reset_message', {
+                                'name': p.text,
+                              }),
+                              confirmLabel: context.tr('tasbeeh_reset_confirm'),
+                            );
+                            if (!ok) return;
+                            await s.setTasbeehCount(p.key, 0);
+                            if (mounted) setState(() {});
+                          },
+                    icon: const Icon(
+                      Icons.restart_alt_rounded,
+                      color: SoftLook.soft,
                     ),
-                    style: const TextStyle(color: SoftLook.soft, fontSize: 16),
+                    label: Text(
+                      context.tr('tasbeeh_reset'),
+                      style: const TextStyle(
+                        color: SoftLook.soft,
+                        fontSize: 16,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  TextButton.icon(
+                    key: const ValueKey('lock_tasbeeh_sound'),
+                    onPressed: () async {
+                      await s.setLockTasbeehSound(!s.lockTasbeehSound);
+                      if (mounted) setState(() {});
+                    },
+                    icon: Icon(
+                      s.lockTasbeehSound
+                          ? Icons.volume_up_rounded
+                          : Icons.volume_off_rounded,
+                      color: SoftLook.soft,
+                    ),
+                    label: Text(
+                      context.tr(
+                        s.lockTasbeehSound ? 'lock_sound_on' : 'lock_sound_off',
+                      ),
+                      style: const TextStyle(
+                        color: SoftLook.soft,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

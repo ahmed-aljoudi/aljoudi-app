@@ -2485,6 +2485,27 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// لما يرجع للتطبيق: نقرأ اللي انحسب من إشعار القفل، ونضيفه لإنجاز اليوم
+  /// زر سريع بشاشة القفل («مربعات») يطلب يفتح قسم: نقراه مرة وحدة ونمسحه
+  Future<String?> takeLockOpen() async {
+    try {
+      await _prefs.reload();
+    } catch (_) {}
+    final v = _prefs.getString('lockOpenSection');
+    if (v == null) return null;
+    await _prefs.remove('lockOpenSection');
+    // إذا ما فتح الموبايل وقتها، ما نفتح القسم بعدين على غفلة
+    final parts = v.split('|');
+    final at = int.tryParse(parts.length > 1 ? parts[1] : '') ?? 0;
+    final age = DateTime.now().millisecondsSinceEpoch - at;
+    if (age < 0 || age > 2 * 60 * 1000) return null;
+    return parts.first;
+  }
+
+  Future<void> setLockOpen(String section) => _prefs.setString(
+    'lockOpenSection',
+    '$section|${DateTime.now().millisecondsSinceEpoch}',
+  );
+
   Future<void> reloadTasbeehFromLock() async {
     if (_prefs.getString('tasbeehLockCfg') == null) return;
     final before = Map<String, int>.of(tasbeeh);

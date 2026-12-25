@@ -230,7 +230,11 @@ void main() {
     }
     expect(shell.contains('const TarteelHomeScreen(),'), isTrue);
     expect(shell.contains("tr('tab_qibla')"), isFalse);
-    expect(shell.contains('QiblaScreen('), isFalse);
+    // القبلة مو قسم بالشريط. بس زر «القبلة» بشاشة القفل (١.١٤.٣) يفتح صفحتها
+    expect(
+      'QiblaScreen('.allMatches(shell).length,
+      shell.contains("'lock:qibla'") ? 1 : 0,
+    );
     final home = File('lib/screens/home_screen.dart').readAsStringSync();
     expect(home.contains('_push(const QiblaScreen())'), isTrue);
     expect(RegExp(r'onOpenTab\(\d').hasMatch(home), isFalse);

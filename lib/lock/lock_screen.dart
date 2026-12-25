@@ -244,50 +244,60 @@ class _LockScreenPageState extends State<LockScreenPage> {
         style.accent ??
         LockScreenPage.colors[s.lockScreenColor] ??
         LockScreenPage.colors['red']!;
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: DecoratedBox(
-        key: ValueKey('lock_style_${style.id}'),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: style.bg,
+    // الكتابة هنا أصلاً كبيرة: تكبير خط التلفون ما يدفع الساعة برّه الشاشة
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.0,
+      child: Scaffold(
+        backgroundColor: Colors.black,
+        body: DecoratedBox(
+          key: ValueKey('lock_style_${style.id}'),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: style.bg,
+            ),
           ),
-        ),
-        child: GestureDetector(
-          behavior: HitTestBehavior.translucent,
-          onVerticalDragUpdate: (d) => _drag += d.delta.dy,
-          onVerticalDragEnd: (_) {
-            if (_drag < -90) _close();
-            _drag = 0;
-          },
-          child: SafeArea(
-            child: Column(
-              children: [
-                Expanded(
-                  child: PageView(
-                    controller: _pages,
-                    children: [
-                      if (style.id == 'soft')
-                        SoftClockFace(settings: s, onOpenApp: widget.onOpenApp)
-                      else
-                        _ClockFace(settings: s, color: color, style: style),
-                      // نفس مسبحة التطبيق (نفس العدّاد والشكل)، بحجم كبير
-                      if (style.id == 'soft')
-                        SoftTasbeeh(settings: s)
-                      else
-                        _LockTasbeeh(settings: s, color: color, style: style),
-                    ],
+          child: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onVerticalDragUpdate: (d) => _drag += d.delta.dy,
+            onVerticalDragEnd: (_) {
+              if (_drag < -90) _close();
+              _drag = 0;
+            },
+            child: SafeArea(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: PageView(
+                      controller: _pages,
+                      children: [
+                        if (style.id == 'soft')
+                          SoftClockFace(
+                            settings: s,
+                            onOpenApp: (sec) async {
+                              await s.setLockOpen(sec);
+                              widget.onOpenApp?.call();
+                            },
+                          )
+                        else
+                          _ClockFace(settings: s, color: color, style: style),
+                        // نفس مسبحة التطبيق (نفس العدّاد والشكل)، بحجم كبير
+                        if (style.id == 'soft')
+                          SoftTasbeeh(settings: s)
+                        else
+                          _LockTasbeeh(settings: s, color: color, style: style),
+                      ],
+                    ),
                   ),
-                ),
-                _Bottom(
-                  color: color,
-                  onClose: _close,
-                  onOpenApp: widget.onOpenApp,
-                  pages: _pages,
-                ),
-              ],
+                  _Bottom(
+                    color: color,
+                    onClose: _close,
+                    onOpenApp: widget.onOpenApp,
+                    pages: _pages,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
