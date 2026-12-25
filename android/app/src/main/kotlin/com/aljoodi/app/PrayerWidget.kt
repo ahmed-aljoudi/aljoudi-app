@@ -54,6 +54,8 @@ class PrayerWidget : AppWidgetProvider() {
             ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("data", json).apply()
             refreshAll(ctx)
             PrayerClockWidget.refreshAll(ctx)
+            // نفس الأوقات بإشعار الصلاة الجاية فوق القفل
+            LockScreenService.timesChanged()
         }
 
         fun refreshAll(ctx: Context) {

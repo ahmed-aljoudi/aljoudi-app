@@ -211,7 +211,25 @@ object LockScreen {
 }
 
 class LockScreenService : Service() {
+    companion object {
+        /** الخدمة الشغّالة هسه (null = مطفية) */
+        @Volatile
+        var instance: LockScreenService? = null
+
+        /**
+         * ٢٥ ك١ (أحمد): «الاوقات يطابق الاوقات مع البرنامج وما الصلاة لي باعلا
+         * فقل الشاشة». التطبيق كتب أوقات جديدة (غيّر المدينة أو الطريقة أو
+         * الدقائق): إشعار الصلاة الجاية فوق القفل يتحدّث هسه، مو بعدين.
+         */
+        fun timesChanged() {
+            val s = instance ?: return
+            s.main.post { s.refreshNow() }
+        }
+    }
+
     private val main = Handler(Looper.getMainLooper())
+
+    fun refreshNow() = refresh()
     private val tick = object : Runnable {
         override fun run() {
             refresh()
@@ -324,6 +342,7 @@ class LockScreenService : Service() {
     }
 
     override fun onCreate() {
+        instance = this
         super.onCreate()
         val n = LockScreen.notification(this)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -368,6 +387,7 @@ class LockScreenService : Service() {
     }
 
     override fun onDestroy() {
+        if (instance === this) instance = null
         main.removeCallbacks(tick)
         main.removeCallbacks(waitLock)
         removeDot()
