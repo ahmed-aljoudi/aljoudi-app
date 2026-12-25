@@ -2135,4 +2135,8 @@ const Map<String, String> kStringsTr = {
   "tj_muallim_hint":
       "Kuralları uygulamak için yavaş ve tekrarlı öğretici okuyuşlar.",
   "tj_radios": "Öğretim ve tecvid radyoları",
+  "tj_colors_title": "Mushaftaki tecvid renkleri",
+  "tj_colors_sub": "Her rengin anlamı, dinlenebilir örnekle",
+  "tj_colors_switch_hint":
+      "Renkleri mushaf ayarlarından açın ve sakin ya da canlı seçin.",
 };

@@ -13,8 +13,8 @@ import '../data/ayah_reciters.dart';
 import '../data/daily_duas.dart';
 import '../services/user_background.dart';
 import '../services/player_service.dart';
+import 'audio/listen_screen.dart';
 import 'quran/quran_reader_screen.dart';
-import 'quran/tajweed_screen.dart';
 import '../data/fasting_data.dart';
 import '../l10n/strings.dart';
 import '../services/prayer_service.dart';
@@ -89,7 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'lessons':
         _push(const LessonsScreen());
       case 'tajweed':
-        _push(const TajweedScreen());
+        _push(const ListenSectionScreen(mode: 'tajweed'));
       case 'adhkar':
         widget.onOpenTab(Tabs.adhkar);
       case 'tasbeeh':

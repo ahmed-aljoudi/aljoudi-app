@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:aljoodi/app.dart';
 import 'package:aljoodi/models/city.dart';
+import 'package:aljoodi/screens/audio/listen_screen.dart';
 import 'package:aljoodi/screens/qibla_screen.dart';
 import 'package:aljoodi/services/compass_math.dart';
 import 'package:aljoodi/services/prayer_service.dart';
@@ -35,7 +36,6 @@ import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
 import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/goals/goals_screen.dart';
 import 'package:aljoodi/screens/guide_screen.dart';
-import 'package:aljoodi/screens/quran/tajweed_screen.dart';
 import 'package:aljoodi/services/quran_text_api.dart';
 import 'package:aljoodi/services/tajweed.dart';
 
@@ -275,7 +275,7 @@ void main() {
     ),
     '35_tajweed_waqf': (
       {'colorTheme': 'teal'},
-      const TajweedScreen(initialTab: 2),
+      const ListenSectionScreen(mode: 'tajweed'),
     ),
     '36_tajweed_rule_tap': (
       {'colorTheme': 'teal', 'tajweedColors': true, 'mushafColor': 4},

@@ -142,4 +142,39 @@ void main() {
     expect(TajweedRadios.isTeaching('إذاعة تعليم القرآن'), isTrue);
     expect(TajweedRadios.isTeaching('إذاعة مشاري العفاسي'), isFalse);
   });
+
+  test(
+    'كل شي يخص الأحكام بقسمه، والمصحف يبقى بيه التلوين وشرح أحكام الآية',
+    () {
+      String f(String p) => File(p).readAsStringSync();
+      // الشاشة القديمة انشالت، والرئيسية تفتح القسم
+      expect(
+        f(
+          'lib/screens/quran/tajweed_screen.dart',
+        ).contains('class TajweedScreen '),
+        isFalse,
+      );
+      expect(
+        f(
+          'lib/screens/home_screen.dart',
+        ).contains("ListenSectionScreen(mode: 'tajweed')"),
+        isTrue,
+      );
+      final reader = f('lib/screens/quran/quran_reader_screen.dart');
+      // قسم القرآن ما ينمس: مفتاح الألوان وهادئة/زاهية و«دروس التجويد» بمكانهم
+      expect(reader.contains('reader_tajweed_switch'), isTrue);
+      expect(reader.contains('reader_tajweed_tone'), isTrue);
+      expect(reader.contains("tr('tajweed_lessons')"), isTrue);
+      // «شرح الأحكام» بقائمة الآية باقي
+      expect(
+        f('lib/screens/quran/verse_sheet.dart').contains('verse_quick_rules'),
+        isTrue,
+      );
+      final sec = f('lib/screens/audio/tajweed_section.dart');
+      expect(sec.contains('TajweedColorsCard()'), isTrue);
+      expect(sec.contains('TajweedWaqfCard()'), isTrue);
+      // هادئة/زاهية مو مكررة بالقسم
+      expect(sec.contains("ValueKey('tj_tone')"), isFalse);
+    },
+  );
 }

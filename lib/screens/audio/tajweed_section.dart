@@ -12,6 +12,7 @@ import '../../services/tajweed_match.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../settings_screen.dart';
+import '../quran/tajweed_screen.dart' show TajweedRuleCard, WaqfMarksCard;
 import 'reciter_screen.dart';
 
 /// قسم «أحكام التجويد» بالاستماع: الدروس بالتفصيل، وكل مثال آية من المصحف
@@ -34,10 +35,13 @@ class TajweedSection extends StatelessWidget {
       ),
       const TajweedReciterLine(),
       for (final c in kTajweedLessons) TajweedChapterCard(chapter: c),
+      const TajweedColorsCard(),
+      const TajweedWaqfCard(),
       const MuallimReciters(),
       const TajweedRadios(),
+      const SourceNote(textKey: 'source_tajweed'),
       Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
         child: Text(
           kTajweedLessonsSource,
           style: TextStyle(fontSize: 13, color: AppColors.textSoft),
@@ -395,5 +399,91 @@ class TajweedRadios extends StatelessWidget {
         ],
       );
     },
+  );
+}
+
+/// ألوان التجويد بالمصحف: شرح كل لون بمثال. تشغيل الألوان وشكلها يبقى
+/// بإعدادات المصحف (أحمد ٢٥ ك١: «قسم القران لاتلعب بتجويد والاحكام»).
+class TajweedColorsCard extends StatelessWidget {
+  const TajweedColorsCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      clipBehavior: Clip.antiAlias,
+      child: ExpansionTile(
+        key: const ValueKey('tj_ch_colors'),
+        leading: CircleAvatar(
+          backgroundColor: AppColors.primary.withValues(alpha: 0.12),
+          child: Icon(Icons.palette_rounded, color: AppColors.primary),
+        ),
+        title: Text(
+          context.tr('tj_colors_title'),
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+        ),
+        subtitle: Text(
+          context.tr('tj_colors_sub'),
+          style: const TextStyle(fontSize: 14),
+        ),
+        childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        children: [
+          // ▶ ما موجود بالخط، فنرسم أيقونة التشغيل بمكانه
+          Text.rich(
+            TextSpan(
+              children: [
+                for (final (i, part)
+                    in context.tr('tajweed_intro').split('▶').indexed) ...[
+                  if (i > 0)
+                    const WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Icon(Icons.play_circle_outline, size: 20),
+                    ),
+                  TextSpan(text: part),
+                ],
+              ],
+            ),
+            style: const TextStyle(height: 1.6),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            context.tr('tj_colors_switch_hint'),
+            style: TextStyle(fontSize: 13, color: AppColors.textSoft),
+          ),
+          const SizedBox(height: 10),
+          for (final r in kTajweedRules) TajweedRuleCard(rule: r),
+        ],
+      ),
+    );
+  }
+}
+
+/// علامات الوقف بالمصحف: كل علامة ومعناها
+class TajweedWaqfCard extends StatelessWidget {
+  const TajweedWaqfCard({super.key});
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+    clipBehavior: Clip.antiAlias,
+    child: ExpansionTile(
+      key: const ValueKey('tj_ch_waqf_marks'),
+      leading: CircleAvatar(
+        backgroundColor: AppColors.primary.withValues(alpha: 0.12),
+        child: Icon(Icons.pause_circle_outline, color: AppColors.primary),
+      ),
+      title: Text(
+        context.tr('tajweed_tab_waqf'),
+        style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+      ),
+      subtitle: Text(
+        context.tr('waqf_intro'),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 14),
+      ),
+      childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+      children: const [WaqfMarksCard()],
+    ),
   );
 }

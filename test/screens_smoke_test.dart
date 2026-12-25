@@ -1,3 +1,4 @@
+import 'package:aljoodi/screens/audio/listen_screen.dart';
 import 'package:aljoodi/screens/settings/home_customize_screen.dart';
 import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
 import 'package:aljoodi/screens/adhkar/adhkar_list_screen.dart';
@@ -28,7 +29,6 @@ import 'package:aljoodi/screens/settings/widget_screen.dart';
 import 'package:aljoodi/screens/share_app_screen.dart';
 import 'package:aljoodi/screens/tasbeeh_screen.dart';
 import 'package:aljoodi/screens/home_screen.dart';
-import 'package:aljoodi/screens/quran/tajweed_screen.dart';
 import 'package:aljoodi/screens/settings_screen.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
@@ -64,7 +64,8 @@ void main() {
           'home': (BuildContext c) => HomeScreen(onOpenTab: (_) {}),
           'home_custom': (BuildContext c) => const HomeCustomizeScreen(),
           'settings': (BuildContext c) => const SettingsScreen(),
-          'tajweed': (BuildContext c) => const TajweedScreen(),
+          'tajweed': (BuildContext c) =>
+              const ListenSectionScreen(mode: 'tajweed'),
           'surahs': (BuildContext c) => const SurahListScreen(),
           'reader': (BuildContext c) => const QuranReaderScreen(initialPage: 3),
           'adhkar': (BuildContext c) => const AdhkarMenuScreen(),

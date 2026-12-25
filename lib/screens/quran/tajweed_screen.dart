@@ -10,83 +10,7 @@ import '../../services/settings_service.dart';
 import '../../services/tajweed.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
-import '../../widgets/app_bar.dart';
-import '../../widgets/mini_player.dart';
-
-/// أحكام التجويد: ثلاث تبويبات (الكل، الأحكام، علامات الوقف).
-/// كل حكم بلونه وشرح مبسّط ومثال ملوّن تقدر تسمعه، وكل علامة وقف بمعناها.
-class TajweedScreen extends StatelessWidget {
-  const TajweedScreen({super.key, this.initialTab = 0});
-  final int initialTab;
-
-  @override
-  Widget build(BuildContext context) {
-    final intro = [
-      Text(context.tr('tajweed_intro'), style: const TextStyle(height: 1.6)),
-      const SizedBox(height: 8),
-    ];
-    Widget heading(String k) => Padding(
-      padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
-      child: Text(
-        context.tr(k),
-        style: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-          color: AppColors.primary,
-        ),
-      ),
-    );
-    final rules = [for (final r in kTajweedRules) TajweedRuleCard(rule: r)];
-    const source = [SizedBox(height: 8), SourceNote(textKey: 'source_tajweed')];
-    return DefaultTabController(
-      length: 3,
-      initialIndex: initialTab.clamp(0, 2),
-      child: Scaffold(
-        bottomNavigationBar: const PlayerBar(),
-        appBar: JAppBar(
-          title: Text(context.tr('tajweed_lessons')),
-          bottom: TabBar(
-            tabs: [
-              Tab(text: context.tr('tajweed_tab_all')),
-              Tab(text: context.tr('tajweed_tab_rules')),
-              Tab(text: context.tr('tajweed_tab_waqf')),
-            ],
-          ),
-        ),
-        body: TabBarView(
-          children: [
-            ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                ...intro,
-                heading('tajweed_tab_rules'),
-                ...rules,
-                heading('tajweed_tab_waqf'),
-                const WaqfMarksCard(),
-                ...source,
-              ],
-            ),
-            ListView(
-              padding: const EdgeInsets.all(16),
-              children: [...intro, ...rules, ...source],
-            ),
-            ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                Text(
-                  context.tr('waqf_intro'),
-                  style: const TextStyle(height: 1.6),
-                ),
-                const SizedBox(height: 10),
-                const WaqfMarksCard(),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+import '../audio/listen_screen.dart';
 
 /// علامات الوقف: كل علامة تنفتح وتبين معناها
 class WaqfMarksCard extends StatelessWidget {
@@ -179,7 +103,10 @@ Future<void> showTajweedRuleSheet(
                   onPressed: () {
                     Navigator.of(ctx).pop();
                     Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const TajweedScreen()),
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            const ListenSectionScreen(mode: 'tajweed'),
+                      ),
                     );
                   },
                   icon: const Icon(Icons.school_outlined),

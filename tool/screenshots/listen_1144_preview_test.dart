@@ -304,7 +304,7 @@ void main() {
     );
   });
 
-  for (final ch in ['noon', 'madd', 'raa']) {
+  for (final ch in ['noon', 'madd', 'raa', 'colors', 'waqf_marks']) {
     testWidgets('l1144_9_tajweed_$ch', (t) async {
       await shot(
         t,

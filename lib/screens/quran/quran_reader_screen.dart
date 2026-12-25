@@ -21,7 +21,7 @@ import '../../services/tarteel_track_voice.dart';
 import '../../services/voice_tape.dart';
 import '../../services/tajweed.dart';
 import 'recite_engine_screen.dart';
-import 'tajweed_screen.dart';
+import '../audio/listen_screen.dart';
 import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
@@ -1511,7 +1511,9 @@ class MushafViewSettings extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const TajweedScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const ListenSectionScreen(mode: 'tajweed'),
+                  ),
                 ),
                 icon: const Icon(Icons.school_outlined),
                 label: Text(context.tr('tajweed_lessons')),

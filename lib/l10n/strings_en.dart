@@ -2055,4 +2055,8 @@ const Map<String, String> kStringsEn = {
   "tj_muallim_hint":
       "Slow teaching recitations with repetition, to practise the rules.",
   "tj_radios": "Teaching & tajweed radios",
+  "tj_colors_title": "Tajweed colours in the mushaf",
+  "tj_colors_sub": "What each colour means, with an example to hear",
+  "tj_colors_switch_hint":
+      "Turn the colours on and pick calm or vivid in the mushaf settings.",
 };

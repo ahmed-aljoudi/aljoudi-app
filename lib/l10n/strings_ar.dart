@@ -459,7 +459,7 @@ const Map<String, String> kStringsAr = {
   'tajweed_lessons': 'شرح ألوان التجويد',
   'tajweed_need_net':
       'المصحف الملوّن يحتاج إنترنت أول مرة، وبعدها يشتغل بدون نت.',
-  'tajweed_intro': 'كل لون بالمصحف يدل على حكم. اضغط ▶ حتى تسمع المثال.',
+  'tajweed_intro': 'كل لون في المصحف يدل على حكم. اضغط ▶ لتسمع المثال.',
   'home_tajweed': 'التجويد',
   'source_tajweed': 'نص المصحف الملوّن من alquran.cloud (مشروع مفتوح).',
   'welcome_language': 'اللغة: {name}',
@@ -1127,7 +1127,7 @@ const Map<String, String> kStringsAr = {
   'tajweed_tab_all': 'الكل',
   'tajweed_tab_rules': 'الأحكام',
   'tajweed_tab_waqf': 'علامات الوقف',
-  'waqf_intro': 'علامات صغيرة فوك الكلمات بالمصحف تدلّك وين تقف ووين تصل.',
+  'waqf_intro': 'علامات صغيرة فوق الكلمات في المصحف تدلّك أين تقف وأين تصل.',
   'tajweed_show_all': 'كل أحكام التجويد',
   'tajweed_verse_options': 'خيارات الآية',
   'quran_goal': 'هدف القراءة اليومي',
@@ -1982,4 +1982,8 @@ const Map<String, String> kStringsAr = {
   "tj_muallim_hint":
       "تلاوة تعليمية بتمهّل وتكرار، تفيد في التطبيق على الأحكام.",
   "tj_radios": "إذاعات التعليم والتجويد",
+  "tj_colors_title": "ألوان التجويد في المصحف",
+  "tj_colors_sub": "معنى كل لون بمثال تسمعه",
+  "tj_colors_switch_hint":
+      "تشغيل الألوان واختيار هادئة أو زاهية من إعدادات المصحف نفسه.",
 };
