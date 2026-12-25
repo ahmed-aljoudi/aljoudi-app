@@ -996,6 +996,11 @@ class AudioTafsirButtonState extends State<AudioTafsirButton> {
       if (widget.compact) {
         return TextButton.icon(
           key: const ValueKey('audio_tafsir_bar'),
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            minimumSize: const Size(0, 40),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
           onPressed: _busy ? null : _tap,
           icon: _busy
               ? const SizedBox(
@@ -1006,7 +1011,10 @@ class AudioTafsirButtonState extends State<AudioTafsirButton> {
               : Icon(on ? Icons.stop_rounded : Icons.headphones_rounded),
           label: Text(
             context.tr(on ? 'audio_tafsir_stop_short' : 'audio_tafsir_short'),
-            style: const TextStyle(fontWeight: FontWeight.w700),
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.visible,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
         );
       }

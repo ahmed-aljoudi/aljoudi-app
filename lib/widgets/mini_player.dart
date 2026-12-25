@@ -7,7 +7,11 @@ import '../theme/app_theme.dart';
 
 /// شريط التشغيل الصغير: يظهر فوق الشريط السفلي لما تشتغل تلاوة أو إذاعة
 class MiniPlayer extends StatelessWidget {
-  const MiniPlayer({super.key});
+  const MiniPlayer({super.key, this.titleSlot});
+
+  /// بالمصحف اسم السورة مكتوب فوق، فبمكانه بالشريط زر «التفسير»
+  /// (أحمد ٢٥ ك١: «السوره مكتوبه فوك ليش مكتوبة جوه»)
+  final Widget? titleSlot;
 
   @override
   Widget build(BuildContext context) {
@@ -40,16 +44,17 @@ class MiniPlayer extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          np.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                        ),
+                        titleSlot ??
+                            Text(
+                              np.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
+                            ),
                         Text(
                           np.isLive ? context.tr('live_now') : np.subtitle,
                           maxLines: 1,

@@ -171,6 +171,23 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsOneWidget);
     expect(find.text('التفسير'), findsWidgets);
+    // ١.١٤.٤: الزر داخل شريط التشغيل نفسه بمكان اسم السورة (مكتوب فوق)
+    final bar = find.byKey(const ValueKey('reader_player'));
+    expect(
+      find.descendant(
+        of: bar,
+        matching: find.byKey(const ValueKey('audio_tafsir_bar')),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: bar, matching: find.text('الإخلاص')),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: bar, matching: find.text('القارئ')),
+      findsOneWidget,
+    );
     PlayerService.now.value = null;
     await t.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsNothing);
