@@ -79,8 +79,8 @@ void main() {
     }
     // خلص التفسير وحده: ترجع التلاوة
     expect(src.contains('unawaited(endTafsir());'), isTrue);
+    // ١.١٤.٥: التفسير بالصوت بقسم «التفسير» بالاستماع بس، مو بنافذة الآية
     final ui = File('lib/screens/quran/verse_sheet.dart').readAsStringSync();
-    expect(ui.contains('PlayerService.playTafsir('), isTrue);
-    expect(ui.contains('PlayerService.endTafsir()'), isTrue);
+    expect(ui.contains('PlayerService.playTafsir('), isFalse);
   });
 }

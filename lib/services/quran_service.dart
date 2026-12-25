@@ -118,6 +118,11 @@ class QuranService {
     return _hafs![_offsets![surahNo - 1] + ayah - 1];
   }
 
+  /// نص حفص (الرسم العثماني) للآية، أو النص العادي إذا ما انقرا
+  static String hafs(int surahNo, int ayah) => _hafs == null
+      ? verse(surahNo, ayah)
+      : _hafs![_offsets![surahNo - 1] + ayah - 1];
+
   /// البسملة كعنوان فوق السورة، بنفس رسم النص المعروض
   static String get displayBasmala => _uthmaniOn ? _hafs![0] : basmala;
 

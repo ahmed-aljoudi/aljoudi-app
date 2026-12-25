@@ -293,4 +293,35 @@ void main() {
       );
     });
   }
+
+  testWidgets('l1144_9_tajweed', (t) async {
+    await shot(
+      t,
+      'l1144_9_tajweed',
+      {'language': 'ar'},
+      const ListenSectionScreen(mode: 'tajweed'),
+      size: const Size(360, 900),
+    );
+  });
+
+  for (final ch in ['noon', 'madd', 'raa']) {
+    testWidgets('l1144_9_tajweed_$ch', (t) async {
+      await shot(
+        t,
+        'l1144_9_tajweed_$ch',
+        {'language': 'ar'},
+        const ListenSectionScreen(mode: 'tajweed'),
+        size: const Size(360, 1400),
+        before: (t) async {
+          final k = find.byKey(ValueKey('tj_ch_$ch'));
+          await t.scrollUntilVisible(k, 200);
+          await t.tap(k);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 600));
+          await t.drag(find.byType(ListView).first, const Offset(0, -250));
+          await t.pump(const Duration(milliseconds: 300));
+        },
+      );
+    });
+  }
 }

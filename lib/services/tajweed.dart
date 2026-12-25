@@ -102,8 +102,8 @@ const List<TajweedRule> kTajweedRules = [
     Color(0xFF4050FF),
     'المد الجائز المنفصل',
     'Permissible madd',
-    'حرف مد بآخر كلمة وبعده همزة بأول الكلمة الثانية: حركتين أو أربع أو ست.',
-    'A madd letter at the end of a word followed by hamzah: 2, 4 or 6 counts.',
+    'حرف مد في آخر كلمة وبعده همزة في أول الكلمة التالية: أربع أو خمس حركات.',
+    'A madd letter at the end of a word followed by hamzah: 4 or 5 counts.',
     (2, 4),
   ),
   TajweedRule(

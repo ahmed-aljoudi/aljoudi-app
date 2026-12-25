@@ -13,8 +13,11 @@ import '../../widgets/mini_player.dart';
 
 /// صفحة القارئ: يختار نوع التلاوة (مرتل، مجود...) ويشغّل أي سورة
 class ReciterScreen extends StatefulWidget {
-  const ReciterScreen({super.key, required this.reciter});
+  const ReciterScreen({super.key, required this.reciter, this.prefer});
   final Reciter reciter;
+
+  /// نوع التلاوة اللي تنفتح عليه (مثل المعلّم من قسم أحكام التجويد)
+  final RecitationType? prefer;
   @override
   State<ReciterScreen> createState() => _ReciterScreenState();
 }
@@ -25,7 +28,13 @@ class _ReciterScreenState extends State<ReciterScreen> {
   @override
   void initState() {
     super.initState();
-    _moshaf = widget.reciter.defaultMoshaf;
+    final p = widget.prefer;
+    _moshaf = p == null
+        ? widget.reciter.defaultMoshaf
+        : widget.reciter.moshafs.firstWhere(
+            (m) => m.type == p,
+            orElse: () => widget.reciter.defaultMoshaf,
+          );
   }
 
   Future<void> _play(int surah) async {

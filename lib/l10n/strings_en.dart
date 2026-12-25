@@ -2046,4 +2046,13 @@ const Map<String, String> kStringsEn = {
   "sound_deleted": "Sound deleted",
   "sounds_restore": "Bring back deleted sounds ({n})",
   "soft_listen_twice": "Double-tap to play",
+  "ltile_tajweed": "Tajweed rules",
+  "lsec_tajweed_hint": "Detailed lessons with examples to hear",
+  "tj_intro":
+      "Each rule is explained with examples from the mushaf: the coloured word shows the rule, and the play button recites the ayah.",
+  "tj_reciter": "Examples reciter",
+  "tj_muallim": "Teaching recitations",
+  "tj_muallim_hint":
+      "Slow teaching recitations with repetition, to practise the rules.",
+  "tj_radios": "Teaching & tajweed radios",
 };

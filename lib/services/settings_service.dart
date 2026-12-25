@@ -263,6 +263,14 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// قسم أحكام التجويد: قارئ الأمثلة (الحصري افتراضيًا، تلاوته واضحة للتعليم)
+  String get tajweedReciter =>
+      _prefs.getString('tajweedReciter') ?? 'ar.husary';
+  Future<void> setTajweedReciter(String id) async {
+    await _prefs.setString('tajweedReciter', id);
+    notifyListeners();
+  }
+
   /// قسم التفسير: أي تفسير صوتي اختار (null = المختصر إذا موجود)
   int? get tafsirAudioId => _prefs.getInt('tafsirAudioId');
   Future<void> setTafsirAudioId(int id) async {

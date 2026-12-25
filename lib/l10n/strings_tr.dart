@@ -2126,4 +2126,13 @@ const Map<String, String> kStringsTr = {
   "sound_deleted": "Ses silindi",
   "sounds_restore": "Silinen sesleri geri getir ({n})",
   "soft_listen_twice": "Çalmak için iki kez dokunun",
+  "ltile_tajweed": "Tecvid kuralları",
+  "lsec_tajweed_hint": "Dinlenebilir örneklerle ayrıntılı dersler",
+  "tj_intro":
+      "Her kural mushaftan örneklerle açıklanır: renkli kelime kuralın yeridir, oynat düğmesi ayeti okur.",
+  "tj_reciter": "Örnek okuyucu",
+  "tj_muallim": "Öğretici okuyuşlar",
+  "tj_muallim_hint":
+      "Kuralları uygulamak için yavaş ve tekrarlı öğretici okuyuşlar.",
+  "tj_radios": "Öğretim ve tecvid radyoları",
 };

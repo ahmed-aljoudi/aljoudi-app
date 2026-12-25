@@ -14,6 +14,7 @@ import '../quran/quran_reader_screen.dart';
 import '../tarteel/tarteel_recordings_screen.dart';
 import 'live_screen.dart';
 import 'reciter_screen.dart';
+import 'tajweed_section.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
 import '../../widgets/surah_search_picker.dart';
@@ -48,7 +49,7 @@ class ListenSectionScreen extends StatefulWidget {
   const ListenSectionScreen({super.key, required this.mode});
 
   /// 'mushaf' صوت مع مصحف، 'tafsir' التفسير، 'audio' صوت فقط،
-  /// 'live' البث المباشر، 'radio' الإذاعات
+  /// 'live' البث المباشر، 'radio' الإذاعات، 'tajweed' أحكام التجويد
   final String mode;
   @override
   State<ListenSectionScreen> createState() => _ListenSectionScreenState();
@@ -90,6 +91,7 @@ class _ListenSectionScreenState extends State<ListenSectionScreen> {
     final Widget? simple = switch (mode) {
       'live' => _list(const [LivePanel(part: 'tv')]),
       'radio' => _list(const [LivePanel(part: 'radio')]),
+      'tajweed' => const TajweedSection(),
       'tafsir' => _list([
         const MushafListenCard(reciters: [], mode: 'tafsir'),
         const TafsirVoicePicker(),
@@ -723,7 +725,7 @@ class _TafsirSurahTileState extends State<TafsirSurahTile> {
   }
 }
 
-/// أقسام الاستماع الخمسة: مربع كبير لكل قسم بالاسم والأيقونة وسطر صغير،
+/// أقسام الاستماع الستة: مربع كبير لكل قسم بالاسم والأيقونة وسطر صغير،
 /// ودوسة تفتح القسم بشاشته
 class ListenSections extends StatelessWidget {
   const ListenSections({super.key, required this.onSelect});
@@ -764,6 +766,13 @@ class ListenSections extends StatelessWidget {
       'ltile_radios',
       Color(0xFF6F8A9E),
       'lsec_radio_hint',
+    ),
+    (
+      'tajweed',
+      Icons.school_rounded,
+      'ltile_tajweed',
+      Color(0xFF4F7A4A),
+      'lsec_tajweed_hint',
     ),
   ];
 
