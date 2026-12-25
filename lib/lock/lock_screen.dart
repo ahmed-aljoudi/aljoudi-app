@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
+import 'package:hijri/hijri_calendar.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/fasting_data.dart';
 import '../l10n/strings.dart';
 import '../screens/tasbeeh_screen.dart';
 import '../services/prayer_service.dart';
@@ -243,9 +245,43 @@ class _ClockFace extends StatelessWidget {
         );
     }
 
+    // فوك: الساعة هسه وتاريخ اليوم (أحمد ٢٥ ك١)، وبعدها الصلاة القادمة
+    final hijri =
+        Fasting.hijri(now, s.hijriOffset) ??
+        HijriCalendar.fromDate(DateTime(now.year, now.month, now.day));
+    final hijriText = context.tr('home_hijri_date', {
+      'd': context.num(hijri.hDay),
+      'm': context.isAr
+          ? hijri.longMonthName
+          : Arabic.hijriMonthEn(hijri.hMonth),
+      'y': context.num(hijri.hYear),
+    });
     return Column(
       children: [
-        const SizedBox(height: 18),
+        const SizedBox(height: 10),
+        if (face != 'digital')
+          FittedBox(
+            child: Text(
+              context.time(now),
+              key: const ValueKey('lock_now_time'),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 56,
+                fontWeight: FontWeight.w300,
+              ),
+            ),
+          ),
+        Text(
+          '${Arabic.weekdayFor(now, context.lang)}، $hijriText',
+          key: const ValueKey('lock_today'),
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Colors.white, fontSize: 18),
+        ),
+        Text(
+          Arabic.gregorianFor(now, context.lang),
+          style: const TextStyle(color: Colors.white60, fontSize: 16),
+        ),
+        const SizedBox(height: 22),
         Text(
           context.tr('lock_next_title'),
           style: const TextStyle(color: Colors.white70, fontSize: 18),

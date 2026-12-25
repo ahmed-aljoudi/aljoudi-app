@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'package:aljoodi/app.dart';
+import 'package:aljoodi/lock/lock_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
 import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/services/quran_service.dart';
@@ -296,4 +297,12 @@ void main() {
       },
     );
   });
+  testWidgets(
+    'lock_time_date_top',
+    (t) => shot(t, 'lock_time_date_top', {
+      'colorTheme': 'teal',
+      'lockScreenColor': 'red',
+      'lockScreenFace': 'dial',
+    }, const LockScreenPage()),
+  );
 }
