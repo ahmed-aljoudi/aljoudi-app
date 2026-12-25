@@ -19,6 +19,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import android.view.View
@@ -381,8 +382,28 @@ class LockActivity : FlutterActivity() {
             }
     }
 
+    /**
+     * ٢٥ ك١ (أحمد): الشاشة طلعت فوك فيسبوك وهو يستخدم التلفون، كل ٣-٤ دقايق.
+     * السبب: الشاشة تنطفي وحدها (مهلة الشاشة) وإحنا نفتح «شاشة الجودي» وقت
+     * انطفاء الشاشة، بس التلفون ما يقفل إلا بعد مدة (أو بالقفل الذكي)، فمن يدك
+     * الشاشة ترجع بدون قفل وشاشتنا فوك تطبيقه. هسه: إذا التلفون مو مقفول فعلاً
+     * وقت ما تبين، تتسكّر بنفسها وما يشوفها.
+     */
+    private fun closeIfUnlocked(): Boolean {
+        // والشاشة بعدها منطفية: ننتظر لحد ما تشتغل (القفل ممكن يجي بعد شوية)
+        val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+        if (pm != null && !pm.isInteractive) return false
+        val km = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+        if (km != null && !km.isKeyguardLocked) {
+            finish()
+            return true
+        }
+        return false
+    }
+
     override fun onResume() {
         super.onResume()
+        if (closeIfUnlocked()) return
         // آخر الإعدادات والعدّاد من التطبيق
         try {
             MethodChannel(LockScreen.engine(this).dartExecutor.binaryMessenger, "aljoodi/lock_screen")
