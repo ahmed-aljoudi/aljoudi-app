@@ -218,19 +218,70 @@ class LockScreenService : Service() {
         }
     }
 
+    /**
+     * ٢٥ ك١ (أحمد، 1.14.3): «من اصفح فجأة تجي شاشة القفل وتختفي». الشاشة
+     * تنطفي وحدها (مهلة الشاشة) والتلفون ما يقفل إلا بعد شوية، فكنا نفتح
+     * «شاشة الجودي» وقت الانطفاء، ومن يرجّع الشاشة بسرعة تبين لحظة وتتسكّر.
+     * هسه: بعد الانطفاء ننتظر لحد ما التلفون يقفل فعلاً (نفحص كل شوية)،
+     * وإذا رجّع الشاشة قبل القفل ما نفتح شي أبد.
+     */
+    private var waitSince = 0L
+    private var waiting = false
+    private val waitLock = object : Runnable {
+        override fun run() {
+            waiting = false
+            val ctx = this@LockScreenService
+            val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+            // الشاشة رجعت تشتغل قبل القفل: يستخدم التلفون، ما نطلع شي
+            if (pm != null && pm.isInteractive) return
+            val km = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+            if (km == null || km.isKeyguardLocked) {
+                showLock(ctx)
+                return
+            }
+            // بعض التلفونات تقفل بعد دقايق: نبقى نفحص لحد ٣٠ دقيقة،
+            // أول ١٠ ثواني بسرعة وبعدها كل ٥ ثواني (حتى ما تصرف بطارية)
+            val gone = SystemClock.elapsedRealtime() - waitSince
+            if (gone < 30 * 60 * 1000L) {
+                waiting = true
+                main.postDelayed(this, if (gone < 10_000L) 300L else 5_000L)
+            }
+        }
+    }
+
+    private fun showLock(ctx: Context) {
+        if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
+        try {
+            LockScreen.engine(ctx)
+            ctx.startActivity(
+                Intent(ctx, LockActivity::class.java).addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or
+                        Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
+                )
+            )
+        } catch (ignored: Exception) {
+        }
+    }
+
     private val screen = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) {
-            if (intent.action != Intent.ACTION_SCREEN_OFF) return
-            if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
-            try {
-                LockScreen.engine(ctx)
-                ctx.startActivity(
-                    Intent(ctx, LockActivity::class.java).addFlags(
-                        Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or
-                            Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
-                    )
-                )
-            } catch (ignored: Exception) {
+            when (intent.action) {
+                Intent.ACTION_SCREEN_OFF -> {
+                    if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
+                    LockScreen.engine(ctx)
+                    main.removeCallbacks(waitLock)
+                    waitSince = SystemClock.elapsedRealtime()
+                    waiting = true
+                    main.post(waitLock)
+                }
+                Intent.ACTION_SCREEN_ON -> {
+                    if (!waiting) return
+                    waiting = false
+                    main.removeCallbacks(waitLock)
+                    // رجّع الشاشة والتلفون مقفول فعلاً (قبل ما نلحك نفتحها): نفتحها هسه
+                    val km = ctx.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+                    if (km != null && km.isKeyguardLocked) showLock(ctx)
+                }
             }
         }
     }
@@ -280,7 +331,9 @@ class LockScreenService : Service() {
         } else {
             startForeground(LockScreen.NOTIF_ID, n)
         }
-        val f = IntentFilter(Intent.ACTION_SCREEN_OFF)
+        val f = IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
+            addAction(Intent.ACTION_SCREEN_ON)
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(screen, f, Context.RECEIVER_NOT_EXPORTED)
         } else {
@@ -316,6 +369,7 @@ class LockScreenService : Service() {
 
     override fun onDestroy() {
         main.removeCallbacks(tick)
+        main.removeCallbacks(waitLock)
         removeDot()
         try {
             unregisterReceiver(screen)

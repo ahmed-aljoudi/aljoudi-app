@@ -34,4 +34,36 @@ void main() {
     );
     expect(svc, contains('Intent.ACTION_SCREEN_OFF'));
   });
+
+  test(
+    'بعد انطفاء الشاشة تنفتح بس لما التلفون يقفل فعلاً (مو وقت الانطفاء)',
+    () {
+      final kt = File(
+        'android/app/src/main/kotlin/com/aljoodi/app/LockScreen.kt',
+      ).readAsStringSync();
+      final svc = kt.substring(
+        kt.indexOf('class LockScreenService'),
+        kt.indexOf('class LockActivity'),
+      );
+      final off = svc.substring(svc.indexOf('Intent.ACTION_SCREEN_OFF ->'));
+      final offBody = off.substring(
+        0,
+        off.indexOf('Intent.ACTION_SCREEN_ON ->'),
+      );
+      // الانطفاء ما يفتح الشاشة مباشرة: ينتظر القفل
+      expect(offBody, isNot(contains('startActivity')));
+      expect(offBody, isNot(contains('showLock')));
+      expect(offBody, contains('main.post(waitLock)'));
+      final wait = svc.substring(svc.indexOf('private val waitLock'));
+      final waitBody = wait.substring(0, wait.indexOf('\n    }\n'));
+      // الشاشة رجعت قبل القفل: ما نطلع شي
+      expect(waitBody, contains('isInteractive) return'));
+      expect(waitBody, contains('isKeyguardLocked'));
+      // ما نستعمل شي يحتاج أندرويد ١٠ (التلفونات القديمة)
+      expect(svc, isNot(contains('hasCallbacks')));
+      // الخدمة تسمع رجعة الشاشة حتى توقف الانتظار
+      expect(svc, contains('addAction(Intent.ACTION_SCREEN_ON)'));
+      expect(svc, contains('main.removeCallbacks(waitLock)'));
+    },
+  );
 }
