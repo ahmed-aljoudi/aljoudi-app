@@ -11,6 +11,7 @@ import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/services/tajweed.dart';
 import 'package:flutter/services.dart';
 import 'package:aljoodi/screens/audio/listen_screen.dart';
+import 'package:aljoodi/screens/quran/verse_sheet.dart';
 import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -258,4 +259,38 @@ void main() {
       },
     );
   });
+
+  // الضغطة المطوّلة على آية: «صوت مع مصحف» بدون «التفسير»، والقراءة وياه
+  for (final listening in [true, false]) {
+    testWidgets('l1144_8_ayah_menu_${listening ? 'listen' : 'read'}', (
+      t,
+    ) async {
+      await shot(
+        t,
+        'l1144_8_ayah_menu_${listening ? 'listen' : 'read'}',
+        {'language': 'ar'},
+        const Scaffold(body: SizedBox.expand()),
+        size: const Size(360, 860),
+        before: (t) async {
+          final ctx = t.element(find.byType(Scaffold).last);
+          showModalBottomSheet<void>(
+            context: ctx,
+            showDragHandle: true,
+            isScrollControlled: true,
+            builder: (_) => VerseSheet(
+              listening: listening,
+              surah: 2,
+              ayah: 8,
+              text: QuranService.verse(2, 8),
+              reference: QuranService.reference(2, 8, 8),
+              onShare: (_) async {},
+              onCopy: () async {},
+            ),
+          );
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 800));
+        },
+      );
+    });
+  }
 }

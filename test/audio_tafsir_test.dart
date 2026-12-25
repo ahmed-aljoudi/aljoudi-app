@@ -1,6 +1,5 @@
 // 1.14.1: «اسمع تفسير السورة» من mp3quran.net (التفسير الصوتي)
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
-import 'package:aljoodi/screens/quran/verse_sheet.dart';
 import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/services/media_api.dart';
 import 'package:aljoodi/services/quran_service.dart';
@@ -79,50 +78,6 @@ void main() {
       'https://s.mp3quran.net/t/001.mp3',
     );
     expect(MediaApi.parseAudioTafsirUrl({'tafasir': []}, 1), isNull);
-  });
-
-  testWidgets('زر «اسمع تفسير السورة» بتبويب التفسير، وبلا نت يكول ما متوفر', (
-    t,
-  ) async {
-    SharedPreferences.setMockInitialValues({
-      'language': 'ar',
-      'onboardingDone': true,
-    });
-    final s = SettingsService(await SharedPreferences.getInstance());
-    await t.binding.setSurfaceSize(const Size(412, 1400));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    await t.pumpWidget(
-      AppScope(
-        settings: s,
-        child: MaterialApp(
-          home: Scaffold(
-            body: VerseSheet(
-              surah: 114,
-              ayah: 1,
-              text: 'قل أعوذ برب الناس',
-              reference: 'الناس ١',
-              onShare: (_) async {},
-              onCopy: () async {},
-            ),
-          ),
-        ),
-      ),
-    );
-    await t.pump();
-    expect(find.byKey(const ValueKey('audio_tafsir')), findsNothing);
-    await t.tap(find.byKey(const ValueKey('verse_quick_tafsir')));
-    await t.pump(const Duration(milliseconds: 300));
-    expect(find.byKey(const ValueKey('audio_tafsir')), findsOneWidget);
-    expect(find.text('اسمع تفسير السورة'), findsOneWidget);
-    await t.runAsync(() async {
-      await t.tap(find.byKey(const ValueKey('audio_tafsir')));
-      await Future<void>.delayed(const Duration(milliseconds: 500));
-    });
-    await t.pump(const Duration(milliseconds: 300));
-    expect(
-      find.text('التفسير الصوتي غير متوفر لهذه السورة حاليًا'),
-      findsOneWidget,
-    );
   });
 
   test('«المختصر» أول إذا موجود بالتفاسير الصوتية', () {

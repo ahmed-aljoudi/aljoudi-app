@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../config/media_config.dart';
 import '../../data/ayah_reciters.dart';
-import '../../services/media_api.dart';
 import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
 import '../../config/library_config.dart';
@@ -26,7 +25,11 @@ class VerseSheet extends StatefulWidget {
     required this.reference,
     required this.onShare,
     required this.onCopy,
+    this.listening = false,
   });
+
+  /// «صوت مع مصحف»: التفسير له قسمه الخاص، فما يطلع هنا
+  final bool listening;
   final int surah;
   final int ayah;
   final String text;
@@ -176,17 +179,19 @@ class _VerseSheetState extends State<VerseSheet> {
               ),
             ),
             const SizedBox(height: 4),
-            FilledButton.tonalIcon(
-              key: const ValueKey('verse_quick_tafsir'),
-              style: big(),
-              onPressed: () => setState(() {
-                _full = true;
-                _tab = _Tab.tafsir;
-              }),
-              icon: const Icon(Icons.menu_book_rounded, size: 28),
-              label: Text(context.tr('tafsir_tab'), style: bigText),
-            ),
-            const SizedBox(height: 10),
+            if (!widget.listening) ...[
+              FilledButton.tonalIcon(
+                key: const ValueKey('verse_quick_tafsir'),
+                style: big(),
+                onPressed: () => setState(() {
+                  _full = true;
+                  _tab = _Tab.tafsir;
+                }),
+                icon: const Icon(Icons.menu_book_rounded, size: 28),
+                label: Text(context.tr('tafsir_tab'), style: bigText),
+              ),
+              const SizedBox(height: 10),
+            ],
             FilledButton.tonalIcon(
               key: const ValueKey('verse_quick_rules'),
               style: big(),
@@ -298,10 +303,11 @@ class _VerseSheetState extends State<VerseSheet> {
                   value: _Tab.verse,
                   label: Text(context.tr('verse_tab')),
                 ),
-                ButtonSegment(
-                  value: _Tab.tafsir,
-                  label: Text(context.tr('tafsir_tab')),
-                ),
+                if (!widget.listening)
+                  ButtonSegment(
+                    value: _Tab.tafsir,
+                    label: Text(context.tr('tafsir_tab')),
+                  ),
                 ButtonSegment(
                   value: _Tab.translation,
                   label: Text(context.tr('translation_tab')),
@@ -335,9 +341,7 @@ class _VerseSheetState extends State<VerseSheet> {
                   _Tab.tafsir => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // تفسير السورة بالصوت، والتشغيل والإيقاف بنفس الزر
-                      AudioTafsirButton(surah: widget.surah),
-                      const SizedBox(height: 8),
+                      // التفسير بالصوت بقسم «التفسير» بالاستماع بس (أحمد ٢٥ ك١)
                       _EditionText(
                         key: ValueKey('t${s.tafsirId}'),
                         editions: [
@@ -931,108 +935,4 @@ class _AyahRulesSheetState extends State<AyahRulesSheet> {
       ),
     );
   }
-}
-
-/// «اسمع تفسير السورة»: تفسير صوتي من mp3quran.net. نفس الزر يشغّل ويوكّف
-/// «اسمع تفسير السورة» بالصوت. [compact]: للشريط الفوك وقت الاستماع
-/// (أحمد ٢٥ ك١: ضغطة وحدة تشغّل تفسير السورة اللي ديقرأها القارئ هسه).
-class AudioTafsirButton extends StatefulWidget {
-  const AudioTafsirButton({
-    super.key,
-    required this.surah,
-    this.compact = false,
-  });
-  final int surah;
-  final bool compact;
-  @override
-  State<AudioTafsirButton> createState() => AudioTafsirButtonState();
-}
-
-class AudioTafsirButtonState extends State<AudioTafsirButton> {
-  bool _busy = false;
-  String? _url;
-
-  Future<void> _tap() async {
-    final mine = _url != null && PlayerService.playingUrl.value == _url;
-    if (mine) {
-      // «وقّف»: التفسير يوكّف والتلاوة ترجع من نفس الآية
-      await PlayerService.endTafsir();
-      return;
-    }
-    setState(() => _busy = true);
-    (String, String)? t;
-    try {
-      t = await MediaApi.audioTafsirFor(widget.surah);
-    } catch (_) {
-      t = null;
-    }
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (t == null) {
-      showSnack(context, context.tr('audio_tafsir_none'));
-      return;
-    }
-    _url = t.$1;
-    final name = context.surahName(
-      widget.surah,
-      QuranService.surah(widget.surah).name,
-    );
-    try {
-      await PlayerService.playTafsir(
-        t.$1,
-        context.tr('audio_tafsir_title', {'s': name}),
-        subtitle: t.$2,
-      );
-    } catch (_) {
-      if (mounted) showSnack(context, context.tr('net_error'));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<String?>(
-    valueListenable: PlayerService.playingUrl,
-    builder: (context, playing, _) {
-      final on = _url != null && playing == _url;
-      if (widget.compact) {
-        return TextButton.icon(
-          key: const ValueKey('audio_tafsir_bar'),
-          style: TextButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            minimumSize: const Size(0, 40),
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
-          onPressed: _busy ? null : _tap,
-          icon: _busy
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Icon(on ? Icons.stop_rounded : Icons.headphones_rounded),
-          label: Text(
-            context.tr(on ? 'audio_tafsir_stop_short' : 'audio_tafsir_short'),
-            maxLines: 1,
-            softWrap: false,
-            overflow: TextOverflow.visible,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-          ),
-        );
-      }
-      return OutlinedButton.icon(
-        key: const ValueKey('audio_tafsir'),
-        onPressed: _busy ? null : _tap,
-        icon: _busy
-            ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : Icon(on ? Icons.stop_rounded : Icons.headphones_rounded),
-        label: Text(
-          context.tr(on ? 'audio_tafsir_stop' : 'audio_tafsir_play'),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-        ),
-      );
-    },
-  );
 }

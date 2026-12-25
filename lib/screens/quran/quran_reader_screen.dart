@@ -1847,6 +1847,7 @@ class _MushafPageState extends State<_MushafPage> {
       isScrollControlled: true,
       backgroundColor: AppColors.surface,
       builder: (ctx) => VerseSheet(
+        listening: widget.listening,
         surah: surahNo,
         ayah: ayah,
         text: text,
