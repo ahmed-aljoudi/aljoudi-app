@@ -36,7 +36,7 @@ void main() {
   });
 
   test(
-    '1.14.6: تنفتح والشاشة منطفية بس، وما تنفتح أبد وقت تشغيل الشاشة (التعليق)',
+    '1.14.7: تنفتح وقت انطفاء الشاشة مباشرة (طريقة 1.14.4)، بلا انتظار يوكف بالنوم',
     () {
       final kt = File(
         'android/app/src/main/kotlin/com/aljoodi/app/LockScreen.kt',
@@ -45,35 +45,16 @@ void main() {
         kt.indexOf('class LockScreenService'),
         kt.indexOf('class LockActivity'),
       );
-      final off = svc.substring(svc.indexOf('Intent.ACTION_SCREEN_OFF ->'));
-      final offBody = off.substring(
-        0,
-        off.indexOf('Intent.ACTION_SCREEN_ON ->'),
-      );
-      // مقفول وقت الانطفاء: تنفتح فوراً والشاشة منطفية
-      expect(offBody, contains('isKeyguardLocked'));
-      expect(offBody, contains('showLock(ctx)'));
-      // مو مقفول بعد: ننتظر والمعالج صاحي (العدّاد العادي يوكف بالنوم)
-      expect(offBody, contains('holdWake()'));
-      expect(offBody, contains('main.postDelayed(waitLock'));
-      // تشغيل الشاشة: يوقف الانتظار بس، ولا يفتح شي
-      final on = svc.substring(svc.indexOf('Intent.ACTION_SCREEN_ON ->'));
-      final onLine = on.substring(0, on.indexOf('\n'));
-      expect(onLine, contains('stopWaiting()'));
-      expect(onLine, isNot(contains('showLock')));
-      final wait = svc.substring(svc.indexOf('private val waitLock'));
-      final waitBody = wait.substring(0, wait.indexOf('\n    }\n'));
-      // الشاشة رجعت: ما نطلع شي
-      expect(waitBody, contains('isInteractive'));
-      expect(waitBody, contains('stopWaiting()'));
-      // بعد أقصى انتظار تنفتح على كل حال (والشاشة بعدها منطفية)
-      expect(waitBody, contains('gone >= WAIT_MAX'));
-      expect(svc, contains('WAIT_MAX = 15_000L'));
-      // قفل التشغيل محدود بوقت ويتحرر
-      expect(svc, contains('acquire(WAIT_MAX'));
-      expect(svc, contains('release()'));
-      expect(svc, isNot(contains('hasCallbacks')));
-      expect(svc, contains('addAction(Intent.ACTION_SCREEN_ON)'));
+      final recv = svc.substring(svc.indexOf('private val screen'));
+      final body = recv.substring(0, recv.indexOf('\n    }\n'));
+      expect(body, contains('ACTION_SCREEN_OFF) return'));
+      expect(body, contains('showLock(ctx)'));
+      // لا انتظار ولا مؤقت ولا قفل تشغيل (HONOR يوقفها والشاشة منطفية)
+      expect(svc, isNot(contains('waitLock')));
+      expect(svc, isNot(contains('WakeLock')));
+      expect(svc, isNot(contains('ACTION_SCREEN_ON')));
+      // وإذا رجّع الشاشة والتلفون مو مقفول تتسكّر وحدها
+      expect(kt, contains('closeIfUnlocked()'));
     },
   );
 
