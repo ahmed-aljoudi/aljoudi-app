@@ -13,7 +13,6 @@ import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
-import '../prayer_tasbeeh_screen.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
 
@@ -162,7 +161,6 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
   Widget build(BuildContext context) {
     final items = widget.category.items;
     final more = widget.category.more;
-    final guided = kAfterPrayerIds.contains(widget.category.id);
     final finished = [
       for (var i = 0; i < items.length; i++)
         if ((_progress[i] ?? 0) >= items[i].count) i,
@@ -199,36 +197,8 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
       ),
       body: ListView.builder(
         padding: const EdgeInsets.symmetric(vertical: 10),
-        itemCount:
-            items.length +
-            (more.isEmpty ? 0 : more.length + 1) +
-            (guided ? 1 : 0),
+        itemCount: items.length + (more.isEmpty ? 0 : more.length + 1),
         itemBuilder: (context, row) {
-          // زر التسبيح خطوة خطوة بأول أذكار بعد الصلاة
-          if (guided) {
-            if (row == 0) {
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _PrayerSwitch(current: widget.category.id),
-                    const SizedBox(height: 6),
-                    FilledButton.tonalIcon(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const PrayerTasbeehScreen(),
-                        ),
-                      ),
-                      icon: const Icon(Icons.touch_app_rounded),
-                      label: Text(context.tr('ptas_open')),
-                    ),
-                  ],
-                ),
-              );
-            }
-            row -= 1;
-          }
           // بعد الأذكار الأساسية: عنوان "المزيد" وتحته الأذكار الإضافية
           if (more.isNotEmpty && row == items.length) {
             return _MoreHeader(count: more.length);
@@ -462,54 +432,6 @@ class _Counter extends StatelessWidget {
               color: done ? AppColors.white : AppColors.primary,
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-/// تبويبات الصلوات الخمس فوك أذكار بعد الصلاة: كل صلاة وأذكارها
-class _PrayerSwitch extends StatelessWidget {
-  const _PrayerSwitch({required this.current});
-  final String current;
-
-  static const _names = {
-    'after_fajr': 'prayer_fajr',
-    'after_dhuhr': 'prayer_dhuhr',
-    'after_asr': 'prayer_asr',
-    'after_maghrib': 'prayer_maghrib',
-    'after_isha': 'prayer_isha',
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          for (final id in kAfterPrayerIds)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 6),
-              child: ChoiceChip(
-                key: ValueKey('prayer_tab_$id'),
-                label: Text(context.tr(_names[id]!)),
-                selected: id == current,
-                onSelected: id == current
-                    ? null
-                    : (_) {
-                        final c = adhkarById(id);
-                        if (c == null) return;
-                        AppScope.read(context).setLastAdhkarId(id);
-                        Navigator.of(context).pushReplacement(
-                          PageRouteBuilder(
-                            pageBuilder: (_, _, _) =>
-                                AdhkarListScreen(category: c),
-                            transitionDuration: Duration.zero,
-                          ),
-                        );
-                      },
-              ),
-            ),
         ],
       ),
     );

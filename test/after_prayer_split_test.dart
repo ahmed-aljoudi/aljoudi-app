@@ -97,10 +97,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('أذكار بعد الظهر'), findsOneWidget);
     expect(find.byKey(const ValueKey('dhikr_listen')), findsWidgets);
-    await tester.tap(find.byKey(const ValueKey('prayer_tab_after_fajr')));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('أذكار بعد الفجر'), findsOneWidget);
-    expect(s.lastAdhkarId, 'after_fajr');
+    // ١.١٥.١ (أحمد: «الدائره لي حددتها كل مضمونها شيلة»): لا أزرار صلوات ولا
+    // زر «التسبيح خطوة خطوة» فوق القائمة، بس أذكار هالصلاة
+    expect(find.byKey(const ValueKey('prayer_tab_after_fajr')), findsNothing);
+    expect(find.text('التسبيح بعد الصلاة خطوة خطوة'), findsNothing);
 
     await s.setAdhkarAudio(false);
     await tester.pump(const Duration(milliseconds: 100));

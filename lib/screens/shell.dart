@@ -474,12 +474,11 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           const MiniPlayer(),
           // خمس تبويبات بعرض الشاشة: مع الخط الكبير جدًا تنكسر الكلمة
           // («الرئيسيـ/ة»)، فنحدّ تكبير اسم التبويب فقط
-          MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              textScaler: MediaQuery.textScalerOf(
-                context,
-              ).clamp(maxScaleFactor: 1.15),
-            ),
+          // ١.١٥.١: withClampedTextScaling ياخذ MediaQuery الشريط نفسه؛ قبل جان
+          // ياخذ مال الشاشة كلها فيرجع فراغ شريط الحالة فوق الأيقونات
+          // (أحمد: «ليش هل عرض الشريط»)
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.15,
             child: NavigationBar(
               selectedIndex: _index,
               onDestinationSelected: (i) => setState(() => _index = i),

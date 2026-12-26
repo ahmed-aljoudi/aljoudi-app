@@ -116,12 +116,17 @@ void main() {
     Widget? page, {
     Future<void> Function(WidgetTester t)? before,
     Size size = const Size(360, 720),
+    double bottomPad = 0,
   }) async {
     // ظلال حقيقية بدل الخط الأسود اللي يرسمه وضع الاختبار
     debugDisableShadows = false;
     addTearDown(() => debugDisableShadows = true);
     t.view.physicalSize = size * 3;
     t.view.devicePixelRatio = 3;
+    if (bottomPad > 0) {
+      t.view.padding = FakeViewPadding(top: 36 * 3, bottom: bottomPad * 3);
+      t.view.viewPadding = FakeViewPadding(top: 36 * 3, bottom: bottomPad * 3);
+    }
     addTearDown(t.view.reset);
     final s = await settings(prefs);
     await t.runAsync(() async {
@@ -277,6 +282,12 @@ void main() {
     SystemService.debugAndroid = true;
     addTearDown(() => SystemService.debugAndroid = null);
     await shot(t, 'c1151_widget_lock', {'colorTheme': 'teal'}, const WidgetScreen(), size: const Size(360, 1700));
+  });
+  testWidgets('c1151_home_navpad', (t) async {
+    await shot(t, 'c1151_home_navpad', {'colorTheme': 'teal', 'textScale': 1.3}, null, size: const Size(393, 873), bottomPad: 48);
+  });
+  testWidgets('c1151_after_fajr', (t) async {
+    await shot(t, 'c1151_after_fajr', {'colorTheme': 'teal', 'textScale': 1.3}, AdhkarListScreen(category: adhkarById('after_fajr')!), size: const Size(393, 873), bottomPad: 48);
   });
   testWidgets('c1151_listen_tab', (t) async {
     await shot(t, 'c1151_listen_tab', {'colorTheme': 'teal'}, null, size: const Size(393, 790), before: (t) async {
