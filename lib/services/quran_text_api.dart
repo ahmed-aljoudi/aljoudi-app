@@ -69,6 +69,23 @@ class QuranTextApi {
           return fresh;
         } catch (_) {}
       }
+      if (isLibrary(editionId) && !quranpediaDates.containsKey(editionId)) {
+        final m = await _qpMark(editionId);
+        if (m.existsSync()) {
+          quranpediaDates[editionId] = m.readAsStringSync().trim();
+        }
+      }
+      // الموسوعة القرآنية تصحّح نصوصها باستمرار: نجدد السورة كل ٩٠ يوم
+      if (isLibrary(editionId) &&
+          DateTime.now().difference(file.lastModifiedSync()).inDays >= 90) {
+        unawaited(() async {
+          try {
+            final fresh = await _fetchQuranpedia(editionId, surah);
+            await file.writeAsString(jsonEncode(fresh));
+            _memory[key] = fresh;
+          } catch (_) {}
+        }());
+      }
       _memory[key] = list;
       return list;
     }
@@ -76,16 +93,7 @@ class QuranTextApi {
     if (isQenc(editionId)) {
       list = await _fetchQenc(editionId, surah);
     } else if (isLibrary(editionId)) {
-      final slug = editionId.substring(LibraryConfig.tafsirPrefix.length);
-      final res = await http
-          .get(Uri.parse('${LibraryConfig.tafsirApi}/$slug/$surah.json'))
-          .timeout(const Duration(seconds: 60));
-      if (res.statusCode != 200) throw HttpException('${res.statusCode}');
-      final count = QuranService.isLoaded
-          ? QuranService.surah(surah).ayahCount
-          : 0;
-      list = parseLibrarySurah(utf8.decode(res.bodyBytes), count);
-      if (list.every((e) => e.isEmpty)) throw const HttpException('empty');
+      list = await _fetchQuranpedia(editionId, surah);
     } else {
       final res = await http
           .get(Uri.parse('${MediaConfig.quranTextApi}/surah/$surah/$editionId'))
@@ -97,6 +105,112 @@ class QuranTextApi {
     if (isQenc(editionId)) await _markQenc(editionId, surah);
     _memory[key] = list;
     return list;
+  }
+
+  /// تفسير سورة من الموسوعة القرآنية. السور الطويلة تنجاب ٣٠ آية بكل طلب
+  /// (التفاسير الكبيرة نصها طويل)، وحدّهم ٣٠٠ طلب بالدقيقة لكل جهاز.
+  static Future<List<String>> _fetchQuranpedia(
+    String editionId,
+    int surah,
+  ) async {
+    final slug = editionId.substring(LibraryConfig.tafsirPrefix.length);
+    final id = LibraryConfig.quranpediaIds[slug];
+    if (id == null) throw const HttpException('unknown tafsir');
+    final count = QuranService.isLoaded
+        ? QuranService.surah(surah).ayahCount
+        : 0;
+    final texts = <int, String>{};
+    const step = 30;
+    final ranges = <(int, int)>[
+      if (count <= step)
+        (1, count)
+      else
+        for (var a = 1; a <= count; a += step)
+          (a, a + step - 1 > count ? count : a + step - 1),
+    ];
+    for (final (from, to) in ranges) {
+      final q = count <= step || count == 0 ? '' : '&from=$from&to=$to';
+      final res = await http
+          .get(
+            Uri.parse(
+              '${LibraryConfig.quranpediaApi}/surahs/$surah/ayahs'
+              '?tafsirs=$id$q',
+            ),
+          )
+          .timeout(const Duration(seconds: 60));
+      if (res.statusCode != 200) throw HttpException('${res.statusCode}');
+      texts.addAll(parseQuranpedia(utf8.decode(res.bodyBytes), id));
+    }
+    final list = assembleSurah(texts, count);
+    if (list.every((e) => e.isEmpty)) throw const HttpException('empty');
+    await _markQuranpedia(editionId);
+    return list;
+  }
+
+  /// رد الموسوعة القرآنية: data = [{ayah, tafsirs: [{id, text}]}]
+  @visibleForTesting
+  static Map<int, String> parseQuranpedia(String body, int bookId) {
+    final raw = jsonDecode(body);
+    final data = raw is Map ? raw['data'] : null;
+    final items = data is List ? data : (data is Map ? [data] : const []);
+    final out = <int, String>{};
+    for (final it in items) {
+      if (it is! Map) continue;
+      final n = (it['ayah'] as num?)?.toInt() ?? 0;
+      if (n < 1) continue;
+      for (final t in (it['tafsirs'] as List? ?? const [])) {
+        if (t is Map && (t['id'] as num?)?.toInt() == bookId) {
+          final txt = HtmlText.toText('${t['text'] ?? ''}').trim();
+          if (txt.isNotEmpty) out[n] = txt;
+        }
+      }
+    }
+    return out;
+  }
+
+  /// يرتّب نص السورة: الآية اللي تفسيرها ويا اللي قبلها (نفس النص مكرر، أو
+  /// ماكو نص) تأشر على أول آية بالمجموعة حتى ما ينعاد الشرح
+  @visibleForTesting
+  static List<String> assembleSurah(Map<int, String> texts, int ayahCount) {
+    var len = ayahCount;
+    if (len <= 0) {
+      for (final k in texts.keys) {
+        if (k > len) len = k;
+      }
+    }
+    final out = List<String>.filled(len, '');
+    int? last;
+    for (var n = 1; n <= len; n++) {
+      final t = texts[n];
+      if (t != null && (last == null || texts[last] != t)) {
+        out[n - 1] = t;
+        last = n;
+      } else if (last != null) {
+        out[n - 1] = '$_sameAs$last';
+      }
+    }
+    return out;
+  }
+
+  /// تاريخ أول تنزيل من الموسوعة (نكتبه ويا المصدر كنسخة)
+  static final Map<String, String> quranpediaDates = {};
+
+  static Future<File> _qpMark(String editionId) async =>
+      File('${(await _dir()).path}/_qp_${editionId.replaceAll(':', '_')}.v');
+
+  static Future<void> _markQuranpedia(String editionId) async {
+    try {
+      final f = await _qpMark(editionId);
+      if (!f.existsSync()) {
+        final d = DateTime.now();
+        final v =
+            '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+        await f.writeAsString(v);
+        quranpediaDates[editionId] = v;
+      } else {
+        quranpediaDates[editionId] = f.readAsStringSync().trim();
+      }
+    } catch (_) {}
   }
 
   static Future<List<String>> _fetchQenc(String editionId, int surah) async {
@@ -239,6 +353,11 @@ class QuranTextApi {
 
   /// سطر المصدر تحت التفسير: الاسم، وبـ QuranEnc رقم الإصدار إذا انعرف
   static String credit(TextEdition e) {
+    if (isLibrary(e.id)) {
+      final d = quranpediaDates[e.id];
+      return '${e.author} — ${LibraryConfig.quranpediaCredit}'
+          '${d == null ? '' : '، نسخة $d'}';
+    }
     if (!isQenc(e.id)) return e.author;
     final v = qencVersions[e.id.substring(LibraryConfig.qencPrefix.length)];
     return v == null || v.isEmpty ? e.author : '${e.author}، الإصدار $v';
@@ -298,37 +417,27 @@ class QuranTextApi {
     return out;
   }
 
-  /// كل النسخ اللي يوفرها المصدر من نوع [type] (translation أو tafsir)،
-  /// حتى المستخدم بأي بلد يلگى لغته. تنحفظ على الجهاز.
+  /// كل النسخ من نوع [type] (translation أو tafsir).
+  /// الترجمات: قائمة QuranEnc كاملة (كل اللغات اللي ينشرونها)، حتى المستخدم
+  /// بأي بلد يلگى لغته. التفاسير: اللي بالتطبيق بس (الميسر مخفي).
   static Future<List<TextEdition>> allEditions(String type) async {
-    final file = File('${(await _dir()).path}/_editions_$type.json');
-    String body;
-    try {
-      final res = await http
-          .get(
-            Uri.parse(
-              '${MediaConfig.quranTextApi}/edition?format=text&type=$type',
-            ),
-          )
-          .timeout(const Duration(seconds: 20));
-      if (res.statusCode != 200) throw HttpException('${res.statusCode}');
-      body = utf8.decode(res.bodyBytes);
-      await file.writeAsString(body);
-    } catch (e) {
-      if (!file.existsSync()) {
-        return type == 'tafsir'
-            ? [...MediaConfig.tafsirs, ...LibraryConfig.tafsirs]
-            : MediaConfig.translations;
-      }
-      body = await file.readAsString();
-    }
-    final list = parseEditions(body);
     if (type == 'tafsir') {
-      list.addAll(
-        LibraryConfig.tafsirs.where((e) => !list.any((x) => x.id == e.id)),
-      );
+      return [...LibraryConfig.tafsirs, ...MediaConfig.tafsirs];
     }
-    return list;
+    await _qencVersion('english_saheeh');
+    final out = <TextEdition>[...MediaConfig.translations];
+    final keys = qencInfo.keys.toList()..sort();
+    for (final k in keys) {
+      final v = qencInfo[k]!;
+      final iso = v['iso'] ?? '';
+      // التفاسير العربية وترجمات المختصر مكانها بالتفسير مو هنا
+      if (iso.isEmpty || iso == 'ar' || k.contains('mokhtasar')) continue;
+      final id = '${LibraryConfig.qencPrefix}$k';
+      if (out.any((e) => e.id == id)) continue;
+      final title = v['title'] ?? k;
+      out.add(TextEdition(id, title, title, iso, '$title (QuranEnc.com)'));
+    }
+    return out;
   }
 
   @visibleForTesting
@@ -460,6 +569,27 @@ class QuranTextApi {
       return n >= 1 && n < ayah ? list[n - 1] : '';
     }
     return t;
+  }
+
+  /// ١.١٥.٠: نمسح نصوص المصادر القديمة المحفوظة (التفاسير من tafsir_api،
+  /// والترجمات والميسر من alquran.cloud) حتى تنجاب من المصادر المرخّصة.
+  /// مرة وحدة بس. يبقى: QuranEnc والجلالين.
+  static Future<void> purgeOldSources(dynamic prefs) async {
+    try {
+      if ((prefs.getInt('textSourcesV') ?? 0) >= 2) return;
+      final d = await _dir();
+      for (final f in d.listSync()) {
+        if (f is! File) continue;
+        final name = f.uri.pathSegments.last;
+        final keep =
+            name.startsWith(LibraryConfig.qencPrefix) ||
+            name.startsWith('_qenc') ||
+            name.startsWith('ar.jalalayn_');
+        if (!keep) await f.delete();
+      }
+      _memory.clear();
+      await prefs.setInt('textSourcesV', 2);
+    } catch (_) {}
   }
 
   /// حجم الملفات المحفوظة بالميغا

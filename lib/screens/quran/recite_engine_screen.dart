@@ -62,8 +62,8 @@ class _ReciteEngineScreenState extends State<ReciteEngineScreen> {
     await TarteelModels.delete(m);
     // إذا مسح الملف المختار، نرجع لخدمة الموبايل
     if (s.reciteEngine == 'tarteel' && s.tarteelModel == m.id) {
-      final other = TarteelModels.all.firstWhere((x) => x.id != m.id);
-      if (await TarteelModels.isReady(other)) {
+      final other = TarteelModels.all.where((x) => x.id != m.id).firstOrNull;
+      if (other != null && await TarteelModels.isReady(other)) {
         await s.setReciteEngine('tarteel', model: other.id);
       } else {
         await s.setReciteEngine('google');

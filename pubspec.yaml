@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # رقم الإصدار: الجزء قبل + هو اسم الإصدار، والرقم بعد + هو رقم البناء.
 # كل ما ترفع تحديث للمتجر، زيد الرقم اللي بعد + (مثلاً 1.0.0+2)
-version: 1.14.7+34
+version: 1.15.0+38
 
 environment:
   sdk: ^3.10.0
@@ -41,8 +41,7 @@ dependencies:
   flutter_tts: ^4.2.5
   image_picker: ^1.2.4
   speech_to_text: ^7.5.0
-  # التسميع بدون نت: نموذج ترتيل (whisper.cpp) يشتغل على الموبايل نفسه
-  whisper_ggml: ^2.14.1
+  # التسميع بدون نت: نموذج quran-asr-tiny (MIT) عبر flutter_onnxruntime (تحت)
   # تصحيح الحركات والتجويد بدون نت: نموذج Tajweed v2 (ONNX) على الموبايل
   flutter_onnxruntime: ^1.10.0
   record: ^7.2.0

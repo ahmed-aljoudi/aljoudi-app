@@ -83,11 +83,11 @@ const Map<String, String> kStringsHa = {
   'about_version': "Siga {v}",
   'about_privacy': "Manufar Sirri",
   'about_privacy_text':
-      "Aljoodi ba ta tattara wani bayanin kai. Ba ta buƙatar asusu ko shiga, kuma ba ta da talla ko bibiya.\n\n• Rubutun Alƙur'ani, azkar da lokutan sallah suna ajiye a cikin manhajar kuma suna aiki ba tare da intanet ba.\n• Ana amfani da intanet ne kawai idan ka nema: karatuttuka da rediyo, tafsirai da fassarori, hadisai da sharhinsu, littattafan laburare, da Mushafi mai launuka. Suna zuwa ne daga buɗaɗɗun ayyukan Musulunci, kuma ba mu aika musu da komai game da kai.\n• Wuri (GPS) zaɓi ne: ana amfani da shi sau ɗaya don lissafa lokutan sallah da Alƙibla kuma yana zama a wayarka. Za ka iya zaɓar garinka daga jeri maimakon haka.\n• Ana amfani da kamfas ne kawai don nuna hanyar Alƙibla, kuma ba a ajiye komai.\n• Idan ka kunna tunatarwar addu'ar hawa, manhajar tana lura ne kawai idan wayarka ta haɗu da Bluetooth na mota don ta nuna addu'ar. Sunan na'urar yana zama a wayarka kuma ba a taɓa aika shi ko'ina ba.\n• Saitunanka, alamominka, khatmarka da abubuwan da ka sauke ana ajiye su a wayarka kawai.\n• Tunatarwa, yin shiru lokacin sallah da widget na allon gida duk suna aiki a wayarka.\n• Idan ka zaɓi kiran sallah daga fayil a wayarka, ana ajiye kwafinsa ne kawai a jakar ƙararrawa ta wayarka (Alarms/Aljoodi), kuma yana nan har sai ka goge shi a Aljoodi.\n• Duba haddace da murya (zaɓi): ana neman makirufo ne kawai idan ka danna maɓallin karatu. Sabis na gane magana na wayarka (kamar Google) yana mayar da muryarka kalmomi; Aljoodi ba ta naɗa murya, ba ta ajiye ta, kuma ba ta aika ta ko'ina.\n• Idan \"Sanar da ni idan sabuntawa ta fito\" yana kunne, manhajar tana tambayar Google Play ne kawai ko akwai sabuwar siga.\n\nIdan ka goge manhajar, duk bayananta za su goge daga wayarka.",
+      "Aljoodi ba ta tattara wani bayanin kai. Ba ta buƙatar asusu ko shiga, kuma ba ta da talla ko bibiya.\n\n• Rubutun Alƙur'ani, azkar da lokutan sallah suna ajiye a cikin manhajar kuma suna aiki ba tare da intanet ba.\n• Ana amfani da intanet ne kawai idan ka nema: karatuttuka da rediyo, tafsirai da fassarori, hadisai da sharhinsu, littattafan laburare, da Mushafi mai launuka. Suna zuwa ne daga buɗaɗɗun ayyukan Musulunci, kuma ba mu aika musu da komai game da kai.\n• Wuri (GPS) zaɓi ne: ana amfani da shi sau ɗaya don lissafa lokutan sallah da Alƙibla kuma yana zama a wayarka. Za ka iya zaɓar garinka daga jeri maimakon haka.\n• Ana amfani da kamfas ne kawai don nuna hanyar Alƙibla, kuma ba a ajiye komai.\n• Idan ka kunna tunatarwar addu'ar hawa, manhajar tana lura ne kawai idan wayarka ta haɗu da Bluetooth na mota don ta nuna addu'ar. Sunan na'urar yana zama a wayarka kuma ba a taɓa aika shi ko'ina ba.\n• Saitunanka, alamominka da hatiminka ana adana su a na’urarka. Idan ajiyar Google tana kunne a wayarka, Android na iya ajiye kwafinsu a asusunka na Google don su dawo idan ka canza waya. Abubuwan da aka sauke ba sa ciki.\n• Tunatarwa, yin shiru lokacin sallah da widget na allon gida duk suna aiki a wayarka.\n• Idan ka zaɓi kiran sallah daga fayil a wayarka, ana ajiye kwafinsa ne kawai a jakar ƙararrawa ta wayarka (Alarms/Aljoodi), kuma yana nan har sai ka goge shi a Aljoodi.\n• Duba karatu da murya (zaɓi): ana neman izinin makirufo ne kawai idan ka danna maɓallin karatu. Muryarka tana komawa kalmomi ko ta sabis ɗin magana na wayarka (kamar Google) ko ta samfurin karatu da ka sauke, wanda ke aiki a wayar kanta. Aljoodi ba ya aika muryarka ko'ina; idan ka kunna «Saurari karatunka», ana adana rikodin a wayarka kawai.\n• Manhajar tana tambayar Google Play ko akwai sabuwar siga, idan akwai tana roƙonka ka sabunta kafin ka ci gaba.\n\nIdan ka goge manhajar, duk bayananta za su goge daga wayarka.",
   'about_privacy_full': "Cikakkiyar Manufar Sirri",
   'about_sources': "Majiyoyi",
   'about_sources_text':
-      "• Rubutun Alƙur'ani: aikin Tanzil (Tanzil.net), ƙarƙashin lasisin Creative Commons Attribution 3.0, an kwafe shi kalma da kalma ba tare da canji ba.\n• Azkar: daga littafin Hisnul Muslim da littattafan hadisi da aka ambata ƙarƙashin kowane zikiri.\n• Karatuttuka da rediyo: mp3quran.net. Sautin aya, tafsirai, fassarori da Mushafi mai launuka: alquran.cloud.\n• Laburare: littattafan sira da hadisi daga Wikisource (CC BY-SA); ƙarin tafsirai daga laburaren QUL ta hanyar aikin tafsir_api (MIT).\n• Hadisai da sharhinsu: Kundin Hadisan Annabi da aka Fassara, HadeethEnc.com.\n• Lokutan sallah da Alƙibla: buɗaɗɗen laburaren Adhan (lasisin MIT). Neman gari: Open-Meteo da GeoNames.\n• Rubutu: Amiri da Tajawal, ƙarƙashin SIL Open Font License.",
+      "• Rubutun Alƙur'ani: aikin Tanzil (Tanzil.net), ƙarƙashin lasisin Creative Commons Attribution 3.0, an kwafe shi kalma da kalma ba tare da canji ba.\n• Azkar: daga littafin Hisnul Muslim da littattafan hadisi da aka ambata ƙarƙashin kowane zikiri.\n• Karatu, rediyo da watsa shirye-shirye kai tsaye: mp3quran.net. Sautin kowace aya da Mushafi mai launi: alquran.cloud. Fassarar ma'anoni: QuranEnc.com (Kundin Sani na Alƙur'ani Mai Girma), ba tare da canji ba kuma da lambar sigar.\n• Laburare: littattafan sira da hadisi daga Wikisource (CC BY-SA); tafsirai na da daga Quranpedia (quranpedia.net); da Al-Mukhtasar da fassarorinsa, da izinin Cibiyar Tafsiri, daga QuranEnc.com ba tare da canji ba kuma da lambar sigar.\n• Hadisai da sharhinsu: Kundin Hadisan Annabi da aka Fassara, HadeethEnc.com.\n• Duba karatu ba tare da intanet ba: samfurin quran-asr-tiny (lasisin MIT). Bayanan tajwidi: samfurin Tajweed v2 na HisnLabs (lasisin Apache-2.0).\n• Lokutan sallah da Alƙibla: buɗaɗɗen laburaren Adhan (lasisin MIT). Neman gari: Open-Meteo da GeoNames.\n• Rubutu: Amiri da Tajawal, ƙarƙashin SIL Open Font License.",
   'about_licenses': "Lasisin buɗaɗɗen tushe",
   'contact_title': "Tuntuɓe Mu",
   'contact_link_soon':
@@ -373,7 +373,7 @@ const Map<String, String> kStringsHa = {
       "Wannan rubutu yana buƙatar intanet a karon farko, sannan ya kasance a ajiye.",
   'edition_credit': "Majiya: {name}",
   'source_alquran_cloud':
-      "Fassarori da tafsirai daga alquran.cloud kyauta; haƙƙoƙi na marubutansu ne",
+      "Fassarori daga QuranEnc.com, tafsirai kuma daga Quranpedia (quranpedia.net); haƙƙoƙi na masu su ne",
   'bookmarks': "Alamomi",
   'bookmarks_n': "Alamomi {n}",
   'bookmarks_empty':
@@ -736,7 +736,7 @@ const Map<String, String> kStringsHa = {
   'lib_text_size': "Girman rubutu",
   'lib_source_books': "Majiya: Wikisource, rubuce-rubuce masu lasisin kyauta.",
   'lib_sources':
-      "Littattafai sun fito daga Wikisource, ƙarin tafsirai kuma daga laburaren QUL ta hanyar aikin tafsir_api. Duk tsofaffin rubuce-rubuce ne da za a iya raba su kyauta.",
+      "Littattafai daga Wikisource, tafsirai na da daga Quranpedia (quranpedia.net), Al-Mukhtasar kuma daga QuranEnc.com. Duk an yarda a yaɗa su, kuma manhajar ba ta wata ƙungiya ba ce.",
   'more_editions': "Ƙari",
   'qibla_your_heading': "Wayarka yanzu tana nuna {deg}° daga arewa",
   'qibla_offset_on': "Gyaran hannu a kunne: {deg}°",
@@ -1522,7 +1522,7 @@ const Map<String, String> kStringsHa = {
       'Fayil ɗin ya iso ba cikakke ba ko an canza shi, don haka ba a yi amfani da shi ba. Da fatan za ka sake sauke shi.',
   'tarteel_wifi': 'Ana sauke shi sau ɗaya kawai; ya fi kyau da Wi-Fi.',
   'tarteel_credit':
-      'Samfurin gane karatu: Tarteel AI, ƙarƙashin lasisin Apache-2.0, an mayar da shi tsarin whisper.cpp. An gina shi bisa OpenAI Whisper (lasisin MIT).',
+      "Samfurin gane karatu: quran-asr-tiny na Abdou a Hugging Face, lasisin MIT. Yana aiki a wayarka kanta, muryarka ba ta fita daga ita.",
   'tarteel_fallback':
       'Tarteel bai fara aiki a wannan wayar ba, don haka mun koma sabis ɗin waya.',
   'recite_engine_google': 'Sauraro: sabis ɗin waya',
@@ -1902,7 +1902,7 @@ const Map<String, String> kStringsHa = {
   "ramadan_settings": "Saitunan Ramadan",
   "ramadan_settings_hint": "Yanayin kai tsaye, gyaran rana, imsak da tunatarwa",
   "tarteel_settings": "Saitunan tartili",
-  "tajweed_check": "Duba tajwidina",
+  "tajweed_check": "Gwada karatuna",
   "tajweed_check_hint":
       "Karanta aya ɗaya ni kuma in saurara: kowace kalma za a yi mata alama kan wasula, haruffa, madd, gunna da ƙalƙala. Yana aiki ba tare da intanet ba bayan saukewa.",
   "tajweed_download_hint":
@@ -2005,4 +2005,26 @@ const Map<String, String> kStringsHa = {
   "lock_swipe_up": "Ja sama",
   "lock_tasbeeh_page": "Agogo da carbi",
   "lock_next_title": "Sallah mai zuwa",
+  "home_all_sections": "Duk sassa",
+  "home_custom_hint2":
+      "Kunna maɓalli don nuna sashe a babban shafi; sauran suna cikin “Duk sassa”. Ja hannun don tsarawa.",
+  "ltile_tajweed": "Darussan tajwidi",
+  "cd_look_title": "Launin ƙirgawar baya a babban shafi",
+  "cd_look_current": "Kamar yadda yake",
+  "cd_look_white": "Fari",
+  "cd_look_strip": "Fari a kan ratsi mai duhu",
+  "suggest_tr_title": "Ba da shawarar fassara mafi kyau",
+  "suggest_tr_hint":
+      "Yana buɗe imel ɗinka don ka aiko mana kalmomin manhajar a harshenka yadda kake ganin sun fi daidai",
+  "a11y_speak_title": "Faɗi adadin tasbihi da alƙiblar alƙibla da murya",
+  "a11y_speak_hint":
+      "Don masu amfani da mai karanta allo (TalkBack). Ba a jin komai idan a kashe yake",
+  "ptas_form_25": "25, 25, 25, 25 (tare da tahlili)",
+  "tarteel_asr": "Samfurin karatu ({mb} MB)",
+  "tarteel_asr_hint":
+      "Mai sauƙi da sauri, yana aiki a yawancin wayoyi ba tare da intanet ba.",
+  "live_credit": "Watsa shirye-shirye daga {name}, ta mp3quran.net",
+  "art_look_title": "Hotunan azkar bayan sallah",
+  "art_look_times": "Hotunan lokacin sallah",
+  "art_look_classic": "Hotunan da",
 };

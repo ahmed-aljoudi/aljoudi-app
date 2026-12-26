@@ -130,7 +130,7 @@ void main() {
 
   test('التسجيل بالجهاز بس: الصوت يمر للملف من نفس التسجيل، بلا رفع', () {
     final v = File('lib/services/recite_voice.dart').readAsStringSync();
-    expect(v, contains('t.add(b)'));
+    expect(v, contains('tape?.add(b)'));
     final tape = File('lib/services/voice_tape.dart').readAsStringSync();
     expect(tape.contains('http'), isFalse);
   });
@@ -169,7 +169,8 @@ void main() {
         'lib/screens/quran/quran_reader_screen.dart',
       ).readAsStringSync();
       expect(r, contains('SystemService.onWifi()'));
-      expect(r, contains('tarteelBaseOffered'));
+      // ١.١٥.٠: نموذج واحد، فاقتراح «الأدق» انشال
+      expect(r, isNot(contains('_offerBase')));
       final m = File(
         'android/app/src/main/kotlin/com/aljoodi/app/MainActivity.kt',
       ).readAsStringSync();

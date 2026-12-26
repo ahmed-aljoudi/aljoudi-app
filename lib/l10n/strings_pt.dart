@@ -82,11 +82,11 @@ const Map<String, String> kStringsPt = {
   'about_version': 'Versão {v}',
   'about_privacy': 'Política de privacidade',
   'about_privacy_text':
-      'O Aljoodi não coleta nenhuma informação pessoal. Não precisa de conta nem de login, e não tem anúncios nem rastreamento.\n\n• O texto do Alcorão, os adhkar e os horários das orações ficam guardados no app e funcionam sem internet.\n• A internet só é usada quando você pede: recitações e rádio, tafsirs e traduções, hadiths com explicações, livros da biblioteca e o mushaf com cores do tajwid. Eles vêm de serviços islâmicos abertos, e não enviamos nada sobre você.\n• A localização (GPS) é opcional: é usada uma vez para calcular os horários das orações e a qibla e fica no seu aparelho. Você também pode escolher sua cidade na lista.\n• A bússola é usada só para mostrar a direção da qibla, e nada é salvo.\n• Se você ativar o lembrete da dua da viagem, o app só percebe quando o telefone se conecta ao Bluetooth do carro para mostrar a dua. O nome do aparelho fica no seu telefone e nunca é enviado a lugar nenhum.\n• Suas configurações, marcadores, khatma e downloads ficam salvos apenas no seu aparelho.\n• Os lembretes, o modo silencioso na oração e o widget da tela inicial funcionam no seu próprio aparelho.\n• Se você escolher um adhan de um arquivo do telefone, uma cópia é salva só na pasta de alarmes do telefone (Alarms/Aljoodi) e fica lá até você apagá-la no Aljoodi.\n• Verificação da recitação por voz (opcional): o microfone só é solicitado quando você toca no botão de recitar. O serviço de fala do telefone (como o Google) transforma sua voz em palavras; o Aljoodi não grava, não guarda e não envia o áudio a lugar nenhum.\n• Se "Avise-me quando houver atualização" estiver ativado, o app só pergunta ao Google Play se existe uma nova versão.\n\nSe você apagar o app, todos os dados dele são removidos do seu aparelho.',
+      "O Aljoodi não coleta nenhuma informação pessoal. Não precisa de conta nem de login, e não tem anúncios nem rastreamento.\n\n• O texto do Alcorão, os adhkar e os horários das orações ficam guardados no app e funcionam sem internet.\n• A internet só é usada quando você pede: recitações e rádio, tafsirs e traduções, hadiths com explicações, livros da biblioteca e o mushaf com cores do tajwid. Eles vêm de serviços islâmicos abertos, e não enviamos nada sobre você.\n• A localização (GPS) é opcional: é usada uma vez para calcular os horários das orações e a qibla e fica no seu aparelho. Você também pode escolher sua cidade na lista.\n• A bússola é usada só para mostrar a direção da qibla, e nada é salvo.\n• Se você ativar o lembrete da dua da viagem, o app só percebe quando o telefone se conecta ao Bluetooth do carro para mostrar a dua. O nome do aparelho fica no seu telefone e nunca é enviado a lugar nenhum.\n• Suas configurações, marcadores e sua khatma ficam salvos no seu aparelho. Se o backup do Google estiver ativado no celular, o Android pode guardar uma cópia na sua própria conta Google para que voltem quando você trocar de celular. Os downloads não entram.\n• Os lembretes, o modo silencioso na oração e o widget da tela inicial funcionam no seu próprio aparelho.\n• Se você escolher um adhan de um arquivo do telefone, uma cópia é salva só na pasta de alarmes do telefone (Alarms/Aljoodi) e fica lá até você apagá-la no Aljoodi.\n• Verificação da recitação por voz (opcional): o microfone só é pedido quando você toca no botão de recitar. Sua voz é transformada em palavras pelo serviço de fala do celular (como o Google) ou pelo modelo de recitação que você baixa, que funciona no próprio celular. O Aljoodi não envia sua voz para lugar nenhum; se você ativar «Ouça sua recitação», a gravação fica salva só no seu celular.\n• O app pergunta ao Google Play se há uma versão nova e, se houver, pede que você atualize antes de continuar.\n\nSe você apagar o app, todos os dados dele são removidos do seu aparelho.",
   'about_privacy_full': 'Política de privacidade completa',
   'about_sources': 'Fontes',
   'about_sources_text':
-      '• Texto do Alcorão: projeto Tanzil (Tanzil.net), sob a licença Creative Commons Atribuição 3.0, copiado palavra por palavra, sem alterações.\n• Adhkar: do livro Hisn al-Muslim e dos livros de hadith citados em cada dhikr.\n• Recitações e rádio: mp3quran.net. Áudio dos versículos, tafsirs, traduções e o mushaf com cores do tajwid: alquran.cloud.\n• Biblioteca: livros de sira e de hadith do Wikisource (CC BY-SA); os tafsirs extras da biblioteca QUL pelo projeto tafsir_api (MIT).\n• Hadiths e explicações: Enciclopédia de Hadiths Proféticos Traduzidos, HadeethEnc.com.\n• Horários das orações e qibla: biblioteca de código aberto Adhan (licença MIT). Busca de cidades: Open-Meteo e GeoNames.\n• Fontes tipográficas: Amiri e Tajawal, sob a SIL Open Font License.',
+      "• Texto do Alcorão: projeto Tanzil (Tanzil.net), sob a licença Creative Commons Atribuição 3.0, copiado palavra por palavra, sem alterações.\n• Adhkar: do livro Hisn al-Muslim e dos livros de hadith citados em cada dhikr.\n• Recitações, rádios e transmissões ao vivo: mp3quran.net. Áudio de cada versículo e o mushaf colorido: alquran.cloud. Traduções do significado: QuranEnc.com (Enciclopédia do Nobre Alcorão), sem alterações e com o número da versão.\n• Biblioteca: livros de sira e hadith do Wikisource (CC BY-SA); os tafsires clássicos da Quranpedia (quranpedia.net); e Al-Mukhtasar com suas traduções, com a aprovação do Centro Tafsir, do QuranEnc.com sem alterações e com o número da versão.\n• Hadiths e explicações: Enciclopédia de Hadiths Proféticos Traduzidos, HadeethEnc.com.\n• Verificação da recitação sem internet: modelo quran-asr-tiny (licença MIT). Notas de tajwid: modelo Tajweed v2 da HisnLabs (licença Apache-2.0).\n• Horários das orações e qibla: biblioteca de código aberto Adhan (licença MIT). Busca de cidades: Open-Meteo e GeoNames.\n• Fontes tipográficas: Amiri e Tajawal, sob a SIL Open Font License.",
   'about_licenses': 'Licenças de código aberto',
   'contact_title': 'Fale conosco',
   'contact_link_soon': 'Este link será adicionado em breve, in sha Allah',
@@ -374,7 +374,7 @@ const Map<String, String> kStringsPt = {
       'Este texto precisa de internet na primeira vez; depois fica salvo.',
   'edition_credit': 'Fonte: {name}',
   'source_alquran_cloud':
-      'Traduções e tafsirs do site gratuito alquran.cloud; os direitos pertencem aos autores',
+      "Traduções do QuranEnc.com e tafsires da Quranpedia (quranpedia.net); os direitos são dos seus titulares",
   'bookmarks': 'Marcadores',
   'bookmarks_n': '{n} marcadores',
   'bookmarks_empty':
@@ -742,7 +742,7 @@ const Map<String, String> kStringsPt = {
   'lib_text_size': 'Tamanho do texto',
   'lib_source_books': 'Fonte: Wikisource, textos de licença livre.',
   'lib_sources':
-      'Os livros vêm do Wikisource e os tafsirs extras da biblioteca QUL pelo projeto tafsir_api. Todos são textos antigos que podem ser compartilhados livremente.',
+      "Os livros vêm do Wikisource, os tafsires clássicos da Quranpedia (quranpedia.net) e Al-Mukhtasar do QuranEnc.com. Todos podem ser divulgados, e o app não pertence a nenhuma organização.",
   'more_editions': 'Mais',
   'qibla_your_heading':
       'Seu telefone aponta agora para {deg}° a partir do norte',
@@ -1537,7 +1537,7 @@ const Map<String, String> kStringsPt = {
       'O arquivo chegou incompleto ou alterado, por isso não foi usado. Baixe-o novamente.',
   'tarteel_wifi': 'Baixa apenas uma vez; o ideal é usar Wi-Fi.',
   'tarteel_credit':
-      'Modelo de reconhecimento da recitação: Tarteel AI, licenciado sob Apache-2.0, convertido para o formato whisper.cpp. Baseado no OpenAI Whisper (licença MIT).',
+      "Modelo de reconhecimento da recitação: quran-asr-tiny de Abdou no Hugging Face, licença MIT. Funciona no seu próprio celular, e sua voz não sai dele.",
   'tarteel_fallback':
       'O Tarteel não iniciou neste telefone, então mudamos para o serviço do telefone.',
   'recite_engine_google': 'Escuta: serviço do telefone',
@@ -1917,7 +1917,7 @@ const Map<String, String> kStringsPt = {
   "ramadan_settings": "Ajustes do Ramadã",
   "ramadan_settings_hint": "Modo automático, ajuste do dia, imsak e lembretes",
   "tarteel_settings": "Ajustes do Tarteel",
-  "tajweed_check": "Verificar o meu tajwid",
+  "tajweed_check": "Testar minha recitação",
   "tajweed_check_hint":
       "Recite um versículo e eu ouço: cada palavra é marcada quanto às vogais, letras, madd, ghunna e qalqala. Funciona sem internet depois do download.",
   "tajweed_download_hint":
@@ -2019,4 +2019,26 @@ const Map<String, String> kStringsPt = {
   "lock_swipe_up": "Deslize para cima",
   "lock_tasbeeh_page": "Relógio e tasbih",
   "lock_next_title": "Próxima oração",
+  "home_all_sections": "Todas as seções",
+  "home_custom_hint2":
+      "Ative o interruptor para mostrar uma seção no início; as demais ficam em “Todas as seções”. Arraste a alça para reordenar.",
+  "ltile_tajweed": "Lições de tajwid",
+  "cd_look_title": "Cor da contagem regressiva no início",
+  "cd_look_current": "Como está",
+  "cd_look_white": "Branco",
+  "cd_look_strip": "Branco sobre faixa escura",
+  "suggest_tr_title": "Sugerir uma tradução melhor",
+  "suggest_tr_hint":
+      "Abre o seu e-mail para nos enviar as palavras do app no seu idioma como achar mais correto",
+  "a11y_speak_title": "Falar a contagem do tasbih e a direção da qibla",
+  "a11y_speak_hint":
+      "Para quem usa leitor de tela (TalkBack). Nada é ouvido se o leitor estiver desligado",
+  "ptas_form_25": "25, 25, 25, 25 (com tahlil)",
+  "tarteel_asr": "Modelo de recitação ({mb} MB)",
+  "tarteel_asr_hint":
+      "Leve e rápido; funciona na maioria dos celulares sem internet.",
+  "live_credit": "Transmissão de {name}, via mp3quran.net",
+  "art_look_title": "Imagens dos adhkar após a oração",
+  "art_look_times": "Imagens de cada horário",
+  "art_look_classic": "Imagens anteriores",
 };

@@ -86,11 +86,11 @@ const Map<String, String> kStringsDe = {
   'about_version': "Version {v}",
   'about_privacy': "Datenschutz",
   'about_privacy_text':
-      "Aljoodi sammelt keine persönlichen Daten. Die App braucht kein Konto und keine Anmeldung und hat keine Werbung und kein Tracking.\n\n• Der Korantext, die Adhkar und die Gebetszeiten sind in der App gespeichert und funktionieren offline.\n• Das Internet wird nur genutzt, wenn du es möchtest: Rezitationen und Radio, Tafsire und Übersetzungen, Hadithe mit Erläuterungen, Bücher der Bibliothek und der farbcodierte Mushaf. Diese kommen von offenen islamischen Diensten, und wir senden ihnen nichts über dich.\n• Der Standort (GPS) ist freiwillig: Er wird einmal genutzt, um Gebetszeiten und Qibla zu berechnen, und bleibt auf deinem Gerät. Du kannst stattdessen deine Stadt aus der Liste wählen.\n• Der Kompass wird nur genutzt, um die Qibla-Richtung anzuzeigen, und nichts wird gespeichert.\n• Wenn du die Erinnerung an das Reise-Dua einschaltest, merkt die App nur, wenn sich dein Handy mit dem Bluetooth des Autos verbindet, um das Dua anzuzeigen. Der Gerätename bleibt auf deinem Handy und wird nirgendwohin gesendet.\n• Deine Einstellungen, Lesezeichen, Khatma und Downloads werden nur auf deinem Gerät gespeichert.\n• Erinnerungen, Stumm beim Gebet und das Startbildschirm-Widget laufen alle auf deinem eigenen Gerät.\n• Wenn du einen Adhan aus einer Datei auf deinem Handy wählst, wird nur eine Kopie im Wecker-Ordner deines Handys gespeichert (Alarms/Aljoodi) und bleibt dort, bis du sie in Aljoodi löschst.\n• Rezitationsprüfung per Stimme (freiwillig): Das Mikrofon wird nur angefragt, wenn du auf die Rezitieren-Taste tippst. Der Spracherkennungsdienst deines Handys (z. B. Google) wandelt deine Stimme in Wörter um; Aljoodi nimmt den Ton nicht auf, speichert ihn nicht und sendet ihn nirgendwohin.\n• Wenn „Benachrichtigen, wenn ein Update da ist“ an ist, fragt die App nur bei Google Play nach, ob es eine neue Version gibt.\n\nWenn du die App löschst, werden alle ihre Daten von deinem Gerät entfernt.",
+      "Aljoodi sammelt keine persönlichen Daten. Die App braucht kein Konto und keine Anmeldung und hat keine Werbung und kein Tracking.\n\n• Der Korantext, die Adhkar und die Gebetszeiten sind in der App gespeichert und funktionieren offline.\n• Das Internet wird nur genutzt, wenn du es möchtest: Rezitationen und Radio, Tafsire und Übersetzungen, Hadithe mit Erläuterungen, Bücher der Bibliothek und der farbcodierte Mushaf. Diese kommen von offenen islamischen Diensten, und wir senden ihnen nichts über dich.\n• Der Standort (GPS) ist freiwillig: Er wird einmal genutzt, um Gebetszeiten und Qibla zu berechnen, und bleibt auf deinem Gerät. Du kannst stattdessen deine Stadt aus der Liste wählen.\n• Der Kompass wird nur genutzt, um die Qibla-Richtung anzuzeigen, und nichts wird gespeichert.\n• Wenn du die Erinnerung an das Reise-Dua einschaltest, merkt die App nur, wenn sich dein Handy mit dem Bluetooth des Autos verbindet, um das Dua anzuzeigen. Der Gerätename bleibt auf deinem Handy und wird nirgendwohin gesendet.\n• Deine Einstellungen, Lesezeichen und deine Khatma werden auf deinem Gerät gespeichert. Ist die Google-Sicherung auf deinem Handy an, kann Android eine Kopie davon in deinem eigenen Google-Konto behalten, damit sie beim Handywechsel zurückkommen. Downloads gehören nicht dazu.\n• Erinnerungen, Stumm beim Gebet und das Startbildschirm-Widget laufen alle auf deinem eigenen Gerät.\n• Wenn du einen Adhan aus einer Datei auf deinem Handy wählst, wird nur eine Kopie im Wecker-Ordner deines Handys gespeichert (Alarms/Aljoodi) und bleibt dort, bis du sie in Aljoodi löschst.\n• Rezitationsprüfung per Stimme (freiwillig): Das Mikrofon wird nur angefragt, wenn du auf die Rezitationstaste tippst. Deine Stimme wird entweder vom Sprachdienst deines Handys (z. B. Google) oder vom heruntergeladenen Rezitationsmodell, das auf dem Handy selbst läuft, in Wörter umgewandelt. Aljoodi sendet deine Stimme nirgendwohin; wenn du „Deine Rezitation anhören“ einschaltest, wird die Aufnahme nur auf deinem Handy gespeichert.\n• Die App fragt Google Play, ob es eine neue Version gibt, und bittet dich in dem Fall, vor dem Weitermachen zu aktualisieren.\n\nWenn du die App löschst, werden alle ihre Daten von deinem Gerät entfernt.",
   'about_privacy_full': "Vollständige Datenschutzerklärung",
   'about_sources': "Quellen",
   'about_sources_text':
-      "• Korantext: das Tanzil-Projekt (Tanzil.net), unter der Lizenz Creative Commons Namensnennung 3.0, Wort für Wort ohne Änderungen übernommen.\n• Adhkar: aus dem Buch Hisn al-Muslim und den Hadithbüchern, die unter jedem Dhikr genannt sind.\n• Rezitationen und Radio: mp3quran.net. Vers-Audio, Tafsire, Übersetzungen und der farbcodierte Mushaf: alquran.cloud.\n• Bibliothek: Bücher über die Sira und Hadithe aus Wikisource (CC BY-SA); die zusätzlichen Tafsire aus der QUL-Bibliothek über das Projekt tafsir_api (MIT).\n• Hadithe und Erläuterungen: die Enzyklopädie der übersetzten Prophetenhadithe, HadeethEnc.com.\n• Gebetszeiten und Qibla: die Open-Source-Bibliothek Adhan (MIT-Lizenz). Städtesuche: Open-Meteo und GeoNames.\n• Schriftarten: Amiri und Tajawal, unter der SIL Open Font License.",
+      "• Korantext: das Tanzil-Projekt (Tanzil.net), unter der Lizenz Creative Commons Namensnennung 3.0, Wort für Wort ohne Änderungen übernommen.\n• Adhkar: aus dem Buch Hisn al-Muslim und den Hadithbüchern, die unter jedem Dhikr genannt sind.\n• Rezitationen, Radio und Livestreams: mp3quran.net. Audio jedes Verses und der farbige Mushaf: alquran.cloud. Übersetzungen der Bedeutungen: QuranEnc.com (Enzyklopädie des edlen Korans), unverändert und mit Versionsnummer.\n• Bibliothek: Sira- und Hadithbücher aus Wikisource (CC BY-SA); die klassischen Tafsire aus Quranpedia (quranpedia.net); und Al-Mukhtasar mit seinen Übersetzungen, mit Zustimmung des Tafsir-Zentrums, von QuranEnc.com unverändert und mit Versionsnummer.\n• Hadithe und Erläuterungen: die Enzyklopädie der übersetzten Prophetenhadithe, HadeethEnc.com.\n• Rezitationsprüfung ohne Internet: das Modell quran-asr-tiny (MIT-Lizenz). Tadschwid-Hinweise: das Modell Tajweed v2 von HisnLabs (Apache-2.0-Lizenz).\n• Gebetszeiten und Qibla: die Open-Source-Bibliothek Adhan (MIT-Lizenz). Städtesuche: Open-Meteo und GeoNames.\n• Schriftarten: Amiri und Tajawal, unter der SIL Open Font License.",
   'about_licenses': "Open-Source-Lizenzen",
   'contact_title': "Kontakt",
   'contact_link_soon': "Dieser Link wird bald hinzugefügt, in schā Allah",
@@ -379,7 +379,7 @@ const Map<String, String> kStringsDe = {
       "Dieser Text braucht beim ersten Mal Internet, danach bleibt er gespeichert.",
   'edition_credit': "Quelle: {name}",
   'source_alquran_cloud':
-      "Übersetzungen und Tafsire vom kostenlosen alquran.cloud; die Rechte liegen bei ihren Autoren",
+      "Übersetzungen von QuranEnc.com und Tafsire von Quranpedia (quranpedia.net); die Rechte liegen bei ihren Inhabern",
   'bookmarks': "Lesezeichen",
   'bookmarks_n': "{n} Lesezeichen",
   'bookmarks_empty':
@@ -752,7 +752,7 @@ const Map<String, String> kStringsDe = {
   'lib_text_size': "Textgröße",
   'lib_source_books': "Quelle: Wikisource, frei lizenzierte Texte.",
   'lib_sources':
-      "Die Bücher stammen aus Wikisource und die zusätzlichen Tafsire aus der QUL-Bibliothek über das Projekt tafsir_api. Alle sind alte Texte, die frei geteilt werden dürfen.",
+      "Die Bücher stammen aus Wikisource, die klassischen Tafsire aus Quranpedia (quranpedia.net) und Al-Mukhtasar von QuranEnc.com. Alle dürfen verbreitet werden; die App gehört zu keiner Organisation.",
   'more_editions': "Mehr",
   'qibla_your_heading': "Dein Handy zeigt jetzt {deg}° von Norden",
   'qibla_offset_on': "Manuelle Korrektur an: {deg}°",
@@ -1553,7 +1553,7 @@ const Map<String, String> kStringsDe = {
       'Die Datei ist unvollständig oder verändert angekommen und wurde daher nicht verwendet. Bitte lade sie erneut herunter.',
   'tarteel_wifi': 'Wird nur einmal heruntergeladen; am besten über WLAN.',
   'tarteel_credit':
-      'Modell zur Erkennung der Rezitation: Tarteel AI, lizenziert unter Apache-2.0, ins whisper.cpp-Format umgewandelt. Basiert auf OpenAI Whisper (MIT-Lizenz).',
+      "Modell zur Erkennung der Rezitation: quran-asr-tiny von Abdou auf Hugging Face, MIT-Lizenz. Es läuft auf deinem Handy selbst, deine Stimme verlässt es nicht.",
   'tarteel_fallback':
       'Tarteel ist auf diesem Telefon nicht gestartet, daher wurde zur Spracherkennung des Telefons gewechselt.',
   'recite_engine_google': 'Zuhören: Spracherkennung des Telefons',
@@ -1936,7 +1936,7 @@ const Map<String, String> kStringsDe = {
   "ramadan_settings": "Ramadan-Einstellungen",
   "ramadan_settings_hint": "Automodus, Tagesanpassung, Imsak und Erinnerungen",
   "tarteel_settings": "Tarteel-Einstellungen",
-  "tajweed_check": "Mein Tajwid prüfen",
+  "tajweed_check": "Meine Rezitation testen",
   "tajweed_check_hint":
       "Rezitiere einen Vers und ich höre zu: Jedes Wort wird auf Vokale, Buchstaben, Madd, Ghunna und Qalqala geprüft. Funktioniert nach dem Download offline.",
   "tajweed_download_hint":
@@ -2042,4 +2042,26 @@ const Map<String, String> kStringsDe = {
   "lock_swipe_up": "Nach oben wischen",
   "lock_tasbeeh_page": "Uhr und Tasbih",
   "lock_next_title": "Nächstes Gebet",
+  "home_all_sections": "Alle Bereiche",
+  "home_custom_hint2":
+      "Schalter an, um einen Bereich auf der Startseite zu zeigen; die übrigen findest du unter „Alle Bereiche“. Zum Sortieren am Griff ziehen.",
+  "ltile_tajweed": "Tadschwid-Lektionen",
+  "cd_look_title": "Farbe des Countdowns auf der Startseite",
+  "cd_look_current": "Wie bisher",
+  "cd_look_white": "Weiß",
+  "cd_look_strip": "Weiß auf dunklem Streifen",
+  "suggest_tr_title": "Bessere Übersetzung vorschlagen",
+  "suggest_tr_hint":
+      "Öffnet deine E-Mail, damit du uns die Wörter der App in deiner Sprache so schicken kannst, wie sie richtig sind",
+  "a11y_speak_title": "Tasbih-Zahl und Qibla-Richtung ansagen",
+  "a11y_speak_hint":
+      "Für Nutzer eines Screenreaders (TalkBack). Ohne Screenreader ist nichts zu hören",
+  "ptas_form_25": "25, 25, 25, 25 (mit Tahlil)",
+  "tarteel_asr": "Rezitationsmodell ({mb} MB)",
+  "tarteel_asr_hint":
+      "Leicht und schnell, läuft auf den meisten Handys ohne Internet.",
+  "live_credit": "Übertragung von {name}, über mp3quran.net",
+  "art_look_title": "Bilder der Adhkar nach dem Gebet",
+  "art_look_times": "Bilder der Gebetszeit",
+  "art_look_classic": "Frühere Bilder",
 };

@@ -81,11 +81,11 @@ const Map<String, String> kStringsAz = {
   'about_version': 'Versiya {v}',
   'about_privacy': 'Məxfilik siyasəti',
   'about_privacy_text':
-      'Aljoodi heç bir şəxsi məlumat toplamır. Hesab və ya giriş tələb etmir, reklam və izləmə yoxdur.\n\n• Quran mətni, zikrlər və namaz vaxtları tətbiqin içində saxlanılır və internetsiz işləyir.\n• İnternetdən yalnız siz istədikdə istifadə olunur: qiraətlər və radio, təfsirlər və tərcümələr, şərhli hədislər, kitabxana kitabları və rəngli təcvidli Mushaf. Bunlar açıq İslami xidmətlərdən gəlir və biz onlara sizin haqqınızda heç nə göndərmirik.\n• Məkan (GPS) könüllüdür: namaz vaxtlarını və qibləni hesablamaq üçün bir dəfə istifadə olunur və cihazınızda qalır. Bunun əvəzinə şəhərinizi siyahıdan seçə bilərsiniz.\n• Kompas yalnız qiblə istiqamətini göstərmək üçün istifadə olunur və heç nə saxlanılmır.\n• Minik duası xatırlatmasını açsanız, tətbiq yalnız telefonunuzun avtomobilin Bluetooth-una qoşulduğunu hiss edir ki, duanı göstərsin. Cihazın adı telefonunuzda qalır və heç yerə göndərilmir.\n• Ayarlarınız, əlfəcinləriniz, xətminiz və yükləmələriniz yalnız cihazınızda saxlanılır.\n• Xatırlatmalar, namazda səssiz rejim və ana ekran vidceti tamamilə öz cihazınızda işləyir.\n• Telefonunuzdakı fayldan azan seçsəniz, onun surəti yalnız telefonunuzun zəngli saat qovluğunda (Alarms/Aljoodi) saxlanılır və siz onu Aljoodi-də silənə qədər orada qalır.\n• Səsli qiraət yoxlaması (könüllü): mikrofon yalnız qiraət düyməsinə toxunduqda istənilir. Telefonunuzun nitq xidməti (məsələn, Google) səsinizi sözlərə çevirir; Aljoodi səsi yazmır, saxlamır və heç yerə göndərmir.\n• "Yeniləmə çıxanda mənə xəbər ver" açıqdırsa, tətbiq yalnız Google Play-dən yeni versiyanın olub-olmadığını soruşur.\n\nTətbiqi silsəniz, onun bütün məlumatları cihazınızdan silinir.',
+      "Aljoodi heç bir şəxsi məlumat toplamır. Hesab və ya giriş tələb etmir, reklam və izləmə yoxdur.\n\n• Quran mətni, zikrlər və namaz vaxtları tətbiqin içində saxlanılır və internetsiz işləyir.\n• İnternetdən yalnız siz istədikdə istifadə olunur: qiraətlər və radio, təfsirlər və tərcümələr, şərhli hədislər, kitabxana kitabları və rəngli təcvidli Mushaf. Bunlar açıq İslami xidmətlərdən gəlir və biz onlara sizin haqqınızda heç nə göndərmirik.\n• Məkan (GPS) könüllüdür: namaz vaxtlarını və qibləni hesablamaq üçün bir dəfə istifadə olunur və cihazınızda qalır. Bunun əvəzinə şəhərinizi siyahıdan seçə bilərsiniz.\n• Kompas yalnız qiblə istiqamətini göstərmək üçün istifadə olunur və heç nə saxlanılmır.\n• Minik duası xatırlatmasını açsanız, tətbiq yalnız telefonunuzun avtomobilin Bluetooth-una qoşulduğunu hiss edir ki, duanı göstərsin. Cihazın adı telefonunuzda qalır və heç yerə göndərilmir.\n• Ayarlarınız, əlfəcinləriniz və xətminiz cihazınızda saxlanılır. Telefonda Google ehtiyat nüsxəsi açıqdırsa, Android telefon dəyişəndə geri qayıtmaları üçün onların nüsxəsini öz Google hesabınızda saxlaya bilər. Yükləmələr daxil deyil.\n• Xatırlatmalar, namazda səssiz rejim və ana ekran vidceti tamamilə öz cihazınızda işləyir.\n• Telefonunuzdakı fayldan azan seçsəniz, onun surəti yalnız telefonunuzun zəngli saat qovluğunda (Alarms/Aljoodi) saxlanılır və siz onu Aljoodi-də silənə qədər orada qalır.\n• Səslə tilavət yoxlaması (istəyə bağlı): mikrofon icazəsi yalnız tilavət düyməsinə toxunduqda istənir. Səsinizi sözlərə ya telefonun nitq xidməti (məs. Google), ya da yüklədiyiniz və telefonun özündə işləyən tilavət modeli çevirir. Aljoodi səsinizi heç yerə göndərmir; «Tilavətini dinlə» açıqdırsa, yazı yalnız telefonunuzda saxlanılır.\n• Tətbiq Google Play-dən yeni versiya olub-olmadığını soruşur, varsa davam etməzdən əvvəl yeniləməyinizi istəyir.\n\nTətbiqi silsəniz, onun bütün məlumatları cihazınızdan silinir.",
   'about_privacy_full': 'Tam məxfilik siyasəti',
   'about_sources': 'Mənbələr',
   'about_sources_text':
-      '• Quran mətni: Tanzil layihəsi (Tanzil.net), Creative Commons Attribution 3.0 lisenziyası ilə, heç bir dəyişiklik olmadan hərfi-hərfinə köçürülüb.\n• Zikrlər: "Hisnul-Müslim" kitabından və hər zikrin altında adı çəkilən hədis kitablarından.\n• Qiraətlər və radio: mp3quran.net. Ayə səsləri, təfsirlər, tərcümələr və rəngli təcvidli Mushaf: alquran.cloud.\n• Kitabxana: Wikisource-dan siyər və hədis kitabları (CC BY-SA); əlavə təfsirlər QUL kitabxanasından tafsir_api layihəsi vasitəsilə (MIT).\n• Hədislər və şərhlər: Tərcümə olunmuş Nəbəvi Hədislər Ensiklopediyası, HadeethEnc.com.\n• Namaz vaxtları və qiblə: açıq mənbəli Adhan kitabxanası (MIT lisenziyası). Şəhər axtarışı: Open-Meteo və GeoNames.\n• Şriftlər: Amiri və Tajawal, SIL Open Font License ilə.',
+      "• Quran mətni: Tanzil layihəsi (Tanzil.net), Creative Commons Attribution 3.0 lisenziyası ilə, heç bir dəyişiklik olmadan hərfi-hərfinə köçürülüb.\n• Zikrlər: \"Hisnul-Müslim\" kitabından və hər zikrin altında adı çəkilən hədis kitablarından.\n• Tilavətlər, radio və canlı yayımlar: mp3quran.net. Hər ayənin səsi və rəngli mushaf: alquran.cloud. Məna tərcümələri: QuranEnc.com (Qurani-Kərim Ensiklopediyası), dəyişdirilmədən və versiya nömrəsi ilə.\n• Kitabxana: siyər və hədis kitabları Vikimənbədən (CC BY-SA); klassik təfsirlər Quranpedia (quranpedia.net) saytından; «əl-Muxtəsər» və tərcümələri Təfsir Mərkəzinin razılığı ilə QuranEnc.com-dan dəyişdirilmədən və versiya nömrəsi ilə.\n• Hədislər və şərhlər: Tərcümə olunmuş Nəbəvi Hədislər Ensiklopediyası, HadeethEnc.com.\n• İnternetsiz tilavət yoxlaması: quran-asr-tiny modeli (MIT lisenziyası). Təcvid qeydləri: HisnLabs-ın Tajweed v2 modeli (Apache-2.0 lisenziyası).\n• Namaz vaxtları və qiblə: açıq mənbəli Adhan kitabxanası (MIT lisenziyası). Şəhər axtarışı: Open-Meteo və GeoNames.\n• Şriftlər: Amiri və Tajawal, SIL Open Font License ilə.",
   'about_licenses': 'Açıq mənbə lisenziyaları',
   'contact_title': 'Bizimlə əlaqə',
   'contact_link_soon': 'Bu keçid tezliklə əlavə olunacaq, inşallah',
@@ -373,7 +373,7 @@ const Map<String, String> kStringsAz = {
       'Bu mətn ilk dəfə internet tələb edir, sonra yaddaşda qalır.',
   'edition_credit': 'Mənbə: {name}',
   'source_alquran_cloud':
-      'Tərcümə və təfsirlər pulsuz alquran.cloud-dandır; hüquqlar müəlliflərinə məxsusdur',
+      "Tərcümələr QuranEnc.com-dan, təfsirlər Quranpedia (quranpedia.net) saytından; hüquqlar sahiblərinə aiddir",
   'bookmarks': 'Əlfəcinlər',
   'bookmarks_n': '{n} əlfəcin',
   'bookmarks_empty':
@@ -730,7 +730,7 @@ const Map<String, String> kStringsAz = {
   'lib_text_size': 'Mətn ölçüsü',
   'lib_source_books': 'Mənbə: Wikisource, sərbəst lisenziyalı mətnlər.',
   'lib_sources':
-      'Kitablar Wikisource-dan, əlavə təfsirlər isə QUL kitabxanasından tafsir_api layihəsi vasitəsilə gəlir. Hamısı sərbəst paylaşıla bilən qədim mətnlərdir.',
+      "Kitablar Vikimənbədən, klassik təfsirlər Quranpedia (quranpedia.net) saytından, «əl-Muxtəsər» QuranEnc.com-dan. Hamısını yaymağa icazə var və tətbiq heç bir quruma bağlı deyil.",
   'more_editions': 'Daha çox',
   'qibla_your_heading': 'Telefonunuz indi şimaldan {deg}° istiqamətə baxır',
   'qibla_offset_on': 'Əl ilə düzəliş açıqdır: {deg}°',
@@ -1510,7 +1510,7 @@ const Map<String, String> kStringsAz = {
       'Fayl natamam və ya dəyişmiş gəldi, ona görə istifadə olunmadı. Zəhmət olmasa, yenidən yükləyin.',
   'tarteel_wifi': 'Yalnız bir dəfə yüklənir; ən yaxşısı Wi-Fi ilə.',
   'tarteel_credit':
-      'Qiraəti tanıma modeli: Tarteel AI, Apache-2.0 lisenziyası ilə, whisper.cpp formatına çevrilib. OpenAI Whisper əsasında hazırlanıb (MIT lisenziyası).',
+      "Tilavəti tanıma modeli: Hugging Face-də Abdou-nun quran-asr-tiny modeli, MIT lisenziyası. Telefonunuzun özündə işləyir, səsiniz ondan çıxmır.",
   'tarteel_fallback':
       'Tarteel bu telefonda işə düşmədi, ona görə telefon xidmətinə keçdik.',
   'recite_engine_google': 'Dinləmə: telefon xidməti',
@@ -1885,7 +1885,7 @@ const Map<String, String> kStringsAz = {
   "ramadan_settings": "Ramazan ayarları",
   "ramadan_settings_hint": "Avto rejim, gün düzəlişi, imsak və xatırlatmalar",
   "tarteel_settings": "Tərtil ayarları",
-  "tajweed_check": "Təcvidimi yoxla",
+  "tajweed_check": "Tilavətimi sına",
   "tajweed_check_hint":
       "Bir ayə oxu, mən dinləyim: hər söz hərəkələr, hərflər, mədd, ğunnə və qalqalə üçün işarələnir. Yüklədikdən sonra internetsiz işləyir.",
   "tajweed_download_hint":
@@ -1987,4 +1987,26 @@ const Map<String, String> kStringsAz = {
   "lock_swipe_up": "Yuxarı sürüşdür",
   "lock_tasbeeh_page": "Saat və təsbeh",
   "lock_next_title": "Növbəti namaz",
+  "home_all_sections": "Bütün bölmələr",
+  "home_custom_hint2":
+      "Bölməni əsas ekranda göstərmək üçün açarı yandırın; qalanları «Bütün bölmələr»dədir. Sıralamaq üçün tutacaqdan dartın.",
+  "ltile_tajweed": "Təcvid dərsləri",
+  "cd_look_title": "Əsas ekranda geri sayımın rəngi",
+  "cd_look_current": "Olduğu kimi",
+  "cd_look_white": "Ağ",
+  "cd_look_strip": "Tünd zolaq üzərində ağ",
+  "suggest_tr_title": "Daha yaxşı tərcümə təklif edin",
+  "suggest_tr_hint":
+      "Tətbiqin sözlərini öz dilinizdə daha düzgün gördüyünüz kimi bizə göndərmək üçün poçtunuzu açır",
+  "a11y_speak_title": "Təsbeh sayını və qiblə istiqamətini səsli oxu",
+  "a11y_speak_hint":
+      "Ekran oxuyucusu (TalkBack) istifadəçiləri üçün. O sönülüdürsə, heç nə eşidilmir",
+  "ptas_form_25": "25, 25, 25, 25 (təhlil ilə)",
+  "tarteel_asr": "Tilavət modeli ({mb} MB)",
+  "tarteel_asr_hint":
+      "Yüngül və sürətlidir, internetsiz əksər telefonlarda işləyir.",
+  "live_credit": "Yayım: {name}, mp3quran.net vasitəsilə",
+  "art_look_title": "Namazdan sonrakı zikrlərin şəkilləri",
+  "art_look_times": "Namaz vaxtı şəkilləri",
+  "art_look_classic": "Əvvəlki şəkillər",
 };

@@ -7,6 +7,7 @@ import 'package:aljoodi/services/feel_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:flutter/services.dart';
+import 'package:aljoodi/config/app_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -107,7 +108,30 @@ void main() {
       final s = await settingsWith({'lockTimesOn': true});
       expect(s.lockTimesShown, isTrue);
       await s.setLockScreen(on: true);
-      expect(s.lockTimesShown, isFalse);
+      // ١.١٥.٠: «شاشة الجودي» مؤجلة، فإشعار الأوقات يبقى (ما ينطفي بلا بديل)
+      expect(s.lockTimesShown, AppConfig.lockScreenFeature ? isFalse : isTrue);
+    },
+  );
+
+  test(
+    '١.١٥.٠: «شاشة الجودي» مؤجلة: مو بالـManifest، وإعدادها القديم ينطفي',
+    () async {
+      expect(AppConfig.lockScreenFeature, isFalse);
+      final m = File(
+        'android/app/src/main/AndroidManifest.xml',
+      ).readAsStringSync();
+      for (final k in [
+        'android:name=".LockActivity"',
+        'android:name=".LockScreenService"',
+        'android:name=".LockScreenReceiver"',
+        'SYSTEM_ALERT_WINDOW"/>',
+        'FOREGROUND_SERVICE_SPECIAL_USE"/>',
+      ]) {
+        expect(m.contains(k), isFalse, reason: k);
+      }
+      final s = await settingsWith({'lockScreenOn': true});
+      expect(s.lockScreenOn, isFalse);
+      await s.dropLockScreenIfOff();
     },
   );
 

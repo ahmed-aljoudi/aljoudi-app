@@ -16,6 +16,7 @@ class HomeCustomizeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final tiles = orderedHomeTiles(s.homeOrder);
+    final main = (s.homeMain ?? kHomeMainDefault).toSet();
     return Scaffold(
       bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('home_custom_title'))),
@@ -25,7 +26,7 @@ class HomeCustomizeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 14, 18, 4),
             child: Text(
-              context.tr('home_custom_hint'),
+              context.tr('home_custom_hint2'),
               style: TextStyle(fontSize: 15, color: AppColors.textSoft),
             ),
           ),
@@ -71,8 +72,9 @@ class HomeCustomizeScreen extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Switch(
-                        value: !s.homeHidden.contains(tiles[i].id),
-                        onChanged: (_) => s.toggleHomeHidden(tiles[i].id),
+                        value: main.contains(tiles[i].id),
+                        onChanged: (_) =>
+                            s.toggleHomeMain(tiles[i].id, kHomeMainDefault),
                       ),
                       ReorderableDragStartListener(
                         index: i,

@@ -64,29 +64,46 @@ void main() {
     }
   });
 
-  testWidgets('الصفحة بيها التسبيح والخمس صلوات وعلامة ✓ للمكتملة', (
-    tester,
-  ) async {
-    final s = await pump(tester, const AfterPrayerHubScreen());
-    expect(find.byKey(const Key('hub_tasbeeh')), findsOneWidget);
-    for (final id in kAfterPrayerIds) {
-      expect(find.byKey(Key('hub_$id')), findsOneWidget);
-    }
-    expect(find.byKey(const Key('hub_done_mark')), findsNothing);
+  testWidgets(
+    'الصفحة بيها الخمس صلوات وعلامة ✓ للمكتملة (بطاقة التسبيح انشالت)',
+    (tester) async {
+      final s = await pump(tester, const AfterPrayerHubScreen());
+      // ١.١٥.٠ (أحمد: «البطاقة كلها»): التسبيح داخل أذكار كل صلاة
+      expect(find.byKey(const Key('hub_tasbeeh')), findsNothing);
+      for (final id in kAfterPrayerIds) {
+        final items = adhkarById(id)!.items;
+        for (final t in [
+          'سُبْحَانَ اللَّهِ.',
+          'الْحَمْدُ لِلَّهِ.',
+          'اللَّهُ أَكْبَرُ.',
+        ]) {
+          expect(
+            items.any((d) => d.text == t && d.count == 33),
+            isTrue,
+            reason: '$id $t',
+          );
+        }
+        expect(items.any((d) => d.title == 'تمام المائة'), isTrue, reason: id);
+      }
+      for (final id in kAfterPrayerIds) {
+        expect(find.byKey(Key('hub_$id')), findsOneWidget);
+      }
+      expect(find.byKey(const Key('hub_done_mark')), findsNothing);
 
-    // نكمل أذكار المغرب كلها
-    final c = adhkarById('after_maghrib')!;
-    await s.saveAdhkarProgress(c.id, {
-      for (var i = 0; i < c.items.length; i++) i: c.items[i].count,
-    });
-    await tester.tap(find.byKey(const Key('hub_after_maghrib')));
-    await tester.pumpAndSettle();
-    expect(find.byType(AdhkarListScreen), findsOneWidget);
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('hub_done_mark')), findsOneWidget);
-    expect(find.text('أنجزتها اليوم'), findsOneWidget);
-  });
+      // نكمل أذكار المغرب كلها
+      final c = adhkarById('after_maghrib')!;
+      await s.saveAdhkarProgress(c.id, {
+        for (var i = 0; i < c.items.length; i++) i: c.items[i].count,
+      });
+      await tester.tap(find.byKey(const Key('hub_after_maghrib')));
+      await tester.pumpAndSettle();
+      expect(find.byType(AdhkarListScreen), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('hub_done_mark')), findsOneWidget);
+      expect(find.text('أنجزتها اليوم'), findsOneWidget);
+    },
+  );
 
   testWidgets('بطاقة «أذكار بعد الصلاة» بالقائمة تفتح الصفحة', (tester) async {
     await pump(tester, const AdhkarMenuScreen());

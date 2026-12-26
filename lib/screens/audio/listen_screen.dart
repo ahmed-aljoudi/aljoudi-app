@@ -132,9 +132,17 @@ class _ListenSectionScreenState extends State<ListenSectionScreen> {
         title: Text(context.tr(_titleKey)),
         actions: [
           if (mode == 'mushaf')
-            SectionSettingsScreen.button(context, 'listen_mushaf'),
+            SectionSettingsScreen.button(
+              context,
+              'listen_mushaf',
+              sectionKey: _titleKey,
+            ),
           if (mode == 'audio')
-            SectionSettingsScreen.button(context, 'listen_audio'),
+            SectionSettingsScreen.button(
+              context,
+              'listen_audio',
+              sectionKey: _titleKey,
+            ),
         ],
       ),
       body:

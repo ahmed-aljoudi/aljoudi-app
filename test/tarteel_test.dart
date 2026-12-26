@@ -59,25 +59,21 @@ void main() {
   });
 
   group('ملفات النموذج', () {
-    test('الملفان بحجمهم وبصمتهم من ملف README مال التحويل', () {
-      expect(TarteelModels.tiny.bytes, 43537433);
+    test('١.١٥.٠: نموذج واحد quran-asr-tiny (MIT) بحجمه وبصمته ورابطه الثابت', () {
+      final m = TarteelModels.asr;
+      expect(TarteelModels.all, [m]);
+      expect(m.bytes, 18850806);
       expect(
-        TarteelModels.tiny.sha256,
-        'a462608089cfd8f42bd2c328ecb8f61058c1ad43d18eacff4d659a2df260e1fb',
+        m.sha256,
+        '58de6db034bb4f6516b3bc1c68e7a0ac4e77abffe603a550ee87b39dcd0c7ac6',
       );
-      expect(TarteelModels.base.bytes, 81768585);
       expect(
-        TarteelModels.base.sha256,
-        '5b0ebb9d2df64a0b2326c21d2f4a9ffbee4390302f50f474a5811eff7b018f7a',
+        m.url,
+        'https://huggingface.co/Abdou/quran-asr-tiny/resolve/'
+        'a291b33fd5a31cc4f212363ee1ba2d56d9710b49/model.int8.onnx',
       );
-      for (final m in TarteelModels.all) {
-        expect(
-          m.url,
-          startsWith('https://raw.githubusercontent.com/ahmed-aljoudi/'),
-        );
-        expect(m.url, endsWith(m.file));
-      }
-      expect(TarteelModels.byId('x'), TarteelModels.tiny);
+      expect(TarteelModels.byId('tiny'), m);
+      expect(TarteelModels.byId('base'), m);
     });
 
     group('التنزيل', () {
@@ -303,28 +299,23 @@ void main() {
       f.closeSync();
     }
 
-    testWidgets('الشاشة: Google هو الأساس، والملفان ينزلون باختيار الشخص', (
+    testWidgets('الشاشة: Google هو الأساس، والنموذج ينزل باختيار الشخص', (
       tester,
     ) async {
       final s = await pump(tester, const ReciteEngineScreen());
       await tester.pump(const Duration(milliseconds: 200));
       expect(s.reciteEngine, 'google');
       expect(find.byKey(const Key('engine_google')), findsOneWidget);
-      expect(find.byKey(const Key('tarteel_download_tiny')), findsOneWidget);
-      await tester.dragUntilVisible(
-        find.byKey(const Key('tarteel_download_base')),
-        find.byType(ListView),
-        const Offset(0, -200),
-      );
-      expect(find.byKey(const Key('tarteel_download_base')), findsOneWidget);
-      expect(find.textContaining('٤٤'), findsWidgets);
-      expect(find.textContaining('٨٢'), findsWidgets);
+      expect(find.byKey(const Key('tarteel_download_asr')), findsOneWidget);
+      expect(find.byKey(const Key('tarteel_download_base')), findsNothing);
+      expect(find.textContaining('١٩'), findsWidgets);
       await tester.dragUntilVisible(
         find.byKey(const Key('tarteel_credit')),
         find.byType(ListView),
         const Offset(0, -200),
       );
-      expect(find.textContaining('Tarteel AI'), findsOneWidget);
+      expect(find.textContaining('quran-asr-tiny'), findsOneWidget);
+      expect(find.textContaining('Tarteel AI'), findsNothing);
       await tester.drag(find.byType(ListView), const Offset(0, 2000));
       await tester.pump(const Duration(milliseconds: 200));
 
@@ -341,29 +332,33 @@ void main() {
     testWidgets('ملف نازل: يستعمله، ومسحه يحتاج تأكيد ويرجع لـ Google', (
       tester,
     ) async {
-      fakeReady(TarteelModels.tiny);
+      fakeReady(TarteelModels.asr);
       final s = await pump(tester, const ReciteEngineScreen(), {
         'reciteEngine': 'tarteel',
-        'tarteelModel': 'tiny',
+        'tarteelModel': 'asr',
       });
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byKey(const Key('tarteel_not_ready')), findsNothing);
-      expect(find.byKey(const Key('tarteel_delete_tiny')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('tarteel_delete_tiny')));
+      expect(find.byKey(const Key('tarteel_delete_asr')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const Key('tarteel_delete_asr')));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.byKey(const Key('tarteel_delete_asr')));
       await tester.pump(const Duration(milliseconds: 300));
       // نافذة التأكيد: "لا" ما يمسح
       await tester.tap(find.text('لا، رجوع').last);
       await tester.pump(const Duration(milliseconds: 300));
       expect(
-        File('${dir.path}/${TarteelModels.tiny.file}').existsSync(),
+        File('${dir.path}/${TarteelModels.asr.file}').existsSync(),
         isTrue,
       );
-      await tester.tap(find.byKey(const Key('tarteel_delete_tiny')));
+      await tester.ensureVisible(find.byKey(const Key('tarteel_delete_asr')));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.byKey(const Key('tarteel_delete_asr')));
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byType(FilledButton).last);
       await tester.pump(const Duration(milliseconds: 300));
       expect(
-        File('${dir.path}/${TarteelModels.tiny.file}').existsSync(),
+        File('${dir.path}/${TarteelModels.asr.file}').existsSync(),
         isFalse,
       );
       expect(s.reciteEngine, 'google');

@@ -83,11 +83,11 @@ const Map<String, String> kStringsMs = {
   'about_version': "Versi {v}",
   'about_privacy': "Dasar Privasi",
   'about_privacy_text':
-      "Aljoodi tidak mengumpul sebarang maklumat peribadi. Ia tidak memerlukan akaun atau log masuk, dan tiada iklan atau penjejakan.\n\n• Teks Al-Quran, zikir dan waktu solat disimpan dalam aplikasi dan berfungsi tanpa internet.\n• Internet hanya digunakan apabila anda memintanya: bacaan dan radio, tafsir dan terjemahan, hadis beserta huraian, buku perpustakaan, dan mushaf berwarna tajwid. Semua ini datang daripada perkhidmatan Islam terbuka, dan kami tidak menghantar apa-apa tentang anda kepada mereka.\n• Lokasi (GPS) adalah pilihan: ia digunakan sekali untuk mengira waktu solat dan arah kiblat, dan kekal dalam peranti anda. Anda boleh memilih bandar daripada senarai sebagai ganti.\n• Kompas hanya digunakan untuk menunjukkan arah kiblat, dan tiada apa-apa disimpan.\n• Jika anda menghidupkan peringatan doa menaiki kenderaan, aplikasi hanya mengesan apabila telefon anda bersambung ke Bluetooth kereta supaya doa dapat dipaparkan. Nama peranti kekal dalam telefon anda dan tidak dihantar ke mana-mana.\n• Tetapan, penanda, khatam dan muat turun anda disimpan dalam peranti anda sahaja.\n• Peringatan, senyap ketika solat dan widget skrin utama semuanya berjalan dalam peranti anda sendiri.\n• Jika anda memilih azan daripada fail dalam telefon, satu salinan disimpan hanya dalam folder penggera telefon anda (Alarms/Aljoodi), dan kekal di situ sehingga anda memadamnya dalam Aljoodi.\n• Semakan hafalan dengan suara (pilihan): mikrofon hanya diminta apabila anda menekan butang semakan. Perkhidmatan pengecaman suara telefon anda (seperti Google) menukar suara anda kepada perkataan; Aljoodi tidak merakam, menyimpan atau menghantar audio ke mana-mana.\n• Jika \"Beritahu saya apabila ada kemas kini\" dihidupkan, aplikasi hanya bertanya kepada Google Play sama ada versi baharu tersedia.\n\nJika anda memadam aplikasi, semua datanya akan dibuang daripada peranti anda.",
+      "Aljoodi tidak mengumpul sebarang maklumat peribadi. Ia tidak memerlukan akaun atau log masuk, dan tiada iklan atau penjejakan.\n\n• Teks Al-Quran, zikir dan waktu solat disimpan dalam aplikasi dan berfungsi tanpa internet.\n• Internet hanya digunakan apabila anda memintanya: bacaan dan radio, tafsir dan terjemahan, hadis beserta huraian, buku perpustakaan, dan mushaf berwarna tajwid. Semua ini datang daripada perkhidmatan Islam terbuka, dan kami tidak menghantar apa-apa tentang anda kepada mereka.\n• Lokasi (GPS) adalah pilihan: ia digunakan sekali untuk mengira waktu solat dan arah kiblat, dan kekal dalam peranti anda. Anda boleh memilih bandar daripada senarai sebagai ganti.\n• Kompas hanya digunakan untuk menunjukkan arah kiblat, dan tiada apa-apa disimpan.\n• Jika anda menghidupkan peringatan doa menaiki kenderaan, aplikasi hanya mengesan apabila telefon anda bersambung ke Bluetooth kereta supaya doa dapat dipaparkan. Nama peranti kekal dalam telefon anda dan tidak dihantar ke mana-mana.\n• Tetapan, penanda dan khatam anda disimpan dalam peranti. Jika sandaran Google dihidupkan dalam telefon, Android mungkin menyimpan salinannya dalam akaun Google anda sendiri supaya kembali apabila anda menukar telefon. Muat turun tidak termasuk.\n• Peringatan, senyap ketika solat dan widget skrin utama semuanya berjalan dalam peranti anda sendiri.\n• Jika anda memilih azan daripada fail dalam telefon, satu salinan disimpan hanya dalam folder penggera telefon anda (Alarms/Aljoodi), dan kekal di situ sehingga anda memadamnya dalam Aljoodi.\n• Semakan bacaan dengan suara (pilihan): kebenaran mikrofon diminta hanya apabila anda menekan butang bacaan. Suara anda ditukar kepada perkataan sama ada oleh perkhidmatan pertuturan telefon (seperti Google) atau oleh model bacaan yang anda muat turun, yang berjalan pada telefon itu sendiri. Aljoodi tidak menghantar suara anda ke mana-mana; jika anda menghidupkan «Dengar bacaan anda», rakaman disimpan dalam telefon anda sahaja.\n• Aplikasi bertanya kepada Google Play sama ada versi baharu wujud, dan jika ada, meminta anda mengemas kini sebelum meneruskan.\n\nJika anda memadam aplikasi, semua datanya akan dibuang daripada peranti anda.",
   'about_privacy_full': "Dasar Privasi Penuh",
   'about_sources': "Sumber",
   'about_sources_text':
-      "• Teks Al-Quran: projek Tanzil (Tanzil.net), di bawah lesen Creative Commons Attribution 3.0, disalin kata demi kata tanpa sebarang perubahan.\n• Zikir: daripada kitab Hisn al-Muslim dan kitab-kitab hadis yang disebut di bawah setiap zikir.\n• Bacaan dan radio: mp3quran.net. Audio ayat, tafsir, terjemahan dan mushaf berwarna tajwid: alquran.cloud.\n• Perpustakaan: buku sirah dan hadis daripada Wikisource (CC BY-SA); tafsir tambahan daripada perpustakaan QUL melalui projek tafsir_api (MIT).\n• Hadis dan huraian: Ensiklopedia Hadis Nabi Terjemahan, HadeethEnc.com.\n• Waktu solat dan kiblat: pustaka sumber terbuka Adhan (lesen MIT). Carian bandar: Open-Meteo dan GeoNames.\n• Fon: Amiri dan Tajawal, di bawah SIL Open Font License.",
+      "• Teks Al-Quran: projek Tanzil (Tanzil.net), di bawah lesen Creative Commons Attribution 3.0, disalin kata demi kata tanpa sebarang perubahan.\n• Zikir: daripada kitab Hisn al-Muslim dan kitab-kitab hadis yang disebut di bawah setiap zikir.\n• Bacaan, radio dan siaran langsung: mp3quran.net. Audio setiap ayat dan mushaf berwarna: alquran.cloud. Terjemahan makna: QuranEnc.com (Ensiklopedia Al-Quran), tanpa perubahan dan dengan nombor versi.\n• Perpustakaan: buku sirah dan hadis dari Wikisource (CC BY-SA); tafsir klasik dari Quranpedia (quranpedia.net); serta Al-Mukhtasar dan terjemahannya, dengan izin Pusat Tafsir, dari QuranEnc.com tanpa perubahan dan dengan nombor versi.\n• Hadis dan huraian: Ensiklopedia Hadis Nabi Terjemahan, HadeethEnc.com.\n• Semakan bacaan tanpa internet: model quran-asr-tiny (lesen MIT). Catatan tajwid: model Tajweed v2 oleh HisnLabs (lesen Apache-2.0).\n• Waktu solat dan kiblat: pustaka sumber terbuka Adhan (lesen MIT). Carian bandar: Open-Meteo dan GeoNames.\n• Fon: Amiri dan Tajawal, di bawah SIL Open Font License.",
   'about_licenses': "Lesen sumber terbuka",
   'contact_title': "Hubungi Kami",
   'contact_link_soon': "Pautan ini akan ditambah tidak lama lagi, insya-Allah",
@@ -376,7 +376,7 @@ const Map<String, String> kStringsMs = {
       "Teks ini memerlukan internet kali pertama, kemudian ia kekal tersimpan.",
   'edition_credit': "Sumber: {name}",
   'source_alquran_cloud':
-      "Terjemahan dan tafsir daripada alquran.cloud percuma; hak milik penulisnya",
+      "Terjemahan dari QuranEnc.com dan tafsir dari Quranpedia (quranpedia.net); hak milik pemiliknya",
   'bookmarks': "Penanda",
   'bookmarks_n': "{n} penanda",
   'bookmarks_empty':
@@ -747,7 +747,7 @@ const Map<String, String> kStringsMs = {
   'lib_text_size': "Saiz teks",
   'lib_source_books': "Sumber: Wikisource, teks berlesen bebas.",
   'lib_sources':
-      "Kitab-kitab daripada Wikisource dan tafsir tambahan daripada perpustakaan QUL melalui projek tafsir_api. Semuanya teks lama yang boleh dikongsi secara bebas.",
+      "Buku dari Wikisource, tafsir klasik dari Quranpedia (quranpedia.net), dan Al-Mukhtasar dari QuranEnc.com. Semuanya boleh dikongsi, dan aplikasi ini tidak bergabung dengan mana-mana pihak.",
   'more_editions': "Lagi",
   'qibla_your_heading': "Telefon anda kini menghala {deg}° dari utara",
   'qibla_offset_on': "Pembetulan manual hidup: {deg}°",
@@ -1542,7 +1542,7 @@ const Map<String, String> kStringsMs = {
       'Fail diterima tidak lengkap atau telah berubah, jadi ia tidak digunakan. Sila muat turun semula.',
   'tarteel_wifi': 'Dimuat turun sekali sahaja; lebih baik guna Wi-Fi.',
   'tarteel_credit':
-      'Model pengecaman bacaan: Tarteel AI, berlesen Apache-2.0, ditukar ke format whisper.cpp. Berdasarkan OpenAI Whisper (lesen MIT).',
+      "Model pengecam bacaan: quran-asr-tiny oleh Abdou di Hugging Face, lesen MIT. Berjalan pada telefon anda sendiri, suara anda tidak keluar daripadanya.",
   'tarteel_fallback':
       'Tarteel tidak dapat bermula pada telefon ini, jadi kami beralih ke perkhidmatan telefon.',
   'recite_engine_google': 'Mendengar: perkhidmatan telefon',
@@ -1926,7 +1926,7 @@ const Map<String, String> kStringsMs = {
   "ramadan_settings_hint":
       "Mod automatik, pelarasan hari, imsak dan peringatan",
   "tarteel_settings": "Tetapan tartil",
-  "tajweed_check": "Semak tajwid saya",
+  "tajweed_check": "Uji bacaan saya",
   "tajweed_check_hint":
       "Bacalah satu ayat dan saya mendengar: setiap perkataan ditanda untuk baris, huruf, mad, dengung dan qalqalah. Berfungsi tanpa internet selepas dimuat turun.",
   "tajweed_download_hint":
@@ -2027,4 +2027,26 @@ const Map<String, String> kStringsMs = {
   "lock_swipe_up": "Leret ke atas",
   "lock_tasbeeh_page": "Jam dan tasbih",
   "lock_next_title": "Solat seterusnya",
+  "home_all_sections": "Semua bahagian",
+  "home_custom_hint2":
+      "Hidupkan suis untuk memaparkan bahagian di skrin utama; selebihnya dalam “Semua bahagian”. Seret pemegang untuk menyusun.",
+  "ltile_tajweed": "Pelajaran tajwid",
+  "cd_look_title": "Warna kiraan detik di skrin utama",
+  "cd_look_current": "Seperti sedia ada",
+  "cd_look_white": "Putih",
+  "cd_look_strip": "Putih atas jalur gelap",
+  "suggest_tr_title": "Cadangkan terjemahan yang lebih baik",
+  "suggest_tr_hint":
+      "Membuka e-mel anda untuk menghantar perkataan aplikasi dalam bahasa anda yang anda rasa lebih tepat",
+  "a11y_speak_title": "Sebut kiraan tasbih dan arah kiblat",
+  "a11y_speak_hint":
+      "Untuk pengguna pembaca skrin (TalkBack). Tiada bunyi jika pembaca skrin dimatikan",
+  "ptas_form_25": "25, 25, 25, 25 (dengan tahlil)",
+  "tarteel_asr": "Model bacaan ({mb} MB)",
+  "tarteel_asr_hint":
+      "Ringan dan pantas, berfungsi pada kebanyakan telefon tanpa internet.",
+  "live_credit": "Siaran daripada {name}, melalui mp3quran.net",
+  "art_look_title": "Gambar zikir selepas solat",
+  "art_look_times": "Gambar waktu solat",
+  "art_look_classic": "Gambar sebelumnya",
 };

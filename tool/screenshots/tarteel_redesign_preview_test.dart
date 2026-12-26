@@ -76,9 +76,9 @@ void main() {
     dir = Directory.systemTemp.createTempSync('tarteel_prev');
     TarteelModels.debugDir = dir;
     final f = File(
-      '${dir.path}/${TarteelModels.tiny.file}',
+      '${dir.path}/${TarteelModels.asr.file}',
     ).openSync(mode: FileMode.write);
-    f.truncateSync(TarteelModels.tiny.bytes);
+    f.truncateSync(TarteelModels.asr.bytes);
     f.closeSync();
   });
 

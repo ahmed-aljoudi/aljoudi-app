@@ -160,12 +160,13 @@ void main() {
     expect(heard, [(18, 10)]);
   });
 
-  testWidgets('الشريط مخفي من أول ما ينفتح، ودكّة خفيفة تطلعه', (t) async {
+  // ١.١٥.٠ (أحمد فكرة ٨): الشريط ظاهر من أول ما ينفتح، ودكّة خفيفة تخفيه
+  testWidgets('الشريط ظاهر من أول ما ينفتح، ودكّة خفيفة تخفيه', (t) async {
     await pump(t, const QuranReaderScreen(initialPage: 2));
-    expect(find.byKey(const ValueKey('quran_font_bigger')), findsNothing);
+    expect(find.byKey(const ValueKey('quran_font_bigger')), findsOneWidget);
     await t.tapAt(const Offset(3, 450));
     await t.pump();
-    expect(find.byKey(const ValueKey('quran_font_bigger')), findsOneWidget);
+    expect(find.byKey(const ValueKey('quran_font_bigger')), findsNothing);
     await finish(t);
   });
 }

@@ -222,7 +222,16 @@ class SettingsService extends ChangeNotifier {
 
   /// «شاشة الجودي» فوق قفل الموبايل (اختيارية، مطفأة بالأصل): ساعة كبيرة
   /// للصلاة القادمة والمسبحة، تطلع كل ما يشتغل الموبايل.
-  bool get lockScreenOn => _prefs.getBool('lockScreenOn') ?? false;
+  bool get lockScreenOn =>
+      AppConfig.lockScreenFeature && (_prefs.getBool('lockScreenOn') ?? false);
+
+  /// كانت شغّالة بنسخة قديمة وهسه مؤجلة: نطفيها بهدوء
+  Future<void> dropLockScreenIfOff() async {
+    if (AppConfig.lockScreenFeature) return;
+    if (_prefs.getBool('lockScreenOn') ?? false) {
+      await _prefs.setBool('lockScreenOn', false);
+    }
+  }
 
   /// إشعار الأوقات العادي بقفل الشاشة: يختفي لما «شاشة الجودي» شغالة،
   /// لأن إشعارها الكبير يبين نفس الأوقات (حتى ما يطلعون مرتين)
@@ -296,6 +305,10 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// سألناه مرة وحدة ينزّل المصحف المطبوع لو لا (حتى ما نعيد السؤال)
+  /// سألناه مرة وحدة يسمح بالتوقيت الدقيق للأذان (حتى ما نعيد السؤال)
+  bool get exactAsked => _prefs.getBool('exactAsked') ?? false;
+  Future<void> setExactAsked() => _prefs.setBool('exactAsked', true);
+
   bool get printedOffered => _prefs.getBool('printedOffered') ?? false;
   Future<void> setPrintedOffered() => _prefs.setBool('printedOffered', true);
 
@@ -373,8 +386,8 @@ class SettingsService extends ChangeNotifier {
   /// الآيات المفضلة (كل آية لوحدها)
   List<QuranBookmark> favAyahs = [];
   bool showTranslation = false;
-  String translationId = 'en.sahih';
-  String tafsirId = 'ar.muyassar';
+  String translationId = 'qenc:english_saheeh';
+  String tafsirId = 'qenc:arabic_mokhtasar';
   List<QuranBookmark> bookmarks = [];
 
   // ---------- الآيات المفضلة ----------
@@ -431,7 +444,7 @@ class SettingsService extends ChangeNotifier {
     reciteEngine = engine == 'tarteel' ? 'tarteel' : 'google';
     await _prefs.setString('reciteEngine', reciteEngine);
     if (model != null) {
-      tarteelModel = model == 'base' ? 'base' : 'tiny';
+      tarteelModel = 'asr';
       await _prefs.setString('tarteelModel', tarteelModel);
     }
     notifyListeners();
@@ -569,7 +582,8 @@ class SettingsService extends ChangeNotifier {
   String reciteEngine = 'google';
 
   /// نموذج ترتيل المختار: 'tiny' أخف، 'base' أدق
-  String tarteelModel = 'tiny';
+  /// نموذج الترتيل: من ١.١٥.٠ واحد بس ('asr' = quran-asr-tiny)
+  String tarteelModel = 'asr';
   bool dailyHadithOn = false; // حديث ونصيحة اليوم
   int dailyHadithMinute = 9 * 60;
   // طلب التقييم: مرة وحدة بس، بعد استعمال حقيقي (مو أول ما يفتح التطبيق)
@@ -629,6 +643,35 @@ class SettingsService extends ChangeNotifier {
   /// كم مربع بالسطر بالرئيسية (٢ أو ٣ أو ٤)
   int homeCols = 3;
 
+  /// قارئ الشاشة يقرأ عدد التسبيح واتجاه القبلة بالصوت (مطفأ بالأصل)
+  bool get speakA11y => _prefs.getBool('speakA11y') ?? false;
+  Future<void> setSpeakA11y(bool v) async {
+    await _prefs.setBool('speakA11y', v);
+    notifyListeners();
+  }
+
+  /// لون العدّ التنازلي بالرئيسية: 'current' الحالي، 'white' أبيض،
+  /// 'strip' أبيض على شريط غامق (أحمد فكرة ٩: «موافق»، الأصلي ما يتغير)
+  /// رسوم بطاقات أذكار بعد الصلاة: 'times' رسوم أوقات الصلاة (الأساس من ١.١٥.٠،
+  /// أحمد ٢٦ ك١: «تمام حلوات»)، 'classic' الرسوم السابقة
+  String get prayerArt => _prefs.getString('prayerArt') ?? 'times';
+  Future<void> setPrayerArt(String v) async {
+    await _prefs.setString('prayerArt', v);
+    notifyListeners();
+  }
+
+  String get countdownLook => _prefs.getString('countdownLook') ?? 'current';
+  Future<void> setCountdownLook(String v) async {
+    await _prefs.setString('countdownLook', v);
+    notifyListeners();
+  }
+
+  /// اختار عدد المربعات بنفسه؟ (إذا لا، والخط كبير، نخليها مربعين)
+  bool get homeColsSet => _prefs.containsKey('homeCols');
+
+  /// الأقسام اللي اختارها تبين بالرئيسية (null = الأصلية kHomeMainDefault)
+  List<String>? homeMain;
+
   /// شرحنا للمستخدم ليش نحتاج الموقع قبل طلب الإذن
   bool locationExplained = false;
 
@@ -640,9 +683,9 @@ class SettingsService extends ChangeNotifier {
   /// أيام القضاء الباقية اللي الشخص كتبها بنفسه
   int qadaOwed = 0;
 
+  /// عاشوراء تذكيرها اختياري: يشغّله بنفسه من الصيام (أحمد فكرة ٦: «موافق»)
   Set<String> fastReminders = {
     'arafah',
-    'ashura',
     'dhul_hijjah',
     'shawwal',
     'muharram',
@@ -764,11 +807,11 @@ class SettingsService extends ChangeNotifier {
     quranTapNumberStop = _prefs.getBool('quranTapNumberStop') ?? true;
     quranScroll = _prefs.getBool('quranScroll') ?? false;
     showTranslation = _prefs.getBool('showTranslation') ?? false;
-    translationId =
-        _prefs.getString('translationId') ??
-        kSuggestedTranslation[language] ??
-        'en.sahih';
-    tafsirId = _prefs.getString('tafsirId') ?? 'ar.muyassar';
+    translationId = migrateTranslation(
+      _prefs.getString('translationId'),
+      language,
+    );
+    tafsirId = migrateTafsir(_prefs.getString('tafsirId'));
     final b = _prefs.getString('bookmarks');
     if (b != null) {
       bookmarks = (jsonDecode(b) as List)
@@ -875,7 +918,7 @@ class SettingsService extends ChangeNotifier {
     adhkarAudioOn = _prefs.getBool('adhkarAudioOn') ?? true;
     dhikrTtsVoice = _prefs.getString('dhikrTtsVoice') ?? '';
     reciteEngine = _prefs.getString('reciteEngine') ?? 'google';
-    tarteelModel = _prefs.getString('tarteelModel') ?? 'tiny';
+    tarteelModel = 'asr';
     dhikrTtsPitch = (_prefs.getDouble('dhikrTtsPitch') ?? 1.0).clamp(0.5, 1.5);
     dhikrRecordings = _prefs.getBool('dhikrRecordings') ?? true;
     dailyHadithOn = _prefs.getBool('dailyHadithOn') ?? false;
@@ -910,6 +953,7 @@ class SettingsService extends ChangeNotifier {
     homeOrder = _prefs.getStringList('homeOrder') ?? [];
     homeHidden = (_prefs.getStringList('homeHidden') ?? const []).toSet();
     homeCols = (_prefs.getInt('homeCols') ?? 3).clamp(2, 4);
+    homeMain = _prefs.getStringList('homeMain');
     locationExplained = _prefs.getBool('locationExplained') ?? false;
     final fr = _prefs.getStringList('fastReminders');
     if (fr != null) fastReminders = fr.toSet();
@@ -1005,6 +1049,15 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// يحط القسم بالرئيسية أو يرجّعه لـ«كل الأقسام»
+  Future<void> toggleHomeMain(String id, List<String> defaults) async {
+    final v = List.of(homeMain ?? defaults);
+    if (!v.remove(id)) v.add(id);
+    homeMain = v;
+    await _prefs.setStringList('homeMain', v);
+    notifyListeners();
+  }
+
   Future<void> setHomeCols(int v) async {
     homeCols = v.clamp(2, 4);
     await _prefs.setInt('homeCols', homeCols);
@@ -1016,6 +1069,8 @@ class SettingsService extends ChangeNotifier {
     homeOrder = [];
     homeHidden = {};
     homeCols = 3;
+    homeMain = null;
+    await _prefs.remove('homeMain');
     await _prefs.remove('homeOrder');
     await _prefs.remove('homeHidden');
     await _prefs.remove('homeCols');
@@ -1173,15 +1228,44 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// ترجمة المعاني المقترحة لكل لغة واجهة (من alquran.cloud)
+  /// ترجمة المعاني المقترحة لكل لغة واجهة (من QuranEnc.com)
   static const Map<String, String> kSuggestedTranslation = {
-    'en': 'en.sahih',
-    'ckb': 'ku.asan',
-    'tr': 'tr.diyanet',
-    'ur': 'ur.jalandhry',
-    'fr': 'fr.hamidullah',
-    'id': 'id.indonesian',
+    'en': 'qenc:english_saheeh',
+    'ckb': 'qenc:kurdish_bamoki',
+    'tr': 'qenc:turkish_shaban',
+    'ur': 'qenc:urdu_junagarhi',
+    'fr': 'qenc:french_rashid',
+    'id': 'qenc:indonesian_affairs',
   };
+
+  /// ١.١٥.٠: الترجمات القديمة (alquran.cloud) تتحول لترجمة QuranEnc بنفس
+  /// اللغة. أي ترجمة ثانية من alquran.cloud ترجع للمقترحة بلغة الواجهة.
+  static const Map<String, String> kOldTranslations = {
+    'en.sahih': 'qenc:english_saheeh',
+    'ur.jalandhry': 'qenc:urdu_junagarhi',
+    'tr.diyanet': 'qenc:turkish_shaban',
+    'ku.asan': 'qenc:kurdish_bamoki',
+    'fr.hamidullah': 'qenc:french_rashid',
+    'id.indonesian': 'qenc:indonesian_affairs',
+  };
+
+  static String migrateTranslation(String? saved, String language) {
+    if (saved != null && saved.startsWith('qenc:')) return saved;
+    return kOldTranslations[saved] ??
+        kSuggestedTranslation[language] ??
+        'qenc:english_saheeh';
+  }
+
+  /// ١.١٥.٠: «الميسر» مخفي و«السعدي» مشال لحد ما يجي الإذن: يرجعون للمختصر
+  static String migrateTafsir(String? saved) {
+    const off = {'ar.muyassar', 'lib:ar-tafseer-al-saddi'};
+    if (saved == null || off.contains(saved)) return 'qenc:arabic_mokhtasar';
+    final known =
+        saved.startsWith('qenc:') ||
+        saved == 'ar.jalalayn' ||
+        saved.startsWith('lib:');
+    return known ? saved : 'qenc:arabic_mokhtasar';
+  }
 
   /// لغة الواجهة أول مرة: لغة الجهاز إذا عدنا ترجمتها، وإلا العربي.
   /// الإنكليزي يبقى عربي لأن هواية أجهزة العرب على الإنكليزي، وشاشة
@@ -2313,9 +2397,8 @@ class SettingsService extends ChangeNotifier {
 
   /// نفحص التحديث مرة باليوم بس
   bool get shouldCheckUpdate =>
-      updatePromptOn &&
       DateTime.now().millisecondsSinceEpoch - updateCheckedAt >
-          const Duration(hours: 20).inMilliseconds;
+      const Duration(hours: 1).inMilliseconds;
 
   Future<void> markUpdateChecked() async {
     updateCheckedAt = DateTime.now().millisecondsSinceEpoch;

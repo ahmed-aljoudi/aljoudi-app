@@ -163,9 +163,6 @@ void main() {
     expect(find.byKey(const ValueKey('reader_player')), findsNothing);
     PlayerService.now.value = const NowPlaying('سورة الإخلاص', 'الآية ١');
     await tester.pump(const Duration(milliseconds: 300));
-    // الشاشة كلها للقرآن: دكّة خفيفة تطلع الشريط وأزرار التشغيل
-    await tester.tapAt(const Offset(3, 450));
-    await tester.pump();
     expect(find.byKey(const ValueKey('reader_player')), findsOneWidget);
     expect(find.byIcon(Icons.stop_rounded), findsWidgets);
     PlayerService.now.value = null;

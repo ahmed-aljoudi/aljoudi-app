@@ -84,11 +84,11 @@ const Map<String, String> kStringsSo = {
   'about_version': "Nooca {v}",
   'about_privacy': "Siyaasadda Asturnaanta",
   'about_privacy_text':
-      "Aljoodi ma ururiyo wax macluumaad shakhsi ah. Uma baahna akoon ama gelid, mana leh xayeysiis ama dabagal.\n\n• Qoraalka Quraanka, adkaarta iyo waqtiyada salaadda waxay ku kaydsan yihiin app-ka gudihiisa, waxayna shaqeeyaan internet la'aan.\n• Internetka waxaa la isticmaalaa oo keliya marka aad codsato: akhrinta iyo raadiyaha, tafsiirrada iyo turjumaadaha, xadiisyada iyo sharraxaaddooda, buugaagta maktabadda, iyo mushafka midabaysan. Kuwaas waxay ka yimaadaan adeegyo Islaami ah oo furan, waxba kaama dirno iyaga.\n• Goobta (GPS) waa ikhtiyaari: hal mar ayaa loo isticmaalaa si loo xisaabiyo waqtiyada salaadda iyo qiblada, waxayna ku hartaa qalabkaaga. Waxaad kaloo liiska ka dooran kartaa magaaladaada.\n• Kambaaska waxaa loo isticmaalaa oo keliya in la muujiyo jihada qiblada, waxna lama kaydiyo.\n• Haddii aad shido xusuusinta ducada safarka/raacitaanka, app-ku wuxuu ogaadaa oo keliya marka taleefankaagu ku xirmo Bluetooth-ka gaariga si uu u muujiyo ducada. Magaca qalabku wuxuu ku hartaa taleefankaaga, meelna looma diro.\n• Dejintaada, calaamadaha, khatmigaaga iyo waxyaabaha aad soo dejisay waxay ku kaydsan yihiin qalabkaaga oo keliya.\n• Xusuusinnada, aamusnaanta xilliga salaadda iyo widget-ka shaashadda hore dhammaan waxay ka shaqeeyaan qalabkaaga.\n• Haddii aad aadaan ka doorato fayl ku jira taleefankaaga, nuqul ayaa lagu kaydiyaa oo keliya galka alaarmiyada taleefankaaga (Alarms/Aljoodi), wuxuuna halkaas joogayaa ilaa aad ka tirtirto Aljoodi.\n• Hubinta xifdiga codka (ikhtiyaari): makarafoonka waxaa la codsadaa oo keliya marka aad riixdo badhanka akhrinta. Adeegga aqoonsiga hadalka ee taleefankaaga (sida Google) ayaa codkaaga u beddela erayo; Aljoodi ma duubo, ma kaydiyo, meelna uma diro codka.\n• Haddii \"Ii sheeg marka cusboonaysiin timaado\" uu shidan yahay, app-ku wuxuu kaliya weydiiyaa Google Play haddii nooc cusub jiro.\n\nHaddii aad tirtirto app-ka, dhammaan xogtiisa waa laga saarayaa qalabkaaga.",
+      "Aljoodi ma ururiyo wax macluumaad shakhsi ah. Uma baahna akoon ama gelid, mana leh xayeysiis ama dabagal.\n\n• Qoraalka Quraanka, adkaarta iyo waqtiyada salaadda waxay ku kaydsan yihiin app-ka gudihiisa, waxayna shaqeeyaan internet la'aan.\n• Internetka waxaa la isticmaalaa oo keliya marka aad codsato: akhrinta iyo raadiyaha, tafsiirrada iyo turjumaadaha, xadiisyada iyo sharraxaaddooda, buugaagta maktabadda, iyo mushafka midabaysan. Kuwaas waxay ka yimaadaan adeegyo Islaami ah oo furan, waxba kaama dirno iyaga.\n• Goobta (GPS) waa ikhtiyaari: hal mar ayaa loo isticmaalaa si loo xisaabiyo waqtiyada salaadda iyo qiblada, waxayna ku hartaa qalabkaaga. Waxaad kaloo liiska ka dooran kartaa magaaladaada.\n• Kambaaska waxaa loo isticmaalaa oo keliya in la muujiyo jihada qiblada, waxna lama kaydiyo.\n• Haddii aad shido xusuusinta ducada safarka/raacitaanka, app-ku wuxuu ogaadaa oo keliya marka taleefankaagu ku xirmo Bluetooth-ka gaariga si uu u muujiyo ducada. Magaca qalabku wuxuu ku hartaa taleefankaaga, meelna looma diro.\n• Dejintaada, calaamadahaaga iyo khatmigaagu waxay ku kaydsan yihiin qalabkaaga. Haddii kaydinta Google ay ku shidan tahay taleefankaaga, Android wuxuu nuqul ka mid ah ku hayn karaa koontadaada Google si ay u soo laabtaan marka aad beddesho taleefanka. Waxyaabaha la soo dejiyay kuma jiraan.\n• Xusuusinnada, aamusnaanta xilliga salaadda iyo widget-ka shaashadda hore dhammaan waxay ka shaqeeyaan qalabkaaga.\n• Haddii aad aadaan ka doorato fayl ku jira taleefankaaga, nuqul ayaa lagu kaydiyaa oo keliya galka alaarmiyada taleefankaaga (Alarms/Aljoodi), wuxuuna halkaas joogayaa ilaa aad ka tirtirto Aljoodi.\n• Hubinta akhriska codka (ikhtiyaari): ogolaanshaha makarafoonka waxaa la weydiiyaa oo keliya marka aad riixdo badhanka akhriska. Codkaaga waxaa erayo u beddela adeegga hadalka taleefankaaga (sida Google) ama moodeelka akhriska ee aad soo dejiso oo ku shaqeeya taleefanka laftiisa. Aljoodi codkaaga meelna uma diro; haddii aad shido «Dhageyso akhriskaaga», duubista waxaa lagu kaydiyaa taleefankaaga oo keliya.\n• Barnaamijku wuxuu Google Play weydiiyaa haddii nuqul cusub jiro, haddii uu jirona wuxuu kaa codsadaa inaad cusboonaysiiso ka hor intaadan sii wadin.\n\nHaddii aad tirtirto app-ka, dhammaan xogtiisa waa laga saarayaa qalabkaaga.",
   'about_privacy_full': "Siyaasadda Asturnaanta oo dhammaystiran",
   'about_sources': "Ilaha",
   'about_sources_text':
-      "• Qoraalka Quraanka: mashruuca Tanzil (Tanzil.net), oo hoos yimaada shatiga Creative Commons Attribution 3.0, erey erey loo koobiyeeyay isbeddel la'aan.\n• Adkaarta: buugga Xisnul Muslim iyo buugaagta xadiiska ee lagu sheegay dikri kasta hoostiisa.\n• Akhrinta iyo raadiyaha: mp3quran.net. Codka aayadaha, tafsiirrada, turjumaadaha iyo mushafka midabaysan: alquran.cloud.\n• Maktabadda: buugaagta siirada iyo xadiiska ee Wikisource (CC BY-SA); tafsiirrada dheeraadka ah ee maktabadda QUL iyada oo loo marayo mashruuca tafsir_api (MIT).\n• Xadiisyada iyo sharraxaaddooda: Encyclopedia of Translated Prophetic Hadiths, HadeethEnc.com.\n• Waqtiyada salaadda iyo qiblada: maktabadda furan ee Adhan (shatiga MIT). Raadinta magaalooyinka: Open-Meteo iyo GeoNames.\n• Farta: Amiri iyo Tajawal, hoos yimaada SIL Open Font License.",
+      "• Qoraalka Quraanka: mashruuca Tanzil (Tanzil.net), oo hoos yimaada shatiga Creative Commons Attribution 3.0, erey erey loo koobiyeeyay isbeddel la'aan.\n• Adkaarta: buugga Xisnul Muslim iyo buugaagta xadiiska ee lagu sheegay dikri kasta hoostiisa.\n• Akhrisyada, raadiyowyada iyo baahinta tooska ah: mp3quran.net. Codka aayad kasta iyo mushafka midabaysan: alquran.cloud. Tarjumaadaha macnaha: QuranEnc.com (Insaykloobiidiyada Quraanka Kariimka), iyadoon la beddelin oo leh lambarka nuqulka.\n• Maktabadda: kutubta siirada iyo xadiiska ee Wikisource (CC BY-SA); tafsiirrada qadiimiga ah ee Quranpedia (quranpedia.net); iyo Al-Mukhtasar iyo tarjumaadihiisa, oggolaanshaha Xarunta Tafsiirka, laga soo qaaday QuranEnc.com iyadoon la beddelin oo leh lambarka nuqulka.\n• Xadiisyada iyo sharraxaaddooda: Encyclopedia of Translated Prophetic Hadiths, HadeethEnc.com.\n• Hubinta akhriska internet la'aan: moodeelka quran-asr-tiny (ruqsadda MIT). Tilmaamaha tajwiidka: moodeelka Tajweed v2 ee HisnLabs (ruqsadda Apache-2.0).\n• Waqtiyada salaadda iyo qiblada: maktabadda furan ee Adhan (shatiga MIT). Raadinta magaalooyinka: Open-Meteo iyo GeoNames.\n• Farta: Amiri iyo Tajawal, hoos yimaada SIL Open Font License.",
   'about_licenses': "Shatiyada il-furan",
   'contact_title': "Nala soo xiriir",
   'contact_link_soon': "Xiriirkan dhawaan ayaa lagu dari doonaa, in shaa Allah",
@@ -379,7 +379,7 @@ const Map<String, String> kStringsSo = {
       "Qoraalkan wuxuu u baahan yahay internet markii ugu horreysay, kadibna wuu kaydsan yahay.",
   'edition_credit': "Isha: {name}",
   'source_alquran_cloud':
-      "Turjumaadaha iyo tafsiirrada waxaa laga keenay alquran.cloud oo bilaash ah; xuquuqdu waxay u leeyihiin qorayaashooda",
+      "Tarjumaadaha waxay ka yimaadeen QuranEnc.com, tafsiirradana Quranpedia (quranpedia.net); xuquuqdu waa kuwa leh",
   'bookmarks': "Calaamadaha",
   'bookmarks_n': "{n} calaamadood",
   'bookmarks_empty':
@@ -750,7 +750,7 @@ const Map<String, String> kStringsSo = {
   'lib_text_size': "Cabbirka qoraalka",
   'lib_source_books': "Isha: Wikisource, qoraallo shati furan leh.",
   'lib_sources':
-      "Buugaagta waxay ka yimaadeen Wikisource, tafsiirrada dheeraadka ahna maktabadda QUL iyada oo loo marayo mashruuca tafsir_api. Dhammaan waa qoraallo hore oo si xor ah loo wadaagi karo.",
+      "Kutubta waxay ka yimaadeen Wikisource, tafsiirrada qadiimiga ah Quranpedia (quranpedia.net), Al-Mukhtasarna QuranEnc.com. Dhammaan waa la faafin karaa, barnaamijkuna kama tirsana hay'ad.",
   'more_editions': "Wax badan",
   'qibla_your_heading':
       "Taleefankaagu hadda wuxuu u jeedaa {deg}° waqooyiga laga bilaabo",
@@ -1555,7 +1555,7 @@ const Map<String, String> kStringsSo = {
   'tarteel_wifi':
       'Hal mar oo keliya ayaa la soo dejiyaa; Wi-Fi ayaa ugu wanaagsan.',
   'tarteel_credit':
-      'Modelka aqoonsiga akhriska: Tarteel AI, shatiga Apache-2.0, loo beddelay qaabka whisper.cpp. Waxaa lagu dhisay OpenAI Whisper (shatiga MIT).',
+      "Moodeelka garashada akhriska: quran-asr-tiny oo uu sameeyay Abdou oo ku jira Hugging Face, ruqsadda MIT. Wuxuu ku shaqeeyaa taleefankaaga, codkaagu kama baxo.",
   'tarteel_fallback':
       'Tarteel kuma shaqayn taleefankan, sidaas darteed waxaan u wareegnay adeegga taleefanka.',
   'recite_engine_google': 'Dhegaysiga: adeegga taleefanka',
@@ -1942,7 +1942,7 @@ const Map<String, String> kStringsSo = {
   "ramadan_settings_hint":
       "Hab toos ah, hagaajinta maalinta, imsaak iyo xasuusin",
   "tarteel_settings": "Dejinta tartiilka",
-  "tajweed_check": "Hubi tajwiidkayga",
+  "tajweed_check": "Tijaabi akhriskayga",
   "tajweed_check_hint":
       "Akhri aayad aniguna waan dhegaysanayaa: eray kasta waxaa lagu calaameynayaa shakalka, xarfaha, madda, gunnada iyo qalqalada. Wuxuu shaqeeyaa internet la’aan kadib soo dejinta.",
   "tajweed_download_hint":
@@ -2046,4 +2046,26 @@ const Map<String, String> kStringsSo = {
   "lock_swipe_up": "Kor u jiid",
   "lock_tasbeeh_page": "Saacadda iyo tusbaxa",
   "lock_next_title": "Salaadda xigta",
+  "home_all_sections": "Dhammaan qaybaha",
+  "home_custom_hint2":
+      "Daar furaha si qaybta ay uga muuqato bogga hore; inta kale waxay ku jiraan “Dhammaan qaybaha”. Jiid gacan-qabsiga si aad u habayso.",
+  "ltile_tajweed": "Casharrada tajwiidka",
+  "cd_look_title": "Midabka tirinta dib-u-dhaca ee bogga hore",
+  "cd_look_current": "Sida uu yahay",
+  "cd_look_white": "Cad",
+  "cd_look_strip": "Cad ku yaal xarig madow",
+  "suggest_tr_title": "Soo jeedi tarjumaad ka wanaagsan",
+  "suggest_tr_hint":
+      "Wuxuu furayaa iimaylkaaga si aad noogu soo dirto erayada barnaamijka luqaddaada sida aad u aragto in ay ku saxan yihiin",
+  "a11y_speak_title": "Ku dhawaaq tirada tasbiixda iyo jihada qiblada",
+  "a11y_speak_hint":
+      "Kuwa isticmaala akhriyaha shaashadda (TalkBack). Waxba lama maqlo haddii uu dansan yahay",
+  "ptas_form_25": "25, 25, 25, 25 (oo leh tahliil)",
+  "tarteel_asr": "Moodeelka akhriska ({mb} MB)",
+  "tarteel_asr_hint":
+      "Fudud oo dhakhso ah, wuxuu ku shaqeeyaa taleefannada badankood internet la'aan.",
+  "live_credit": "Baahin ka timid {name}, iyadoo loo marayo mp3quran.net",
+  "art_look_title": "Sawirrada adkaarta salaadda kadib",
+  "art_look_times": "Sawirrada waqtiga salaadda",
+  "art_look_classic": "Sawirradii hore",
 };

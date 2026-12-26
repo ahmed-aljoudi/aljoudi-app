@@ -89,18 +89,24 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('الشاشة كلها للقرآن: الشريط يختفي، ودكّة خفيفة ترجّعه', (
+  // ١.١٥.٠ (أحمد فكرة ٨: «موافق»): القراءة العادية يبين الشريط الرفيع من
+  // البداية ويبقى، ودكّة خفيفة تخفيه وترجّعه (الإخفاء اختياري)
+  testWidgets('القراءة: الشريط ظاهر من البداية ويبقى، ودكّة تخفيه وترجّعه', (
     tester,
   ) async {
     await pumpReader(tester, page: 50);
-    // أول ما ينفتح: الشاشة كلها للقرآن، بدون شريط
+    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byKey(const ValueKey('exit_app')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.byType(AppBar), findsOneWidget);
+    await tester.tapAt(const Offset(3, 450));
+    await tester.pump();
     expect(find.byType(AppBar), findsNothing);
     await tester.tapAt(const Offset(3, 450));
     await tester.pump();
     expect(find.byType(AppBar), findsOneWidget);
-    expect(find.byKey(const ValueKey('exit_app')), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
-    expect(find.byType(AppBar), findsNothing);
+    expect(find.byType(AppBar), findsOneWidget);
     await finish(tester);
   });
 
@@ -131,18 +137,18 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(BottomSheet), findsOneWidget);
-    expect(find.byType(AppBar), findsOneWidget);
     await finish(tester);
   });
 
-  testWidgets('دكّة ثانية والشريط ظاهر: يختفي', (tester) async {
+  testWidgets('دكّة والشريط ظاهر: يختفي، ودكّة ثانية ترجّعه', (tester) async {
     await pumpReader(tester, page: 50);
-    await tester.tapAt(const Offset(3, 450));
-    await tester.pump();
     expect(find.byType(AppBar), findsOneWidget);
     await tester.tapAt(const Offset(3, 450));
     await tester.pump();
     expect(find.byType(AppBar), findsNothing);
+    await tester.tapAt(const Offset(3, 450));
+    await tester.pump();
+    expect(find.byType(AppBar), findsOneWidget);
     await finish(tester);
   });
 }

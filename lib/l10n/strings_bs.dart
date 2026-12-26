@@ -82,11 +82,11 @@ const Map<String, String> kStringsBs = {
   'about_version': 'Verzija {v}',
   'about_privacy': 'Politika privatnosti',
   'about_privacy_text':
-      'Aljoodi ne prikuplja nikakve lične podatke. Ne treba račun ni prijavu, i nema reklama ni praćenja.\n\n• Tekst Kur\'ana, zikrovi i namaska vremena čuvaju se u aplikaciji i rade bez interneta.\n• Internet se koristi samo kad ga ti zatražiš: učenja i radio, tefsiri i prijevodi, hadisi s objašnjenjima, knjige iz biblioteke i mushaf u bojama tedžvida. To dolazi iz otvorenih islamskih servisa, a mi im ne šaljemo ništa o tebi.\n• Lokacija (GPS) nije obavezna: koristi se jednom za izračun namaskih vremena i kible i ostaje na tvom uređaju. Umjesto toga možeš odabrati grad s liste.\n• Kompas se koristi samo za prikaz smjera kible i ništa se ne čuva.\n• Ako uključiš podsjetnik na dovu za vožnju, aplikacija samo primijeti kad se telefon spoji na Bluetooth automobila da bi prikazala dovu. Naziv uređaja ostaje na tvom telefonu i nikad se nigdje ne šalje.\n• Tvoje postavke, oznake, hatma i preuzimanja čuvaju se samo na tvom uređaju.\n• Podsjetnici, utišavanje za vrijeme namaza i vidžet na početnom ekranu rade na tvom uređaju.\n• Ako odabereš ezan iz datoteke na telefonu, kopija se čuva samo u folderu alarma na telefonu (Alarms/Aljoodi) i ostaje tamo dok je ne obrišeš u aplikaciji Aljoodi.\n• Glasovna provjera učenja (nije obavezna): mikrofon se traži samo kad dodirneš dugme za učenje. Govorni servis tvog telefona (npr. Google) pretvara tvoj glas u riječi; Aljoodi ne snima, ne čuva i ne šalje zvuk nigdje.\n• Ako je uključeno „Javi mi kad izađe ažuriranje“, aplikacija samo pita Google Play postoji li nova verzija.\n\nAko obrišeš aplikaciju, svi njeni podaci brišu se s tvog uređaja.',
+      "Aljoodi ne prikuplja nikakve lične podatke. Ne treba račun ni prijavu, i nema reklama ni praćenja.\n\n• Tekst Kur'ana, zikrovi i namaska vremena čuvaju se u aplikaciji i rade bez interneta.\n• Internet se koristi samo kad ga ti zatražiš: učenja i radio, tefsiri i prijevodi, hadisi s objašnjenjima, knjige iz biblioteke i mushaf u bojama tedžvida. To dolazi iz otvorenih islamskih servisa, a mi im ne šaljemo ništa o tebi.\n• Lokacija (GPS) nije obavezna: koristi se jednom za izračun namaskih vremena i kible i ostaje na tvom uređaju. Umjesto toga možeš odabrati grad s liste.\n• Kompas se koristi samo za prikaz smjera kible i ništa se ne čuva.\n• Ako uključiš podsjetnik na dovu za vožnju, aplikacija samo primijeti kad se telefon spoji na Bluetooth automobila da bi prikazala dovu. Naziv uređaja ostaje na tvom telefonu i nikad se nigdje ne šalje.\n• Tvoje postavke, oznake i hatma čuvaju se na tvom uređaju. Ako je Google rezervna kopija uključena na telefonu, Android može čuvati njihovu kopiju na tvom vlastitom Google računu da se vrate kad promijeniš telefon. Preuzimanja nisu uključena.\n• Podsjetnici, utišavanje za vrijeme namaza i vidžet na početnom ekranu rade na tvom uređaju.\n• Ako odabereš ezan iz datoteke na telefonu, kopija se čuva samo u folderu alarma na telefonu (Alarms/Aljoodi) i ostaje tamo dok je ne obrišeš u aplikaciji Aljoodi.\n• Glasovna provjera učenja (po izboru): mikrofon se traži samo kada pritisneš dugme za učenje. Tvoj glas u riječi pretvara ili govorna usluga telefona (npr. Google), ili model učenja koji preuzmeš i koji radi na samom telefonu. Aljoodi nikamo ne šalje tvoj glas; ako uključiš «Poslušaj svoje učenje», snimak se čuva samo na tvom telefonu.\n• Aplikacija pita Google Play postoji li nova verzija i, ako postoji, traži da je ažuriraš prije nastavka.\n\nAko obrišeš aplikaciju, svi njeni podaci brišu se s tvog uređaja.",
   'about_privacy_full': 'Cijela politika privatnosti',
   'about_sources': 'Izvori',
   'about_sources_text':
-      '• Tekst Kur\'ana: projekat Tanzil (Tanzil.net), pod licencom Creative Commons Attribution 3.0, prenesen doslovno bez izmjena.\n• Zikrovi: iz knjige Hisnul-muslim i hadiskih zbirki navedenih uz svaki zikr.\n• Učenja i radio: mp3quran.net. Zvuk ajeta, tefsiri, prijevodi i mushaf u bojama tedžvida: alquran.cloud.\n• Biblioteka: knjige sire i hadisa sa Wikisourcea (CC BY-SA); dodatni tefsiri iz biblioteke QUL preko projekta tafsir_api (MIT).\n• Hadisi i objašnjenja: Enciklopedija prevedenih poslaničkih hadisa, HadeethEnc.com.\n• Namaska vremena i kibla: biblioteka otvorenog koda Adhan (MIT licenca). Pretraga gradova: Open-Meteo i GeoNames.\n• Fontovi: Amiri i Tajawal, pod licencom SIL Open Font License.',
+      "• Tekst Kur'ana: projekat Tanzil (Tanzil.net), pod licencom Creative Commons Attribution 3.0, prenesen doslovno bez izmjena.\n• Zikrovi: iz knjige Hisnul-muslim i hadiskih zbirki navedenih uz svaki zikr.\n• Učenja, radio i prijenosi uživo: mp3quran.net. Zvuk svakog ajeta i mushaf u boji: alquran.cloud. Prijevodi značenja: QuranEnc.com (Enciklopedija Plemenitog Kur'ana), bez izmjena i s brojem verzije.\n• Biblioteka: knjige sire i hadisa s Wikizvornika (CC BY-SA); klasični tefsiri s Quranpedie (quranpedia.net); i El-Muhtesar s prijevodima, uz odobrenje Centra za tefsir, s QuranEnc.com bez izmjena i s brojem verzije.\n• Hadisi i objašnjenja: Enciklopedija prevedenih poslaničkih hadisa, HadeethEnc.com.\n• Provjera učenja bez interneta: model quran-asr-tiny (MIT licenca). Napomene o tedžvidu: model Tajweed v2 od HisnLabs (Apache-2.0 licenca).\n• Namaska vremena i kibla: biblioteka otvorenog koda Adhan (MIT licenca). Pretraga gradova: Open-Meteo i GeoNames.\n• Fontovi: Amiri i Tajawal, pod licencom SIL Open Font License.",
   'about_licenses': 'Licence otvorenog koda',
   'contact_title': 'Kontakt',
   'contact_link_soon': 'Ovaj link bit će uskoro dodan, inšallah',
@@ -371,7 +371,7 @@ const Map<String, String> kStringsBs = {
       'Ovaj tekst prvi put treba internet, a zatim ostaje sačuvan.',
   'edition_credit': 'Izvor: {name}',
   'source_alquran_cloud':
-      'Prijevodi i tefsiri s besplatnog servisa alquran.cloud; prava pripadaju njihovim autorima',
+      "Prijevodi s QuranEnc.com i tefsiri s Quranpedie (quranpedia.net); prava pripadaju vlasnicima",
   'bookmarks': 'Oznake',
   'bookmarks_n': 'Oznaka: {n}',
   'bookmarks_empty':
@@ -733,7 +733,7 @@ const Map<String, String> kStringsBs = {
   'lib_text_size': 'Veličina teksta',
   'lib_source_books': 'Izvor: Wikisource, tekstovi pod slobodnom licencom.',
   'lib_sources':
-      'Knjige su sa Wikisourcea, a dodatni tefsiri iz biblioteke QUL preko projekta tafsir_api. Sve su to stari tekstovi koji se mogu slobodno dijeliti.',
+      "Knjige su s Wikizvornika, klasični tefsiri s Quranpedie (quranpedia.net), a El-Muhtesar s QuranEnc.com. Sve se smije širiti, a aplikacija ne pripada nijednoj organizaciji.",
   'more_editions': 'Više',
   'qibla_your_heading': 'Tvoj telefon sada pokazuje {deg}° od sjevera',
   'qibla_offset_on': 'Ručna korekcija uključena: {deg}°',
@@ -1510,7 +1510,7 @@ const Map<String, String> kStringsBs = {
       'Fajl je stigao nepotpun ili izmijenjen, pa nije korišten. Molimo preuzmite ga ponovo.',
   'tarteel_wifi': 'Preuzima se samo jednom; najbolje preko Wi-Fi mreže.',
   'tarteel_credit':
-      'Model za prepoznavanje učenja: Tarteel AI, pod licencom Apache-2.0, pretvoren u format whisper.cpp. Zasnovan na OpenAI Whisper (MIT licenca).',
+      "Model za prepoznavanje učenja: quran-asr-tiny od Abdou na Hugging Faceu, MIT licenca. Radi na samom vašem telefonu, a vaš glas ga ne napušta.",
   'tarteel_fallback':
       'Tarteel se nije pokrenuo na ovom telefonu, pa smo prešli na uslugu telefona.',
   'recite_engine_google': 'Slušanje: usluga telefona',
@@ -1889,7 +1889,7 @@ const Map<String, String> kStringsBs = {
   "ramadan_settings_hint":
       "Automatski način, podešavanje dana, imsak i podsjetnici",
   "tarteel_settings": "Postavke tertila",
-  "tajweed_check": "Provjeri moj tedžvid",
+  "tajweed_check": "Testiraj moje učenje",
   "tajweed_check_hint":
       "Prouči ajet, a ja slušam: svaka riječ se označava za harekete, harfove, medd, gunne i kalkale. Radi bez interneta nakon preuzimanja.",
   "tajweed_download_hint":
@@ -1991,4 +1991,25 @@ const Map<String, String> kStringsBs = {
   "lock_swipe_up": "Prevuci gore",
   "lock_tasbeeh_page": "Sat i tespih",
   "lock_next_title": "Sljedeći namaz",
+  "home_all_sections": "Svi odjeljci",
+  "home_custom_hint2":
+      "Uključite prekidač da se odjeljak prikaže na početnoj; ostali su u „Svi odjeljci“. Povucite ručku za redoslijed.",
+  "ltile_tajweed": "Lekcije tedžvida",
+  "cd_look_title": "Boja odbrojavanja na početnoj",
+  "cd_look_current": "Kako jeste",
+  "cd_look_white": "Bijela",
+  "cd_look_strip": "Bijela na tamnoj traci",
+  "suggest_tr_title": "Predložite bolji prijevod",
+  "suggest_tr_hint":
+      "Otvara vašu e-poštu da nam pošaljete riječi aplikacije na svom jeziku onako kako vam se čine tačnije",
+  "a11y_speak_title": "Naglas čitaj broj tesbiha i smjer kible",
+  "a11y_speak_hint":
+      "Za korisnike čitača ekrana (TalkBack). Ništa se ne čuje ako je isključen",
+  "ptas_form_25": "25, 25, 25, 25 (s tehlilom)",
+  "tarteel_asr": "Model učenja ({mb} MB)",
+  "tarteel_asr_hint": "Lagan i brz, radi na većini telefona bez interneta.",
+  "live_credit": "Prijenos: {name}, putem mp3quran.net",
+  "art_look_title": "Slike zikrova nakon namaza",
+  "art_look_times": "Slike vremena namaza",
+  "art_look_classic": "Prethodne slike",
 };

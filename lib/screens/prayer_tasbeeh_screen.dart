@@ -30,27 +30,41 @@ class TasbeehForm {
 const _subhan = 'سُبْحَانَ اللَّهِ';
 const _hamd = 'الْحَمْدُ لِلَّهِ';
 const _akbar = 'اللَّهُ أَكْبَرُ';
+const _laIlah = 'لَا إِلَهَ إِلَّا اللَّهُ';
 const _tahlil =
     'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ';
 
-/// الصفات الثلاث. الأولى هي الافتراضية.
+/// الصفات الأربع. الأولى هي الافتراضية.
 const List<TasbeehForm> kPrayerTasbeehForms = [
-  TasbeehForm('f33', 'ptas_form_33', 'رواه مسلم', [
+  TasbeehForm('f33', 'ptas_form_33', 'رواه مسلم (٥٩٧) عن أبي هريرة', [
     TasbeehStep(_subhan, 33),
     TasbeehStep(_hamd, 33),
     TasbeehStep(_akbar, 33),
     TasbeehStep(_tahlil, 1),
   ]),
-  TasbeehForm('f34', 'ptas_form_34', 'رواه مسلم', [
+  TasbeehForm('f34', 'ptas_form_34', 'رواه مسلم (٥٩٦) عن كعب بن عجرة', [
     TasbeehStep(_subhan, 33),
     TasbeehStep(_hamd, 33),
     TasbeehStep(_akbar, 34),
   ]),
-  TasbeehForm('f10', 'ptas_form_10', 'رواه أبو داود والترمذي', [
-    TasbeehStep(_subhan, 10),
-    TasbeehStep(_hamd, 10),
-    TasbeehStep(_akbar, 10),
-  ]),
+  TasbeehForm(
+    'f10',
+    'ptas_form_10',
+    'رواه البخاري (٦٣٢٩) عن أبي هريرة، وأبو داود (٥٠٦٥) والترمذي (٣٤١٠) عن عبد الله بن عمرو، وصحّحه الألباني',
+    [TasbeehStep(_subhan, 10), TasbeehStep(_hamd, 10), TasbeehStep(_akbar, 10)],
+  ),
+  // أحمد ٢٦ ك١: «ضيفهن» (طريقة رابعة اختيارية، ويا دليلها)
+  TasbeehForm(
+    'f25',
+    'ptas_form_25',
+    'رواه النسائي (١٣٥٠) عن زيد بن ثابت و(١٣٥١) عن ابن عمر: «فاجعلوها خمسًا وعشرين واجعلوا فيها التهليل»، وحسّنه دار السلام',
+    [
+      TasbeehStep(_subhan, 25),
+      TasbeehStep(_hamd, 25),
+      TasbeehStep(_akbar, 25),
+      TasbeehStep(_laIlah, 25),
+    ],
+  ),
 ];
 
 /// تسبيح بعد الصلاة خطوة خطوة: كل ذكر بعدّاده، ولما يكمل ينتقل للي بعده.
@@ -154,7 +168,8 @@ class _PrayerTasbeehScreenState extends State<PrayerTasbeehScreen> {
             ],
           ),
           const SizedBox(height: 14),
-          if (s.tasbeehLook == 'jars') ...[
+          // الجرار ثلاث (تسبيح وتحميد وتكبير)؛ صفة الـ٢٥ بيها تهليل فتبين بالشريط
+          if (s.tasbeehLook == 'jars' && _form.id != 'f25') ...[
             TasbeehJars(
               counts: [
                 for (var i = 0; i < 3; i++)

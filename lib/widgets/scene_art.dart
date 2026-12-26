@@ -22,13 +22,12 @@ enum Scene {
 Scene sceneFor(String id) => switch (id) {
   'morning' || 'duha' => Scene.morning,
   'evening' || 'after_maghrib' => Scene.evening,
-  'sleep' || 'night' || 'waking' => Scene.night,
+  'sleep' || 'night' || 'waking' || 'after_isha' => Scene.night,
   'fajr' || 'after_fajr' => Scene.dawn,
   'adhan' ||
   'mosque' ||
   'after_dhuhr' ||
   'after_asr' ||
-  'after_isha' ||
   'in_prayer' => Scene.mosque,
   'wudu' => Scene.water,
   'travel' => Scene.travel,

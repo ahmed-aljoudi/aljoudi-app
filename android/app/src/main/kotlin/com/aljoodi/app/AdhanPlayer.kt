@@ -20,6 +20,7 @@ import android.media.session.PlaybackState
 import android.net.Uri
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import android.os.SystemClock
 import org.json.JSONArray
 import org.json.JSONObject
@@ -74,6 +75,17 @@ object AdhanAlarms {
             .maxByOrNull { it.optLong("t") }
     }
 
+    /** أذان وصل منبّهه متأخر (من دقيقتين لحد ٢٠ دقيقة بعد وقته): التلفون أخّره
+     *  لتوفير البطارية أو بعد إعادة تشغيل. ما نشغّل الأذان كامل متأخر، بس
+     *  نطلّع إشعار الأذان بصوته حتى ما يفوته الوقت بصمت (أحمد ٢٦ ك١). */
+    fun late(ctx: Context): JSONObject? {
+        val now = System.currentTimeMillis()
+        return fresh(ctx).filter { val t = it.optLong("t"); t <= now - 120_000 && t > now - LATE_MS }
+            .maxByOrNull { it.optLong("t") }
+    }
+
+    private const val LATE_MS = 20 * 60_000L
+
     private fun fireIntent(ctx: Context): PendingIntent {
         val i = Intent(ctx, AdhanReceiver::class.java).setAction(ACTION_FIRE)
         return PendingIntent.getBroadcast(
@@ -90,8 +102,10 @@ object AdhanAlarms {
         try {
             val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
             if (exact) {
-                // منبّه دقيق: الموبايل يسمح يبدي خدمة الأذان منه حتى بالخلفية
-                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, pi)
+                // منبّه بأعلى أولوية بأندرويد (مثل منبّه الساعة): ما يتأخر بتوفير
+                // البطارية، والموبايل يسمح يبدي خدمة الأذان منه حتى بالخلفية
+                val show = AdhanService.openApp(ctx)
+                am.setAlarmClock(AlarmManager.AlarmClockInfo(next, show), pi)
             } else {
                 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, pi)
             }
@@ -151,6 +165,18 @@ object AdhanAlarms {
 class AdhanReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         if (intent.action == AdhanAlarms.ACTION_FIRE) {
+            // التلفون يبقى صاحي لحد ما يبدي صوت الأذان (الخدمة تمسك قفلها بعدين)
+            try {
+                val pm = ctx.getSystemService(Context.POWER_SERVICE) as PowerManager
+                pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "aljoodi:adhan_start")
+                    .acquire(10_000L)
+            } catch (e: Exception) {
+            }
+            val late = if (AdhanAlarms.due(ctx) == null) AdhanAlarms.late(ctx) else null
+            if (late != null) {
+                AdhanAlarms.markFired(ctx, late.optLong("t"))
+                AdhanAlarms.fallback(ctx, late)
+            }
             val a = AdhanAlarms.due(ctx)
             if (a != null) {
                 AdhanAlarms.markFired(ctx, a.optLong("t"))
@@ -251,6 +277,8 @@ class AdhanService : Service() {
     private fun play(a: JSONObject): Boolean {
         return try {
             val mp = MediaPlayer()
+            // يبقى التلفون صاحي طول ما الأذان يشتغل، حتى والشاشة مطفية
+            mp.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK)
             mp.setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(if (a.optBoolean("loud")) AudioAttributes.USAGE_ALARM else AudioAttributes.USAGE_NOTIFICATION_EVENT)

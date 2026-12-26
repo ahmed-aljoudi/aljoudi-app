@@ -124,7 +124,11 @@ class _SurahListScreenState extends State<SurahListScreen> {
       appBar: JAppBar(
         title: Text(context.tr('quran_title')),
         actions: [
-          SectionSettingsScreen.button(context, 'quran'),
+          SectionSettingsScreen.button(
+            context,
+            'quran',
+            sectionKey: 'quran_title',
+          ),
           IconButton(
             tooltip: context.tr('go_to_page'),
             icon: const Icon(Icons.find_in_page),

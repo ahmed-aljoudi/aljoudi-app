@@ -276,7 +276,7 @@ const Map<String, String> kStringsEn = {
       'This text needs internet the first time, then it stays saved.',
   'edition_credit': 'Source: {name}',
   'source_alquran_cloud':
-      'Translations and tafsirs from the free alquran.cloud; rights belong to their authors',
+      "Translations from QuranEnc.com and tafsirs from Quranpedia (quranpedia.net); rights belong to their owners",
 
   // ---------- Bookmarks & khatma ----------
   'bookmarks': 'Bookmarks',
@@ -649,7 +649,7 @@ const Map<String, String> kStringsEn = {
   'lib_text_size': 'Text size',
   'lib_source_books': 'Source: Wikisource, freely licensed texts.',
   'lib_sources':
-      'Books come from Wikisource and the extra tafsirs from the QUL library via the tafsir_api project. All are old texts that may be shared freely.',
+      "Books come from Wikisource, the classical tafsirs from Quranpedia (quranpedia.net), and Al-Mukhtasar from QuranEnc.com. All may be shared, and the app is not affiliated with any organization.",
   'more_editions': 'More',
 
   'qibla_your_heading': 'Your phone now points {deg}° from north',
@@ -1429,7 +1429,7 @@ const Map<String, String> kStringsEn = {
       'The file arrived incomplete or changed, so it wasn\'t used. Please download it again.',
   'tarteel_wifi': 'It downloads only once; Wi‑Fi is best.',
   'tarteel_credit':
-      'Recitation recognition model: Tarteel AI, licensed under Apache-2.0, converted to whisper.cpp format. Based on OpenAI Whisper (MIT licence).',
+      "Recitation recognition model: quran-asr-tiny by Abdou on Hugging Face, MIT licence. It runs on your phone itself, and your voice never leaves it.",
   'tarteel_fallback':
       'Tarteel didn\'t start on this phone, so we switched to the phone service.',
   'recite_engine_google': 'Listening: phone service',
@@ -1815,7 +1815,7 @@ const Map<String, String> kStringsEn = {
   "ramadan_settings": "Ramadan settings",
   "ramadan_settings_hint": "Auto mode, day adjustment, imsak and reminders",
   "tarteel_settings": "Tarteel settings",
-  "tajweed_check": "Check my tajweed",
+  "tajweed_check": "Test my recitation",
   "tajweed_check_hint":
       "Recite an ayah and I will listen: each word is marked for vowels, letters, madd, ghunnah and qalqalah. Works offline after the download.",
   "tajweed_download_hint":
@@ -2046,7 +2046,7 @@ const Map<String, String> kStringsEn = {
   "sound_deleted": "Sound deleted",
   "sounds_restore": "Bring back deleted sounds ({n})",
   "soft_listen_twice": "Double-tap to play",
-  "ltile_tajweed": "Tajweed rules",
+  "ltile_tajweed": "Tajweed lessons",
   "lsec_tajweed_hint": "Detailed lessons with examples to hear",
   "tj_intro":
       "Each rule is explained with examples from the mushaf: the coloured word shows the rule, and the play button recites the ayah.",
@@ -2068,4 +2068,25 @@ const Map<String, String> kStringsEn = {
   "lockscreen_bg_hint":
       "If the Aljoodi lock screen sometimes disappears, let Aljoodi run in the background without battery limits",
   "lockscreen_bg_open": "Steps",
+  "home_all_sections": "All sections",
+  "home_custom_hint2":
+      "Switch on to show a section on the home screen; the rest are in “All sections”. Drag the handle to reorder.",
+  "cd_look_title": "Home countdown colour",
+  "cd_look_current": "As it is",
+  "cd_look_white": "White",
+  "cd_look_strip": "White on a dark strip",
+  "suggest_tr_title": "Suggest a better translation",
+  "suggest_tr_hint":
+      "Opens your email so you can send us the app’s words in your language as you see them best",
+  "a11y_speak_title": "Speak the tasbeeh count and qibla direction",
+  "a11y_speak_hint":
+      "For screen reader (TalkBack) users. Nothing is heard if the screen reader is off",
+  "ptas_form_25": "25, 25, 25, 25 (with tahlil)",
+  "tarteel_asr": "Recitation model ({mb} MB)",
+  "tarteel_asr_hint":
+      "Light and fast, and works on most phones without internet.",
+  "live_credit": "Broadcast from {name}, via mp3quran.net",
+  "art_look_title": "After-prayer adhkar pictures",
+  "art_look_times": "Prayer-time pictures",
+  "art_look_classic": "Previous pictures",
 };

@@ -6,7 +6,7 @@ import '../../theme/app_theme.dart';
 import '../../services/settings_service.dart';
 import '../settings_screen.dart' show SectionSettingsScreen;
 import '../../widgets/common.dart';
-import '../../widgets/scene_art.dart';
+import '../../widgets/prayer_scene_art.dart';
 import '../tasbeeh_screen.dart';
 import 'adhkar_list_screen.dart';
 import 'after_prayer_hub_screen.dart';
@@ -97,7 +97,11 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
       appBar: JAppBar(
         title: Text(context.tr('adhkar_title')),
         actions: [
-          SectionSettingsScreen.button(context, 'adhkar'),
+          SectionSettingsScreen.button(
+            context,
+            'adhkar',
+            sectionKey: 'adhkar_title',
+          ),
           IconButton(
             tooltip: context.tr(
               cards ? 'adhkar_view_list' : 'adhkar_view_cards',
@@ -243,7 +247,7 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
           leading: SizedBox(
             width: 56,
             height: 40,
-            child: SceneArt(sceneFor(c.id), radius: 10),
+            child: AdhkarArt(c.id, radius: 10),
           ),
           title: Text(c.titleFor(context.isAr)),
           subtitle: Text(
@@ -358,7 +362,7 @@ class _SceneCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: SizedBox(width: width, child: SceneArt(sceneFor(c.id))),
+              child: SizedBox(width: width, child: AdhkarArt(c.id)),
             ),
             const SizedBox(height: 6),
             Text(
@@ -399,7 +403,7 @@ class _DuaCard extends StatelessWidget {
             SizedBox(
               height: 120,
               width: width,
-              child: SceneArt(sceneFor(c.id), radius: 0),
+              child: AdhkarArt(c.id, radius: 0),
             ),
             Expanded(
               child: Padding(
@@ -599,7 +603,7 @@ class _HubCard extends StatelessWidget {
             Expanded(
               child: SizedBox(
                 width: width,
-                child: SceneArt(sceneFor('after_dhuhr')),
+                child: AdhkarArt('after_dhuhr'),
               ),
             ),
             const SizedBox(height: 6),

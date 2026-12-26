@@ -8,6 +8,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../l10n/strings.dart';
 import '../services/feel_service.dart';
 import '../services/notification_service.dart';
+import '../services/a11y_voice.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
@@ -186,6 +187,7 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
     final p = _phraseOf(s);
     tasbeehCount(s, p.key, target: tasbeehTargetFor(s, p));
     _beads.currentState?.slide();
+    A11yVoice.say(context, context.num(s.tasbeehCount(p.key)));
   }
 
   Future<void> _reset(SettingsService s) async {
@@ -395,6 +397,7 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
               child: Semantics(
                 button: true,
                 label: context.tr('tasbeeh_tap_label'),
+                value: context.num(count),
                 child: GestureDetector(
                   key: const ValueKey('tasbeeh_circle'),
                   onTap: () => _count(s),

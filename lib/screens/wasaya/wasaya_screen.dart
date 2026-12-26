@@ -59,7 +59,28 @@ class WasayaScreen extends StatelessWidget {
                         p.text,
                         reference: p.source,
                       ),
-                      child: PrayerProofView(p),
+                      child: Stack(
+                        children: [
+                          PrayerProofView(p),
+                          PositionedDirectional(
+                            end: 6,
+                            top: 0,
+                            child: IconButton(
+                              tooltip: context.tr('share'),
+                              icon: Icon(
+                                Icons.share_rounded,
+                                size: 20,
+                                color: AppColors.textSoft,
+                              ),
+                              onPressed: () => ShareService.shareText(
+                                context,
+                                p.text,
+                                reference: p.source,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                 ],
               ),

@@ -82,11 +82,11 @@ const Map<String, String> kStringsUz = {
   'about_version': 'Versiya {v}',
   'about_privacy': 'Maxfiylik siyosati',
   'about_privacy_text':
-      'Aljoodi hech qanday shaxsiy maʼlumot toʻplamaydi. U hisob yoki kirishni talab qilmaydi, unda reklama ham, kuzatuv ham yoʻq.\n\n• Qurʼon matni, zikrlar va namoz vaqtlari ilova ichida saqlanadi va internetsiz ishlaydi.\n• Internet faqat siz soʻraganingizda ishlatiladi: qiroatlar va radio, tafsirlar va tarjimalar, sharhli hadislar, kutubxona kitoblari va rangli tajvidli mushaf. Bular ochiq islomiy xizmatlardan olinadi va biz ularga siz haqingizda hech narsa yubormaymiz.\n• Joylashuv (GPS) ixtiyoriy: u namoz vaqtlari va qiblani hisoblash uchun bir marta ishlatiladi va qurilmangizda qoladi. Uning oʻrniga roʻyxatdan shahringizni tanlashingiz mumkin.\n• Kompas faqat qibla yoʻnalishini koʻrsatish uchun ishlatiladi, hech narsa saqlanmaydi.\n• Agar ulovga minish duosi eslatmasini yoqsangiz, ilova faqat telefoningiz avtomobil Bluetooth tizimiga ulanganini sezadi, toki duoni koʻrsatsin. Qurilma nomi telefoningizda qoladi va hech qayerga yuborilmaydi.\n• Sozlamalaringiz, xatchoʻplar, xatm va yuklab olinganlar faqat qurilmangizda saqlanadi.\n• Eslatmalar, namoz vaqtida ovozsiz rejim va bosh ekran vidjeti — barchasi oʻz qurilmangizda ishlaydi.\n• Agar telefoningizdagi fayldan azon tanlasangiz, uning nusxasi faqat telefoningizning budilniklar papkasida (Alarms/Aljoodi) saqlanadi va siz uni Aljoodi’da oʻchirmaguningizcha oʻsha yerda qoladi.\n• Ovozli qiroat tekshiruvi (ixtiyoriy): mikrofon faqat siz qiroat tugmasini bosganingizda soʻraladi. Telefoningizning nutqni aniqlash xizmati (masalan, Google) ovozingizni soʻzlarga aylantiradi; Aljoodi ovozni yozib olmaydi, saqlamaydi va hech qayerga yubormaydi.\n• Agar "Yangilanish chiqqanda xabar ber" yoqilgan boʻlsa, ilova faqat Google Play’dan yangi versiya bor-yoʻqligini soʻraydi.\n\nAgar ilovani oʻchirsangiz, uning barcha maʼlumotlari qurilmangizdan oʻchiriladi.',
+      "Aljoodi hech qanday shaxsiy maʼlumot toʻplamaydi. U hisob yoki kirishni talab qilmaydi, unda reklama ham, kuzatuv ham yoʻq.\n\n• Qurʼon matni, zikrlar va namoz vaqtlari ilova ichida saqlanadi va internetsiz ishlaydi.\n• Internet faqat siz soʻraganingizda ishlatiladi: qiroatlar va radio, tafsirlar va tarjimalar, sharhli hadislar, kutubxona kitoblari va rangli tajvidli mushaf. Bular ochiq islomiy xizmatlardan olinadi va biz ularga siz haqingizda hech narsa yubormaymiz.\n• Joylashuv (GPS) ixtiyoriy: u namoz vaqtlari va qiblani hisoblash uchun bir marta ishlatiladi va qurilmangizda qoladi. Uning oʻrniga roʻyxatdan shahringizni tanlashingiz mumkin.\n• Kompas faqat qibla yoʻnalishini koʻrsatish uchun ishlatiladi, hech narsa saqlanmaydi.\n• Agar ulovga minish duosi eslatmasini yoqsangiz, ilova faqat telefoningiz avtomobil Bluetooth tizimiga ulanganini sezadi, toki duoni koʻrsatsin. Qurilma nomi telefoningizda qoladi va hech qayerga yuborilmaydi.\n• Sozlamalaringiz, belgilaringiz va xatmingiz qurilmangizda saqlanadi. Telefonda Google zaxirasi yoqilgan boʻlsa, telefon almashtirganda qaytishi uchun Android ularning nusxasini oʻzingizning Google hisobingizda saqlashi mumkin. Yuklab olinganlar kirmaydi.\n• Eslatmalar, namoz vaqtida ovozsiz rejim va bosh ekran vidjeti — barchasi oʻz qurilmangizda ishlaydi.\n• Agar telefoningizdagi fayldan azon tanlasangiz, uning nusxasi faqat telefoningizning budilniklar papkasida (Alarms/Aljoodi) saqlanadi va siz uni Aljoodi’da oʻchirmaguningizcha oʻsha yerda qoladi.\n• Ovoz bilan tilovatni tekshirish (ixtiyoriy): mikrofon ruxsati faqat tilovat tugmasini bosganingizda soʻraladi. Ovozingizni soʻzga yo telefonning nutq xizmati (masalan, Google), yoki siz yuklab olgan va telefonning oʻzida ishlaydigan tilovat modeli aylantiradi. Aljoodi ovozingizni hech qayerga yubormaydi; «Tilovatingizni tinglang» yoqilsa, yozuv faqat telefoningizda saqlanadi.\n• Ilova Google Play’dan yangi versiya bor-yoʻqligini soʻraydi, bor boʻlsa davom etishdan oldin yangilashingizni soʻraydi.\n\nAgar ilovani oʻchirsangiz, uning barcha maʼlumotlari qurilmangizdan oʻchiriladi.",
   'about_privacy_full': 'Toʻliq maxfiylik siyosati',
   'about_sources': 'Manbalar',
   'about_sources_text':
-      '• Qurʼon matni: Tanzil loyihasi (Tanzil.net), Creative Commons Attribution 3.0 litsenziyasi asosida, hech bir oʻzgarishsiz harfma-harf koʻchirilgan.\n• Zikrlar: "Hisnul-muslim" kitobidan va har bir zikr ostida nomi keltirilgan hadis kitoblaridan.\n• Qiroatlar va radio: mp3quran.net. Oyatlar audiosi, tafsirlar, tarjimalar va rangli tajvidli mushaf: alquran.cloud.\n• Kutubxona: Wikisource’dan siyrat va hadis kitoblari (CC BY-SA); qoʻshimcha tafsirlar QUL kutubxonasidan tafsir_api loyihasi orqali (MIT).\n• Hadislar va sharhlar: Tarjima qilingan nabaviy hadislar ensiklopediyasi, HadeethEnc.com.\n• Namoz vaqtlari va qibla: ochiq manbali Adhan kutubxonasi (MIT litsenziyasi). Shahar qidiruvi: Open-Meteo va GeoNames.\n• Shriftlar: Amiri va Tajawal, SIL Open Font License asosida.',
+      "• Qurʼon matni: Tanzil loyihasi (Tanzil.net), Creative Commons Attribution 3.0 litsenziyasi asosida, hech bir oʻzgarishsiz harfma-harf koʻchirilgan.\n• Zikrlar: \"Hisnul-muslim\" kitobidan va har bir zikr ostida nomi keltirilgan hadis kitoblaridan.\n• Tilovatlar, radio va jonli efirlar: mp3quran.net. Har oyat ovozi va rangli mushaf: alquran.cloud. Maʼnolar tarjimalari: QuranEnc.com (Qurʼoni Karim ensiklopediyasi), oʻzgartirishsiz va versiya raqami bilan.\n• Kutubxona: siyrat va hadis kitoblari Vikimanbadan (CC BY-SA); qadimgi tafsirlar Quranpedia (quranpedia.net) dan; «al-Muxtasar» va uning tarjimalari Tafsir markazi roziligi bilan QuranEnc.com dan oʻzgartirishsiz va versiya raqami bilan.\n• Hadislar va sharhlar: Tarjima qilingan nabaviy hadislar ensiklopediyasi, HadeethEnc.com.\n• Internetsiz tilovatni tekshirish: quran-asr-tiny modeli (MIT litsenziyasi). Tajvid izohlari: HisnLabs’ning Tajweed v2 modeli (Apache-2.0 litsenziyasi).\n• Namoz vaqtlari va qibla: ochiq manbali Adhan kutubxonasi (MIT litsenziyasi). Shahar qidiruvi: Open-Meteo va GeoNames.\n• Shriftlar: Amiri va Tajawal, SIL Open Font License asosida.",
   'about_licenses': 'Ochiq manbali litsenziyalar',
   'contact_title': 'Biz bilan aloqa',
   'contact_link_soon': 'Bu havola tez orada qoʻshiladi, inshoalloh',
@@ -373,7 +373,7 @@ const Map<String, String> kStringsUz = {
       'Bu matn birinchi marta internet talab qiladi, keyin saqlanib qoladi.',
   'edition_credit': 'Manba: {name}',
   'source_alquran_cloud':
-      'Tarjima va tafsirlar bepul alquran.cloud’dan; huquqlar ularning mualliflariga tegishli',
+      "Tarjimalar QuranEnc.com dan, tafsirlar Quranpedia (quranpedia.net) dan; huquqlar egalariga tegishli",
   'bookmarks': 'Xatchoʻplar',
   'bookmarks_n': '{n} ta xatchoʻp',
   'bookmarks_empty':
@@ -740,7 +740,7 @@ const Map<String, String> kStringsUz = {
   'lib_text_size': 'Matn oʻlchami',
   'lib_source_books': 'Manba: Wikisource, erkin litsenziyali matnlar.',
   'lib_sources':
-      'Kitoblar Wikisource’dan, qoʻshimcha tafsirlar esa QUL kutubxonasidan tafsir_api loyihasi orqali olingan. Barchasi erkin ulashish mumkin boʻlgan qadimiy matnlar.',
+      "Kitoblar Vikimanbadan, qadimgi tafsirlar Quranpedia (quranpedia.net) dan, «al-Muxtasar» QuranEnc.com dan. Hammasini tarqatish mumkin, ilova hech qanday tashkilotga tegishli emas.",
   'more_editions': 'Yana',
   'qibla_your_heading': 'Telefoningiz hozir shimoldan {deg}° ga qaragan',
   'qibla_offset_on': 'Qoʻlda tuzatish yoqilgan: {deg}°',
@@ -1527,7 +1527,7 @@ const Map<String, String> kStringsUz = {
       'Fayl to\'liq emas yoki o\'zgargan holda keldi, shuning uchun ishlatilmadi. Iltimos, qayta yuklab oling.',
   'tarteel_wifi': 'Faqat bir marta yuklanadi; Wi-Fi orqali yaxshiroq.',
   'tarteel_credit':
-      'Qiroatni tanish modeli: Tarteel AI, Apache-2.0 litsenziyasi ostida, whisper.cpp formatiga o\'tkazilgan. OpenAI Whisper asosida (MIT litsenziyasi).',
+      "Tilovatni tanish modeli: Hugging Face’dagi Abdou’ning quran-asr-tiny modeli, MIT litsenziyasi. Telefoningizning oʻzida ishlaydi, ovozingiz undan chiqmaydi.",
   'tarteel_fallback':
       'Tarteel bu telefonda ishga tushmadi, shuning uchun telefon xizmatiga o\'tdik.',
   'recite_engine_google': 'Tinglash: telefon xizmati',
@@ -1906,7 +1906,7 @@ const Map<String, String> kStringsUz = {
   "ramadan_settings": "Ramazon sozlamalari",
   "ramadan_settings_hint": "Avto rejim, kun tuzatish, imsok va eslatmalar",
   "tarteel_settings": "Tartil sozlamalari",
-  "tajweed_check": "Tajvidimni tekshirish",
+  "tajweed_check": "Tilovatimni sinash",
   "tajweed_check_hint":
       "Bir oyat o‘qing, men tinglayman: har bir so‘z harakatlar, harflar, madd, g‘unna va qalqala bo‘yicha belgilanadi. Yuklab olingandan so‘ng internetsiz ishlaydi.",
   "tajweed_download_hint":
@@ -2010,4 +2010,26 @@ const Map<String, String> kStringsUz = {
   "lock_swipe_up": "Yuqoriga suring",
   "lock_tasbeeh_page": "Soat va tasbeh",
   "lock_next_title": "Keyingi namoz",
+  "home_all_sections": "Barcha boʻlimlar",
+  "home_custom_hint2":
+      "Boʻlimni bosh sahifada koʻrsatish uchun kalitni yoqing; qolganlari «Barcha boʻlimlar»da. Tartiblash uchun dastagidan torting.",
+  "ltile_tajweed": "Tajvid darslari",
+  "cd_look_title": "Bosh sahifadagi teskari sanoq rangi",
+  "cd_look_current": "Avvalgidek",
+  "cd_look_white": "Oq",
+  "cd_look_strip": "Toʻq tasma ustida oq",
+  "suggest_tr_title": "Yaxshiroq tarjima taklif qiling",
+  "suggest_tr_hint":
+      "Ilova soʻzlarini oʻz tilingizda toʻgʻriroq koʻrinishda bizga yuborish uchun pochtangizni ochadi",
+  "a11y_speak_title": "Tasbeh sonini va qibla yoʻnalishini ovozda aytish",
+  "a11y_speak_hint":
+      "Ekran oʻqigichdan (TalkBack) foydalanuvchilar uchun. U oʻchiq boʻlsa, hech narsa eshitilmaydi",
+  "ptas_form_25": "25, 25, 25, 25 (tahlil bilan)",
+  "tarteel_asr": "Tilovat modeli ({mb} MB)",
+  "tarteel_asr_hint":
+      "Yengil va tez, internetsiz koʻpchilik telefonlarda ishlaydi.",
+  "live_credit": "Efir: {name}, mp3quran.net orqali",
+  "art_look_title": "Namozdan keyingi zikrlar rasmlari",
+  "art_look_times": "Namoz vaqti rasmlari",
+  "art_look_classic": "Oldingi rasmlar",
 };

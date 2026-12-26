@@ -12,11 +12,13 @@ const String _basmala = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ ا
 // ============================================================
 const List<Dhikr> kWaking = [
   Dhikr(
+    grade: 'رواه البخاري (٦٣١٢) ومسلم (٢٧١١)',
     text:
         'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ.',
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٣٤٠١) وقال: حسن',
     text:
         'الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ.',
     source: 'رواه الترمذي',
@@ -25,6 +27,7 @@ const List<Dhikr> kWaking = [
 
 const List<Dhikr> kWakingMore = [
   Dhikr(
+    grade: 'رواه البخاري (١١٥٤)',
     title: 'إذا استيقظ في الليل',
     titleEn: 'On waking during the night',
     text:
@@ -34,6 +37,7 @@ const List<Dhikr> kWakingMore = [
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١٨٣)',
     title: 'أواخر سورة آل عمران',
     titleEn: 'The last verses of Al Imran',
     prefix: _basmala,
@@ -48,6 +52,7 @@ const List<Dhikr> kWakingMore = [
 // ============================================================
 const List<Dhikr> kAdhan = [
   Dhikr(
+    grade: 'رواه البخاري (٦١٣) ومسلم (٣٨٥)',
     title: 'ترديد الأذان',
     titleEn: 'Repeating after the muezzin',
     instruction:
@@ -56,6 +61,7 @@ const List<Dhikr> kAdhan = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٣٨٦)',
     title: 'بعد تشهّد المؤذن',
     titleEn: 'After the muezzin\'s testimony',
     text:
@@ -64,6 +70,7 @@ const List<Dhikr> kAdhan = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٣٨٤)',
     title: 'بعد انتهاء الأذان',
     titleEn: 'When the adhan ends',
     instruction: 'تصلّي على النبي ﷺ:',
@@ -72,6 +79,7 @@ const List<Dhikr> kAdhan = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٦١٤)',
     title: 'دعاء الوسيلة',
     titleEn: 'Asking for al-Wasilah',
     text:
@@ -80,6 +88,7 @@ const List<Dhikr> kAdhan = [
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٥٢١) والترمذي (٢١٢)، وصحّحه الألباني',
     title: 'بين الأذان والإقامة',
     titleEn: 'Between the adhan and the iqamah',
     instruction: 'تدعو لنفسك بما تحب، فهذا وقت إجابة:',
@@ -93,6 +102,8 @@ const List<Dhikr> kAdhan = [
 // ============================================================
 const List<Dhikr> kWudu = [
   Dhikr(
+    grade:
+        'رواه البخاري (١٤٢) ومسلم (٣٧٥)، وزيادة «بسم الله» عند الترمذي (٦٠٦) وضعّفها محقّق دار السلام',
     title: 'قبل دخول الخلاء',
     titleEn: 'Before entering the toilet',
     text:
@@ -100,18 +111,21 @@ const List<Dhikr> kWudu = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٣٠) والترمذي (٧)، وصحّحه الألباني',
     title: 'بعد الخروج من الخلاء',
     titleEn: 'After leaving the toilet',
     text: 'غُفْرَانَكَ.',
     source: 'رواه أبو داود والترمذي وابن ماجه',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (١٠١)، وصحّحه الألباني',
     title: 'قبل الوضوء',
     titleEn: 'Before wudu',
     text: 'بِسْمِ اللَّهِ.',
     source: 'رواه أبو داود وابن ماجه',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٢٣٤)',
     title: 'بعد الوضوء',
     titleEn: 'After wudu',
     text:
@@ -120,6 +134,7 @@ const List<Dhikr> kWudu = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٥٥) وقال: في إسناده اضطراب',
     text:
         'اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.',
     source: 'رواه الترمذي',
@@ -128,6 +143,7 @@ const List<Dhikr> kWudu = [
 
 const List<Dhikr> kWuduMore = [
   Dhikr(
+    grade: 'رواه النسائي في عمل اليوم والليلة',
     text:
         'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.',
     instruction: 'بعد الوضوء.',
@@ -140,6 +156,7 @@ const List<Dhikr> kWuduMore = [
 // ============================================================
 const List<Dhikr> kMosque = [
   Dhikr(
+    grade: 'رواه مسلم (٧٦٣)',
     title: 'في الطريق إلى المسجد',
     titleEn: 'On the way to the mosque',
     text:
@@ -147,6 +164,7 @@ const List<Dhikr> kMosque = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٤٦٦)، وصحّحه الألباني',
     title: 'دخول المسجد',
     titleEn: 'Entering the mosque',
     instruction: 'تقدّم رجلك اليمنى وتقول:',
@@ -155,11 +173,14 @@ const List<Dhikr> kMosque = [
     source: 'رواه أبو داود',
   ),
   Dhikr(
+    grade:
+        'رواه مسلم (٧١٣) وأبو داود (٤٦٥)، و«بسم الله» عند ابن السني (٨٨) وحسّنه الألباني',
     text:
         'بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.',
     source: 'رواه مسلم وابن السني',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٧١٣) وأبو داود (٤٦٥)',
     title: 'الخروج من المسجد',
     titleEn: 'Leaving the mosque',
     instruction: 'تقدّم رجلك اليسرى وتقول:',
@@ -171,6 +192,7 @@ const List<Dhikr> kMosque = [
 
 const List<Dhikr> kMosqueMore = [
   Dhikr(
+    grade: 'رواه البخاري (٤٤٤) ومسلم (٧١٤)',
     title: 'تحية المسجد',
     titleEn: 'Greeting the mosque',
     text:
@@ -184,6 +206,7 @@ const List<Dhikr> kMosqueMore = [
 // ============================================================
 const List<Dhikr> kInPrayer = [
   Dhikr(
+    grade: 'رواه أبو داود (٧٧٥)، وصحّحه الألباني',
     title: 'دعاء الاستفتاح',
     titleEn: 'Opening supplication',
     text:
@@ -191,6 +214,8 @@ const List<Dhikr> kInPrayer = [
     source: 'رواه أبو داود والترمذي والنسائي وابن ماجه',
   ),
   Dhikr(
+    grade:
+        'رواه أبو داود (٨٧١) وصحّحه الألباني، وأما ذكر الثلاث ففي أبي داود (٨٨٦) وضعّفه الألباني',
     title: 'في الركوع',
     titleEn: 'In ruku',
     text: 'سُبْحَانَ رَبِّيَ الْعَظِيمِ.',
@@ -198,6 +223,7 @@ const List<Dhikr> kInPrayer = [
     source: 'رواه أبو داود والترمذي والنسائي وابن ماجه',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٧٩٩)',
     title: 'بعد الرفع من الركوع',
     titleEn: 'Rising from ruku',
     text:
@@ -206,6 +232,8 @@ const List<Dhikr> kInPrayer = [
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade:
+        'رواه أبو داود (٨٧١) وصحّحه الألباني، وأما ذكر الثلاث ففي أبي داود (٨٨٦) وضعّفه الألباني',
     title: 'في السجود',
     titleEn: 'In sujud',
     text: 'سُبْحَانَ رَبِّيَ الْأَعْلَى.',
@@ -213,12 +241,15 @@ const List<Dhikr> kInPrayer = [
     source: 'رواه أبو داود والترمذي والنسائي وابن ماجه',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٨٧٤)، وصحّحه الألباني',
     title: 'بين السجدتين',
     titleEn: 'Between the two prostrations',
     text: 'رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي.',
     source: 'رواه أبو داود والنسائي عن حذيفة — صحيح',
   ),
   Dhikr(
+    grade:
+        'رواه الترمذي (٢٨٤) وضعّفه محقّق دار السلام، ورواه أبو داود (٨٥٠) بلفظ «وعافني» بدل «واجبرني» وحسّنه الألباني',
     title: 'وكذلك بين السجدتين',
     titleEn: 'Also between the two prostrations',
     text:
@@ -228,6 +259,7 @@ const List<Dhikr> kInPrayer = [
     source: 'رواه أبو داود (٨٥٠) والترمذي (٢٨٤) وابن ماجه (٨٩٨) عن ابن عباس',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٨٣١) ومسلم (٤٠٢)',
     title: 'التشهد',
     titleEn: 'Tashahhud',
     text:
@@ -235,6 +267,7 @@ const List<Dhikr> kInPrayer = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٣٣٧٠)',
     title: 'الصلاة على النبي ﷺ بعد التشهد',
     titleEn: 'Blessings on the Prophet ﷺ',
     text:
@@ -242,6 +275,7 @@ const List<Dhikr> kInPrayer = [
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١٣٧٧) ومسلم (٥٨٨)',
     title: 'قبل السلام',
     titleEn: 'Before the salam',
     text:
@@ -252,6 +286,7 @@ const List<Dhikr> kInPrayer = [
 
 const List<Dhikr> kInPrayerMore = [
   Dhikr(
+    grade: 'رواه مسلم (٤٨٢)',
     title: 'أقرب ما يكون العبد من ربه',
     titleEn: 'Closest to his Lord',
     text:
@@ -260,6 +295,7 @@ const List<Dhikr> kInPrayerMore = [
     source: 'رواه مسلم (٤٨٢) عن أبي هريرة',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٤٨٦)',
     title: 'دعاء في السجود',
     titleEn: 'A supplication in sujud',
     text:
@@ -267,6 +303,7 @@ const List<Dhikr> kInPrayerMore = [
     source: 'رواه مسلم (٤٨٦) عن عائشة',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٧٤٤) ومسلم (٥٩٨)',
     title: 'استفتاح آخر',
     titleEn: 'Another opening',
     text:
@@ -274,6 +311,7 @@ const List<Dhikr> kInPrayerMore = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٧٩٤) ومسلم (٤٨٤)',
     title: 'في الركوع والسجود',
     titleEn: 'In ruku and sujud',
     text:
@@ -281,12 +319,14 @@ const List<Dhikr> kInPrayerMore = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٤٨٧)',
     title: 'في الركوع والسجود',
     titleEn: 'In ruku and sujud',
     text: 'سُبُّوحٌ قُدُّوسٌ، رَبُّ الْمَلَائِكَةِ وَالرُّوحِ.',
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٤٨٣)',
     title: 'دعاء في السجود',
     titleEn: 'A supplication in sujud',
     text:
@@ -295,6 +335,7 @@ const List<Dhikr> kInPrayerMore = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٨٣٤) ومسلم (٢٧٠٥)',
     title: 'دعاء قبل السلام',
     titleEn: 'Before the salam',
     text:
@@ -308,12 +349,14 @@ const List<Dhikr> kInPrayerMore = [
 // ============================================================
 const List<Dhikr> kAfterPrayerMore = [
   Dhikr(
+    grade: 'رواه البخاري (٢٨٢٢)',
     text:
         'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبُخْلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ أَنْ أُرَدَّ إِلَى أَرْذَلِ الْعُمُرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ.',
     instruction: 'كان النبي ﷺ يتعوّذ بهن دبر الصلاة.',
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٧٠٩)',
     text: 'رَبِّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.',
     source: 'رواه مسلم',
   ),
@@ -324,6 +367,7 @@ const List<Dhikr> kAfterPrayerMore = [
 // ============================================================
 const List<Dhikr> kFajr = [
   Dhikr(
+    grade: 'رواه مسلم (٦٥٦)',
     title: 'فضل صلاة الفجر',
     titleEn: 'The reward of Fajr',
     text:
@@ -331,12 +375,14 @@ const List<Dhikr> kFajr = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٦٥٧)',
     title: 'بذمّة الله',
     titleEn: 'Under Allah\'s protection',
     text: 'مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ.',
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٥٧٤) ومسلم (٦٣٥)',
     title: 'البردان',
     titleEn: 'The two cool prayers',
     text: 'مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ.',
@@ -344,6 +390,7 @@ const List<Dhikr> kFajr = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'سورة الإسراء: ٧٨',
     title: 'قرآن الفجر',
     titleEn: 'The Quran of Fajr',
     quran: QuranRef(17, 78),
@@ -351,6 +398,7 @@ const List<Dhikr> kFajr = [
     source: 'سورة الإسراء: ٧٨',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٦٤٨)',
     title: 'تشهدها الملائكة',
     titleEn: 'Witnessed by the angels',
     text:
@@ -359,6 +407,7 @@ const List<Dhikr> kFajr = [
     source: 'رواه البخاري (٦٤٨) عن أبي هريرة',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٧٢٥)',
     title: 'سنّة الفجر',
     titleEn: 'The sunnah of Fajr',
     text: 'رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا.',
@@ -367,6 +416,7 @@ const List<Dhikr> kFajr = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١١٦٩) ومسلم (٧٢٤)',
     title: 'ما كان يتركها',
     titleEn: 'He never left them',
     text:
@@ -374,6 +424,7 @@ const List<Dhikr> kFajr = [
     source: 'رواه البخاري (١١٦٩) ومسلم (٧٢٤) عن عائشة',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١١٧١) ومسلم (٧٢٤)',
     title: 'ركعتان خفيفتان',
     titleEn: 'Two light rak\'as',
     text:
@@ -383,6 +434,7 @@ const List<Dhikr> kFajr = [
     source: 'رواه البخاري (١١٧١) ومسلم (٧٢٤) عن عائشة',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١١٦٠)',
     title: 'بعد سنّة الفجر',
     titleEn: 'After the sunnah of Fajr',
     text:
@@ -390,6 +442,7 @@ const List<Dhikr> kFajr = [
     source: 'رواه البخاري (١١٦٠) عن عائشة',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٧٦٣)',
     title: 'في الطريق إلى صلاة الفجر',
     titleEn: 'On the way to Fajr',
     text:
@@ -397,6 +450,8 @@ const List<Dhikr> kFajr = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade:
+        'رواه الترمذي (٣٤٧٤) بعد الفجر وقال: حسن غريب صحيح، و(٣٥٣٤) بعد المغرب وقال: حسن غريب',
     title: 'بعد صلاة الفجر',
     titleEn: 'After Fajr',
     text:
@@ -405,12 +460,14 @@ const List<Dhikr> kFajr = [
     source: 'رواه الترمذي',
   ),
   Dhikr(
+    grade: 'رواه ابن ماجه (٩٢٥)',
     text:
         'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',
     instruction: 'بعد السلام من صلاة الفجر.',
     source: 'رواه ابن ماجه',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٢٧٢٦)',
     text:
         'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.',
     count: 3,
@@ -418,6 +475,7 @@ const List<Dhikr> kFajr = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٥٨٦) وقال: حسن غريب، وضعّفه محقّق دار السلام',
     title: 'الجلوس للشروق',
     titleEn: 'Sitting until sunrise',
     text:
@@ -431,6 +489,7 @@ const List<Dhikr> kFajr = [
 // ============================================================
 const List<Dhikr> kDuha = [
   Dhikr(
+    grade: 'رواه مسلم (٧٢٠)',
     title: 'صدقة عن كل مفصل',
     titleEn: 'Charity for every joint',
     text:
@@ -438,6 +497,7 @@ const List<Dhikr> kDuha = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١١٧٨) ومسلم (٧٢١)',
     title: 'وصية النبي ﷺ',
     titleEn: 'The Prophet\'s advice ﷺ',
     text:
@@ -445,6 +505,7 @@ const List<Dhikr> kDuha = [
     source: 'رواه البخاري ومسلم عن أبي هريرة رضي الله عنه',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٧٤٨)',
     title: 'أفضل وقتها',
     titleEn: 'Its best time',
     text: 'صَلَاةُ الْأَوَّابِينَ حِينَ تَرْمَضُ الْفِصَالُ.',
@@ -459,6 +520,7 @@ const List<Dhikr> kDuha = [
 // ============================================================
 const List<Dhikr> kNight = [
   Dhikr(
+    grade: 'رواه البخاري (١١٤٥) ومسلم (٧٥٨)',
     title: 'الثلث الأخير من الليل',
     titleEn: 'The last third of the night',
     text:
@@ -466,18 +528,21 @@ const List<Dhikr> kNight = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (١١٦٣)',
     title: 'فضل قيام الليل',
     titleEn: 'The virtue of night prayer',
     text: 'أَفْضَلُ الصَّلَاةِ بَعْدَ الْفَرِيضَةِ صَلَاةُ اللَّيْلِ.',
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'سورة الإسراء: ٧٩',
     title: 'التهجد بالقرآن',
     titleEn: 'Night prayer in the Quran',
     quran: QuranRef(17, 79),
     source: 'سورة الإسراء: ٧٩',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١١٥٤)',
     title: 'إذا استيقظ في الليل',
     titleEn: 'On waking during the night',
     text:
@@ -486,6 +551,7 @@ const List<Dhikr> kNight = [
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١١٢٠) ومسلم (٧٦٩)',
     title: 'دعاء استفتاح قيام الليل',
     titleEn: 'Opening of the night prayer',
     text:
@@ -493,6 +559,7 @@ const List<Dhikr> kNight = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (١٤٢٥) والترمذي (٤٦٤)، وصحّحه الألباني',
     title: 'دعاء القنوت في الوتر',
     titleEn: 'Qunut in witr',
     text:
@@ -500,6 +567,7 @@ const List<Dhikr> kNight = [
     source: 'رواه أبو داود والترمذي والنسائي',
   ),
   Dhikr(
+    grade: 'رواه النسائي (١٧٣٢)',
     title: 'بعد السلام من الوتر',
     titleEn: 'After the witr',
     text: 'سُبْحَانَ الْمَلِكِ الْقُدُّوسِ.',
@@ -511,6 +579,7 @@ const List<Dhikr> kNight = [
 
 const List<Dhikr> kNightMore = [
   Dhikr(
+    grade: 'رواه البخاري (١٨٣)',
     title: 'أواخر سورة آل عمران',
     titleEn: 'The last verses of Al Imran',
     prefix: _basmala,
@@ -519,12 +588,14 @@ const List<Dhikr> kNightMore = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٩٩٨) ومسلم (٧٥١)',
     title: 'آخر صلاة الليل',
     titleEn: 'End the night with witr',
     text: 'اجْعَلُوا آخِرَ صَلَاتِكُمْ بِاللَّيْلِ وِتْرًا.',
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٩٩٠) ومسلم (٧٤٩)',
     title: 'طريقة قيام الليل والوتر',
     titleEn: 'How to pray at night and witr',
     text:
@@ -534,6 +605,7 @@ const List<Dhikr> kNightMore = [
     source: 'رواه البخاري (٩٩٠) ومسلم (٧٤٩) عن ابن عمر',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١١٤٧) ومسلم (٧٣٨)',
     title: 'عدد ركعاته ﷺ',
     titleEn: 'How many rak\'as he prayed',
     text:
@@ -541,6 +613,7 @@ const List<Dhikr> kNightMore = [
     source: 'رواه البخاري (١١٤٧) ومسلم (٧٣٨) عن عائشة',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٧٥٥)',
     title: 'أول الليل أو آخره',
     titleEn: 'Early or late in the night',
     text:
@@ -554,6 +627,7 @@ const List<Dhikr> kNightMore = [
 // ============================================================
 const List<Dhikr> kHome = [
   Dhikr(
+    grade: 'رواه أبو داود (٥٠٩٥) والترمذي (٣٤٢٦)، وصحّحه الألباني',
     title: 'الخروج من البيت',
     titleEn: 'Leaving home',
     text:
@@ -562,11 +636,13 @@ const List<Dhikr> kHome = [
     source: 'رواه أبو داود والترمذي',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٥٠٩٤)، وصحّحه الألباني',
     text:
         'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ.',
     source: 'رواه أبو داود والترمذي والنسائي وابن ماجه',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٥٠٩٦)، وضعّفه الألباني',
     title: 'دخول البيت',
     titleEn: 'Entering home',
     text:
@@ -578,6 +654,7 @@ const List<Dhikr> kHome = [
 
 const List<Dhikr> kHomeMore = [
   Dhikr(
+    grade: 'رواه مسلم (٢٠١٨)',
     title: 'ذكر الله عند الدخول والأكل',
     titleEn: 'Remembering Allah on entering and eating',
     text: 'بِسْمِ اللَّهِ.',
@@ -592,18 +669,21 @@ const List<Dhikr> kHomeMore = [
 // ============================================================
 const List<Dhikr> kFood = [
   Dhikr(
+    grade: 'رواه أبو داود (٣٧٦٧)، وصحّحه الألباني',
     title: 'قبل الأكل',
     titleEn: 'Before eating',
     text: 'بِسْمِ اللَّهِ.',
     source: 'رواه أبو داود والترمذي',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٣٧٦٧) والترمذي (١٨٥٨)، وصحّحه الألباني',
     title: 'إذا نسيت التسمية',
     titleEn: 'If you forgot to say Bismillah',
     text: 'بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ.',
     source: 'رواه أبو داود والترمذي',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٤٠٢٣) والترمذي (٣٤٥٨)، وحسّنه الألباني',
     title: 'بعد الأكل',
     titleEn: 'After eating',
     text:
@@ -612,6 +692,7 @@ const List<Dhikr> kFood = [
     source: 'رواه أبو داود والترمذي وابن ماجه',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٢٠٤٢)',
     title: 'دعاء الضيف لأهل البيت',
     titleEn: 'The guest\'s supplication for the hosts',
     text:
@@ -619,6 +700,7 @@ const List<Dhikr> kFood = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٢٣٥٧)، وحسّنه الألباني',
     title: 'عند الإفطار',
     titleEn: 'When breaking the fast',
     text:
@@ -626,6 +708,7 @@ const List<Dhikr> kFood = [
     source: 'رواه أبو داود',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٤٠٢٣)، وحسّنه الألباني',
     title: 'لبس الثوب',
     titleEn: 'Putting on clothes',
     text:
@@ -636,6 +719,7 @@ const List<Dhikr> kFood = [
 
 const List<Dhikr> kFoodMore = [
   Dhikr(
+    grade: 'رواه أبو داود (٣٨٥٤)، وصحّحه الألباني',
     title: 'إذا أفطر عند ناس',
     titleEn: 'Breaking the fast at someone\'s home',
     text:
@@ -643,6 +727,7 @@ const List<Dhikr> kFoodMore = [
     source: 'رواه أبو داود',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٤٠٢٠) والترمذي (١٧٦٧)، وصحّحه الألباني',
     title: 'لبس ثوب جديد',
     titleEn: 'Wearing something new',
     text:
@@ -656,18 +741,21 @@ const List<Dhikr> kFoodMore = [
 // ============================================================
 const List<Dhikr> kWeather = [
   Dhikr(
+    grade: 'رواه البخاري (١٠٣٢)',
     title: 'عند نزول المطر',
     titleEn: 'When it rains',
     text: 'اللَّهُمَّ صَيِّبًا نَافِعًا.',
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٨٤٦) ومسلم (٧١)',
     title: 'بعد المطر',
     titleEn: 'After rain',
     text: 'مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ.',
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٥٠٩٧) وابن ماجه (٣٧٢٧)، وصحّحه الألباني',
     title: 'إذا هبّت الريح',
     titleEn: 'When the wind blows',
     text:
@@ -675,22 +763,27 @@ const List<Dhikr> kWeather = [
     source: 'رواه أبو داود وابن ماجه',
   ),
   Dhikr(
+    grade:
+        'من فعل عبد الله بن الزبير رضي الله عنهما، رواه البخاري في الأدب المفرد (٧٢٣)، ورواه مالك في الموطأ من فعل ابنه عامر',
     title: 'عند الرعد',
     titleEn: 'On hearing thunder',
     text:
         'سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ، وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ.',
-    source: 'رواه مالك في الموطأ عن عبد الله بن الزبير رضي الله عنهما',
+    source:
+        'أثر عن عبد الله بن الزبير رضي الله عنهما (من فعله، ليس حديثًا عن النبي ﷺ)، رواه البخاري في الأدب المفرد (٧٢٣)',
   ),
 ];
 
 const List<Dhikr> kWeatherMore = [
   Dhikr(
+    grade: 'رواه البخاري (١٠١٤) ومسلم (٨٩٧)',
     title: 'طلب المطر',
     titleEn: 'Asking for rain',
     text: 'اللَّهُمَّ أَغِثْنَا، اللَّهُمَّ أَغِثْنَا، اللَّهُمَّ أَغِثْنَا.',
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١٠١٤) ومسلم (٨٩٧)',
     title: 'إذا كثر المطر وخيف منه',
     titleEn: 'When rain is too heavy',
     text:
@@ -698,6 +791,7 @@ const List<Dhikr> kWeatherMore = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٣٤٥١) وقال: حسن غريب، وضعّفه محقّق دار السلام',
     title: 'رؤية الهلال',
     titleEn: 'Seeing the new moon',
     text:
@@ -711,12 +805,14 @@ const List<Dhikr> kWeatherMore = [
 // ============================================================
 const List<Dhikr> kSick = [
   Dhikr(
+    grade: 'رواه البخاري (٥٦٥٦)',
     title: 'زيارة المريض',
     titleEn: 'Visiting the sick',
     text: 'لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللَّهُ.',
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٣١٠٦) والترمذي (٢٠٨٣)، وصحّحه الألباني',
     text:
         'أَسْأَلُ اللَّهَ الْعَظِيمَ، رَبَّ الْعَرْشِ الْعَظِيمِ، أَنْ يَشْفِيَكَ.',
     count: 7,
@@ -724,6 +820,7 @@ const List<Dhikr> kSick = [
     source: 'رواه أبو داود والترمذي',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٥٧٤٣) ومسلم (٢١٩١)',
     title: 'رقية المريض',
     titleEn: 'Ruqyah for the sick',
     text:
@@ -731,6 +828,7 @@ const List<Dhikr> kSick = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٢٢٠٢)',
     title: 'إذا أحسّ بوجع',
     titleEn: 'When feeling pain',
     instruction:
@@ -740,6 +838,7 @@ const List<Dhikr> kSick = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٩١٨)',
     title: 'عند المصيبة',
     titleEn: 'When afflicted',
     text:
@@ -747,6 +846,7 @@ const List<Dhikr> kSick = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٩٦٣)',
     title: 'الدعاء للميت',
     titleEn: 'Supplication for the deceased',
     instruction: 'في صلاة الجنازة ولأي ميت (وللمرأة تقول: لها):',
@@ -755,6 +855,7 @@ const List<Dhikr> kSick = [
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (١٢٨٤) ومسلم (٩٢٣)',
     title: 'تعزية أهل الميت',
     titleEn: 'Consoling the bereaved',
     instruction: 'قالها النبي ﷺ لابنته حين كان ولدها يحتضر:',
@@ -766,6 +867,7 @@ const List<Dhikr> kSick = [
 
 const List<Dhikr> kSickMore = [
   Dhikr(
+    grade: 'رواه الترمذي (٣٤٣٢) وقال: حسن غريب، وضعّفه محقّق دار السلام',
     title: 'إذا رأى مبتلى',
     titleEn: 'On seeing someone afflicted',
     instruction: 'يقولها في سرّه:',
@@ -780,12 +882,14 @@ const List<Dhikr> kSickMore = [
 // ============================================================
 const List<Dhikr> kOccasions = [
   Dhikr(
+    grade: 'رواه البخاري (٣٢٨٢) ومسلم (٢٦١٠)',
     title: 'عند الغضب',
     titleEn: 'When angry',
     text: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ.',
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٦٢٢٤)',
     title: 'العطاس',
     titleEn: 'Sneezing',
     text: 'الْحَمْدُ لِلَّهِ.',
@@ -794,6 +898,7 @@ const List<Dhikr> kOccasions = [
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٣٤٣٣) وأبو داود (٤٨٥٩)، وصحّحه الألباني',
     title: 'كفارة المجلس',
     titleEn: 'At the end of a gathering',
     text:
@@ -802,6 +907,7 @@ const List<Dhikr> kOccasions = [
     source: 'رواه الترمذي وأبو داود',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٢٠٣٥) وقال: حسن جيد غريب',
     title: 'لمن صنع إليك معروفًا',
     titleEn: 'To someone who did you a favour',
     text: 'جَزَاكَ اللَّهُ خَيْرًا.',
@@ -809,18 +915,21 @@ const List<Dhikr> kOccasions = [
     source: 'رواه الترمذي',
   ),
   Dhikr(
+    grade: 'رواه ابن ماجه (٣٨٠٣)، وضعّفه محقّق دار السلام',
     title: 'إذا رأى ما يفرحه',
     titleEn: 'On seeing something pleasing',
     text: 'الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ.',
     source: 'رواه ابن ماجه',
   ),
   Dhikr(
+    grade: 'رواه ابن ماجه (٣٨٠٣)، وضعّفه محقّق دار السلام',
     title: 'إذا رأى ما يكره',
     titleEn: 'On seeing something displeasing',
     text: 'الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ.',
     source: 'رواه ابن ماجه',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٢١٣٠) والترمذي (١٠٩١)، وصحّحه الألباني',
     title: 'تهنئة المتزوج',
     titleEn: 'Congratulating the newly married',
     text:
@@ -828,6 +937,7 @@ const List<Dhikr> kOccasions = [
     source: 'رواه أبو داود والترمذي',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٣٣٧١)',
     title: 'تعويذ الأولاد',
     titleEn: 'Seeking protection for children',
     instruction:
@@ -840,12 +950,14 @@ const List<Dhikr> kOccasions = [
 
 const List<Dhikr> kOccasionsMore = [
   Dhikr(
+    grade: 'رواه البخاري (٣٣٤٦) ومسلم (٢٨٨٠)',
     title: 'عند الفزع',
     titleEn: 'When startled',
     text: 'لَا إِلَهَ إِلَّا اللَّهُ.',
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٢٨٣) ومسلم (٣٧١)',
     title: 'عند التعجب',
     titleEn: 'When amazed',
     text: 'سُبْحَانَ اللَّهِ.',
@@ -858,6 +970,7 @@ const List<Dhikr> kOccasionsMore = [
 // ============================================================
 const List<Dhikr> kDistress = [
   Dhikr(
+    grade: 'رواه أحمد، وصحّحه الألباني',
     title: 'دعاء الهم والحزن',
     titleEn: 'For worry and sadness',
     text:
@@ -866,11 +979,13 @@ const List<Dhikr> kDistress = [
     source: 'رواه أحمد',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٦٣٦٣)',
     text:
         'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.',
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٦٣٤٦) ومسلم (٢٧٣٠)',
     title: 'دعاء الكرب',
     titleEn: 'For distress',
     text:
@@ -878,11 +993,13 @@ const List<Dhikr> kDistress = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (٥٠٩٠)، وحسّن الألباني إسناده',
     text:
         'اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ.',
     source: 'رواه أبو داود',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٣٥٠٥)',
     title: 'دعوة ذي النون',
     titleEn: 'The supplication of Yunus',
     text:
@@ -891,6 +1008,7 @@ const List<Dhikr> kDistress = [
     source: 'رواه الترمذي',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (١٥٢٥)، وصحّحه الألباني',
     text: 'اللَّهُ اللَّهُ رَبِّي لَا أُشْرِكُ بِهِ شَيْئًا.',
     source: 'رواه أبو داود',
   ),
@@ -898,11 +1016,13 @@ const List<Dhikr> kDistress = [
 
 const List<Dhikr> kDistressMore = [
   Dhikr(
+    grade: 'رواه البخاري (٤٥٦٣)',
     text: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ.',
     instruction: 'قالها إبراهيم عليه السلام وقالها محمد ﷺ.',
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٣٥٦٣) وقال: حسن غريب',
     title: 'لقضاء الدَّين',
     titleEn: 'For settling a debt',
     text:
@@ -910,6 +1030,7 @@ const List<Dhikr> kDistressMore = [
     source: 'رواه الترمذي',
   ),
   Dhikr(
+    grade: 'رواه ابن حبان (٢٤٢٧) وابن السني (٣٥١)، وصحّحه ابن حجر',
     title: 'إذا تعسّر عليه أمر',
     titleEn: 'When something is difficult',
     text:
@@ -923,12 +1044,14 @@ const List<Dhikr> kDistressMore = [
 // ============================================================
 const List<Dhikr> kIstighfar = [
   Dhikr(
+    grade: 'رواه أبو داود (١٥١٧) والترمذي (٣٥٧٧)، وصحّحه الألباني',
     text:
         'أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ.',
     virtue: 'غُفر له وإن كان فرّ من الزحف.',
     source: 'رواه أبو داود والترمذي',
   ),
   Dhikr(
+    grade: 'رواه أبو داود (١٥١٦) والترمذي (٣٤٣٤)، وصحّحه الألباني',
     text:
         'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ.',
     count: 100,
@@ -936,12 +1059,14 @@ const List<Dhikr> kIstighfar = [
     source: 'رواه أبو داود والترمذي',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٢٧٠٢)',
     text: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.',
     count: 100,
     virtue: 'توبوا إلى الله، فإني أتوب في اليوم إليه مئة مرة.',
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٣٥١٣) وابن ماجه (٣٨٥٠) وقال الترمذي: حسن صحيح',
     text: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي.',
     instruction: 'علّمه النبي ﷺ لعائشة رضي الله عنها لليلة القدر.',
     source: 'رواه الترمذي وابن ماجه',
@@ -950,6 +1075,7 @@ const List<Dhikr> kIstighfar = [
 
 const List<Dhikr> kIstighfarMore = [
   Dhikr(
+    grade: 'رواه أبو داود (١٥٢١) والترمذي (٤٠٦)، وصحّحه الألباني',
     title: 'إذا أذنب',
     titleEn: 'After a sin',
     text:
@@ -963,12 +1089,14 @@ const List<Dhikr> kIstighfarMore = [
 // ============================================================
 const List<Dhikr> kTasbih = [
   Dhikr(
+    grade: 'رواه البخاري (٦٤٠٥) ومسلم (٢٦٩١)',
     text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.',
     count: 100,
     virtue: 'حُطّت خطاياه وإن كانت مثل زبد البحر.',
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٣٢٩٣) ومسلم (٢٦٩١)',
     text:
         'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
     count: 100,
@@ -977,23 +1105,27 @@ const List<Dhikr> kTasbih = [
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٦٤٠٦) ومسلم (٢٦٩٤)',
     text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ.',
     virtue:
         'كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن.',
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٢١٣٧)',
     text:
         'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ.',
     virtue: 'أحبّ الكلام إلى الله.',
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٤٢٠٥) ومسلم (٢٧٠٤)',
     text: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.',
     virtue: 'كنز من كنوز الجنة.',
     source: 'رواه البخاري ومسلم',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٢٦٩٨)',
     text: 'سُبْحَانَ اللَّهِ.',
     count: 100,
     virtue: 'تُكتب له ألف حسنة، أو تُحط عنه ألف خطيئة.',
@@ -1003,11 +1135,13 @@ const List<Dhikr> kTasbih = [
 
 const List<Dhikr> kTasbihMore = [
   Dhikr(
+    grade: 'رواه الترمذي (٣٤٦٤) وقال: حسن صحيح غريب، وضعّفه محقّق دار السلام',
     text: 'سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ.',
     virtue: 'غُرست له نخلة في الجنة.',
     source: 'رواه الترمذي',
   ),
   Dhikr(
+    grade: 'رواه أحمد وابن خزيمة، وصحّحه الألباني',
     title: 'أكثر من ذكر الليل مع النهار',
     titleEn: 'More than remembering Allah night and day',
     text:
@@ -1020,11 +1154,13 @@ const List<Dhikr> kTasbihMore = [
         'رواه أحمد والنسائي في الكبرى وابن خزيمة عن أبي أمامة — صححه الألباني (الصحيحة ٢٥٧٨، صحيح الترغيب ١٥٧٥)',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٢٢٣)',
     text:
         'الْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ، وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلَآنِ مَا بَيْنَ السَّمَاوَاتِ وَالْأَرْضِ.',
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٣٣٨٣) وابن ماجه (٣٨٠٠) وقال الترمذي: حسن غريب',
     text:
         'أَفْضَلُ الذِّكْرِ لَا إِلَهَ إِلَّا اللَّهُ، وَأَفْضَلُ الدُّعَاءِ الْحَمْدُ لِلَّهِ.',
     source: 'رواه الترمذي وابن ماجه',
@@ -1036,6 +1172,7 @@ const List<Dhikr> kTasbihMore = [
 // ============================================================
 const List<Dhikr> kGreatCounts = [
   Dhikr(
+    grade: 'رواه مسلم (٢٧٢٦)',
     title: 'أثقل من ذكر الصبح كله',
     titleEn: 'Heavier than a whole morning of dhikr',
     text:
@@ -1046,12 +1183,14 @@ const List<Dhikr> kGreatCounts = [
     source: 'رواه مسلم (٢٧٢٦) عن جويرية',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٢٧٢٦)',
     text:
         'سُبْحَانَ اللَّهِ عَدَدَ خَلْقِهِ، سُبْحَانَ اللَّهِ رِضَا نَفْسِهِ، سُبْحَانَ اللَّهِ زِنَةَ عَرْشِهِ، سُبْحَانَ اللَّهِ مِدَادَ كَلِمَاتِهِ.',
     instruction: 'لفظ آخر للحديث نفسه، اختر ما يعجبك.',
     source: 'رواه مسلم (٢٧٢٦) عن جويرية',
   ),
   Dhikr(
+    grade: 'رواه أحمد وابن خزيمة، وصحّحه الألباني',
     title: 'أكثر من ذكر الليل مع النهار',
     titleEn: 'More than remembering Allah night and day',
     text:
@@ -1062,6 +1201,7 @@ const List<Dhikr> kGreatCounts = [
         'رواه أحمد والنسائي في الكبرى وابن خزيمة عن أبي أمامة — صححه الألباني (الصحيحة ٢٥٧٨، صحيح الترغيب ١٥٧٥)',
   ),
   Dhikr(
+    grade: 'رواه أحمد وابن خزيمة، وصحّحه الألباني',
     text:
         'الْحَمْدُ لِلَّهِ عَدَدَ مَا خَلَقَ، الْحَمْدُ لِلَّهِ مِلْءَ مَا خَلَقَ، الْحَمْدُ لِلَّهِ عَدَدَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، الْحَمْدُ لِلَّهِ مِلْءَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، الْحَمْدُ لِلَّهِ عَدَدَ مَا أَحْصَى كِتَابُهُ، الْحَمْدُ لِلَّهِ مِلْءَ مَا أَحْصَى كِتَابُهُ، الْحَمْدُ لِلَّهِ عَدَدَ كُلِّ شَيْءٍ، الْحَمْدُ لِلَّهِ مِلْءَ كُلِّ شَيْءٍ.',
     instruction: 'وفي الحديث نفسه: «وتقول: الحمد لله مثل ذلك».',
@@ -1075,6 +1215,7 @@ const List<Dhikr> kGreatCounts = [
 // ============================================================
 const List<Dhikr> kSalawat = [
   Dhikr(
+    grade: 'رواه البخاري (٣٣٧٠)',
     title: 'الصلاة الإبراهيمية',
     titleEn: 'The Ibrahimic blessing',
     text:
@@ -1082,12 +1223,14 @@ const List<Dhikr> kSalawat = [
     source: 'رواه البخاري',
   ),
   Dhikr(
+    grade: 'رواه مسلم (٤٠٨)',
     text: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.',
     count: 10,
     virtue: 'من صلّى عليّ واحدة صلّى الله عليه عشراً.',
     source: 'رواه مسلم',
   ),
   Dhikr(
+    grade: 'رواه البخاري (٣٣٦٩) ومسلم (٤٠٧)',
     text:
         'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ.',
     source: 'رواه البخاري ومسلم',
@@ -1096,6 +1239,7 @@ const List<Dhikr> kSalawat = [
 
 const List<Dhikr> kSalawatMore = [
   Dhikr(
+    grade: 'رواه أبو داود (١٠٤٧)، وصحّحه الألباني',
     title: 'يوم الجمعة',
     titleEn: 'On Friday',
     text:
@@ -1103,11 +1247,13 @@ const List<Dhikr> kSalawatMore = [
     source: 'رواه أبو داود',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٤٨٤) وقال: حسن غريب',
     text:
         'إِنَّ أَوْلَى النَّاسِ بِي يَوْمَ الْقِيَامَةِ أَكْثَرُهُمْ عَلَيَّ صَلَاةً.',
     source: 'رواه الترمذي وحسّنه',
   ),
   Dhikr(
+    grade: 'رواه الترمذي (٣٥٤٦) وقال: حسن صحيح غريب',
     text: 'الْبَخِيلُ مَنْ ذُكِرْتُ عِنْدَهُ فَلَمْ يُصَلِّ عَلَيَّ.',
     source: 'رواه الترمذي',
   ),
@@ -1118,6 +1264,7 @@ const List<Dhikr> kSalawatMore = [
 // ============================================================
 const List<Dhikr> kIstikhara = [
   Dhikr(
+    grade: 'رواه البخاري (٦٣٨٢)',
     title: 'دعاء الاستخارة',
     titleEn: 'Istikhara',
     instruction:

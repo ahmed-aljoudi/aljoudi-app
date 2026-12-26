@@ -83,11 +83,11 @@ const Map<String, String> kStringsSq = {
   'about_version': 'Versioni {v}',
   'about_privacy': 'Politika e privatësisë',
   'about_privacy_text':
-      'Aljoodi nuk mbledh asnjë të dhënë personale. Nuk kërkon llogari apo hyrje dhe nuk ka reklama ose gjurmim.\n\n• Teksti i Kuranit, dhikret dhe kohët e namazit ruhen brenda aplikacionit dhe punojnë pa internet.\n• Interneti përdoret vetëm kur e kërkoni ju: recitimet dhe radioja, tefsiret dhe përkthimet, hadithet me shpjegime, librat e bibliotekës dhe Mus\'hafi me ngjyra sipas texhvidit. Këto vijnë nga shërbime të hapura islame dhe ne nuk u dërgojmë asgjë për ju.\n• Vendndodhja (GPS) është opsionale: përdoret një herë për të llogaritur kohët e namazit dhe kiblën dhe mbetet në pajisjen tuaj. Mund ta zgjidhni qytetin nga lista në vend të saj.\n• Busulla përdoret vetëm për të treguar drejtimin e kiblës dhe nuk ruhet asgjë.\n• Nëse aktivizoni kujtesën e duasë së udhëtimit, aplikacioni vetëm vëren kur telefoni lidhet me Bluetooth-in e makinës për të shfaqur duanë. Emri i pajisjes mbetet në telefonin tuaj dhe nuk dërgohet askund.\n• Cilësimet, shënuesit, hatmja dhe shkarkimet ruhen vetëm në pajisjen tuaj.\n• Kujtesat, heshtja gjatë namazit dhe vegla e ekranit kryesor punojnë të gjitha në pajisjen tuaj.\n• Nëse zgjidhni një ezan nga një skedar në telefon, një kopje ruhet vetëm në dosjen e alarmeve të telefonit (Alarms/Aljoodi) dhe qëndron aty derisa ta fshini në Aljoodi.\n• Kontrolli i leximit me zë (opsional): mikrofoni kërkohet vetëm kur prekni butonin e leximit. Shërbimi i të folurit i telefonit (si Google) e kthen zërin tuaj në fjalë; Aljoodi nuk e regjistron, nuk e ruan dhe nuk e dërgon zërin askund.\n• Nëse «Më njofto kur del një përditësim» është aktiv, aplikacioni vetëm pyet Google Play nëse ka version të ri.\n\nNëse e fshini aplikacionin, të gjitha të dhënat e tij hiqen nga pajisja juaj.',
+      "Aljoodi nuk mbledh asnjë të dhënë personale. Nuk kërkon llogari apo hyrje dhe nuk ka reklama ose gjurmim.\n\n• Teksti i Kuranit, dhikret dhe kohët e namazit ruhen brenda aplikacionit dhe punojnë pa internet.\n• Interneti përdoret vetëm kur e kërkoni ju: recitimet dhe radioja, tefsiret dhe përkthimet, hadithet me shpjegime, librat e bibliotekës dhe Mus'hafi me ngjyra sipas texhvidit. Këto vijnë nga shërbime të hapura islame dhe ne nuk u dërgojmë asgjë për ju.\n• Vendndodhja (GPS) është opsionale: përdoret një herë për të llogaritur kohët e namazit dhe kiblën dhe mbetet në pajisjen tuaj. Mund ta zgjidhni qytetin nga lista në vend të saj.\n• Busulla përdoret vetëm për të treguar drejtimin e kiblës dhe nuk ruhet asgjë.\n• Nëse aktivizoni kujtesën e duasë së udhëtimit, aplikacioni vetëm vëren kur telefoni lidhet me Bluetooth-in e makinës për të shfaqur duanë. Emri i pajisjes mbetet në telefonin tuaj dhe nuk dërgohet askund.\n• Cilësimet, shënuesit dhe hatmja jote ruhen në pajisjen tënde. Nëse rezervimi i Google është i ndezur në telefon, Android mund të mbajë një kopje të tyre në llogarinë tënde Google që të kthehen kur ndërron telefon. Shkarkimet nuk përfshihen.\n• Kujtesat, heshtja gjatë namazit dhe vegla e ekranit kryesor punojnë të gjitha në pajisjen tuaj.\n• Nëse zgjidhni një ezan nga një skedar në telefon, një kopje ruhet vetëm në dosjen e alarmeve të telefonit (Alarms/Aljoodi) dhe qëndron aty derisa ta fshini në Aljoodi.\n• Kontrolli zanor i leximit (sipas dëshirës): mikrofoni kërkohet vetëm kur shtyp butonin e leximit. Zërin tënd e kthen në fjalë ose shërbimi i të folurit i telefonit (si Google), ose modeli i leximit që shkarkon, i cili punon në vetë telefonin. Aljoodi nuk e dërgon zërin tënd askund; nëse ndez «Dëgjo leximin tënd», regjistrimi ruhet vetëm në telefonin tënd.\n• Aplikacioni pyet Google Play nëse ka version të ri dhe, nëse ka, të kërkon ta përditësosh para se të vazhdosh.\n\nNëse e fshini aplikacionin, të gjitha të dhënat e tij hiqen nga pajisja juaj.",
   'about_privacy_full': 'Politika e plotë e privatësisë',
   'about_sources': 'Burimet',
   'about_sources_text':
-      '• Teksti i Kuranit: projekti Tanzil (Tanzil.net), sipas licencës Creative Commons Attribution 3.0, i kopjuar fjalë për fjalë pa ndryshime.\n• Dhikret: nga libri Hisnul-Muslim dhe librat e hadithit të përmendur nën secilin dhikr.\n• Recitimet dhe radioja: mp3quran.net. Audio e ajeteve, tefsiret, përkthimet dhe Mus\'hafi me ngjyra: alquran.cloud.\n• Biblioteka: libra të sires dhe hadithit nga Wikisource (CC BY-SA); tefsiret shtesë nga biblioteka QUL përmes projektit tafsir_api (MIT).\n• Hadithet dhe shpjegimet: Enciklopedia e Haditheve Profetike të Përkthyera, HadeethEnc.com.\n• Kohët e namazit dhe kibla: biblioteka me kod të hapur Adhan (licenca MIT). Kërkimi i qyteteve: Open-Meteo dhe GeoNames.\n• Shkronjat: Amiri dhe Tajawal, sipas licencës SIL Open Font License.',
+      "• Teksti i Kuranit: projekti Tanzil (Tanzil.net), sipas licencës Creative Commons Attribution 3.0, i kopjuar fjalë për fjalë pa ndryshime.\n• Dhikret: nga libri Hisnul-Muslim dhe librat e hadithit të përmendur nën secilin dhikr.\n• Leximet, radiot dhe transmetimet drejtpërdrejt: mp3quran.net. Zëri i çdo ajeti dhe mushafi me ngjyra: alquran.cloud. Përkthimet e kuptimeve: QuranEnc.com (Enciklopedia e Kuranit Fisnik), pa ndryshime dhe me numrin e versionit.\n• Biblioteka: libra sire dhe hadithi nga Wikisource (CC BY-SA); tefsiret klasike nga Quranpedia (quranpedia.net); dhe El-Muhtesar me përkthimet e tij, me miratimin e Qendrës së Tefsirit, nga QuranEnc.com pa ndryshime dhe me numrin e versionit.\n• Hadithet dhe shpjegimet: Enciklopedia e Haditheve Profetike të Përkthyera, HadeethEnc.com.\n• Kontrolli i leximit pa internet: modeli quran-asr-tiny (licenca MIT). Shënimet e texhvidit: modeli Tajweed v2 i HisnLabs (licenca Apache-2.0).\n• Kohët e namazit dhe kibla: biblioteka me kod të hapur Adhan (licenca MIT). Kërkimi i qyteteve: Open-Meteo dhe GeoNames.\n• Shkronjat: Amiri dhe Tajawal, sipas licencës SIL Open Font License.",
   'about_licenses': 'Licencat me kod të hapur',
   'contact_title': 'Na kontaktoni',
   'contact_link_soon': 'Kjo lidhje do të shtohet së shpejti, inshallah',
@@ -374,7 +374,7 @@ const Map<String, String> kStringsSq = {
       'Ky tekst kërkon internet herën e parë, pastaj mbetet i ruajtur.',
   'edition_credit': 'Burimi: {name}',
   'source_alquran_cloud':
-      'Përkthimet dhe tefsiret nga alquran.cloud falas; të drejtat u përkasin autorëve të tyre',
+      "Përkthimet nga QuranEnc.com dhe tefsiret nga Quranpedia (quranpedia.net); të drejtat u përkasin pronarëve",
   'bookmarks': 'Shënuesit',
   'bookmarks_n': '{n} shënues',
   'bookmarks_empty':
@@ -736,7 +736,7 @@ const Map<String, String> kStringsSq = {
   'lib_text_size': 'Madhësia e tekstit',
   'lib_source_books': 'Burimi: Wikisource, tekste me licencë të lirë.',
   'lib_sources':
-      'Librat vijnë nga Wikisource dhe tefsiret shtesë nga biblioteka QUL përmes projektit tafsir_api. Të gjitha janë tekste të vjetra që mund të shpërndahen lirisht.',
+      "Librat vijnë nga Wikisource, tefsiret klasike nga Quranpedia (quranpedia.net) dhe El-Muhtesar nga QuranEnc.com. Të gjitha lejohen të shpërndahen, dhe aplikacioni nuk i përket asnjë organizate.",
   'more_editions': 'Më shumë',
   'qibla_your_heading': 'Telefoni juaj tani tregon {deg}° nga veriu',
   'qibla_offset_on': 'Korrigjimi manual aktiv: {deg}°',
@@ -1523,7 +1523,7 @@ const Map<String, String> kStringsSq = {
       'Skedari erdhi i paplotë ose i ndryshuar, prandaj nuk u përdor. Ju lutemi shkarkojeni sërish.',
   'tarteel_wifi': 'Shkarkohet vetëm një herë; më mirë me Wi-Fi.',
   'tarteel_credit':
-      'Modeli i njohjes së leximit: Tarteel AI, me licencë Apache-2.0, i konvertuar në formatin whisper.cpp. Bazuar në OpenAI Whisper (licenca MIT).',
+      "Modeli i njohjes së leximit: quran-asr-tiny nga Abdou në Hugging Face, licencë MIT. Punon në vetë telefonin tuaj dhe zëri juaj nuk del prej tij.",
   'tarteel_fallback':
       'Tarteel nuk u nis në këtë telefon, prandaj kaluam te shërbimi i telefonit.',
   'recite_engine_google': 'Dëgjimi: shërbimi i telefonit',
@@ -1902,7 +1902,7 @@ const Map<String, String> kStringsSq = {
   "ramadan_settings_hint":
       "Mënyra automatike, rregullimi i ditës, imsaku dhe kujtesat",
   "tarteel_settings": "Cilësimet e tertilit",
-  "tajweed_check": "Kontrollo texhvidin tim",
+  "tajweed_check": "Provo leximin tim",
   "tajweed_check_hint":
       "Lexo një ajet dhe unë dëgjoj: çdo fjalë shënohet për zanoret, shkronjat, meddin, gunnën dhe kalkalën. Punon pa internet pas shkarkimit.",
   "tajweed_download_hint":
@@ -2003,4 +2003,26 @@ const Map<String, String> kStringsSq = {
   "lock_swipe_up": "Rrëshqit lart",
   "lock_tasbeeh_page": "Ora dhe tesbihu",
   "lock_next_title": "Namazi i radhës",
+  "home_all_sections": "Të gjitha seksionet",
+  "home_custom_hint2":
+      "Ndizni çelësin për ta shfaqur një seksion në faqen kryesore; të tjerat janë te “Të gjitha seksionet”. Tërhiqni dorezën për renditje.",
+  "ltile_tajweed": "Mësime të texhvidit",
+  "cd_look_title": "Ngjyra e numërimit mbrapsht në faqen kryesore",
+  "cd_look_current": "Siç është",
+  "cd_look_white": "E bardhë",
+  "cd_look_strip": "E bardhë mbi shirit të errët",
+  "suggest_tr_title": "Propozoni një përkthim më të mirë",
+  "suggest_tr_hint":
+      "Hap emailin tuaj që të na dërgoni fjalët e aplikacionit në gjuhën tuaj ashtu siç ju duken më të sakta",
+  "a11y_speak_title": "Lexo me zë numrin e tesbihut dhe drejtimin e kibles",
+  "a11y_speak_hint":
+      "Për përdoruesit e lexuesit të ekranit (TalkBack). Nuk dëgjohet asgjë nëse është i fikur",
+  "ptas_form_25": "25, 25, 25, 25 (me tehlil)",
+  "tarteel_asr": "Modeli i leximit ({mb} MB)",
+  "tarteel_asr_hint":
+      "I lehtë dhe i shpejtë, punon në shumicën e telefonave pa internet.",
+  "live_credit": "Transmetim nga {name}, përmes mp3quran.net",
+  "art_look_title": "Fotot e dhikreve pas namazit",
+  "art_look_times": "Fotot e kohës së namazit",
+  "art_look_classic": "Fotot e mëparshme",
 };

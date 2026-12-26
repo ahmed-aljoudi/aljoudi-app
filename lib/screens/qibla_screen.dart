@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
 import '../l10n/strings.dart';
+import '../services/a11y_voice.dart';
 import '../services/compass_math.dart';
 import '../services/prayer_service.dart';
 import '../services/settings_service.dart';
@@ -300,6 +301,26 @@ class _QiblaScreenState extends State<QiblaScreen> {
       HapticFeedback.mediumImpact();
     }
     _wasAligned = aligned;
+    // قارئ الشاشة يقول الاتجاه إذا تغيّر (كل ثانيتين بالأكثر، إذا شغّله بنفسه)
+    if (widget.active && raw != null && !_noSensor) {
+      final say = context.tr(
+        aligned
+            ? 'qibla_aligned'
+            : diff > 0
+            ? 'qibla_turn_right'
+            : 'qibla_turn_left',
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          A11yVoice.say(
+            context,
+            say,
+            every: const Duration(seconds: 2),
+            onlyChange: true,
+          );
+        }
+      });
+    }
     final style = DialStyle.of(s.qiblaStyle);
     final size = (MediaQuery.of(context).size.width * 0.8).clamp(240.0, 360.0);
     final cityName = s.city.localName(context.lang);

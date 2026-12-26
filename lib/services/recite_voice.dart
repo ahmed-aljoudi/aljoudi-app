@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:isolate';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
 import 'package:record/record.dart';
-import 'package:whisper_ggml/whisper_ggml.dart';
 
+import 'tarteel_asr/fbank.dart';
 import 'voice_tape.dart';
 
 /// مصدر صوت للتسميع غير خدمة الموبايل (مثل نموذج ترتيل بدون نت).
@@ -75,6 +78,8 @@ class LiveTextFeed {
 }
 
 /// التسميع بنموذج ترتيل على الموبايل نفسه: الصوت ما يطلع من الجهاز.
+/// النموذج quran-asr-tiny (MIT) يسمع المقطع كله كل شوية ويرجّع نصه، ولما
+/// يسكت القارئ أو يطول المقطع (١٨ ثانية) نثبّت اللي انسمع ونبدي مقطع جديد.
 class TarteelVoice implements ReciteVoice {
   TarteelVoice(this.modelPath);
 
@@ -83,13 +88,27 @@ class TarteelVoice implements ReciteVoice {
   /// «اسمع تلاوتك»: إذا موجود، نفس الصوت ينحفظ بالملف (على الجهاز بس)
   VoiceTape? tape;
 
-  static final WhisperController _whisper = WhisperController();
+  static OrtSession? _session;
+  static String? _sessionPath;
+
+  /// للفحص: بدل النموذج (يرجّع النص اللي سمعه من العيّنات)
+  @visibleForTesting
+  static Future<String> Function(Float32List samples)? debugHear;
+
+  static const _maxSeg = asrSampleRate * 18;
+  static const _quietNeeded = asrSampleRate * 8 ~/ 10; // ٠.٨ ثانية سكوت
 
   AudioRecorder? _rec;
-  WhisperLiveSession? _session;
-  StreamSubscription<String>? _sub;
+  StreamSubscription<Uint8List>? _sub;
+  Timer? _tick;
   LiveTextFeed? _feed;
   bool _listening = false;
+  bool _busy = false;
+  var _seg = Float32List(0);
+  var _segLen = 0;
+  var _lastDecoded = 0;
+  var _quiet = 0;
+  String _committed = '';
 
   @override
   bool get listening => _listening;
@@ -100,30 +119,26 @@ class TarteelVoice implements ReciteVoice {
     _rec ??= AudioRecorder();
     try {
       if (!await _rec!.hasPermission()) return 'hifz_voice_perm';
+      await _load();
       final Stream<Uint8List> pcm = await _rec!.startStream(
         const RecordConfig(
           encoder: AudioEncoder.pcm16bits,
-          sampleRate: 16000,
+          sampleRate: asrSampleRate,
           numChannels: 1,
         ),
       );
-      final feed = _feed = LiveTextFeed(onText);
-      final t = tape;
-      _session = await _whisper.transcribeLive(
-        modelPath: modelPath,
-        pcm16Stream: t == null
-            ? pcm
-            : pcm.map((b) {
-                t.add(b);
-                return b;
-              }),
-        lang: 'ar',
-        // يبقى بالذاكرة حتى الإيقاف والرجوع يصير بسرعة
-        keepModelLoaded: true,
-      );
-      _sub = _session!.partials.listen(
-        feed.add,
+      _feed = LiveTextFeed(onText);
+      _committed = '';
+      _segLen = 0;
+      _lastDecoded = 0;
+      _quiet = 0;
+      _sub = pcm.listen(
+        _onPcm,
         onError: (Object e) => debugPrint('tarteel: $e'),
+      );
+      _tick = Timer.periodic(
+        const Duration(milliseconds: 900),
+        (_) => unawaited(_decode()),
       );
       _listening = true;
       return null;
@@ -134,26 +149,116 @@ class TarteelVoice implements ReciteVoice {
     }
   }
 
+  Future<void> _load() async {
+    if (debugHear != null) return;
+    if (_session != null && _sessionPath == modelPath) return;
+    await _session?.close();
+    _session = await OnnxRuntime().createSession(
+      modelPath,
+      options: OrtSessionOptions(intraOpNumThreads: 2),
+    );
+    _sessionPath = modelPath;
+  }
+
+  /// صوت الميكروفون (16 بت) لعيّنات بين -١ و١، ونعرف إذا القارئ ساكت
+  void _onPcm(Uint8List b) {
+    tape?.add(b);
+    final n = b.length ~/ 2;
+    if (n == 0) return;
+    if (_segLen + n > _seg.length) {
+      final bigger = Float32List((_segLen + n) * 2 + asrSampleRate);
+      bigger.setRange(0, _segLen, _seg);
+      _seg = bigger;
+    }
+    final v = ByteData.sublistView(b);
+    var sq = 0.0;
+    for (var i = 0; i < n; i++) {
+      final x = v.getInt16(i * 2, Endian.little) / 32768.0;
+      _seg[_segLen + i] = x;
+      sq += x * x;
+    }
+    _segLen += n;
+    final rms = math.sqrt(sq / n);
+    _quiet = rms < 0.012 ? _quiet + n : 0;
+  }
+
+  Future<String> _hear(Float32List samples) async {
+    final h = debugHear;
+    if (h != null) return h(samples);
+    final feats = await Isolate.run(() => asrFbank(samples));
+    final frames = feats.length ~/ asrBins;
+    if (frames < 10 || _session == null) return '';
+    final x = await OrtValue.fromList(feats, [1, frames, asrBins]);
+    final lens = await OrtValue.fromList(Int64List.fromList([frames]), [1]);
+    try {
+      final out = await _session!.run({'x': x, 'x_lens': lens});
+      final lp = out['log_probs'] ?? out.values.first;
+      final flat = await lp.asFlattenedList();
+      for (final v in out.values) {
+        await v.dispose();
+      }
+      final probs = [for (final v in flat) (v as num).toDouble()];
+      return asrDecode(probs, probs.length ~/ asrTokens.length);
+    } finally {
+      await x.dispose();
+      await lens.dispose();
+    }
+  }
+
+  /// يسمع المقطع الحالي ويرجّع كل الكلام من أول الجلسة
+  Future<void> _decode({bool last = false}) async {
+    final feed = _feed;
+    if (feed == null || _busy) return;
+    if (_segLen == _lastDecoded && !last) return;
+    _busy = true;
+    try {
+      final len = _segLen;
+      final samples = Float32List.sublistView(_seg, 0, len);
+      final text = len < asrSampleRate ~/ 4
+          ? ''
+          : await _hear(Float32List.fromList(samples));
+      _lastDecoded = len;
+      final full = [_committed, text].where((e) => e.isNotEmpty).join(' ');
+      if (full.isNotEmpty) feed.add(full);
+      // سكت القارئ بعد كلام، أو المقطع طال: نثبّت ونبدي مقطع جديد
+      if (text.isNotEmpty && (_quiet >= _quietNeeded || len >= _maxSeg)) {
+        _committed = full;
+        final keep = _segLen - len;
+        if (keep > 0) _seg.setRange(0, keep, _seg, len);
+        _segLen = keep;
+        _lastDecoded = 0;
+        _quiet = 0;
+      }
+    } catch (e) {
+      debugPrint('tarteel decode: $e');
+    } finally {
+      _busy = false;
+    }
+  }
+
   Future<void> _stopRecording() async {
     _listening = false;
+    _tick?.cancel();
+    _tick = null;
     try {
       if (_rec != null && await _rec!.isRecording()) await _rec!.stop();
     } catch (_) {}
+    await _sub?.cancel();
+    _sub = null;
   }
 
   @override
   Future<void> stop() async {
     await _stopRecording();
-    try {
-      // يكمّل الصوت اللي بقى، وبعدها نعتبر الجملة خلصت
-      await _session?.stop();
-    } catch (_) {}
+    // يكمّل الصوت اللي بقى، وبعدها نعتبر الجملة خلصت
+    for (var i = 0; i < 20 && _busy; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+    await _decode(last: true);
     _feed?.flush(isFinal: false);
-    await _sub?.cancel();
-    _sub = null;
-    _session = null;
     _feed?.dispose();
     _feed = null;
+    _segLen = 0;
   }
 
   @override
@@ -167,7 +272,9 @@ class TarteelVoice implements ReciteVoice {
     } catch (_) {}
     _rec = null;
     try {
-      await _whisper.releaseModel();
+      await _session?.close();
     } catch (_) {}
+    _session = null;
+    _sessionPath = null;
   }
 }

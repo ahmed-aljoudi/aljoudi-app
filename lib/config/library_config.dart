@@ -84,9 +84,44 @@ class LibraryConfig {
   static List<LibraryBook> get allBooks => [...seerah, ...books];
 
   // ---------------- التفاسير الإضافية ----------------
-  /// مصدر النص: مشروع tafsir_api (رخصة MIT) المأخوذ من مكتبة QUL.
-  static const String tafsirApi =
-      'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir';
+  /// مصدر النص: الموسوعة القرآنية quranpedia.net (واجهتهم المجانية: مسموح
+  /// بالتطبيقات، والنص يتصحح عندهم باستمرار فنجدده كل فترة).
+  /// قبل ١.١٥.٠ كانت من مشروع tafsir_api، ونصوصه بلا رخصة واضحة (فحص ٢٦ ك١).
+  static const String quranpediaApi = 'https://api.quranpedia.net/v2';
+  static const String quranpediaCredit = 'الموسوعة القرآنية – quranpedia.net';
+
+  /// رقم كل تفسير بالموسوعة القرآنية (تأكدنا من سجل كل كتاب عندهم ٢٦ ك١)
+  static const Map<String, int> quranpediaIds = {
+    'ar-tafsir-ibn-kathir': 136,
+    'ar-tafsir-al-tabari': 4,
+    'ar-tafseer-al-qurtubi': 366,
+    'ar-tafsir-al-baghawi': 2,
+    'tafsir-al-baydawi': 319,
+    'tafsir-al-nasafi': 26,
+    'tafsir-ibn-juzay': 345,
+    'fath-al-qadir-al-shawkani': 343,
+    'tafsir-al-razi': 352,
+    'tafsir-al-alusi': 301,
+    'tafsir-ibn-al-jawzi': 340,
+    'al-muharrar-al-wajiz-ibn-atiyyah': 350,
+    'tafsir-ibn-al-qayyim': 27783,
+    'al-wajiz-wahidi': 72,
+    'tafsir-al-samarqandi': 324,
+    'tafsir-al-sam-ani': 134,
+    'tafsir-ibn-abi-zamanin': 520,
+    'tafsir-al-mawardi': 542,
+    'tafsir-makhi': 367,
+    'tafsir-abi-al-su-ood': 37,
+    'ar-tafsir-al-tha-alibi': 339,
+    'al-bahr-al-muhit': 322,
+    'al-durr-al-manthur': 273,
+    'tafsir-ibn-abi-hatim': 149,
+    'nazam-al-durar-al-biqa-i': 168,
+    'al-lubab-fi-ulum-al-kitab': 169,
+    'mahasin-al-ta-wil-al-qasimi': 349,
+    'ar-tafseer-tanwir-al-miqbas': 363,
+  };
+
   static const String tafsirPrefix = 'lib:';
 
   /// التفاسير الكبيرة: تنزل سورة سورة لما تفتحها
@@ -134,12 +169,6 @@ class LibraryConfig {
       'تفسير ابن كثير',
       'Tafsir Ibn Kathir',
       'ابن كثير (ت ٧٧٤ هـ)',
-    ),
-    _t(
-      'ar-tafseer-al-saddi',
-      'تفسير السعدي',
-      'Tafsir As-Saadi',
-      'عبد الرحمن السعدي (ت ١٣٧٦ هـ)',
     ),
     _t(
       'ar-tafsir-al-tabari',
@@ -299,8 +328,9 @@ class LibraryConfig {
     ),
     _t(
       'ar-tafseer-tanwir-al-miqbas',
-      'تنوير المقباس',
-      'Tanwir al-Miqbas',
+      // نسبته لابن عباس ما ثبتت، فنكتبها هيج (أحمد ٢٦ ك١)
+      'تنوير المقباس (منسوب لابن عباس)',
+      'Tanwir al-Miqbas (attributed to Ibn Abbas)',
       'الفيروزآبادي (ت ٨١٧ هـ)',
     ),
   ];

@@ -5,8 +5,7 @@ import '../../l10n/strings.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
-import '../../widgets/scene_art.dart';
-import '../prayer_tasbeeh_screen.dart';
+import '../../widgets/prayer_scene_art.dart';
 import 'adhkar_list_screen.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
@@ -54,13 +53,8 @@ class _AfterPrayerHubScreenState extends State<AfterPrayerHubScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(0, 8, 0, 20),
         children: [
-          _Tile(
-            key: const Key('hub_tasbeeh'),
-            scene: sceneFor('after_dhuhr'),
-            title: context.tr('adhkar_quick_after_prayer'),
-            subtitle: context.tr('adhkar_hub_tasbeeh_sub'),
-            onTap: () => _push(const PrayerTasbeehScreen()),
-          ),
+          // بطاقة «التسبيح بعد الصلاة» انشالت (أحمد ٢٦ ك١: «البطاقة كلها»):
+          // التسبيح ٣٣/٣٣/٣٣ وتمام المئة بأذكار كل صلاة، وزر «خطوة خطوة» بأولها
           for (final id in kAfterPrayerIds)
             if (adhkarById(id) case final c?)
               Builder(
@@ -69,7 +63,7 @@ class _AfterPrayerHubScreenState extends State<AfterPrayerHubScreen> {
                   final all = total > 0 && done >= total;
                   return _Tile(
                     key: Key('hub_$id'),
-                    scene: sceneFor(id),
+                    artId: id,
                     title: c.titleFor(context.isAr),
                     subtitle: all
                         ? context.tr('adhkar_hub_done_today')
@@ -95,14 +89,14 @@ class _AfterPrayerHubScreenState extends State<AfterPrayerHubScreen> {
 class _Tile extends StatelessWidget {
   const _Tile({
     super.key,
-    required this.scene,
+    required this.artId,
     required this.title,
     required this.subtitle,
     required this.onTap,
     this.progress,
     this.done = false,
   });
-  final Scene scene;
+  final String artId;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
@@ -123,7 +117,7 @@ class _Tile extends StatelessWidget {
               SizedBox(
                 width: 72,
                 height: 56,
-                child: SceneArt(scene, radius: 12),
+                child: AdhkarArt(artId, radius: 12),
               ),
               const SizedBox(width: 12),
               Expanded(

@@ -14,6 +14,12 @@ class AppConfig {
   /// معرّف التطبيق بالمتاجر (لا تغيّره بعد أول نشر أبداً)
   static const String packageId = 'com.aljoodi.app';
 
+  /// «شاشة الجودي» فوق القفل: مؤجلة ومو بهاي النسخة (أحمد ٢٦ ك١ فكرة ٥:
+  /// «نأجلها»). الكود باقي؛ ترجع بتحديث جاي بعد تصليح القفل (claude/lock-fix).
+  /// لما ترجع: رجّع LockActivity وLockScreenService وLockScreenReceiver
+  /// وإذني SYSTEM_ALERT_WINDOW وFOREGROUND_SERVICE_SPECIAL_USE بالـManifest.
+  static const bool lockScreenFeature = false;
+
   // ---------------- طريقة حساب المواقيت الافتراضية ----------------
   // المستخدم يكدر يغيّرها من الإعدادات. القيم المتاحة:
   // iraq (التقويم الرسمي بالعراق)، mwl (رابطة العالم الإسلامي)، jafari (معهد ليفا - قم)،

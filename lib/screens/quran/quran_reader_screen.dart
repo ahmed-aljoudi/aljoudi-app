@@ -351,8 +351,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       (_) => _tickRead(),
     );
     _only = widget.surah;
-    // المصحف والاستماع: الشاشة كلها للقرآن من أول ما ينفتح (أحمد ٢٤ ك١)
-    _chrome = widget.tarteel;
+    // القراءة العادية: الشريط الرفيع فوق يبين من البداية ويبقى، ودكّة تخفيه
+    // (أحمد ٢٦ ك١ فكرة ٨: «موافق»). الاستماع ويا المصحف: الشاشة كلها للقرآن.
+    _chrome = widget.tarteel || !_listening;
     _page = widget.initialPage.clamp(_base, _base + _count - 1);
     _controller = PageController(initialPage: _page - _base);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -366,9 +367,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       }
       _applyOrientation(s.quranOrientation);
       if (s.quranScroll) _goTo(_page);
-      // المصحف والاستماع: الشاشة كلها للقرآن. الشريط يبين أول ثواني
-      // حتى يعرف مكانه، وبعدين يختفي، ودكّة خفيفة ترجّعه (طلب أحمد ٢٤ ك١)
-      if (!widget.tarteel) _setChrome(false);
+      // الاستماع ويا المصحف: الشاشة كلها للقرآن، ودكّة خفيفة ترجّع الشريط
+      if (!widget.tarteel && _listening) _setChrome(false);
       final lf = widget.listenFrom;
       if (lf != null) unawaited(_listenFrom(lf));
       // الترتيل: يجهّز التسميع، والمايك يشتغل لما هو يضغط عليه
@@ -428,7 +428,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       _setChrome(false);
     } else {
       _setChrome(true);
-      _scheduleHide();
+      // القراءة العادية: يبقى الشريط لحد ما يدك مرة ثانية
+      if (widget.tarteel || _listening) _scheduleHide();
     }
   }
 
@@ -815,7 +816,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       if (r.done && !recorded) {
         recorded = true;
         unawaited(_closeTape());
-        unawaited(_offerBase());
         s.recordRecitePage(DateTime.now());
         _logTarteel(pageDone: true);
       }
@@ -857,45 +857,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     if (!mounted || _recite != r) return;
     r.voice = await _reciteVoice();
     if (mounted) setState(() {});
-  }
-
-  /// أول صفحة تخلص بالترتيل وموبايله على واي فاي: نقترح مرة وحدة
-  /// «النموذج الأدق» (٨٢ ميغا) بدل الأسرع
-  Future<void> _offerBase() async {
-    final s = AppScope.read(context);
-    if (!widget.tarteel ||
-        s.tarteelBaseOffered ||
-        s.reciteEngine != 'tarteel' ||
-        s.tarteelModel == 'base') {
-      return;
-    }
-    if (await TarteelModels.isReady(TarteelModels.base)) return;
-    if (!await SystemService.onWifi() || !mounted) return;
-    await s.setTarteelBaseOffered();
-    if (!mounted) return;
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        key: const Key('tarteel_base_offer'),
-        title: Text(ctx.tr('tarteel_base_offer_title')),
-        content: Text(ctx.tr('tarteel_base_offer_msg')),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(ctx.tr('tarteel_base_offer_no')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(ctx.tr('tarteel_base_offer_yes')),
-          ),
-        ],
-      ),
-    );
-    if (yes == true && mounted) {
-      await Navigator.of(
-        context,
-      ).push(MaterialPageRoute(builder: (_) => const ReciteEngineScreen()));
-    }
   }
 
   /// الترتيل: مرة وحدة على الواي فاي نقترح تنزيل المتابعة كلمة بكلمة
@@ -2137,7 +2098,9 @@ class _MushafPageState extends State<_MushafPage> {
                     ? null
                     : () => _verseActions(seg.surah, a),
                 child: Semantics(
-                  label: stopHere ? context.tr('stop_mark') : Arabic.digits(a),
+                  label: stopHere
+                      ? context.tr('stop_mark')
+                      : context.tr('ayah_n', {'n': Arabic.digits(a)}),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: widget.fontSize * 0.12,

@@ -172,6 +172,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       _settings!.reloadTasbeehFromLock();
       _onSettingsChanged();
       _autoLocate();
+      _maybeCheckUpdate(_settings!);
     }
   }
 
@@ -276,9 +277,10 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     } catch (_) {}
   }
 
-  /// إذا نزل تحديث بـ Google Play نسأله بهدوء: «حدّث» أو «بعدين» (اختياري،
-  /// ينطفي من الإعدادات). التحديث ينزل بالخلفية وهو يستعمل التطبيق،
-  /// وبعدين يثبّته بضغطة. إذا التطبيق مو منزّل من المتجر ما يطلع شي.
+  /// تحديث إجباري (أحمد ٢٦ ك١: «تحديث اجباري»): إذا نزل تحديث بـ Google
+  /// Play تطلع شاشة Google الكاملة للتحديث، والتطبيق ينتظر لحد ما يتحدث.
+  /// أندرويد ما يسمح بتثبيت صامت، فهذا أقرب شي. إذا التطبيق مو منزّل من
+  /// المتجر ما يطلع شي.
   Future<void> _maybeCheckUpdate(SettingsService s) async {
     if (defaultTargetPlatform != TargetPlatform.android) return;
     if (!s.shouldCheckUpdate) return;
@@ -286,57 +288,20 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       await s.markUpdateChecked();
       final info = await InAppUpdate.checkForUpdate();
       if (!mounted) return;
-      // نزل قبل وما ثبّته: نذكّره بس بالتثبيت
+      // تحديث قديم نزل بالطريقة السابقة وما انثبت: نثبّته
       if (info.installStatus == InstallStatus.downloaded) {
-        _showInstallReady();
+        await InAppUpdate.completeFlexibleUpdate();
         return;
       }
-      if (info.updateAvailability != UpdateAvailability.updateAvailable ||
-          !info.flexibleUpdateAllowed) {
-        return;
+      if (info.updateAvailability ==
+              UpdateAvailability.developerTriggeredUpdateInProgress ||
+          (info.updateAvailability == UpdateAvailability.updateAvailable &&
+              info.immediateUpdateAllowed)) {
+        await InAppUpdate.performImmediateUpdate();
       }
-      final yes = await showDialog<bool>(
-        context: context,
-        builder: (c) => AlertDialog(
-          icon: const Icon(Icons.system_update_rounded, size: 36),
-          title: Text(c.tr('update_available')),
-          content: Text(c.tr('update_body')),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(c, false),
-              child: Text(c.tr('update_later')),
-            ),
-            FilledButton(
-              key: const Key('update_now'),
-              onPressed: () => Navigator.pop(c, true),
-              child: Text(c.tr('update_now')),
-            ),
-          ],
-        ),
-      );
-      if (yes != true || !mounted) return;
-      final r = await InAppUpdate.startFlexibleUpdate();
-      if (r == AppUpdateResult.success && mounted) _showInstallReady();
     } catch (_) {
       // مو منزّل من المتجر أو ماكو Google Play: ما نسوي شي
     }
-  }
-
-  void _showInstallReady() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        duration: const Duration(seconds: 30),
-        content: Text(context.tr('update_ready')),
-        action: SnackBarAction(
-          label: context.tr('update_install'),
-          onPressed: () async {
-            try {
-              await InAppUpdate.completeFlexibleUpdate();
-            } catch (_) {}
-          },
-        ),
-      ),
-    );
   }
 
   bool _travelWarned = false;
@@ -369,6 +334,40 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     } catch (_) {}
   }
 
+  /// مرة وحدة بس: إذا التوقيت الدقيق مو مسموح، نشرح ونفتح صفحة السماح
+  /// حتى ينطلق الأذان بدقيقته. إذا رفض ما نعيد السؤال (يبقى بصفحة «تأكّد من وصول الأذان»).
+  Future<void> _maybeAskExact(SettingsService s) async {
+    if (defaultTargetPlatform != TargetPlatform.android || s.exactAsked) return;
+    try {
+      final st = await NotificationService.status();
+      if (!st.$1 || st.$2 || !mounted) return;
+      await s.setExactAsked();
+      if (!mounted) return;
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          icon: Icon(Icons.alarm, color: AppColors.accent),
+          title: Text(ctx.tr('rel_exact')),
+          content: Text(ctx.tr('rel_exact_hint')),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(ctx.tr('cancel')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(ctx.tr('allow')),
+            ),
+          ],
+        ),
+      );
+      if (ok == true) {
+        await NotificationService.requestExact();
+        await NotificationService.reschedule(s);
+      }
+    } catch (_) {}
+  }
+
   /// نعيد جدولة التنبيهات بس إذا تغيّر شي يأثر عليها
   void _onSettingsChanged() {
     final s = _settings!;
@@ -385,6 +384,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     if (s.onboardingDone) _autoLocate();
     _maybeAskReview(s);
     _maybeCheckUpdate(s);
+    if (s.onboardingDone) _maybeAskExact(s);
     _openFromLock();
     final launch = NotificationService.launchPayload;
     if (launch != null) {
@@ -472,33 +472,42 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         mainAxisSize: MainAxisSize.min,
         children: [
           const MiniPlayer(),
-          NavigationBar(
-            selectedIndex: _index,
-            onDestinationSelected: (i) => setState(() => _index = i),
-            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.home_rounded),
-                label: context.tr('tab_home'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.menu_book_rounded),
-                label: context.tr('tab_quran'),
-              ),
-              NavigationDestination(
-                key: const ValueKey('tab_tarteel'),
-                icon: const Icon(Icons.record_voice_over_rounded),
-                label: context.tr('tarteel_section'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.wb_twilight_rounded),
-                label: context.tr('tab_adhkar'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.headphones_rounded),
-                label: context.tr('tab_listen'),
-              ),
-            ],
+          // خمس تبويبات بعرض الشاشة: مع الخط الكبير جدًا تنكسر الكلمة
+          // («الرئيسيـ/ة»)، فنحدّ تكبير اسم التبويب فقط
+          MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: MediaQuery.textScalerOf(
+                context,
+              ).clamp(maxScaleFactor: 1.15),
+            ),
+            child: NavigationBar(
+              selectedIndex: _index,
+              onDestinationSelected: (i) => setState(() => _index = i),
+              labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.home_rounded),
+                  label: context.tr('tab_home'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.menu_book_rounded),
+                  label: context.tr('tab_quran'),
+                ),
+                NavigationDestination(
+                  key: const ValueKey('tab_tarteel'),
+                  icon: const Icon(Icons.record_voice_over_rounded),
+                  label: context.tr('tarteel_section'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.wb_twilight_rounded),
+                  label: context.tr('tab_adhkar'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.headphones_rounded),
+                  label: context.tr('tab_listen'),
+                ),
+              ],
+            ),
           ),
         ],
       ),

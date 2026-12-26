@@ -9,12 +9,9 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../config/app_config.dart';
-import '../data/ayah_reciters.dart';
 import '../data/daily_duas.dart';
 import '../services/user_background.dart';
-import '../services/player_service.dart';
 import 'audio/listen_screen.dart';
-import 'quran/quran_reader_screen.dart';
 import '../data/fasting_data.dart';
 import '../l10n/strings.dart';
 import '../services/prayer_service.dart';
@@ -26,6 +23,7 @@ import '../theme/scenes.dart';
 import 'settings/reliability_screen.dart';
 import 'settings/home_customize_screen.dart';
 import '../data/home_tiles.dart';
+import 'all_sections_screen.dart';
 import '../utils/arabic.dart';
 import '../widgets/hourglass.dart';
 import 'wasaya/wasaya_screen.dart';
@@ -46,7 +44,6 @@ import 'contact_screen.dart';
 import 'prayer_times_screen.dart';
 import 'settings_screen.dart';
 import 'share_app_screen.dart';
-import 'tasbeeh_screen.dart';
 import '../widgets/app_bar.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -91,8 +88,6 @@ class _HomeScreenState extends State<HomeScreen> {
         _push(const ListenSectionScreen(mode: 'tajweed'));
       case 'adhkar':
         widget.onOpenTab(Tabs.adhkar);
-      case 'tasbeeh':
-        _push(const TasbeehScreen());
       case 'goals':
         _push(const GoalsScreen());
       case 'friday':
@@ -131,8 +126,6 @@ class _HomeScreenState extends State<HomeScreen> {
         _push(const ShareAppScreen());
       case 'contact':
         _push(const ContactScreen());
-      case 'settings':
-        _push(const SettingsScreen());
       case 'guide':
         _push(const GuideScreen());
       case 'about':
@@ -147,19 +140,27 @@ class _HomeScreenState extends State<HomeScreen> {
     final today = PrayerService.today(s);
     final next = PrayerService.next(s);
     final remaining = next.time.difference(now);
+    // ٩ أقسام بالرئيسية (يختارها من القلم) والباقي بـ«كل الأقسام»
+    final chosen = (s.homeMain ?? kHomeMainDefault).toSet();
+    final all = orderedHomeTiles(s.homeOrder);
+    final main = [
+      for (final t in all)
+        if (chosen.contains(t.id)) t,
+    ];
+    final rest = [
+      for (final t in all)
+        if (!chosen.contains(t.id)) t,
+    ];
+    // الخط الكبير: مربعين بالسطر حتى ما تنكص الكلمات، إلا إذا اختار العدد بنفسه
+    final bigText = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final cols = s.homeColsSet ? s.homeCols : (bigText ? 2 : s.homeCols);
 
     return Scaffold(
       appBar: JAppBar(
         title: Text(context.isAr ? AppConfig.appNameAr : AppConfig.appNameEn),
-        leading: IconButton(
-          tooltip: context.tr('home_share_app'),
-          icon: const Icon(Icons.volunteer_activism),
-          onPressed: () => _push(const ShareAppScreen()),
-        ),
         actions: [
-          IconButton(
-            tooltip: context.tr('home_settings'),
-            icon: const Icon(Icons.settings),
+          SettingsGearButton(
+            key: const ValueKey('home_settings'),
             onPressed: () => _push(const SettingsScreen()),
           ),
         ],
@@ -184,11 +185,6 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () => _push(const PrayerTimesScreen()),
             ),
           const ReliabilityNudge(),
-          if (!s.homeHidden.contains('card_continue'))
-            _ContinueCards(
-              onOpenReader: (page) =>
-                  _push(QuranReaderScreen(initialPage: page)),
-            ),
           if (!s.homeHidden.contains('card_today'))
             _TodayCard(onTap: () => _push(const TodayScreen())),
           if (!s.homeHidden.contains('card_dua')) ...[
@@ -211,26 +207,73 @@ class _HomeScreenState extends State<HomeScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
             child: GridView.count(
-              crossAxisCount: s.homeCols,
+              crossAxisCount: cols,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               mainAxisSpacing: 10,
               crossAxisSpacing: 10,
-              childAspectRatio: s.homeCols == 4 ? 0.82 : 0.95,
+              childAspectRatio: cols == 4 ? 0.82 : 0.95,
               children: [
-                for (final t in orderedHomeTiles(s.homeOrder))
-                  if (!s.homeHidden.contains(t.id))
-                    BigTile(
-                      key: ValueKey('home_tile_${t.id}'),
-                      icon: t.icon,
-                      label: context.tr(t.labelKey),
-                      onTap: () => _openTile(t.id),
+                for (final t in main)
+                  BigTile(
+                    key: ValueKey('home_tile_${t.id}'),
+                    icon: t.icon,
+                    label: context.tr(t.labelKey),
+                    onTap: () => _openTile(t.id),
+                  ),
+                if (rest.isNotEmpty)
+                  BigTile(
+                    key: const ValueKey('home_all_sections'),
+                    icon: Icons.apps_rounded,
+                    label: context.tr('home_all_sections'),
+                    onTap: () => _push(
+                      AllSectionsScreen(tiles: rest, onOpen: _openTile),
                     ),
+                  ),
               ],
             ),
           ),
           const SizedBox(height: 20),
         ],
+      ),
+    );
+  }
+}
+
+/// العدّ التنازلي بالشكل اللي اختاره من الإعدادات (الحالي، أبيض، شريط غامق)
+class _Countdown extends StatelessWidget {
+  const _Countdown({
+    required this.remaining,
+    required this.size,
+    required this.spacing,
+  });
+  final Duration remaining;
+  final double size;
+  final double spacing;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = AppScope.of(context).countdownLook;
+    final text = Text(
+      Arabic.countdown(remaining, arabicDigits: context.isAr),
+      key: const ValueKey('home_countdown'),
+      textDirection: TextDirection.ltr,
+      style: TextStyle(
+        color: look == 'current' ? AppColors.accent : AppColors.white,
+        fontSize: size,
+        fontWeight: FontWeight.w700,
+        letterSpacing: spacing,
+      ),
+    );
+    if (look != 'strip') return text;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: const Color(0x99000000),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+        child: text,
       ),
     );
   }
@@ -338,16 +381,7 @@ class _Header extends StatelessWidget {
                 const SizedBox(width: 16),
                 Column(
                   children: [
-                    Text(
-                      Arabic.countdown(remaining, arabicDigits: context.isAr),
-                      textDirection: TextDirection.ltr,
-                      style: TextStyle(
-                        color: AppColors.accent,
-                        fontSize: 38,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.5,
-                      ),
-                    ),
+                    _Countdown(remaining: remaining, size: 38, spacing: 1.5),
                     Text(
                       context.tr('home_time_left'),
                       style: TextStyle(color: AppColors.white, fontSize: 16),
@@ -357,16 +391,7 @@ class _Header extends StatelessWidget {
               ],
             )
           else ...[
-            Text(
-              Arabic.countdown(remaining, arabicDigits: context.isAr),
-              textDirection: TextDirection.ltr,
-              style: TextStyle(
-                color: AppColors.accent,
-                fontSize: 46,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 2,
-              ),
-            ),
+            _Countdown(remaining: remaining, size: 46, spacing: 2),
             Text(
               context.tr('home_time_left'),
               style: TextStyle(color: AppColors.white, fontSize: 16),
@@ -877,185 +902,6 @@ class _TodayCard extends StatelessWidget {
   }
 }
 
-/// "كمّل القراءة" من آخر آية وقف عندها، و"كمّل الاستماع" من آخر آية سمعها
-class _ContinueCards extends StatelessWidget {
-  const _ContinueCards({required this.onOpenReader});
-  final ValueChanged<int> onOpenReader;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context);
-    final stop = s.hasStopMark;
-    final hasRead = s.lastQuranPage > 0 || stop;
-    final hasHeard = s.lastHeardSurah > 0;
-    if (!hasRead && !hasHeard) return const SizedBox.shrink();
-    // علامة إنجاز: خلص ورد القراءة اليوم
-    final readDone = DaySummary.of(s).quranDone;
-    String where(int surah, int ayah) =>
-        '${context.surahName(surah, QuranService.surah(surah).name)} • ${context.tr('ayah_n', {'n': context.num(ayah)})}';
-    // اكو علامة توقف، بس آخر مكان فتحه غيرها: نبين سطر صغير يوديه له
-    final lastPage = s.lastQuranSurah > 0
-        ? QuranService.pageOf(s.lastQuranSurah, s.lastQuranAyah)
-        : s.lastQuranPage;
-    final showLast =
-        stop &&
-        s.lastQuranPage > 0 &&
-        lastPage != QuranService.pageOf(s.stopSurah, s.stopAyah);
-    final row = Row(
-      children: [
-        if (hasRead)
-          Expanded(
-            // علامة التوقف اللي اختارها تتقدّم على آخر مكان فتحه
-            child: stop
-                ? _ContinueTile(
-                    icon: Icons.bookmark_rounded,
-                    done: readDone,
-                    title: context.tr('stop_mark_continue'),
-                    subtitle: where(s.stopSurah, s.stopAyah),
-                    onTap: () => onOpenReader(
-                      QuranService.pageOf(s.stopSurah, s.stopAyah),
-                    ),
-                  )
-                : _ContinueTile(
-                    icon: Icons.menu_book_rounded,
-                    done: readDone,
-                    title: context.tr('continue_reading'),
-                    subtitle: s.lastQuranSurah > 0
-                        ? where(s.lastQuranSurah, s.lastQuranAyah)
-                        : context.tr('page_n', {
-                            'n': context.num(s.lastQuranPage),
-                          }),
-                    onTap: () => onOpenReader(
-                      s.lastQuranSurah > 0
-                          ? QuranService.pageOf(
-                              s.lastQuranSurah,
-                              s.lastQuranAyah,
-                            )
-                          : s.lastQuranPage,
-                    ),
-                  ),
-          ),
-        if (hasRead && hasHeard) const SizedBox(width: 10),
-        if (hasHeard)
-          Expanded(
-            child: _ContinueTile(
-              icon: Icons.headphones_rounded,
-              title: context.tr('continue_listening'),
-              subtitle: where(s.lastHeardSurah, s.lastHeardAyah),
-              onTap: () async {
-                final len = QuranService.surah(s.lastHeardSurah).verses.length;
-                try {
-                  await PlayerService.playAyahs(
-                    ayahReciterById(s.ayahReciter),
-                    s.lastHeardSurah,
-                    s.lastHeardAyah,
-                    len,
-                    saveData: s.ayahSaveData,
-                  );
-                } catch (_) {
-                  if (context.mounted) {
-                    showSnack(context, context.tr('net_error'));
-                  }
-                }
-              },
-            ),
-          ),
-      ],
-    );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          row,
-          if (showLast)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: const Key('home_last_opened'),
-                icon: const Icon(Icons.history_rounded, size: 18),
-                label: Text(
-                  '${context.tr('last_opened')}: '
-                  '${s.lastQuranSurah > 0 ? where(s.lastQuranSurah, s.lastQuranAyah) : context.tr('page_n', {'n': context.num(s.lastQuranPage)})}',
-                ),
-                onPressed: () => onOpenReader(lastPage),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ContinueTile extends StatelessWidget {
-  const _ContinueTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-    this.done = false,
-  });
-  final IconData icon;
-  final String title, subtitle;
-  final VoidCallback onTap;
-  final bool done;
-
-  @override
-  Widget build(BuildContext context) => Card(
-    color: AppColors.primary,
-    margin: EdgeInsets.zero,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(16),
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            Icon(icon, color: AppColors.accent, size: 28),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: AppColors.onColorSoft,
-                      fontSize: 13,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (done)
-              Tooltip(
-                message: context.tr('today_quran_done'),
-                child: Icon(
-                  Icons.check_circle_rounded,
-                  key: const ValueKey('read_done_mark'),
-                  color: AppColors.accent,
-                  size: 26,
-                ),
-              ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-/// بطاقة رمضان بالرئيسية: اليوم كم من رمضان (أو كم باقي عليه)، والسحور
-/// والإمساك والإفطار، والعد التنازلي
 class _RamadanBanner extends StatelessWidget {
   const _RamadanBanner({required this.now, required this.onTap});
   final DateTime now;

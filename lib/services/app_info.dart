@@ -80,17 +80,17 @@ class AppInfo {
       final apache = await rootBundle.loadString(
         'assets/licenses/APACHE-2.0.txt',
       );
-      yield LicenseEntryWithLineBreaks(
-        ['نموذج ترتيل للتسميع - Tarteel Quran speech model'],
-        'Quran speech recognition models "whisper-tiny-ar-quran" and '
-        '"whisper-base-ar-quran" by Tarteel AI '
-        '(https://huggingface.co/tarteel-ai), licensed under the Apache '
-        'License 2.0.\n'
-        'Changes: converted to whisper.cpp (ggml) format and quantized to '
-        '8-bit. The files are downloaded to the phone only if the user '
-        'chooses them. Tarteel AI does not endorse this app.\n'
-        'Based on OpenAI Whisper (MIT License, Copyright (c) 2022 OpenAI).\n\n'
-        '$apache',
+      yield const LicenseEntryWithLineBreaks(
+        ['نموذج التلاوة للتسميع - quran-asr-tiny'],
+        'نموذج التعرّف على التلاوة: quran-asr-tiny من Abdou على Hugging Face، '
+        'برخصة MIT. يعمل على الهاتف نفسه، وينزل فقط إذا اختاره المستخدم.\n'
+        'Quran recitation recognition model "quran-asr-tiny" by Abdou '
+        '(https://huggingface.co/Abdou/quran-asr-tiny), MIT License. '
+        'The model file is unchanged (int8 ONNX, fixed revision a291b33, '
+        'checked with SHA-256 before use). Its feature extraction was ported '
+        'to Dart. Runs with ONNX Runtime (MIT License) through '
+        'flutter_onnxruntime (MIT License). The author does not endorse this '
+        'app.',
       );
       yield LicenseEntryWithLineBreaks(
         ['نموذج ملاحظات التجويد - Tajweed v2 (HisnLabs)'],
@@ -126,6 +126,15 @@ class AppInfo {
         'Shown unchanged, with the publisher, source and version number under '
         'each text, and kept up to date with the latest version, under the '
         "site's terms of use.",
+      );
+      yield const LicenseEntryWithLineBreaks(
+        ['التفاسير التراثية - الموسوعة القرآنية quranpedia.net'],
+        'التفاسير التراثية في المكتبة من الموسوعة القرآنية (quranpedia.net)، '
+        'عبر واجهتها المجانية المسموح استخدامها داخل التطبيقات. النص كما هو '
+        'دون تعديل، ويتجدّد من المصدر لأن الموسوعة تصحّح نصوصها باستمرار.\n'
+        'Classical tafsir texts from Quranpedia (https://quranpedia.net) '
+        'through its free public API, which may be used inside apps. Shown '
+        'unchanged and refreshed from the source.',
       );
     });
   }

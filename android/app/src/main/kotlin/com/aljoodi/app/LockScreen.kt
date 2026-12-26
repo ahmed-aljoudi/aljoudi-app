@@ -46,7 +46,11 @@ object LockScreen {
     private fun prefs(ctx: Context) =
         ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
 
-    fun isOn(ctx: Context): Boolean = prefs(ctx).getBoolean("flutter.lockScreenOn", false)
+    /** «شاشة الجودي» مؤجلة بهاي النسخة (مثل AppConfig.lockScreenFeature بالدارت) */
+    const val FEATURE = false
+
+    fun isOn(ctx: Context): Boolean =
+        FEATURE && prefs(ctx).getBoolean("flutter.lockScreenOn", false)
 
     fun canOverlay(ctx: Context): Boolean = Settings.canDrawOverlays(ctx)
 

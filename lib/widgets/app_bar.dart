@@ -33,8 +33,13 @@ class JAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    // العنوان النصي يصغر شوية بدل ما ينقطع («مواقيت الـ..») لما يجنبه زر
+    // «الإعدادات» بكلمته
+    final t = title;
     return AppBar(
-      title: title,
+      title: t is Text
+          ? FittedBox(fit: BoxFit.scaleDown, child: t)
+          : t,
       leading: leading,
       titleSpacing: titleSpacing,
       toolbarHeight: toolbarHeight,
@@ -76,4 +81,50 @@ Widget prominentBackIcon(BuildContext context) {
     ),
     child: const Icon(Icons.arrow_back_rounded),
   );
+}
+
+/// زر الإعدادات بالشريط فوق: الترس وجنبه كلمة «الإعدادات» حتى يبين مكانه
+/// (أحمد ٢٦ ك١: «شفتها بس مو واضحة مكانها»). قارئ الشاشة يقرأ اسم القسم وياه.
+class SettingsGearButton extends StatelessWidget {
+  const SettingsGearButton({super.key, required this.onPressed, this.section});
+
+  final VoidCallback onPressed;
+
+  /// اسم القسم (مترجم) حتى يقرأه قارئ الشاشة: «الإعدادات، أوقات الصلاة»
+  final String? section;
+
+  @override
+  Widget build(BuildContext context) {
+    final word = context.tr('settings_title');
+    final color = IconTheme.of(context).color;
+    return Semantics(
+      button: true,
+      label: section == null ? word : '$word، $section',
+      excludeSemantics: true,
+      child: TextButton.icon(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          foregroundColor: color,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          minimumSize: const Size(48, 48),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        icon: const Icon(Icons.settings_rounded, size: 22),
+        // الشريط ضيق: الكلمة ما تكبر أكثر من شوية حتى مع الخط الكبير،
+        // وإذا طويلة بلغة ثانية تنقص بنقاط بدل ما تدفع باقي الأزرار
+        label: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 92),
+          child: Text(
+            word,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textScaler: MediaQuery.textScalerOf(
+              context,
+            ).clamp(maxScaleFactor: 1.15),
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+          ),
+        ),
+      ),
+    );
+  }
 }

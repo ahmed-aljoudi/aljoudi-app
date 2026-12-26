@@ -120,8 +120,6 @@ void main() {
     PlayerService.now.value = const NowPlaying('الإخلاص', 'القارئ', surah: 112);
     PlayerService.playingAyah.value = (112, 1);
     await t.pump(const Duration(milliseconds: 300));
-    await t.tapAt(const Offset(206, 450));
-    await t.pump(const Duration(milliseconds: 300));
     final bar = find.byKey(const ValueKey('reader_player'));
     expect(bar, findsOneWidget);
     expect(find.byKey(const ValueKey('audio_tafsir_bar')), findsNothing);

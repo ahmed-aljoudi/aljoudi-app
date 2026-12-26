@@ -334,9 +334,11 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                         ),
                       ),
                     ],
-                    if (d.source != null)
+                    // سطر الدرجة (من رواه ورقمه وحكمه) بدل سطر المصدر إذا موجود
+                    if ((d.grade ?? d.source) != null)
                       Text(
-                        d.source!,
+                        d.grade ?? d.source!,
+                        key: const ValueKey('dhikr_grade'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 14,

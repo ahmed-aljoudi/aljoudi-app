@@ -84,11 +84,11 @@ const Map<String, String> kStringsIt = {
   'about_version': 'Versione {v}',
   'about_privacy': 'Informativa sulla privacy',
   'about_privacy_text':
-      'Aljoodi non raccoglie alcun dato personale. Non richiede account né accesso, e non ha pubblicità né tracciamento.\n\n• Il testo del Corano, gli adhkar e gli orari di preghiera sono salvati nell\'app e funzionano offline.\n• Internet si usa solo quando lo chiedi tu: recitazioni e radio, tafsir e traduzioni, hadith con spiegazioni, libri della biblioteca e il mushaf con colori del tajwid. Provengono da servizi islamici aperti e non inviamo loro nulla su di te.\n• La posizione (GPS) è facoltativa: si usa una volta per calcolare gli orari di preghiera e la qibla e resta sul tuo dispositivo. In alternativa puoi scegliere la tua città dall\'elenco.\n• La bussola si usa solo per mostrare la direzione della qibla, e non viene salvato nulla.\n• Se attivi il promemoria della du\'a del viaggio, l\'app nota soltanto quando il telefono si collega al Bluetooth dell\'auto, per mostrarti la du\'a. Il nome del dispositivo resta sul tuo telefono e non viene mai inviato.\n• Impostazioni, segnalibri, khatma e download sono salvati solo sul tuo dispositivo.\n• Promemoria, silenzioso durante la preghiera e widget della schermata Home funzionano tutti sul tuo dispositivo.\n• Se scegli un adhan da un file del telefono, una copia viene salvata solo nella cartella sveglie del telefono (Alarms/Aljoodi) e resta lì finché non la elimini in Aljoodi.\n• Verifica vocale della recitazione (facoltativa): il microfono viene richiesto solo quando tocchi il pulsante di recitazione. Il servizio vocale del telefono (ad esempio Google) trasforma la tua voce in parole; Aljoodi non registra, conserva né invia l\'audio.\n• Se "Avvisami quando esce un aggiornamento" è attivo, l\'app chiede solo a Google Play se esiste una nuova versione.\n\nSe elimini l\'app, tutti i suoi dati vengono rimossi dal tuo dispositivo.',
+      "Aljoodi non raccoglie alcun dato personale. Non richiede account né accesso, e non ha pubblicità né tracciamento.\n\n• Il testo del Corano, gli adhkar e gli orari di preghiera sono salvati nell'app e funzionano offline.\n• Internet si usa solo quando lo chiedi tu: recitazioni e radio, tafsir e traduzioni, hadith con spiegazioni, libri della biblioteca e il mushaf con colori del tajwid. Provengono da servizi islamici aperti e non inviamo loro nulla su di te.\n• La posizione (GPS) è facoltativa: si usa una volta per calcolare gli orari di preghiera e la qibla e resta sul tuo dispositivo. In alternativa puoi scegliere la tua città dall'elenco.\n• La bussola si usa solo per mostrare la direzione della qibla, e non viene salvato nulla.\n• Se attivi il promemoria della du'a del viaggio, l'app nota soltanto quando il telefono si collega al Bluetooth dell'auto, per mostrarti la du'a. Il nome del dispositivo resta sul tuo telefono e non viene mai inviato.\n• Le tue impostazioni, i segnalibri e la tua khatma sono salvati sul dispositivo. Se il backup di Google è attivo sul telefono, Android può tenerne una copia nel tuo account Google, così tornano quando cambi telefono. I download non sono inclusi.\n• Promemoria, silenzioso durante la preghiera e widget della schermata Home funzionano tutti sul tuo dispositivo.\n• Se scegli un adhan da un file del telefono, una copia viene salvata solo nella cartella sveglie del telefono (Alarms/Aljoodi) e resta lì finché non la elimini in Aljoodi.\n• Controllo vocale della recitazione (facoltativo): il microfono viene chiesto solo quando premi il pulsante di recitazione. La tua voce viene trasformata in parole dal servizio vocale del telefono (come Google) oppure dal modello di recitazione che scarichi, che funziona sul telefono stesso. Aljoodi non invia la tua voce da nessuna parte; se attivi «Ascolta la tua recitazione», la registrazione resta solo sul tuo telefono.\n• L’app chiede a Google Play se esiste una nuova versione e, se c’è, ti chiede di aggiornare prima di continuare.\n\nSe elimini l'app, tutti i suoi dati vengono rimossi dal tuo dispositivo.",
   'about_privacy_full': 'Informativa sulla privacy completa',
   'about_sources': 'Fonti',
   'about_sources_text':
-      '• Testo del Corano: progetto Tanzil (Tanzil.net), con licenza Creative Commons Attribuzione 3.0, copiato parola per parola senza modifiche.\n• Adhkar: dal libro Hisn al-Muslim e dalle raccolte di hadith indicate sotto ogni dhikr.\n• Recitazioni e radio: mp3quran.net. Audio dei versetti, tafsir, traduzioni e mushaf con colori del tajwid: alquran.cloud.\n• Biblioteca: libri di sira e hadith da Wikisource (CC BY-SA); i tafsir aggiuntivi dalla biblioteca QUL tramite il progetto tafsir_api (MIT).\n• Hadith e spiegazioni: Enciclopedia degli Hadith Profetici Tradotti, HadeethEnc.com.\n• Orari di preghiera e qibla: libreria open source Adhan (licenza MIT). Ricerca città: Open-Meteo e GeoNames.\n• Caratteri: Amiri e Tajawal, con licenza SIL Open Font License.',
+      "• Testo del Corano: progetto Tanzil (Tanzil.net), con licenza Creative Commons Attribuzione 3.0, copiato parola per parola senza modifiche.\n• Adhkar: dal libro Hisn al-Muslim e dalle raccolte di hadith indicate sotto ogni dhikr.\n• Recitazioni, radio e dirette: mp3quran.net. Audio di ogni versetto e mushaf a colori: alquran.cloud. Traduzioni del significato: QuranEnc.com (Enciclopedia del Nobile Corano), senza modifiche e con il numero di versione.\n• Biblioteca: libri di sira e hadith da Wikisource (CC BY-SA); i tafsir classici da Quranpedia (quranpedia.net); e Al-Mukhtasar con le sue traduzioni, con l’approvazione del Centro Tafsir, da QuranEnc.com senza modifiche e con il numero di versione.\n• Hadith e spiegazioni: Enciclopedia degli Hadith Profetici Tradotti, HadeethEnc.com.\n• Controllo della recitazione senza internet: modello quran-asr-tiny (licenza MIT). Note di tajwid: modello Tajweed v2 di HisnLabs (licenza Apache-2.0).\n• Orari di preghiera e qibla: libreria open source Adhan (licenza MIT). Ricerca città: Open-Meteo e GeoNames.\n• Caratteri: Amiri e Tajawal, con licenza SIL Open Font License.",
   'about_licenses': 'Licenze open source',
   'contact_title': 'Contattaci',
   'contact_link_soon': 'Questo link sarà aggiunto presto, in sha Allah',
@@ -380,7 +380,7 @@ const Map<String, String> kStringsIt = {
       'Questo testo richiede Internet la prima volta, poi resta salvato.',
   'edition_credit': 'Fonte: {name}',
   'source_alquran_cloud':
-      'Traduzioni e tafsir dal servizio gratuito alquran.cloud; i diritti appartengono ai rispettivi autori',
+      "Traduzioni da QuranEnc.com e tafsir da Quranpedia (quranpedia.net); i diritti appartengono ai loro titolari",
   'bookmarks': 'Segnalibri',
   'bookmarks_n': '{n} segnalibri',
   'bookmarks_empty':
@@ -750,7 +750,7 @@ const Map<String, String> kStringsIt = {
   'lib_text_size': 'Dimensione del testo',
   'lib_source_books': 'Fonte: Wikisource, testi con licenza libera.',
   'lib_sources':
-      'I libri provengono da Wikisource e i tafsir aggiuntivi dalla biblioteca QUL tramite il progetto tafsir_api. Sono tutti testi antichi che si possono condividere liberamente.',
+      "I libri provengono da Wikisource, i tafsir classici da Quranpedia (quranpedia.net) e Al-Mukhtasar da QuranEnc.com. Tutti possono essere diffusi, e l’app non appartiene a nessuna organizzazione.",
   'more_editions': 'Altro',
   'qibla_your_heading': 'Il telefono ora punta a {deg}° da nord',
   'qibla_offset_on': 'Correzione manuale attiva: {deg}°',
@@ -1542,7 +1542,7 @@ const Map<String, String> kStringsIt = {
       'Il file è arrivato incompleto o modificato, quindi non è stato usato. Scaricalo di nuovo.',
   'tarteel_wifi': 'Si scarica una sola volta; meglio con il Wi-Fi.',
   'tarteel_credit':
-      'Modello di riconoscimento della recitazione: Tarteel AI, con licenza Apache-2.0, convertito nel formato whisper.cpp. Basato su OpenAI Whisper (licenza MIT).',
+      "Modello di riconoscimento della recitazione: quran-asr-tiny di Abdou su Hugging Face, licenza MIT. Funziona sul tuo telefono stesso e la tua voce non ne esce.",
   'tarteel_fallback':
       'Tarteel non si è avviato su questo telefono, quindi siamo passati al servizio del telefono.',
   'recite_engine_google': 'Ascolto: servizio del telefono',
@@ -1922,7 +1922,7 @@ const Map<String, String> kStringsIt = {
   "ramadan_settings_hint":
       "Modalità auto, regolazione del giorno, imsak e promemoria",
   "tarteel_settings": "Impostazioni Tarteel",
-  "tajweed_check": "Controlla il mio tajwid",
+  "tajweed_check": "Metti alla prova la mia recitazione",
   "tajweed_check_hint":
       "Recita un versetto e ti ascolto: ogni parola viene controllata per vocali, lettere, madd, ghunna e qalqala. Funziona offline dopo il download.",
   "tajweed_download_hint":
@@ -2025,4 +2025,27 @@ const Map<String, String> kStringsIt = {
   "lock_swipe_up": "Scorri in alto",
   "lock_tasbeeh_page": "Orologio e tasbih",
   "lock_next_title": "Prossima preghiera",
+  "home_all_sections": "Tutte le sezioni",
+  "home_custom_hint2":
+      "Attiva l’interruttore per mostrare una sezione nella home; le altre sono in «Tutte le sezioni». Trascina la maniglia per riordinare.",
+  "ltile_tajweed": "Lezioni di tajwid",
+  "cd_look_title": "Colore del conto alla rovescia nella home",
+  "cd_look_current": "Com’è",
+  "cd_look_white": "Bianco",
+  "cd_look_strip": "Bianco su fascia scura",
+  "suggest_tr_title": "Suggerisci una traduzione migliore",
+  "suggest_tr_hint":
+      "Apre la tua email per inviarci le parole dell’app nella tua lingua come ti sembrano più corrette",
+  "a11y_speak_title":
+      "Leggi ad alta voce il conteggio del tasbih e la direzione della qibla",
+  "a11y_speak_hint":
+      "Per chi usa un lettore di schermo (TalkBack). Non si sente nulla se è spento",
+  "ptas_form_25": "25, 25, 25, 25 (con tahlil)",
+  "tarteel_asr": "Modello di recitazione ({mb} MB)",
+  "tarteel_asr_hint":
+      "Leggero e veloce, funziona sulla maggior parte dei telefoni senza internet.",
+  "live_credit": "Trasmissione di {name}, tramite mp3quran.net",
+  "art_look_title": "Immagini degli adhkar dopo la preghiera",
+  "art_look_times": "Immagini dell’ora della preghiera",
+  "art_look_classic": "Immagini precedenti",
 };

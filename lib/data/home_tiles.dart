@@ -24,7 +24,6 @@ const List<HomeTileDef> kHomeTiles = [
   HomeTileDef('l_live', Icons.live_tv_rounded, 'ltile_live'),
   HomeTileDef('l_radio', Icons.radio_rounded, 'ltile_radios'),
   HomeTileDef('adhkar', Icons.wb_twilight_rounded, 'home_adhkar'),
-  HomeTileDef('tasbeeh', Icons.radio_button_checked, 'home_tasbeeh'),
   HomeTileDef('goals', Icons.task_alt_rounded, 'home_goals'),
   HomeTileDef('friday', Icons.event_note_rounded, 'home_friday'),
   HomeTileDef('prayers', Icons.self_improvement_rounded, 'home_prayers'),
@@ -36,18 +35,27 @@ const List<HomeTileDef> kHomeTiles = [
   HomeTileDef('week', Icons.access_time_filled, 'home_week_times'),
   HomeTileDef('share', Icons.volunteer_activism, 'home_share_app'),
   HomeTileDef('contact', Icons.forum_rounded, 'home_contact'),
-  HomeTileDef('settings', Icons.settings, 'home_settings'),
   HomeTileDef('guide', Icons.help_outline_rounded, 'home_guide'),
   HomeTileDef('about', Icons.info_outline, 'home_about'),
 ];
 
-/// البطاقات اللي فوك الأقسام وتنخفى إذا يريد
-const List<String> kHomeCards = [
-  'card_prayers',
-  'card_continue',
-  'card_today',
-  'card_dua',
+/// الأقسام اللي تبين بالرئيسية أول مرة (٩)، والباقي بزر «كل الأقسام».
+/// يختار غيرها من زر القلم (أحمد ٢٦ ك١ فكرة ١٤: «موافق هسه»).
+/// أقسام الاستماع الستة مو بيها: بتبويب «استمع» وبـ«كل الأقسام».
+const List<String> kHomeMainDefault = [
+  'quran',
+  'qibla',
+  'hadith',
+  'lessons',
+  'library',
+  'tarteel',
+  'adhkar',
+  'prayers',
+  'week',
 ];
+
+/// البطاقات اللي فوك الأقسام وتنخفى إذا يريد
+const List<String> kHomeCards = ['card_prayers', 'card_today', 'card_dua'];
 
 /// الأقسام بالترتيب اللي اختاره (والجديدة بآخرها)
 List<HomeTileDef> orderedHomeTiles(List<String> order) {

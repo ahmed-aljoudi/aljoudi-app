@@ -232,7 +232,25 @@ class _LiveVideoScreenState extends State<LiveVideoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: const PlayerBar(),
+      // اسم صاحب البث تحت الفيديو (أحمد ٢٦ ك١ البند ٦: «موافق»)
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+              child: Text(
+                context.tr('live_credit', {'name': widget.station.name}),
+                key: const ValueKey('live_credit'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
+              ),
+            ),
+            const PlayerBar(),
+          ],
+        ),
+      ),
       backgroundColor: Colors.black,
       appBar: JAppBar(title: Text(widget.station.name)),
       body: Center(
@@ -249,24 +267,30 @@ class _LiveVideoScreenState extends State<LiveVideoScreen> {
                   if (!v.isInitialized) {
                     return CircularProgressIndicator(color: AppColors.accent);
                   }
-                  return GestureDetector(
-                    onTap: () => v.isPlaying ? _c.pause() : _c.play(),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        AspectRatio(
-                          aspectRatio: v.aspectRatio,
-                          child: VideoPlayer(_c),
-                        ),
-                        if (!v.isPlaying)
-                          const Icon(
-                            Icons.play_circle_fill,
-                            size: 72,
-                            color: Colors.white70,
+                  return Semantics(
+                    button: true,
+                    label: context.tr(
+                      v.isPlaying ? 'player_pause' : 'player_play',
+                    ),
+                    child: GestureDetector(
+                      onTap: () => v.isPlaying ? _c.pause() : _c.play(),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          AspectRatio(
+                            aspectRatio: v.aspectRatio,
+                            child: VideoPlayer(_c),
                           ),
-                        if (v.isBuffering)
-                          CircularProgressIndicator(color: AppColors.accent),
-                      ],
+                          if (!v.isPlaying)
+                            const Icon(
+                              Icons.play_circle_fill,
+                              size: 72,
+                              color: Colors.white70,
+                            ),
+                          if (v.isBuffering)
+                            CircularProgressIndicator(color: AppColors.accent),
+                        ],
+                      ),
                     ),
                   );
                 },

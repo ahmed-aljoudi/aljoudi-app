@@ -84,55 +84,56 @@ void main() {
     expect(TajweedMatch.find('قُلْ هُوَ', ['أحد']), isNull);
   });
 
-  testWidgets('قسم «أحكام التجويد» السادس بالاستماع: الأبواب والأمثلة تُسمع', (
-    t,
-  ) async {
-    SharedPreferences.setMockInitialValues({'language': 'ar'});
-    final s = SettingsService(await SharedPreferences.getInstance());
-    await t.binding.setSurfaceSize(const Size(412, 1400));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    String? opened;
-    await t.pumpWidget(
-      AppScope(
-        settings: s,
-        child: MaterialApp(
-          theme: AppTheme.light(font: AppTheme.fontFor('ar')),
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: ListenSections(onSelect: (v) => opened = v),
+  testWidgets(
+    'قسم «دروس التجويد» (كان «أحكام التجويد») بالاستماع: الأبواب والأمثلة تُسمع',
+    (t) async {
+      SharedPreferences.setMockInitialValues({'language': 'ar'});
+      final s = SettingsService(await SharedPreferences.getInstance());
+      await t.binding.setSurfaceSize(const Size(412, 1400));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      String? opened;
+      await t.pumpWidget(
+        AppScope(
+          settings: s,
+          child: MaterialApp(
+            theme: AppTheme.light(font: AppTheme.fontFor('ar')),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ListenSections(onSelect: (v) => opened = v),
+              ),
             ),
           ),
         ),
-      ),
-    );
-    expect(ListenSections.all.length, 6);
-    expect(
-      [for (final e in ListenSections.all) e.$1],
-      ['mushaf', 'tafsir', 'audio', 'tajweed', 'live', 'radio'],
-    );
-    expect(find.text('أحكام التجويد'), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('listen_mode_tajweed')));
-    expect(opened, 'tajweed');
+      );
+      expect(ListenSections.all.length, 6);
+      expect(
+        [for (final e in ListenSections.all) e.$1],
+        ['mushaf', 'tafsir', 'audio', 'tajweed', 'live', 'radio'],
+      );
+      expect(find.text('دروس التجويد'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('listen_mode_tajweed')));
+      expect(opened, 'tajweed');
 
-    await t.pumpWidget(
-      AppScope(
-        settings: s,
-        child: MaterialApp(
-          theme: AppTheme.light(font: AppTheme.fontFor('ar')),
-          home: const Scaffold(body: TajweedSection()),
+      await t.pumpWidget(
+        AppScope(
+          settings: s,
+          child: MaterialApp(
+            theme: AppTheme.light(font: AppTheme.fontFor('ar')),
+            home: const Scaffold(body: TajweedSection()),
+          ),
         ),
-      ),
-    );
-    await t.pump(const Duration(milliseconds: 300));
-    expect(find.byKey(const ValueKey('tj_reciter')), findsOneWidget);
-    expect(find.textContaining('الحصري'), findsWidgets);
-    await t.tap(find.byKey(const ValueKey('tj_ch_noon')));
-    await t.pumpAndSettle(const Duration(milliseconds: 100));
-    expect(find.text('الإقلاب'), findsOneWidget);
-    expect(find.byKey(const ValueKey('tj_play_2_27')), findsOneWidget);
-    await t.pumpWidget(const SizedBox());
-    await t.pump(const Duration(seconds: 1));
-  });
+      );
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const ValueKey('tj_reciter')), findsOneWidget);
+      expect(find.textContaining('الحصري'), findsWidgets);
+      await t.tap(find.byKey(const ValueKey('tj_ch_noon')));
+      await t.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('الإقلاب'), findsOneWidget);
+      expect(find.byKey(const ValueKey('tj_play_2_27')), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+    },
+  );
 
   test('القسم يفتح من الاستماع، والمعلّم يفتح على تلاوته', () {
     final src = File('lib/screens/audio/listen_screen.dart').readAsStringSync();

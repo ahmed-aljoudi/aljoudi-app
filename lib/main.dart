@@ -16,6 +16,8 @@ import 'services/notification_service.dart';
 import 'services/player_service.dart';
 import 'services/printed_mushaf.dart';
 import 'services/quran_service.dart';
+import 'services/quran_text_api.dart';
+import 'services/tarteel_model.dart';
 import 'services/settings_service.dart';
 import 'services/widget_service.dart';
 import 'theme/app_theme.dart';
@@ -34,9 +36,16 @@ Future<void> main() async {
   await QuranService.load();
   // صور المصحف المطبوع انشالت: نمسح اللي نزل قبل حتى المساحة ترجع
   unawaited(PrintedMushaf.purgeOld(prefs));
+  // التفاسير والترجمات صارت من مصادر مرخّصة: نمسح النصوص القديمة مرة وحدة
+  unawaited(QuranTextApi.purgeOldSources(prefs));
+  // نماذج Tarteel القديمة (٤٣ و٨٢ ميغا) انشالت: نرجّع مساحتها
+  unawaited(TarteelModels.purgeOld());
   // مجلد أصوات الآيات النازلة (حتى التشغيل يعرفها بدون انتظار)
   unawaited(AyahAudioStore.init());
-  // «شاشة الجودي» فوق القفل: ترجع تشتغل إذا كانت مشغّلة (مطفأة بالأصل: ما نسوي شي)
+  // «شاشة الجودي» فوق القفل: ترجع تشتغل إذا كانت مشغّلة (مطفأة بالأصل: ما نسوي شي).
+  // بهاي النسخة مؤجلة: إذا كانت مشغّلة من قبل نطفي إعدادها بهدوء
+  // (خدمتها مو بالـManifest أصلاً فما تشتغل).
+  unawaited(settings.dropLockScreenIfOff());
   if (settings.lockScreenOn) unawaited(LockScreenService.apply(settings));
   // مربع الاستماع بشاشة القفل يسأل ويتحكم بنفس المشغّل
   const MethodChannel(

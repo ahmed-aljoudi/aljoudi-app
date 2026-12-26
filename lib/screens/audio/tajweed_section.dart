@@ -15,7 +15,7 @@ import '../settings_screen.dart';
 import '../quran/tajweed_screen.dart' show TajweedRuleCard, WaqfMarksCard;
 import 'reciter_screen.dart';
 
-/// قسم «أحكام التجويد» بالاستماع: الدروس بالتفصيل، وكل مثال آية من المصحف
+/// قسم «دروس التجويد» بالاستماع (كان «أحكام التجويد»): الدروس بالتفصيل، وكل مثال آية من المصحف
 /// تنسمع وحدها وكلمة الحكم ملوّنة، ويّا القرّاء المعلّمين وإذاعات التعليم
 /// (أحمد ٢٥ ك١: «اريد قسم الاحكام ادرس الموضوع معمق جدا»).
 class TajweedSection extends StatelessWidget {

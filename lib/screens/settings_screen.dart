@@ -1,4 +1,3 @@
-import 'settings/home_customize_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -24,6 +23,8 @@ import 'settings/location_screen.dart';
 import 'settings/reliability_screen.dart';
 import 'settings/reminders_screen.dart';
 import 'settings/widget_screen.dart';
+import '../config/app_config.dart';
+import '../services/share_service.dart';
 import '../services/system_service.dart';
 import 'about_screen.dart';
 import 'fasting/fasting_screen.dart' show HijriOffsetTile;
@@ -61,12 +62,6 @@ class SettingsScreen extends StatelessWidget {
                 title: context.tr('st_g_look_row'),
                 value: context.isAr ? palette.nameAr : palette.nameEn,
                 page: const _LookPage(),
-              ),
-              _HubRow(
-                icon: Icons.dashboard_customize_rounded,
-                tint: const Color(0xFFC08A5A),
-                title: context.tr('home_custom_title'),
-                page: const HomeCustomizeScreen(),
               ),
               if (AppIconService.supported) ...[
                 _HubRow(
@@ -128,6 +123,41 @@ class SettingsScreen extends StatelessWidget {
                   title: context.tr('st_test_notif'),
                   onTap: () => NotificationService.showTest(s),
                 ),
+                _HubSwitch(
+                  icon: Icons.campaign_rounded,
+                  tint: const Color(0xFF3F8F7A),
+                  title: context.tr('st_notify_at_adhan'),
+                  value: s.notifyAtAdhan,
+                  onChanged: s.setNotifyAtAdhan,
+                ),
+                _HubRow(
+                  icon: Icons.music_note_rounded,
+                  tint: const Color(0xFFC2668A),
+                  title: context.tr('st_alert_sounds'),
+                  page: const AlertSoundsScreen(),
+                ),
+                if (android)
+                  _HubSwitch(
+                    icon: Icons.touch_app_rounded,
+                    tint: const Color(0xFF4E8FBF),
+                    title: context.tr('adhan_buttons_title'),
+                    subtitle: context.tr('adhan_buttons_hint'),
+                    value: s.adhanButtonsStop,
+                    onChanged: (v) async {
+                      await s.setAdhanButtonsStop(v);
+                      if (v && !await SystemService.exactAlarms()) {
+                        if (context.mounted) {
+                          showSnack(context, context.tr('adhan_buttons_exact'));
+                        }
+                      }
+                    },
+                  ),
+                _HubRow(
+                  icon: Icons.verified_rounded,
+                  tint: const Color(0xFF3F8F7A),
+                  title: context.tr('reliability_title'),
+                  page: const ReliabilityScreen(),
+                ),
               ],
             ],
           ),
@@ -160,15 +190,35 @@ class SettingsScreen extends StatelessWidget {
                 title: context.tr('st_font'),
                 page: const _FontPage(),
               ),
-              if (android)
-                _HubSwitch(
-                  icon: Icons.system_update_rounded,
-                  tint: const Color(0xFF3F8F7A),
-                  title: context.tr('update_switch'),
-                  subtitle: context.tr('update_switch_hint'),
-                  value: s.updatePromptOn,
-                  onChanged: s.setUpdatePromptOn,
-                ),
+              // يفتح تطبيق البريد عنده لرسالة إلنا (أحمد فكرة ١٨: «موافق»)
+              _HubRow(
+                key: const ValueKey('suggest_translation'),
+                icon: Icons.rate_review_rounded,
+                tint: const Color(0xFF6F8A9E),
+                title: context.tr('suggest_tr_title'),
+                subtitle: context.tr('suggest_tr_hint'),
+                onTap: () async {
+                  final subject = Uri.encodeComponent(
+                    '${context.tr('suggest_tr_title')} (${lang.nativeName})',
+                  );
+                  final ok = await ShareService.openUrl(
+                    'mailto:${AppConfig.contactEmail}?subject=$subject',
+                  );
+                  if (!ok && context.mounted) {
+                    showSnack(context, context.tr('contact_link_failed'));
+                  }
+                },
+              ),
+              // قارئ الشاشة يقرأ العدد والقبلة: اختياري ومطفأ بالأصل (فكرة ١٢)
+              _HubSwitch(
+                key: const ValueKey('speak_a11y'),
+                icon: Icons.record_voice_over_rounded,
+                tint: const Color(0xFF3F8F7A),
+                title: context.tr('a11y_speak_title'),
+                subtitle: context.tr('a11y_speak_hint'),
+                value: s.speakA11y,
+                onChanged: s.setSpeakA11y,
+              ),
             ],
           ),
 
@@ -411,57 +461,63 @@ class _ThemeCard extends StatelessWidget {
       final card = dark ? const Color(0xFF2C3442) : Colors.white;
       final line = dark ? const Color(0xFF465062) : const Color(0xFFDDE3E8);
       return Expanded(
-        child: GestureDetector(
-          onTap: () => s.setAppTheme(dark ? 'dark' : 'light'),
-          child: Column(
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                height: 150,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: bg,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: selected ? AppColors.primary : line,
-                    width: selected ? 3 : 1,
+        child: Semantics(
+          button: true,
+          selected: selected,
+          label: context.tr(dark ? 'theme_dark' : 'theme_light'),
+          excludeSemantics: true,
+          child: GestureDetector(
+            onTap: () => s.setAppTheme(dark ? 'dark' : 'light'),
+            child: Column(
+              children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  height: 150,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: bg,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: selected ? AppColors.primary : line,
+                      width: selected ? 3 : 1,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Container(
+                        height: 44,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [AppColors.primary, AppColors.primaryMid],
+                          ),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      for (var i = 0; i < 3; i++)
+                        Container(
+                          height: 14,
+                          margin: const EdgeInsets.only(bottom: 7),
+                          decoration: BoxDecoration(
+                            color: card,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(
-                      height: 44,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [AppColors.primary, AppColors.primaryMid],
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    for (var i = 0; i < 3; i++)
-                      Container(
-                        height: 14,
-                        margin: const EdgeInsets.only(bottom: 7),
-                        decoration: BoxDecoration(
-                          color: card,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                      ),
-                  ],
+                const SizedBox(height: 8),
+                Text(
+                  context.tr(dark ? 'theme_dark' : 'theme_light'),
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                    color: selected ? AppColors.primary : null,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                context.tr(dark ? 'theme_dark' : 'theme_light'),
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                  color: selected ? AppColors.primary : null,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );
@@ -514,6 +570,7 @@ class _LookPage extends StatelessWidget {
   const _LookPage();
   @override
   Widget build(BuildContext context) {
+    final s = AppScope.of(context);
     return Scaffold(
       bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('st_g_look_row'))),
@@ -531,6 +588,48 @@ class _LookPage extends StatelessWidget {
           _Group(
             title: context.tr('scene_title'),
             children: const [SceneChooser()],
+          ),
+          _Group(
+            title: context.tr('art_look_title'),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    for (final k in const ['times', 'classic'])
+                      ChoiceChip(
+                        key: ValueKey('art_look_$k'),
+                        label: Text(context.tr('art_look_$k')),
+                        selected: s.prayerArt == k,
+                        onSelected: (_) => s.setPrayerArt(k),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          _Group(
+            title: context.tr('cd_look_title'),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    for (final k in const ['current', 'white', 'strip'])
+                      ChoiceChip(
+                        key: ValueKey('cd_look_$k'),
+                        label: Text(context.tr('cd_look_$k')),
+                        selected: s.countdownLook == k,
+                        onSelected: (_) => s.setCountdownLook(k),
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -1057,10 +1156,13 @@ class SectionSettingsScreen extends StatelessWidget {
   final String kind;
 
   /// زر الإعدادات بشريط القسم
-  static Widget button(BuildContext context, String kind) => IconButton(
+  static Widget button(
+    BuildContext context,
+    String kind, {
+    String? sectionKey,
+  }) => SettingsGearButton(
     key: ValueKey('section_settings_$kind'),
-    tooltip: context.tr('settings_title'),
-    icon: const Icon(Icons.settings_rounded),
+    section: sectionKey == null ? null : context.tr(sectionKey),
     onPressed: () => Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => SectionSettingsScreen(kind: kind)),
     ),
@@ -1121,35 +1223,6 @@ class SectionSettingsScreen extends StatelessWidget {
           title: context.tr('st_notifications'),
           children: [
             _HubSwitch(
-              icon: Icons.campaign_rounded,
-              tint: const Color(0xFF3F8F7A),
-              title: context.tr('st_notify_at_adhan'),
-              value: s.notifyAtAdhan,
-              onChanged: s.setNotifyAtAdhan,
-            ),
-            _HubRow(
-              icon: Icons.music_note_rounded,
-              tint: const Color(0xFFC2668A),
-              title: context.tr('st_alert_sounds'),
-              page: const AlertSoundsScreen(),
-            ),
-            if (android)
-              _HubSwitch(
-                icon: Icons.touch_app_rounded,
-                tint: const Color(0xFF4E8FBF),
-                title: context.tr('adhan_buttons_title'),
-                subtitle: context.tr('adhan_buttons_hint'),
-                value: s.adhanButtonsStop,
-                onChanged: (v) async {
-                  await s.setAdhanButtonsStop(v);
-                  if (v && !await SystemService.exactAlarms()) {
-                    if (context.mounted) {
-                      showSnack(context, context.tr('adhan_buttons_exact'));
-                    }
-                  }
-                },
-              ),
-            _HubSwitch(
               icon: Icons.alarm_rounded,
               tint: const Color(0xFFD4A24C),
               title: context.tr('st_notify_before'),
@@ -1205,12 +1278,6 @@ class SectionSettingsScreen extends StatelessWidget {
                 value: context.tr(s.silentOn ? 'st_on' : 'st_off'),
                 page: const SilentScreen(),
               ),
-            _HubRow(
-              icon: Icons.verified_rounded,
-              tint: const Color(0xFF3F8F7A),
-              title: context.tr('reliability_title'),
-              page: const ReliabilityScreen(),
-            ),
           ],
         ),
       ],

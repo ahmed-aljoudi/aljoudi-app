@@ -7,7 +7,6 @@ import '../theme/app_theme.dart';
 import '../utils/arabic.dart';
 import 'adhkar/adhkar_menu_screen.dart';
 import 'prayers/forbidden_times_screen.dart';
-import 'settings/reminders_screen.dart';
 import 'settings_screen.dart';
 import 'share_reminder_screen.dart';
 import '../widgets/app_bar.dart';
@@ -30,7 +29,13 @@ class PrayerTimesScreen extends StatelessWidget {
       bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(
         title: Text(context.tr('prayers_title')),
-        actions: [SectionSettingsScreen.button(context, 'prayer')],
+        actions: [
+          SectionSettingsScreen.button(
+            context,
+            'prayer',
+            sectionKey: 'prayers_title',
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
@@ -191,7 +196,7 @@ class _DayCard extends StatelessWidget {
 }
 
 /// أوقات السنن لليوم: الضحى، ومنتصف الليل، والثلث الأخير.
-/// كل سطر يفتح أذكاره، وزر التذكير يفتح صفحة التذكيرات (كلها اختيارية).
+/// كل سطر يفتح أذكاره. التذكيرات صارت بإعدادات الأذكار بس (أحمد: «تبقى بالإعدادات»).
 class _SunnahCard extends StatelessWidget {
   const _SunnahCard({required this.window});
   final SunnahWindow window;
@@ -264,16 +269,6 @@ class _SunnahCard extends StatelessWidget {
               }),
               open: 'night',
               on: s.tahajjudOn,
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-              child: OutlinedButton.icon(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const RemindersScreen()),
-                ),
-                icon: const Icon(Icons.notifications_rounded),
-                label: Text(context.tr('sunnah_reminders')),
-              ),
             ),
           ],
         ),

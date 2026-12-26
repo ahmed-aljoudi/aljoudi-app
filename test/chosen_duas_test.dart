@@ -74,6 +74,11 @@ void main() {
     final weak = kChosenDuas.where((d) => d.source!.contains('ضعيف'));
     final popular = kChosenDuas.where((d) => d.source!.contains('متداول'));
     expect(weak.length, 1);
-    expect(popular.length, 2);
+    // «سخر لي جنود الأرض» انشال (أحمد ٢٦ ك١: «يتشال»)، باقي متداول واحد
+    expect(popular.length, 1);
+    expect(
+      kChosenDuas.any((d) => d.text?.contains('جُنُودَ الْأَرْضِ') ?? false),
+      isFalse,
+    );
   });
 }

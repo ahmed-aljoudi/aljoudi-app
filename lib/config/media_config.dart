@@ -49,15 +49,9 @@ class MediaConfig {
   // ---------------- التفسير والترجمات ----------------
   static const String quranTextApi = 'https://api.alquran.cloud/v1';
 
-  /// التفاسير (عربي)
+  /// التفاسير (عربي). «الميسر» مخفي لحد ما يرد مجمع الملك فهد على طلب الإذن،
+  /// و«المختصر» هو الأصلي (أحمد ٢٦ ك١ البند ٤: «موافق»).
   static const List<TextEdition> tafsirs = [
-    TextEdition(
-      'ar.muyassar',
-      'التفسير الميسر',
-      'Al-Muyassar (Arabic)',
-      'ar',
-      'مجمع الملك فهد لطباعة المصحف الشريف',
-    ),
     TextEdition(
       'ar.jalalayn',
       'تفسير الجلالين',
@@ -67,38 +61,66 @@ class MediaConfig {
     ),
   ];
 
-  /// ترجمات معاني القرآن. لإضافة لغة: أضف سطر بنفس الشكل.
-  /// (الرمز من قائمة alquran.cloud/api/edition)
+  /// ترجمات معاني القرآن، كلها من QuranEnc.com (موسوعة القرآن الكريم):
+  /// يسمحون بالنشر بالتطبيقات بشروطهم (بدون تعديل، ونذكر المصدر والإصدار،
+  /// ونحدّث لآخر إصدار). التركية والفرنسية ترجمتين للاختيار.
+  /// (أحمد ٢٦ ك١ البند ٣: «موافق»؛ قبلها كانت من alquran.cloud)
   static const List<TextEdition> translations = [
     TextEdition(
-      'en.sahih',
+      'qenc:english_saheeh',
       'الإنكليزية',
       'English',
       'en',
-      'Saheeh International',
+      'English Translation - Noor International Center (QuranEnc.com)',
     ),
     TextEdition(
-      'ur.jalandhry',
+      'qenc:urdu_junagarhi',
       'الأردية',
-      'Urdu',
+      'اردو',
       'ur',
-      'Fateh Muhammad Jalandhry',
+      'Urdu Translation - Muhammad Junagarhi (QuranEnc.com)',
     ),
-    TextEdition('tr.diyanet', 'التركية', 'Türkçe', 'tr', 'Diyanet İşleri'),
-    TextEdition('ku.asan', 'الكردية', 'Kurdî', 'ku', 'Burhan Muhammad-Amin'),
     TextEdition(
-      'fr.hamidullah',
-      'الفرنسية',
-      'Français',
+      'qenc:turkish_shaban',
+      'التركية (شعبان بريتش)',
+      'Türkçe (Shaaban British)',
+      'tr',
+      'Turkish Translation - Shaaban British (QuranEnc.com)',
+    ),
+    TextEdition(
+      'qenc:turkish_shahin',
+      'التركية (د. علي أوزك وآخرون)',
+      'Türkçe (Dr. Ali Ozek and others)',
+      'tr',
+      'Turkish Translation - Dr. Ali Ozek and others (QuranEnc.com)',
+    ),
+    TextEdition(
+      'qenc:kurdish_bamoki',
+      'الكردية (السورانية)',
+      'کوردی',
+      'ku',
+      'Kurdish Translation - Muhammad Salih Bamoki (QuranEnc.com)',
+    ),
+    TextEdition(
+      'qenc:french_rashid',
+      'الفرنسية (رشيد معاش)',
+      'Français (Rachid Maach)',
       'fr',
-      'Muhammad Hamidullah',
+      'French Translation - Rachid Maach (QuranEnc.com)',
     ),
     TextEdition(
-      'id.indonesian',
+      'qenc:french_montada',
+      'الفرنسية (مركز نور الدولي)',
+      'Français (Noor International Center)',
+      'fr',
+      'French translation - Noor International Center (QuranEnc.com)',
+    ),
+    TextEdition(
+      'qenc:indonesian_affairs',
       'الإندونيسية',
       'Bahasa Indonesia',
       'id',
-      'Kementerian Agama RI',
+      'Indonesian Translation - Ministry of Religious Affairs (QuranEnc.com)',
     ),
   ];
 

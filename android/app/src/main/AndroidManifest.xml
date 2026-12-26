@@ -12,8 +12,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <!-- «شاشة الجودي» فوق القفل (اختيارية): خدمة صغيرة، وإذن الظهور فوق التطبيقات -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
@@ -33,7 +31,10 @@
     <application
         android:label="الجودي"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -182,33 +183,10 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>
         </receiver>
-        <!-- «شاشة الجودي» فوق قفل الموبايل (اختيارية، المستخدم يشغّلها) -->
-        <activity
-            android:name=".LockActivity"
-            android:exported="false"
-            android:showWhenLocked="true"
-            android:launchMode="singleInstance"
-            android:excludeFromRecents="true"
-            android:taskAffinity="com.aljoodi.app.lock"
-            android:noHistory="true"
-            android:theme="@style/LockTheme"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
-            android:hardwareAccelerated="true"
-            android:windowSoftInputMode="adjustResize"/>
-        <service
-            android:name=".LockScreenService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="User-enabled option: shows the next prayer time and a tasbeeh (dhikr) counter over the lock screen when the screen turns on."/>
-        </service>
-        <receiver android:exported="false" android:name=".LockScreenReceiver">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED"/>
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
-            </intent-filter>
-        </receiver>
+        <!-- «شاشة الجودي» مؤجلة بهاي النسخة (AppConfig.lockScreenFeature):
+             LockActivity وLockScreenService وLockScreenReceiver مشالة من هنا،
+             والكود باقي بـLockScreen.kt. ترجع وياها إذنا SYSTEM_ALERT_WINDOW
+             وFOREGROUND_SERVICE_SPECIAL_USE. -->
         <!-- تعبئة جدول الأذان بالخلفية: كل يوم، وبعد إعادة التشغيل، وبعد التحديث، ولما يتغيّر الوقت -->
         <receiver android:exported="false" android:name=".RefreshReceiver">
             <intent-filter>
@@ -217,6 +195,7 @@
                 <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
                 <action android:name="android.intent.action.TIME_SET"/>
                 <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/>
                 <action android:name="com.aljoodi.app.REFRESH"/>
             </intent-filter>
         </receiver>

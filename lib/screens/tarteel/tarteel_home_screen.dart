@@ -274,16 +274,6 @@ class TarteelHomeScreen extends StatelessWidget {
                 ),
               ),
               _Tile(
-                key: const Key('tarteel_tile_repeat'),
-                icon: Icons.repeat_rounded,
-                title: context.tr('tarteel_listen_repeat'),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => const TarteelRepeatScreen(),
-                  ),
-                ),
-              ),
-              _Tile(
                 key: const Key('tarteel_tile_stats'),
                 icon: Icons.insights_rounded,
                 title: context.tr('tarteel_stats'),

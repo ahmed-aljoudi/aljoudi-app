@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- نسخة Google الاحتياطية (أندرويد ١١ وأقل): الإعدادات والختمة والمحفوظات بس.
+     التلاوات وأصوات الآيات والنماذج والمصاحف والتفاسير المنزّلة ما تنحفظ،
+     لأنها كبيرة وترجع تنزل من النت (أحمد فكرة ١١: «موافق»). -->
+<full-backup-content>
+    <include domain="sharedpref" path="."/>
+    <include domain="database" path="."/>
+</full-backup-content>

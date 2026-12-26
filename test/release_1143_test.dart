@@ -9,6 +9,7 @@ import 'package:aljoodi/screens/settings/widget_screen.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:flutter/services.dart';
+import 'package:aljoodi/config/app_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -274,7 +275,8 @@ void main() {
       await t.pump();
       expect(s.lockScreenStyle, st.id);
     }
-  });
+    // «شاشة الجودي» مؤجلة بـ١.١٥.٠: يرجع هذا الفحص وياها
+  }, skip: !AppConfig.lockScreenFeature);
 
   test('أذان بسيم عزمي وعاصم جاويد مشالين (ما عجبوه)، والأذانات بلا مذهب', () {
     final ids = MediaConfig.adhanVoices.map((v) => v.id).toList();

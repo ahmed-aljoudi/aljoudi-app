@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/widget_themes.dart';
+import '../../config/app_config.dart';
 import '../../l10n/strings.dart';
 import '../../lock/lock_screen.dart';
 import '../../services/lock_screen_service.dart';
@@ -242,7 +243,8 @@ class WidgetScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
-          if (SystemService.android) const LockScreenCard(),
+          if (SystemService.android && AppConfig.lockScreenFeature)
+            const LockScreenCard(),
           Card(
             child: Column(
               children: [

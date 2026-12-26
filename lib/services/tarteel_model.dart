@@ -8,8 +8,9 @@ import 'package:path_provider/path_provider.dart';
 
 /// نموذج ترتيل للتعرّف على التلاوة على الموبايل نفسه (بدون نت).
 ///
-/// المصدر: نماذج Tarteel AI المفتوحة (whisper-tiny-ar-quran و
-/// whisper-base-ar-quran) برخصة Apache-2.0، محوّلة لصيغة whisper.cpp.
+/// من ١.١٥.٠: نموذج quran-asr-tiny (رخصة MIT، Abdou على Hugging Face)،
+/// بدل نماذج Tarteel القديمة (صفحتها كتبت إنها قديمة ومؤرشفة وما توصي بيها).
+/// أخف (١٩ ميغا) وأسرع، وما يزيد كلمات ما انقرت (أحمد ٢٦ ك١ البند ١: «بدّله»).
 /// الملف ما ينحط بالتطبيق: ينزل مرة وحدة إذا الشخص اختاره، ويتأكد من
 /// بصمته (sha256) قبل ما يشتغل.
 class TarteelModel {
@@ -20,7 +21,11 @@ class TarteelModel {
     required this.sha256,
     required this.nameKey,
     required this.hintKey,
+    this.directUrl,
   });
+
+  /// رابط ثابت للملف (بنسخة محددة) بدل مجلدنا على GitHub
+  final String? directUrl;
 
   /// tiny أو base
   final String id;
@@ -34,7 +39,7 @@ class TarteelModel {
 
   double get megabytes => bytes / 1000000;
 
-  String get url => '${TarteelModels.host}/$file';
+  String get url => directUrl ?? '${TarteelModels.host}/$file';
 }
 
 class TarteelModels {
@@ -45,28 +50,38 @@ class TarteelModels {
   static const host =
       'https://raw.githubusercontent.com/ahmed-aljoudi/aljoudi-app/tarteel-models';
 
-  static const tiny = TarteelModel(
-    id: 'tiny',
-    file: 'ggml-tarteel-tiny-ar-quran-q8_0.bin',
-    bytes: 43537433,
-    sha256: 'a462608089cfd8f42bd2c328ecb8f61058c1ad43d18eacff4d659a2df260e1fb',
-    nameKey: 'tarteel_tiny',
-    hintKey: 'tarteel_tiny_hint',
+  /// النموذج بنسخة ثابتة (commit) من صفحته، حتى الملف ما يتغير بدون علمنا
+  static const asr = TarteelModel(
+    id: 'asr',
+    file: 'quran-asr-tiny.int8.onnx',
+    bytes: 18850806,
+    sha256: '58de6db034bb4f6516b3bc1c68e7a0ac4e77abffe603a550ee87b39dcd0c7ac6',
+    nameKey: 'tarteel_asr',
+    hintKey: 'tarteel_asr_hint',
+    directUrl:
+        'https://huggingface.co/Abdou/quran-asr-tiny/resolve/'
+        'a291b33fd5a31cc4f212363ee1ba2d56d9710b49/model.int8.onnx',
   );
 
-  static const base = TarteelModel(
-    id: 'base',
-    file: 'ggml-tarteel-base-ar-quran-q8_0.bin',
-    bytes: 81768585,
-    sha256: '5b0ebb9d2df64a0b2326c21d2f4a9ffbee4390302f50f474a5811eff7b018f7a',
-    nameKey: 'tarteel_base',
-    hintKey: 'tarteel_base_hint',
-  );
+  static const all = [asr];
 
-  static const all = [tiny, base];
+  static TarteelModel byId(String id) => asr;
 
-  static TarteelModel byId(String id) =>
-      all.firstWhere((m) => m.id == id, orElse: () => tiny);
+  /// ملفات نماذج Tarteel القديمة (٤٣ و٨٢ ميغا): نمسحها حتى ترجع المساحة
+  static const oldFiles = [
+    'ggml-tarteel-tiny-ar-quran-q8_0.bin',
+    'ggml-tarteel-base-ar-quran-q8_0.bin',
+  ];
+
+  static Future<void> purgeOld() async {
+    try {
+      final d = await _dir();
+      for (final n in oldFiles) {
+        final f = File('${d.path}/$n');
+        if (f.existsSync()) await f.delete();
+      }
+    } catch (_) {}
+  }
 
   /// للفحص: مجلد بدل مجلد التطبيق
   @visibleForTesting
@@ -117,7 +132,7 @@ class TarteelModels {
     try {
       final req = http.Request('GET', Uri.parse(m.url))
         ..headers['User-Agent'] = 'Aljoodi/1.0 (free Islamic app)';
-      final res = await client.send(req);
+      final res = await client.send(req).timeout(const Duration(seconds: 30));
       if (res.statusCode != 200) return 'net';
       final sink = part.openWrite();
       final digest = _DigestSink();
@@ -125,7 +140,10 @@ class TarteelModels {
       var got = 0;
       var cancelled = false;
       try {
-        await for (final chunk in res.stream) {
+        // إذا سكت النت ٣٠ ثانية نوقف (بدل ما يبقى معلّق)
+        await for (final chunk in res.stream.timeout(
+          const Duration(seconds: 30),
+        )) {
           if (_cancel[m.id] == true) {
             cancelled = true;
             break;

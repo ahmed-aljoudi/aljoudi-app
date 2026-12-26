@@ -396,6 +396,22 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
                   },
                   delete: () => LibraryApi.delete(b),
                 ),
+              // حصن المسلم: كتاب له حقوق، يُنشر بإذن المؤلف للتوزيع المجاني
+              // دون تعديل (أحمد ٢٦ ك١ البند ٥: «موافق»)
+              if (b.id == 'hisn')
+                Padding(
+                  key: const ValueKey('hisn_permission'),
+                  padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+                  child: Text(
+                    'يُنشر بإذن المؤلف للتوزيع المجاني دون تعديل',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textSoft,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               if (p.text.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 14, 18, 8),

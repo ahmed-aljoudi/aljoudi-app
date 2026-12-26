@@ -58,34 +58,66 @@ class AudioDownloads {
     return f.existsSync() ? f.path : null;
   }
 
+  /// للفحص: عميل http بديل
+  @visibleForTesting
+  static http.Client Function() clientFactory = http.Client.new;
+
+  /// أكثر مدة يسكت بيها النت أثناء التنزيل قبل ما نوقف (والجزء يبقى للتكملة)
+  static const idle = Duration(seconds: 30);
+
+  /// ينزّل السورة. إذا انقطع النت يبقى الجزء النازل، والمرة الجاية يكمل
+  /// من وين وقف (Range). الملف ما يصير «منزّل» إلا إذا حجمه كامل
+  /// (أحمد ٢٦ ك١ فكرة ١٦: «موافق»).
   static Future<void> download(int reciterId, Moshaf m, int surah) async {
     final key = progressKey(reciterId, m, surah);
     if (progress.value.containsKey(key)) return;
     final target = await _file(reciterId, m, surah);
     final part = File('${target.path}.part');
     progress.value = {...progress.value, key: 0};
-    final client = http.Client();
+    final client = clientFactory();
+    var keepPart = false;
     try {
-      final res = await client.send(
-        http.Request('GET', Uri.parse(m.surahUrl(surah))),
-      );
-      if (res.statusCode != 200) throw HttpException('${res.statusCode}');
-      final total = res.contentLength ?? 0;
-      var got = 0;
-      final sink = part.openWrite();
-      await for (final chunk in res.stream) {
-        sink.add(chunk);
-        got += chunk.length;
-        if (total > 0) {
-          progress.value = {...progress.value, key: got / total};
-        }
+      final have = part.existsSync() ? part.lengthSync() : 0;
+      final req = http.Request('GET', Uri.parse(m.surahUrl(surah)));
+      if (have > 0) req.headers['Range'] = 'bytes=$have-';
+      final res = await client.send(req).timeout(idle);
+      final resumed = res.statusCode == 206 && have > 0;
+      if (res.statusCode != 200 && !resumed) {
+        throw HttpException('${res.statusCode}');
       }
-      await sink.close();
+      final start = resumed ? have : 0;
+      final len = res.contentLength;
+      final total = len == null ? 0 : start + len;
+      var got = start;
+      final sink = part.openWrite(
+        mode: resumed ? FileMode.append : FileMode.write,
+      );
+      try {
+        keepPart = true;
+        await for (final chunk in res.stream.timeout(idle)) {
+          sink.add(chunk);
+          got += chunk.length;
+          if (total > 0) {
+            progress.value = {...progress.value, key: got / total};
+          }
+        }
+      } finally {
+        await sink.close();
+      }
+      if (total > 0 && got != total) {
+        throw HttpException('short $got/$total');
+      }
+      if (got == 0) throw const HttpException('empty');
       await part.rename(target.path);
+      keepPart = false;
       changed.value++;
+    } catch (e) {
+      // جزء فاضي أو خربان ما نخليه
+      if (!part.existsSync() || part.lengthSync() == 0) keepPart = false;
+      rethrow;
     } finally {
       client.close();
-      if (part.existsSync()) part.deleteSync();
+      if (!keepPart && part.existsSync()) part.deleteSync();
       progress.value = {...progress.value}..remove(key);
     }
   }

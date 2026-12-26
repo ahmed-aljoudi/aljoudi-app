@@ -54,13 +54,17 @@ void main() {
       'st_language',
       'st_font',
       'backup_title',
-      'home_custom_title',
+      // نُقلت للإعدادات العامة (أحمد ٢٦ ك١: «انقلها للرئيسية»، «انقلهن وياها»)
+      'st_notify_at_adhan',
+      'st_alert_sounds',
+      'reliability_title',
     ]) {
       expect(find.text(tr(t, k)), findsWidgets, reason: k);
     }
     for (final k in [
+      // ترتيب الرئيسية صار من زر القلم بالرئيسية بس (أحمد: «شيل السطر»)
+      'home_custom_title',
       'st_method',
-      'st_notify_at_adhan',
       'iqama_title',
       'st_reminders',
       'st_reciter',
@@ -82,12 +86,7 @@ void main() {
 
   testWidgets('كل قسم إعداداته', (t) async {
     final want = {
-      'prayer': [
-        'st_method',
-        'st_offsets',
-        'st_notify_at_adhan',
-        'iqama_title',
-      ],
+      'prayer': ['st_method', 'st_offsets', 'iqama_title', 'silent_title'],
       'adhkar': ['st_reminders', 'adhkar_auto_next'],
       'listen_mushaf': ['follow_audio', 'ayah_keep', 'ayah_save_data'],
       'listen_audio': ['audio_downloads'],
@@ -99,6 +98,16 @@ void main() {
       for (final k in e.value) {
         expect(find.text(ctx.tr(k)), findsWidgets, reason: '${e.key} $k');
       }
+      if (e.key == 'prayer') {
+        // بلا تكرار: هاي صارت بالإعدادات العامة بس
+        for (final k in [
+          'st_notify_at_adhan',
+          'st_alert_sounds',
+          'reliability_title',
+        ]) {
+          expect(find.text(ctx.tr(k)), findsNothing, reason: 'prayer $k');
+        }
+      }
       await done(t);
     }
   });
@@ -107,19 +116,23 @@ void main() {
     String f(String p) => File(p).readAsStringSync();
     expect(
       f('lib/screens/prayer_times_screen.dart'),
-      contains("SectionSettingsScreen.button(context, 'prayer')"),
+      contains(
+        RegExp(r"SectionSettingsScreen\.button\(\s*context,\s*'prayer'"),
+      ),
     );
     expect(
       f('lib/screens/adhkar/adhkar_menu_screen.dart'),
-      contains("SectionSettingsScreen.button(context, 'adhkar')"),
+      contains(
+        RegExp(r"SectionSettingsScreen\.button\(\s*context,\s*'adhkar'"),
+      ),
     );
     expect(
       f('lib/screens/quran/surah_list_screen.dart'),
-      contains("SectionSettingsScreen.button(context, 'quran')"),
+      contains(RegExp(r"SectionSettingsScreen\.button\(\s*context,\s*'quran'")),
     );
     final listen = f('lib/screens/audio/listen_screen.dart');
-    expect(listen, contains("button(context, 'listen_mushaf')"));
-    expect(listen, contains("button(context, 'listen_audio')"));
+    expect(listen, contains(RegExp(r"button\(\s*context,\s*'listen_mushaf'")));
+    expect(listen, contains(RegExp(r"button\(\s*context,\s*'listen_audio'")));
     final ids = [for (final t in kHomeTiles) t.id];
     expect(ids.toSet().length, ids.length);
     for (final id in [

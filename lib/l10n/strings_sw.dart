@@ -84,11 +84,11 @@ const Map<String, String> kStringsSw = {
   'about_version': "Toleo {v}",
   'about_privacy': "Sera ya Faragha",
   'about_privacy_text':
-      "Aljoodi haikusanyi taarifa zozote binafsi. Haihitaji akaunti wala kuingia, na haina matangazo wala ufuatiliaji.\n\n• Maandishi ya Qur'ani, adhkari na nyakati za swala yamehifadhiwa ndani ya programu na yanafanya kazi bila intaneti.\n• Intaneti inatumika tu unapoiomba: visomo na redio, tafsir na tafsiri, hadithi pamoja na maelezo yake, vitabu vya maktaba, na msahafu wenye rangi za tajwidi. Hivi vinatoka kwenye huduma huria za Kiislamu, na hatuwatumii chochote kukuhusu.\n• Mahali (GPS) ni hiari: hutumika mara moja kukokotoa nyakati za swala na qibla na hubaki kwenye kifaa chako. Unaweza kuchagua mji wako kwenye orodha badala yake.\n• Dira hutumika tu kuonyesha mwelekeo wa qibla, na hakuna kinachohifadhiwa.\n• Ukiwasha kikumbusho cha dua ya kupanda chombo, programu hutambua tu simu yako inapounganishwa na Bluetooth ya gari ili ikuonyeshe dua. Jina la kifaa hubaki kwenye simu yako na halitumwi popote.\n• Mipangilio yako, alamisho, khitma na vipakuliwa vinahifadhiwa kwenye kifaa chako tu.\n• Vikumbusho, kimya wakati wa swala na wijeti ya skrini kuu vyote hufanya kazi kwenye kifaa chako mwenyewe.\n• Ukichagua adhana kutoka faili kwenye simu yako, nakala huhifadhiwa tu kwenye folda ya kengele ya simu yako (Alarms/Aljoodi), na hubaki hapo hadi uifute ndani ya Aljoodi.\n• Kusikiliza hifdhi kwa sauti (hiari): kipaza sauti huombwa tu unapobonyeza kitufe cha kusoma. Huduma ya simu yako ya kutambua sauti (kama Google) hubadilisha sauti yako kuwa maneno; Aljoodi hairekodi, haihifadhi wala haitumi sauti popote.\n• Ikiwa \"Niambie toleo jipya likitoka\" limewashwa, programu huuliza Google Play tu kama kuna toleo jipya.\n\nUkifuta programu, data yake yote huondolewa kwenye kifaa chako.",
+      "Aljoodi haikusanyi taarifa zozote binafsi. Haihitaji akaunti wala kuingia, na haina matangazo wala ufuatiliaji.\n\n• Maandishi ya Qur'ani, adhkari na nyakati za swala yamehifadhiwa ndani ya programu na yanafanya kazi bila intaneti.\n• Intaneti inatumika tu unapoiomba: visomo na redio, tafsir na tafsiri, hadithi pamoja na maelezo yake, vitabu vya maktaba, na msahafu wenye rangi za tajwidi. Hivi vinatoka kwenye huduma huria za Kiislamu, na hatuwatumii chochote kukuhusu.\n• Mahali (GPS) ni hiari: hutumika mara moja kukokotoa nyakati za swala na qibla na hubaki kwenye kifaa chako. Unaweza kuchagua mji wako kwenye orodha badala yake.\n• Dira hutumika tu kuonyesha mwelekeo wa qibla, na hakuna kinachohifadhiwa.\n• Ukiwasha kikumbusho cha dua ya kupanda chombo, programu hutambua tu simu yako inapounganishwa na Bluetooth ya gari ili ikuonyeshe dua. Jina la kifaa hubaki kwenye simu yako na halitumwi popote.\n• Mipangilio yako, alama na khitma yako huhifadhiwa kwenye kifaa chako. Ikiwa hifadhi rudufu ya Google imewashwa kwenye simu, Android inaweza kuweka nakala yake kwenye akaunti yako mwenyewe ya Google ili virudi unapobadilisha simu. Vilivyopakuliwa havimo.\n• Vikumbusho, kimya wakati wa swala na wijeti ya skrini kuu vyote hufanya kazi kwenye kifaa chako mwenyewe.\n• Ukichagua adhana kutoka faili kwenye simu yako, nakala huhifadhiwa tu kwenye folda ya kengele ya simu yako (Alarms/Aljoodi), na hubaki hapo hadi uifute ndani ya Aljoodi.\n• Kukagua kisomo kwa sauti (hiari): ruhusa ya maikrofoni huombwa tu unapobonyeza kitufe cha kisomo. Sauti yako hugeuzwa kuwa maneno na huduma ya sauti ya simu (kama Google) au na modeli ya kisomo unayopakua, inayofanya kazi kwenye simu yenyewe. Aljoodi haitumi sauti yako popote; ukiwasha «Sikiliza kisomo chako», rekodi huhifadhiwa kwenye simu yako tu.\n• Programu huuliza Google Play kama kuna toleo jipya, na likiwepo hukuomba usasishe kabla ya kuendelea.\n\nUkifuta programu, data yake yote huondolewa kwenye kifaa chako.",
   'about_privacy_full': "Sera Kamili ya Faragha",
   'about_sources': "Vyanzo",
   'about_sources_text':
-      "• Maandishi ya Qur'ani: mradi wa Tanzil (Tanzil.net), chini ya leseni ya Creative Commons Attribution 3.0, yamenakiliwa neno kwa neno bila mabadiliko.\n• Adhkari: kutoka kitabu cha Hisn al-Muslim na vitabu vya hadithi vilivyotajwa chini ya kila dhikri.\n• Visomo na redio: mp3quran.net. Sauti za aya, tafsir, tafsiri na msahafu wenye rangi za tajwidi: alquran.cloud.\n• Maktaba: vitabu vya sira na hadithi kutoka Wikisource (CC BY-SA); tafsir za ziada kutoka maktaba ya QUL kupitia mradi wa tafsir_api (MIT).\n• Hadithi na maelezo: Ensaiklopidia ya Hadithi za Mtume Zilizotafsiriwa, HadeethEnc.com.\n• Nyakati za swala na qibla: maktaba huria ya Adhan (leseni ya MIT). Kutafuta mji: Open-Meteo na GeoNames.\n• Fonti: Amiri na Tajawal, chini ya SIL Open Font License.",
+      "• Maandishi ya Qur'ani: mradi wa Tanzil (Tanzil.net), chini ya leseni ya Creative Commons Attribution 3.0, yamenakiliwa neno kwa neno bila mabadiliko.\n• Adhkari: kutoka kitabu cha Hisn al-Muslim na vitabu vya hadithi vilivyotajwa chini ya kila dhikri.\n• Visomo, redio na matangazo ya moja kwa moja: mp3quran.net. Sauti ya kila aya na msahafu wa rangi: alquran.cloud. Tafsiri za maana: QuranEnc.com (Ensaiklopidia ya Qur'ani Tukufu), bila kubadilishwa na pamoja na nambari ya toleo.\n• Maktaba: vitabu vya sira na hadithi kutoka Wikisource (CC BY-SA); tafsiri za zamani kutoka Quranpedia (quranpedia.net); na Al-Mukhtasar na tafsiri zake, kwa idhini ya Kituo cha Tafsiri, kutoka QuranEnc.com bila kubadilishwa na pamoja na nambari ya toleo.\n• Hadithi na maelezo: Ensaiklopidia ya Hadithi za Mtume Zilizotafsiriwa, HadeethEnc.com.\n• Kukagua kisomo bila intaneti: modeli ya quran-asr-tiny (leseni ya MIT). Maelezo ya tajwidi: modeli ya Tajweed v2 ya HisnLabs (leseni ya Apache-2.0).\n• Nyakati za swala na qibla: maktaba huria ya Adhan (leseni ya MIT). Kutafuta mji: Open-Meteo na GeoNames.\n• Fonti: Amiri na Tajawal, chini ya SIL Open Font License.",
   'about_licenses': "Leseni za programu huria",
   'contact_title': "Wasiliana Nasi",
   'contact_link_soon': "Kiungo hiki kitaongezwa hivi karibuni, in shaa Allah",
@@ -374,7 +374,7 @@ const Map<String, String> kStringsSw = {
       "Maandishi haya yanahitaji intaneti mara ya kwanza, kisha yanabaki yamehifadhiwa.",
   'edition_credit': "Chanzo: {name}",
   'source_alquran_cloud':
-      "Tafsiri na tafsir kutoka alquran.cloud ya bure; haki ni za waandishi wake",
+      "Tafsiri kutoka QuranEnc.com na tafsiri za maelezo kutoka Quranpedia (quranpedia.net); haki ni za wamiliki wake",
   'bookmarks': "Alamisho",
   'bookmarks_n': "Alamisho {n}",
   'bookmarks_empty':
@@ -741,7 +741,7 @@ const Map<String, String> kStringsSw = {
   'lib_text_size': "Ukubwa wa maandishi",
   'lib_source_books': "Chanzo: Wikisource, maandishi yenye leseni huru.",
   'lib_sources':
-      "Vitabu vinatoka Wikisource na tafsir za ziada kutoka maktaba ya QUL kupitia mradi wa tafsir_api. Yote ni maandishi ya zamani yanayoweza kushirikiwa kwa uhuru.",
+      "Vitabu vinatoka Wikisource, tafsiri za zamani kutoka Quranpedia (quranpedia.net), na Al-Mukhtasar kutoka QuranEnc.com. Vyote vinaruhusiwa kusambazwa, na programu haihusiani na taasisi yoyote.",
   'more_editions': "Zaidi",
   'qibla_your_heading': "Simu yako sasa inaelekea {deg}° kutoka kaskazini",
   'qibla_offset_on': "Marekebisho ya mkono yamewashwa: {deg}°",
@@ -1529,7 +1529,7 @@ const Map<String, String> kStringsSw = {
       'Faili ilifika ikiwa pungufu au imebadilika, kwa hivyo haikutumika. Tafadhali ipakue tena.',
   'tarteel_wifi': 'Inapakuliwa mara moja tu; ni bora kwa Wi-Fi.',
   'tarteel_credit':
-      'Modeli ya kutambua kisomo: Tarteel AI, chini ya leseni ya Apache-2.0, imegeuzwa kuwa muundo wa whisper.cpp. Inatokana na OpenAI Whisper (leseni ya MIT).',
+      "Modeli ya kutambua kisomo: quran-asr-tiny ya Abdou kwenye Hugging Face, leseni ya MIT. Hufanya kazi kwenye simu yako yenyewe, sauti yako haitoki humo.",
   'tarteel_fallback':
       'Tarteel haikuanza kwenye simu hii, kwa hivyo tumehamia huduma ya simu.',
   'recite_engine_google': 'Kusikiliza: huduma ya simu',
@@ -1910,7 +1910,7 @@ const Map<String, String> kStringsSw = {
   "ramadan_settings_hint":
       "Hali ya otomatiki, kurekebisha siku, imsak na vikumbusho",
   "tarteel_settings": "Mipangilio ya tartili",
-  "tajweed_check": "Kagua tajwidi yangu",
+  "tajweed_check": "Jaribu kisomo changu",
   "tajweed_check_hint":
       "Soma aya moja nami nisikilize: kila neno linawekwa alama kwa irabu, herufi, madd, ghunna na qalqala. Inafanya kazi bila mtandao baada ya kupakua.",
   "tajweed_download_hint":
@@ -2012,4 +2012,26 @@ const Map<String, String> kStringsSw = {
   "lock_swipe_up": "Telezesha juu",
   "lock_tasbeeh_page": "Saa na tasbihi",
   "lock_next_title": "Swala ijayo",
+  "home_all_sections": "Sehemu zote",
+  "home_custom_hint2":
+      "Washa swichi kuonyesha sehemu kwenye ukurasa wa mwanzo; zilizobaki ziko kwenye “Sehemu zote”. Buruta kishiko kupanga.",
+  "ltile_tajweed": "Masomo ya tajwidi",
+  "cd_look_title": "Rangi ya muda uliobaki kwenye ukurasa wa mwanzo",
+  "cd_look_current": "Kama ilivyo",
+  "cd_look_white": "Nyeupe",
+  "cd_look_strip": "Nyeupe juu ya utepe mweusi",
+  "suggest_tr_title": "Pendekeza tafsiri bora zaidi",
+  "suggest_tr_hint":
+      "Hufungua barua pepe yako ili ututumie maneno ya programu kwa lugha yako jinsi unavyoona ni sahihi zaidi",
+  "a11y_speak_title": "Tamka idadi ya tasbihi na mwelekeo wa kibla",
+  "a11y_speak_hint":
+      "Kwa watumiaji wa kisoma skrini (TalkBack). Hakuna kinachosikika kikiwa kimezimwa",
+  "ptas_form_25": "25, 25, 25, 25 (pamoja na tahlili)",
+  "tarteel_asr": "Modeli ya kisomo ({mb} MB)",
+  "tarteel_asr_hint":
+      "Nyepesi na ya haraka, hufanya kazi kwenye simu nyingi bila intaneti.",
+  "live_credit": "Matangazo kutoka {name}, kupitia mp3quran.net",
+  "art_look_title": "Picha za adhkari baada ya swala",
+  "art_look_times": "Picha za wakati wa swala",
+  "art_look_classic": "Picha za awali",
 };

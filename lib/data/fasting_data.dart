@@ -105,8 +105,8 @@ final List<FastOccasion> kFastOccasions = [
       FastHadith(
         'ما من أيامٍ العملُ الصالحُ فيهنَّ أحبُّ إلى اللهِ من هذه الأيامِ العشرِ',
         'There are no days in which good deeds are more beloved to Allah than these ten days.',
-        'رواه أبو داود (2438) والترمذي (757)',
-        'Abu Dawud 2438, At-Tirmidhi 757',
+        'رواه أبو داود (2438) والترمذي (757)، وأصله في البخاري (969)',
+        'Abu Dawud 2438, At-Tirmidhi 757; its origin is in Al-Bukhari 969',
       ),
     ],
   ),
