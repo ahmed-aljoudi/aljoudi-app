@@ -2039,4 +2039,7 @@ const Map<String, String> kStringsSw = {
   "home_box_times": "Nyakati za swala",
   "home_box_clock": "Saa",
   "home_box_add": "Ongeza kisanduku kwenye skrini kuu",
+  "lock_dial_size": "Ukubwa wa maandishi ya saa",
+  "lock_dial_colors": "Rangi za saa",
+  "widget_left": "Muda uliobaki",
 };

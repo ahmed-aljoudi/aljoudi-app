@@ -1415,8 +1415,7 @@ const Map<String, String> kStringsId = {
   'widget_add_times': "Tambah widget jadwal salat",
   'widget_add_clock': "Tambah widget jam",
   'widget_colors': "Warna kotak",
-  'widget_colors_hint':
-      "Warna yang sama untuk kotak dan gambar layar kunci.",
+  'widget_colors_hint': "Warna yang sama untuk kotak dan gambar layar kunci.",
   'wtheme_warm': "Oranye hangat",
   'wtheme_night': "Biru dongker",
   'wtheme_green': "Hijau",
@@ -2050,4 +2049,7 @@ const Map<String, String> kStringsId = {
   "home_box_times": "Jadwal salat",
   "home_box_clock": "Jam",
   "home_box_add": "Tambahkan kotak ke layar utama",
+  "lock_dial_size": "Ukuran tulisan jam",
+  "lock_dial_colors": "Warna jam",
+  "widget_left": "Sisa waktu",
 };

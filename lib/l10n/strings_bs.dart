@@ -1393,8 +1393,7 @@ const Map<String, String> kStringsBs = {
   'widget_add_times': 'Dodaj vidžet namaskih vremena',
   'widget_add_clock': 'Dodaj vidžet sata',
   'widget_colors': "Boje kutije",
-  'widget_colors_hint':
-      "Ista boja za kutiju i sliku zaključanog ekrana.",
+  'widget_colors_hint': "Ista boja za kutiju i sliku zaključanog ekrana.",
   'wtheme_warm': 'Topla narandžasta',
   'wtheme_night': 'Teget',
   'wtheme_green': 'Zelena',
@@ -2017,4 +2016,7 @@ const Map<String, String> kStringsBs = {
   "home_box_times": "Namaska vremena",
   "home_box_clock": "Sat",
   "home_box_add": "Dodaj kutiju na početni ekran",
+  "lock_dial_size": "Veličina teksta sata",
+  "lock_dial_colors": "Boje sata",
+  "widget_left": "Preostalo vrijeme",
 };

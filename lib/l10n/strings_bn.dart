@@ -1377,8 +1377,7 @@ const Map<String, String> kStringsBn = {
   'widget_add_times': "নামাজের সময়ের উইজেট যোগ করুন",
   'widget_add_clock': "ঘড়ির উইজেট যোগ করুন",
   'widget_colors': "বাক্সের রং",
-  'widget_colors_hint':
-      "বাক্স ও লক স্ক্রিনের ছবির জন্য একই রং।",
+  'widget_colors_hint': "বাক্স ও লক স্ক্রিনের ছবির জন্য একই রং।",
   'wtheme_warm': "উষ্ণ কমলা",
   'wtheme_night': "নেভি",
   'wtheme_green': "সবুজ",
@@ -1995,4 +1994,7 @@ const Map<String, String> kStringsBn = {
   "home_box_times": "নামাজের সময়",
   "home_box_clock": "ঘড়ি",
   "home_box_add": "বাক্সটি হোম স্ক্রিনে যোগ করুন",
+  "lock_dial_size": "ঘড়ির লেখার আকার",
+  "lock_dial_colors": "ঘড়ির রং",
+  "widget_left": "বাকি সময়",
 };

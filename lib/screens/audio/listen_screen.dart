@@ -799,7 +799,7 @@ class ListenSections extends StatelessWidget {
     children: [
       for (final (v, icon, key, color, hint) in all)
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Material(
             color: color,
             borderRadius: BorderRadius.circular(20),
@@ -808,20 +808,22 @@ class ListenSections extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               onTap: () => onSelect(v),
               child: Padding(
+                // ١.١٥.١ (أحمد: «نزلة شوية... خلي قسم السادس ظاهر»):
+                // البطاقات أصغر شوية حتى الست تبين بشاشة وحدة
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 18,
+                  horizontal: 16,
+                  vertical: 11,
                 ),
                 child: Row(
                   children: [
                     Container(
-                      width: 58,
-                      height: 58,
+                      width: 48,
+                      height: 48,
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.18),
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(icon, size: 32, color: Colors.white),
+                      child: Icon(icon, size: 27, color: Colors.white),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -831,7 +833,7 @@ class ListenSections extends StatelessWidget {
                           Text(
                             context.tr(key),
                             style: const TextStyle(
-                              fontSize: 22,
+                              fontSize: 20,
                               fontWeight: FontWeight.w800,
                               color: Colors.white,
                             ),
@@ -840,7 +842,7 @@ class ListenSections extends StatelessWidget {
                           Text(
                             context.tr(hint),
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: 14,
                               color: Colors.white.withValues(alpha: 0.9),
                             ),
                           ),

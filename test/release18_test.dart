@@ -31,11 +31,11 @@ void main() {
     await s.setClock(style: 'classic', marker: 'star');
     await s.setClock(style: 'nonsense');
     expect(s.clockStyle, 'classic');
-    expect(s.clockMarker, 'star');
+    expect(s.clockMarker, 'dot'); // ١.١٥.١: علامة الصلاة انشالت، نقطة دائمًا
     expect(s.notificationKey, isNot(key));
     final w = WidgetService.build(s);
     expect(w['clock'], 'classic');
-    expect(w['marker'], 'star');
+    expect(w['marker'], 'dot');
   });
 
   test('الأذان من التطبيق: خدمة ومستقبل بالأندرويد، والأزرار توقفه', () {
@@ -80,8 +80,13 @@ void main() {
     );
   });
 
-  testWidgets('شاشة الويدجت: يختار شكل الساعة والعلامة', (tester) async {
-    SharedPreferences.setMockInitialValues({});
+  testWidgets('١.١٥.١: شكل الساعة بصفحة قفل الشاشة بس، والعلامة انشالت', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'lockTimesOn': true,
+      'lockFace': 'clock',
+    });
     final s = SettingsService(await SharedPreferences.getInstance());
     await tester.binding.setSurfaceSize(const Size(420, 2200));
     await tester.pumpWidget(
@@ -90,21 +95,19 @@ void main() {
         child: const MaterialApp(
           home: Directionality(
             textDirection: TextDirection.rtl,
-            child: WidgetScreen(),
+            child: LockSettingsScreen(),
           ),
         ),
       ),
     );
-    final chip = find.byKey(const ValueKey('clock_digital'));
+    final chip = find.byKey(const ValueKey('lockdial_clock_digital'));
     expect(chip, findsOneWidget);
     tester.widget<ChoiceChip>(chip).onSelected!(true);
     await tester.pump();
-    expect(s.clockStyle, 'digital');
-    tester
-        .widget<ChoiceChip>(find.byKey(const ValueKey('marker_bar')))
-        .onSelected!(true);
-    await tester.pump();
-    expect(s.clockMarker, 'bar');
+    expect(s.lockDialStyle, 'digital');
+    // ١.١٥.١: اختيار «علامة الصلاة» انشال
+    expect(find.byKey(const ValueKey('marker_bar')), findsNothing);
+    expect(s.clockMarker, 'dot');
   });
 
   test('كلمات النسخة الجاية بكل اللغات', () {

@@ -25,31 +25,10 @@ class WidgetService {
     } catch (_) {}
   }
 
-  /// كم مربع مضاف بالشاشة الرئيسية من كل شكل (أوقات / ساعة)
-  static Future<(int, int)> homeBoxes() async {
-    if (!SystemService.android) return (0, 0);
-    try {
-      final m = await _channel.invokeMapMethod<String, int>('homeBoxes');
-      return (m?['times'] ?? 0, m?['clock'] ?? 0);
-    } catch (_) {
-      return (0, 0);
-    }
-  }
-
-  /// أول مرة بعد ١.١٥.١: نحفظ شكل المربع حسب اللي عنده، حتى ما يتغيّر عليه.
-  /// عنده ساعة بس ← ساعة، غير ذلك ← أوقات الصلاة.
-  static Future<void> settleBoxKind(SettingsService s) async {
-    if (!SystemService.android || s.homeBoxKindSaved) return;
-    final (times, clock) = await homeBoxes();
-    await s.setHomeBoxKind(clock > 0 && times == 0 ? 'clock' : 'times');
-    await update(s);
-  }
-
-  /// يضيف المربع للشاشة الرئيسية بالشكل اللي اختاره المستخدم
+  /// يضيف مربع أوقات الصلاة للشاشة الرئيسية
   static Future<bool> pinBox(SettingsService s) async {
-    if (!s.homeBoxKindSaved) await s.setHomeBoxKind(s.homeBoxKind);
     await update(s);
-    return s.homeBoxKind == 'clock' ? pinClock() : pin();
+    return pin();
   }
 
   /// يطلب من الموبايل يضيف الويدجت للشاشة الرئيسية (أندرويد ٨ وفوق)
@@ -138,12 +117,13 @@ class WidgetService {
       'size': s.widgetSize,
       'clock': s.clockStyle,
       'marker': s.clockMarker,
-      // ١.١٥.١: مربع واحد بالشاشة الرئيسية، يبيّن أوقات الصلاة أو الساعة
-      // (قبل ما يختار ما نرسل شي، والمربع يبقى مثل ما انضاف)
-      if (s.homeBoxKindSaved) 'kind': s.homeBoxKind,
+      // ١.١٥.١ (أحمد: «ساعة داخليه شيلها... خلي بس بالقفل»): مربع الشاشة
+      // الرئيسية أوقات الصلاة بس. مربع ساعة قديم يبيّن الأوقات هم.
+      'kind': 'times',
       'city': s.city.localName(lang),
       'rtl': ar,
       'next': t('widget_next'),
+      'left': t('widget_left'),
       'open': t('widget_open_app'),
       'labels': [for (final p in prayers) t('prayer_${p.key}')],
       'days': days,

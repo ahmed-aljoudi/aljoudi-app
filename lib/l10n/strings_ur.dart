@@ -1375,8 +1375,7 @@ const Map<String, String> kStringsUr = {
   'widget_add_times': "نماز کے اوقات کا ویجیٹ شامل کریں",
   'widget_add_clock': "گھڑی کا ویجیٹ شامل کریں",
   'widget_colors': "خانے کے رنگ",
-  'widget_colors_hint':
-      "خانے اور لاک اسکرین کی تصویر کے لیے ایک ہی رنگ۔",
+  'widget_colors_hint': "خانے اور لاک اسکرین کی تصویر کے لیے ایک ہی رنگ۔",
   'wtheme_warm': "گرم نارنجی",
   'wtheme_night': "گہرا نیلا",
   'wtheme_green': "سبز",
@@ -1995,4 +1994,7 @@ const Map<String, String> kStringsUr = {
   "home_box_times": "نماز کے اوقات",
   "home_box_clock": "گھڑی",
   "home_box_add": "خانہ ہوم اسکرین پر لگائیں",
+  "lock_dial_size": "گھڑی کی تحریر کا سائز",
+  "lock_dial_colors": "گھڑی کے رنگ",
+  "widget_left": "باقی وقت",
 };

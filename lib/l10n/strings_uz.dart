@@ -1407,8 +1407,7 @@ const Map<String, String> kStringsUz = {
   'widget_add_times': 'Namoz vaqtlari vidjetini qoʻshish',
   'widget_add_clock': 'Soat vidjetini qoʻshish',
   'widget_colors': "Quti ranglari",
-  'widget_colors_hint':
-      "Quti va qulf ekrani rasmi uchun bir xil rang.",
+  'widget_colors_hint': "Quti va qulf ekrani rasmi uchun bir xil rang.",
   'wtheme_warm': 'Iliq toʻq sariq',
   'wtheme_night': 'Toʻq koʻk',
   'wtheme_green': 'Yashil',
@@ -2037,4 +2036,7 @@ const Map<String, String> kStringsUz = {
   "home_box_times": "Namoz vaqtlari",
   "home_box_clock": "Soat",
   "home_box_add": "Qutini bosh ekranga qoʻshish",
+  "lock_dial_size": "Soat yozuvi oʻlchami",
+  "lock_dial_colors": "Soat ranglari",
+  "widget_left": "Qolgan vaqt",
 };

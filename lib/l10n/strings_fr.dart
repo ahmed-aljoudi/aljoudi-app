@@ -2066,4 +2066,7 @@ const Map<String, String> kStringsFr = {
   "home_box_times": "Horaires de prière",
   "home_box_clock": "Horloge",
   "home_box_add": "Ajouter le cadre à l'écran d'accueil",
+  "lock_dial_size": "Taille du texte de l'horloge",
+  "lock_dial_colors": "Couleurs de l'horloge",
+  "widget_left": "Temps restant",
 };

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:aljoodi/data/widget_themes.dart';
 import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/services/settings_service.dart';
+import 'package:aljoodi/services/system_service.dart';
 import 'package:aljoodi/services/widget_service.dart';
 import 'package:aljoodi/screens/settings/widget_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -91,20 +92,15 @@ void main() {
         ),
       ),
     );
-    // ١.١٥.١: بطاقة الشرح انشالت، ومربع واحد تختار شنو يبيّن
+    // ١.١٥.١: بطاقة الشرح انشالت، والمربع أوقات الصلاة بس (الساعة بالقفل بس)
     expect(find.byKey(const ValueKey('widget_what')), findsNothing);
-    expect(find.byKey(const ValueKey('home_box_times')), findsOneWidget);
-    expect(find.byKey(const ValueKey('home_box_clock')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home_box_times')), findsNothing);
+    expect(find.byKey(const ValueKey('home_box_clock')), findsNothing);
+    expect(find.byKey(const ValueKey('clock_style_card')), findsNothing);
     expect(find.byKey(const ValueKey('home_box_add')), findsOneWidget);
     expect(find.byKey(const ValueKey('widget_add_times')), findsNothing);
     expect(find.byKey(const ValueKey('widget_add_clock')), findsNothing);
-    expect(s.homeBoxKind, 'times');
-    tester
-        .widget<ChoiceChip>(find.byKey(const ValueKey('home_box_clock')))
-        .onSelected!(true);
-    await tester.pump();
-    expect(s.homeBoxKind, 'clock');
-    expect(WidgetService.build(s)['kind'], 'clock');
+    expect(WidgetService.build(s)['kind'], 'times');
     // قفل الشاشة مو بهاي الصفحة بعد
     expect(find.byKey(const ValueKey('lock_times_switch')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('wtheme_green')));
@@ -128,5 +124,21 @@ void main() {
     await tester.pump();
     expect(s.lockTimesOn, isTrue);
     expect(find.byKey(const ValueKey('lock_clock_switch')), findsOneWidget);
+    // اختيارات ساعة القفل (أندرويد) تظهر بس لما الساعة مختارة، ومفصولة عن المربع
+    SystemService.debugAndroid = true;
+    addTearDown(() => SystemService.debugAndroid = null);
+    await tester.binding.setSurfaceSize(const Size(420, 6000));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('lock_dial_style_card')), findsNothing);
+    tester
+        .widget<ChoiceChip>(find.byKey(const ValueKey('lock_face_clock')))
+        .onSelected!(true);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('lock_dial_style_card')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('lockdial_theme_night')));
+    await tester.tap(find.byKey(const ValueKey('lockdial_theme_night')));
+    await tester.pump();
+    expect(s.lockDialTheme, 'night');
+    expect(s.widgetTheme, 'green');
   });
 }

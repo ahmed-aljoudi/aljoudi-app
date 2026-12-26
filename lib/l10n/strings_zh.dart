@@ -338,7 +338,8 @@ const Map<String, String> kStringsZh = {
   'verse_copied': '经文已复制',
   'text_needs_net': '此文本首次需要联网，之后会一直保存。',
   'edition_credit': '来源：{name}',
-  'source_alquran_cloud': "译文来自 QuranEnc.com，经注来自 Quranpedia（quranpedia.net）；版权归其所有者",
+  'source_alquran_cloud':
+      "译文来自 QuranEnc.com，经注来自 Quranpedia（quranpedia.net）；版权归其所有者",
   'bookmarks': '书签',
   'bookmarks_n': '{n} 个书签',
   'bookmarks_empty': '还没有书签。\n点击任意页面上的书签图标即可保存。',
@@ -1790,4 +1791,7 @@ const Map<String, String> kStringsZh = {
   "home_box_times": "礼拜时间",
   "home_box_clock": "时钟",
   "home_box_add": "把方框添加到主屏幕",
+  "lock_dial_size": "时钟文字大小",
+  "lock_dial_colors": "时钟颜色",
+  "widget_left": "剩余时间",
 };

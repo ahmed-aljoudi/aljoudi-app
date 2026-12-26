@@ -1403,8 +1403,7 @@ const Map<String, String> kStringsHa = {
   'widget_add_times': "Ƙara widget na lokutan sallah",
   'widget_add_clock': "Ƙara widget na agogo",
   'widget_colors': "Launukan akwatin",
-  'widget_colors_hint':
-      "Launi ɗaya don akwatin da hoton allon kullewa.",
+  'widget_colors_hint': "Launi ɗaya don akwatin da hoton allon kullewa.",
   'wtheme_warm': "Lemu mai ɗumi",
   'wtheme_night': "Shuɗi mai duhu",
   'wtheme_green': "Kore",
@@ -2032,4 +2031,7 @@ const Map<String, String> kStringsHa = {
   "home_box_times": "Lokutan sallah",
   "home_box_clock": "Agogo",
   "home_box_add": "Saka akwatin a babban allo",
+  "lock_dial_size": "Girman rubutun agogo",
+  "lock_dial_colors": "Launukan agogo",
+  "widget_left": "Lokacin da ya rage",
 };

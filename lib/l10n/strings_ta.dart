@@ -1430,8 +1430,7 @@ const Map<String, String> kStringsTa = {
   'widget_add_times': 'தொழுகை நேர விட்ஜெட்டைச் சேர்',
   'widget_add_clock': 'கடிகார விட்ஜெட்டைச் சேர்',
   'widget_colors': "பெட்டியின் வண்ணங்கள்",
-  'widget_colors_hint':
-      "பெட்டிக்கும் பூட்டுத் திரை படத்திற்கும் ஒரே வண்ணம்.",
+  'widget_colors_hint': "பெட்டிக்கும் பூட்டுத் திரை படத்திற்கும் ஒரே வண்ணம்.",
   'wtheme_warm': 'வெதுவெதுப்பான ஆரஞ்சு',
   'wtheme_night': 'கடற்படை நீலம்',
   'wtheme_green': 'பச்சை',
@@ -2069,4 +2068,7 @@ const Map<String, String> kStringsTa = {
   "home_box_times": "தொழுகை நேரங்கள்",
   "home_box_clock": "கடிகாரம்",
   "home_box_add": "பெட்டியை முகப்புத் திரையில் சேர்",
+  "lock_dial_size": "கடிகார எழுத்தின் அளவு",
+  "lock_dial_colors": "கடிகாரத்தின் வண்ணங்கள்",
+  "widget_left": "மீதமுள்ள நேரம்",
 };

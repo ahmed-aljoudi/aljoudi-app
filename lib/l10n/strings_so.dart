@@ -1431,8 +1431,7 @@ const Map<String, String> kStringsSo = {
   'widget_add_times': "Ku dar widget-ka waqtiyada salaadda",
   'widget_add_clock': "Ku dar widget-ka saacadda",
   'widget_colors': "Midabada sanduuqa",
-  'widget_colors_hint':
-      "Isla midab sanduuqa iyo sawirka shaashadda quful.",
+  'widget_colors_hint': "Isla midab sanduuqa iyo sawirka shaashadda quful.",
   'wtheme_warm': "Liin diirran",
   'wtheme_night': "Buluug madow",
   'wtheme_green': "Cagaar",
@@ -2073,4 +2072,7 @@ const Map<String, String> kStringsSo = {
   "home_box_times": "Waqtiyada salaadda",
   "home_box_clock": "Saacad",
   "home_box_add": "Ku dar sanduuqa shaashadda hore",
+  "lock_dial_size": "Cabbirka qoraalka saacadda",
+  "lock_dial_colors": "Midabada saacadda",
+  "widget_left": "Waqtiga haray",
 };

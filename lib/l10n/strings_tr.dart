@@ -1376,8 +1376,7 @@ const Map<String, String> kStringsTr = {
   'widget_add_times': "Namaz vakitleri widget'ı ekle",
   'widget_add_clock': "Saat widget'ı ekle",
   'widget_colors': "Kutu renkleri",
-  'widget_colors_hint':
-      "Kutu ve kilit ekranı resmi için aynı renk kullanılır.",
+  'widget_colors_hint': "Kutu ve kilit ekranı resmi için aynı renk kullanılır.",
   'wtheme_warm': "Sıcak turuncu",
   'wtheme_night': "Lacivert",
   'wtheme_green': "Yeşil",
@@ -2173,4 +2172,7 @@ const Map<String, String> kStringsTr = {
   "home_box_times": "Namaz vakitleri",
   "home_box_clock": "Saat",
   "home_box_add": "Kutuyu ana ekrana ekle",
+  "lock_dial_size": "Saat yazı boyutu",
+  "lock_dial_colors": "Saat renkleri",
+  "widget_left": "Kalan süre",
 };

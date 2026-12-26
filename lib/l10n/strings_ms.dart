@@ -1420,8 +1420,7 @@ const Map<String, String> kStringsMs = {
   'widget_add_times': "Tambah widget waktu solat",
   'widget_add_clock': "Tambah widget jam",
   'widget_colors': "Warna kotak",
-  'widget_colors_hint':
-      "Warna yang sama untuk kotak dan gambar skrin kunci.",
+  'widget_colors_hint': "Warna yang sama untuk kotak dan gambar skrin kunci.",
   'wtheme_warm': "Oren hangat",
   'wtheme_night': "Biru tua",
   'wtheme_green': "Hijau",
@@ -2054,4 +2053,7 @@ const Map<String, String> kStringsMs = {
   "home_box_times": "Waktu solat",
   "home_box_clock": "Jam",
   "home_box_add": "Tambah kotak ke skrin utama",
+  "lock_dial_size": "Saiz tulisan jam",
+  "lock_dial_colors": "Warna jam",
+  "widget_left": "Baki masa",
 };

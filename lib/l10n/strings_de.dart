@@ -2069,4 +2069,7 @@ const Map<String, String> kStringsDe = {
   "home_box_times": "Gebetszeiten",
   "home_box_clock": "Uhr",
   "home_box_add": "Kasten zum Startbildschirm hinzufügen",
+  "lock_dial_size": "Schriftgröße der Uhr",
+  "lock_dial_colors": "Farben der Uhr",
+  "widget_left": "Verbleibend",
 };

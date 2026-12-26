@@ -1373,8 +1373,7 @@ const Map<String, String> kStringsFa = {
   'widget_add_times': "افزودن ویجت اوقات نماز",
   'widget_add_clock': "افزودن ویجت ساعت",
   'widget_colors': "رنگ‌های کادر",
-  'widget_colors_hint':
-      "یک رنگ برای کادر و تصویر صفحهٔ قفل.",
+  'widget_colors_hint': "یک رنگ برای کادر و تصویر صفحهٔ قفل.",
   'wtheme_warm': "نارنجی گرم",
   'wtheme_night': "سرمه‌ای",
   'wtheme_green': "سبز",
@@ -1993,4 +1992,7 @@ const Map<String, String> kStringsFa = {
   "home_box_times": "اوقات نماز",
   "home_box_clock": "ساعت",
   "home_box_add": "افزودن کادر به صفحهٔ اصلی",
+  "lock_dial_size": "اندازهٔ نوشتهٔ ساعت",
+  "lock_dial_colors": "رنگ‌های ساعت",
+  "widget_left": "زمان باقی‌مانده",
 };

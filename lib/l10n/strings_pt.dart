@@ -2046,4 +2046,7 @@ const Map<String, String> kStringsPt = {
   "home_box_times": "Horários das orações",
   "home_box_clock": "Relógio",
   "home_box_add": "Adicionar o quadro à tela inicial",
+  "lock_dial_size": "Tamanho do texto do relógio",
+  "lock_dial_colors": "Cores do relógio",
+  "widget_left": "Tempo restante",
 };

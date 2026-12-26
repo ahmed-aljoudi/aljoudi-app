@@ -1387,8 +1387,7 @@ const Map<String, String> kStringsHi = {
   'widget_add_times': "नमाज़ के औक़ात का विजेट जोड़ें",
   'widget_add_clock': "घड़ी का विजेट जोड़ें",
   'widget_colors': "बॉक्स के रंग",
-  'widget_colors_hint':
-      "बॉक्स और लॉक स्क्रीन की तस्वीर के लिए एक ही रंग।",
+  'widget_colors_hint': "बॉक्स और लॉक स्क्रीन की तस्वीर के लिए एक ही रंग।",
   'wtheme_warm': "गर्म नारंगी",
   'wtheme_night': "गहरा नीला",
   'wtheme_green': "हरा",
@@ -2004,4 +2003,7 @@ const Map<String, String> kStringsHi = {
   "home_box_times": "नमाज़ के औक़ात",
   "home_box_clock": "घड़ी",
   "home_box_add": "बॉक्स होम स्क्रीन पर लगाएँ",
+  "lock_dial_size": "घड़ी के अक्षरों का आकार",
+  "lock_dial_colors": "घड़ी के रंग",
+  "widget_left": "बाकी समय",
 };

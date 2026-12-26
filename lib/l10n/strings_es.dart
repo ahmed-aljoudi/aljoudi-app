@@ -2053,4 +2053,7 @@ const Map<String, String> kStringsEs = {
   "home_box_times": "Horarios de salat",
   "home_box_clock": "Reloj",
   "home_box_add": "Añadir el recuadro a la pantalla de inicio",
+  "lock_dial_size": "Tamaño del texto del reloj",
+  "lock_dial_colors": "Colores del reloj",
+  "widget_left": "Tiempo restante",
 };

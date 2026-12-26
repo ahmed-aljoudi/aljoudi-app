@@ -278,10 +278,24 @@ void main() {
     addTearDown(() => SystemService.debugAndroid = null);
     await shot(t, 'c1151_widget_lock', {'colorTheme': 'teal'}, const WidgetScreen(), size: const Size(360, 1700));
   });
+  testWidgets('c1151_listen_tab', (t) async {
+    await shot(t, 'c1151_listen_tab', {'colorTheme': 'teal'}, null, size: const Size(393, 790), before: (t) async {
+      await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('استماع')));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+    });
+  });
+  testWidgets('c1151_listen_tab_big', (t) async {
+    await shot(t, 'c1151_listen_tab_big', {'colorTheme': 'teal', 'textScale': 1.3}, null, size: const Size(393, 790), before: (t) async {
+      await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('استماع')));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+    });
+  });
   testWidgets('c1151_lock_page', (t) async {
     SystemService.debugAndroid = true;
     addTearDown(() => SystemService.debugAndroid = null);
-    await shot(t, 'c1151_lock_page', {'colorTheme': 'teal', 'lockScreenOn': true}, const LockSettingsScreen(), size: const Size(360, 1700));
+    await shot(t, 'c1151_lock_page', {'colorTheme': 'teal', 'lockScreenOn': true, 'lockTimesOn': true, 'lockFace': 'clock'}, const LockSettingsScreen(), size: const Size(360, 3000));
   });
   testWidgets('c1151_settings_rows', (t) async {
     SystemService.debugAndroid = true;

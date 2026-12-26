@@ -2032,4 +2032,7 @@ const Map<String, String> kStringsAr = {
   "home_box_times": "أوقات الصلاة",
   "home_box_clock": "الساعة",
   "home_box_add": "أضف المربع إلى الشاشة الرئيسية",
+  "lock_dial_size": "حجم كتابة الساعة",
+  "lock_dial_colors": "ألوان الساعة",
+  "widget_left": "الباقي",
 };

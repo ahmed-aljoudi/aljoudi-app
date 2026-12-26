@@ -48,8 +48,8 @@ Future<void> main() async {
   unawaited(settings.dropLockScreenIfOff());
   // «أذان عاقب عزيز» و«أذان طويل» انشالوا (١.١٥.١): نمسح نسختهم المنزّلة
   unawaited(AdhanDownloads.purgeRemoved(settings));
-  // مربع الشاشة الرئيسية صار واحد (١.١٥.١): نثبّت شكله حسب اللي عنده
-  unawaited(WidgetService.settleBoxKind(settings));
+  // مربع الشاشة الرئيسية أوقات الصلاة بس (١.١٥.١): مربع ساعة قديم يتحدّث للأوقات
+  unawaited(WidgetService.update(settings));
   if (settings.lockScreenOn) unawaited(LockScreenService.apply(settings));
   // مربع الاستماع بشاشة القفل يسأل ويتحكم بنفس المشغّل
   const MethodChannel(

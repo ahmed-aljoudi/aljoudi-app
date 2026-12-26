@@ -2030,4 +2030,7 @@ const Map<String, String> kStringsSq = {
   "home_box_times": "Kohët e namazit",
   "home_box_clock": "Ora",
   "home_box_add": "Shto kutinë në ekranin kryesor",
+  "lock_dial_size": "Madhësia e shkrimit të orës",
+  "lock_dial_colors": "Ngjyrat e orës",
+  "widget_left": "Koha e mbetur",
 };

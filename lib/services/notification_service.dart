@@ -965,7 +965,7 @@ class NotificationService {
   /// الساعة الرملية بقفل الشاشة: صورتها تتبدّل ٦ مرات بكل فترة بين صلاتين
   /// (الرمل ينزل)، والأرقام جنبها تعدّ لحالها كل ثانية.
   static int _lockSteps(SettingsService s) =>
-      s.lockClock && s.clockStyle == 'hourglass' ? 6 : 1;
+      s.lockClock && s.lockDialStyle == 'hourglass' ? 6 : 1;
 
   static String _dialId(DateTime day, int i) =>
       'd${day.year}${day.month.toString().padLeft(2, '0')}'
@@ -989,10 +989,10 @@ class NotificationService {
       await WidgetService.lockDials(
         const [],
         names,
-        s.widgetTheme,
-        size: s.widgetSize,
-        clock: s.clockStyle,
-        marker: s.clockMarker,
+        s.lockDialTheme,
+        size: s.lockDialSize,
+        clock: s.lockDialStyle,
+        marker: s.lockDialMarker,
       );
       return const {};
     }
@@ -1046,10 +1046,10 @@ class NotificationService {
     final paths = await WidgetService.lockDials(
       specs,
       names,
-      s.widgetTheme,
-      size: s.widgetSize,
-      clock: s.clockStyle,
-      marker: s.clockMarker,
+      s.lockDialTheme,
+      size: s.lockDialSize,
+      clock: s.lockDialStyle,
+      marker: s.lockDialMarker,
     );
     if (paths == null || paths.length != specs.length) return const {};
     return {

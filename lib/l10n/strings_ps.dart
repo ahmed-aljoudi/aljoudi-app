@@ -1369,8 +1369,7 @@ const Map<String, String> kStringsPs = {
   'widget_add_times': 'د لمانځه وختونو وېجټ ور زیات کړئ',
   'widget_add_clock': 'د ساعت وېجټ ور زیات کړئ',
   'widget_colors': "د بکس رنګونه",
-  'widget_colors_hint':
-      "د بکس او د قفل پردې د انځور لپاره یو رنګ.",
+  'widget_colors_hint': "د بکس او د قفل پردې د انځور لپاره یو رنګ.",
   'wtheme_warm': 'تود نارنجي',
   'wtheme_night': 'تیاره آبي',
   'wtheme_green': 'شین',
@@ -1985,4 +1984,7 @@ const Map<String, String> kStringsPs = {
   "home_box_times": "د لمانځه وختونه",
   "home_box_clock": "ساعت",
   "home_box_add": "بکس کور پردې ته ورزیات کړئ",
+  "lock_dial_size": "د ساعت د لیکنې اندازه",
+  "lock_dial_colors": "د ساعت رنګونه",
+  "widget_left": "پاتې وخت",
 };

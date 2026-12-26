@@ -1393,8 +1393,7 @@ const Map<String, String> kStringsRu = {
   'widget_add_times': "Добавить виджет времени намаза",
   'widget_add_clock': "Добавить виджет часов",
   'widget_colors': "Цвета окошка",
-  'widget_colors_hint':
-      "Один цвет для окошка и картинки экрана блокировки.",
+  'widget_colors_hint': "Один цвет для окошка и картинки экрана блокировки.",
   'wtheme_warm': "Тёплый оранжевый",
   'wtheme_night': "Тёмно-синий",
   'wtheme_green': "Зелёный",
@@ -2024,4 +2023,7 @@ const Map<String, String> kStringsRu = {
   "home_box_times": "Время намаза",
   "home_box_clock": "Часы",
   "home_box_add": "Добавить окошко на главный экран",
+  "lock_dial_size": "Размер текста часов",
+  "lock_dial_colors": "Цвета часов",
+  "widget_left": "Осталось",
 };

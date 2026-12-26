@@ -1391,8 +1391,7 @@ const Map<String, String> kStringsAz = {
   'widget_add_times': 'Namaz vaxtları vidceti əlavə et',
   'widget_add_clock': 'Saat vidceti əlavə et',
   'widget_colors': "Qutu rəngləri",
-  'widget_colors_hint':
-      "Qutu və kilid ekranı şəkli üçün eyni rəng.",
+  'widget_colors_hint': "Qutu və kilid ekranı şəkli üçün eyni rəng.",
   'wtheme_warm': 'İsti narıncı',
   'wtheme_night': 'Tünd göy',
   'wtheme_green': 'Yaşıl',
@@ -2014,4 +2013,7 @@ const Map<String, String> kStringsAz = {
   "home_box_times": "Namaz vaxtları",
   "home_box_clock": "Saat",
   "home_box_add": "Qutunu əsas ekrana əlavə et",
+  "lock_dial_size": "Saatın yazı ölçüsü",
+  "lock_dial_colors": "Saatın rəngləri",
+  "widget_left": "Qalan vaxt",
 };

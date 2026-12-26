@@ -30,25 +30,9 @@ class WidgetScreen extends StatelessWidget {
     if (!ok && context.mounted) showSnack(context, manual);
   }
 
-  Future<void> _kind(BuildContext context, String kind) async {
-    final s = AppScope.read(context);
-    await s.setHomeBoxKind(kind);
-    await WidgetService.update(s);
-  }
-
   Future<void> _theme(BuildContext context, String key) async {
     final s = AppScope.read(context);
     await s.setWidgetTheme(key);
-    await WidgetService.update(s);
-  }
-
-  Future<void> _clock(
-    BuildContext context, {
-    String? style,
-    String? marker,
-  }) async {
-    final s = AppScope.read(context);
-    await s.setClock(style: style, marker: marker);
     await WidgetService.update(s);
   }
 
@@ -72,186 +56,36 @@ class WidgetScreen extends StatelessWidget {
             Card(
               key: const ValueKey('home_box_card'),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.tr('home_box_shows'),
-                      style: Theme.of(context).textTheme.titleMedium,
+                padding: const EdgeInsets.all(14),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.tonalIcon(
+                    key: const ValueKey('home_box_add'),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final (k, icon) in const [
-                          ('times', Icons.view_week_rounded),
-                          ('clock', Icons.access_time_rounded),
-                        ])
-                          ChoiceChip(
-                            key: ValueKey('home_box_$k'),
-                            avatar: Icon(icon, size: 20),
-                            label: Text(
-                              context.tr('home_box_$k'),
-                              style: const TextStyle(fontSize: 16),
-                            ),
-                            selected: s.homeBoxKind == k,
-                            onSelected: (_) => _kind(context, k),
-                          ),
-                      ],
+                    icon: const Icon(Icons.add_circle_outline),
+                    label: Text(
+                      context.tr('home_box_add'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 16),
                     ),
-                    const SizedBox(height: 4),
-                    ListTile(
-                      key: const ValueKey('home_box_add'),
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.add_circle_outline),
-                      title: Text(context.tr('home_box_add')),
-                      onTap: () => _pin(context),
-                    ),
-                  ],
+                    onPressed: () => _pin(context),
+                  ),
                 ),
               ),
             ),
-            Card(
-              key: const ValueKey('clock_style_card'),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.tr('clock_style'),
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      context.tr('clock_style_hint'),
-                      style: TextStyle(fontSize: 14, color: AppColors.textSoft),
-                    ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final (k, icon) in const [
-                          ('ring', Icons.donut_large_rounded),
-                          ('classic', Icons.schedule_rounded),
-                          ('digital', Icons.pin_rounded),
-                          ('hourglass', Icons.hourglass_bottom_rounded),
-                        ])
-                          ChoiceChip(
-                            key: ValueKey('clock_$k'),
-                            avatar: Icon(icon, size: 20),
-                            label: Text(
-                              context.tr('clock_$k'),
-                              style: const TextStyle(fontSize: 16),
-                            ),
-                            selected: s.clockStyle == k,
-                            onSelected: (_) => _clock(context, style: k),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      context.tr('clock_marker'),
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final (k, icon) in const [
-                          ('dot', Icons.circle),
-                          ('star', Icons.star_rounded),
-                          ('bar', Icons.horizontal_rule_rounded),
-                        ])
-                          ChoiceChip(
-                            key: ValueKey('marker_$k'),
-                            avatar: Icon(icon, size: 18),
-                            label: Text(
-                              context.tr('marker_$k'),
-                              style: const TextStyle(fontSize: 16),
-                            ),
-                            selected: s.clockMarker == k,
-                            onSelected: (_) => _clock(context, marker: k),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+            DialSizeCard(
+              cardKey: const ValueKey('widget_size_card'),
+              titleKey: 'widget_size',
+              hintKey: 'widget_size_hint',
+              value: s.widgetSize,
+              onPick: (k) => _size(context, k),
             ),
-            Card(
-              key: const ValueKey('widget_size_card'),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.tr('widget_size'),
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      context.tr('widget_size_hint'),
-                      style: TextStyle(fontSize: 14, color: AppColors.textSoft),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        for (final k in SettingsService.widgetSizes)
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 4,
-                              ),
-                              child: _SizeTile(
-                                sizeKey: k,
-                                selected: s.widgetSize == k,
-                                onTap: () => _size(context, k),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.tr('widget_colors'),
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      context.tr('widget_colors_hint'),
-                      style: TextStyle(fontSize: 14, color: AppColors.textSoft),
-                    ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: [
-                        for (final t in kWidgetThemes)
-                          _ThemeTile(
-                            option: t,
-                            selected: s.widgetTheme == t.key,
-                            onTap: () => _theme(context, t.key),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+            DialColorsCard(
+              titleKey: 'widget_colors',
+              value: s.widgetTheme,
+              onPick: (k) => _theme(context, k),
             ),
           ],
         ],
@@ -286,57 +120,97 @@ class LockSettingsScreen extends StatelessWidget {
                 SwitchListTile(
                   key: const ValueKey('lock_times_switch'),
                   secondary: const Icon(Icons.screen_lock_portrait_outlined),
-                  title: Text(context.tr('lock_times')),
-                  subtitle: Text(context.tr('lock_times_hint')),
+                  title: Text(
+                    context.tr('lock_times'),
+                    style: _headStyle(context),
+                  ),
                   value: s.lockTimesOn,
                   onChanged: (v) => s.setExtras(lockTimes: v),
                 ),
+                _Desc(context.tr('lock_times_hint')),
                 if (s.lockTimesOn) ...[
+                  const Divider(height: 1, indent: 16, endIndent: 16),
                   SwitchListTile(
                     secondary: const Icon(Icons.timer_outlined),
-                    title: Text(context.tr('lock_countdown')),
-                    subtitle: Text(context.tr('lock_countdown_hint')),
+                    title: Text(context.tr('lock_countdown'), style: _subStyle),
                     value: s.lockCountdown,
                     onChanged: (v) => s.setExtras(lockCount: v),
                   ),
-                  if (android)
-                    ListTile(
+                  _Desc(context.tr('lock_countdown_hint')),
+                  if (android) ...[
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    Padding(
                       key: const ValueKey('lock_clock_switch'),
-                      leading: const Icon(Icons.watch_later_outlined),
-                      title: Text(context.tr('lock_face')),
-                      subtitle: Padding(
-                        padding: const EdgeInsets.only(top: 6),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Wrap(
-                              spacing: 8,
-                              children: [
-                                ChoiceChip(
-                                  key: const ValueKey('lock_face_digits'),
-                                  avatar: const Icon(
-                                    Icons.format_list_numbered_rtl,
-                                  ),
-                                  label: Text(context.tr('lock_face_digits')),
-                                  selected: !s.lockClock,
-                                  onSelected: (_) =>
-                                      s.setExtras(lockClockOn: false),
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(context.tr('lock_face'), style: _subStyle),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              ChoiceChip(
+                                key: const ValueKey('lock_face_digits'),
+                                avatar: const Icon(
+                                  Icons.format_list_numbered_rtl,
                                 ),
-                                ChoiceChip(
-                                  key: const ValueKey('lock_face_clock'),
-                                  avatar: const Icon(Icons.schedule_rounded),
-                                  label: Text(context.tr('lock_face_clock')),
-                                  selected: s.lockClock,
-                                  onSelected: (_) =>
-                                      s.setExtras(lockClockOn: true),
-                                ),
-                              ],
+                                label: Text(context.tr('lock_face_digits')),
+                                selected: !s.lockClock,
+                                onSelected: (_) =>
+                                    s.setExtras(lockClockOn: false),
+                              ),
+                              ChoiceChip(
+                                key: const ValueKey('lock_face_clock'),
+                                avatar: const Icon(Icons.schedule_rounded),
+                                label: Text(context.tr('lock_face_clock')),
+                                selected: s.lockClock,
+                                onSelected: (_) =>
+                                    s.setExtras(lockClockOn: true),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            context.tr('lock_face_hint'),
+                            style: TextStyle(
+                              fontSize: 14,
+                              height: 1.4,
+                              color: AppColors.textSoft,
                             ),
-                            Text(context.tr('lock_face_hint')),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
+                    // ساعة قفل الشاشة باختياراتها لحالها (مفصولة عن مربع
+                    // الشاشة الرئيسية): بنفس البطاقة تحت «ساعة»
+                    if (s.lockClock) ...[
+                      DialStyleCard(
+                        bare: true,
+                        cardKey: const ValueKey('lock_dial_style_card'),
+                        prefix: 'lockdial_',
+                        style: s.lockDialStyle,
+                        onStyle: (k) => s.setLockDial(style: k),
+                      ),
+                      DialSizeCard(
+                        bare: true,
+                        cardKey: const ValueKey('lock_dial_size_card'),
+                        prefix: 'lockdial_size_',
+                        titleKey: 'lock_dial_size',
+                        value: s.lockDialSize,
+                        onPick: (k) => s.setLockDial(size: k),
+                      ),
+                      DialColorsCard(
+                        bare: true,
+                        prefix: 'lockdial_theme_',
+                        titleKey: 'lock_dial_colors',
+                        value: s.lockDialTheme,
+                        onPick: (k) => s.setLockDial(theme: k),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                  ],
                 ],
               ],
             ),
@@ -358,10 +232,12 @@ class LockSettingsScreen extends StatelessWidget {
 /// زر حجم: حرف «أ» بحجمه الحقيقي تقريباً، واسم الحجم تحته
 class _SizeTile extends StatelessWidget {
   const _SizeTile({
+    this.prefix = 'wsize_',
     required this.sizeKey,
     required this.selected,
     required this.onTap,
   });
+  final String prefix;
   final String sizeKey;
   final bool selected;
   final VoidCallback onTap;
@@ -379,7 +255,7 @@ class _SizeTile extends StatelessWidget {
       selected: selected,
       label: name,
       child: InkWell(
-        key: ValueKey('wsize_$sizeKey'),
+        key: ValueKey('$prefix$sizeKey'),
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
         child: Container(
@@ -427,14 +303,17 @@ class _SizeTile extends StatelessWidget {
 /// مربع صغير يبين شكل الويدجت باللون، واسم اللون تحته
 class _ThemeTile extends StatelessWidget {
   const _ThemeTile({
+    this.prefix = 'wtheme_',
     required this.option,
     required this.selected,
     required this.onTap,
   });
+  final String prefix;
   final WidgetThemeOption option;
   final bool selected;
   final VoidCallback onTap;
 
+  /// دائرة لون صغيرة؛ اسم اللون المختار يظهر مرة وحدة تحت الألوان
   @override
   Widget build(BuildContext context) {
     final name = context.tr('wtheme_${option.key}');
@@ -443,49 +322,27 @@ class _ThemeTile extends StatelessWidget {
       selected: selected,
       label: name,
       child: InkWell(
-        key: ValueKey('wtheme_${option.key}'),
-        borderRadius: BorderRadius.circular(14),
+        key: ValueKey('$prefix${option.key}'),
+        customBorder: const CircleBorder(),
         onTap: onTap,
-        child: SizedBox(
-          width: 92,
-          child: Column(
-            children: [
-              Container(
-                height: 52,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  gradient: LinearGradient(
-                    begin: AlignmentDirectional.topStart,
-                    end: AlignmentDirectional.bottomEnd,
-                    colors: [option.from, option.to],
-                  ),
-                  border: Border.all(
-                    color: selected ? AppColors.primary : Colors.transparent,
-                    width: 3,
-                  ),
-                ),
-                child: Text(
-                  '٤:٥٢',
-                  style: TextStyle(
-                    color: option.text,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                ),
-              ),
-            ],
+        child: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
+              colors: [option.from, option.to],
+            ),
+            border: Border.all(
+              color: selected ? AppColors.text : Colors.transparent,
+              width: 3,
+            ),
           ),
+          child: selected
+              ? Icon(Icons.check_rounded, color: option.text, size: 22)
+              : null,
         ),
       ),
     );
@@ -559,39 +416,39 @@ class _LockScreenCardState extends State<LockScreenCard>
           SwitchListTile(
             key: const ValueKey('lock_screen_switch'),
             secondary: const Icon(Icons.phonelink_lock_outlined),
-            title: Text(context.tr('lockscreen_title')),
-            subtitle: Text(context.tr('lockscreen_hint')),
+            title: Text(
+              context.tr('lockscreen_title'),
+              style: _headStyle(context),
+            ),
             value: on,
             onChanged: _toggle,
           ),
+          _Desc(context.tr('lockscreen_hint')),
           if (on && !_allowed)
-            ListTile(
-              leading: const Icon(Icons.warning_amber_rounded),
-              title: Text(context.tr('lockscreen_need_perm')),
-              trailing: TextButton(
-                onPressed: LockScreenService.askPermission,
-                child: Text(context.tr('lockscreen_allow')),
-              ),
+            _NoteBox(
+              icon: Icons.warning_amber_rounded,
+              text: context.tr('lockscreen_need_perm'),
+              button: context.tr('lockscreen_allow'),
+              onPressed: LockScreenService.askPermission,
             ),
           if (on && _allowed)
-            ListTile(
+            _NoteBox(
               key: const ValueKey('lock_screen_bg_hint'),
-              leading: const Icon(Icons.battery_saver_rounded),
-              title: Text(context.tr('lockscreen_bg_hint')),
-              trailing: TextButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const ReliabilityScreen()),
-                ),
-                child: Text(context.tr('lockscreen_bg_open')),
+              icon: Icons.battery_saver_rounded,
+              text: context.tr('lockscreen_bg_hint'),
+              button: context.tr('lockscreen_bg_open'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ReliabilityScreen()),
               ),
             ),
-          if (on)
+          if (on) ...[
+            const Divider(height: 1, indent: 16, endIndent: 16),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(context.tr('lockscreen_style')),
+                  Text(context.tr('lockscreen_style'), style: _subStyle),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
@@ -613,8 +470,8 @@ class _LockScreenCardState extends State<LockScreenCard>
                         ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  Text(context.tr('lockscreen_face')),
+                  const SizedBox(height: 14),
+                  Text(context.tr('lockscreen_face'), style: _subStyle),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
@@ -629,11 +486,12 @@ class _LockScreenCardState extends State<LockScreenCard>
                         ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 14),
                   Text(
                     s.lockScreenStyle == 'classic'
                         ? context.tr('lockscreen_color')
                         : context.tr('lockscreen_style_color_hint'),
+                    style: _subStyle,
                   ),
                   const SizedBox(height: 6),
                   Wrap(
@@ -667,16 +525,22 @@ class _LockScreenCardState extends State<LockScreenCard>
                         ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    key: const ValueKey('lockscreen_preview'),
-                    icon: const Icon(Icons.visibility_outlined),
-                    label: Text(context.tr('lockscreen_preview')),
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (ctx) => LockScreenPage(
-                          onClose: () => Navigator.of(ctx).pop(),
-                          onOpenApp: () => Navigator.of(ctx).pop(),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.tonalIcon(
+                      key: const ValueKey('lockscreen_preview'),
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      icon: const Icon(Icons.visibility_outlined),
+                      label: Text(context.tr('lockscreen_preview')),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (ctx) => LockScreenPage(
+                            onClose: () => Navigator.of(ctx).pop(),
+                            onOpenApp: () => Navigator.of(ctx).pop(),
+                          ),
                         ),
                       ),
                     ),
@@ -684,8 +548,255 @@ class _LockScreenCardState extends State<LockScreenCard>
                 ],
               ),
             ),
+          ],
         ],
       ),
     );
+  }
+}
+
+TextStyle? _headStyle(BuildContext context) => Theme.of(
+  context,
+).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700);
+
+const _subStyle = TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700);
+
+/// شرح المفتاح بعرض البطاقة كله (مو محشور بين الأيقونة والمفتاح)
+class _Desc extends StatelessWidget {
+  const _Desc(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+    child: Text(
+      text,
+      style: TextStyle(fontSize: 14.5, height: 1.45, color: AppColors.textSoft),
+    ),
+  );
+}
+
+/// تنبيه صغير ملوّن: الكلام بعرض كامل، والزر تحته
+class _NoteBox extends StatelessWidget {
+  const _NoteBox({
+    super.key,
+    required this.icon,
+    required this.text,
+    required this.button,
+    required this.onPressed,
+  });
+  final IconData icon;
+  final String text;
+  final String button;
+  final VoidCallback onPressed;
+
+  /// سطر عادي بعرض البطاقة، وزر صغير بآخره
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 8, 4),
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: AppColors.textSoft),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.4,
+                color: AppColors.textSoft,
+              ),
+            ),
+          ),
+          TextButton(onPressed: onPressed, child: Text(button)),
+        ],
+      ),
+    );
+  }
+}
+
+/// شكل ساعة المواقيت. نفس البطاقة بصفحتين، وكل صفحة
+/// تحفظ اختيارها لحالها (المربع أو ساعة قفل الشاشة).
+class DialStyleCard extends StatelessWidget {
+  const DialStyleCard({
+    super.key,
+    this.bare = false,
+    this.cardKey,
+    this.prefix = '',
+    required this.style,
+    required this.onStyle,
+  });
+  final Key? cardKey;
+  final bool bare;
+  final String prefix;
+  final String style;
+  final ValueChanged<String> onStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    final inner = Padding(
+      padding: bare
+          ? const EdgeInsets.fromLTRB(16, 12, 16, 4)
+          : const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.tr('clock_style'),
+            style: bare ? _subStyle : Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (k, icon) in const [
+                ('ring', Icons.donut_large_rounded),
+                ('classic', Icons.schedule_rounded),
+                ('digital', Icons.pin_rounded),
+                ('hourglass', Icons.hourglass_bottom_rounded),
+              ])
+                ChoiceChip(
+                  key: ValueKey('${prefix}clock_$k'),
+                  avatar: Icon(icon, size: 20),
+                  label: Text(
+                    context.tr('clock_$k'),
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                  selected: style == k,
+                  onSelected: (_) => onStyle(k),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+    return bare
+        ? KeyedSubtree(key: cardKey, child: inner)
+        : Card(key: cardKey, child: inner);
+  }
+}
+
+/// حجم الكتابة: عادي، كبير، كبير جدًا
+class DialSizeCard extends StatelessWidget {
+  const DialSizeCard({
+    super.key,
+    this.bare = false,
+    this.cardKey,
+    this.prefix = 'wsize_',
+    required this.titleKey,
+    this.hintKey,
+    required this.value,
+    required this.onPick,
+  });
+  final Key? cardKey;
+  final bool bare;
+  final String prefix;
+  final String titleKey;
+  final String? hintKey;
+  final String value;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final inner = Padding(
+      padding: bare
+          ? const EdgeInsets.fromLTRB(16, 12, 16, 4)
+          : const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.tr(titleKey),
+            style: bare ? _subStyle : Theme.of(context).textTheme.titleMedium,
+          ),
+          if (hintKey != null) ...[
+            const SizedBox(height: 2),
+            Text(
+              context.tr(hintKey!),
+              style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              for (final k in SettingsService.widgetSizes)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: _SizeTile(
+                      prefix: prefix,
+                      sizeKey: k,
+                      selected: value == k,
+                      onTap: () => onPick(k),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+    return bare
+        ? KeyedSubtree(key: cardKey, child: inner)
+        : Card(key: cardKey, child: inner);
+  }
+}
+
+/// الألوان الـ١٢
+class DialColorsCard extends StatelessWidget {
+  const DialColorsCard({
+    super.key,
+    this.bare = false,
+    this.prefix = 'wtheme_',
+    required this.titleKey,
+    required this.value,
+    required this.onPick,
+  });
+  final bool bare;
+  final String prefix;
+  final String titleKey;
+  final String value;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final inner = Padding(
+      padding: bare
+          ? const EdgeInsets.fromLTRB(16, 12, 16, 4)
+          : const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.tr(titleKey),
+            style: bare ? _subStyle : Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              for (final t in kWidgetThemes)
+                _ThemeTile(
+                  prefix: prefix,
+                  option: t,
+                  selected: value == t.key,
+                  onTap: () => onPick(t.key),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            context.tr('wtheme_${widgetThemeOf(value).key}'),
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    );
+    return bare
+        ? KeyedSubtree(key: null, child: inner)
+        : Card(key: null, child: inner);
   }
 }

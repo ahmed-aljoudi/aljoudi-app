@@ -154,6 +154,7 @@ class PrayerWidget : AppWidgetProvider() {
             sp(v, R.id.city, (if (tall) 14f else 13f) * k)
             sp(v, R.id.next_line, (if (tall) 20f else 18f) * k)
             sp(v, R.id.next_count, (if (tall) 20f else 16f) * k)
+            sp(v, R.id.next_left, (if (tall) 20f else 16f) * k)
             // مربعات الصف القصير ضيقة: الأوقات تبقى بحجمها حتى ما تنقص
             for (i in 0 until 5) {
                 sp(v, NAMES[i], if (tall) 16f * k else 12f)
@@ -164,6 +165,7 @@ class PrayerWidget : AppWidgetProvider() {
             v.setTextColor(R.id.city, th.text)
             v.setTextColor(R.id.next_line, th.strong)
             v.setTextColor(R.id.next_count, th.strong)
+            v.setTextColor(R.id.next_left, th.text)
             try {
                 val now = System.currentTimeMillis()
                 val days = d.getJSONArray("days")
@@ -204,9 +206,15 @@ class PrayerWidget : AppWidgetProvider() {
                         v.setChronometer(R.id.next_count, base, null, true)
                         v.setChronometerCountDown(R.id.next_count, true)
                         v.setViewVisibility(R.id.next_count, View.VISIBLE)
+                        val left = d.optString("left")
+                        if (left.isNotEmpty()) {
+                            v.setTextViewText(R.id.next_left, left)
+                            v.setViewVisibility(R.id.next_left, View.VISIBLE)
+                        }
                     }
                 } else {
                     v.setViewVisibility(R.id.next_count, View.GONE)
+                    v.setViewVisibility(R.id.next_left, View.GONE)
                 }
             } catch (e: Exception) {
                 // بيانات ناقصة: يبقى الشكل الافتراضي

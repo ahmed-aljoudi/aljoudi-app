@@ -2053,4 +2053,7 @@ const Map<String, String> kStringsIt = {
   "home_box_times": "Orari di preghiera",
   "home_box_clock": "Orologio",
   "home_box_add": "Aggiungi il riquadro alla schermata Home",
+  "lock_dial_size": "Dimensione del testo dell'orologio",
+  "lock_dial_colors": "Colori dell'orologio",
+  "widget_left": "Tempo rimanente",
 };

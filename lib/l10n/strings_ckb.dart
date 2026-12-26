@@ -1388,8 +1388,7 @@ const Map<String, String> kStringsCkb = {
   'widget_add_times': "زیادکردنی ویجێتی کاتەکانی نوێژ",
   'widget_add_clock': "زیادکردنی ویجێتی کاتژمێر",
   'widget_colors': "ڕەنگەکانی چوارگۆشە",
-  'widget_colors_hint':
-      "هەمان ڕەنگ بۆ چوارگۆشە و وێنەی شاشەی قفڵ.",
+  'widget_colors_hint': "هەمان ڕەنگ بۆ چوارگۆشە و وێنەی شاشەی قفڵ.",
   'wtheme_warm': "پرتەقاڵی گەرم",
   'wtheme_night': "شینی تاریک",
   'wtheme_green': "سەوز",
@@ -2190,4 +2189,7 @@ const Map<String, String> kStringsCkb = {
   "home_box_times": "کاتەکانی نوێژ",
   "home_box_clock": "کاتژمێر",
   "home_box_add": "چوارگۆشەکە بخە سەر شاشەی سەرەکی",
+  "lock_dial_size": "قەبارەی نووسینی کاتژمێر",
+  "lock_dial_colors": "ڕەنگەکانی کاتژمێر",
+  "widget_left": "ماوە",
 };

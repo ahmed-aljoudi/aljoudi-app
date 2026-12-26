@@ -2094,4 +2094,7 @@ const Map<String, String> kStringsEn = {
   "home_box_times": "Prayer times",
   "home_box_clock": "Clock",
   "home_box_add": "Add the box to the home screen",
+  "lock_dial_size": "Clock text size",
+  "lock_dial_colors": "Clock colours",
+  "widget_left": "Time left",
 };

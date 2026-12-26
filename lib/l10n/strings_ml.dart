@@ -1423,8 +1423,7 @@ const Map<String, String> kStringsMl = {
   'widget_add_times': 'നമസ്കാര സമയ വിഡ്ജറ്റ് ചേർക്കുക',
   'widget_add_clock': 'ക്ലോക്ക് വിഡ്ജറ്റ് ചേർക്കുക',
   'widget_colors': "പെട്ടിയുടെ നിറങ്ങൾ",
-  'widget_colors_hint':
-      "പെട്ടിക്കും ലോക്ക് സ്ക്രീൻ ചിത്രത്തിനും ഒരേ നിറം.",
+  'widget_colors_hint': "പെട്ടിക്കും ലോക്ക് സ്ക്രീൻ ചിത്രത്തിനും ഒരേ നിറം.",
   'wtheme_warm': 'ഇളംചൂടുള്ള ഓറഞ്ച്',
   'wtheme_night': 'നേവി',
   'wtheme_green': 'പച്ച',
@@ -2058,4 +2057,7 @@ const Map<String, String> kStringsMl = {
   "home_box_times": "നമസ്കാര സമയങ്ങൾ",
   "home_box_clock": "ക്ലോക്ക്",
   "home_box_add": "പെട്ടി ഹോം സ്ക്രീനിൽ ചേർക്കുക",
+  "lock_dial_size": "ക്ലോക്കിലെ എഴുത്തിന്റെ വലുപ്പം",
+  "lock_dial_colors": "ക്ലോക്കിന്റെ നിറങ്ങൾ",
+  "widget_left": "ബാക്കി സമയം",
 };

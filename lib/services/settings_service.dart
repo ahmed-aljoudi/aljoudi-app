@@ -425,6 +425,7 @@ class SettingsService extends ChangeNotifier {
   }
 
   Future<void> setWidgetTheme(String key) async {
+    await pinLockDial();
     widgetTheme = key;
     await _prefs.setString('widgetTheme', key);
     notifyListeners();
@@ -435,6 +436,7 @@ class SettingsService extends ChangeNotifier {
 
   Future<void> setWidgetSize(String key) async {
     if (!widgetSizes.contains(key)) return;
+    await pinLockDial();
     widgetSize = key;
     await _prefs.setString('widgetSize', key);
     notifyListeners();
@@ -652,17 +654,6 @@ class SettingsService extends ChangeNotifier {
 
   /// لون العدّ التنازلي بالرئيسية: 'current' الحالي، 'white' أبيض،
   /// 'strip' أبيض على شريط غامق (أحمد فكرة ٩: «موافق»، الأصلي ما يتغير)
-  /// مربع الشاشة الرئيسية (١.١٥.١، أحمد: «لو هاي لو هاي... مو ثنيناتهم»):
-  /// مربع واحد، المستخدم يختار شنو يبيّن: 'times' أوقات الصلاة أو 'clock' الساعة.
-  /// كل مربعات التطبيق (حتى اللي انضافت قبل) تبيّن نفس الاختيار.
-  String get homeBoxKind => _prefs.getString('homeBoxKind') ?? 'times';
-  bool get homeBoxKindSaved => _prefs.containsKey('homeBoxKind');
-  Future<void> setHomeBoxKind(String v) async {
-    if (v != 'times' && v != 'clock') return;
-    await _prefs.setString('homeBoxKind', v);
-    notifyListeners();
-  }
-
   /// رسوم بطاقات أذكار بعد الصلاة: 'times' رسوم أوقات الصلاة (الأساس من ١.١٥.٠،
   /// أحمد ٢٦ ك١: «تمام حلوات»)، 'classic' الرسوم السابقة
   String get prayerArt => _prefs.getString('prayerArt') ?? 'times';
@@ -2013,6 +2004,10 @@ class SettingsService extends ChangeNotifier {
     beforeWake,
     clockStyle,
     clockMarker,
+    lockDialStyle,
+    lockDialMarker,
+    lockDialSize,
+    lockDialTheme,
     khatmaRemindOn,
     khatmaRemindMinute,
     tarteelRemindOn,
@@ -2303,12 +2298,61 @@ class SettingsService extends ChangeNotifier {
 
   /// شكل علامات الصلوات على الساعة: نقطة، نجمة، أو خط
   static const clockMarkers = ['dot', 'star', 'bar'];
-  String get clockMarker {
-    final v = _prefs.getString('clockMarker') ?? 'dot';
-    return clockMarkers.contains(v) ? v : 'dot';
+
+  /// ١.١٥.١: انشال اختيار «علامة الصلاة» (كلمته «شيلها»): العلامة نقطة دائمًا
+  String get clockMarker => 'dot';
+
+  /// ١.١٥.١: ساعة قفل الشاشة (صورة إشعار الأوقات) لها اختياراتها لحالها،
+  /// مفصولة عن مربع الشاشة الرئيسية. قبل ما يغيّرها تبقى مثل ما جانت
+  /// (تاخذ اختيارات المربع القديمة).
+  String get lockDialStyle {
+    final v = _prefs.getString('lockDialStyle') ?? clockStyle;
+    return clockStyles.contains(v) ? v : clockStyle;
+  }
+
+  String get lockDialMarker => 'dot';
+
+  String get lockDialSize {
+    final v = _prefs.getString('lockDialSize') ?? widgetSize;
+    return widgetSizes.contains(v) ? v : widgetSize;
+  }
+
+  String get lockDialTheme => _prefs.getString('lockDialTheme') ?? widgetTheme;
+
+  /// يثبّت اختيارات ساعة القفل الحالية قبل أي تغيير بالمربع، حتى ما تتغيّر وياه
+  Future<void> pinLockDial() async {
+    for (final (k, v) in [
+      ('lockDialStyle', lockDialStyle),
+      ('lockDialMarker', lockDialMarker),
+      ('lockDialSize', lockDialSize),
+      ('lockDialTheme', lockDialTheme),
+    ]) {
+      if (!_prefs.containsKey(k)) await _prefs.setString(k, v);
+    }
+  }
+
+  Future<void> setLockDial({
+    String? style,
+    String? marker,
+    String? size,
+    String? theme,
+  }) async {
+    await pinLockDial();
+    if (style != null && clockStyles.contains(style)) {
+      await _prefs.setString('lockDialStyle', style);
+    }
+    if (marker != null && clockMarkers.contains(marker)) {
+      await _prefs.setString('lockDialMarker', marker);
+    }
+    if (size != null && widgetSizes.contains(size)) {
+      await _prefs.setString('lockDialSize', size);
+    }
+    if (theme != null) await _prefs.setString('lockDialTheme', theme);
+    notifyListeners();
   }
 
   Future<void> setClock({String? style, String? marker}) async {
+    await pinLockDial();
     if (style != null && clockStyles.contains(style)) {
       await _prefs.setString('clockStyle', style);
     }
