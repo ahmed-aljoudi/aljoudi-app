@@ -2005,4 +2005,7 @@ const Map<String, String> kStringsAr = {
   "st_sec_listen_mushaf": "إعدادات صوت مع مصحف",
   "st_sec_listen_audio": "إعدادات صوت فقط",
   "st_sec_quran": "المصاحف والتنزيلات",
+  "lockscreen_bg_hint":
+      "إذا اختفت «شاشة الجودي» أحيانًا، فاسمح للجودي بالعمل في الخلفية دون قيود البطارية",
+  "lockscreen_bg_open": "الخطوات",
 };

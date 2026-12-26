@@ -2161,4 +2161,7 @@ const Map<String, String> kStringsCkb = {
   "st_sec_listen_mushaf": "ڕێکخستنەکانی دەنگ لەگەڵ قورئان",
   "st_sec_listen_audio": "ڕێکخستنەکانی تەنها دەنگ",
   "st_sec_quran": "قورئانەکان و داگرتنەکان",
+  "lockscreen_bg_hint":
+      "ئەگەر «شاشەی الجودی» هەندێک جار نەمێنێت، ڕێگە بدە الجودی بەبێ سنووری پاتری لە پشتەوە کار بکات",
+  "lockscreen_bg_open": "هەنگاوەکان",
 };

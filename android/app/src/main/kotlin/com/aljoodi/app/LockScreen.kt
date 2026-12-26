@@ -59,6 +59,17 @@ object LockScreen {
         }
     }
 
+    /**
+     * ٢٦ ك١ (أحمد): «مرات تشتغل ومرات ماكو». بعض التلفونات (HONOR وهواوي)
+     * تسكّر الخدمة حتى توفّر البطارية، وكانت ما ترجع إلا بعد فتح التطبيق.
+     * هسه ترجع وحدها مع تحديث الأوقات اليومي وتحديث الويدجت وتغيّر الوقت.
+     */
+    fun ensureRunning(ctx: Context) {
+        if (LockScreenService.instance != null) return
+        if (!isOn(ctx) || !canOverlay(ctx)) return
+        start(ctx)
+    }
+
     fun stop(ctx: Context) {
         try {
             ctx.stopService(Intent(ctx, LockScreenService::class.java))
@@ -212,6 +223,9 @@ object LockScreen {
 
 class LockScreenService : Service() {
     companion object {
+        /** أطول مدة ننتظر بيها القفل بعد انطفاء الشاشة */
+        private const val WAIT_MAX = 15_000L
+
         /** الخدمة الشغّالة هسه (null = مطفية) */
         @Volatile
         var instance: LockScreenService? = null
@@ -237,33 +251,67 @@ class LockScreenService : Service() {
     }
 
     /**
-     * ٢٥ ك١ (أحمد، 1.14.3): «من اصفح فجأة تجي شاشة القفل وتختفي». الشاشة
-     * تنطفي وحدها (مهلة الشاشة) والتلفون ما يقفل إلا بعد شوية، فكنا نفتح
-     * «شاشة الجودي» وقت الانطفاء، ومن يرجّع الشاشة بسرعة تبين لحظة وتتسكّر.
-     * هسه: بعد الانطفاء ننتظر لحد ما التلفون يقفل فعلاً (نفحص كل شوية)،
-     * وإذا رجّع الشاشة قبل القفل ما نفتح شي أبد.
+     * ٢٦ ك١ (أحمد، 1.14.6): «تلفوني يعلك بقفل الشاشة» و«ماتطلع مع العلم
+     * مشغلها»، و«قبل اخر تحديث كان يعمل جيد». السبب بتصليح 1.14.5: بعد
+     * انطفاء الشاشة كنا ننتظر القفل بعدّاد عادي (Handler)، والتلفون من ينام
+     * يوقف هذا العدّاد، فما نفتح شي والشاشة منطفية، ونلحك نفتحها وقت ما
+     * يشغّل الشاشة (SCREEN_ON) بنص حركة القفل: هذا التعليق، وأحياناً النظام
+     * يرفض الفتح بهاللحظة فما تطلع أبد.
+     * هسه: نفتحها دائماً والشاشة بعدها منطفية (مثل 1.14.4 اللي كان زين):
+     * - إذا التلفون مقفول فعلاً وقت الانطفاء: نفتحها فوراً.
+     * - إذا بعده ما قفل (مهلة الشاشة): ننتظر القفل لحد ١٥ ثانية ونخلي
+     *   المعالج صاحي بقفل تشغيل قصير، وبعدها نفتحها على كل حال (إذا رجّع
+     *   الشاشة والتلفون مو مقفول تتسكّر وحدها بـ closeIfUnlocked).
+     * - وقت تشغيل الشاشة ما نفتح أي شي أبداً.
      */
     private var waitSince = 0L
     private var waiting = false
+    private var wake: PowerManager.WakeLock? = null
+
+    private fun holdWake() {
+        try {
+            if (wake == null) {
+                val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
+                wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "aljoodi:lockwait").apply {
+                    setReferenceCounted(false)
+                }
+            }
+            wake?.acquire(WAIT_MAX + 2_000L)
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    private fun dropWake() {
+        try {
+            if (wake?.isHeld == true) wake?.release()
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    private fun stopWaiting() {
+        waiting = false
+        main.removeCallbacks(waitLock)
+        dropWake()
+    }
+
     private val waitLock = object : Runnable {
         override fun run() {
-            waiting = false
+            if (!waiting) return
             val ctx = this@LockScreenService
             val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
-            // الشاشة رجعت تشتغل قبل القفل: يستخدم التلفون، ما نطلع شي
-            if (pm != null && pm.isInteractive) return
+            // الشاشة رجعت تشتغل: يستخدم التلفون، ما نفتح شي
+            if (pm != null && pm.isInteractive) {
+                stopWaiting()
+                return
+            }
             val km = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
-            if (km == null || km.isKeyguardLocked) {
+            val gone = SystemClock.elapsedRealtime() - waitSince
+            if (km == null || km.isKeyguardLocked || gone >= WAIT_MAX) {
+                stopWaiting()
                 showLock(ctx)
                 return
             }
-            // بعض التلفونات تقفل بعد دقايق: نبقى نفحص لحد ٣٠ دقيقة،
-            // أول ١٠ ثواني بسرعة وبعدها كل ٥ ثواني (حتى ما تصرف بطارية)
-            val gone = SystemClock.elapsedRealtime() - waitSince
-            if (gone < 30 * 60 * 1000L) {
-                waiting = true
-                main.postDelayed(this, if (gone < 10_000L) 300L else 5_000L)
-            }
+            main.postDelayed(this, 300L)
         }
     }
 
@@ -285,21 +333,25 @@ class LockScreenService : Service() {
         override fun onReceive(ctx: Context, intent: Intent) {
             when (intent.action) {
                 Intent.ACTION_SCREEN_OFF -> {
+                    stopWaiting()
                     if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
-                    LockScreen.engine(ctx)
-                    main.removeCallbacks(waitLock)
+                    // المحرّك يتجهّز هسه والشاشة منطفية، مو وقت ما يشغّلها
+                    try {
+                        LockScreen.engine(ctx)
+                    } catch (ignored: Throwable) {
+                    }
+                    val km = ctx.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+                    if (km == null || km.isKeyguardLocked) {
+                        showLock(ctx)
+                        return
+                    }
                     waitSince = SystemClock.elapsedRealtime()
                     waiting = true
-                    main.post(waitLock)
+                    holdWake()
+                    main.postDelayed(waitLock, 300L)
                 }
-                Intent.ACTION_SCREEN_ON -> {
-                    if (!waiting) return
-                    waiting = false
-                    main.removeCallbacks(waitLock)
-                    // رجّع الشاشة والتلفون مقفول فعلاً (قبل ما نلحك نفتحها): نفتحها هسه
-                    val km = ctx.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
-                    if (km != null && km.isKeyguardLocked) showLock(ctx)
-                }
+                // تشغيل الشاشة: نوقف الانتظار بس، وما نفتح أي شي بهاللحظة
+                Intent.ACTION_SCREEN_ON -> stopWaiting()
             }
         }
     }
@@ -389,7 +441,7 @@ class LockScreenService : Service() {
     override fun onDestroy() {
         if (instance === this) instance = null
         main.removeCallbacks(tick)
-        main.removeCallbacks(waitLock)
+        stopWaiting()
         removeDot()
         try {
             unregisterReceiver(screen)

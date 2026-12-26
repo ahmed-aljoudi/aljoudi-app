@@ -142,6 +142,11 @@ class RefreshReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         // نضمن المنبّه الجاي أول شي، حتى لو فشلت هالمرة
         BackgroundRefresh.scheduleNext(context)
+        // «شاشة الجودي»: إذا التلفون سكّر خدمتها، ترجع هنا
+        try {
+            LockScreen.ensureRunning(context)
+        } catch (ignored: Throwable) {
+        }
         val pending = goAsync()
         BackgroundRefresh.run(context) {
             try { pending.finish() } catch (ignored: Exception) {}

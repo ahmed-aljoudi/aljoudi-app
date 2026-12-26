@@ -2145,4 +2145,7 @@ const Map<String, String> kStringsTr = {
   "st_sec_listen_mushaf": "Mushafla dinleme ayarları",
   "st_sec_listen_audio": "Sadece ses ayarları",
   "st_sec_quran": "Mushaflar ve indirmeler",
+  "lockscreen_bg_hint":
+      "Aljoodi kilit ekranı bazen kayboluyorsa, Aljoodi'nin pil kısıtlaması olmadan arka planda çalışmasına izin verin",
+  "lockscreen_bg_open": "Adımlar",
 };

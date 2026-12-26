@@ -26,6 +26,10 @@ class PrayerWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
         for (id in ids) mgr.updateAppWidget(id, viewsFor(ctx, mgr, id))
         scheduleNext(ctx)
+        try {
+            LockScreen.ensureRunning(ctx)
+        } catch (ignored: Throwable) {
+        }
     }
 
     /** المستخدم كبّر أو صغّر الويدجت: نختار الشكل والكتابة المناسبة للحجم الجديد */
@@ -35,7 +39,13 @@ class PrayerWidget : AppWidgetProvider() {
 
     override fun onReceive(ctx: Context, intent: Intent) {
         super.onReceive(ctx, intent)
-        if (intent.action == ACTION_REFRESH) refreshAll(ctx)
+        if (intent.action == ACTION_REFRESH) {
+            refreshAll(ctx)
+            try {
+                LockScreen.ensureRunning(ctx)
+            } catch (ignored: Throwable) {
+            }
+        }
     }
 
     override fun onDisabled(ctx: Context) {

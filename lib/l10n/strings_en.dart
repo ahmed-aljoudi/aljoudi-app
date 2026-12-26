@@ -2065,4 +2065,7 @@ const Map<String, String> kStringsEn = {
   "st_sec_listen_mushaf": "Audio with mushaf settings",
   "st_sec_listen_audio": "Audio only settings",
   "st_sec_quran": "Mushafs and downloads",
+  "lockscreen_bg_hint":
+      "If the Aljoodi lock screen sometimes disappears, let Aljoodi run in the background without battery limits",
+  "lockscreen_bg_open": "Steps",
 };

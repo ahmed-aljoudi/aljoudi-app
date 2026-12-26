@@ -11,6 +11,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
+import 'reliability_screen.dart';
 
 /// الويدجت وقفل الشاشة بمكان واحد: شنو الويدجت، إضافته، ألوانه،
 /// وأوقات الصلاة والساعة بقفل الشاشة. كلشي اختياري.
@@ -533,6 +534,18 @@ class _LockScreenCardState extends State<LockScreenCard>
               trailing: TextButton(
                 onPressed: LockScreenService.askPermission,
                 child: Text(context.tr('lockscreen_allow')),
+              ),
+            ),
+          if (on && _allowed)
+            ListTile(
+              key: const ValueKey('lock_screen_bg_hint'),
+              leading: const Icon(Icons.battery_saver_rounded),
+              title: Text(context.tr('lockscreen_bg_hint')),
+              trailing: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const ReliabilityScreen()),
+                ),
+                child: Text(context.tr('lockscreen_bg_open')),
               ),
             ),
           if (on)
