@@ -84,7 +84,7 @@ const Map<String, String> kStringsSo = {
   'about_version': "Nooca {v}",
   'about_privacy': "Siyaasadda Asturnaanta",
   'about_privacy_text':
-      "Aljoodi ma ururiyo wax macluumaad shakhsi ah. Uma baahna akoon ama gelid, mana leh xayeysiis ama dabagal.\n\n• Qoraalka Quraanka, adkaarta iyo waqtiyada salaadda waxay ku kaydsan yihiin app-ka gudihiisa, waxayna shaqeeyaan internet la'aan.\n• Internetka waxaa la isticmaalaa oo keliya marka aad codsato: akhrinta iyo raadiyaha, tafsiirrada iyo turjumaadaha, xadiisyada iyo sharraxaaddooda, buugaagta maktabadda, iyo mushafka midabaysan. Kuwaas waxay ka yimaadaan adeegyo Islaami ah oo furan, waxba kaama dirno iyaga.\n• Goobta (GPS) waa ikhtiyaari: hal mar ayaa loo isticmaalaa si loo xisaabiyo waqtiyada salaadda iyo qiblada, waxayna ku hartaa qalabkaaga. Waxaad kaloo liiska ka dooran kartaa magaaladaada.\n• Kambaaska waxaa loo isticmaalaa oo keliya in la muujiyo jihada qiblada, waxna lama kaydiyo.\n• Haddii aad shido xusuusinta ducada safarka/raacitaanka, app-ku wuxuu ogaadaa oo keliya marka taleefankaagu ku xirmo Bluetooth-ka gaariga si uu u muujiyo ducada. Magaca qalabku wuxuu ku hartaa taleefankaaga, meelna looma diro.\n• Dejintaada, calaamadahaaga iyo khatmigaagu waxay ku kaydsan yihiin qalabkaaga. Haddii kaydinta Google ay ku shidan tahay taleefankaaga, Android wuxuu nuqul ka mid ah ku hayn karaa koontadaada Google si ay u soo laabtaan marka aad beddesho taleefanka. Waxyaabaha la soo dejiyay kuma jiraan.\n• Xusuusinnada, aamusnaanta xilliga salaadda iyo widget-ka shaashadda hore dhammaan waxay ka shaqeeyaan qalabkaaga.\n• Haddii aad aadaan ka doorato fayl ku jira taleefankaaga, nuqul ayaa lagu kaydiyaa oo keliya galka alaarmiyada taleefankaaga (Alarms/Aljoodi), wuxuuna halkaas joogayaa ilaa aad ka tirtirto Aljoodi.\n• Hubinta akhriska codka (ikhtiyaari): ogolaanshaha makarafoonka waxaa la weydiiyaa oo keliya marka aad riixdo badhanka akhriska. Codkaaga waxaa erayo u beddela adeegga hadalka taleefankaaga (sida Google) ama moodeelka akhriska ee aad soo dejiso oo ku shaqeeya taleefanka laftiisa. Aljoodi codkaaga meelna uma diro; haddii aad shido «Dhageyso akhriskaaga», duubista waxaa lagu kaydiyaa taleefankaaga oo keliya.\n• Barnaamijku wuxuu Google Play weydiiyaa haddii nuqul cusub jiro, haddii uu jirona wuxuu kaa codsadaa inaad cusboonaysiiso ka hor intaadan sii wadin.\n\nHaddii aad tirtirto app-ka, dhammaan xogtiisa waa laga saarayaa qalabkaaga.",
+      "Aljoodi ma ururiyo wax macluumaad shakhsi ah. Uma baahna akoon ama gelid, mana leh xayeysiis ama dabagal.\n\n• Qoraalka Quraanka, adkaarta iyo waqtiyada salaadda waxay ku kaydsan yihiin app-ka gudihiisa, waxayna shaqeeyaan internet la'aan.\n• Internetka waxaa la isticmaalaa oo keliya marka aad codsato: akhrinta iyo raadiyaha, tafsiirrada iyo turjumaadaha, xadiisyada iyo sharraxaaddooda, buugaagta maktabadda, iyo mushafka midabaysan. Kuwaas waxay ka yimaadaan adeegyo Islaami ah oo furan, waxba kaama dirno iyaga.\n• Goobta (GPS) waa ikhtiyaari: hal mar ayaa loo isticmaalaa si loo xisaabiyo waqtiyada salaadda iyo qiblada, waxayna ku hartaa qalabkaaga. Waxaad kaloo liiska ka dooran kartaa magaaladaada.\n• Kambaaska waxaa loo isticmaalaa oo keliya in la muujiyo jihada qiblada, waxna lama kaydiyo.\n• Haddii aad shido xusuusinta ducada safarka/raacitaanka, app-ku wuxuu ogaadaa oo keliya marka taleefankaagu ku xirmo Bluetooth-ka gaariga si uu u muujiyo ducada. Magaca qalabku wuxuu ku hartaa taleefankaaga, meelna looma diro.\n• Dejintaada, calaamadahaaga iyo khatmigaagu waxay ku kaydsan yihiin qalabkaaga. Haddii kaydinta Google ay ku shidan tahay taleefankaaga, Android wuxuu nuqul ka mid ah ku hayn karaa koontadaada Google si ay u soo laabtaan marka aad beddesho taleefanka. Waxyaabaha la soo dejiyay kuma jiraan.\n• Xusuusinnada, aamusnaanta waqtiga salaadda iyo sanduuqa shaashadda hore dhammaan waxay ku shaqeeyaan qalabkaaga.\n• Haddii aad aadaan ka doorato fayl ku jira taleefankaaga, nuqul ayaa lagu kaydiyaa oo keliya galka alaarmiyada taleefankaaga (Alarms/Aljoodi), wuxuuna halkaas joogayaa ilaa aad ka tirtirto Aljoodi.\n• Hubinta akhriska codka (ikhtiyaari): ogolaanshaha makarafoonka waxaa la weydiiyaa oo keliya marka aad riixdo badhanka akhriska. Codkaaga waxaa erayo u beddela adeegga hadalka taleefankaaga (sida Google) ama moodeelka akhriska ee aad soo dejiso oo ku shaqeeya taleefanka laftiisa. Aljoodi codkaaga meelna uma diro; haddii aad shido «Dhageyso akhriskaaga», duubista waxaa lagu kaydiyaa taleefankaaga oo keliya.\n• Barnaamijku wuxuu Google Play weydiiyaa haddii nuqul cusub jiro, haddii uu jirona wuxuu kaa codsadaa inaad cusboonaysiiso ka hor intaadan sii wadin.\n\nHaddii aad tirtirto app-ka, dhammaan xogtiisa waa laga saarayaa qalabkaaga.",
   'about_privacy_full': "Siyaasadda Asturnaanta oo dhammaystiran",
   'about_sources': "Ilaha",
   'about_sources_text':
@@ -672,10 +672,10 @@ const Map<String, String> kStringsSo = {
   'remind_open': "Xusuusi qof inuu tukado",
   'widget_next': "Xiga:",
   'widget_open_app': "Hal mar fur Aljoodi si waqtiyadu u muuqdaan",
-  'widget_title': "Widget-ka waqtiyada salaadda",
+  'widget_title': "Sanduuqa waqtiyada salaadda",
   'widget_hint': "Waqtiyada salaadda iyo taariikhda Hijriga shaashaddaada hore",
   'widget_manual':
-      "Si dheer u taabo shaashaddaada hore > Widgets > Aljoodi, kadib u jiid shaashadda.",
+      "Si dheer u riix shaashadda hore > Widgets > Aljoodi, kadibna sanduuqa u jiid shaashadda.",
   'update_available': "Cusboonaysiin cusub oo Aljoodi ah ayaa diyaar ah",
   'update_now': "Cusboonaysii",
   'update_ready': "Cusboonaysiinta waa la soo dejiyay. Hadda ma rakibtaa?",
@@ -1430,9 +1430,9 @@ const Map<String, String> kStringsSo = {
       "Widget waa sanduuq yar oo aad dhigto shaashadda hore ee taleefankaaga. Wuxuu muujiyaa waqtiyada salaadda iyo waqtiga ka harsan salaadda xigta adigoon furin app-ka.",
   'widget_add_times': "Ku dar widget-ka waqtiyada salaadda",
   'widget_add_clock': "Ku dar widget-ka saacadda",
-  'widget_colors': "Midabada widget-ka",
+  'widget_colors': "Midabada sanduuqa",
   'widget_colors_hint':
-      "Isla midabkaas ayaa loo isticmaalaa widget-ka waqtiyada, saacadda iyo sawirka shaashadda qufulka.",
+      "Isla midab sanduuqa iyo sawirka shaashadda quful.",
   'wtheme_warm': "Liin diirran",
   'wtheme_night': "Buluug madow",
   'wtheme_green': "Cagaar",
@@ -1754,9 +1754,9 @@ const Map<String, String> kStringsSo = {
   "auto_loc_title": "Si toos ah u cusbooneysii goobta",
   "auto_loc_sub":
       "Haddii aad u safarto magaalo ama waddan kale, waqtiyada iyo qiblada way is cusbooneysiinayaan markaad furto barnaamijka",
-  "widget_size": "Cabbirka widget-ka iyo saacadda",
+  "widget_size": "Cabbirka qoraalka sanduuqa",
   "widget_size_hint":
-      "Weyneey qoraalka si fudud loo akhriyo. Widget-ka laftiisa waxaad ku weynayn kartaa shaashadda hore adigoo muddo riixaya",
+      "Qoraalka weyneey si fudud loo akhriyo. Sanduuqa laftiisa waad ku weynayn kartaa shaashadda adigoo si dheer u riixaya",
   "wsize_normal": "Caadi",
   "wsize_large": "Weyn",
   "wsize_xl": "Aad u weyn",
@@ -1795,7 +1795,7 @@ const Map<String, String> kStringsSo = {
   "before_wake_hint":
       "Xusuusinta \"ka hor aadaanka\" waxay la timaadaa mudnaanta ugu sarreysa si shaashaddu u shidanto (taleefannada intooda badan)",
   "clock_style": "Qaabka saacadda salaadda",
-  "clock_style_hint": "Widget-ka iyo saacadda shaashadda xiran",
+  "clock_style_hint": "Sanduuqa iyo saacadda shaashadda quful",
   "clock_ring": "Wareegga maalinta",
   "clock_classic": "Saacad tirooyin leh",
   "clock_digital": "Tirooyin waaweyn",
@@ -2068,4 +2068,9 @@ const Map<String, String> kStringsSo = {
   "art_look_title": "Sawirrada adkaarta salaadda kadib",
   "art_look_times": "Sawirrada waqtiga salaadda",
   "art_look_classic": "Sawirradii hore",
+  "home_box_title": "Sanduuqa shaashadda hore",
+  "home_box_shows": "Sanduuqu muxuu muujiyaa?",
+  "home_box_times": "Waqtiyada salaadda",
+  "home_box_clock": "Saacad",
+  "home_box_add": "Ku dar sanduuqa shaashadda hore",
 };

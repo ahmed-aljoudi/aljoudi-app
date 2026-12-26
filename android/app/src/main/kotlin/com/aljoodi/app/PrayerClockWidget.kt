@@ -38,7 +38,7 @@ class PrayerClockWidget : AppWidgetProvider() {
 
     /** المستخدم كبّر أو صغّر الساعة: الكتابة بالنص تكبر وياها */
     override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, opts: Bundle) {
-        mgr.updateAppWidget(id, build(ctx, sideOf(opts)))
+        mgr.updateAppWidget(id, viewFor(ctx, mgr, id))
     }
 
     override fun onReceive(ctx: Context, intent: Intent) {
@@ -66,10 +66,22 @@ class PrayerClockWidget : AppWidgetProvider() {
         fun refreshAll(ctx: Context) {
             val mgr = AppWidgetManager.getInstance(ctx)
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, PrayerClockWidget::class.java))
-            if (ids.isEmpty()) return
-            for (id in ids) mgr.updateAppWidget(id, build(ctx, sideOf(mgr.getAppWidgetOptions(id))))
-            scheduleNext(ctx)
+            if (ids.isNotEmpty()) {
+                for (id in ids) mgr.updateAppWidget(id, viewFor(ctx, mgr, id))
+                scheduleNext(ctx)
+            }
+            // مربع أوقات صار يبيّن الساعة: يتحدّث ويّا تحديث الساعة (الساعة الرملية كل ربع ساعة)
+            if (PrayerWidget.boxKind(ctx) == "clock") PrayerWidget.refreshAll(ctx)
         }
+
+        /** شكل هذا المربع حسب اختيار المستخدم: الساعة، أو أوقات الصلاة */
+        private fun viewFor(ctx: Context, mgr: AppWidgetManager, id: Int): RemoteViews =
+            if (PrayerWidget.boxKind(ctx) == "times") PrayerWidget.timesViews(ctx, mgr, id)
+            else clockViews(ctx, mgr, id)
+
+        /** شكل الساعة نفسه بحجم المربع */
+        fun clockViews(ctx: Context, mgr: AppWidgetManager, id: Int): RemoteViews =
+            build(ctx, sideOf(mgr.getAppWidgetOptions(id)))
 
         /** أصغر ضلع للساعة بالـ dp (الدائرة تاخذه)، أو ١٨٠ إذا ما نعرف */
         private fun sideOf(o: Bundle?): Float {
@@ -512,7 +524,7 @@ class PrayerClockWidget : AppWidgetProvider() {
         }
 
         /** يتحدّث بوقت الصلاة الجاية حتى ينقل التأشير والقوس */
-        private fun scheduleNext(ctx: Context) {
+        fun scheduleNext(ctx: Context) {
             val am = ctx.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
             val pi = refreshIntent(ctx)
             am.cancel(pi)

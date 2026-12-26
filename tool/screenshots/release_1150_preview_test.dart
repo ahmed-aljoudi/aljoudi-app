@@ -14,6 +14,9 @@ import 'package:aljoodi/screens/adhkar/adhkar_list_screen.dart';
 import 'package:aljoodi/screens/adhkar/after_prayer_hub_screen.dart';
 import 'package:aljoodi/screens/prayer_tasbeeh_screen.dart';
 import 'package:aljoodi/screens/settings_screen.dart';
+import 'package:aljoodi/services/system_service.dart';
+import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
+import 'package:aljoodi/screens/settings/widget_screen.dart';
 import 'package:aljoodi/screens/about_screen.dart';
 import 'package:aljoodi/screens/prayer_times_screen.dart';
 import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
@@ -263,5 +266,26 @@ void main() {
   });
   testWidgets('c1150_about_sources', (t) async {
     await shot(t, 'c1150_about_sources', {'colorTheme': 'teal'}, const AboutScreen(), size: const Size(360, 1800));
+  });
+
+  testWidgets('c1151_alert_sounds', (t) async {
+    SystemService.debugAndroid = true;
+    addTearDown(() => SystemService.debugAndroid = null);
+    await shot(t, 'c1151_alert_sounds', {'colorTheme': 'teal'}, const AlertSoundsScreen(), size: const Size(360, 2600));
+  });
+  testWidgets('c1151_widget_lock', (t) async {
+    SystemService.debugAndroid = true;
+    addTearDown(() => SystemService.debugAndroid = null);
+    await shot(t, 'c1151_widget_lock', {'colorTheme': 'teal'}, const WidgetScreen(), size: const Size(360, 1700));
+  });
+  testWidgets('c1151_lock_page', (t) async {
+    SystemService.debugAndroid = true;
+    addTearDown(() => SystemService.debugAndroid = null);
+    await shot(t, 'c1151_lock_page', {'colorTheme': 'teal', 'lockScreenOn': true}, const LockSettingsScreen(), size: const Size(360, 1700));
+  });
+  testWidgets('c1151_settings_rows', (t) async {
+    SystemService.debugAndroid = true;
+    addTearDown(() => SystemService.debugAndroid = null);
+    await shot(t, 'c1151_settings_rows', {'colorTheme': 'teal'}, const SettingsScreen(), size: const Size(360, 1100));
   });
 }

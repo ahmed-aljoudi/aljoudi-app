@@ -83,7 +83,7 @@ const Map<String, String> kStringsHa = {
   'about_version': "Siga {v}",
   'about_privacy': "Manufar Sirri",
   'about_privacy_text':
-      "Aljoodi ba ta tattara wani bayanin kai. Ba ta buƙatar asusu ko shiga, kuma ba ta da talla ko bibiya.\n\n• Rubutun Alƙur'ani, azkar da lokutan sallah suna ajiye a cikin manhajar kuma suna aiki ba tare da intanet ba.\n• Ana amfani da intanet ne kawai idan ka nema: karatuttuka da rediyo, tafsirai da fassarori, hadisai da sharhinsu, littattafan laburare, da Mushafi mai launuka. Suna zuwa ne daga buɗaɗɗun ayyukan Musulunci, kuma ba mu aika musu da komai game da kai.\n• Wuri (GPS) zaɓi ne: ana amfani da shi sau ɗaya don lissafa lokutan sallah da Alƙibla kuma yana zama a wayarka. Za ka iya zaɓar garinka daga jeri maimakon haka.\n• Ana amfani da kamfas ne kawai don nuna hanyar Alƙibla, kuma ba a ajiye komai.\n• Idan ka kunna tunatarwar addu'ar hawa, manhajar tana lura ne kawai idan wayarka ta haɗu da Bluetooth na mota don ta nuna addu'ar. Sunan na'urar yana zama a wayarka kuma ba a taɓa aika shi ko'ina ba.\n• Saitunanka, alamominka da hatiminka ana adana su a na’urarka. Idan ajiyar Google tana kunne a wayarka, Android na iya ajiye kwafinsu a asusunka na Google don su dawo idan ka canza waya. Abubuwan da aka sauke ba sa ciki.\n• Tunatarwa, yin shiru lokacin sallah da widget na allon gida duk suna aiki a wayarka.\n• Idan ka zaɓi kiran sallah daga fayil a wayarka, ana ajiye kwafinsa ne kawai a jakar ƙararrawa ta wayarka (Alarms/Aljoodi), kuma yana nan har sai ka goge shi a Aljoodi.\n• Duba karatu da murya (zaɓi): ana neman izinin makirufo ne kawai idan ka danna maɓallin karatu. Muryarka tana komawa kalmomi ko ta sabis ɗin magana na wayarka (kamar Google) ko ta samfurin karatu da ka sauke, wanda ke aiki a wayar kanta. Aljoodi ba ya aika muryarka ko'ina; idan ka kunna «Saurari karatunka», ana adana rikodin a wayarka kawai.\n• Manhajar tana tambayar Google Play ko akwai sabuwar siga, idan akwai tana roƙonka ka sabunta kafin ka ci gaba.\n\nIdan ka goge manhajar, duk bayananta za su goge daga wayarka.",
+      "Aljoodi ba ta tattara wani bayanin kai. Ba ta buƙatar asusu ko shiga, kuma ba ta da talla ko bibiya.\n\n• Rubutun Alƙur'ani, azkar da lokutan sallah suna ajiye a cikin manhajar kuma suna aiki ba tare da intanet ba.\n• Ana amfani da intanet ne kawai idan ka nema: karatuttuka da rediyo, tafsirai da fassarori, hadisai da sharhinsu, littattafan laburare, da Mushafi mai launuka. Suna zuwa ne daga buɗaɗɗun ayyukan Musulunci, kuma ba mu aika musu da komai game da kai.\n• Wuri (GPS) zaɓi ne: ana amfani da shi sau ɗaya don lissafa lokutan sallah da Alƙibla kuma yana zama a wayarka. Za ka iya zaɓar garinka daga jeri maimakon haka.\n• Ana amfani da kamfas ne kawai don nuna hanyar Alƙibla, kuma ba a ajiye komai.\n• Idan ka kunna tunatarwar addu'ar hawa, manhajar tana lura ne kawai idan wayarka ta haɗu da Bluetooth na mota don ta nuna addu'ar. Sunan na'urar yana zama a wayarka kuma ba a taɓa aika shi ko'ina ba.\n• Saitunanka, alamominka da hatiminka ana adana su a na’urarka. Idan ajiyar Google tana kunne a wayarka, Android na iya ajiye kwafinsu a asusunka na Google don su dawo idan ka canza waya. Abubuwan da aka sauke ba sa ciki.\n• Tunatarwa, yin shiru lokacin sallah da akwatin babban allo duk suna aiki a na’urarka.\n• Idan ka zaɓi kiran sallah daga fayil a wayarka, ana ajiye kwafinsa ne kawai a jakar ƙararrawa ta wayarka (Alarms/Aljoodi), kuma yana nan har sai ka goge shi a Aljoodi.\n• Duba karatu da murya (zaɓi): ana neman izinin makirufo ne kawai idan ka danna maɓallin karatu. Muryarka tana komawa kalmomi ko ta sabis ɗin magana na wayarka (kamar Google) ko ta samfurin karatu da ka sauke, wanda ke aiki a wayar kanta. Aljoodi ba ya aika muryarka ko'ina; idan ka kunna «Saurari karatunka», ana adana rikodin a wayarka kawai.\n• Manhajar tana tambayar Google Play ko akwai sabuwar siga, idan akwai tana roƙonka ka sabunta kafin ka ci gaba.\n\nIdan ka goge manhajar, duk bayananta za su goge daga wayarka.",
   'about_privacy_full': "Cikakkiyar Manufar Sirri",
   'about_sources': "Majiyoyi",
   'about_sources_text':
@@ -658,10 +658,10 @@ const Map<String, String> kStringsHa = {
   'remind_open': "Tunatar da wani ya yi sallah",
   'widget_next': "Na gaba:",
   'widget_open_app': "Buɗe Aljoodi sau ɗaya don nuna lokuta",
-  'widget_title': "Widget na lokutan sallah",
+  'widget_title': "Akwatin lokutan sallah",
   'widget_hint': "Lokutan sallah da kwanan watan Hijira a allon gidanka",
   'widget_manual':
-      "Danna allon gidanka na ɗan lokaci > Widgets > Aljoodi, sannan ka ja shi zuwa allo.",
+      "Danna babban allo na dogon lokaci > Widgets > Aljoodi, sannan ka ja akwatin zuwa allo.",
   'update_available': "Sabuwar sabuntawar Aljoodi tana nan",
   'update_now': "Sabunta",
   'update_ready': "An sauke sabuntawa. A saka ta yanzu?",
@@ -1402,9 +1402,9 @@ const Map<String, String> kStringsHa = {
       "Widget ƙaramin akwati ne da kake sakawa a allon gidan wayarka. Yana nuna lokutan sallah da lokacin da ya rage zuwa sallah ta gaba ba tare da buɗe manhajar ba.",
   'widget_add_times': "Ƙara widget na lokutan sallah",
   'widget_add_clock': "Ƙara widget na agogo",
-  'widget_colors': "Launukan widget",
+  'widget_colors': "Launukan akwatin",
   'widget_colors_hint':
-      "Ana amfani da launi ɗaya ga widget na lokuta, agogo da hoton allon kulle.",
+      "Launi ɗaya don akwatin da hoton allon kullewa.",
   'wtheme_warm': "Lemu mai ɗumi",
   'wtheme_night': "Shuɗi mai duhu",
   'wtheme_green': "Kore",
@@ -1716,9 +1716,9 @@ const Map<String, String> kStringsHa = {
   "auto_loc_title": "Sabunta wuri kai tsaye",
   "auto_loc_sub":
       "Idan ka yi tafiya zuwa wani gari ko ƙasa, lokuta da alƙibla za su sabunta da kansu idan ka buɗe manhajar",
-  "widget_size": "Girman widget da agogo",
+  "widget_size": "Girman rubutun akwatin",
   "widget_size_hint":
-      "Kara girman rubutu don a karanta da sauƙi. Za ka iya ƙara girman widget ɗin kansa a babban allo ta hanyar dannawa na dogon lokaci",
+      "Ƙara girman rubutu don a karanta da sauƙi. Za ka iya ƙara girman akwatin ma ta danna shi na dogon lokaci",
   "wsize_normal": "Na al'ada",
   "wsize_large": "Babba",
   "wsize_xl": "Babba sosai",
@@ -1756,7 +1756,7 @@ const Map<String, String> kStringsHa = {
   "before_wake_hint":
       "Tunatarwar \"kafin kiran sallah\" tana zuwa da mafi girman muhimmanci don allo ya haska (a yawancin wayoyi)",
   "clock_style": "Siffar agogon sallah",
-  "clock_style_hint": "Don widget da agogon allon kulle",
+  "clock_style_hint": "Don akwatin da agogon allon kullewa",
   "clock_ring": "Zoben yini",
   "clock_classic": "Agogo mai lambobi",
   "clock_digital": "Manyan lambobi",
@@ -2027,4 +2027,9 @@ const Map<String, String> kStringsHa = {
   "art_look_title": "Hotunan azkar bayan sallah",
   "art_look_times": "Hotunan lokacin sallah",
   "art_look_classic": "Hotunan da",
+  "home_box_title": "Akwatin babban allo",
+  "home_box_shows": "Me akwatin zai nuna?",
+  "home_box_times": "Lokutan sallah",
+  "home_box_clock": "Agogo",
+  "home_box_add": "Saka akwatin a babban allo",
 };

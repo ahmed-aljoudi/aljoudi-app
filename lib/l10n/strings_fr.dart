@@ -84,7 +84,7 @@ const Map<String, String> kStringsFr = {
   'about_version': "Version {v}",
   'about_privacy': "Politique de confidentialité",
   'about_privacy_text':
-      "Aljoodi ne collecte aucune information personnelle. Aucun compte ni connexion n’est nécessaire, et il n’y a ni publicité ni pistage.\n\n• Le texte du Coran, les adhkar et les horaires de prière sont enregistrés dans l’application et fonctionnent hors ligne.\n• Internet n’est utilisé que lorsque vous le demandez : récitations et radio, tafsirs et traductions, hadiths avec leurs explications, livres de la bibliothèque et le mushaf aux couleurs du tajwid. Ces contenus viennent de services islamiques ouverts, et nous ne leur envoyons rien sur vous.\n• La localisation (GPS) est facultative : elle sert une seule fois à calculer les horaires de prière et la qibla, et reste sur votre appareil. Vous pouvez aussi choisir votre ville dans la liste.\n• La boussole sert uniquement à afficher la direction de la qibla, et rien n’est enregistré.\n• Si vous activez le rappel de la doua du voyage, l’application remarque seulement quand votre téléphone se connecte au Bluetooth de la voiture pour afficher la doua. Le nom de l’appareil reste sur votre téléphone et n’est jamais envoyé.\n• Vos paramètres, signets et votre khatma sont gardés sur votre appareil. Si la sauvegarde Google est activée sur votre téléphone, Android peut en garder une copie dans votre propre compte Google pour les retrouver en changeant de téléphone. Les téléchargements n’en font pas partie.\n• Les rappels, le mode silencieux pendant la prière et le widget d’écran d’accueil fonctionnent tous sur votre propre appareil.\n• Si vous choisissez un adhan depuis un fichier de votre téléphone, une copie est enregistrée uniquement dans le dossier des alarmes de votre téléphone (Alarms/Aljoodi), et y reste jusqu’à ce que vous la supprimiez dans Aljoodi.\n• Vérification vocale de la récitation (facultative) : le micro n’est demandé que lorsque vous appuyez sur le bouton de récitation. Votre voix est transformée en mots soit par le service vocal du téléphone (comme Google), soit par le modèle de récitation que vous téléchargez et qui fonctionne sur le téléphone même. Aljoodi n’envoie votre voix nulle part ; si vous activez «Écouter ta récitation», l’enregistrement est gardé sur votre téléphone uniquement.\n• L’application demande à Google Play si une nouvelle version existe ; si oui, elle vous demande de mettre à jour avant de continuer.\n\nSi vous supprimez l’application, toutes ses données sont effacées de votre appareil.",
+      "Aljoodi ne collecte aucune information personnelle. Aucun compte ni connexion n’est nécessaire, et il n’y a ni publicité ni pistage.\n\n• Le texte du Coran, les adhkar et les horaires de prière sont enregistrés dans l’application et fonctionnent hors ligne.\n• Internet n’est utilisé que lorsque vous le demandez : récitations et radio, tafsirs et traductions, hadiths avec leurs explications, livres de la bibliothèque et le mushaf aux couleurs du tajwid. Ces contenus viennent de services islamiques ouverts, et nous ne leur envoyons rien sur vous.\n• La localisation (GPS) est facultative : elle sert une seule fois à calculer les horaires de prière et la qibla, et reste sur votre appareil. Vous pouvez aussi choisir votre ville dans la liste.\n• La boussole sert uniquement à afficher la direction de la qibla, et rien n’est enregistré.\n• Si vous activez le rappel de la doua du voyage, l’application remarque seulement quand votre téléphone se connecte au Bluetooth de la voiture pour afficher la doua. Le nom de l’appareil reste sur votre téléphone et n’est jamais envoyé.\n• Vos paramètres, signets et votre khatma sont gardés sur votre appareil. Si la sauvegarde Google est activée sur votre téléphone, Android peut en garder une copie dans votre propre compte Google pour les retrouver en changeant de téléphone. Les téléchargements n’en font pas partie.\n• Les rappels, le silencieux pendant la prière et le cadre de l'écran d'accueil fonctionnent tous sur votre appareil.\n• Si vous choisissez un adhan depuis un fichier de votre téléphone, une copie est enregistrée uniquement dans le dossier des alarmes de votre téléphone (Alarms/Aljoodi), et y reste jusqu’à ce que vous la supprimiez dans Aljoodi.\n• Vérification vocale de la récitation (facultative) : le micro n’est demandé que lorsque vous appuyez sur le bouton de récitation. Votre voix est transformée en mots soit par le service vocal du téléphone (comme Google), soit par le modèle de récitation que vous téléchargez et qui fonctionne sur le téléphone même. Aljoodi n’envoie votre voix nulle part ; si vous activez «Écouter ta récitation», l’enregistrement est gardé sur votre téléphone uniquement.\n• L’application demande à Google Play si une nouvelle version existe ; si oui, elle vous demande de mettre à jour avant de continuer.\n\nSi vous supprimez l’application, toutes ses données sont effacées de votre appareil.",
   'about_privacy_full': "Politique de confidentialité complète",
   'about_sources': "Sources",
   'about_sources_text':
@@ -673,11 +673,11 @@ const Map<String, String> kStringsFr = {
   'remind_open': "Rappeler à quelqu’un de prier",
   'widget_next': "Prochaine :",
   'widget_open_app': "Ouvrez Aljoodi une fois pour afficher les horaires",
-  'widget_title': "Widget des horaires de prière",
+  'widget_title': "Cadre des horaires de prière",
   'widget_hint':
       "Horaires de prière et date hégirienne sur votre écran d’accueil",
   'widget_manual':
-      "Appuyez longuement sur l’écran d’accueil > Widgets > Aljoodi, puis faites-le glisser sur l’écran.",
+      "Appuyez longuement sur l'écran d'accueil > Widgets > Aljoodi, puis faites glisser le cadre sur l'écran.",
   'update_available': "Une nouvelle mise à jour d’Aljoodi est disponible",
   'update_now': "Mettre à jour",
   'update_ready': "La mise à jour est téléchargée. L’installer maintenant ?",
@@ -1430,9 +1430,9 @@ const Map<String, String> kStringsFr = {
       "Un widget est un petit encadré que vous placez sur l’écran d’accueil de votre téléphone. Il affiche les horaires de prière et le temps restant avant la prochaine prière sans ouvrir l’application.",
   'widget_add_times': "Ajouter le widget des horaires de prière",
   'widget_add_clock': "Ajouter le widget horloge",
-  'widget_colors': "Couleurs du widget",
+  'widget_colors': "Couleurs du cadre",
   'widget_colors_hint':
-      "La même couleur est utilisée pour le widget des horaires, l’horloge et l’image de l’écran de verrouillage.",
+      "La même couleur sert au cadre et à l'image de l'écran de verrouillage.",
   'wtheme_warm': "Orange chaleureux",
   'wtheme_night': "Bleu marine",
   'wtheme_green': "Vert",
@@ -1746,9 +1746,9 @@ const Map<String, String> kStringsFr = {
   "auto_loc_title": "Mettre à jour le lieu automatiquement",
   "auto_loc_sub":
       "En voyage dans une autre ville ou un autre pays, horaires et qibla se mettent à jour à l'ouverture de l'appli",
-  "widget_size": "Taille du widget et de l'horloge",
+  "widget_size": "Taille du texte du cadre",
   "widget_size_hint":
-      "Agrandissez le texte pour le lire facilement. Vous pouvez aussi redimensionner le widget sur l'écran d'accueil par un appui long",
+      "Agrandissez le texte pour le lire facilement. Vous pouvez aussi agrandir le cadre lui-même sur l'écran d'accueil en appuyant longuement dessus",
   "wsize_normal": "Normale",
   "wsize_large": "Grande",
   "wsize_xl": "Très grande",
@@ -1786,7 +1786,7 @@ const Map<String, String> kStringsFr = {
   "before_wake_hint":
       "Le rappel « avant l'adhan » arrive en priorité maximale pour allumer l'écran (sur la plupart des téléphones)",
   "clock_style": "Style de l'horloge des prières",
-  "clock_style_hint": "Pour le widget et l'horloge de l'écran verrouillé",
+  "clock_style_hint": "Pour le cadre et l'horloge de l'écran de verrouillage",
   "clock_ring": "Anneau du jour",
   "clock_classic": "Horloge à chiffres",
   "clock_digital": "Grands chiffres",
@@ -2061,4 +2061,9 @@ const Map<String, String> kStringsFr = {
   "art_look_title": "Images des adhkar après la prière",
   "art_look_times": "Images selon l’heure",
   "art_look_classic": "Images précédentes",
+  "home_box_title": "Cadre de l'écran d'accueil",
+  "home_box_shows": "Que montre le cadre ?",
+  "home_box_times": "Horaires de prière",
+  "home_box_clock": "Horloge",
+  "home_box_add": "Ajouter le cadre à l'écran d'accueil",
 };

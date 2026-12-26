@@ -84,7 +84,7 @@ const Map<String, String> kStringsSw = {
   'about_version': "Toleo {v}",
   'about_privacy': "Sera ya Faragha",
   'about_privacy_text':
-      "Aljoodi haikusanyi taarifa zozote binafsi. Haihitaji akaunti wala kuingia, na haina matangazo wala ufuatiliaji.\n\n• Maandishi ya Qur'ani, adhkari na nyakati za swala yamehifadhiwa ndani ya programu na yanafanya kazi bila intaneti.\n• Intaneti inatumika tu unapoiomba: visomo na redio, tafsir na tafsiri, hadithi pamoja na maelezo yake, vitabu vya maktaba, na msahafu wenye rangi za tajwidi. Hivi vinatoka kwenye huduma huria za Kiislamu, na hatuwatumii chochote kukuhusu.\n• Mahali (GPS) ni hiari: hutumika mara moja kukokotoa nyakati za swala na qibla na hubaki kwenye kifaa chako. Unaweza kuchagua mji wako kwenye orodha badala yake.\n• Dira hutumika tu kuonyesha mwelekeo wa qibla, na hakuna kinachohifadhiwa.\n• Ukiwasha kikumbusho cha dua ya kupanda chombo, programu hutambua tu simu yako inapounganishwa na Bluetooth ya gari ili ikuonyeshe dua. Jina la kifaa hubaki kwenye simu yako na halitumwi popote.\n• Mipangilio yako, alama na khitma yako huhifadhiwa kwenye kifaa chako. Ikiwa hifadhi rudufu ya Google imewashwa kwenye simu, Android inaweza kuweka nakala yake kwenye akaunti yako mwenyewe ya Google ili virudi unapobadilisha simu. Vilivyopakuliwa havimo.\n• Vikumbusho, kimya wakati wa swala na wijeti ya skrini kuu vyote hufanya kazi kwenye kifaa chako mwenyewe.\n• Ukichagua adhana kutoka faili kwenye simu yako, nakala huhifadhiwa tu kwenye folda ya kengele ya simu yako (Alarms/Aljoodi), na hubaki hapo hadi uifute ndani ya Aljoodi.\n• Kukagua kisomo kwa sauti (hiari): ruhusa ya maikrofoni huombwa tu unapobonyeza kitufe cha kisomo. Sauti yako hugeuzwa kuwa maneno na huduma ya sauti ya simu (kama Google) au na modeli ya kisomo unayopakua, inayofanya kazi kwenye simu yenyewe. Aljoodi haitumi sauti yako popote; ukiwasha «Sikiliza kisomo chako», rekodi huhifadhiwa kwenye simu yako tu.\n• Programu huuliza Google Play kama kuna toleo jipya, na likiwepo hukuomba usasishe kabla ya kuendelea.\n\nUkifuta programu, data yake yote huondolewa kwenye kifaa chako.",
+      "Aljoodi haikusanyi taarifa zozote binafsi. Haihitaji akaunti wala kuingia, na haina matangazo wala ufuatiliaji.\n\n• Maandishi ya Qur'ani, adhkari na nyakati za swala yamehifadhiwa ndani ya programu na yanafanya kazi bila intaneti.\n• Intaneti inatumika tu unapoiomba: visomo na redio, tafsir na tafsiri, hadithi pamoja na maelezo yake, vitabu vya maktaba, na msahafu wenye rangi za tajwidi. Hivi vinatoka kwenye huduma huria za Kiislamu, na hatuwatumii chochote kukuhusu.\n• Mahali (GPS) ni hiari: hutumika mara moja kukokotoa nyakati za swala na qibla na hubaki kwenye kifaa chako. Unaweza kuchagua mji wako kwenye orodha badala yake.\n• Dira hutumika tu kuonyesha mwelekeo wa qibla, na hakuna kinachohifadhiwa.\n• Ukiwasha kikumbusho cha dua ya kupanda chombo, programu hutambua tu simu yako inapounganishwa na Bluetooth ya gari ili ikuonyeshe dua. Jina la kifaa hubaki kwenye simu yako na halitumwi popote.\n• Mipangilio yako, alama na khitma yako huhifadhiwa kwenye kifaa chako. Ikiwa hifadhi rudufu ya Google imewashwa kwenye simu, Android inaweza kuweka nakala yake kwenye akaunti yako mwenyewe ya Google ili virudi unapobadilisha simu. Vilivyopakuliwa havimo.\n• Vikumbusho, kimya wakati wa swala na kisanduku cha skrini kuu vyote hufanya kazi kwenye kifaa chako.\n• Ukichagua adhana kutoka faili kwenye simu yako, nakala huhifadhiwa tu kwenye folda ya kengele ya simu yako (Alarms/Aljoodi), na hubaki hapo hadi uifute ndani ya Aljoodi.\n• Kukagua kisomo kwa sauti (hiari): ruhusa ya maikrofoni huombwa tu unapobonyeza kitufe cha kisomo. Sauti yako hugeuzwa kuwa maneno na huduma ya sauti ya simu (kama Google) au na modeli ya kisomo unayopakua, inayofanya kazi kwenye simu yenyewe. Aljoodi haitumi sauti yako popote; ukiwasha «Sikiliza kisomo chako», rekodi huhifadhiwa kwenye simu yako tu.\n• Programu huuliza Google Play kama kuna toleo jipya, na likiwepo hukuomba usasishe kabla ya kuendelea.\n\nUkifuta programu, data yake yote huondolewa kwenye kifaa chako.",
   'about_privacy_full': "Sera Kamili ya Faragha",
   'about_sources': "Vyanzo",
   'about_sources_text':
@@ -663,10 +663,10 @@ const Map<String, String> kStringsSw = {
   'remind_open': "Mkumbushe mtu kuswali",
   'widget_next': "Ijayo:",
   'widget_open_app': "Fungua Aljoodi mara moja kuonyesha nyakati",
-  'widget_title': "Wijeti ya nyakati za swala",
+  'widget_title': "Kisanduku cha nyakati za swala",
   'widget_hint': "Nyakati za swala na tarehe ya Hijria kwenye skrini yako kuu",
   'widget_manual':
-      "Bonyeza kwa muda mrefu skrini yako kuu > Wijeti > Aljoodi, kisha iburute kwenye skrini.",
+      "Bonyeza skrini kuu kwa muda > Wijeti > Aljoodi, kisha buruta kisanduku kwenye skrini.",
   'update_available': "Sasisho jipya la Aljoodi linapatikana",
   'update_now': "Sasisha",
   'update_ready': "Sasisho limepakuliwa. Lisakinishe sasa?",
@@ -1407,9 +1407,9 @@ const Map<String, String> kStringsSw = {
       "Wijeti ni kisanduku kidogo unachoweka kwenye skrini kuu ya simu yako. Inaonyesha nyakati za swala na muda uliobaki hadi swala ijayo bila kufungua programu.",
   'widget_add_times': "Ongeza wijeti ya nyakati za swala",
   'widget_add_clock': "Ongeza wijeti ya saa",
-  'widget_colors': "Rangi za wijeti",
+  'widget_colors': "Rangi za kisanduku",
   'widget_colors_hint':
-      "Rangi hiyo hiyo inatumika kwa wijeti ya nyakati, saa na picha ya skrini iliyofungwa.",
+      "Rangi moja kwa kisanduku na picha ya skrini iliyofungwa.",
   'wtheme_warm': "Machungwa ya joto",
   'wtheme_night': "Bluu iliyokolea",
   'wtheme_green': "Kijani",
@@ -1724,9 +1724,9 @@ const Map<String, String> kStringsSw = {
   "auto_loc_title": "Sasisha mahali kiotomatiki",
   "auto_loc_sub":
       "Ukisafiri kwenda mji au nchi nyingine, nyakati na kibla zinajisasisha unapofungua programu",
-  "widget_size": "Ukubwa wa wijeti na saa",
+  "widget_size": "Ukubwa wa maandishi ya kisanduku",
   "widget_size_hint":
-      "Kuza maandishi yasomeke kwa urahisi. Unaweza pia kukuza wijeti yenyewe kwenye skrini ya mwanzo kwa kuibonyeza kwa muda",
+      "Ongeza ukubwa wa maandishi ili yasomeke kwa urahisi. Unaweza pia kukuza kisanduku chenyewe kwa kukibonyeza kwa muda",
   "wsize_normal": "Kawaida",
   "wsize_large": "Kubwa",
   "wsize_xl": "Kubwa sana",
@@ -1763,7 +1763,7 @@ const Map<String, String> kStringsSw = {
   "before_wake_hint":
       "Kikumbusho cha \"kabla ya adhana\" huja kwa kipaumbele cha juu ili skrini iwake (kwenye simu nyingi)",
   "clock_style": "Mtindo wa saa ya swala",
-  "clock_style_hint": "Kwa wijeti na saa ya skrini iliyofungwa",
+  "clock_style_hint": "Kwa kisanduku na saa ya skrini iliyofungwa",
   "clock_ring": "Mzunguko wa siku",
   "clock_classic": "Saa yenye namba",
   "clock_digital": "Tarakimu kubwa",
@@ -2034,4 +2034,9 @@ const Map<String, String> kStringsSw = {
   "art_look_title": "Picha za adhkari baada ya swala",
   "art_look_times": "Picha za wakati wa swala",
   "art_look_classic": "Picha za awali",
+  "home_box_title": "Kisanduku cha skrini kuu",
+  "home_box_shows": "Kisanduku kionyeshe nini?",
+  "home_box_times": "Nyakati za swala",
+  "home_box_clock": "Saa",
+  "home_box_add": "Ongeza kisanduku kwenye skrini kuu",
 };

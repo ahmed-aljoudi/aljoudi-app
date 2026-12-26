@@ -574,10 +574,10 @@ const Map<String, String> kStringsEn = {
   'remind_open': 'Remind someone to pray',
   'widget_next': 'Next:',
   'widget_open_app': 'Open Aljoodi once to show the times',
-  'widget_title': 'Prayer times widget',
+  'widget_title': "Prayer times box",
   'widget_hint': 'Prayer times and the Hijri date on your home screen',
   'widget_manual':
-      'Long press your home screen > Widgets > Aljoodi, then drag it to the screen.',
+      "Long press your home screen > Widgets > Aljoodi, then drag the box to the screen.",
   'update_available': 'A new Aljoodi update is available',
   'update_now': 'Update',
   'update_ready': 'The update is downloaded. Install it now?',
@@ -1309,9 +1309,9 @@ const Map<String, String> kStringsEn = {
       "A widget is a small box you place on your phone's home screen. It shows prayer times and the time left to the next prayer without opening the app.",
   'widget_add_times': "Add prayer times widget",
   'widget_add_clock': "Add clock widget",
-  'widget_colors': "Widget colours",
+  'widget_colors': "Box colours",
   'widget_colors_hint':
-      "The same colour is used for the times widget, the clock and the lock screen picture.",
+      "The same colour is used for the box and the lock screen picture.",
   'wtheme_warm': "Warm orange",
   'wtheme_night': "Navy",
   'wtheme_green': "Green",
@@ -1630,9 +1630,9 @@ const Map<String, String> kStringsEn = {
   "auto_loc_title": "Update location automatically",
   "auto_loc_sub":
       "When you travel to another city or country, prayer times and qibla update by themselves when you open the app",
-  "widget_size": "Widget and clock size",
+  "widget_size": "Box text size",
   "widget_size_hint":
-      "Make the text bigger so it's easy to read. You can also resize the widget itself on your home screen by long-pressing it",
+      "Make the text bigger so it's easy to read. You can also resize the box itself on your home screen by long-pressing it",
   "wsize_normal": "Normal",
   "wsize_large": "Large",
   "wsize_xl": "Extra large",
@@ -1669,7 +1669,7 @@ const Map<String, String> kStringsEn = {
   "before_wake_hint":
       "The \"before adhan\" reminder shows with top priority so the screen lights up (on most phones)",
   "clock_style": "Prayer clock style",
-  "clock_style_hint": "For the widget and the lock screen clock",
+  "clock_style_hint": "For the box and the lock screen clock",
   "clock_ring": "Day ring",
   "clock_classic": "Clock with numbers",
   "clock_digital": "Big digits",
@@ -2089,4 +2089,9 @@ const Map<String, String> kStringsEn = {
   "art_look_title": "After-prayer adhkar pictures",
   "art_look_times": "Prayer-time pictures",
   "art_look_classic": "Previous pictures",
+  "home_box_title": "Home screen box",
+  "home_box_shows": "What does the box show?",
+  "home_box_times": "Prayer times",
+  "home_box_clock": "Clock",
+  "home_box_add": "Add the box to the home screen",
 };

@@ -71,14 +71,20 @@ class SettingsScreen extends StatelessWidget {
                   page: const AppIconScreen(),
                 ),
               ],
+              if (SystemService.android)
+                _HubRow(
+                  key: const ValueKey('widget_hub'),
+                  icon: Icons.widgets_rounded,
+                  tint: const Color(0xFF5A9E8C),
+                  title: context.tr(WidgetScreen.titleKey),
+                  page: const WidgetScreen(),
+                ),
               _HubRow(
-                key: const ValueKey('widget_hub'),
-                icon: SystemService.android
-                    ? Icons.widgets_rounded
-                    : Icons.screen_lock_portrait_outlined,
-                tint: const Color(0xFF5A9E8C),
-                title: context.tr(WidgetScreen.titleKey()),
-                page: const WidgetScreen(),
+                key: const ValueKey('lock_hub'),
+                icon: Icons.screen_lock_portrait_outlined,
+                tint: const Color(0xFF6B7FBF),
+                title: context.tr(LockSettingsScreen.titleKey()),
+                page: const LockSettingsScreen(),
               ),
             ],
           ),

@@ -158,35 +158,16 @@ class MediaConfig {
   /// ١٨ كانون الأول ٢٠٢٦: تأكدنا من رخصة هذول بصفحة كل ملف بويكيميديا.
   /// ماكو أذان عراقي برخصة مفتوحة لحد هسه (ينتظر موافقة إسلام ويب أو
   /// مؤذن يوقّع موافقة).
-  static const List<DownloadableAdhan> downloadableAdhans = [
-    DownloadableAdhan(
-      id: 'aaqib_azeez',
-      nameAr: 'أذان عاقب عزيز',
-      nameEn: 'Adhan by Aaqib Azeez',
-      countryAr: null,
-      countryEn: null,
-      url:
-          'https://upload.wikimedia.org/wikipedia/commons/7/7d/The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3',
-      sizeMb: 1.4,
-      minutes: '1:27',
-      credit: 'Aaqib Azeez (uploaded by Atcovi)',
-      license: 'CC0 1.0',
-      sourcePage:
-          'https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3',
-    ),
-    DownloadableAdhan(
-      id: 'azan_long',
-      nameAr: 'أذان طويل',
-      nameEn: 'Long adhan',
-      countryAr: null,
-      countryEn: null,
-      url: 'https://upload.wikimedia.org/wikipedia/commons/8/86/Azan.ogg',
-      sizeMb: 1.4,
-      minutes: '3:03',
-      credit: 'Andrewler, Wikimedia Commons',
-      license: 'CC BY-SA 4.0',
-      sourcePage: 'https://commons.wikimedia.org/wiki/File:Azan.ogg',
-    ),
+  /// ١.١٥.١ (أحمد ٢٦ ك١: «شيلهم لاتخليهم خلي فقط تنزيل من الهاتف»):
+  /// «أذان عاقب عزيز» و«أذان طويل» انشالوا، والقائمة فاضية لحد ما يجي أذان
+  /// بإذن صاحبه ويسمعه أحمد. اللي نزّلهم من قبل ينمسحون من جهازه
+  /// (removedDownloadIds) ويرجع اختياره للأذان الافتراضي.
+  static const List<DownloadableAdhan> downloadableAdhans = [];
+
+  /// أذانات تنزيل انشالت: تنمسح نسختها من الجهاز مرة وحدة
+  static const List<String> removedDownloadIds = [
+    'dl_aaqib_azeez',
+    'dl_azan_long',
   ];
 
   static DownloadableAdhan? downloadableAdhan(String id) {

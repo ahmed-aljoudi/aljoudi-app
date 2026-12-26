@@ -26,6 +26,7 @@ class PrayerWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
         for (id in ids) mgr.updateAppWidget(id, viewsFor(ctx, mgr, id))
         scheduleNext(ctx)
+        if (boxKind(ctx) == "clock") PrayerClockWidget.scheduleNext(ctx)
         try {
             LockScreen.ensureRunning(ctx)
         } catch (ignored: Throwable) {
@@ -74,6 +75,25 @@ class PrayerWidget : AppWidgetProvider() {
             if (ids.isEmpty()) return
             for (id in ids) mgr.updateAppWidget(id, viewsFor(ctx, mgr, id))
             scheduleNext(ctx)
+            if (boxKind(ctx) == "clock") PrayerClockWidget.scheduleNext(ctx)
+        }
+
+        /**
+         * مربع الشاشة الرئيسية واحد (١.١٥.١): المستخدم يختار بالتطبيق شنو يبيّن،
+         * "times" أوقات الصلاة أو "clock" الساعة، وكل المربعات المضافة تبيّن نفس
+         * الاختيار. قبل ما يختار: إذا عنده مربع ساعة بس، يبقى ساعة.
+         */
+        fun boxKind(ctx: Context): String {
+            val k = data(ctx)?.optString("kind") ?: ""
+            if (k == "times" || k == "clock") return k
+            return try {
+                val m = AppWidgetManager.getInstance(ctx)
+                val t = m.getAppWidgetIds(ComponentName(ctx, PrayerWidget::class.java)).size
+                val c = m.getAppWidgetIds(ComponentName(ctx, PrayerClockWidget::class.java)).size
+                if (c > 0 && t == 0) "clock" else "times"
+            } catch (e: Exception) {
+                "times"
+            }
         }
 
         /**
@@ -81,6 +101,12 @@ class PrayerWidget : AppWidgetProvider() {
          * بسطر وكتابة أكبر. بأندرويد ١٢ وفوق الموبايل يختار وحده لما يتغيّر الحجم.
          */
         private fun viewsFor(ctx: Context, mgr: AppWidgetManager, id: Int): RemoteViews {
+            if (boxKind(ctx) == "clock") return PrayerClockWidget.clockViews(ctx, mgr, id)
+            return timesViews(ctx, mgr, id)
+        }
+
+        /** شكل أوقات الصلاة نفسه (بدون النظر لاختيار المربع) */
+        fun timesViews(ctx: Context, mgr: AppWidgetManager, id: Int): RemoteViews {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 return RemoteViews(
                     mapOf(

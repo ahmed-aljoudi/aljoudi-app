@@ -86,7 +86,7 @@ const Map<String, String> kStringsDe = {
   'about_version': "Version {v}",
   'about_privacy': "Datenschutz",
   'about_privacy_text':
-      "Aljoodi sammelt keine persönlichen Daten. Die App braucht kein Konto und keine Anmeldung und hat keine Werbung und kein Tracking.\n\n• Der Korantext, die Adhkar und die Gebetszeiten sind in der App gespeichert und funktionieren offline.\n• Das Internet wird nur genutzt, wenn du es möchtest: Rezitationen und Radio, Tafsire und Übersetzungen, Hadithe mit Erläuterungen, Bücher der Bibliothek und der farbcodierte Mushaf. Diese kommen von offenen islamischen Diensten, und wir senden ihnen nichts über dich.\n• Der Standort (GPS) ist freiwillig: Er wird einmal genutzt, um Gebetszeiten und Qibla zu berechnen, und bleibt auf deinem Gerät. Du kannst stattdessen deine Stadt aus der Liste wählen.\n• Der Kompass wird nur genutzt, um die Qibla-Richtung anzuzeigen, und nichts wird gespeichert.\n• Wenn du die Erinnerung an das Reise-Dua einschaltest, merkt die App nur, wenn sich dein Handy mit dem Bluetooth des Autos verbindet, um das Dua anzuzeigen. Der Gerätename bleibt auf deinem Handy und wird nirgendwohin gesendet.\n• Deine Einstellungen, Lesezeichen und deine Khatma werden auf deinem Gerät gespeichert. Ist die Google-Sicherung auf deinem Handy an, kann Android eine Kopie davon in deinem eigenen Google-Konto behalten, damit sie beim Handywechsel zurückkommen. Downloads gehören nicht dazu.\n• Erinnerungen, Stumm beim Gebet und das Startbildschirm-Widget laufen alle auf deinem eigenen Gerät.\n• Wenn du einen Adhan aus einer Datei auf deinem Handy wählst, wird nur eine Kopie im Wecker-Ordner deines Handys gespeichert (Alarms/Aljoodi) und bleibt dort, bis du sie in Aljoodi löschst.\n• Rezitationsprüfung per Stimme (freiwillig): Das Mikrofon wird nur angefragt, wenn du auf die Rezitationstaste tippst. Deine Stimme wird entweder vom Sprachdienst deines Handys (z. B. Google) oder vom heruntergeladenen Rezitationsmodell, das auf dem Handy selbst läuft, in Wörter umgewandelt. Aljoodi sendet deine Stimme nirgendwohin; wenn du „Deine Rezitation anhören“ einschaltest, wird die Aufnahme nur auf deinem Handy gespeichert.\n• Die App fragt Google Play, ob es eine neue Version gibt, und bittet dich in dem Fall, vor dem Weitermachen zu aktualisieren.\n\nWenn du die App löschst, werden alle ihre Daten von deinem Gerät entfernt.",
+      "Aljoodi sammelt keine persönlichen Daten. Die App braucht kein Konto und keine Anmeldung und hat keine Werbung und kein Tracking.\n\n• Der Korantext, die Adhkar und die Gebetszeiten sind in der App gespeichert und funktionieren offline.\n• Das Internet wird nur genutzt, wenn du es möchtest: Rezitationen und Radio, Tafsire und Übersetzungen, Hadithe mit Erläuterungen, Bücher der Bibliothek und der farbcodierte Mushaf. Diese kommen von offenen islamischen Diensten, und wir senden ihnen nichts über dich.\n• Der Standort (GPS) ist freiwillig: Er wird einmal genutzt, um Gebetszeiten und Qibla zu berechnen, und bleibt auf deinem Gerät. Du kannst stattdessen deine Stadt aus der Liste wählen.\n• Der Kompass wird nur genutzt, um die Qibla-Richtung anzuzeigen, und nichts wird gespeichert.\n• Wenn du die Erinnerung an das Reise-Dua einschaltest, merkt die App nur, wenn sich dein Handy mit dem Bluetooth des Autos verbindet, um das Dua anzuzeigen. Der Gerätename bleibt auf deinem Handy und wird nirgendwohin gesendet.\n• Deine Einstellungen, Lesezeichen und deine Khatma werden auf deinem Gerät gespeichert. Ist die Google-Sicherung auf deinem Handy an, kann Android eine Kopie davon in deinem eigenen Google-Konto behalten, damit sie beim Handywechsel zurückkommen. Downloads gehören nicht dazu.\n• Erinnerungen, Stumm beim Gebet und der Startbildschirm-Kasten laufen alle auf deinem eigenen Gerät.\n• Wenn du einen Adhan aus einer Datei auf deinem Handy wählst, wird nur eine Kopie im Wecker-Ordner deines Handys gespeichert (Alarms/Aljoodi) und bleibt dort, bis du sie in Aljoodi löschst.\n• Rezitationsprüfung per Stimme (freiwillig): Das Mikrofon wird nur angefragt, wenn du auf die Rezitationstaste tippst. Deine Stimme wird entweder vom Sprachdienst deines Handys (z. B. Google) oder vom heruntergeladenen Rezitationsmodell, das auf dem Handy selbst läuft, in Wörter umgewandelt. Aljoodi sendet deine Stimme nirgendwohin; wenn du „Deine Rezitation anhören“ einschaltest, wird die Aufnahme nur auf deinem Handy gespeichert.\n• Die App fragt Google Play, ob es eine neue Version gibt, und bittet dich in dem Fall, vor dem Weitermachen zu aktualisieren.\n\nWenn du die App löschst, werden alle ihre Daten von deinem Gerät entfernt.",
   'about_privacy_full': "Vollständige Datenschutzerklärung",
   'about_sources': "Quellen",
   'about_sources_text':
@@ -673,10 +673,10 @@ const Map<String, String> kStringsDe = {
   'remind_open': "Jemanden ans Gebet erinnern",
   'widget_next': "Nächstes:",
   'widget_open_app': "Öffne Aljoodi einmal, um die Zeiten anzuzeigen",
-  'widget_title': "Gebetszeiten-Widget",
+  'widget_title': "Gebetszeiten-Kasten",
   'widget_hint': "Gebetszeiten und Hidschri-Datum auf deinem Startbildschirm",
   'widget_manual':
-      "Lange auf den Startbildschirm drücken > Widgets > Aljoodi, dann auf den Bildschirm ziehen.",
+      "Startbildschirm lange drücken > Widgets > Aljoodi, dann den Kasten auf den Bildschirm ziehen.",
   'update_available': "Ein neues Aljoodi-Update ist verfügbar",
   'update_now': "Aktualisieren",
   'update_ready': "Das Update ist heruntergeladen. Jetzt installieren?",
@@ -1430,9 +1430,9 @@ const Map<String, String> kStringsDe = {
       "Ein Widget ist ein kleines Feld, das du auf den Startbildschirm deines Handys legst. Es zeigt die Gebetszeiten und die Zeit bis zum nächsten Gebet, ohne die App zu öffnen.",
   'widget_add_times': "Gebetszeiten-Widget hinzufügen",
   'widget_add_clock': "Uhr-Widget hinzufügen",
-  'widget_colors': "Widget-Farben",
+  'widget_colors': "Farben des Kastens",
   'widget_colors_hint':
-      "Dieselbe Farbe wird für das Zeiten-Widget, die Uhr und das Bild auf dem Sperrbildschirm genutzt.",
+      "Dieselbe Farbe gilt für den Kasten und das Bild des Sperrbildschirms.",
   'wtheme_warm': "Warmes Orange",
   'wtheme_night': "Marineblau",
   'wtheme_green': "Grün",
@@ -1750,9 +1750,9 @@ const Map<String, String> kStringsDe = {
   "auto_loc_title": "Ort automatisch aktualisieren",
   "auto_loc_sub":
       "Reist du in eine andere Stadt oder ein anderes Land, aktualisieren sich Gebetszeiten und Qibla beim Öffnen der App",
-  "widget_size": "Größe von Widget und Uhr",
+  "widget_size": "Textgröße des Kastens",
   "widget_size_hint":
-      "Schrift größer machen, damit sie leicht lesbar ist. Das Widget selbst kannst du auf dem Startbildschirm durch langes Drücken vergrößern",
+      "Vergrößere den Text, damit er gut lesbar ist. Den Kasten selbst kannst du auf dem Startbildschirm durch langes Drücken vergrößern",
   "wsize_normal": "Normal",
   "wsize_large": "Groß",
   "wsize_xl": "Sehr groß",
@@ -1790,7 +1790,7 @@ const Map<String, String> kStringsDe = {
   "before_wake_hint":
       "Die Erinnerung \"vor dem Adhan\" kommt mit höchster Priorität, damit der Bildschirm angeht (bei den meisten Handys)",
   "clock_style": "Stil der Gebetsuhr",
-  "clock_style_hint": "Für das Widget und die Uhr auf dem Sperrbildschirm",
+  "clock_style_hint": "Für den Kasten und die Uhr auf dem Sperrbildschirm",
   "clock_ring": "Tagesring",
   "clock_classic": "Uhr mit Zahlen",
   "clock_digital": "Große Ziffern",
@@ -2064,4 +2064,9 @@ const Map<String, String> kStringsDe = {
   "art_look_title": "Bilder der Adhkar nach dem Gebet",
   "art_look_times": "Bilder der Gebetszeit",
   "art_look_classic": "Frühere Bilder",
+  "home_box_title": "Startbildschirm-Kasten",
+  "home_box_shows": "Was zeigt der Kasten?",
+  "home_box_times": "Gebetszeiten",
+  "home_box_clock": "Uhr",
+  "home_box_add": "Kasten zum Startbildschirm hinzufügen",
 };

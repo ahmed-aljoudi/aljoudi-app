@@ -14,11 +14,11 @@ class AppConfig {
   /// معرّف التطبيق بالمتاجر (لا تغيّره بعد أول نشر أبداً)
   static const String packageId = 'com.aljoodi.app';
 
-  /// «شاشة الجودي» فوق القفل: مؤجلة ومو بهاي النسخة (أحمد ٢٦ ك١ فكرة ٥:
-  /// «نأجلها»). الكود باقي؛ ترجع بتحديث جاي بعد تصليح القفل (claude/lock-fix).
-  /// لما ترجع: رجّع LockActivity وLockScreenService وLockScreenReceiver
-  /// وإذني SYSTEM_ALERT_WINDOW وFOREGROUND_SERVICE_SPECIAL_USE بالـManifest.
-  static const bool lockScreenFeature = false;
+  /// «شاشة الجودي» فوق القفل: رجعت بـ١.١٥.١ (أحمد ٢٦ ك١: «رجّعها هسه»)
+  /// ويا تصليح الظهور المتقطّع (تنفتح وقت انطفاء الشاشة مثل ١.١٤.٤).
+  /// إذا تنشال مرة ثانية: false هنا وFEATURE بـLockScreen.kt، وشيل
+  /// LockActivity وLockScreenService وLockScreenReceiver وإذنيها من الـManifest.
+  static const bool lockScreenFeature = true;
 
   // ---------------- طريقة حساب المواقيت الافتراضية ----------------
   // المستخدم يكدر يغيّرها من الإعدادات. القيم المتاحة:

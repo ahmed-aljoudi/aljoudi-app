@@ -91,11 +91,39 @@ void main() {
         ),
       ),
     );
-    expect(find.byKey(const ValueKey('widget_what')), findsOneWidget);
-    expect(find.byKey(const ValueKey('lock_clock_switch')), findsNothing);
+    // ١.١٥.١: بطاقة الشرح انشالت، ومربع واحد تختار شنو يبيّن
+    expect(find.byKey(const ValueKey('widget_what')), findsNothing);
+    expect(find.byKey(const ValueKey('home_box_times')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home_box_clock')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home_box_add')), findsOneWidget);
+    expect(find.byKey(const ValueKey('widget_add_times')), findsNothing);
+    expect(find.byKey(const ValueKey('widget_add_clock')), findsNothing);
+    expect(s.homeBoxKind, 'times');
+    tester
+        .widget<ChoiceChip>(find.byKey(const ValueKey('home_box_clock')))
+        .onSelected!(true);
+    await tester.pump();
+    expect(s.homeBoxKind, 'clock');
+    expect(WidgetService.build(s)['kind'], 'clock');
+    // قفل الشاشة مو بهاي الصفحة بعد
+    expect(find.byKey(const ValueKey('lock_times_switch')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('wtheme_green')));
     await tester.pump();
     expect(s.widgetTheme, 'green');
+    // صفحة قفل الشاشة لوحدها
+    await tester.pumpWidget(
+      AppScope(
+        settings: s,
+        child: const MaterialApp(
+          home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: LockSettingsScreen(),
+          ),
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('home_box_add')), findsNothing);
+    expect(find.byKey(const ValueKey('lock_clock_switch')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('lock_times_switch')));
     await tester.pump();
     expect(s.lockTimesOn, isTrue);

@@ -83,7 +83,7 @@ const Map<String, String> kStringsSq = {
   'about_version': 'Versioni {v}',
   'about_privacy': 'Politika e privatësisë',
   'about_privacy_text':
-      "Aljoodi nuk mbledh asnjë të dhënë personale. Nuk kërkon llogari apo hyrje dhe nuk ka reklama ose gjurmim.\n\n• Teksti i Kuranit, dhikret dhe kohët e namazit ruhen brenda aplikacionit dhe punojnë pa internet.\n• Interneti përdoret vetëm kur e kërkoni ju: recitimet dhe radioja, tefsiret dhe përkthimet, hadithet me shpjegime, librat e bibliotekës dhe Mus'hafi me ngjyra sipas texhvidit. Këto vijnë nga shërbime të hapura islame dhe ne nuk u dërgojmë asgjë për ju.\n• Vendndodhja (GPS) është opsionale: përdoret një herë për të llogaritur kohët e namazit dhe kiblën dhe mbetet në pajisjen tuaj. Mund ta zgjidhni qytetin nga lista në vend të saj.\n• Busulla përdoret vetëm për të treguar drejtimin e kiblës dhe nuk ruhet asgjë.\n• Nëse aktivizoni kujtesën e duasë së udhëtimit, aplikacioni vetëm vëren kur telefoni lidhet me Bluetooth-in e makinës për të shfaqur duanë. Emri i pajisjes mbetet në telefonin tuaj dhe nuk dërgohet askund.\n• Cilësimet, shënuesit dhe hatmja jote ruhen në pajisjen tënde. Nëse rezervimi i Google është i ndezur në telefon, Android mund të mbajë një kopje të tyre në llogarinë tënde Google që të kthehen kur ndërron telefon. Shkarkimet nuk përfshihen.\n• Kujtesat, heshtja gjatë namazit dhe vegla e ekranit kryesor punojnë të gjitha në pajisjen tuaj.\n• Nëse zgjidhni një ezan nga një skedar në telefon, një kopje ruhet vetëm në dosjen e alarmeve të telefonit (Alarms/Aljoodi) dhe qëndron aty derisa ta fshini në Aljoodi.\n• Kontrolli zanor i leximit (sipas dëshirës): mikrofoni kërkohet vetëm kur shtyp butonin e leximit. Zërin tënd e kthen në fjalë ose shërbimi i të folurit i telefonit (si Google), ose modeli i leximit që shkarkon, i cili punon në vetë telefonin. Aljoodi nuk e dërgon zërin tënd askund; nëse ndez «Dëgjo leximin tënd», regjistrimi ruhet vetëm në telefonin tënd.\n• Aplikacioni pyet Google Play nëse ka version të ri dhe, nëse ka, të kërkon ta përditësosh para se të vazhdosh.\n\nNëse e fshini aplikacionin, të gjitha të dhënat e tij hiqen nga pajisja juaj.",
+      "Aljoodi nuk mbledh asnjë të dhënë personale. Nuk kërkon llogari apo hyrje dhe nuk ka reklama ose gjurmim.\n\n• Teksti i Kuranit, dhikret dhe kohët e namazit ruhen brenda aplikacionit dhe punojnë pa internet.\n• Interneti përdoret vetëm kur e kërkoni ju: recitimet dhe radioja, tefsiret dhe përkthimet, hadithet me shpjegime, librat e bibliotekës dhe Mus'hafi me ngjyra sipas texhvidit. Këto vijnë nga shërbime të hapura islame dhe ne nuk u dërgojmë asgjë për ju.\n• Vendndodhja (GPS) është opsionale: përdoret një herë për të llogaritur kohët e namazit dhe kiblën dhe mbetet në pajisjen tuaj. Mund ta zgjidhni qytetin nga lista në vend të saj.\n• Busulla përdoret vetëm për të treguar drejtimin e kiblës dhe nuk ruhet asgjë.\n• Nëse aktivizoni kujtesën e duasë së udhëtimit, aplikacioni vetëm vëren kur telefoni lidhet me Bluetooth-in e makinës për të shfaqur duanë. Emri i pajisjes mbetet në telefonin tuaj dhe nuk dërgohet askund.\n• Cilësimet, shënuesit dhe hatmja jote ruhen në pajisjen tënde. Nëse rezervimi i Google është i ndezur në telefon, Android mund të mbajë një kopje të tyre në llogarinë tënde Google që të kthehen kur ndërron telefon. Shkarkimet nuk përfshihen.\n• Kujtesat, heshtja në kohën e namazit dhe kutia e ekranit kryesor punojnë të gjitha në pajisjen tënde.\n• Nëse zgjidhni një ezan nga një skedar në telefon, një kopje ruhet vetëm në dosjen e alarmeve të telefonit (Alarms/Aljoodi) dhe qëndron aty derisa ta fshini në Aljoodi.\n• Kontrolli zanor i leximit (sipas dëshirës): mikrofoni kërkohet vetëm kur shtyp butonin e leximit. Zërin tënd e kthen në fjalë ose shërbimi i të folurit i telefonit (si Google), ose modeli i leximit që shkarkon, i cili punon në vetë telefonin. Aljoodi nuk e dërgon zërin tënd askund; nëse ndez «Dëgjo leximin tënd», regjistrimi ruhet vetëm në telefonin tënd.\n• Aplikacioni pyet Google Play nëse ka version të ri dhe, nëse ka, të kërkon ta përditësosh para se të vazhdosh.\n\nNëse e fshini aplikacionin, të gjitha të dhënat e tij hiqen nga pajisja juaj.",
   'about_privacy_full': 'Politika e plotë e privatësisë',
   'about_sources': 'Burimet',
   'about_sources_text':
@@ -661,10 +661,10 @@ const Map<String, String> kStringsSq = {
   'remind_open': 'Kujtoji dikujt namazin',
   'widget_next': 'E radhës:',
   'widget_open_app': 'Hapeni Aljoodi një herë që të shfaqen kohët',
-  'widget_title': 'Vegla e kohëve të namazit',
+  'widget_title': "Kutia e kohëve të namazit",
   'widget_hint': 'Kohët e namazit dhe data hixhri në ekranin kryesor',
   'widget_manual':
-      'Shtypni gjatë ekranin kryesor > Veglat > Aljoodi, pastaj tërhiqeni në ekran.',
+      "Shtyp gjatë ekranin kryesor > Widget-et > Aljoodi, pastaj tërhiq kutinë në ekran.",
   'update_available': 'Ka një përditësim të ri të Aljoodi',
   'update_now': 'Përditëso',
   'update_ready': 'Përditësimi u shkarkua. Ta instaloj tani?',
@@ -1401,9 +1401,9 @@ const Map<String, String> kStringsSq = {
       'Vegla është një kuti e vogël që e vendosni në ekranin kryesor të telefonit. Ajo tregon kohët e namazit dhe kohën e mbetur deri te namazi i radhës pa e hapur aplikacionin.',
   'widget_add_times': 'Shto veglën e kohëve të namazit',
   'widget_add_clock': 'Shto veglën e orës',
-  'widget_colors': 'Ngjyrat e veglës',
+  'widget_colors': "Ngjyrat e kutisë",
   'widget_colors_hint':
-      'E njëjta ngjyrë përdoret për veglën e kohëve, orën dhe figurën e ekranit të kyçjes.',
+      "E njëjta ngjyrë për kutinë dhe foton e ekranit të kyçjes.",
   'wtheme_warm': 'Portokalli e ngrohtë',
   'wtheme_night': 'Blu e errët',
   'wtheme_green': 'E gjelbër',
@@ -1715,9 +1715,9 @@ const Map<String, String> kStringsSq = {
   "auto_loc_title": "Përditëso vendin automatikisht",
   "auto_loc_sub":
       "Kur udhëton në një qytet a vend tjetër, kohët dhe kibla përditësohen vetë kur hap aplikacionin",
-  "widget_size": "Madhësia e widget-it dhe orës",
+  "widget_size": "Madhësia e shkrimit të kutisë",
   "widget_size_hint":
-      "Zmadho shkrimin që të lexohet lehtë. Edhe vetë widget-in mund ta zmadhosh në ekranin kryesor duke e mbajtur të shtypur",
+      "Zmadho shkrimin që të lexohet lehtë. Mund ta zmadhosh edhe vetë kutinë duke e shtypur gjatë",
   "wsize_normal": "Normale",
   "wsize_large": "E madhe",
   "wsize_xl": "Shumë e madhe",
@@ -1755,7 +1755,7 @@ const Map<String, String> kStringsSq = {
   "before_wake_hint":
       "Kujtesa «para ezanit» vjen me përparësinë më të lartë që të ndizet ekrani (në shumicën e telefonave)",
   "clock_style": "Pamja e orës së namazit",
-  "clock_style_hint": "Për widget-in dhe orën e ekranit të kyçur",
+  "clock_style_hint": "Për kutinë dhe orën e ekranit të kyçjes",
   "clock_ring": "Unaza e ditës",
   "clock_classic": "Orë me numra",
   "clock_digital": "Shifra të mëdha",
@@ -2025,4 +2025,9 @@ const Map<String, String> kStringsSq = {
   "art_look_title": "Fotot e dhikreve pas namazit",
   "art_look_times": "Fotot e kohës së namazit",
   "art_look_classic": "Fotot e mëparshme",
+  "home_box_title": "Kutia e ekranit kryesor",
+  "home_box_shows": "Çfarë tregon kutia?",
+  "home_box_times": "Kohët e namazit",
+  "home_box_clock": "Ora",
+  "home_box_add": "Shto kutinë në ekranin kryesor",
 };

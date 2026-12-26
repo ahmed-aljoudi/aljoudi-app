@@ -14,22 +14,26 @@ import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
 import 'reliability_screen.dart';
 
-/// الويدجت وقفل الشاشة بمكان واحد: شنو الويدجت، إضافته، ألوانه،
-/// وأوقات الصلاة والساعة بقفل الشاشة. كلشي اختياري.
+/// «مربع الشاشة الرئيسية» (أندرويد): مربع واحد يبيّن أوقات الصلاة أو الساعة
+/// حسب اختيار المستخدم، وشكل الساعة وحجم الكتابة والألوان.
+/// قفل الشاشة صار بصفحة لوحده (LockSettingsScreen) (أحمد ٢٦ ك١: «وعزل قفل
+/// الشاشة مع الشاشة الداخلية»).
 class WidgetScreen extends StatelessWidget {
   const WidgetScreen({super.key});
 
-  static String titleKey() =>
-      SystemService.android ? 'widget_screen_title' : 'lock_times';
+  static const String titleKey = 'home_box_title';
 
-  Future<void> _pin(BuildContext context, {required bool clock}) async {
+  Future<void> _pin(BuildContext context) async {
     final s = AppScope.read(context);
     final manual = context.tr('widget_manual');
-    await WidgetService.update(s);
-    final ok = clock
-        ? await WidgetService.pinClock()
-        : await WidgetService.pin();
+    final ok = await WidgetService.pinBox(s);
     if (!ok && context.mounted) showSnack(context, manual);
+  }
+
+  Future<void> _kind(BuildContext context, String kind) async {
+    final s = AppScope.read(context);
+    await s.setHomeBoxKind(kind);
+    await WidgetService.update(s);
   }
 
   Future<void> _theme(BuildContext context, String key) async {
@@ -60,39 +64,53 @@ class WidgetScreen extends StatelessWidget {
     final android = SystemService.android;
     return Scaffold(
       bottomNavigationBar: const PlayerBar(),
-      appBar: JAppBar(title: Text(context.tr(titleKey()))),
+      appBar: JAppBar(title: Text(context.tr(titleKey))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
           if (android) ...[
             Card(
+              key: const ValueKey('home_box_card'),
               child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Text(
-                  context.tr('widget_what'),
-                  key: const ValueKey('widget_what'),
-                  style: const TextStyle(fontSize: 16, height: 1.5),
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('home_box_shows'),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final (k, icon) in const [
+                          ('times', Icons.view_week_rounded),
+                          ('clock', Icons.access_time_rounded),
+                        ])
+                          ChoiceChip(
+                            key: ValueKey('home_box_$k'),
+                            avatar: Icon(icon, size: 20),
+                            label: Text(
+                              context.tr('home_box_$k'),
+                              style: const TextStyle(fontSize: 16),
+                            ),
+                            selected: s.homeBoxKind == k,
+                            onSelected: (_) => _kind(context, k),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    ListTile(
+                      key: const ValueKey('home_box_add'),
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.add_circle_outline),
+                      title: Text(context.tr('home_box_add')),
+                      onTap: () => _pin(context),
+                    ),
+                  ],
                 ),
-              ),
-            ),
-            Card(
-              child: Column(
-                children: [
-                  ListTile(
-                    key: const ValueKey('widget_add_times'),
-                    leading: const Icon(Icons.view_week_rounded),
-                    title: Text(context.tr('widget_add_times')),
-                    trailing: const Icon(Icons.add_circle_outline),
-                    onTap: () => _pin(context, clock: false),
-                  ),
-                  ListTile(
-                    key: const ValueKey('widget_add_clock'),
-                    leading: const Icon(Icons.access_time_rounded),
-                    title: Text(context.tr('widget_add_clock')),
-                    trailing: const Icon(Icons.add_circle_outline),
-                    onTap: () => _pin(context, clock: true),
-                  ),
-                ],
               ),
             ),
             Card(
@@ -236,13 +254,30 @@ class WidgetScreen extends StatelessWidget {
               ),
             ),
           ],
-          Padding(
-            padding: const EdgeInsets.fromLTRB(8, 14, 8, 4),
-            child: Text(
-              context.tr('lock_section'),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// «قفل الشاشة»: «شاشة الجودي» فوق القفل، وإشعار أوقات الصلاة على القفل.
+/// صفحة لوحدها، منفصلة عن مربع الشاشة الرئيسية.
+class LockSettingsScreen extends StatelessWidget {
+  const LockSettingsScreen({super.key});
+
+  static String titleKey() =>
+      SystemService.android ? 'lock_section' : 'lock_times';
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final android = SystemService.android;
+    return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
+      appBar: JAppBar(title: Text(context.tr(titleKey()))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+        children: [
           if (SystemService.android && AppConfig.lockScreenFeature)
             const LockScreenCard(),
           Card(

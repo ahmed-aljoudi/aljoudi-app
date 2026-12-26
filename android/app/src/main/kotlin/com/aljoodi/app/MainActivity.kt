@@ -140,6 +140,15 @@ class MainActivity : AudioServiceActivity() {
                         }
                         "pinWidget" -> result.success(PrayerWidget.requestPin(this))
                         "pinClock" -> result.success(PrayerClockWidget.requestPin(this))
+                        "homeBoxes" -> {
+                            val m = android.appwidget.AppWidgetManager.getInstance(this)
+                            result.success(
+                                mapOf(
+                                    "times" to m.getAppWidgetIds(ComponentName(this, PrayerWidget::class.java)).size,
+                                    "clock" to m.getAppWidgetIds(ComponentName(this, PrayerClockWidget::class.java)).size,
+                                )
+                            )
+                        }
                         "scheduleRefresh" -> {
                             BackgroundRefresh.scheduleNext(this)
                             result.success(true)

@@ -82,7 +82,7 @@ const Map<String, String> kStringsBs = {
   'about_version': 'Verzija {v}',
   'about_privacy': 'Politika privatnosti',
   'about_privacy_text':
-      "Aljoodi ne prikuplja nikakve lične podatke. Ne treba račun ni prijavu, i nema reklama ni praćenja.\n\n• Tekst Kur'ana, zikrovi i namaska vremena čuvaju se u aplikaciji i rade bez interneta.\n• Internet se koristi samo kad ga ti zatražiš: učenja i radio, tefsiri i prijevodi, hadisi s objašnjenjima, knjige iz biblioteke i mushaf u bojama tedžvida. To dolazi iz otvorenih islamskih servisa, a mi im ne šaljemo ništa o tebi.\n• Lokacija (GPS) nije obavezna: koristi se jednom za izračun namaskih vremena i kible i ostaje na tvom uređaju. Umjesto toga možeš odabrati grad s liste.\n• Kompas se koristi samo za prikaz smjera kible i ništa se ne čuva.\n• Ako uključiš podsjetnik na dovu za vožnju, aplikacija samo primijeti kad se telefon spoji na Bluetooth automobila da bi prikazala dovu. Naziv uređaja ostaje na tvom telefonu i nikad se nigdje ne šalje.\n• Tvoje postavke, oznake i hatma čuvaju se na tvom uređaju. Ako je Google rezervna kopija uključena na telefonu, Android može čuvati njihovu kopiju na tvom vlastitom Google računu da se vrate kad promijeniš telefon. Preuzimanja nisu uključena.\n• Podsjetnici, utišavanje za vrijeme namaza i vidžet na početnom ekranu rade na tvom uređaju.\n• Ako odabereš ezan iz datoteke na telefonu, kopija se čuva samo u folderu alarma na telefonu (Alarms/Aljoodi) i ostaje tamo dok je ne obrišeš u aplikaciji Aljoodi.\n• Glasovna provjera učenja (po izboru): mikrofon se traži samo kada pritisneš dugme za učenje. Tvoj glas u riječi pretvara ili govorna usluga telefona (npr. Google), ili model učenja koji preuzmeš i koji radi na samom telefonu. Aljoodi nikamo ne šalje tvoj glas; ako uključiš «Poslušaj svoje učenje», snimak se čuva samo na tvom telefonu.\n• Aplikacija pita Google Play postoji li nova verzija i, ako postoji, traži da je ažuriraš prije nastavka.\n\nAko obrišeš aplikaciju, svi njeni podaci brišu se s tvog uređaja.",
+      "Aljoodi ne prikuplja nikakve lične podatke. Ne treba račun ni prijavu, i nema reklama ni praćenja.\n\n• Tekst Kur'ana, zikrovi i namaska vremena čuvaju se u aplikaciji i rade bez interneta.\n• Internet se koristi samo kad ga ti zatražiš: učenja i radio, tefsiri i prijevodi, hadisi s objašnjenjima, knjige iz biblioteke i mushaf u bojama tedžvida. To dolazi iz otvorenih islamskih servisa, a mi im ne šaljemo ništa o tebi.\n• Lokacija (GPS) nije obavezna: koristi se jednom za izračun namaskih vremena i kible i ostaje na tvom uređaju. Umjesto toga možeš odabrati grad s liste.\n• Kompas se koristi samo za prikaz smjera kible i ništa se ne čuva.\n• Ako uključiš podsjetnik na dovu za vožnju, aplikacija samo primijeti kad se telefon spoji na Bluetooth automobila da bi prikazala dovu. Naziv uređaja ostaje na tvom telefonu i nikad se nigdje ne šalje.\n• Tvoje postavke, oznake i hatma čuvaju se na tvom uređaju. Ako je Google rezervna kopija uključena na telefonu, Android može čuvati njihovu kopiju na tvom vlastitom Google računu da se vrate kad promijeniš telefon. Preuzimanja nisu uključena.\n• Podsjetnici, utišavanje u vrijeme namaza i kutija početnog ekrana rade na tvom uređaju.\n• Ako odabereš ezan iz datoteke na telefonu, kopija se čuva samo u folderu alarma na telefonu (Alarms/Aljoodi) i ostaje tamo dok je ne obrišeš u aplikaciji Aljoodi.\n• Glasovna provjera učenja (po izboru): mikrofon se traži samo kada pritisneš dugme za učenje. Tvoj glas u riječi pretvara ili govorna usluga telefona (npr. Google), ili model učenja koji preuzmeš i koji radi na samom telefonu. Aljoodi nikamo ne šalje tvoj glas; ako uključiš «Poslušaj svoje učenje», snimak se čuva samo na tvom telefonu.\n• Aplikacija pita Google Play postoji li nova verzija i, ako postoji, traži da je ažuriraš prije nastavka.\n\nAko obrišeš aplikaciju, svi njeni podaci brišu se s tvog uređaja.",
   'about_privacy_full': 'Cijela politika privatnosti',
   'about_sources': 'Izvori',
   'about_sources_text':
@@ -658,10 +658,10 @@ const Map<String, String> kStringsBs = {
   'remind_open': 'Podsjeti nekoga na namaz',
   'widget_next': 'Sljedeći:',
   'widget_open_app': 'Otvori Aljoodi jednom da se prikažu vremena',
-  'widget_title': 'Vidžet namaskih vremena',
+  'widget_title': "Kutija namaskih vremena",
   'widget_hint': 'Namaska vremena i hidžretski datum na početnom ekranu',
   'widget_manual':
-      'Dugo pritisni početni ekran > Vidžeti > Aljoodi, zatim ga prevuci na ekran.',
+      "Dugo pritisni početni ekran > Vidžeti > Aljoodi, pa prevuci kutiju na ekran.",
   'update_available': 'Dostupno je novo ažuriranje aplikacije Aljoodi',
   'update_now': 'Ažuriraj',
   'update_ready': 'Ažuriranje je preuzeto. Instalirati sada?',
@@ -1392,9 +1392,9 @@ const Map<String, String> kStringsBs = {
       'Vidžet je mali okvir koji postaviš na početni ekran telefona. Prikazuje namaska vremena i preostalo vrijeme do sljedećeg namaza bez otvaranja aplikacije.',
   'widget_add_times': 'Dodaj vidžet namaskih vremena',
   'widget_add_clock': 'Dodaj vidžet sata',
-  'widget_colors': 'Boje vidžeta',
+  'widget_colors': "Boje kutije",
   'widget_colors_hint':
-      'Ista boja koristi se za vidžet vremena, sat i sliku na zaključanom ekranu.',
+      "Ista boja za kutiju i sliku zaključanog ekrana.",
   'wtheme_warm': 'Topla narandžasta',
   'wtheme_night': 'Teget',
   'wtheme_green': 'Zelena',
@@ -1703,9 +1703,9 @@ const Map<String, String> kStringsBs = {
   "auto_loc_title": "Automatski ažuriraj lokaciju",
   "auto_loc_sub":
       "Kad putuješ u drugi grad ili državu, vaktija i kibla se ažuriraju sami kad otvoriš aplikaciju",
-  "widget_size": "Veličina widgeta i sata",
+  "widget_size": "Veličina teksta kutije",
   "widget_size_hint":
-      "Povećaj tekst da se lako čita. Sam widget možeš povećati na početnom ekranu dugim pritiskom",
+      "Povećaj tekst da se lako čita. I samu kutiju možeš povećati dugim pritiskom na nju",
   "wsize_normal": "Obična",
   "wsize_large": "Velika",
   "wsize_xl": "Vrlo velika",
@@ -1742,7 +1742,7 @@ const Map<String, String> kStringsBs = {
   "before_wake_hint":
       "Podsjetnik \"prije ezana\" dolazi s najvećim prioritetom da upali ekran (na većini telefona)",
   "clock_style": "Izgled sata za namaz",
-  "clock_style_hint": "Za widget i sat na zaključanom ekranu",
+  "clock_style_hint": "Za kutiju i sat zaključanog ekrana",
   "clock_ring": "Prsten dana",
   "clock_classic": "Sat s brojevima",
   "clock_digital": "Velike cifre",
@@ -2012,4 +2012,9 @@ const Map<String, String> kStringsBs = {
   "art_look_title": "Slike zikrova nakon namaza",
   "art_look_times": "Slike vremena namaza",
   "art_look_classic": "Prethodne slike",
+  "home_box_title": "Kutija početnog ekrana",
+  "home_box_shows": "Šta kutija prikazuje?",
+  "home_box_times": "Namaska vremena",
+  "home_box_clock": "Sat",
+  "home_box_add": "Dodaj kutiju na početni ekran",
 };

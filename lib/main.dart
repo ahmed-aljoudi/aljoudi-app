@@ -16,6 +16,7 @@ import 'services/notification_service.dart';
 import 'services/player_service.dart';
 import 'services/printed_mushaf.dart';
 import 'services/quran_service.dart';
+import 'services/adhan_downloads.dart';
 import 'services/quran_text_api.dart';
 import 'services/tarteel_model.dart';
 import 'services/settings_service.dart';
@@ -43,9 +44,12 @@ Future<void> main() async {
   // مجلد أصوات الآيات النازلة (حتى التشغيل يعرفها بدون انتظار)
   unawaited(AyahAudioStore.init());
   // «شاشة الجودي» فوق القفل: ترجع تشتغل إذا كانت مشغّلة (مطفأة بالأصل: ما نسوي شي).
-  // بهاي النسخة مؤجلة: إذا كانت مشغّلة من قبل نطفي إعدادها بهدوء
-  // (خدمتها مو بالـManifest أصلاً فما تشتغل).
+  // (إذا انشالت بنسخة جاية بـAppConfig.lockScreenFeature، ينطفي إعدادها بهدوء)
   unawaited(settings.dropLockScreenIfOff());
+  // «أذان عاقب عزيز» و«أذان طويل» انشالوا (١.١٥.١): نمسح نسختهم المنزّلة
+  unawaited(AdhanDownloads.purgeRemoved(settings));
+  // مربع الشاشة الرئيسية صار واحد (١.١٥.١): نثبّت شكله حسب اللي عنده
+  unawaited(WidgetService.settleBoxKind(settings));
   if (settings.lockScreenOn) unawaited(LockScreenService.apply(settings));
   // مربع الاستماع بشاشة القفل يسأل ويتحكم بنفس المشغّل
   const MethodChannel(

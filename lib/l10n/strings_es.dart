@@ -83,7 +83,7 @@ const Map<String, String> kStringsEs = {
   'about_version': "Versión {v}",
   'about_privacy': "Política de privacidad",
   'about_privacy_text':
-      "Aljoodi no recoge ningún dato personal. No necesita cuenta ni inicio de sesión, y no tiene anuncios ni rastreo.\n\n• El texto del Corán, los adhkar y los horarios de salat se guardan dentro de la app y funcionan sin conexión.\n• Internet solo se usa cuando tú lo pides: recitaciones y radio, tafsires y traducciones, hadices con explicación, libros de la biblioteca y el mushaf con colores de tajwid. Vienen de servicios islámicos abiertos, y no les enviamos nada sobre ti.\n• La ubicación (GPS) es opcional: se usa una vez para calcular los horarios de salat y la qibla y se queda en tu dispositivo. También puedes elegir tu ciudad de la lista.\n• La brújula solo se usa para mostrar la dirección de la qibla, y no se guarda nada.\n• Si activas el recordatorio de la dua del viaje, la app solo detecta cuando tu teléfono se conecta al Bluetooth del coche para mostrar la dua. El nombre del dispositivo se queda en tu teléfono y nunca se envía a ningún sitio.\n• Tus ajustes, marcadores y tu jatma se guardan en tu dispositivo. Si la copia de seguridad de Google está activada en tu teléfono, Android puede guardar una copia en tu propia cuenta de Google para recuperarlos al cambiar de teléfono. Las descargas no se incluyen.\n• Los recordatorios, el modo silencio en el salat y el widget de la pantalla de inicio funcionan en tu propio dispositivo.\n• Si eliges un adhan desde un archivo de tu teléfono, se guarda una copia solo en la carpeta de alarmas de tu teléfono (Alarms/Aljoodi), y se queda allí hasta que la borres en Aljoodi.\n• Revisión de la recitación por voz (opcional): el micrófono se pide solo cuando pulsas el botón de recitar. Tu voz se convierte en palabras con el servicio de voz del teléfono (como Google) o con el modelo de recitación que descargas, que funciona en el propio teléfono. Aljoodi no envía tu voz a ningún sitio; si activas «Escucha tu recitación», la grabación se guarda solo en tu teléfono.\n• La aplicación pregunta a Google Play si hay una versión nueva y, si la hay, te pide actualizar antes de continuar.\n\nSi borras la app, todos sus datos se eliminan de tu dispositivo.",
+      "Aljoodi no recoge ningún dato personal. No necesita cuenta ni inicio de sesión, y no tiene anuncios ni rastreo.\n\n• El texto del Corán, los adhkar y los horarios de salat se guardan dentro de la app y funcionan sin conexión.\n• Internet solo se usa cuando tú lo pides: recitaciones y radio, tafsires y traducciones, hadices con explicación, libros de la biblioteca y el mushaf con colores de tajwid. Vienen de servicios islámicos abiertos, y no les enviamos nada sobre ti.\n• La ubicación (GPS) es opcional: se usa una vez para calcular los horarios de salat y la qibla y se queda en tu dispositivo. También puedes elegir tu ciudad de la lista.\n• La brújula solo se usa para mostrar la dirección de la qibla, y no se guarda nada.\n• Si activas el recordatorio de la dua del viaje, la app solo detecta cuando tu teléfono se conecta al Bluetooth del coche para mostrar la dua. El nombre del dispositivo se queda en tu teléfono y nunca se envía a ningún sitio.\n• Tus ajustes, marcadores y tu jatma se guardan en tu dispositivo. Si la copia de seguridad de Google está activada en tu teléfono, Android puede guardar una copia en tu propia cuenta de Google para recuperarlos al cambiar de teléfono. Las descargas no se incluyen.\n• Los recordatorios, el silencio durante la oración y el recuadro de la pantalla de inicio funcionan en tu propio dispositivo.\n• Si eliges un adhan desde un archivo de tu teléfono, se guarda una copia solo en la carpeta de alarmas de tu teléfono (Alarms/Aljoodi), y se queda allí hasta que la borres en Aljoodi.\n• Revisión de la recitación por voz (opcional): el micrófono se pide solo cuando pulsas el botón de recitar. Tu voz se convierte en palabras con el servicio de voz del teléfono (como Google) o con el modelo de recitación que descargas, que funciona en el propio teléfono. Aljoodi no envía tu voz a ningún sitio; si activas «Escucha tu recitación», la grabación se guarda solo en tu teléfono.\n• La aplicación pregunta a Google Play si hay una versión nueva y, si la hay, te pide actualizar antes de continuar.\n\nSi borras la app, todos sus datos se eliminan de tu dispositivo.",
   'about_privacy_full': "Política de privacidad completa",
   'about_sources': "Fuentes",
   'about_sources_text':
@@ -664,10 +664,10 @@ const Map<String, String> kStringsEs = {
   'remind_open': "Recuerda a alguien el salat",
   'widget_next': "Próximo:",
   'widget_open_app': "Abre Aljoodi una vez para mostrar los horarios",
-  'widget_title': "Widget de horarios de salat",
+  'widget_title': "Recuadro de horarios de salat",
   'widget_hint': "Horarios de salat y fecha hiyri en tu pantalla de inicio",
   'widget_manual':
-      "Mantén pulsada la pantalla de inicio > Widgets > Aljoodi, y arrástralo a la pantalla.",
+      "Mantén pulsada la pantalla de inicio > Widgets > Aljoodi y arrastra el recuadro a la pantalla.",
   'update_available': "Hay una nueva actualización de Aljoodi",
   'update_now': "Actualizar",
   'update_ready': "La actualización está descargada. ¿Instalarla ahora?",
@@ -1419,9 +1419,9 @@ const Map<String, String> kStringsEs = {
       "Un widget es un pequeño recuadro que pones en la pantalla de inicio del teléfono. Muestra los horarios de salat y el tiempo que falta para el próximo sin abrir la app.",
   'widget_add_times': "Añadir widget de horarios de salat",
   'widget_add_clock': "Añadir widget de reloj",
-  'widget_colors': "Colores del widget",
+  'widget_colors': "Colores del recuadro",
   'widget_colors_hint':
-      "El mismo color se usa en el widget de horarios, el reloj y la imagen de la pantalla de bloqueo.",
+      "El mismo color para el recuadro y la imagen de la pantalla de bloqueo.",
   'wtheme_warm': "Naranja cálido",
   'wtheme_night': "Azul marino",
   'wtheme_green': "Verde",
@@ -1735,9 +1735,9 @@ const Map<String, String> kStringsEs = {
   "auto_loc_title": "Actualizar ubicación automáticamente",
   "auto_loc_sub":
       "Si viajas a otra ciudad o país, los horarios y la alquibla se actualizan solos al abrir la app",
-  "widget_size": "Tamaño del widget y del reloj",
+  "widget_size": "Tamaño del texto del recuadro",
   "widget_size_hint":
-      "Agranda el texto para leerlo fácilmente. También puedes cambiar el tamaño del widget en la pantalla de inicio manteniéndolo pulsado",
+      "Agranda el texto para leerlo con facilidad. También puedes agrandar el recuadro en la pantalla de inicio manteniéndolo pulsado",
   "wsize_normal": "Normal",
   "wsize_large": "Grande",
   "wsize_xl": "Muy grande",
@@ -1774,7 +1774,7 @@ const Map<String, String> kStringsEs = {
   "before_wake_hint":
       "El aviso \"antes del adhan\" sale con máxima prioridad para encender la pantalla (en la mayoría de teléfonos)",
   "clock_style": "Estilo del reloj de oración",
-  "clock_style_hint": "Para el widget y el reloj de la pantalla de bloqueo",
+  "clock_style_hint": "Para el recuadro y el reloj de la pantalla de bloqueo",
   "clock_ring": "Anillo del día",
   "clock_classic": "Reloj con números",
   "clock_digital": "Dígitos grandes",
@@ -2048,4 +2048,9 @@ const Map<String, String> kStringsEs = {
   "art_look_title": "Imágenes de los adhkar tras la oración",
   "art_look_times": "Imágenes de cada hora",
   "art_look_classic": "Imágenes anteriores",
+  "home_box_title": "Recuadro de la pantalla de inicio",
+  "home_box_shows": "¿Qué muestra el recuadro?",
+  "home_box_times": "Horarios de salat",
+  "home_box_clock": "Reloj",
+  "home_box_add": "Añadir el recuadro a la pantalla de inicio",
 };

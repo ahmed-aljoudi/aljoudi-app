@@ -82,7 +82,7 @@ const Map<String, String> kStringsPt = {
   'about_version': 'Versão {v}',
   'about_privacy': 'Política de privacidade',
   'about_privacy_text':
-      "O Aljoodi não coleta nenhuma informação pessoal. Não precisa de conta nem de login, e não tem anúncios nem rastreamento.\n\n• O texto do Alcorão, os adhkar e os horários das orações ficam guardados no app e funcionam sem internet.\n• A internet só é usada quando você pede: recitações e rádio, tafsirs e traduções, hadiths com explicações, livros da biblioteca e o mushaf com cores do tajwid. Eles vêm de serviços islâmicos abertos, e não enviamos nada sobre você.\n• A localização (GPS) é opcional: é usada uma vez para calcular os horários das orações e a qibla e fica no seu aparelho. Você também pode escolher sua cidade na lista.\n• A bússola é usada só para mostrar a direção da qibla, e nada é salvo.\n• Se você ativar o lembrete da dua da viagem, o app só percebe quando o telefone se conecta ao Bluetooth do carro para mostrar a dua. O nome do aparelho fica no seu telefone e nunca é enviado a lugar nenhum.\n• Suas configurações, marcadores e sua khatma ficam salvos no seu aparelho. Se o backup do Google estiver ativado no celular, o Android pode guardar uma cópia na sua própria conta Google para que voltem quando você trocar de celular. Os downloads não entram.\n• Os lembretes, o modo silencioso na oração e o widget da tela inicial funcionam no seu próprio aparelho.\n• Se você escolher um adhan de um arquivo do telefone, uma cópia é salva só na pasta de alarmes do telefone (Alarms/Aljoodi) e fica lá até você apagá-la no Aljoodi.\n• Verificação da recitação por voz (opcional): o microfone só é pedido quando você toca no botão de recitar. Sua voz é transformada em palavras pelo serviço de fala do celular (como o Google) ou pelo modelo de recitação que você baixa, que funciona no próprio celular. O Aljoodi não envia sua voz para lugar nenhum; se você ativar «Ouça sua recitação», a gravação fica salva só no seu celular.\n• O app pergunta ao Google Play se há uma versão nova e, se houver, pede que você atualize antes de continuar.\n\nSe você apagar o app, todos os dados dele são removidos do seu aparelho.",
+      "O Aljoodi não coleta nenhuma informação pessoal. Não precisa de conta nem de login, e não tem anúncios nem rastreamento.\n\n• O texto do Alcorão, os adhkar e os horários das orações ficam guardados no app e funcionam sem internet.\n• A internet só é usada quando você pede: recitações e rádio, tafsirs e traduções, hadiths com explicações, livros da biblioteca e o mushaf com cores do tajwid. Eles vêm de serviços islâmicos abertos, e não enviamos nada sobre você.\n• A localização (GPS) é opcional: é usada uma vez para calcular os horários das orações e a qibla e fica no seu aparelho. Você também pode escolher sua cidade na lista.\n• A bússola é usada só para mostrar a direção da qibla, e nada é salvo.\n• Se você ativar o lembrete da dua da viagem, o app só percebe quando o telefone se conecta ao Bluetooth do carro para mostrar a dua. O nome do aparelho fica no seu telefone e nunca é enviado a lugar nenhum.\n• Suas configurações, marcadores e sua khatma ficam salvos no seu aparelho. Se o backup do Google estiver ativado no celular, o Android pode guardar uma cópia na sua própria conta Google para que voltem quando você trocar de celular. Os downloads não entram.\n• Os lembretes, o silencioso na hora da oração e o quadro da tela inicial funcionam no seu próprio aparelho.\n• Se você escolher um adhan de um arquivo do telefone, uma cópia é salva só na pasta de alarmes do telefone (Alarms/Aljoodi) e fica lá até você apagá-la no Aljoodi.\n• Verificação da recitação por voz (opcional): o microfone só é pedido quando você toca no botão de recitar. Sua voz é transformada em palavras pelo serviço de fala do celular (como o Google) ou pelo modelo de recitação que você baixa, que funciona no próprio celular. O Aljoodi não envia sua voz para lugar nenhum; se você ativar «Ouça sua recitação», a gravação fica salva só no seu celular.\n• O app pergunta ao Google Play se há uma versão nova e, se houver, pede que você atualize antes de continuar.\n\nSe você apagar o app, todos os dados dele são removidos do seu aparelho.",
   'about_privacy_full': 'Política de privacidade completa',
   'about_sources': 'Fontes',
   'about_sources_text':
@@ -665,10 +665,10 @@ const Map<String, String> kStringsPt = {
   'remind_open': 'Lembrar alguém de rezar',
   'widget_next': 'Próxima:',
   'widget_open_app': 'Abra o Aljoodi uma vez para mostrar os horários',
-  'widget_title': 'Widget dos horários das orações',
+  'widget_title': "Quadro dos horários das orações",
   'widget_hint': 'Horários das orações e a data hijri na sua tela inicial',
   'widget_manual':
-      'Toque e segure na tela inicial > Widgets > Aljoodi, depois arraste-o para a tela.',
+      "Toque e segure a tela inicial > Widgets > Aljoodi e arraste o quadro para a tela.",
   'update_available': 'Há uma nova atualização do Aljoodi',
   'update_now': 'Atualizar',
   'update_ready': 'A atualização foi baixada. Instalar agora?',
@@ -1416,9 +1416,9 @@ const Map<String, String> kStringsPt = {
       'Um widget é uma pequena caixa que você coloca na tela inicial do telefone. Ele mostra os horários das orações e o tempo que falta para a próxima oração sem abrir o app.',
   'widget_add_times': 'Adicionar widget dos horários',
   'widget_add_clock': 'Adicionar widget do relógio',
-  'widget_colors': 'Cores do widget',
+  'widget_colors': "Cores do quadro",
   'widget_colors_hint':
-      'A mesma cor é usada no widget dos horários, no relógio e na imagem da tela de bloqueio.',
+      "A mesma cor para o quadro e a imagem da tela de bloqueio.",
   'wtheme_warm': 'Laranja quente',
   'wtheme_night': 'Azul-marinho',
   'wtheme_green': 'Verde',
@@ -1733,9 +1733,9 @@ const Map<String, String> kStringsPt = {
   "auto_loc_title": "Atualizar local automaticamente",
   "auto_loc_sub":
       "Ao viajar para outra cidade ou país, horários e qibla se atualizam sozinhos quando você abre o app",
-  "widget_size": "Tamanho do widget e do relógio",
+  "widget_size": "Tamanho do texto do quadro",
   "widget_size_hint":
-      "Aumente o texto para ler com facilidade. Você também pode redimensionar o widget na tela inicial mantendo-o pressionado",
+      "Aumente o texto para ler com facilidade. Você também pode aumentar o próprio quadro na tela inicial tocando e segurando",
   "wsize_normal": "Normal",
   "wsize_large": "Grande",
   "wsize_xl": "Muito grande",
@@ -1771,7 +1771,7 @@ const Map<String, String> kStringsPt = {
   "before_wake_hint":
       "O aviso \"antes do adhan\" vem com prioridade máxima para acender a tela (na maioria dos telefones)",
   "clock_style": "Estilo do relógio de orações",
-  "clock_style_hint": "Para o widget e o relógio da tela de bloqueio",
+  "clock_style_hint": "Para o quadro e o relógio da tela de bloqueio",
   "clock_ring": "Anel do dia",
   "clock_classic": "Relógio com números",
   "clock_digital": "Dígitos grandes",
@@ -2041,4 +2041,9 @@ const Map<String, String> kStringsPt = {
   "art_look_title": "Imagens dos adhkar após a oração",
   "art_look_times": "Imagens de cada horário",
   "art_look_classic": "Imagens anteriores",
+  "home_box_title": "Quadro da tela inicial",
+  "home_box_shows": "O que o quadro mostra?",
+  "home_box_times": "Horários das orações",
+  "home_box_clock": "Relógio",
+  "home_box_add": "Adicionar o quadro à tela inicial",
 };

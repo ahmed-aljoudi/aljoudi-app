@@ -83,7 +83,7 @@ const Map<String, String> kStringsMs = {
   'about_version': "Versi {v}",
   'about_privacy': "Dasar Privasi",
   'about_privacy_text':
-      "Aljoodi tidak mengumpul sebarang maklumat peribadi. Ia tidak memerlukan akaun atau log masuk, dan tiada iklan atau penjejakan.\n\n• Teks Al-Quran, zikir dan waktu solat disimpan dalam aplikasi dan berfungsi tanpa internet.\n• Internet hanya digunakan apabila anda memintanya: bacaan dan radio, tafsir dan terjemahan, hadis beserta huraian, buku perpustakaan, dan mushaf berwarna tajwid. Semua ini datang daripada perkhidmatan Islam terbuka, dan kami tidak menghantar apa-apa tentang anda kepada mereka.\n• Lokasi (GPS) adalah pilihan: ia digunakan sekali untuk mengira waktu solat dan arah kiblat, dan kekal dalam peranti anda. Anda boleh memilih bandar daripada senarai sebagai ganti.\n• Kompas hanya digunakan untuk menunjukkan arah kiblat, dan tiada apa-apa disimpan.\n• Jika anda menghidupkan peringatan doa menaiki kenderaan, aplikasi hanya mengesan apabila telefon anda bersambung ke Bluetooth kereta supaya doa dapat dipaparkan. Nama peranti kekal dalam telefon anda dan tidak dihantar ke mana-mana.\n• Tetapan, penanda dan khatam anda disimpan dalam peranti. Jika sandaran Google dihidupkan dalam telefon, Android mungkin menyimpan salinannya dalam akaun Google anda sendiri supaya kembali apabila anda menukar telefon. Muat turun tidak termasuk.\n• Peringatan, senyap ketika solat dan widget skrin utama semuanya berjalan dalam peranti anda sendiri.\n• Jika anda memilih azan daripada fail dalam telefon, satu salinan disimpan hanya dalam folder penggera telefon anda (Alarms/Aljoodi), dan kekal di situ sehingga anda memadamnya dalam Aljoodi.\n• Semakan bacaan dengan suara (pilihan): kebenaran mikrofon diminta hanya apabila anda menekan butang bacaan. Suara anda ditukar kepada perkataan sama ada oleh perkhidmatan pertuturan telefon (seperti Google) atau oleh model bacaan yang anda muat turun, yang berjalan pada telefon itu sendiri. Aljoodi tidak menghantar suara anda ke mana-mana; jika anda menghidupkan «Dengar bacaan anda», rakaman disimpan dalam telefon anda sahaja.\n• Aplikasi bertanya kepada Google Play sama ada versi baharu wujud, dan jika ada, meminta anda mengemas kini sebelum meneruskan.\n\nJika anda memadam aplikasi, semua datanya akan dibuang daripada peranti anda.",
+      "Aljoodi tidak mengumpul sebarang maklumat peribadi. Ia tidak memerlukan akaun atau log masuk, dan tiada iklan atau penjejakan.\n\n• Teks Al-Quran, zikir dan waktu solat disimpan dalam aplikasi dan berfungsi tanpa internet.\n• Internet hanya digunakan apabila anda memintanya: bacaan dan radio, tafsir dan terjemahan, hadis beserta huraian, buku perpustakaan, dan mushaf berwarna tajwid. Semua ini datang daripada perkhidmatan Islam terbuka, dan kami tidak menghantar apa-apa tentang anda kepada mereka.\n• Lokasi (GPS) adalah pilihan: ia digunakan sekali untuk mengira waktu solat dan arah kiblat, dan kekal dalam peranti anda. Anda boleh memilih bandar daripada senarai sebagai ganti.\n• Kompas hanya digunakan untuk menunjukkan arah kiblat, dan tiada apa-apa disimpan.\n• Jika anda menghidupkan peringatan doa menaiki kenderaan, aplikasi hanya mengesan apabila telefon anda bersambung ke Bluetooth kereta supaya doa dapat dipaparkan. Nama peranti kekal dalam telefon anda dan tidak dihantar ke mana-mana.\n• Tetapan, penanda dan khatam anda disimpan dalam peranti. Jika sandaran Google dihidupkan dalam telefon, Android mungkin menyimpan salinannya dalam akaun Google anda sendiri supaya kembali apabila anda menukar telefon. Muat turun tidak termasuk.\n• Peringatan, senyap waktu solat dan kotak skrin utama semuanya berjalan pada peranti anda sendiri.\n• Jika anda memilih azan daripada fail dalam telefon, satu salinan disimpan hanya dalam folder penggera telefon anda (Alarms/Aljoodi), dan kekal di situ sehingga anda memadamnya dalam Aljoodi.\n• Semakan bacaan dengan suara (pilihan): kebenaran mikrofon diminta hanya apabila anda menekan butang bacaan. Suara anda ditukar kepada perkataan sama ada oleh perkhidmatan pertuturan telefon (seperti Google) atau oleh model bacaan yang anda muat turun, yang berjalan pada telefon itu sendiri. Aljoodi tidak menghantar suara anda ke mana-mana; jika anda menghidupkan «Dengar bacaan anda», rakaman disimpan dalam telefon anda sahaja.\n• Aplikasi bertanya kepada Google Play sama ada versi baharu wujud, dan jika ada, meminta anda mengemas kini sebelum meneruskan.\n\nJika anda memadam aplikasi, semua datanya akan dibuang daripada peranti anda.",
   'about_privacy_full': "Dasar Privasi Penuh",
   'about_sources': "Sumber",
   'about_sources_text':
@@ -670,10 +670,10 @@ const Map<String, String> kStringsMs = {
   'remind_open': "Ingatkan seseorang untuk solat",
   'widget_next': "Seterusnya:",
   'widget_open_app': "Buka Aljoodi sekali untuk memaparkan waktu",
-  'widget_title': "Widget waktu solat",
+  'widget_title': "Kotak waktu solat",
   'widget_hint': "Waktu solat dan tarikh Hijrah pada skrin utama anda",
   'widget_manual':
-      "Tekan lama skrin utama > Widget > Aljoodi, kemudian seret ke skrin.",
+      "Tekan lama skrin utama > Widget > Aljoodi, kemudian seret kotak ke skrin.",
   'update_available': "Kemas kini baharu Aljoodi tersedia",
   'update_now': "Kemas kini",
   'update_ready': "Kemas kini telah dimuat turun. Pasang sekarang?",
@@ -1419,9 +1419,9 @@ const Map<String, String> kStringsMs = {
       "Widget ialah kotak kecil yang anda letakkan pada skrin utama telefon. Ia memaparkan waktu solat dan baki masa ke solat seterusnya tanpa membuka aplikasi.",
   'widget_add_times': "Tambah widget waktu solat",
   'widget_add_clock': "Tambah widget jam",
-  'widget_colors': "Warna widget",
+  'widget_colors': "Warna kotak",
   'widget_colors_hint':
-      "Warna yang sama digunakan untuk widget waktu, jam dan gambar skrin kunci.",
+      "Warna yang sama untuk kotak dan gambar skrin kunci.",
   'wtheme_warm': "Oren hangat",
   'wtheme_night': "Biru tua",
   'wtheme_green': "Hijau",
@@ -1738,9 +1738,9 @@ const Map<String, String> kStringsMs = {
   "auto_loc_title": "Kemas kini lokasi secara automatik",
   "auto_loc_sub":
       "Bila anda ke bandar atau negara lain, waktu solat dan kiblat dikemas kini sendiri apabila aplikasi dibuka",
-  "widget_size": "Saiz widget dan jam",
+  "widget_size": "Saiz tulisan kotak",
   "widget_size_hint":
-      "Besarkan tulisan supaya mudah dibaca. Widget itu sendiri juga boleh dibesarkan di skrin utama dengan menekannya lama",
+      "Besarkan tulisan supaya mudah dibaca. Anda juga boleh membesarkan kotak itu di skrin utama dengan menekannya lama",
   "wsize_normal": "Biasa",
   "wsize_large": "Besar",
   "wsize_xl": "Sangat besar",
@@ -1778,7 +1778,7 @@ const Map<String, String> kStringsMs = {
   "before_wake_hint":
       "Peringatan \"sebelum azan\" muncul dengan keutamaan tertinggi supaya skrin menyala (pada kebanyakan telefon)",
   "clock_style": "Gaya jam solat",
-  "clock_style_hint": "Untuk widget dan jam skrin kunci",
+  "clock_style_hint": "Untuk kotak dan jam skrin kunci",
   "clock_ring": "Gelang hari",
   "clock_classic": "Jam bernombor",
   "clock_digital": "Angka besar",
@@ -2049,4 +2049,9 @@ const Map<String, String> kStringsMs = {
   "art_look_title": "Gambar zikir selepas solat",
   "art_look_times": "Gambar waktu solat",
   "art_look_classic": "Gambar sebelumnya",
+  "home_box_title": "Kotak skrin utama",
+  "home_box_shows": "Kotak memaparkan apa?",
+  "home_box_times": "Waktu solat",
+  "home_box_clock": "Jam",
+  "home_box_add": "Tambah kotak ke skrin utama",
 };

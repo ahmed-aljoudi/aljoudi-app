@@ -114,9 +114,9 @@ void main() {
   );
 
   test(
-    '١.١٥.٠: «شاشة الجودي» مؤجلة: مو بالـManifest، وإعدادها القديم ينطفي',
+    '١.١٥.١: «شاشة الجودي» رجعت: بالـManifest ويا إذنيها، والكود شغّال',
     () async {
-      expect(AppConfig.lockScreenFeature, isFalse);
+      expect(AppConfig.lockScreenFeature, isTrue);
       final m = File(
         'android/app/src/main/AndroidManifest.xml',
       ).readAsStringSync();
@@ -126,12 +126,18 @@ void main() {
         'android:name=".LockScreenReceiver"',
         'SYSTEM_ALERT_WINDOW"/>',
         'FOREGROUND_SERVICE_SPECIAL_USE"/>',
+        'android:foregroundServiceType="specialUse"',
       ]) {
-        expect(m.contains(k), isFalse, reason: k);
+        expect(m.contains(k), isTrue, reason: k);
       }
+      final kt = File(
+        'android/app/src/main/kotlin/com/aljoodi/app/LockScreen.kt',
+      ).readAsStringSync();
+      expect(kt.contains('const val FEATURE = true'), isTrue);
+      // تشغيلها يبقى محفوظ ولا ينطفي وحده
       final s = await settingsWith({'lockScreenOn': true});
-      expect(s.lockScreenOn, isFalse);
       await s.dropLockScreenIfOff();
+      expect(s.lockScreenOn, isTrue);
     },
   );
 

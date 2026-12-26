@@ -84,7 +84,7 @@ const Map<String, String> kStringsTr = {
   'about_version': 'Sürüm {v}',
   'about_privacy': 'Gizlilik Politikası',
   'about_privacy_text':
-      "Aljoodi hiçbir kişisel bilgi toplamaz. Hesap veya giriş gerektirmez; reklam ve takip içermez.\n\n• Kur'an metni, zikirler ve namaz vakitleri uygulamanın içindedir ve internetsiz çalışır.\n• İnternet yalnızca siz istediğinizde kullanılır: tilavetler ve radyo, tefsirler ve mealler, hadisler ve şerhleri ve renkli tecvidli mushaf. Bunlar açık İslami hizmetlerden gelir ve onlara sizinle ilgili hiçbir bilgi göndermeyiz.\n• Konum (GPS) isteğe bağlıdır: namaz vakitlerini ve kıbleyi hesaplamak için bir kez kullanılır ve cihazınızda kalır. Bunun yerine listeden şehrinizi seçebilirsiniz.\n• Pusula yalnızca kıble yönünü göstermek için kullanılır ve hiçbir şey kaydedilmez.\n• Binek duası hatırlatıcısını açarsanız, uygulama yalnızca telefonunuz arabanın Bluetooth'una bağlandığında duayı göstermek için bunu fark eder. Cihaz adı telefonunuzda kalır ve hiçbir yere gönderilmez.\n• Ayarlarınız, işaretleriniz ve hatminiz cihazınızda saklanır. Telefonunuzda Google yedeklemesi açıksa Android, telefon değiştirdiğinizde geri gelmeleri için bunların bir kopyasını kendi Google hesabınızda tutabilir. İndirilenler yedeğe dahil değildir.\n• Hatırlatmalar, namaz vaktinde sessiz mod ve ana ekran widget'ı tamamen kendi cihazınızda çalışır.\n• Telefonunuzdaki bir dosyadan ezan seçerseniz, bir kopyası yalnızca telefonunuzun alarm klasörüne (Alarms/Aljoodi) kaydedilir ve siz Aljoodi'den silene kadar orada kalır.\n• Sesli tilavet kontrolü (isteğe bağlı): mikrofon yalnızca tilavet düğmesine dokunduğunuzda istenir. Sesinizi kelimelere ya telefonunuzun konuşma hizmeti (ör. Google) ya da indirdiğiniz ve telefonun kendisinde çalışan tilavet modeli çevirir. Aljoodi sesinizi hiçbir yere göndermez; «Tilavetini dinle» açıksa kayıt yalnızca telefonunuzda saklanır.\n• Uygulama Google Play'e yeni bir sürüm olup olmadığını sorar; varsa devam etmeden önce güncellemenizi ister.\n\nUygulamayı silerseniz tüm verileri cihazınızdan kaldırılır.",
+      "Aljoodi hiçbir kişisel bilgi toplamaz. Hesap veya giriş gerektirmez; reklam ve takip içermez.\n\n• Kur'an metni, zikirler ve namaz vakitleri uygulamanın içindedir ve internetsiz çalışır.\n• İnternet yalnızca siz istediğinizde kullanılır: tilavetler ve radyo, tefsirler ve mealler, hadisler ve şerhleri ve renkli tecvidli mushaf. Bunlar açık İslami hizmetlerden gelir ve onlara sizinle ilgili hiçbir bilgi göndermeyiz.\n• Konum (GPS) isteğe bağlıdır: namaz vakitlerini ve kıbleyi hesaplamak için bir kez kullanılır ve cihazınızda kalır. Bunun yerine listeden şehrinizi seçebilirsiniz.\n• Pusula yalnızca kıble yönünü göstermek için kullanılır ve hiçbir şey kaydedilmez.\n• Binek duası hatırlatıcısını açarsanız, uygulama yalnızca telefonunuz arabanın Bluetooth'una bağlandığında duayı göstermek için bunu fark eder. Cihaz adı telefonunuzda kalır ve hiçbir yere gönderilmez.\n• Ayarlarınız, işaretleriniz ve hatminiz cihazınızda saklanır. Telefonunuzda Google yedeklemesi açıksa Android, telefon değiştirdiğinizde geri gelmeleri için bunların bir kopyasını kendi Google hesabınızda tutabilir. İndirilenler yedeğe dahil değildir.\n• Hatırlatmalar, namaz vaktinde sessiz mod ve ana ekran kutusu tamamen kendi cihazınızda çalışır.\n• Telefonunuzdaki bir dosyadan ezan seçerseniz, bir kopyası yalnızca telefonunuzun alarm klasörüne (Alarms/Aljoodi) kaydedilir ve siz Aljoodi'den silene kadar orada kalır.\n• Sesli tilavet kontrolü (isteğe bağlı): mikrofon yalnızca tilavet düğmesine dokunduğunuzda istenir. Sesinizi kelimelere ya telefonunuzun konuşma hizmeti (ör. Google) ya da indirdiğiniz ve telefonun kendisinde çalışan tilavet modeli çevirir. Aljoodi sesinizi hiçbir yere göndermez; «Tilavetini dinle» açıksa kayıt yalnızca telefonunuzda saklanır.\n• Uygulama Google Play'e yeni bir sürüm olup olmadığını sorar; varsa devam etmeden önce güncellemenizi ister.\n\nUygulamayı silerseniz tüm verileri cihazınızdan kaldırılır.",
   'about_privacy_full': 'Gizlilik Politikasının Tamamı',
   'about_sources': 'Kaynaklar',
   'about_sources_text':
@@ -652,10 +652,10 @@ const Map<String, String> kStringsTr = {
   'remind_open': 'Birine namazı hatırlat',
   'widget_next': 'Sonraki:',
   'widget_open_app': 'Vakitlerin görünmesi için Aljoodi\'yi bir kez açın',
-  'widget_title': 'Namaz vakitleri widget\'ı',
+  'widget_title': "Namaz vakitleri kutusu",
   'widget_hint': 'Ana ekranınızda namaz vakitleri ve Hicri tarih',
   'widget_manual':
-      'Ana ekranınıza uzun basın > Widget\'lar > Aljoodi, sonra ekrana sürükleyin.',
+      "Ana ekrana uzun basın > Widget'lar > Aljoodi, sonra kutuyu ekrana sürükleyin.",
   'update_available': 'Yeni bir Aljoodi güncellemesi var',
   'update_now': 'Güncelle',
   'update_ready': 'Güncelleme indirildi. Şimdi yüklensin mi?',
@@ -1375,9 +1375,9 @@ const Map<String, String> kStringsTr = {
       "Widget, telefonun ana ekranına koyduğun küçük bir kutudur. Uygulamayı açmadan namaz vakitlerini ve sonraki namaza kalan süreyi gösterir.",
   'widget_add_times': "Namaz vakitleri widget'ı ekle",
   'widget_add_clock': "Saat widget'ı ekle",
-  'widget_colors': "Widget renkleri",
+  'widget_colors': "Kutu renkleri",
   'widget_colors_hint':
-      "Vakit widget'ı, saat ve kilit ekranı resmi için aynı renk kullanılır.",
+      "Kutu ve kilit ekranı resmi için aynı renk kullanılır.",
   'wtheme_warm': "Sıcak turuncu",
   'wtheme_night': "Lacivert",
   'wtheme_green': "Yeşil",
@@ -1683,9 +1683,9 @@ const Map<String, String> kStringsTr = {
   "auto_loc_title": "Konumu otomatik güncelle",
   "auto_loc_sub":
       "Başka bir şehre veya ülkeye gidersen uygulamayı açınca vakitler ve kıble kendiliğinden güncellenir",
-  "widget_size": "Widget ve saat boyutu",
+  "widget_size": "Kutu yazı boyutu",
   "widget_size_hint":
-      "Yazıyı kolay okunacak şekilde büyüt. Widget'ın kendisini de ana ekranda uzun basarak büyütebilirsin",
+      "Kolay okunması için yazıyı büyütün. Kutuyu ana ekranda uzun basarak da büyütebilirsiniz",
   "wsize_normal": "Normal",
   "wsize_large": "Büyük",
   "wsize_xl": "Çok büyük",
@@ -1722,7 +1722,7 @@ const Map<String, String> kStringsTr = {
   "before_wake_hint":
       "\"Ezandan önce\" hatırlatması ekran yansın diye en yüksek öncelikle gelir (çoğu telefonda)",
   "clock_style": "Namaz saati şekli",
-  "clock_style_hint": "Widget ve kilit ekranı saati için",
+  "clock_style_hint": "Kutu ve kilit ekranı saati için",
   "clock_ring": "Gün halkası",
   "clock_classic": "Rakamlı saat",
   "clock_digital": "Büyük rakamlar",
@@ -2168,4 +2168,9 @@ const Map<String, String> kStringsTr = {
   "art_look_title": "Namaz sonrası zikir resimleri",
   "art_look_times": "Namaz vakti resimleri",
   "art_look_classic": "Önceki resimler",
+  "home_box_title": "Ana ekran kutusu",
+  "home_box_shows": "Kutu ne göstersin?",
+  "home_box_times": "Namaz vakitleri",
+  "home_box_clock": "Saat",
+  "home_box_add": "Kutuyu ana ekrana ekle",
 };

@@ -82,7 +82,7 @@ const Map<String, String> kStringsUz = {
   'about_version': 'Versiya {v}',
   'about_privacy': 'Maxfiylik siyosati',
   'about_privacy_text':
-      "Aljoodi hech qanday shaxsiy maʼlumot toʻplamaydi. U hisob yoki kirishni talab qilmaydi, unda reklama ham, kuzatuv ham yoʻq.\n\n• Qurʼon matni, zikrlar va namoz vaqtlari ilova ichida saqlanadi va internetsiz ishlaydi.\n• Internet faqat siz soʻraganingizda ishlatiladi: qiroatlar va radio, tafsirlar va tarjimalar, sharhli hadislar, kutubxona kitoblari va rangli tajvidli mushaf. Bular ochiq islomiy xizmatlardan olinadi va biz ularga siz haqingizda hech narsa yubormaymiz.\n• Joylashuv (GPS) ixtiyoriy: u namoz vaqtlari va qiblani hisoblash uchun bir marta ishlatiladi va qurilmangizda qoladi. Uning oʻrniga roʻyxatdan shahringizni tanlashingiz mumkin.\n• Kompas faqat qibla yoʻnalishini koʻrsatish uchun ishlatiladi, hech narsa saqlanmaydi.\n• Agar ulovga minish duosi eslatmasini yoqsangiz, ilova faqat telefoningiz avtomobil Bluetooth tizimiga ulanganini sezadi, toki duoni koʻrsatsin. Qurilma nomi telefoningizda qoladi va hech qayerga yuborilmaydi.\n• Sozlamalaringiz, belgilaringiz va xatmingiz qurilmangizda saqlanadi. Telefonda Google zaxirasi yoqilgan boʻlsa, telefon almashtirganda qaytishi uchun Android ularning nusxasini oʻzingizning Google hisobingizda saqlashi mumkin. Yuklab olinganlar kirmaydi.\n• Eslatmalar, namoz vaqtida ovozsiz rejim va bosh ekran vidjeti — barchasi oʻz qurilmangizda ishlaydi.\n• Agar telefoningizdagi fayldan azon tanlasangiz, uning nusxasi faqat telefoningizning budilniklar papkasida (Alarms/Aljoodi) saqlanadi va siz uni Aljoodi’da oʻchirmaguningizcha oʻsha yerda qoladi.\n• Ovoz bilan tilovatni tekshirish (ixtiyoriy): mikrofon ruxsati faqat tilovat tugmasini bosganingizda soʻraladi. Ovozingizni soʻzga yo telefonning nutq xizmati (masalan, Google), yoki siz yuklab olgan va telefonning oʻzida ishlaydigan tilovat modeli aylantiradi. Aljoodi ovozingizni hech qayerga yubormaydi; «Tilovatingizni tinglang» yoqilsa, yozuv faqat telefoningizda saqlanadi.\n• Ilova Google Play’dan yangi versiya bor-yoʻqligini soʻraydi, bor boʻlsa davom etishdan oldin yangilashingizni soʻraydi.\n\nAgar ilovani oʻchirsangiz, uning barcha maʼlumotlari qurilmangizdan oʻchiriladi.",
+      "Aljoodi hech qanday shaxsiy maʼlumot toʻplamaydi. U hisob yoki kirishni talab qilmaydi, unda reklama ham, kuzatuv ham yoʻq.\n\n• Qurʼon matni, zikrlar va namoz vaqtlari ilova ichida saqlanadi va internetsiz ishlaydi.\n• Internet faqat siz soʻraganingizda ishlatiladi: qiroatlar va radio, tafsirlar va tarjimalar, sharhli hadislar, kutubxona kitoblari va rangli tajvidli mushaf. Bular ochiq islomiy xizmatlardan olinadi va biz ularga siz haqingizda hech narsa yubormaymiz.\n• Joylashuv (GPS) ixtiyoriy: u namoz vaqtlari va qiblani hisoblash uchun bir marta ishlatiladi va qurilmangizda qoladi. Uning oʻrniga roʻyxatdan shahringizni tanlashingiz mumkin.\n• Kompas faqat qibla yoʻnalishini koʻrsatish uchun ishlatiladi, hech narsa saqlanmaydi.\n• Agar ulovga minish duosi eslatmasini yoqsangiz, ilova faqat telefoningiz avtomobil Bluetooth tizimiga ulanganini sezadi, toki duoni koʻrsatsin. Qurilma nomi telefoningizda qoladi va hech qayerga yuborilmaydi.\n• Sozlamalaringiz, belgilaringiz va xatmingiz qurilmangizda saqlanadi. Telefonda Google zaxirasi yoqilgan boʻlsa, telefon almashtirganda qaytishi uchun Android ularning nusxasini oʻzingizning Google hisobingizda saqlashi mumkin. Yuklab olinganlar kirmaydi.\n• Eslatmalar, namoz vaqtida ovozsiz rejim va bosh ekran qutisi oʻz qurilmangizda ishlaydi.\n• Agar telefoningizdagi fayldan azon tanlasangiz, uning nusxasi faqat telefoningizning budilniklar papkasida (Alarms/Aljoodi) saqlanadi va siz uni Aljoodi’da oʻchirmaguningizcha oʻsha yerda qoladi.\n• Ovoz bilan tilovatni tekshirish (ixtiyoriy): mikrofon ruxsati faqat tilovat tugmasini bosganingizda soʻraladi. Ovozingizni soʻzga yo telefonning nutq xizmati (masalan, Google), yoki siz yuklab olgan va telefonning oʻzida ishlaydigan tilovat modeli aylantiradi. Aljoodi ovozingizni hech qayerga yubormaydi; «Tilovatingizni tinglang» yoqilsa, yozuv faqat telefoningizda saqlanadi.\n• Ilova Google Play’dan yangi versiya bor-yoʻqligini soʻraydi, bor boʻlsa davom etishdan oldin yangilashingizni soʻraydi.\n\nAgar ilovani oʻchirsangiz, uning barcha maʼlumotlari qurilmangizdan oʻchiriladi.",
   'about_privacy_full': 'Toʻliq maxfiylik siyosati',
   'about_sources': 'Manbalar',
   'about_sources_text':
@@ -664,10 +664,10 @@ const Map<String, String> kStringsUz = {
   'remind_open': 'Kimgadir namozni eslatish',
   'widget_next': 'Keyingisi:',
   'widget_open_app': 'Vaqtlarni koʻrsatish uchun Aljoodi’ni bir marta oching',
-  'widget_title': 'Namoz vaqtlari vidjeti',
+  'widget_title': "Namoz vaqtlari qutisi",
   'widget_hint': 'Bosh ekraningizda namoz vaqtlari va hijriy sana',
   'widget_manual':
-      'Bosh ekranni bosib turing > Vidjetlar > Aljoodi, soʻng uni ekranga sudrab olib keling.',
+      "Bosh ekranni bosib turing > Vidjetlar > Aljoodi, soʻng qutini ekranga torting.",
   'update_available': 'Aljoodi’ning yangi yangilanishi mavjud',
   'update_now': 'Yangilash',
   'update_ready': 'Yangilanish yuklab olindi. Hozir oʻrnatilsinmi?',
@@ -1406,9 +1406,9 @@ const Map<String, String> kStringsUz = {
       'Vidjet — telefoningiz bosh ekraniga qoʻyiladigan kichik oyna. U ilovani ochmasdan namoz vaqtlari va keyingi namozgacha qolgan vaqtni koʻrsatadi.',
   'widget_add_times': 'Namoz vaqtlari vidjetini qoʻshish',
   'widget_add_clock': 'Soat vidjetini qoʻshish',
-  'widget_colors': 'Vidjet ranglari',
+  'widget_colors': "Quti ranglari",
   'widget_colors_hint':
-      'Xuddi shu rang vaqtlar vidjeti, soat va qulf ekrani rasmi uchun ishlatiladi.',
+      "Quti va qulf ekrani rasmi uchun bir xil rang.",
   'wtheme_warm': 'Iliq toʻq sariq',
   'wtheme_night': 'Toʻq koʻk',
   'wtheme_green': 'Yashil',
@@ -1719,9 +1719,9 @@ const Map<String, String> kStringsUz = {
   "auto_loc_title": "Joyni avtomatik yangilash",
   "auto_loc_sub":
       "Boshqa shahar yoki davlatga borsangiz, ilovani ochganingizda vaqtlar va qibla o‘zi yangilanadi",
-  "widget_size": "Vidjet va soat o‘lchami",
+  "widget_size": "Quti yozuvi oʻlchami",
   "widget_size_hint":
-      "Yozuvni oson o‘qilishi uchun kattalashtiring. Vidjetning o‘zini ham bosh ekranda uzoq bosib kattalashtirish mumkin",
+      "Oson oʻqilishi uchun yozuvni kattalashtiring. Qutining oʻzini ham bosib turib kattalashtirish mumkin",
   "wsize_normal": "Oddiy",
   "wsize_large": "Katta",
   "wsize_xl": "Juda katta",
@@ -1760,7 +1760,7 @@ const Map<String, String> kStringsUz = {
   "before_wake_hint":
       "«Azondan oldin» eslatmasi ekran yonishi uchun eng yuqori ustuvorlik bilan keladi (ko‘p telefonlarda)",
   "clock_style": "Namoz soati ko‘rinishi",
-  "clock_style_hint": "Vidjet va qulf ekrani soati uchun",
+  "clock_style_hint": "Quti va qulf ekrani soati uchun",
   "clock_ring": "Kun halqasi",
   "clock_classic": "Raqamli soat",
   "clock_digital": "Katta raqamlar",
@@ -2032,4 +2032,9 @@ const Map<String, String> kStringsUz = {
   "art_look_title": "Namozdan keyingi zikrlar rasmlari",
   "art_look_times": "Namoz vaqti rasmlari",
   "art_look_classic": "Oldingi rasmlar",
+  "home_box_title": "Bosh ekran qutisi",
+  "home_box_shows": "Quti nimani koʻrsatsin?",
+  "home_box_times": "Namoz vaqtlari",
+  "home_box_clock": "Soat",
+  "home_box_add": "Qutini bosh ekranga qoʻshish",
 };

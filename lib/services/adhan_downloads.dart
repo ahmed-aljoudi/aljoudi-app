@@ -16,6 +16,18 @@ class AdhanDownloads {
   /// الأصوات اللي دا تنزل هسه ونسبة التنزيل (من ٠ لحد ١، و-١ = دا يتجهّز)
   static final ValueNotifier<Map<String, double>> progress = ValueNotifier({});
 
+  /// أذانات انشالت من القائمة (١.١٥.١): نمسح نسختها المنزّلة من الجهاز،
+  /// واللي كان مختارها يرجع للأذان الافتراضي (فجر الحرم / الهادئ).
+  static Future<void> purgeRemoved(SettingsService s) async {
+    for (final id in MediaConfig.removedDownloadIds) {
+      final c = s.customSounds.where((c) => c['id'] == id).toList();
+      if (c.isEmpty) continue;
+      await s.removeCustomSound(id);
+      final uri = c.first['uri'];
+      if (uri != null && uri.isNotEmpty) await SystemService.deleteSound(uri);
+    }
+  }
+
   static bool isDownloaded(SettingsService s, DownloadableAdhan a) =>
       s.customSounds.any((c) => c['id'] == a.soundId);
 

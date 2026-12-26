@@ -652,6 +652,17 @@ class SettingsService extends ChangeNotifier {
 
   /// لون العدّ التنازلي بالرئيسية: 'current' الحالي، 'white' أبيض،
   /// 'strip' أبيض على شريط غامق (أحمد فكرة ٩: «موافق»، الأصلي ما يتغير)
+  /// مربع الشاشة الرئيسية (١.١٥.١، أحمد: «لو هاي لو هاي... مو ثنيناتهم»):
+  /// مربع واحد، المستخدم يختار شنو يبيّن: 'times' أوقات الصلاة أو 'clock' الساعة.
+  /// كل مربعات التطبيق (حتى اللي انضافت قبل) تبيّن نفس الاختيار.
+  String get homeBoxKind => _prefs.getString('homeBoxKind') ?? 'times';
+  bool get homeBoxKindSaved => _prefs.containsKey('homeBoxKind');
+  Future<void> setHomeBoxKind(String v) async {
+    if (v != 'times' && v != 'clock') return;
+    await _prefs.setString('homeBoxKind', v);
+    notifyListeners();
+  }
+
   /// رسوم بطاقات أذكار بعد الصلاة: 'times' رسوم أوقات الصلاة (الأساس من ١.١٥.٠،
   /// أحمد ٢٦ ك١: «تمام حلوات»)، 'classic' الرسوم السابقة
   String get prayerArt => _prefs.getString('prayerArt') ?? 'times';
