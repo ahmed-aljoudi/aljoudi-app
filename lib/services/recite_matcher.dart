@@ -73,8 +73,25 @@ int _distance(String a, String b) {
 /// - الكلمات القصيرة (٣ حروف أو أقل) لازم تطابق تماماً، حتى "قال" ما
 ///   تنحسب "قُلْ".
 bool reciteWordMatches(String heard, String quranWord) {
-  final a = reciteNormal(heard);
-  final b = reciteNormal(quranWord);
+  if (_matches(reciteNormal(heard), reciteNormal(quranWord))) return true;
+  // ١.١٥.١ (أحمد: «كلها تشكي من الترتيل»): نموذج التسميع يكتب الهمزة على
+  // كرسيها حرف (أولئك = اوليك، يؤتكم = يوتكم، دائرة = دايره)، والألف
+  // المقصورة اللي فوكها ألف صغيرة ياء (أَرَىٰكُمۡ = اريكم). نقبل هالشكل هم.
+  final a = _seatFold(reciteNormal(heard));
+  final b = _seatFold(reciteNormal(quranWord));
+  if (_matches(a, b)) return true;
+  if (quranWord.contains('ى\u0670')) {
+    final alt = _seatFold(reciteNormal(quranWord.replaceAll('ى\u0670', 'ى')));
+    if (_matches(a, alt)) return true;
+  }
+  return false;
+}
+
+/// الهمزة على الياء أو الواو تنكتب ياء أو واو (مثل ما يكتبها نموذج التسميع)
+String _seatFold(String normal) =>
+    normal.replaceAll('ئ', 'ي').replaceAll('ؤ', 'و');
+
+bool _matches(String a, String b) {
   if (a.isEmpty || b.isEmpty) return false;
   if (a == b || _loose(a) == _loose(b)) return true;
   final len = a.length > b.length ? a.length : b.length;

@@ -70,4 +70,17 @@ void main() {
     expect(r.matched, 4);
     expect(r.wrong, 0);
   });
+
+  // ١.١٥.١: كلمات حقيقية من نموذج التسميع على تلاوة صحيحة (أحمد: «كلها تشكي
+  // من الترتيل»): الهمزة على كرسيها والألف المقصورة اللي فوكها ألف صغيرة
+  test('نموذج التسميع: الهمزة على الكرسي ما تنحسب غلط', () {
+    expect(reciteWordMatches('اوليك', 'أُوْلَٰٓئِكَ'), isTrue);
+    expect(reciteWordMatches('يوتكم', 'يُؤۡتِكُمۡ'), isTrue);
+    expect(reciteWordMatches('دايره', 'دَآئِرَةُ'), isTrue);
+    expect(reciteWordMatches('يومن', 'يُؤۡمِنۢ'), isTrue);
+    expect(reciteWordMatches('اريكم', 'أَرَىٰكُمۡ'), isTrue);
+    // والغلط الحقيقي يبقى غلط
+    expect(reciteWordMatches('قال', 'قُلۡ'), isFalse);
+    expect(reciteWordMatches('اوليا', 'أُوْلَٰٓئِكَ'), isFalse);
+  });
 }
