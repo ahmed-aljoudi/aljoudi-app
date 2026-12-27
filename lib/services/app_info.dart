@@ -68,6 +68,34 @@ class AppInfo {
         'Calm adhan: "Beautiful adhan" by Adam-synagda, Wikimedia Commons, CC0 1.0.\n'
         'Fajr adhan, Masjid al-Haram: by forrecordings, Internet Archive, CC0 1.0.',
       );
+      yield const LicenseEntryWithLineBreaks(
+        ['أذانات تنزل بضغطة - Downloadable adhan recordings'],
+        'Mohammed Riyadh Al-Jubouri (Bayat): Mohammed Riyadh Al-Jubouri, YouTube 84G8m00HLzw, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=84G8m00HLzw\n'
+        'Mohammed Riyadh Al-Jubouri (Saba): Mohammed Riyadh Al-Jubouri, YouTube lYZ2ESQjrDA, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=lYZ2ESQjrDA\n'
+        'Mohammed Riyadh Al-Jubouri (Hijazi): Mohammed Riyadh Al-Jubouri, YouTube Jav8ZOoyMT8, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=Jav8ZOoyMT8\n'
+        'Mohammed Amin (Lami): Mohammed Amin, YouTube g0tZ3YJL694, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=g0tZ3YJL694\n'
+        'Mohammed Amin (Fajr): Mohammed Amin, YouTube 51Alg40pXgc, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=51Alg40pXgc\n'
+        'Amar Bellaha: Amar Bellaha (MCC East Bay), YouTube dbcCOtyKPQU, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=dbcCOtyKPQU\n'
+        'Shahid Bajwa (Fajr): Shahid Bajwa, YouTube 6TmruRy6YdM, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=6TmruRy6YdM\n'
+        'IANT mosque muezzin (Fajr): IANT mosque, Richardson, Texas, YouTube 6yqhzDnF5ec, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=6yqhzDnF5ec\n'
+        'Djazuli (Fajr): Djazuli (filmed by Agung Ilmiawan), YouTube OMNqU8jxpkU, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=OMNqU8jxpkU\n'
+        'Izberbash Central Mosque muezzin: Izberbash Central Mosque, YouTube 2Ap1oQU6DIg, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=2Ap1oQU6DIg\n'
+        'Licence: Creative Commons Attribution 3.0 - '
+        'https://creativecommons.org/licenses/by/3.0/\n'
+        'Changes: Athaan.org trimmed and cleaned the recordings and evened the '
+        'volume. In the app they are made one channel with a soft start. '
+        'The files are downloaded to the phone only when the user picks them.',
+      );
       final apache = await rootBundle.loadString(
         'assets/licenses/APACHE-2.0.txt',
       );

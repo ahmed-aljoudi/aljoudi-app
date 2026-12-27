@@ -162,7 +162,153 @@ class MediaConfig {
   /// «أذان عاقب عزيز» و«أذان طويل» انشالوا، والقائمة فاضية لحد ما يجي أذان
   /// بإذن صاحبه ويسمعه أحمد. اللي نزّلهم من قبل ينمسحون من جهازه
   /// (removedDownloadIds) ويرجع اختياره للأذان الافتراضي.
-  static const List<DownloadableAdhan> downloadableAdhans = [];
+  /// ٢٧ ك١ ٢٠٢٦: المهندس أحمد سمع العشرة واحد واحد وقال «اعتمده» لكل واحد.
+  /// رخصتها CC BY 3.0 (تأكدنا من صفحة كل فيديو بيوتيوب)، والنسخة اللي سمعها
+  /// هي نسخة Athaan.org (مقصوصة ومنظّفة). الملفات نفسها مرفوعة على صفحة
+  /// تنزيلات المستودع (adhan-licensed-v1)، والموبايل ينزلها بس لما يختارها.
+  /// أحمد خلف ونورين صديق ما يريدهم: لا تنضاف.
+  static const List<DownloadableAdhan> downloadableAdhans = [
+    DownloadableAdhan(
+      id: 'jubouri_bayat',
+      nameAr: 'محمد رياض الجبوري (بيات)',
+      nameEn: 'Mohammed Riyadh Al-Jubouri (Bayat)',
+      countryAr: 'العراق',
+      countryEn: 'Iraq',
+      url: '$_licensedAdhanBase/jubouri_bayat.mp3',
+      sizeMb: 4.3,
+      minutes: '3:46',
+      credit:
+          'Mohammed Riyadh Al-Jubouri, edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=84G8m00HLzw',
+    ),
+    DownloadableAdhan(
+      id: 'jubouri_saba',
+      nameAr: 'محمد رياض الجبوري (صبا)',
+      nameEn: 'Mohammed Riyadh Al-Jubouri (Saba)',
+      countryAr: 'العراق',
+      countryEn: 'Iraq',
+      url: '$_licensedAdhanBase/jubouri_saba.mp3',
+      sizeMb: 4.4,
+      minutes: '3:51',
+      credit:
+          'Mohammed Riyadh Al-Jubouri, edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=lYZ2ESQjrDA',
+    ),
+    DownloadableAdhan(
+      id: 'jubouri_hijazi',
+      nameAr: 'محمد رياض الجبوري (حجازي)',
+      nameEn: 'Mohammed Riyadh Al-Jubouri (Hijazi)',
+      countryAr: 'العراق',
+      countryEn: 'Iraq',
+      url: '$_licensedAdhanBase/jubouri_hijazi.mp3',
+      sizeMb: 3.9,
+      minutes: '3:27',
+      credit:
+          'Mohammed Riyadh Al-Jubouri, edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=Jav8ZOoyMT8',
+    ),
+    DownloadableAdhan(
+      id: 'amin_lami',
+      nameAr: 'محمد أمين (لامي)',
+      nameEn: 'Mohammed Amin (Lami)',
+      countryAr: null,
+      countryEn: null,
+      url: '$_licensedAdhanBase/amin_lami.mp3',
+      sizeMb: 3.2,
+      minutes: '2:48',
+      credit: 'Mohammed Amin, edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=g0tZ3YJL694',
+    ),
+    DownloadableAdhan(
+      id: 'amin_fajr',
+      nameAr: 'محمد أمين (الفجر)',
+      nameEn: 'Mohammed Amin (Fajr)',
+      countryAr: null,
+      countryEn: null,
+      url: '$_licensedAdhanBase/amin_fajr.mp3',
+      sizeMb: 3.2,
+      minutes: '2:46',
+      credit: 'Mohammed Amin, edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=51Alg40pXgc',
+    ),
+    DownloadableAdhan(
+      id: 'bellaha',
+      nameAr: 'عمار بلحاحة',
+      nameEn: 'Amar Bellaha',
+      countryAr: 'المغرب',
+      countryEn: 'Morocco',
+      url: '$_licensedAdhanBase/bellaha.mp3',
+      sizeMb: 2.9,
+      minutes: '2:34',
+      credit:
+          'Amar Bellaha (MCC East Bay), edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=dbcCOtyKPQU',
+    ),
+    DownloadableAdhan(
+      id: 'bajwa_fajr',
+      nameAr: 'شاهد باجوا (الفجر)',
+      nameEn: 'Shahid Bajwa (Fajr)',
+      countryAr: 'أمريكا',
+      countryEn: 'USA',
+      url: '$_licensedAdhanBase/bajwa_fajr.mp3',
+      sizeMb: 3.6,
+      minutes: '3:08',
+      credit: 'Shahid Bajwa, edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=6TmruRy6YdM',
+    ),
+    DownloadableAdhan(
+      id: 'iant_fajr',
+      nameAr: 'مؤذن مسجد IANT (الفجر)',
+      nameEn: 'IANT mosque muezzin (Fajr)',
+      countryAr: 'أمريكا',
+      countryEn: 'USA',
+      url: '$_licensedAdhanBase/iant_fajr.mp3',
+      sizeMb: 4.5,
+      minutes: '3:56',
+      credit:
+          'IANT mosque, Richardson, Texas, edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=6yqhzDnF5ec',
+    ),
+    DownloadableAdhan(
+      id: 'djazuli_fajr',
+      nameAr: 'جزولي (الفجر)',
+      nameEn: 'Djazuli (Fajr)',
+      countryAr: 'إندونيسيا',
+      countryEn: 'Indonesia',
+      url: '$_licensedAdhanBase/djazuli_fajr.mp3',
+      sizeMb: 4.0,
+      minutes: '3:29',
+      credit:
+          'Djazuli (filmed by Agung Ilmiawan), edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=OMNqU8jxpkU',
+    ),
+    DownloadableAdhan(
+      id: 'izberbash',
+      nameAr: 'مؤذن المسجد المركزي في إزبرباش',
+      nameEn: 'Izberbash Central Mosque muezzin',
+      countryAr: 'داغستان',
+      countryEn: 'Dagestan',
+      url: '$_licensedAdhanBase/izberbash.mp3',
+      sizeMb: 3.0,
+      minutes: '2:35',
+      credit:
+          'Izberbash Central Mosque, edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=2Ap1oQU6DIg',
+    ),
+  ];
+
+  static const _licensedAdhanBase =
+      'https://github.com/ahmed-aljoudi/aljoudi-app/releases/download/adhan-licensed-v1';
 
   /// أذانات تنزيل انشالت: تنمسح نسختها من الجهاز مرة وحدة
   static const List<String> removedDownloadIds = [

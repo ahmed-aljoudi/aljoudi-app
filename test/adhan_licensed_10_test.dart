@@ -1,0 +1,72 @@
+import 'package:aljoodi/config/media_config.dart';
+import 'package:aljoodi/services/alert_sounds.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('٢٧ ك١: العشرة اللي اعتمدها أحمد تنزل بضغطة، وبس هم', () {
+    final ids = MediaConfig.downloadableAdhans.map((a) => a.id).toList();
+    expect(ids, [
+      'jubouri_bayat',
+      'jubouri_saba',
+      'jubouri_hijazi',
+      'amin_lami',
+      'amin_fajr',
+      'bellaha',
+      'bajwa_fajr',
+      'iant_fajr',
+      'djazuli_fajr',
+      'izberbash',
+    ]);
+    expect(ids.toSet().length, ids.length);
+    for (final a in MediaConfig.downloadableAdhans) {
+      expect(
+        a.url,
+        'https://github.com/ahmed-aljoudi/aljoudi-app/releases/download/'
+        'adhan-licensed-v1/${a.id}.mp3',
+      );
+      expect(a.license, 'CC BY 3.0');
+      expect(a.sourcePage, startsWith('https://www.youtube.com/watch?v='));
+      expect(a.credit, contains('Athaan.org'));
+      // الاسم والبلد بس، بدون مذهب
+      for (final w in [
+        'سني',
+        'شيعي',
+        'جعفري',
+        'حنفي',
+        'مالكي',
+        'شافعي',
+        'حنبلي',
+      ]) {
+        expect(a.title(true), isNot(contains(w)));
+      }
+    }
+    // المرفوضين ما ينضافون
+    final all = MediaConfig.downloadableAdhans
+        .map((a) => '${a.nameAr} ${a.nameEn}')
+        .join(' ');
+    for (final w in ['خلف', 'Khalaf', 'نورين', 'Noreen', 'عاقب', 'Aaqib']) {
+      expect(all, isNot(contains(w)));
+    }
+  });
+
+  test('أذانات الفجر للفجر بس، والباقي لكل الصلوات', () {
+    final fajr = {
+      for (final a in MediaConfig.downloadableAdhans)
+        a.id: AlertSounds.isFajrText(a.id),
+    };
+    expect(fajr['amin_fajr'], isTrue);
+    expect(fajr['bajwa_fajr'], isTrue);
+    expect(fajr['iant_fajr'], isTrue);
+    expect(fajr['djazuli_fajr'], isTrue);
+    expect(fajr['jubouri_bayat'], isFalse);
+    expect(fajr['bellaha'], isFalse);
+    expect(fajr['izberbash'], isFalse);
+  });
+
+  test('الاسم يطلع مع البلد', () {
+    final a = MediaConfig.downloadableAdhan('jubouri_bayat')!;
+    expect(a.title(true), 'محمد رياض الجبوري (بيات)، العراق');
+    final b = MediaConfig.downloadableAdhan('amin_lami')!;
+    expect(b.title(true), 'محمد أمين (لامي)');
+  });
+}
