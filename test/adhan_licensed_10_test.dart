@@ -1,5 +1,9 @@
 import 'package:aljoodi/config/media_config.dart';
+import 'dart:convert';
+
 import 'package:aljoodi/services/alert_sounds.dart';
+import 'package:aljoodi/services/settings_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -86,5 +90,37 @@ void main() {
     );
     final b = MediaConfig.downloadableAdhan('amin_lami')!;
     expect(b.title(true), 'محمد أمين (لامي)');
+  });
+
+  test('أحمد ٢٧ ك١: أذان الفجر المنزّل للفجر بس', () async {
+    SharedPreferences.setMockInitialValues({
+      'customSounds': jsonEncode([
+        {
+          'id': 'dl_amin_fajr',
+          'name': 'Mohammed Amin (Fajr)',
+          'uri': 'content://x/1',
+        },
+        {
+          'id': 'dl_jubouri_bayat',
+          'name': 'Al-Jubouri',
+          'uri': 'content://x/2',
+        },
+      ]),
+      'prayerSounds': jsonEncode({'dhuhr': 'dl_amin_fajr'}),
+    });
+    final s = SettingsService(await SharedPreferences.getInstance());
+    expect(AlertSounds.byId('dl_amin_fajr').fajrOnly, isTrue);
+    expect(AlertSounds.byId('dl_jubouri_bayat').fajrOnly, isFalse);
+    // اختيار قديم غلط للظهر يرجع للافتراضي
+    expect(s.prayerSound('dhuhr'), isNot('dl_amin_fajr'));
+    // «لكل الصلوات» بأذان فجر يحطه للفجر بس
+    await s.setAllPrayerSounds('dl_amin_fajr');
+    expect(s.prayerSound('fajr'), 'dl_amin_fajr');
+    for (final k in ['dhuhr', 'asr', 'maghrib', 'isha']) {
+      expect(s.prayerSound(k), isNot('dl_amin_fajr'));
+    }
+    // أذان غير الفجر يصلح لكل الصلوات
+    await s.setAllPrayerSounds('dl_jubouri_bayat');
+    expect(s.prayerSound('isha'), 'dl_jubouri_bayat');
   });
 }

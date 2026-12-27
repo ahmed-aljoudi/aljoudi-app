@@ -2192,4 +2192,7 @@ const Map<String, String> kStringsCkb = {
   "lock_dial_size": "قەبارەی نووسینی کاتژمێر",
   "lock_dial_colors": "ڕەنگەکانی کاتژمێر",
   "widget_left": "ماوە",
+  "dl_adhan_use_fajr": "ئەمە بانگی بەیانییە. بۆ نوێژی بەیانی بەکاری بهێنیت؟",
+  "dl_adhan_use_fajr_yes": "بەڵێ، بۆ بەیانی",
+  "dl_adhan_set_fajr": "ئەم بانگە ئێستا بۆ نوێژی بەیانییە.",
 };

@@ -2175,4 +2175,7 @@ const Map<String, String> kStringsTr = {
   "lock_dial_size": "Saat yazı boyutu",
   "lock_dial_colors": "Saat renkleri",
   "widget_left": "Kalan süre",
+  "dl_adhan_use_fajr": "Bu bir sabah ezanı. Sabah namazı için kullanılsın mı?",
+  "dl_adhan_use_fajr_yes": "Evet, sabah için",
+  "dl_adhan_set_fajr": "Bu ezan artık sabah namazı için.",
 };

@@ -2035,4 +2035,7 @@ const Map<String, String> kStringsAr = {
   "lock_dial_size": "حجم كتابة الساعة",
   "lock_dial_colors": "ألوان الساعة",
   "widget_left": "الباقي",
+  "dl_adhan_use_fajr": "هذا أذان للفجر. هل تريده لصلاة الفجر؟",
+  "dl_adhan_use_fajr_yes": "نعم، للفجر",
+  "dl_adhan_set_fajr": "صار هذا الأذان لصلاة الفجر.",
 };

@@ -2097,4 +2097,7 @@ const Map<String, String> kStringsEn = {
   "lock_dial_size": "Clock text size",
   "lock_dial_colors": "Clock colours",
   "widget_left": "Time left",
+  "dl_adhan_use_fajr": "This is a Fajr adhan. Use it for Fajr?",
+  "dl_adhan_use_fajr_yes": "Yes, for Fajr",
+  "dl_adhan_set_fajr": "This adhan is now set for Fajr.",
 };

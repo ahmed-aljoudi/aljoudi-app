@@ -532,11 +532,13 @@ class _DownloadableAdhans extends StatelessWidget {
       showSnack(context, context.tr('dl_adhan_failed'));
       return;
     }
+    // أذان الفجر يصلح للفجر بس (أحمد ٢٧ ك١: «اذان الفجر خلي خاص... للفجر»)
+    final fajr = AlertSounds.isFajrText(a.id);
     final all = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(a.title(ctx.isAr)),
-        content: Text(ctx.tr('dl_adhan_use_all')),
+        content: Text(ctx.tr(fajr ? 'dl_adhan_use_fajr' : 'dl_adhan_use_all')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -545,15 +547,26 @@ class _DownloadableAdhans extends StatelessWidget {
           FilledButton(
             key: const ValueKey('dl_adhan_use_all'),
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(ctx.tr('dl_adhan_use_all_yes')),
+            child: Text(
+              ctx.tr(fajr ? 'dl_adhan_use_fajr_yes' : 'dl_adhan_use_all_yes'),
+            ),
           ),
         ],
       ),
     );
     if (!context.mounted) return;
     if (all == true) {
-      await s.setAllPrayerSounds(a.soundId);
-      if (context.mounted) showSnack(context, context.tr('dl_adhan_set_all'));
+      if (fajr) {
+        await s.setPrayerSound('fajr', a.soundId);
+      } else {
+        await s.setAllPrayerSounds(a.soundId);
+      }
+      if (context.mounted) {
+        showSnack(
+          context,
+          context.tr(fajr ? 'dl_adhan_set_fajr' : 'dl_adhan_set_all'),
+        );
+      }
     } else {
       showSnack(context, context.tr('dl_adhan_done'));
     }
@@ -642,8 +655,9 @@ class _DownloadableAdhans extends StatelessWidget {
                 NotificationService.showTest(s, soundId: a.soundId),
           ),
           IconButton(
+            key: ValueKey('dl_adhan_delete_${a.id}'),
             tooltip: context.tr('custom_adhan_delete_title'),
-            icon: const Icon(Icons.delete_outline),
+            icon: Icon(Icons.delete_outline_rounded, color: AppColors.danger),
             onPressed: () => AlertSoundsScreen.deleteCustom(context, snd),
           ),
         ],
@@ -659,10 +673,11 @@ class _DownloadableAdhans extends StatelessWidget {
             onPressed: () =>
                 PlayerService.playUrl(a.url, a.title(context.isAr)),
           ),
-          FilledButton.tonalIcon(
+          IconButton.filledTonal(
+            key: ValueKey('dl_adhan_get_${a.id}'),
+            tooltip: context.tr('dl_adhan_get'),
             onPressed: () => _download(context, a),
             icon: const Icon(Icons.download),
-            label: Text(context.tr('dl_adhan_get')),
           ),
         ],
       );
@@ -675,7 +690,9 @@ class _DownloadableAdhans extends StatelessWidget {
       title: Text(a.title(context.isAr)),
       subtitle: Text(
         p == null
-            ? '${context.num(a.minutes)} • $size${done ? ' • ${context.tr('dl_adhan_ready')}' : ''}'
+            ? '${context.num(a.minutes)} • $size'
+                  '${AlertSounds.isFajrText(a.id) ? ' • ${context.tr('custom_adhan_fajr_only')}' : ''}'
+                  '${done ? ' • ${context.tr('dl_adhan_ready')}' : ''}'
             : context.tr(p < 0 ? 'custom_adhan_working' : 'dl_adhan_loading', {
                 'n': context.num((p * 100).round()),
               }),
