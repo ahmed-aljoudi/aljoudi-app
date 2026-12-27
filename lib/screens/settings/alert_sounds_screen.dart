@@ -19,7 +19,10 @@ import '../../widgets/mini_player.dart';
 
 /// صوت التنبيه لكل صلاة (أذان، نغمة، صوت الجهاز، أو بدون صوت)
 class AlertSoundsScreen extends StatelessWidget {
-  const AlertSoundsScreen({super.key});
+  const AlertSoundsScreen({super.key, this.prayer});
+
+  /// الصلاة اللي انضغط اسمها بالرئيسية: سطرها يطلع مميّز (أحمد ٢٧ ك١)
+  final String? prayer;
 
   static String soundName(BuildContext context, String id) {
     final snd = AlertSounds.byId(id);
@@ -337,6 +340,9 @@ class AlertSoundsScreen extends StatelessWidget {
                 for (final p in PrayerName.values)
                   if (p.isPrayer)
                     ListTile(
+                      key: Key('sound_row_${p.key}'),
+                      selected: p.key == prayer,
+                      selectedTileColor: AppColors.accentSoft,
                       // نفس جرس الصفحة الرئيسية: يدك بالصوت أو هزاز بس
                       leading: IconButton(
                         key: Key('sound_bell_${p.key}'),

@@ -179,4 +179,42 @@ void main() {
       },
     );
   });
+  testWidgets('r1153_home_list', (t) async {
+    await shot(
+      t,
+      'r1153_home_list',
+      {'colorTheme': 'teal'},
+      null,
+      size: const Size(393, 1400),
+      before: (t) async {
+        await t.ensureVisible(find.byKey(const Key('prayer_row_fajr')));
+        await t.pump(const Duration(milliseconds: 400));
+      },
+    );
+  });
+  testWidgets('r1153_tap_fajr_opens_sounds', (t) async {
+    SystemService.debugAndroid = true;
+    addTearDown(() => SystemService.debugAndroid = null);
+    await shot(
+      t,
+      'r1153_tap_fajr_opens_sounds',
+      {'colorTheme': 'teal'},
+      null,
+      size: const Size(393, 1400),
+      before: (t) async {
+        final row = find.byKey(const Key('prayer_row_fajr'));
+        await t.ensureVisible(row);
+        await t.pump();
+        // الضغط على الاسم نفسه (مو الجرس)
+        await t.tap(find.descendant(of: row, matching: find.text('الفجر')));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 800));
+        expect(find.byType(AlertSoundsScreen), findsOneWidget);
+        final tile = t.widget<ListTile>(
+          find.byKey(const Key('sound_row_fajr')),
+        );
+        expect(tile.selected, isTrue);
+      },
+    );
+  });
 }

@@ -21,6 +21,7 @@ import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/scenes.dart';
 import 'settings/reliability_screen.dart';
+import 'settings/alert_sounds_screen.dart';
 import 'settings/home_customize_screen.dart';
 import '../data/home_tiles.dart';
 import 'all_sections_screen.dart';
@@ -502,7 +503,7 @@ class _PrayerList extends StatelessWidget {
 
   Widget _row(BuildContext context, PrayerName p, DateTime t, bool highlight) {
     final small = !p.isPrayer;
-    return Container(
+    final row = Container(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: small ? 6 : 10),
       decoration: BoxDecoration(
@@ -540,6 +541,17 @@ class _PrayerList extends StatelessWidget {
           if (p.isPrayer) _bell(context, p) else const SizedBox(width: 44),
         ],
       ),
+    );
+    if (!p.isPrayer) return row;
+    // أحمد ٢٧ ك١: الضغط على اسم الصلاة يفتح صوتها، بنفس صفحة
+    // «صوت التنبيه لكل صلاة» (ما نكرر الإعدادات)
+    return InkWell(
+      key: Key('prayer_row_${p.key}'),
+      borderRadius: BorderRadius.circular(12),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => AlertSoundsScreen(prayer: p.key)),
+      ),
+      child: row,
     );
   }
 
