@@ -90,6 +90,8 @@ class AppInfo {
         'https://www.youtube.com/watch?v=OMNqU8jxpkU\n'
         'Izberbash Central Mosque muezzin: Izberbash Central Mosque, YouTube 2Ap1oQU6DIg, CC BY 3.0 - '
         'https://www.youtube.com/watch?v=2Ap1oQU6DIg\n'
+        'Mustafa Bas (Fajr): Mustafa Baş, YouTube channel @HulusiEfendiVkf, video 9Mky8PHCBi8, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=9Mky8PHCBi8\n'
         'Licence: Creative Commons Attribution 3.0 - '
         'https://creativecommons.org/licenses/by/3.0/\n'
         'Changes: Athaan.org trimmed and cleaned the recordings and evened the '

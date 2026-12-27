@@ -16,6 +16,7 @@ void main() {
       'iant_fajr',
       'djazuli_fajr',
       'izberbash',
+      'bas_fajr',
     ]);
     expect(ids.toSet().length, ids.length);
     for (final a in MediaConfig.downloadableAdhans) {
@@ -44,7 +45,17 @@ void main() {
     final all = MediaConfig.downloadableAdhans
         .map((a) => '${a.nameAr} ${a.nameEn}')
         .join(' ');
-    for (final w in ['خلف', 'Khalaf', 'نورين', 'Noreen', 'عاقب', 'Aaqib']) {
+    for (final w in [
+      'خلف',
+      'Khalaf',
+      'نورين',
+      'Noreen',
+      'عاقب',
+      'Aaqib',
+      'Hulusi',
+      'حلوصي',
+      'Vakf',
+    ]) {
       expect(all, isNot(contains(w)));
     }
   });
@@ -58,6 +69,7 @@ void main() {
     expect(fajr['bajwa_fajr'], isTrue);
     expect(fajr['iant_fajr'], isTrue);
     expect(fajr['djazuli_fajr'], isTrue);
+    expect(fajr['bas_fajr'], isTrue);
     expect(fajr['jubouri_bayat'], isFalse);
     expect(fajr['bellaha'], isFalse);
     expect(fajr['izberbash'], isFalse);
@@ -66,6 +78,10 @@ void main() {
   test('الاسم يطلع مع البلد', () {
     final a = MediaConfig.downloadableAdhan('jubouri_bayat')!;
     expect(a.title(true), 'محمد رياض الجبوري (بيات)، العراق');
+    expect(
+      MediaConfig.downloadableAdhan('bas_fajr')!.title(true),
+      'مصطفى باش (الفجر)، تركيا',
+    );
     final b = MediaConfig.downloadableAdhan('amin_lami')!;
     expect(b.title(true), 'محمد أمين (لامي)');
   });

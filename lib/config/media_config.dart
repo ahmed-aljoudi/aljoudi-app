@@ -162,7 +162,8 @@ class MediaConfig {
   /// «أذان عاقب عزيز» و«أذان طويل» انشالوا، والقائمة فاضية لحد ما يجي أذان
   /// بإذن صاحبه ويسمعه أحمد. اللي نزّلهم من قبل ينمسحون من جهازه
   /// (removedDownloadIds) ويرجع اختياره للأذان الافتراضي.
-  /// ٢٧ ك١ ٢٠٢٦: المهندس أحمد سمع العشرة واحد واحد وقال «اعتمده» لكل واحد.
+  /// ٢٧ ك١ ٢٠٢٦: المهندس أحمد سمع العشرة واحد واحد وقال «اعتمده» لكل واحد،
+  /// وبعدها الحادي عشر (مصطفى باش، الفجر).
   /// رخصتها CC BY 3.0 (تأكدنا من صفحة كل فيديو بيوتيوب)، والنسخة اللي سمعها
   /// هي نسخة Athaan.org (مقصوصة ومنظّفة). الملفات نفسها مرفوعة على صفحة
   /// تنزيلات المستودع (adhan-licensed-v1)، والموبايل ينزلها بس لما يختارها.
@@ -304,6 +305,19 @@ class MediaConfig {
           'Izberbash Central Mosque, edited (trimmed and cleaned) by Athaan.org',
       license: 'CC BY 3.0',
       sourcePage: 'https://www.youtube.com/watch?v=2Ap1oQU6DIg',
+    ),
+    DownloadableAdhan(
+      id: 'bas_fajr',
+      nameAr: 'مصطفى باش (الفجر)',
+      nameEn: 'Mustafa Bas (Fajr)',
+      countryAr: 'تركيا',
+      countryEn: 'Turkey',
+      url: '$_licensedAdhanBase/bas_fajr.mp3',
+      sizeMb: 5.8,
+      minutes: '5:04',
+      credit: 'Mustafa Baş, edited (trimmed and cleaned) by Athaan.org',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=9Mky8PHCBi8',
     ),
   ];
 
