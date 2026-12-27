@@ -11,7 +11,6 @@ import 'package:aljoodi/services/tajweed.dart';
 import 'package:flutter/services.dart';
 import 'package:aljoodi/services/system_service.dart';
 import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
-import 'package:aljoodi/screens/adhkar/adhkar_menu_screen.dart';
 
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
