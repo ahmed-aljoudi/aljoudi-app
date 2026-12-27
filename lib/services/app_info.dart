@@ -92,10 +92,12 @@ class AppInfo {
         'https://www.youtube.com/watch?v=2Ap1oQU6DIg\n'
         'Mustafa Bas (Fajr): Mustafa Baş, YouTube channel @HulusiEfendiVkf, video 9Mky8PHCBi8, CC BY 3.0 - '
         'https://www.youtube.com/watch?v=9Mky8PHCBi8\n'
+        'Nasser Al-Qatami: official YouTube channel @Alqtami, video tANcNdcM2VE, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=tANcNdcM2VE\n'
         'Licence: Creative Commons Attribution 3.0 - '
         'https://creativecommons.org/licenses/by/3.0/\n'
-        'Changes: Athaan.org trimmed and cleaned the recordings and evened the '
-        'volume. In the app they are made one channel with a soft start. '
+        'Changes: Athaan.org trimmed and cleaned the recordings (all but Nasser '
+        'Al-Qatami) and evened the volume. In the app they are made one channel with a soft start. '
         'The files are downloaded to the phone only when the user picks them.',
       );
       final apache = await rootBundle.loadString(

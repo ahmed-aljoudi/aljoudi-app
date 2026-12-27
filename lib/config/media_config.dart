@@ -319,6 +319,20 @@ class MediaConfig {
       license: 'CC BY 3.0',
       sourcePage: 'https://www.youtube.com/watch?v=9Mky8PHCBi8',
     ),
+    // ٢٧ ك١: أحمد طلبه وأرسل الملف بنفسه من القناة الرسمية الموثّقة.
+    DownloadableAdhan(
+      id: 'qatami',
+      nameAr: 'ناصر القطامي',
+      nameEn: 'Nasser Al-Qatami',
+      countryAr: 'السعودية',
+      countryEn: 'Saudi Arabia',
+      url: '$_licensedAdhanBase/qatami.mp3',
+      sizeMb: 3.3,
+      minutes: '2:52',
+      credit: 'Nasser Al-Qatami (official YouTube channel @Alqtami)',
+      license: 'CC BY 3.0',
+      sourcePage: 'https://www.youtube.com/watch?v=tANcNdcM2VE',
+    ),
   ];
 
   static const _licensedAdhanBase =

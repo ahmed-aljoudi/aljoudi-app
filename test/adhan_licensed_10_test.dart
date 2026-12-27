@@ -17,6 +17,7 @@ void main() {
       'djazuli_fajr',
       'izberbash',
       'bas_fajr',
+      'qatami',
     ]);
     expect(ids.toSet().length, ids.length);
     for (final a in MediaConfig.downloadableAdhans) {
@@ -27,7 +28,7 @@ void main() {
       );
       expect(a.license, 'CC BY 3.0');
       expect(a.sourcePage, startsWith('https://www.youtube.com/watch?v='));
-      expect(a.credit, contains('Athaan.org'));
+      if (a.id != 'qatami') expect(a.credit, contains('Athaan.org'));
       // الاسم والبلد بس، بدون مذهب
       for (final w in [
         'سني',
@@ -73,6 +74,7 @@ void main() {
     expect(fajr['jubouri_bayat'], isFalse);
     expect(fajr['bellaha'], isFalse);
     expect(fajr['izberbash'], isFalse);
+    expect(fajr['qatami'], isFalse);
   });
 
   test('الاسم يطلع مع البلد', () {
