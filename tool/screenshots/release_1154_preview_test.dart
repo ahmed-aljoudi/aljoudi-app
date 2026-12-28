@@ -258,4 +258,41 @@ void main() {
       },
     );
   });
+
+  // الجرس انشال من الصفحة: اختيار صوت يرجّع الصلاة المكتومة من جرس الرئيسية
+  testWidgets('r1154_pick_sound_unmutes', (t) async {
+    SystemService.debugAndroid = true;
+    addTearDown(() => SystemService.debugAndroid = null);
+    late SettingsService s;
+    await shot(
+      t,
+      'r1154_pick_sound_unmutes',
+      {'colorTheme': 'teal', 'mutedPrayers': '["dhuhr"]'},
+      const AlertSoundsScreen(),
+      size: const Size(360, 2000),
+      before: (t) async {
+        s = AppScope.read(t.element(find.byKey(const Key('sound_row_dhuhr'))));
+        await s.setPrayerMuted('dhuhr', true);
+        await t.pump();
+        expect(s.isPrayerMuted('dhuhr'), isTrue);
+        await t.ensureVisible(find.byKey(const Key('sound_row_dhuhr')));
+        await t.pump();
+        await t.tap(find.byKey(const Key('sound_row_dhuhr')));
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 500)),
+        );
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 600));
+        final calm = find.text('أذان: أذان هادئ').last;
+        await t.ensureVisible(calm);
+        await t.tap(calm);
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 300)),
+        );
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 600));
+        expect(s.isPrayerMuted('dhuhr'), isFalse);
+      },
+    );
+  });
 }

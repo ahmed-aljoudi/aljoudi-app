@@ -361,7 +361,14 @@ class AlertSoundsScreen extends StatelessWidget {
                           s.prayerSound(p.key),
                           forPrayer: p.key,
                         );
-                        if (id != null) await s.setPrayerSound(p.key, id);
+                        if (id == null) return;
+                        await s.setPrayerSound(p.key, id);
+                        // الجرس انشال من هنا: اختيار صوت يرجّع الصلاة المكتومة
+                        // بجرس الرئيسية حتى ينسمع الصوت اللي اختاره
+                        if (!AlertSounds.byId(id).noSound &&
+                            s.isPrayerMuted(p.key)) {
+                          await s.setPrayerMuted(p.key, false);
+                        }
                       },
                     ),
                 Padding(
@@ -373,7 +380,17 @@ class AlertSoundsScreen extends StatelessWidget {
                         s.prayerSound('dhuhr'),
                         forPrayer: 'all',
                       );
-                      if (id != null) await s.setAllPrayerSounds(id);
+                      if (id == null) return;
+                      await s.setAllPrayerSounds(id);
+                      final snd = AlertSounds.byId(id);
+                      if (!snd.noSound) {
+                        for (final k in kPrayerKeys) {
+                          if (snd.fajrOnly && k != 'fajr') continue;
+                          if (s.isPrayerMuted(k)) {
+                            await s.setPrayerMuted(k, false);
+                          }
+                        }
+                      }
                     },
                     icon: const Icon(Icons.done_all),
                     label: Text(context.tr('same_sound_all')),
