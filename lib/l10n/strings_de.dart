@@ -1258,7 +1258,7 @@ const Map<String, String> kStringsDe = {
   'dua_us_notif_hint':
       "Einmal pro Woche, freitags nach Asr. Du kannst es ausschalten.",
   'qfont_title': "Koran-Schriftart",
-  'qfont_amiri_quran': "Amiri Quran (Standard)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "Klares Naskh",
   'qfont_lateef': "Lateef",

@@ -24,7 +24,9 @@ class AppInfo {
   static void _registerLicenses() {
     LicenseRegistry.addLicense(() async* {
       final amiri = await rootBundle.loadString('assets/fonts/OFL-Amiri.txt');
-      yield LicenseEntryWithLineBreaks(['خط أميري - Amiri font'], amiri);
+      yield LicenseEntryWithLineBreaks([
+        'خطا أميري وأميري قرآن - Amiri and Amiri Quran fonts',
+      ], amiri);
       final tajawal = await rootBundle.loadString(
         'assets/fonts/OFL-Tajawal.txt',
       );

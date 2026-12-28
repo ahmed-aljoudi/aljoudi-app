@@ -804,7 +804,7 @@ const Map<String, String> kStringsAr = {
   'kid_hello': 'أهلاً يا بطل!',
   'kid_hello_sub': 'نتعلّم معًا ونلعب ونجمع النجوم',
   'kid_parents_note':
-      'للأهل: هذا القسم اختياري، ويمكنكم إخفاؤه من ترتيب الرئيسية. كل الأحاديث والأدعية فيه مع مصدرها.',
+      'للأهل: هذا القسم اختياري، ويمكنكم إخفاؤه بزر القلم بجانب «الأقسام» في الرئيسية. كل الأحاديث والأدعية فيه مع مصدرها.',
   'kid_wudu': 'الوضوء خطوة بخطوة',
   'kid_prayer': 'الصلاة خطوة بخطوة',
   'kid_surahs': 'سور قصيرة',
@@ -1107,7 +1107,7 @@ const Map<String, String> kStringsAr = {
   'dua_us_notif': 'تذكير بالدعاء لنا كل جمعة',
   'dua_us_notif_hint': 'مرة في الأسبوع، يوم الجمعة بعد العصر. يمكنك إيقافه.',
   'qfont_title': 'خط المصحف',
-  'qfont_amiri_quran': 'أميري قرآن (الأصلي)',
+  'qfont_amiri_quran': 'أميري قرآن',
   'qfont_scheherazade': 'شهرزاد',
   'qfont_naskh': 'نسخ واضح',
   'qfont_lateef': 'لطيف',
@@ -2038,4 +2038,7 @@ const Map<String, String> kStringsAr = {
   "dl_adhan_use_fajr": "هذا أذان للفجر. هل تريده لصلاة الفجر؟",
   "dl_adhan_use_fajr_yes": "نعم، للفجر",
   "dl_adhan_set_fajr": "صار هذا الأذان لصلاة الفجر.",
+  "lockscreen_stopped": "شاشة الجودي متوقفة، اضغط لتشغيلها.",
+  "lockscreen_start": "تشغيل",
+  "lockscreen_last_shown": "آخر ظهور لشاشة الجودي: {time}",
 };

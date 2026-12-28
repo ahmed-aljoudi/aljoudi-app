@@ -47,7 +47,7 @@ void main() {
       );
       final recv = svc.substring(svc.indexOf('private val screen'));
       final body = recv.substring(0, recv.indexOf('\n    }\n'));
-      expect(body, contains('ACTION_SCREEN_OFF) return'));
+      expect(body, contains('Intent.ACTION_SCREEN_OFF -> showLock(ctx)'));
       expect(body, contains('showLock(ctx)'));
       // لا انتظار ولا مؤقت ولا قفل تشغيل (HONOR يوقفها والشاشة منطفية)
       expect(svc, isNot(contains('waitLock')));
@@ -73,4 +73,37 @@ void main() {
     ).readAsStringSync();
     expect('LockScreen.ensureRunning(ctx)'.allMatches(w).length, 2);
   });
+
+  test(
+    '1.15.4: المحرّك يتجهّز بعيد عن وقت الرجوع، والشاشة تتسكّر إذا ما رسمت',
+    () {
+      final kt = File(
+        'android/app/src/main/kotlin/com/aljoodi/app/LockScreen.kt',
+      ).readAsStringSync();
+      final svc = kt.substring(
+        kt.indexOf('class LockScreenService'),
+        kt.indexOf('class LockActivity'),
+      );
+      // تجهيز بعد تشغيل الخدمة وبعد فتح القفل
+      expect(svc, contains('main.postDelayed(warmTask, 2000)'));
+      expect(svc, contains('Intent.ACTION_USER_PRESENT'));
+      expect(svc, contains('f.addAction(Intent.ACTION_USER_PRESENT)'));
+      // نقص الذاكرة: يشيل المحرّك بس والشاشة مو ظاهرة، مو لأن التطبيق راح للخلفية
+      expect(svc, contains('override fun onTrimMemory'));
+      expect(svc, contains('!LockActivity.showing'));
+      expect(svc, isNot(contains('TRIM_MEMORY_UI_HIDDEN')));
+      final act = kt.substring(kt.indexOf('class LockActivity'));
+      expect(act, contains('override fun onFlutterUiDisplayed()'));
+      expect(act, contains('FIRST_FRAME_MS = 2000L'));
+      // العدّ يبدي بس والشاشة شغّالة
+      final sw = act.substring(act.indexOf('private fun startWatchdog'));
+      expect(sw.substring(0, sw.indexOf('\n    }')), contains('isInteractive'));
+      expect(act, contains('LockScreen.markShown(this)'));
+      final main = File(
+        'android/app/src/main/kotlin/com/aljoodi/app/MainActivity.kt',
+      ).readAsStringSync();
+      expect(main, contains('"status" -> result.success('));
+      expect(main, contains('flutter.lockScreenLastShown'));
+    },
+  );
 }

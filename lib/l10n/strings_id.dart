@@ -922,7 +922,7 @@ const Map<String, String> kStringsId = {
   'kid_hello': "Halo, jagoan!",
   'kid_hello_sub': "Ayo belajar bersama dan kumpulkan bintang",
   'kid_parents_note':
-      "Untuk orang tua: bagian ini opsional dan bisa disembunyikan dari tata letak beranda. Setiap hadis dan doa menampilkan sumbernya.",
+      'Untuk orang tua: bagian ini opsional dan bisa disembunyikan dengan tombol pensil di samping «Bagian» di beranda. Setiap hadis dan doa menampilkan sumbernya.',
   'kid_wudu': "Wudu langkah demi langkah",
   'kid_prayer': "Salat langkah demi langkah",
   'kid_surahs': "Surah-surah pendek",
@@ -1245,7 +1245,7 @@ const Map<String, String> kStringsId = {
   'dua_us_notif_hint':
       "Sekali sepekan, hari Jumat setelah Asar. Anda bisa mematikannya.",
   'qfont_title': "Huruf Al-Qur'an",
-  'qfont_amiri_quran': "Amiri Quran (bawaan)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "Naskh jelas",
   'qfont_lateef': "Lateef",

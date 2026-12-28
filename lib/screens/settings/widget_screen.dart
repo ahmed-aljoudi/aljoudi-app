@@ -362,6 +362,10 @@ class _LockScreenCardState extends State<LockScreenCard>
   bool _allowed = true;
   bool _wantOn = false;
 
+  /// ٢٨ ك١ (أحمد): التلفون سكّر «شاشة الجودي» وهي مشغّلة
+  bool _stopped = false;
+  DateTime? _lastShown;
+
   @override
   void initState() {
     super.initState();
@@ -390,7 +394,35 @@ class _LockScreenCardState extends State<LockScreenCard>
       _wantOn = false;
       await s.setLockScreen(on: true);
     }
+    final st = await LockScreenService.status();
+    if (!mounted) return;
+    final stopped = s.lockScreenOn && ok && !st.running;
+    setState(() {
+      _stopped = stopped;
+      _lastShown = st.lastShown;
+    });
+    // متوقفة: ما نشغّلها بصمت، نبين التنبيه وهو يضغط «تشغيل»
+    if (!stopped) await LockScreenService.apply(s);
+  }
+
+  Future<void> _restart() async {
+    final s = AppScope.read(context);
     await LockScreenService.apply(s);
+    await Future<void>.delayed(const Duration(seconds: 1));
+    final st = await LockScreenService.status();
+    if (!mounted) return;
+    setState(() => _stopped = s.lockScreenOn && !st.running);
+  }
+
+  String _when(BuildContext context, DateTime t) {
+    final now = DateTime.now();
+    final time = MaterialLocalizations.of(
+      context,
+    ).formatTimeOfDay(TimeOfDay.fromDateTime(t));
+    final sameDay =
+        t.year == now.year && t.month == now.month && t.day == now.day;
+    if (sameDay) return time;
+    return '${MaterialLocalizations.of(context).formatShortDate(t)} $time';
   }
 
   Future<void> _toggle(bool v) async {
@@ -430,6 +462,25 @@ class _LockScreenCardState extends State<LockScreenCard>
               text: context.tr('lockscreen_need_perm'),
               button: context.tr('lockscreen_allow'),
               onPressed: LockScreenService.askPermission,
+            ),
+          if (on && _allowed && _stopped)
+            _NoteBox(
+              key: const ValueKey('lock_screen_stopped'),
+              icon: Icons.warning_amber_rounded,
+              text: context.tr('lockscreen_stopped'),
+              button: context.tr('lockscreen_start'),
+              onPressed: _restart,
+            ),
+          if (on && _allowed && _lastShown != null)
+            Padding(
+              key: const ValueKey('lock_screen_last_shown'),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+              child: Text(
+                context.tr('lockscreen_last_shown', {
+                  'time': _when(context, _lastShown!),
+                }),
+                style: TextStyle(fontSize: 13, color: AppColors.textSoft),
+              ),
             ),
           if (on && _allowed)
             _NoteBox(

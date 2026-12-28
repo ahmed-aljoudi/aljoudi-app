@@ -1230,7 +1230,7 @@ const Map<String, String> kStringsSq = {
   'dua_us_notif_hint':
       'Një herë në javë, të premten pas ikindisë. Mund ta çaktivizoni.',
   'qfont_title': 'Shkronjat e Kuranit',
-  'qfont_amiri_quran': 'Amiri Quran (parazgjedhje)',
+  'qfont_amiri_quran': 'Amiri Quran',
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'Nesh i qartë',
   'qfont_lateef': 'Lateef',

@@ -907,7 +907,7 @@ const Map<String, String> kStringsHi = {
   'kid_hello': "हैलो, चैंपियन!",
   'kid_hello_sub': "आओ साथ में सीखें और सितारे जमा करें",
   'kid_parents_note':
-      "माँ-बाप के लिए: यह सेक्शन वैकल्पिक है और होम लेआउट से छुपाया जा सकता है। हर हदीस और दुआ के साथ उसका हवाला दिखता है।",
+      'माँ-बाप के लिए: यह सेक्शन वैकल्पिक है और होम स्क्रीन पर «सेक्शन» के पास पेंसिल बटन से छुपाया जा सकता है। हर हदीस और दुआ का स्रोत दिखाया गया है।',
   'kid_wudu': "वुज़ू क़दम-ब-क़दम",
   'kid_prayer': "नमाज़ क़दम-ब-क़दम",
   'kid_surahs': "छोटी सूरतें",
@@ -1220,7 +1220,7 @@ const Map<String, String> kStringsHi = {
   'dua_us_notif_hint':
       "हफ़्ते में एक बार, जुमा को अस्र के बाद। आप इसे बंद कर सकते हैं।",
   'qfont_title': "क़ुरआन का फ़ॉन्ट",
-  'qfont_amiri_quran': "Amiri Quran (डिफ़ॉल्ट)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "साफ़ नस्ख़",
   'qfont_lateef': "Lateef",

@@ -58,6 +58,15 @@ class MainActivity : AudioServiceActivity() {
                             LockScreen.stop(this)
                             result.success(true)
                         }
+                        // ٢٨ ك١: هل الخدمة شغّالة فعلاً، ووقت آخر ظهور للشاشة
+                        "status" -> result.success(
+                            mapOf(
+                                "running" to (LockScreenService.instance != null),
+                                "lastShown" to getSharedPreferences(
+                                    "FlutterSharedPreferences", MODE_PRIVATE
+                                ).getLong("flutter.lockScreenLastShown", 0L),
+                            )
+                        )
                         else -> result.notImplemented()
                     }
                 } catch (e: Throwable) {

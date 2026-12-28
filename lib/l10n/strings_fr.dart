@@ -1259,7 +1259,7 @@ const Map<String, String> kStringsFr = {
   'dua_us_notif_hint':
       "Une fois par semaine, le vendredi après l’Asr. Vous pouvez le désactiver.",
   'qfont_title': "Police du Coran",
-  'qfont_amiri_quran': "Amiri Quran (par défaut)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "Naskh lisible",
   'qfont_lateef': "Lateef",

@@ -1245,7 +1245,7 @@ const Map<String, String> kStringsPt = {
   'dua_us_notif_hint':
       'Uma vez por semana, na sexta-feira depois do Asr. Você pode desativar.',
   'qfont_title': 'Fonte do Alcorão',
-  'qfont_amiri_quran': 'Amiri Quran (padrão)',
+  'qfont_amiri_quran': 'Amiri Quran',
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'Naskh nítido',
   'qfont_lateef': 'Lateef',

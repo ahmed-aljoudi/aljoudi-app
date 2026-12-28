@@ -911,7 +911,7 @@ const Map<String, String> kStringsHa = {
   'kid_hello': "Sannu, gwarzo!",
   'kid_hello_sub': "Mu koya tare mu tara taurari",
   'kid_parents_note':
-      "Ga iyaye: wannan sashe zaɓi ne kuma ana iya ɓoye shi daga tsarin shafin gida. Kowane hadisi da addu'a suna nuna majiyarsu.",
+      "Ga iyaye: wannan sashe zaɓi ne kuma ana iya ɓoye shi da maɓallin fensir kusa da «Sassa» a shafin gida. Kowane hadisi da addu'a suna nuna majiyarsu.",
   'kid_wudu': "Alwala mataki-mataki",
   'kid_prayer': "Sallah mataki-mataki",
   'kid_surahs': "Gajerun surori",
@@ -1232,7 +1232,7 @@ const Map<String, String> kStringsHa = {
   'dua_us_notif_hint':
       "Sau ɗaya a mako, Juma'a bayan La'asar. Za ka iya kashe shi.",
   'qfont_title': "Rubutun Alƙur'ani",
-  'qfont_amiri_quran': "Amiri Quran (na asali)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "Naskh mai haske",
   'qfont_lateef': "Lateef",

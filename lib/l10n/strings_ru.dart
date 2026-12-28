@@ -1223,7 +1223,7 @@ const Map<String, String> kStringsRu = {
   'dua_us_notif': "Еженедельное напоминание о дуа за нас",
   'dua_us_notif_hint': "Раз в неделю, в пятницу после Асра. Можно выключить.",
   'qfont_title': "Шрифт Корана",
-  'qfont_amiri_quran': "Amiri Quran (по умолчанию)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "Чёткий насх",
   'qfont_lateef': "Lateef",

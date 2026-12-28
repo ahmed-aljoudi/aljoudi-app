@@ -826,7 +826,7 @@ const Map<String, String> kStringsEn = {
   'kid_hello': 'Hello, champ!',
   'kid_hello_sub': 'Let’s learn together and collect stars',
   'kid_parents_note':
-      'For parents: this section is optional and can be hidden from the home layout. Every hadith and dua shows its source.',
+      'For parents: this section is optional and can be hidden with the pencil button next to «Sections» on the home screen. Every hadith and dua shows its source.',
   'kid_wudu': 'Wudu step by step',
   'kid_prayer': 'Prayer step by step',
   'kid_surahs': 'Short surahs',
@@ -1139,7 +1139,7 @@ const Map<String, String> kStringsEn = {
   'dua_us_notif': 'Weekly reminder to pray for us',
   'dua_us_notif_hint': 'Once a week, Friday after Asr. You can turn it off.',
   'qfont_title': 'Quran font',
-  'qfont_amiri_quran': 'Amiri Quran (default)',
+  'qfont_amiri_quran': 'Amiri Quran',
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'Clear Naskh',
   'qfont_lateef': 'Lateef',
@@ -2100,4 +2100,7 @@ const Map<String, String> kStringsEn = {
   "dl_adhan_use_fajr": "This is a Fajr adhan. Use it for Fajr?",
   "dl_adhan_use_fajr_yes": "Yes, for Fajr",
   "dl_adhan_set_fajr": "This adhan is now set for Fajr.",
+  "lockscreen_stopped": "The Aljoodi screen has stopped. Tap to start it.",
+  "lockscreen_start": "Start",
+  "lockscreen_last_shown": "Aljoodi screen last shown: {time}",
 };

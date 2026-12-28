@@ -892,7 +892,7 @@ const Map<String, String> kStringsPs = {
   'kid_hello': 'سلام، اتله!',
   'kid_hello_sub': 'راځئ چې یوځای زده کړه وکړو او ستوري راټول کړو',
   'kid_parents_note':
-      'د مور او پلار لپاره: دا برخه اختیاري ده او د کور له ترتیب څخه پټېدای شي. هر حدیث او دعا خپله سرچینه ښيي.',
+      'د مور او پلار لپاره: دا برخه اختیاري ده او په کور پاڼه کې د «برخې» تر څنګ د قلم په تڼۍ پټېدای شي. هر حدیث او دعا خپله سرچینه ښيي.',
   'kid_wudu': 'اودس ګام په ګام',
   'kid_prayer': 'لمونځ ګام په ګام',
   'kid_surahs': 'لنډ سورتونه',
@@ -1202,7 +1202,7 @@ const Map<String, String> kStringsPs = {
   'dua_us_notif_hint':
       'په اونۍ کې یو ځل، د جمعې له مازدیګر وروسته. تاسو یې بندولی شئ.',
   'qfont_title': 'د قرآن لیکبڼه',
-  'qfont_amiri_quran': 'Amiri Quran (اصلي)',
+  'qfont_amiri_quran': 'Amiri Quran',
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'واضح نسخ',
   'qfont_lateef': 'Lateef',

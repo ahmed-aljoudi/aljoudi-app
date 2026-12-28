@@ -917,7 +917,7 @@ const Map<String, String> kStringsSw = {
   'kid_hello': "Habari, shujaa!",
   'kid_hello_sub': "Tujifunze pamoja na tukusanye nyota",
   'kid_parents_note':
-      "Kwa wazazi: sehemu hii ni ya hiari na inaweza kufichwa kwenye mpangilio wa ukurasa wa mwanzo. Kila hadithi na dua inaonyesha chanzo chake.",
+      'Kwa wazazi: sehemu hii ni ya hiari na inaweza kufichwa kwa kitufe cha penseli kando ya «Sehemu» kwenye ukurasa wa mwanzo. Kila hadithi na dua inaonyesha chanzo chake.',
   'kid_wudu': "Udhu hatua kwa hatua",
   'kid_prayer': "Swala hatua kwa hatua",
   'kid_surahs': "Sura fupi",
@@ -1237,7 +1237,7 @@ const Map<String, String> kStringsSw = {
   'dua_us_notif_hint':
       "Mara moja kwa wiki, Ijumaa baada ya Alasiri. Unaweza kukizima.",
   'qfont_title': "Herufi za Qur'ani",
-  'qfont_amiri_quran': "Amiri Quran (chaguo-msingi)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "Naskh iliyo wazi",
   'qfont_lateef': "Lateef",

@@ -1222,7 +1222,7 @@ const Map<String, String> kStringsAz = {
   'dua_us_notif_hint':
       'Həftədə bir dəfə, cümə günü Əsrdən sonra. Onu söndürə bilərsiniz.',
   'qfont_title': 'Quran şrifti',
-  'qfont_amiri_quran': 'Amiri Quran (standart)',
+  'qfont_amiri_quran': 'Amiri Quran',
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'Aydın Nəsx',
   'qfont_lateef': 'Lateef',

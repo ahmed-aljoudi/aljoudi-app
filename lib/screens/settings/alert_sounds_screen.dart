@@ -343,26 +343,8 @@ class AlertSoundsScreen extends StatelessWidget {
                       key: Key('sound_row_${p.key}'),
                       selected: p.key == prayer,
                       selectedTileColor: AppColors.accentSoft,
-                      // نفس جرس الصفحة الرئيسية: يدك بالصوت أو هزاز بس
-                      leading: IconButton(
-                        key: Key('sound_bell_${p.key}'),
-                        tooltip: context.tr(
-                          s.isPrayerMuted(p.key)
-                              ? 'bell_muted_tip'
-                              : 'bell_on_tip',
-                          {'prayer': context.prayer(p)},
-                        ),
-                        icon: Icon(
-                          s.isPrayerMuted(p.key)
-                              ? Icons.notifications_off_outlined
-                              : Icons.notifications_active,
-                          color: s.isPrayerMuted(p.key)
-                              ? AppColors.textSoft
-                              : AppColors.primary,
-                        ),
-                        onPressed: () =>
-                            s.setPrayerMuted(p.key, !s.isPrayerMuted(p.key)),
-                      ),
+                      // ٢٨ ك١ (أحمد «إي شيله»): الكتم بجرس الرئيسية بس،
+                      // وهنا يبقى «صامت» و«هزاز» بالاختيار.
                       title: Text(
                         context.prayer(p),
                         style: const TextStyle(fontSize: 19),

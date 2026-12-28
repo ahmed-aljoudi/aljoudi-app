@@ -902,7 +902,7 @@ const Map<String, String> kStringsTr = {
   'kid_hello': 'Merhaba kahraman!',
   'kid_hello_sub': 'Birlikte öğrenelim ve yıldız toplayalım',
   'kid_parents_note':
-      'Ebeveynler için: bu bölüm isteğe bağlıdır, ana sayfa düzeninden gizlenebilir. Her hadis ve duanın kaynağı yazılıdır.',
+      'Ebeveynler için: bu bölüm isteğe bağlıdır, ana sayfada «Bölümler» yanındaki kalem düğmesiyle gizlenebilir. Her hadis ve duanın kaynağı yazılıdır.',
   'kid_wudu': 'Adım adım abdest',
   'kid_prayer': 'Adım adım namaz',
   'kid_surahs': 'Kısa sureler',
@@ -1210,7 +1210,7 @@ const Map<String, String> kStringsTr = {
   'dua_us_notif': 'Her cuma bize dua hatırlatması',
   'dua_us_notif_hint': 'Haftada bir, cuma ikindiden sonra. Kapatabilirsiniz.',
   'qfont_title': 'Kur\'an yazı tipi',
-  'qfont_amiri_quran': 'Amiri Quran (varsayılan)',
+  'qfont_amiri_quran': 'Amiri Quran',
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'Sade Nesih',
   'qfont_lateef': 'Lateef',
@@ -2178,4 +2178,7 @@ const Map<String, String> kStringsTr = {
   "dl_adhan_use_fajr": "Bu bir sabah ezanı. Sabah namazı için kullanılsın mı?",
   "dl_adhan_use_fajr_yes": "Evet, sabah için",
   "dl_adhan_set_fajr": "Bu ezan artık sabah namazı için.",
+  "lockscreen_stopped": "Aljoodi ekranı durdu. Başlatmak için dokunun.",
+  "lockscreen_start": "Başlat",
+  "lockscreen_last_shown": "Aljoodi ekranı en son: {time}",
 };

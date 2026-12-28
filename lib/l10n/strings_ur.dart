@@ -1209,7 +1209,7 @@ const Map<String, String> kStringsUr = {
   'dua_us_notif_hint':
       "ہفتے میں ایک بار، جمعہ کو عصر کے بعد۔ آپ اسے بند کر سکتے ہیں۔",
   'qfont_title': "قرآن کا فونٹ",
-  'qfont_amiri_quran': "امیری قرآن (طے شدہ)",
+  'qfont_amiri_quran': "امیری قرآن",
   'qfont_scheherazade': "شہرزاد",
   'qfont_naskh': "صاف نسخ",
   'qfont_lateef': "لطیف",

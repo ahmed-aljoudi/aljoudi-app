@@ -926,7 +926,7 @@ const Map<String, String> kStringsMs = {
   'kid_hello': "Hai, juara!",
   'kid_hello_sub': "Jom belajar bersama dan kumpul bintang",
   'kid_parents_note':
-      "Untuk ibu bapa: bahagian ini pilihan dan boleh disembunyikan daripada susunan skrin utama. Setiap hadis dan doa menunjukkan sumbernya.",
+      'Untuk ibu bapa: bahagian ini pilihan dan boleh disembunyikan dengan butang pensel di sebelah «Bahagian» di skrin utama. Setiap hadis dan doa menunjukkan sumbernya.',
   'kid_wudu': "Wuduk langkah demi langkah",
   'kid_prayer': "Solat langkah demi langkah",
   'kid_surahs': "Surah-surah pendek",
@@ -1247,7 +1247,7 @@ const Map<String, String> kStringsMs = {
   'dua_us_notif_hint':
       "Sekali seminggu, hari Jumaat selepas Asar. Anda boleh mematikannya.",
   'qfont_title': "Fon Al-Quran",
-  'qfont_amiri_quran': "Amiri Quran (lalai)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "Naskh Jelas",
   'qfont_lateef': "Lateef",

@@ -930,7 +930,7 @@ const Map<String, String> kStringsSo = {
   'kid_hello': "Salaan, geesi!",
   'kid_hello_sub': "Aan wada barano oo xiddigo ururinno",
   'kid_parents_note':
-      "Waalidiinta: qaybtan waa ikhtiyaari, waxaana laga qarin karaa qaabka bogga hore. Xadiis kasta iyo duco kasta ishooda ayaa la muujiyaa.",
+      'Waalidiinta: qaybtan waa ikhtiyaari, waxaana lagu qarin karaa badhanka qalinka ee ku ag yaal «Qaybaha» ee bogga hore. Xadiis kasta iyo duco kasta ishooda ayaa la muujiyaa.',
   'kid_wudu': "Weysada tallaabo tallaabo",
   'kid_prayer': "Salaadda tallaabo tallaabo",
   'kid_surahs': "Suuradaha gaagaaban",
@@ -1259,7 +1259,7 @@ const Map<String, String> kStringsSo = {
   'dua_us_notif_hint':
       "Usbuucii hal mar, Jimcaha kadib Casar. Waad demin kartaa.",
   'qfont_title': "Farta Quraanka",
-  'qfont_amiri_quran': "Amiri Quran (asal)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "Naskh cad",
   'qfont_lateef': "Lateef",

@@ -27,6 +27,23 @@ class LockScreenService {
     } catch (_) {}
   }
 
+  /// ٢٨ ك١ (أحمد): هل خدمة «شاشة الجودي» شغّالة هسه، ووقت آخر مرة ظهرت
+  /// فعلاً. بعض التلفونات تسكّرها حتى توفّر البطارية.
+  static Future<LockScreenStatus> status() async {
+    if (!SystemService.android) return const LockScreenStatus(true, null);
+    try {
+      final m = await _ch.invokeMapMethod<String, Object?>('status');
+      final last = (m?['lastShown'] as num?)?.toInt() ?? 0;
+      return LockScreenStatus(
+        m?['running'] == true,
+        last > 0 ? DateTime.fromMillisecondsSinceEpoch(last) : null,
+      );
+    } catch (_) {
+      // نسخة قديمة أو خطأ: ما نبين تنبيه غلط
+      return const LockScreenStatus(true, null);
+    }
+  }
+
   /// يشغّل أو يطفي الخدمة حسب الإعداد
   static Future<void> apply(SettingsService s) async {
     if (!SystemService.android) return;
@@ -38,4 +55,11 @@ class LockScreenService {
       }
     } catch (_) {}
   }
+}
+
+/// حالة «شاشة الجودي»: الخدمة شغّالة؟ ومتى آخر مرة ظهرت؟
+class LockScreenStatus {
+  const LockScreenStatus(this.running, this.lastShown);
+  final bool running;
+  final DateTime? lastShown;
 }

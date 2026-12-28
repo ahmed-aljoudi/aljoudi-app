@@ -1237,7 +1237,7 @@ const Map<String, String> kStringsUz = {
   'dua_us_notif_hint':
       'Haftada bir marta, Juma kuni Asrdan keyin. Uni oʻchirib qoʻyishingiz mumkin.',
   'qfont_title': 'Qurʼon shrifti',
-  'qfont_amiri_quran': 'Amiri Quran (standart)',
+  'qfont_amiri_quran': 'Amiri Quran',
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'Aniq Nasx',
   'qfont_lateef': 'Lateef',

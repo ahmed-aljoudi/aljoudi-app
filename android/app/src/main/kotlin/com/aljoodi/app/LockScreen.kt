@@ -120,6 +120,27 @@ object LockScreen {
         return e
     }
 
+    /**
+     * ٢٨ ك١ (أحمد، «تعلك بقفل الشاشة»): نجهّز المحرّك من وقت ما يكون التلفون
+     * مفتوح (تشغيل الخدمة، أو بعد فتح القفل)، حتى وقت انطفاء الشاشة ما نشغّل
+     * محرّك جديد والتلفون يحاول يرجع. إذا المحرّك انشال، يتجهّز بنفس الطريقة.
+     */
+    fun warm(ctx: Context) {
+        if (engine != null || !isOn(ctx) || !canOverlay(ctx)) return
+        try {
+            engine(ctx)
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    /** وقت آخر مرة رسمت «شاشة الجودي» فعلاً (للتطبيق يبينه بصفحتها) */
+    fun markShown(ctx: Context) {
+        try {
+            prefs(ctx).edit().putLong("flutter.lockScreenLastShown", System.currentTimeMillis()).apply()
+        } catch (ignored: Throwable) {
+        }
+    }
+
     fun releaseEngine() {
         try {
             engine?.destroy()
@@ -273,11 +294,31 @@ class LockScreenService : Service() {
         }
     }
 
+    private val warmTask = Runnable { LockScreen.warm(this) }
+
     private val screen = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) {
-            if (intent.action != Intent.ACTION_SCREEN_OFF) return
-            showLock(ctx)
+            when (intent.action) {
+                Intent.ACTION_SCREEN_OFF -> showLock(ctx)
+                // فتح القفل: نجهّز المحرّك بعد ثواني (مو وقت الرجوع)
+                Intent.ACTION_USER_PRESENT -> {
+                    main.removeCallbacks(warmTask)
+                    main.postDelayed(warmTask, 3000)
+                }
+            }
         }
+    }
+
+    /**
+     * التلفون ناقصه ذاكرة: نشيل المحرّك الثاني (والشاشة مو ظاهرة)، ويتجهّز
+     * من جديد بعد فتح القفل الجاي. ما نشيله لمجرد إن التطبيق راح للخلفية.
+     */
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        @Suppress("DEPRECATION")
+        val low = level == android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL ||
+            level >= android.content.ComponentCallbacks2.TRIM_MEMORY_MODERATE
+        if (low && !LockActivity.showing) LockScreen.releaseEngine()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -327,6 +368,7 @@ class LockScreenService : Service() {
             startForeground(LockScreen.NOTIF_ID, n)
         }
         val f = IntentFilter(Intent.ACTION_SCREEN_OFF)
+        f.addAction(Intent.ACTION_USER_PRESENT)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(screen, f, Context.RECEIVER_NOT_EXPORTED)
         } else {
@@ -334,6 +376,7 @@ class LockScreenService : Service() {
         }
         addDot()
         refresh()
+        main.postDelayed(warmTask, 2000)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -363,6 +406,7 @@ class LockScreenService : Service() {
     override fun onDestroy() {
         if (instance === this) instance = null
         main.removeCallbacks(tick)
+        main.removeCallbacks(warmTask)
         removeDot()
         try {
             unregisterReceiver(screen)
@@ -375,6 +419,64 @@ class LockScreenService : Service() {
 
 /** الشاشة نفسها: تطلع فوق القفل، والقفل يبقى مثل ما هو تحتها */
 class LockActivity : FlutterActivity() {
+    companion object {
+        /** الشاشة ظاهرة هسه (حتى ما ينشال محرّكها وهي قدّامه) */
+        @Volatile
+        var showing = false
+
+        /** إذا الشاشة ما رسمت خلال هالمدة بعد اشتغال الشاشة: تتسكّر ويبين القفل العادي */
+        const val FIRST_FRAME_MS = 2000L
+    }
+
+    private val handler = Handler(Looper.getMainLooper())
+    private var drawn = false
+
+    private val watchdog = Runnable {
+        val shown = drawn || try {
+            flutterEngine?.renderer?.isDisplayingFlutterUi == true
+        } catch (ignored: Throwable) {
+            true
+        }
+        if (!shown && !isFinishing) finish()
+    }
+
+    /** نبدي العدّ بس والشاشة شغّالة (وهي منطفية ما ترسم أصلاً) */
+    private fun startWatchdog() {
+        if (drawn) return
+        val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+        if (pm != null && !pm.isInteractive) return
+        handler.removeCallbacks(watchdog)
+        handler.postDelayed(watchdog, FIRST_FRAME_MS)
+    }
+
+    override fun onFlutterUiDisplayed() {
+        super.onFlutterUiDisplayed()
+        drawn = true
+        handler.removeCallbacks(watchdog)
+        LockScreen.markShown(this)
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) startWatchdog()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        showing = true
+    }
+
+    override fun onStop() {
+        showing = false
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacks(watchdog)
+        showing = false
+        super.onDestroy()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
@@ -473,6 +575,7 @@ class LockActivity : FlutterActivity() {
     override fun onResume() {
         super.onResume()
         if (closeIfUnlocked()) return
+        startWatchdog()
         // آخر الإعدادات والعدّاد من التطبيق
         try {
             MethodChannel(LockScreen.engine(this).dartExecutor.binaryMessenger, "aljoodi/lock_screen")

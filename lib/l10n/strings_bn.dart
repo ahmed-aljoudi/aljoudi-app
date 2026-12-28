@@ -1208,7 +1208,7 @@ const Map<String, String> kStringsBn = {
   'dua_us_notif_hint':
       "সপ্তাহে একবার, জুমার দিন আসরের পর। চাইলে বন্ধ করতে পারেন।",
   'qfont_title': "কুরআনের ফন্ট",
-  'qfont_amiri_quran': "Amiri Quran (ডিফল্ট)",
+  'qfont_amiri_quran': "Amiri Quran",
   'qfont_scheherazade': "Scheherazade",
   'qfont_naskh': "স্পষ্ট নাসখ",
   'qfont_lateef': "Lateef",

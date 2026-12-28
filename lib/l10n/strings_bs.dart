@@ -1222,7 +1222,7 @@ const Map<String, String> kStringsBs = {
   'dua_us_notif_hint':
       'Jednom sedmično, petkom poslije ikindije. Možeš ga isključiti.',
   'qfont_title': 'Font Kur\'ana',
-  'qfont_amiri_quran': 'Amiri Quran (zadano)',
+  'qfont_amiri_quran': 'Amiri Quran',
   'qfont_scheherazade': 'Scheherazade',
   'qfont_naskh': 'Jasni nesh',
   'qfont_lateef': 'Lateef',
