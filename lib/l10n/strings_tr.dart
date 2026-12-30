@@ -2181,4 +2181,9 @@ const Map<String, String> kStringsTr = {
   "lockscreen_stopped": "Aljoodi ekranı durdu. Başlatmak için dokunun.",
   "lockscreen_start": "Başlat",
   "lockscreen_last_shown": "Aljoodi ekranı en son: {time}",
+  "kids_look_title": "Çocuk köşesi görünümü",
+  "kids_look_icons": "Olduğu gibi",
+  "kids_look_day": "Sıcak çizimler",
+  "kids_look_night": "Gece çizimleri",
+  "about_dedication": "Jood'a ithaf",
 };

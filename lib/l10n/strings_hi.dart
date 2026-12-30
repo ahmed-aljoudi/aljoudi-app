@@ -2006,4 +2006,9 @@ const Map<String, String> kStringsHi = {
   "lock_dial_size": "घड़ी के अक्षरों का आकार",
   "lock_dial_colors": "घड़ी के रंग",
   "widget_left": "बाकी समय",
+  "kids_look_title": "बच्चों के कोने का रूप",
+  "kids_look_icons": "जैसा है",
+  "kids_look_day": "गर्म रंगों के चित्र",
+  "kids_look_night": "रात के चित्र",
+  "about_dedication": "जूद को समर्पित",
 };

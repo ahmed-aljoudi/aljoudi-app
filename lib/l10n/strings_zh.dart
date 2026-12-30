@@ -1794,4 +1794,9 @@ const Map<String, String> kStringsZh = {
   "lock_dial_size": "时钟文字大小",
   "lock_dial_colors": "时钟颜色",
   "widget_left": "剩余时间",
+  "kids_look_title": "儿童角外观",
+  "kids_look_icons": "保持原样",
+  "kids_look_day": "暖色插画",
+  "kids_look_night": "夜晚插画",
+  "about_dedication": "献给 Jood",
 };

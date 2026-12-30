@@ -2071,4 +2071,9 @@ const Map<String, String> kStringsTa = {
   "lock_dial_size": "கடிகார எழுத்தின் அளவு",
   "lock_dial_colors": "கடிகாரத்தின் வண்ணங்கள்",
   "widget_left": "மீதமுள்ள நேரம்",
+  "kids_look_title": "குழந்தைகள் மூலையின் தோற்றம்",
+  "kids_look_icons": "இருப்பது போல",
+  "kids_look_day": "இதமான ஓவியங்கள்",
+  "kids_look_night": "இரவு ஓவியங்கள்",
+  "about_dedication": "ஜூதுக்கு அர்ப்பணம்",
 };

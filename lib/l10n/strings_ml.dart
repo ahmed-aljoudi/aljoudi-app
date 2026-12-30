@@ -2060,4 +2060,9 @@ const Map<String, String> kStringsMl = {
   "lock_dial_size": "ക്ലോക്കിലെ എഴുത്തിന്റെ വലുപ്പം",
   "lock_dial_colors": "ക്ലോക്കിന്റെ നിറങ്ങൾ",
   "widget_left": "ബാക്കി സമയം",
+  "kids_look_title": "കുട്ടികളുടെ കോർണറിന്റെ രൂപം",
+  "kids_look_icons": "ഇപ്പോഴുള്ളതുപോലെ",
+  "kids_look_day": "ഊഷ്മള ചിത്രങ്ങൾ",
+  "kids_look_night": "രാത്രി ചിത്രങ്ങൾ",
+  "about_dedication": "ജൂദിന് സമർപ്പണം",
 };

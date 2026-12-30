@@ -2056,4 +2056,9 @@ const Map<String, String> kStringsIt = {
   "lock_dial_size": "Dimensione del testo dell'orologio",
   "lock_dial_colors": "Colori dell'orologio",
   "widget_left": "Tempo rimanente",
+  "kids_look_title": "Aspetto dell'angolo bambini",
+  "kids_look_icons": "Com’è",
+  "kids_look_day": "Disegni caldi",
+  "kids_look_night": "Disegni notturni",
+  "about_dedication": "Dedicato a Jood",
 };

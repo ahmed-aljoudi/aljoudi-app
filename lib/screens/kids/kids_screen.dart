@@ -12,6 +12,7 @@ import '../../services/quran_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/jood_art.dart';
 import '../quran/verse_sheet.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
@@ -73,6 +74,8 @@ class KidsScreen extends StatelessWidget {
               for (var i = 0; i < sections.length; i++)
                 _KidTile(
                   key: ValueKey('kid_tile_${sections[i].$1}'),
+                  id: sections[i].$1,
+                  look: AppScope.of(context).kidsLook,
                   label: context.tr('kid_${sections[i].$1}'),
                   icon: sections[i].$2,
                   color: kKidColors[i % kKidColors.length],
@@ -108,7 +111,18 @@ class KidBanner extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 150),
         child: Stack(
           children: [
-            const Positioned.fill(child: CustomPaint(painter: _SkyPainter())),
+            Positioned.fill(
+              child: switch (AppScope.of(context).kidsLook) {
+                'icons' => const CustomPaint(painter: _SkyPainter()),
+                final look => CustomPaint(
+                  key: ValueKey('kid_banner_$look'),
+                  painter: KidBannerArtPainter(
+                    night: look == 'night',
+                    rtl: Directionality.of(context) == TextDirection.rtl,
+                  ),
+                ),
+              },
+            ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 90, 28),
               child: Column(
@@ -214,11 +228,15 @@ class _SkyPainter extends CustomPainter {
 class _KidTile extends StatelessWidget {
   const _KidTile({
     super.key,
+    required this.id,
+    required this.look,
     required this.label,
     required this.icon,
     required this.color,
     required this.onTap,
   });
+  final String id;
+  final String look;
   final String label;
   final IconData icon;
   final Color color;
@@ -237,12 +255,18 @@ class _KidTile extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                width: 58,
-                height: 58,
-                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-                child: Icon(icon, color: Colors.white, size: 32),
-              ),
+              if (look == 'icons')
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    color: color,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: Colors.white, size: 32),
+                )
+              else
+                KidArt(id: id, color: color, night: look == 'night', size: 78),
               const SizedBox(height: 8),
               Flexible(
                 child: Text(

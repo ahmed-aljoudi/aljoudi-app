@@ -2039,4 +2039,9 @@ const Map<String, String> kStringsUz = {
   "lock_dial_size": "Soat yozuvi oʻlchami",
   "lock_dial_colors": "Soat ranglari",
   "widget_left": "Qolgan vaqt",
+  "kids_look_title": "Bolalar burchagi koʻrinishi",
+  "kids_look_icons": "Avvalgidek",
+  "kids_look_day": "Iliq rasmlar",
+  "kids_look_night": "Tungi rasmlar",
+  "about_dedication": "Joodga bagʻishlanadi",
 };

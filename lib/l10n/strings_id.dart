@@ -2052,4 +2052,9 @@ const Map<String, String> kStringsId = {
   "lock_dial_size": "Ukuran tulisan jam",
   "lock_dial_colors": "Warna jam",
   "widget_left": "Sisa waktu",
+  "kids_look_title": "Tampilan pojok anak",
+  "kids_look_icons": "Seperti sekarang",
+  "kids_look_day": "Gambar hangat",
+  "kids_look_night": "Gambar malam",
+  "about_dedication": "Dipersembahkan untuk Jood",
 };

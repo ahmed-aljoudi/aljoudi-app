@@ -2198,4 +2198,9 @@ const Map<String, String> kStringsCkb = {
   "lockscreen_stopped": "شاشەی ئەلجودی وەستاوە، کرتە بکە بۆ کارپێکردنی.",
   "lockscreen_start": "کارپێکردن",
   "lockscreen_last_shown": "دوایین دەرکەوتنی شاشەی ئەلجودی: {time}",
+  "kids_look_title": "شێوەی گۆشەی منداڵان",
+  "kids_look_icons": "وەک خۆی",
+  "kids_look_day": "وێنەی گەرم",
+  "kids_look_night": "وێنەی شەو",
+  "about_dedication": "پێشکەش بە جود",
 };

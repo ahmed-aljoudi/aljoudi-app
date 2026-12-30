@@ -662,6 +662,18 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// شكل ركن الأطفال: 'icons' كما هو (الأساس)، 'day' رسوم دافئة،
+  /// 'night' رسوم ليلية (أحمد ٣٠ ك١: صور لجود داخل التطبيق، كلها اختيارية)
+  String get kidsLook {
+    final v = _prefs.getString('kidsLook');
+    return const ['icons', 'day', 'night'].contains(v) ? v! : 'icons';
+  }
+
+  Future<void> setKidsLook(String v) async {
+    await _prefs.setString('kidsLook', v);
+    notifyListeners();
+  }
+
   String get countdownLook => _prefs.getString('countdownLook') ?? 'current';
   Future<void> setCountdownLook(String v) async {
     await _prefs.setString('countdownLook', v);

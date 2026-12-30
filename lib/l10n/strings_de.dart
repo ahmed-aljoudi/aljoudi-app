@@ -2072,4 +2072,9 @@ const Map<String, String> kStringsDe = {
   "lock_dial_size": "Schriftgröße der Uhr",
   "lock_dial_colors": "Farben der Uhr",
   "widget_left": "Verbleibend",
+  "kids_look_title": "Aussehen der Kinderecke",
+  "kids_look_icons": "Wie bisher",
+  "kids_look_day": "Warme Bilder",
+  "kids_look_night": "Nachtbilder",
+  "about_dedication": "Gewidmet Jood",
 };

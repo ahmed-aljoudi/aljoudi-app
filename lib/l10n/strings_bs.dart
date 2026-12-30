@@ -2019,4 +2019,9 @@ const Map<String, String> kStringsBs = {
   "lock_dial_size": "Veličina teksta sata",
   "lock_dial_colors": "Boje sata",
   "widget_left": "Preostalo vrijeme",
+  "kids_look_title": "Izgled dječijeg kutka",
+  "kids_look_icons": "Kako jeste",
+  "kids_look_day": "Tople slike",
+  "kids_look_night": "Noćne slike",
+  "about_dedication": "Posvećeno Joodu",
 };

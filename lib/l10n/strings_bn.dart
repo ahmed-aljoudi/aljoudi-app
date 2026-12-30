@@ -1997,4 +1997,9 @@ const Map<String, String> kStringsBn = {
   "lock_dial_size": "ঘড়ির লেখার আকার",
   "lock_dial_colors": "ঘড়ির রং",
   "widget_left": "বাকি সময়",
+  "kids_look_title": "শিশু কর্নারের রূপ",
+  "kids_look_icons": "যেমন আছে",
+  "kids_look_day": "উষ্ণ ছবি",
+  "kids_look_night": "রাতের ছবি",
+  "about_dedication": "জুদের জন্য উৎসর্গ",
 };

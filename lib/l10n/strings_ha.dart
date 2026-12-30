@@ -2034,4 +2034,9 @@ const Map<String, String> kStringsHa = {
   "lock_dial_size": "Girman rubutun agogo",
   "lock_dial_colors": "Launukan agogo",
   "widget_left": "Lokacin da ya rage",
+  "kids_look_title": "Kamannin kusurwar yara",
+  "kids_look_icons": "Kamar yadda yake",
+  "kids_look_day": "Zane-zane masu ɗumi",
+  "kids_look_night": "Zane-zanen dare",
+  "about_dedication": "Sadaukarwa ga Jood",
 };

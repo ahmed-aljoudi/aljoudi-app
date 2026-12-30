@@ -2075,4 +2075,9 @@ const Map<String, String> kStringsSo = {
   "lock_dial_size": "Cabbirka qoraalka saacadda",
   "lock_dial_colors": "Midabada saacadda",
   "widget_left": "Waqtiga haray",
+  "kids_look_title": "Muuqaalka geeska carruurta",
+  "kids_look_icons": "Sida uu yahay",
+  "kids_look_day": "Sawirro diiran",
+  "kids_look_night": "Sawirro habeen",
+  "about_dedication": "Loogu talagalay Jood",
 };

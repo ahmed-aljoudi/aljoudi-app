@@ -2041,4 +2041,9 @@ const Map<String, String> kStringsAr = {
   "lockscreen_stopped": "شاشة الجودي متوقفة، اضغط لتشغيلها.",
   "lockscreen_start": "تشغيل",
   "lockscreen_last_shown": "آخر ظهور لشاشة الجودي: {time}",
+  "kids_look_title": "شكل ركن الأطفال",
+  "kids_look_icons": "كما هو",
+  "kids_look_day": "رسوم دافئة",
+  "kids_look_night": "رسوم ليلية",
+  "about_dedication": "إهداء إلى جود",
 };

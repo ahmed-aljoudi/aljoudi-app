@@ -2026,4 +2026,9 @@ const Map<String, String> kStringsRu = {
   "lock_dial_size": "Размер текста часов",
   "lock_dial_colors": "Цвета часов",
   "widget_left": "Осталось",
+  "kids_look_title": "Вид детского уголка",
+  "kids_look_icons": "Как есть",
+  "kids_look_day": "Тёплые рисунки",
+  "kids_look_night": "Ночные рисунки",
+  "about_dedication": "Посвящается Джуду",
 };

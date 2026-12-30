@@ -2069,4 +2069,9 @@ const Map<String, String> kStringsFr = {
   "lock_dial_size": "Taille du texte de l'horloge",
   "lock_dial_colors": "Couleurs de l'horloge",
   "widget_left": "Temps restant",
+  "kids_look_title": "Apparence du coin des enfants",
+  "kids_look_icons": "Tel quel",
+  "kids_look_day": "Dessins chaleureux",
+  "kids_look_night": "Dessins de nuit",
+  "about_dedication": "Dédié à Jood",
 };

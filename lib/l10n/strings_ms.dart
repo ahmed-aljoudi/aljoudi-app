@@ -2056,4 +2056,9 @@ const Map<String, String> kStringsMs = {
   "lock_dial_size": "Saiz tulisan jam",
   "lock_dial_colors": "Warna jam",
   "widget_left": "Baki masa",
+  "kids_look_title": "Rupa sudut kanak-kanak",
+  "kids_look_icons": "Seperti sedia ada",
+  "kids_look_day": "Lukisan hangat",
+  "kids_look_night": "Lukisan malam",
+  "about_dedication": "Didedikasikan untuk Jood",
 };

@@ -2042,4 +2042,9 @@ const Map<String, String> kStringsSw = {
   "lock_dial_size": "Ukubwa wa maandishi ya saa",
   "lock_dial_colors": "Rangi za saa",
   "widget_left": "Muda uliobaki",
+  "kids_look_title": "Mwonekano wa kona ya watoto",
+  "kids_look_icons": "Kama ilivyo",
+  "kids_look_day": "Michoro ya joto",
+  "kids_look_night": "Michoro ya usiku",
+  "about_dedication": "Imetolewa kwa Jood",
 };

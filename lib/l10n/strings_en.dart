@@ -2103,4 +2103,9 @@ const Map<String, String> kStringsEn = {
   "lockscreen_stopped": "The Aljoodi screen has stopped. Tap to start it.",
   "lockscreen_start": "Start",
   "lockscreen_last_shown": "Aljoodi screen last shown: {time}",
+  "kids_look_title": "Kids corner look",
+  "kids_look_icons": "As it is",
+  "kids_look_day": "Warm drawings",
+  "kids_look_night": "Night drawings",
+  "about_dedication": "Dedicated to Jood",
 };

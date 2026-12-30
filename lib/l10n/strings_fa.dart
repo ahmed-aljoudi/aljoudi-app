@@ -1995,4 +1995,9 @@ const Map<String, String> kStringsFa = {
   "lock_dial_size": "اندازهٔ نوشتهٔ ساعت",
   "lock_dial_colors": "رنگ‌های ساعت",
   "widget_left": "زمان باقی‌مانده",
+  "kids_look_title": "ظاهر گوشهٔ کودکان",
+  "kids_look_icons": "همان‌طور که هست",
+  "kids_look_day": "نقاشی‌های گرم",
+  "kids_look_night": "نقاشی‌های شب",
+  "about_dedication": "تقدیم به جود",
 };

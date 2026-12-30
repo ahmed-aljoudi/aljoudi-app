@@ -617,6 +617,10 @@ class _LookPage extends StatelessWidget {
             ],
           ),
           _Group(
+            title: context.tr('kids_look_title'),
+            children: const [KidsLookChooser()],
+          ),
+          _Group(
             title: context.tr('cd_look_title'),
             children: [
               Padding(

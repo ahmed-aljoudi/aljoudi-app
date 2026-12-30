@@ -1997,4 +1997,9 @@ const Map<String, String> kStringsUr = {
   "lock_dial_size": "گھڑی کی تحریر کا سائز",
   "lock_dial_colors": "گھڑی کے رنگ",
   "widget_left": "باقی وقت",
+  "kids_look_title": "بچوں کے گوشے کی شکل",
+  "kids_look_icons": "جیسا ہے",
+  "kids_look_day": "گرم تصویریں",
+  "kids_look_night": "رات کی تصویریں",
+  "about_dedication": "جود کے نام",
 };

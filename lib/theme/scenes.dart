@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'jood_scenes.dart';
+
 /// خلفيات الواجهة: مشاهد جوامع مرسومة بالكود (بدون صور، فحجمها صفر تقريباً).
 /// كلها اختيارية، والافتراضي بدون خلفية.
 ///
@@ -35,6 +37,15 @@ enum SceneKind {
 
   /// رواق أقواس بيضاء بتفاصيل ذهبية، وممشى مزخرف على بحر هادي وسما صافية
   seaside,
+
+  /// جبل الجودي وسفينة مستقرّة فوقه (رسوم «الجودي» لجود)
+  judi,
+
+  /// فوانيس معلّقة مضوية
+  lanterns,
+
+  /// زخرفة نجمية ثمانية
+  pattern,
 }
 
 class MosqueScene {
@@ -89,6 +100,87 @@ class MosqueScene {
 }
 
 const List<MosqueScene> kScenes = [
+  // ---- رسوم «الجودي» لجود (أحمد ٣٠ ك١)، بألوان دافئة ----
+  MosqueScene(
+    id: 'judi_sunrise',
+    nameAr: 'جبل الجودي عند الشروق',
+    nameEn: 'Mount Judi at sunrise',
+    kind: SceneKind.judi,
+    skyTop: Color(0xFFE97A55),
+    skyMid: Color(0xFFF5A36A),
+    skyBottom: Color(0xFFFCE0B8),
+    wall: Color(0xFF9C4E5E),
+    wallShade: Color(0xFFD98E8C),
+    glow: Color(0xFFFFD27A),
+    domeColor: Color(0xFF7A4528),
+  ),
+  MosqueScene(
+    id: 'judi_dusk',
+    nameAr: 'جبل الجودي عند المغرب',
+    nameEn: 'Mount Judi at dusk',
+    kind: SceneKind.judi,
+    skyTop: Color(0xFF2F2756),
+    skyMid: Color(0xFF9A4F7E),
+    skyBottom: Color(0xFFF0A36F),
+    wall: Color(0xFF3C2A55),
+    wallShade: Color(0xFF6E4673),
+    glow: Color(0xFFFFC27A),
+    domeColor: Color(0xFF5E3B26),
+    stars: true,
+  ),
+  MosqueScene(
+    id: 'lanterns_rose',
+    nameAr: 'فوانيس وردية',
+    nameEn: 'Rose lanterns',
+    kind: SceneKind.lanterns,
+    skyTop: Color(0xFFF08C7A),
+    skyMid: Color(0xFFF6B38E),
+    skyBottom: Color(0xFFFDE3C6),
+    wall: Color(0xFFD9653B),
+    wallShade: Color(0xFFB8455A),
+    glow: Color(0xFFFFE08A),
+    domeColor: Color(0xFFE8A33D),
+  ),
+  MosqueScene(
+    id: 'lanterns_night',
+    nameAr: 'فوانيس الليل',
+    nameEn: 'Night lanterns',
+    kind: SceneKind.lanterns,
+    skyTop: Color(0xFF1F1B3F),
+    skyMid: Color(0xFF3E2C66),
+    skyBottom: Color(0xFF6C3F72),
+    wall: Color(0xFFE08A3A),
+    wallShade: Color(0xFF8C4A6E),
+    glow: Color(0xFFFFE6A0),
+    domeColor: Color(0xFFC9563F),
+    stars: true,
+  ),
+  MosqueScene(
+    id: 'pattern_amber',
+    nameAr: 'زخرفة كهرمانية',
+    nameEn: 'Amber pattern',
+    kind: SceneKind.pattern,
+    skyTop: Color(0xFFC8662F),
+    skyMid: Color(0xFFE89A45),
+    skyBottom: Color(0xFFF6C66A),
+    wall: Color(0xFFFFF2D8),
+    wallShade: Color(0xFF9A4A22),
+    glow: Color(0xFFFFE9B5),
+    domeColor: Color(0xFFFFFFFF),
+  ),
+  MosqueScene(
+    id: 'pattern_rose',
+    nameAr: 'زخرفة وردية',
+    nameEn: 'Rose pattern',
+    kind: SceneKind.pattern,
+    skyTop: Color(0xFFB8455A),
+    skyMid: Color(0xFFE27C8C),
+    skyBottom: Color(0xFFF7B9A6),
+    wall: Color(0xFFFFEFF0),
+    wallShade: Color(0xFF7E2E45),
+    glow: Color(0xFFFFE0C2),
+    domeColor: Color(0xFFFFD27A),
+  ),
   // الأولى: رسمنا إحنا بالكود على فكرة جامع أبيض على البحر
   MosqueScene(
     id: 'seaside_white_gold',
@@ -376,6 +468,15 @@ class ScenePainter extends CustomPainter {
         sc.kind == SceneKind.interior ||
         sc.kind == SceneKind.meadow ||
         sc.kind == SceneKind.seaside;
+    final jood =
+        sc.kind == SceneKind.judi ||
+        sc.kind == SceneKind.lanterns ||
+        sc.kind == SceneKind.pattern;
+    if (jood) {
+      paintJoodScene(canvas, size, sc);
+      _finish(canvas, size);
+      return;
+    }
     if (sc.stars) real ? _nightSky(canvas, size) : _stars(canvas, size);
     if (sc.sun) {
       _sunAndClouds(
@@ -419,6 +520,10 @@ class ScenePainter extends CustomPainter {
       case SceneKind.seaside:
         _seaside(canvas, size);
         _finish(canvas, size);
+        return;
+      case SceneKind.judi:
+      case SceneKind.lanterns:
+      case SceneKind.pattern:
         return;
     }
     _floor(canvas, size, ground, w);

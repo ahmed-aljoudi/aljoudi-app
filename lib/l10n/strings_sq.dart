@@ -2033,4 +2033,9 @@ const Map<String, String> kStringsSq = {
   "lock_dial_size": "Madhësia e shkrimit të orës",
   "lock_dial_colors": "Ngjyrat e orës",
   "widget_left": "Koha e mbetur",
+  "kids_look_title": "Pamja e këndit të fëmijëve",
+  "kids_look_icons": "Siç është",
+  "kids_look_day": "Vizatime të ngrohta",
+  "kids_look_night": "Vizatime nate",
+  "about_dedication": "Kushtuar Jood-it",
 };

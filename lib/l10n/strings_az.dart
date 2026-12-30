@@ -2016,4 +2016,9 @@ const Map<String, String> kStringsAz = {
   "lock_dial_size": "Saatın yazı ölçüsü",
   "lock_dial_colors": "Saatın rəngləri",
   "widget_left": "Qalan vaxt",
+  "kids_look_title": "Uşaq guşəsinin görünüşü",
+  "kids_look_icons": "Olduğu kimi",
+  "kids_look_day": "İsti rəsmlər",
+  "kids_look_night": "Gecə rəsmləri",
+  "about_dedication": "Jood üçün ithaf",
 };

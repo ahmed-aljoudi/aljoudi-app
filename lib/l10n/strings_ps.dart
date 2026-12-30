@@ -1987,4 +1987,9 @@ const Map<String, String> kStringsPs = {
   "lock_dial_size": "د ساعت د لیکنې اندازه",
   "lock_dial_colors": "د ساعت رنګونه",
   "widget_left": "پاتې وخت",
+  "kids_look_title": "د ماشومانو د کونج بڼه",
+  "kids_look_icons": "لکه څنګه چې دی",
+  "kids_look_day": "تاوده انځورونه",
+  "kids_look_night": "د شپې انځورونه",
+  "about_dedication": "جود ته ډالۍ",
 };

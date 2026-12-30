@@ -2056,4 +2056,9 @@ const Map<String, String> kStringsEs = {
   "lock_dial_size": "Tamaño del texto del reloj",
   "lock_dial_colors": "Colores del reloj",
   "widget_left": "Tiempo restante",
+  "kids_look_title": "Aspecto del rincón infantil",
+  "kids_look_icons": "Como está",
+  "kids_look_day": "Dibujos cálidos",
+  "kids_look_night": "Dibujos nocturnos",
+  "about_dedication": "Dedicado a Jood",
 };

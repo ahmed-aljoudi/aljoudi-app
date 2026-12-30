@@ -6,6 +6,7 @@ import '../../services/settings_service.dart';
 import '../../services/user_background.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/scenes.dart';
+import '../../widgets/jood_art.dart';
 import '../../widgets/common.dart';
 import '../../widgets/rainbow_picker.dart';
 import '../../widgets/app_bar.dart';
@@ -375,6 +376,95 @@ class SceneChooser extends StatelessWidget {
           _MyPhotoTile(s: s),
           for (final sc in kScenes)
             tile(sc.id, context.isAr ? sc.nameAr : sc.nameEn, SceneView(sc)),
+        ],
+      ),
+    );
+  }
+}
+
+/// شكل ركن الأطفال: كما هو (الأساس)، رسوم دافئة، رسوم ليلية.
+/// كل خيار بصورته حتى يشوف الشكل قبل ما يختار.
+class KidsLookChooser extends StatelessWidget {
+  const KidsLookChooser({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    Widget tile(String id, Widget preview) {
+      final selected = s.kidsLook == id;
+      final name = context.tr('kids_look_$id');
+      return Semantics(
+        button: true,
+        selected: selected,
+        label: name,
+        child: InkWell(
+          key: ValueKey('kids_look_$id'),
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => s.setKidsLook(id),
+          child: SizedBox(
+            width: 100,
+            child: Column(
+              children: [
+                Container(
+                  width: 88,
+                  height: 88,
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: selected
+                          ? AppColors.primary
+                          : AppColors.accentSoft,
+                      width: selected ? 3 : 1,
+                    ),
+                  ),
+                  child: preview,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  name,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    const c = Color(0xFFF5B041);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 14),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 10,
+        alignment: WrapAlignment.center,
+        children: [
+          tile(
+            'icons',
+            Center(
+              child: Container(
+                width: 58,
+                height: 58,
+                decoration: const BoxDecoration(
+                  color: c,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.front_hand_rounded,
+                  color: Colors.white,
+                  size: 32,
+                ),
+              ),
+            ),
+          ),
+          tile('day', const KidArt(id: 'duas', color: c, size: 78)),
+          tile(
+            'night',
+            const KidArt(id: 'duas', color: c, night: true, size: 78),
+          ),
         ],
       ),
     );
