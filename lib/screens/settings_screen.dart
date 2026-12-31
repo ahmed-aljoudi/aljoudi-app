@@ -52,6 +52,67 @@ class SettingsScreen extends StatelessWidget {
           // ---------------- نهاري / ليلي ----------------
           const _ThemeCard(),
 
+          // ---------------- اللغة والخط ----------------
+          // أحمد ٣١ ك١: «ضروري تكون واضحه»: المجموعة صعدت لفوق، والصف بأيقونة
+          // الكرة الأرضية، وعنوانه بلغة التطبيق وبالإنكليزي حتى اللي غيّر
+          // اللغة بالغلط يلكاه
+          _Group(
+            title: context.tr('st_g_lang'),
+            children: [
+              _HubRow(
+                key: const ValueKey('st_language_row'),
+                icon: Icons.language_rounded,
+                tint: const Color(0xFF4E8FBF),
+                title: lang.code == 'en'
+                    ? context.tr('st_language')
+                    : '${context.tr('st_language')} · Language',
+                value: lang.nativeName,
+                onTap: () async {
+                  final i = await pickLanguage(context, lang);
+                  if (i != null) {
+                    await s.setLanguage(kLanguages[i].code);
+                    await NotificationService.reschedule(s);
+                  }
+                },
+              ),
+              _HubRow(
+                icon: Icons.format_size_rounded,
+                tint: const Color(0xFFC2668A),
+                title: context.tr('st_font'),
+                page: const _FontPage(),
+              ),
+              // يفتح تطبيق البريد عنده لرسالة إلنا (أحمد فكرة ١٨: «موافق»)
+              _HubRow(
+                key: const ValueKey('suggest_translation'),
+                icon: Icons.rate_review_rounded,
+                tint: const Color(0xFF6F8A9E),
+                title: context.tr('suggest_tr_title'),
+                subtitle: context.tr('suggest_tr_hint'),
+                onTap: () async {
+                  final subject = Uri.encodeComponent(
+                    '${context.tr('suggest_tr_title')} (${lang.nativeName})',
+                  );
+                  final ok = await ShareService.openUrl(
+                    'mailto:${AppConfig.contactEmail}?subject=$subject',
+                  );
+                  if (!ok && context.mounted) {
+                    showSnack(context, context.tr('contact_link_failed'));
+                  }
+                },
+              ),
+              // قارئ الشاشة يقرأ العدد والقبلة: اختياري ومطفأ بالأصل (فكرة ١٢)
+              _HubSwitch(
+                key: const ValueKey('speak_a11y'),
+                icon: Icons.record_voice_over_rounded,
+                tint: const Color(0xFF3F8F7A),
+                title: context.tr('a11y_speak_title'),
+                subtitle: context.tr('a11y_speak_hint'),
+                value: s.speakA11y,
+                onChanged: s.setSpeakA11y,
+              ),
+            ],
+          ),
+
           // ---------------- الألوان والشكل ----------------
           _Group(
             title: context.tr('st_g_look'),
@@ -165,66 +226,6 @@ class SettingsScreen extends StatelessWidget {
                   page: const ReliabilityScreen(),
                 ),
               ],
-            ],
-          ),
-
-          // ---------------- اللغة والخط ----------------
-          _Group(
-            title: context.tr('st_g_lang'),
-            children: [
-              _HubRow(
-                icon: Icons.translate_rounded,
-                tint: const Color(0xFF4E8FBF),
-                title: context.tr('st_language'),
-                value: lang.nativeName,
-                onTap: () async {
-                  final i = await pickOption(
-                    context,
-                    context.tr('st_language'),
-                    [for (final l in kLanguages) l.nativeName],
-                    kLanguages.indexOf(lang),
-                  );
-                  if (i != null) {
-                    await s.setLanguage(kLanguages[i].code);
-                    await NotificationService.reschedule(s);
-                  }
-                },
-              ),
-              _HubRow(
-                icon: Icons.format_size_rounded,
-                tint: const Color(0xFFC2668A),
-                title: context.tr('st_font'),
-                page: const _FontPage(),
-              ),
-              // يفتح تطبيق البريد عنده لرسالة إلنا (أحمد فكرة ١٨: «موافق»)
-              _HubRow(
-                key: const ValueKey('suggest_translation'),
-                icon: Icons.rate_review_rounded,
-                tint: const Color(0xFF6F8A9E),
-                title: context.tr('suggest_tr_title'),
-                subtitle: context.tr('suggest_tr_hint'),
-                onTap: () async {
-                  final subject = Uri.encodeComponent(
-                    '${context.tr('suggest_tr_title')} (${lang.nativeName})',
-                  );
-                  final ok = await ShareService.openUrl(
-                    'mailto:${AppConfig.contactEmail}?subject=$subject',
-                  );
-                  if (!ok && context.mounted) {
-                    showSnack(context, context.tr('contact_link_failed'));
-                  }
-                },
-              ),
-              // قارئ الشاشة يقرأ العدد والقبلة: اختياري ومطفأ بالأصل (فكرة ١٢)
-              _HubSwitch(
-                key: const ValueKey('speak_a11y'),
-                icon: Icons.record_voice_over_rounded,
-                tint: const Color(0xFF3F8F7A),
-                title: context.tr('a11y_speak_title'),
-                subtitle: context.tr('a11y_speak_hint'),
-                value: s.speakA11y,
-                onChanged: s.setSpeakA11y,
-              ),
             ],
           ),
 
@@ -763,6 +764,111 @@ class _FontPage extends StatelessWidget {
 }
 
 /// قائمة اختيار بسيطة من الأسفل، ترجع رقم الاختيار
+/// اختيار لغة التطبيق: كل لغة مكتوبة بحروفها هي (Türkçe، हिन्दी، اردو)،
+/// وتحتها اسمها بلغة التطبيق (عربي أو إنكليزي)، والمختارة معلّمة.
+/// (أحمد ٣١ ك١: «مو بلعربي تكتب تركي لا خليها بلغتهم»)
+Future<int?> pickLanguage(BuildContext context, AppLanguage current) {
+  final ar = context.isAr;
+  return showModalBottomSheet<int>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    backgroundColor: AppColors.surface,
+    builder: (ctx) => SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(ctx).size.height * 0.85,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.language_rounded, color: AppColors.primary),
+                const SizedBox(width: 8),
+                Text(
+                  ctx.tr('st_language'),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                itemCount: kLanguages.length,
+                itemBuilder: (_, i) {
+                  final l = kLanguages[i];
+                  final on = l.code == current.code;
+                  final other = (ar
+                      ? kLanguageNamesAr
+                      : kLanguageNamesEn)[l.code];
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Material(
+                      color: on
+                          ? AppColors.accent.withValues(alpha: 0.14)
+                          : Colors.transparent,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: BorderSide(
+                          color: on
+                              ? AppColors.accent
+                              : AppColors.textSoft.withValues(alpha: 0.18),
+                        ),
+                      ),
+                      child: ListTile(
+                        key: ValueKey('lang_${l.code}'),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 4,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        title: Text(
+                          l.nativeName,
+                          style: TextStyle(
+                            fontSize: 21,
+                            fontWeight: on ? FontWeight.w700 : FontWeight.w500,
+                          ),
+                        ),
+                        subtitle: other == null || other == l.nativeName
+                            ? null
+                            : Text(
+                                other,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: AppColors.textSoft,
+                                ),
+                              ),
+                        trailing: on
+                            ? Icon(
+                                Icons.check_circle,
+                                color: AppColors.accent,
+                                size: 28,
+                              )
+                            : null,
+                        onTap: () => Navigator.pop(ctx, i),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 Future<int?> pickOption(
   BuildContext context,
   String title,

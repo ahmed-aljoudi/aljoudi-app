@@ -83,6 +83,68 @@ const List<AppLanguage> kLanguages = [
   AppLanguage('it', 'Italiano', rtl: false),
 ];
 
+/// اسم كل لغة بالعربي، يطلع صغير تحت اسمها الأصلي بقائمة اختيار اللغة
+const Map<String, String> kLanguageNamesAr = {
+  'ar': 'العربية',
+  'en': 'الإنكليزية',
+  'ckb': 'الكردية (السورانية)',
+  'tr': 'التركية',
+  'ur': 'الأردية',
+  'fa': 'الفارسية',
+  'id': 'الإندونيسية',
+  'ms': 'الملايوية',
+  'bn': 'البنغالية',
+  'hi': 'الهندية',
+  'fr': 'الفرنسية',
+  'de': 'الألمانية',
+  'es': 'الإسبانية',
+  'ru': 'الروسية',
+  'so': 'الصومالية',
+  'ha': 'الهوسا',
+  'sw': 'السواحلية',
+  'pt': 'البرتغالية',
+  'zh': 'الصينية (المبسطة)',
+  'uz': 'الأوزبكية',
+  'ps': 'البشتو',
+  'az': 'الأذربيجانية',
+  'ml': 'المالايالامية',
+  'ta': 'التاميلية',
+  'sq': 'الألبانية',
+  'bs': 'البوسنية',
+  'it': 'الإيطالية',
+};
+
+/// اسم كل لغة بالإنكليزي، تحت اسمها الأصلي لما التطبيق مو بالعربي
+const Map<String, String> kLanguageNamesEn = {
+  'ar': 'Arabic',
+  'en': 'English',
+  'ckb': 'Kurdish (Sorani)',
+  'tr': 'Turkish',
+  'ur': 'Urdu',
+  'fa': 'Persian',
+  'id': 'Indonesian',
+  'ms': 'Malay',
+  'bn': 'Bengali',
+  'hi': 'Hindi',
+  'fr': 'French',
+  'de': 'German',
+  'es': 'Spanish',
+  'ru': 'Russian',
+  'so': 'Somali',
+  'ha': 'Hausa',
+  'sw': 'Swahili',
+  'pt': 'Portuguese',
+  'zh': 'Chinese (Simplified)',
+  'uz': 'Uzbek',
+  'ps': 'Pashto',
+  'az': 'Azerbaijani',
+  'ml': 'Malayalam',
+  'ta': 'Tamil',
+  'sq': 'Albanian',
+  'bs': 'Bosnian',
+  'it': 'Italian',
+};
+
 /// نصوص الشاشات الأصلية (strings_core_*) + نصوص الإضافات الجديدة (strings_*)
 const Map<String, Map<String, String>> _tables = {
   'ar': {...kCoreStringsAr, ...kStringsAr},
