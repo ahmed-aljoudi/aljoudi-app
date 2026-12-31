@@ -9,7 +9,6 @@ import 'package:aljoodi/services/quran_text_api.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/services/tajweed.dart';
 import 'package:aljoodi/screens/kids/kids_screen.dart';
-import 'package:aljoodi/screens/about_screen.dart';
 import 'package:aljoodi/screens/settings/appearance_screen.dart';
 import 'package:aljoodi/widgets/dedication_card.dart';
 import 'package:flutter/services.dart';
@@ -206,21 +205,6 @@ void main() {
       );
     });
   }
-
-  // صفحة «عن التطبيق» بالإهداء (الصيغة الأولى)
-  testWidgets('jood_about', (t) async {
-    await shot(
-      t,
-      'jood_about',
-      {'colorTheme': 'teal'},
-      const AboutScreen(),
-      size: const Size(360, 760),
-      before: (t) async {
-        expect(find.byKey(const ValueKey('dedication_card')), findsOneWidget);
-        expect(find.text('إهداء إلى جود'), findsOneWidget);
-      },
-    );
-  });
 
   // الصيغ الثلاث للإهداء، وحدة تحت الثانية (يختار منها أحمد)
   testWidgets('jood_dedication_options', (t) async {

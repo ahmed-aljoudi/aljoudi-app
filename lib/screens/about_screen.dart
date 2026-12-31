@@ -7,7 +7,6 @@ import '../services/app_info.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
-import '../widgets/dedication_card.dart';
 import '../widgets/app_bar.dart';
 import '../widgets/mini_player.dart';
 
@@ -50,10 +49,17 @@ class AboutScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 16, color: AppColors.textSoft),
           ),
-          const SizedBox(height: 14),
-          // الإهداء لجود (أحمد ٣٠ ك١): لوحة مرسومة ويّا سطر الصدقة الجارية
-          const DedicationCard(),
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
+          Text(
+            context.tr('about_sadaqa_line'),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              height: 1.6,
+              color: AppColors.textSoft,
+            ),
+          ),
+          const SizedBox(height: 12),
           Center(
             child: FilledButton.icon(
               key: const ValueKey('about_rate'),
