@@ -158,46 +158,78 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
     );
   }
 
-  Widget _groupTitle(BuildContext context, AdhkarGroup g, {int? count}) =>
-      Padding(
+  Widget _groupTitle(BuildContext context, AdhkarGroup g, {int? count}) {
+    final title = Text(
+      context.tr(AdhkarMenuScreen._groupKeys[g]!),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: 19,
+        fontWeight: FontWeight.w700,
+        color: AppColors.primary,
+      ),
+    );
+    if (count == null) {
+      return Padding(
         padding: const EdgeInsets.fromLTRB(22, 18, 12, 8),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                context.tr(AdhkarMenuScreen._groupKeys[g]!),
-                style: TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
-            // «عرض الكل»: يفتح كل أقسام المجموعة بصفحة وحدة، حتى اللي ما يعرف
-            // يسحب الصف يلكاها. (فحص ٣١ ك١: بعرض ٣٦٠ چانت تنقص «عرض الكـ»،
-            // فالزر هسه ياخذ نص السطر بدل الخُمسين)
-            if (count != null)
-              Flexible(
-                child: TextButton.icon(
-                  key: Key('see_all_${g.name}'),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => AdhkarGroupScreen(group: g),
-                    ),
-                  ),
-                  iconAlignment: IconAlignment.end,
-                  icon: const GoChevron(),
-                  label: Text(
-                    context.tr('adhkar_see_all', {'n': context.num(count)}),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ),
-          ],
-        ),
+        child: Align(alignment: AlignmentDirectional.centerStart, child: title),
       );
+    }
+    final label = context.tr('adhkar_see_all', {'n': context.num(count)});
+    final button = TextButton.icon(
+      key: Key('see_all_${g.name}'),
+      onPressed: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => AdhkarGroupScreen(group: g))),
+      iconAlignment: IconAlignment.end,
+      icon: const GoChevron(),
+      label: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontWeight: FontWeight.w700),
+      ),
+    );
+    // «عرض الكل»: يفتح كل أقسام المجموعة بصفحة وحدة، حتى اللي ما يعرف يسحب
+    // الصف يلكاها. فحص ٣١ ك١: بعرض ٣٢٠-٣٦٠ چانت تنقص «عرض الكـ». هسه الزر
+    // ياخذ عرضه كامل والعنوان ينزل لسطرين، وإذا ما يبقى للعنوان ١١٠ نقطة
+    // (لغة طويلة أو خط كبير) ينزل لسطر تحت العنوان بطرف السطر.
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(22, 18, 12, 8),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final tp = TextPainter(
+            text: TextSpan(
+              text: label,
+              style: DefaultTextStyle.of(context).style
+                  .merge(Theme.of(context).textTheme.labelLarge)
+                  .copyWith(fontWeight: FontWeight.w700),
+            ),
+            textDirection: Directionality.of(context),
+            textScaler: MediaQuery.textScalerOf(context),
+            maxLines: 1,
+          )..layout();
+          final need = tp.width + 24 + 8 + 28;
+          tp.dispose();
+          if (need <= c.maxWidth - 110) {
+            return Row(
+              children: [
+                Expanded(child: title),
+                button,
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              title,
+              Align(alignment: AlignmentDirectional.centerEnd, child: button),
+            ],
+          );
+        },
+      ),
+    );
+  }
 
   List<Widget> _cardsGroup(BuildContext context, AdhkarGroup g) {
     final list = cardsOf(g);
