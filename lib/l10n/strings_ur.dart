@@ -1738,8 +1738,9 @@ const Map<String, String> kStringsUr = {
       "ہوم پر «آج کی دعا» کے اوپر بٹن: آپ کے حال کے مطابق آیات، دعائیں اور حدیث",
   "heart_ayat": "آیات",
   "heart_duas": "دعائیں اور اذکار",
-  "heart_hadith": "حدیث",
+  "heart_hadith": "احادیث",
   "heart_part_of": "حدیث سے",
+  "heart_enc_source": "ماخذ: اسلامی مواد کا انسائیکلوپیڈیا (islamenc.com)",
   "heart_sources":
       "آیات الجودی کے مصحف کے متن سے، اور دعائیں اور احادیث سنت کی کتابوں سے نمبروں کے ساتھ۔",
   "heart_worried": "پریشان",

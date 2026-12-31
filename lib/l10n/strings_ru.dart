@@ -1763,6 +1763,7 @@ const Map<String, String> kStringsRu = {
   "heart_duas": "Дуа и зикры",
   "heart_hadith": "Хадис",
   "heart_part_of": "Из хадиса",
+  "heart_enc_source": "Источник: Энциклопедия исламского контента (islamenc.com)",
   "heart_sources":
       "Аяты из текста Мусхафа в Aljoodi, дуа и хадисы из книг Сунны с номерами.",
   "heart_worried": "Озабочен",

@@ -1788,6 +1788,7 @@ const Map<String, String> kStringsId = {
   "heart_duas": "Doa dan zikir",
   "heart_hadith": "Hadis",
   "heart_part_of": "Dari sebuah hadis",
+  "heart_enc_source": "Sumber: Ensiklopedia Konten Islam (islamenc.com)",
   "heart_sources":
       "Ayat dari teks Mushaf Aljoodi; doa dan hadis dari kitab-kitab Sunnah beserta nomornya.",
   "heart_worried": "Gelisah",

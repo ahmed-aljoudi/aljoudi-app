@@ -1810,6 +1810,7 @@ const Map<String, String> kStringsSo = {
   "heart_duas": "Ducooyin iyo dikri",
   "heart_hadith": "Xadiis",
   "heart_part_of": "Xadiis ka mid ah",
+  "heart_enc_source": "Isha: Encyclopedia-da Waxyaabaha Islaamka (islamenc.com)",
   "heart_sources":
       "Aayaduhu waxay ka yimaadeen qoraalka Mushafka Aljoodi; ducooyinka iyo xadiisyada kutubta Sunnada iyo lambarradooda.",
   "heart_worried": "Walwalsan",

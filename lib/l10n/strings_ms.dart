@@ -1793,6 +1793,7 @@ const Map<String, String> kStringsMs = {
   "heart_duas": "Doa dan zikir",
   "heart_hadith": "Hadis",
   "heart_part_of": "Daripada hadis",
+  "heart_enc_source": "Sumber: Ensiklopedia Kandungan Islam (islamenc.com)",
   "heart_sources":
       "Ayat daripada teks Mushaf Aljoodi; doa dan hadis daripada kitab Sunnah beserta nombornya.",
   "heart_worried": "Risau",

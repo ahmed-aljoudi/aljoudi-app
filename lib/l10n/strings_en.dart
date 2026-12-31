@@ -1686,6 +1686,7 @@ const Map<String, String> kStringsEn = {
   "heart_duas": "Duas and dhikr",
   "heart_hadith": "Hadith",
   "heart_part_of": "From a hadith",
+  "heart_enc_source": "Source: Islamic Content Encyclopedia (islamenc.com)",
   "heart_sources":
       "Ayat are from the Aljoodi mushaf text; duas and hadith from the Sunnah books, with their numbers.",
   "heart_worried": "Worried",

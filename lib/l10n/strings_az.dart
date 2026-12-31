@@ -1755,6 +1755,7 @@ const Map<String, String> kStringsAz = {
   "heart_duas": "Dualar və zikrlər",
   "heart_hadith": "Hədis",
   "heart_part_of": "Hədisdən",
+  "heart_enc_source": "Mənbə: İslami Məzmun Ensiklopediyası (islamenc.com)",
   "heart_sources":
       "Ayələr «Əl-Cudi» Mushafının mətnindəndir, dualar və hədislər sünnə kitablarından nömrələri ilə.",
   "heart_worried": "Qəmgin",

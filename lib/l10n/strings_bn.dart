@@ -1740,6 +1740,7 @@ const Map<String, String> kStringsBn = {
   "heart_duas": "দোয়া ও জিকির",
   "heart_hadith": "হাদিস",
   "heart_part_of": "হাদিসের অংশ",
+  "heart_enc_source": "উৎস: ইসলামিক কনটেন্ট এনসাইক্লোপিডিয়া (islamenc.com)",
   "heart_sources":
       "আয়াত আল-জুদির মুসহাফের পাঠ থেকে, দোয়া ও হাদিস সুন্নাহর কিতাব থেকে নম্বরসহ।",
   "heart_worried": "দুশ্চিন্তাগ্রস্ত",

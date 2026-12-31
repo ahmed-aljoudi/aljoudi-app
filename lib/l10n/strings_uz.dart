@@ -1774,6 +1774,7 @@ const Map<String, String> kStringsUz = {
   "heart_duas": "Duolar va zikrlar",
   "heart_hadith": "Hadis",
   "heart_part_of": "Hadisdan",
+  "heart_enc_source": "Manba: Islomiy kontent ensiklopediyasi (islamenc.com)",
   "heart_sources":
       "Oyatlar Aljoodi Mushafi matnidan, duolar va hadislar sunnat kitoblaridan raqamlari bilan.",
   "heart_worried": "Tashvishda",

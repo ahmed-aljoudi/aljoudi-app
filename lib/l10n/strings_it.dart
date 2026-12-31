@@ -1793,6 +1793,7 @@ const Map<String, String> kStringsIt = {
   "heart_duas": "Suppliche e dhikr",
   "heart_hadith": "Hadith",
   "heart_part_of": "Da un hadith",
+  "heart_enc_source": "Fonte: Enciclopedia dei contenuti islamici (islamenc.com)",
   "heart_sources":
       "I versetti vengono dal testo del Mushaf di Aljoodi; suppliche e hadith dai libri della Sunna, con i numeri.",
   "heart_worried": "Preoccupato",

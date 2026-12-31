@@ -1781,6 +1781,7 @@ const Map<String, String> kStringsSw = {
   "heart_duas": "Dua na dhikri",
   "heart_hadith": "Hadithi",
   "heart_part_of": "Kutoka hadithi",
+  "heart_enc_source": "Chanzo: Ensaiklopidia ya Maudhui ya Kiislamu (islamenc.com)",
   "heart_sources":
       "Aya ni kutoka maandishi ya Msahafu wa Aljoodi; dua na hadithi kutoka vitabu vya Sunna pamoja na namba zake.",
   "heart_worried": "Mwenye wasiwasi",

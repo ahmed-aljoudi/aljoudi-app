@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../data/heart_states.dart';
 import '../l10n/strings.dart';
 import '../services/quran_service.dart';
+import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_bar.dart';
-import '../widgets/common.dart';
 import '../widgets/mini_player.dart';
 
 /// «كيف حال قلبك اليوم؟» (أحمد ٣١ ك١: «اعتمدها»، والقائمة معتمدة كلها):
@@ -21,6 +21,10 @@ class HeartScreen extends StatefulWidget {
 
 class _HeartScreenState extends State<HeartScreen> {
   late int _i = widget.initial.clamp(0, kHeartStates.length - 1);
+
+  /// القسم داخل الحالة: ٠ آيات، ١ أدعية، ٢ أحاديث (أحمد ٣١ ك١: «سويها ايضا
+  /// بداخلها اقسام»)
+  int _tab = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -48,19 +52,19 @@ class _HeartScreenState extends State<HeartScreen> {
                 ),
             ],
           ),
+          const SizedBox(height: 12),
+          _Tabs(
+            tab: _tab,
+            counts: [st.ayat.length, st.duas.length, st.hadith.length],
+            onTap: (t) => setState(() => _tab = t),
+          ),
           const SizedBox(height: 6),
-          SectionTitle(context.tr('heart_ayat'), icon: Icons.menu_book_rounded),
-          for (final (s, a) in st.ayat) _AyahCard(surah: s, ayah: a),
-          SectionTitle(
-            context.tr('heart_duas'),
-            icon: Icons.volunteer_activism,
-          ),
-          for (final d in st.duas) _TextCard(item: d),
-          SectionTitle(
-            context.tr('heart_hadith'),
-            icon: Icons.format_quote_rounded,
-          ),
-          for (final h in st.hadith) _TextCard(item: h, hadith: true),
+          if (_tab == 0)
+            for (final (s, a) in st.ayat) _AyahCard(surah: s, ayah: a)
+          else if (_tab == 1)
+            for (final d in st.duas) _TextCard(item: d)
+          else
+            for (final h in st.hadith) _TextCard(item: h, hadith: true),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 14, 8, 0),
             child: Text(
@@ -153,6 +157,28 @@ class _TextCard extends StatelessWidget {
               textDirection: TextDirection.rtl,
               style: TextStyle(fontSize: 14, color: AppColors.textSoft),
             ),
+            if (item.url != null)
+              Center(
+                child: InkWell(
+                  key: ValueKey('heart_src_${item.url}'),
+                  onTap: () => ShareService.openUrl(item.url!),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 8,
+                    ),
+                    child: Text(
+                      context.tr('heart_enc_source'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.primaryMid,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -181,6 +207,81 @@ class HeartHomeButton extends StatelessWidget {
           style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
         ),
         onPressed: onTap,
+      ),
+    );
+  }
+}
+
+/// ثلاث أقسام داخل الحالة، كل واحد بعدده
+class _Tabs extends StatelessWidget {
+  const _Tabs({required this.tab, required this.counts, required this.onTap});
+  final int tab;
+  final List<int> counts;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    const icons = [
+      Icons.menu_book_rounded,
+      Icons.volunteer_activism,
+      Icons.format_quote_rounded,
+    ];
+    const keys = ['heart_ayat', 'heart_duas', 'heart_hadith'];
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppColors.primarySoft,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < 3; i++)
+            Expanded(
+              child: GestureDetector(
+                key: ValueKey('heart_tab_$i'),
+                onTap: () => onTap(i),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 9,
+                    horizontal: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: i == tab ? AppColors.primary : Colors.transparent,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        icons[i],
+                        size: 22,
+                        color: i == tab
+                            ? AppColors.white
+                            : AppColors.primaryMid,
+                      ),
+                      const SizedBox(height: 3),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '${context.tr(keys[i])} (${context.num(counts[i])})',
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: i == tab
+                                ? AppColors.white
+                                : AppColors.primary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

@@ -1727,8 +1727,9 @@ const Map<String, String> kStringsPs = {
       "په کور پاڼه کې د «د نن دعا» پر سر تڼۍ: ستا د حال سره سم آیتونه، دعاګانې او حدیث",
   "heart_ayat": "آیتونه",
   "heart_duas": "دعاګانې او اذکار",
-  "heart_hadith": "حدیث",
+  "heart_hadith": "احادیث",
   "heart_part_of": "له یوه حدیثه",
+  "heart_enc_source": "سرچینه: د اسلامي منځپانګې پوهنغونډ (islamenc.com)",
   "heart_sources":
       "آیتونه د الجودي د مصحف له متن څخه، او دعاګانې او حدیثونه د سنتو له کتابونو له شمېرو سره.",
   "heart_worried": "خپه",

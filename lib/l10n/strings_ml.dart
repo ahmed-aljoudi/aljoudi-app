@@ -1796,6 +1796,7 @@ const Map<String, String> kStringsMl = {
   "heart_duas": "ദുആകളും ദിക്റുകളും",
   "heart_hadith": "ഹദീസ്",
   "heart_part_of": "ഹദീസിൽ നിന്ന്",
+  "heart_enc_source": "ഉറവിടം: ഇസ്‌ലാമിക് കണ്ടന്റ് എൻസൈക്ലോപീഡിയ (islamenc.com)",
   "heart_sources":
       "ആയത്തുകൾ അൽ-ജൂദി മുസ്ഹഫിൽ നിന്ന്; ദുആകളും ഹദീസുകളും സുന്നത്തിന്റെ ഗ്രന്ഥങ്ങളിൽ നിന്ന് നമ്പർ സഹിതം.",
   "heart_worried": "ആകുലൻ",

@@ -1792,6 +1792,7 @@ const Map<String, String> kStringsEs = {
   "heart_duas": "Súplicas y dhikr",
   "heart_hadith": "Hadiz",
   "heart_part_of": "De un hadiz",
+  "heart_enc_source": "Fuente: Enciclopedia de Contenido Islámico (islamenc.com)",
   "heart_sources":
       "Las aleyas vienen del texto del Mushaf de Aljoodi; súplicas y hadices de los libros de la Sunna, con su número.",
   "heart_worried": "Preocupado",

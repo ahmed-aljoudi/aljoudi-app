@@ -1789,6 +1789,7 @@ const Map<String, String> kStringsPt = {
   "heart_duas": "Súplicas e dhikr",
   "heart_hadith": "Hadith",
   "heart_part_of": "De um hadith",
+  "heart_enc_source": "Fonte: Enciclopédia de Conteúdo Islâmico (islamenc.com)",
   "heart_sources":
       "Os versículos vêm do texto do Mushaf do Aljoodi; súplicas e hadiths dos livros da Sunna, com os números.",
   "heart_worried": "Preocupado",

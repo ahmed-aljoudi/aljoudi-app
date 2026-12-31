@@ -1803,6 +1803,7 @@ const Map<String, String> kStringsFr = {
   "heart_duas": "Invocations et dhikr",
   "heart_hadith": "Hadith",
   "heart_part_of": "Extrait d’un hadith",
+  "heart_enc_source": "Source : Encyclopédie du contenu islamique (islamenc.com)",
   "heart_sources":
       "Les versets viennent du texte du Mushaf d’Aljoodi ; invocations et hadiths des livres de la Sunna, avec leurs numéros.",
   "heart_worried": "Soucieux",

@@ -1563,6 +1563,7 @@ const Map<String, String> kStringsZh = {
   "heart_duas": "祈祷与记念",
   "heart_hadith": "圣训",
   "heart_part_of": "节选自圣训",
+  "heart_enc_source": "来源：伊斯兰内容百科（islamenc.com）",
   "heart_sources": "经文取自 Aljoodi 的《古兰经》文本；祈祷词与圣训取自圣训典籍，并附编号。",
   "heart_worried": "忧虑",
   "heart_afraid": "害怕",

@@ -1759,6 +1759,7 @@ const Map<String, String> kStringsBs = {
   "heart_duas": "Dove i zikr",
   "heart_hadith": "Hadis",
   "heart_part_of": "Iz hadisa",
+  "heart_enc_source": "Izvor: Enciklopedija islamskog sadržaja (islamenc.com)",
   "heart_sources":
       "Ajeti su iz teksta Mushafa u Al-Joodiju, a dove i hadisi iz knjiga sunneta s brojevima.",
   "heart_worried": "Zabrinut",

@@ -1807,6 +1807,7 @@ const Map<String, String> kStringsDe = {
   "heart_duas": "Bittgebete und Dhikr",
   "heart_hadith": "Hadith",
   "heart_part_of": "Aus einem Hadith",
+  "heart_enc_source": "Quelle: Enzyklopädie islamischer Inhalte (islamenc.com)",
   "heart_sources":
       "Die Verse stammen aus dem Mushaf-Text in Aljoodi, Bittgebete und Hadithe aus den Sunna-Büchern mit Nummern.",
   "heart_worried": "Besorgt",

@@ -25,6 +25,43 @@ const _dorar = {
   'عَجَبًا لأمرِ المُؤمِنِ، إنَّ أمرَه كُلَّه خَيرٌ، وليسَ ذاك لأحَدٍ إلَّا للمُؤمِنِ، إن أصابَتْه سَرَّاءُ شَكَرَ فكانَ خَيرًا له، وإن أصابَتْه ضَرَّاءُ صَبَرَ فكانَ خَيرًا له.',
 };
 
+/// الأحاديث المضافة (٣١ ك١، «اي ضيفها»): منقولة حرفيًا من «موسوعة الأحاديث النبوية»
+/// بصفحاتها (islamenc.com)، كلها صحيحة أو حسنة
+const _enc = {
+  'https://islamenc.com/ar/enc/101/card/7943':
+      'إِنَّ رَبَّكُمْ حَيِيٌّ كَرِيمٌ، يَسْتَحْيِي مِنْ عَبْدِهِ إِذَا رَفَعَ يَدَيْهِ إِلَيْهِ أَنْ يَرُدَّهُمَا صِفْرًا',
+  'https://islamenc.com/ar/enc/101/card/8693':
+      'يَا غُلَامِ! إنِّي أُعَلِّمُك كَلِمَاتٍ: احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ الله تَجِدْهُ تُجَاهَكَ، إذَا سَأَلْتَ فَاسْأَلِ اللهَ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاَللهِ، وَاعْلَمْ أَنَّ الأُمَّةَ لَوْ اجْتَمَعَتْ عَلَى أَنْ يَنْفَعُوكَ بِشَيْءٍ لَمْ يَنْفَعُوكَ إلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ لَكَ، وَإِنِ اجْتَمَعُوا عَلَى أَنْ يَضُرُّوكَ بِشَيْءٍ لَمْ يَضُرُّوكَ إلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ عَلَيْكَ؛ رُفِعَتِ الأَقْلَامُ، وَجَفَّتِ الصُّحُفُ',
+  'https://islamenc.com/ar/enc/101/card/8551':
+      'مَنْ نَزَلَ مَنْزِلًا ثُمَّ قَالَ: أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ، لَمْ يَضُرَّهُ شَيْءٌ حَتَّى يَرْتَحِلَ مِنْ مَنْزِلِهِ ذَلِكَ',
+  'https://islamenc.com/ar/enc/101/card/8469':
+      'لَا يَمُوتَنَّ أَحَدُكُمْ إِلَّا وَهُوَ يُحْسِنُ بِاللهِ الظَّنَّ',
+  'https://islamenc.com/ar/enc/101/card/8694':
+      'مَا يَزَالُ البَلاَءُ بِالمُؤْمِنِ وَالمُؤْمِنَةِ فِي نَفْسِهِ وَوَلَدِهِ وَمَالِهِ حَتَّى يَلْقَى اللَّهَ وَمَا عَلَيْهِ خَطِيئَةٌ',
+  'https://islamenc.com/ar/enc/101/card/8213':
+      'عَجَبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، وَلَيْسَ ذَاكَ لِأَحَدٍ إِلَّا لِلْمُؤْمِنِ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ، فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ، فَكَانَ خَيْرًا لَهُ',
+  'https://islamenc.com/ar/enc/101/card/8726':
+      'مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ، وَيُنْسَأَ لَهُ فِي أَثَرِهِ، فَلْيَصِلْ رَحِمَهُ',
+  'https://islamenc.com/ar/enc/101/card/8636':
+      'مَنْ عَادَ مَرِيضًا، لَمْ يَحْضُرْ أَجَلُهُ فَقَالَ عِنْدَهُ سَبْعَ مِرَارٍ: أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ، إِلَّا عَافَاهُ اللَّهُ مِنْ ذَلِكَ الْمَرَضِ',
+  'https://islamenc.com/ar/enc/101/card/8511':
+      'إِنِّي لَأَعْلَمُ كَلِمَةً لَوْ قَالَهَا ذَهَبَ عَنْهُ مَا يَجِدُ، لَوْ قَالَ: أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ، ذَهَبَ عَنْهُ مَا يَجِدُ',
+  'https://islamenc.com/ar/enc/101/card/8197':
+      'إِنَّ فِيكَ خَصْلَتَيْنِ يُحِبُّهُمَا اللهُ: الْحِلْمُ، وَالْأَنَاةُ',
+  'https://islamenc.com/ar/enc/101/card/8099':
+      'الْمُؤْمِنُ الْقَوِيُّ، خَيْرٌ وَأَحَبُّ إِلَى اللهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ، احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللهِ وَلَا تَعْجَزْ، وَإِنْ أَصَابَكَ شَيْءٌ، فَلَا تَقُلْ لَوْ أَنِّي فَعَلْتُ كَانَ كَذَا وَكَذَا، وَلَكِنْ قُلْ قَدَرُ اللهِ وَمَا شَاءَ فَعَلَ، فَإِنَّ (لَوْ) تَفْتَحُ عَمَلَ الشَّيْطَانِ',
+  'https://islamenc.com/ar/enc/101/card/8000':
+      'نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالفَرَاغُ',
+  'https://islamenc.com/ar/enc/101/card/8743':
+      'إِنَّ الدِّينَ يُسْرٌ، وَلَنْ يُشَادَّ الدِّينَ أَحَدٌ إِلَّا غَلَبَهُ، فَسَدِّدُوا وَقَارِبُوا، وَأَبْشِرُوا، وَاسْتَعِينُوا بِالْغَدْوَةِ وَالرَّوْحَةِ وَشَيْءٍ مِنَ الدُّلْجَةِ',
+  'https://islamenc.com/ar/enc/101/card/8280':
+      'أَذْنَبَ عَبْدٌ ذَنْبًا، فَقَالَ: اللَّهُمَّ اغْفِرْ لِي ذَنْبِي، فَقَالَ تَبَارَكَ وَتَعَالَى: أَذْنَبَ عَبْدِي ذَنْبًا، فَعَلِمَ أَنَّ لَهُ رَبًّا يَغْفِرُ الذَّنْبَ، وَيَأْخُذُ بِالذَّنْبِ، ثُمَّ عَادَ فَأَذْنَبَ، فَقَالَ: أَيْ رَبِّ اغْفِرْ لِي ذَنْبِي، فَقَالَ تَبَارَكَ وَتَعَالَى: عَبْدِي أَذْنَبَ ذَنْبًا، فَعَلِمَ أَنَّ لَهُ رَبًّا يَغْفِرُ الذَّنْبَ، وَيَأْخُذُ بِالذَّنْبِ، ثُمَّ عَادَ فَأَذْنَبَ، فَقَالَ: أَيْ رَبِّ اغْفِرْ لِي ذَنْبِي، فَقَالَ تَبَارَكَ وَتَعَالَى: أَذْنَبَ عَبْدِي ذَنْبًا، فَعَلِمَ أَنَّ لَهُ رَبًّا يَغْفِرُ الذَّنْبَ، وَيَأْخُذُ بِالذَّنْبِ، اعْمَلْ مَا شِئْتَ فَقَدْ غَفَرْتُ لَكَ',
+  'https://islamenc.com/ar/enc/101/card/7995':
+      'قَالَ اللَّهُ تَبَارَكَ وَتَعَالَى: يَا ابْنَ آدَمَ إِنَّكَ مَا دَعَوْتَنِي وَرَجَوْتَنِي غَفَرْتُ لَكَ عَلَى مَا كَانَ فِيكَ وَلاَ أُبَالِي، يَا ابْنَ آدَمَ لَوْ بَلَغَتْ ذُنُوبُكَ عَنَانَ السَّمَاءِ ثُمَّ اسْتَغْفَرْتَنِي غَفَرْتُ لَكَ، وَلاَ أُبَالِي، يَا ابْنَ آدَمَ إِنَّكَ لَوْ أَتَيْتَنِي بِقُرَابِ الأَرْضِ خَطَايَا ثُمَّ لَقِيتَنِي لاَ تُشْرِكُ بِي شَيْئًا لأَتَيْتُكَ بِقُرَابِهَا مَغْفِرَةً',
+  'https://islamenc.com/ar/enc/101/card/8327':
+      'إِنَّ اللهَ لَيَرْضَى عَنِ الْعَبْدِ أَنْ يَأْكُلَ الْأَكْلَةَ فَيَحْمَدَهُ عَلَيْهَا، أَوْ يَشْرَبَ الشَّرْبَةَ فَيَحْمَدَهُ عَلَيْهَا',
+};
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(QuranService.load);
@@ -38,16 +75,28 @@ void main() {
         .map((f) => f.readAsStringSync())
         .join();
     for (final st in kHeartStates) {
-      expect(st.ayat.length, 3, reason: st.id);
+      expect(st.ayat.length, 6, reason: st.id);
+      expect(st.ayat.toSet().length, 6, reason: '${st.id} بدون تكرار');
+      expect(st.duas.length, greaterThanOrEqualTo(2), reason: st.id);
+      expect(st.hadith, isNotEmpty, reason: st.id);
       for (final (s, a) in st.ayat) {
         expect(QuranService.verse(s, a), isNotEmpty);
       }
       for (final t in [...st.duas, ...st.hadith]) {
-        expect(
-          data.contains(t.text) || _dorar.contains(t.text),
-          isTrue,
-          reason: '${st.id}: ${t.text}',
-        );
+        if (t.url != null) {
+          expect(_enc[t.url], t.text, reason: '${st.id}: ${t.url}');
+          expect(t.url, startsWith('https://islamenc.com/ar/enc/101/card/'));
+          expect(t.source, contains('موسوعة الأحاديث النبوية'));
+        } else {
+          expect(
+            data.contains(t.text) || _dorar.contains(t.text),
+            isTrue,
+            reason: '${st.id}: ${t.text}',
+          );
+        }
+        if (t.url != null) {
+          expect(t.source, contains(RegExp('[٠-٩]')), reason: 'رقم: ${t.text}');
+        }
         expect(t.source, isNotEmpty);
       }
     }
@@ -61,6 +110,7 @@ void main() {
         'heart_ayat',
         'heart_duas',
         'heart_hadith',
+        'heart_enc_source',
         'heart_part_of',
         'heart_sources',
         for (final st in kHeartStates) 'heart_${st.id}',
@@ -105,4 +155,32 @@ void main() {
     expect(find.byKey(const ValueKey('heart_ayah_3:134')), findsOneWidget);
     expect(find.byKey(const ValueKey('heart_ayah_94:5')), findsNothing);
   });
+
+  testWidgets(
+    'داخل كل حالة ٣ أقسام: آيات، أدعية، أحاديث، والحديث ويا رابط مصدره',
+    (t) async {
+      SharedPreferences.setMockInitialValues({});
+      final s = SettingsService(await SharedPreferences.getInstance());
+      await t.pumpWidget(app(s, const HeartScreen()));
+      expect(find.byKey(const ValueKey('heart_ayah_94:6')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('heart_tab_1')));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const ValueKey('heart_ayah_94:5')), findsNothing);
+      expect(find.textContaining('مِنَ الْهَمِّ وَالْحَزَنِ'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('heart_tab_2')));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(
+        find.byKey(
+          const ValueKey('heart_src_https://islamenc.com/ar/enc/101/card/7943'),
+        ),
+        findsOneWidget,
+      );
+      // تبقى بنفس القسم لما يبدّل الحالة
+      await t.tap(find.byKey(const ValueKey('heart_angry')));
+      await t.pump(const Duration(milliseconds: 300));
+      final hilm = find.textContaining('الْحِلْمُ');
+    await t.scrollUntilVisible(hilm, 300);
+    expect(hilm, findsOneWidget);
+    },
+  );
 }

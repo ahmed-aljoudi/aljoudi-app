@@ -1738,6 +1738,7 @@ const Map<String, String> kStringsTr = {
   "heart_duas": "Dualar ve zikirler",
   "heart_hadith": "Hadis",
   "heart_part_of": "Bir hadisten",
+  "heart_enc_source": "Kaynak: İslami İçerik Ansiklopedisi (islamenc.com)",
   "heart_sources":
       "Ayetler Aljoodi Mushaf metninden; dualar ve hadisler sünnet kitaplarından numaralarıyla.",
   "heart_worried": "Kaygılı",

@@ -1772,6 +1772,7 @@ const Map<String, String> kStringsHa = {
   "heart_duas": "Addu’o’i da zikiri",
   "heart_hadith": "Hadisi",
   "heart_part_of": "Daga hadisi",
+  "heart_enc_source": "Tushe: Kundin Abubuwan Musulunci (islamenc.com)",
   "heart_sources":
       "Ayoyi daga rubutun Mushaf na Aljoodi ne, addu’o’i da hadisai daga littattafan Sunna tare da lambobinsu.",
   "heart_worried": "Damuwa",

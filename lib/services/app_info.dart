@@ -167,6 +167,16 @@ class AppInfo {
         'Content Encyclopedia (islamenc.com), version $kHisnVersion, shown as '
         'published, with written permission.',
       );
+      // أحمد ٣١ ك١: «اي ضيفها» (أحاديث «كيف حال قلبك» المضافة)
+      yield const LicenseEntryWithLineBreaks(
+        ['موسوعة الأحاديث النبوية - موسوعة المحتوى الإسلامي'],
+        'أحاديث «كيف حال قلبك» المضافة: نص الحديث وتخريجه ودرجته (صحيح أو '
+        'حسن) كما في «موسوعة الأحاديث النبوية»، من «موسوعة المحتوى الإسلامي».\n'
+        'المصدر: https://islamenc.com/ar/enc/101\n'
+        'وتحت كل حديث رابط صفحته. بلا تغيير في النص.\n'
+        'Hadith text, takhreej and grade from the Encyclopedia of Translated '
+        'Prophetic Hadiths, via the Islamic Content Encyclopedia (islamenc.com).',
+      );
       yield const LicenseEntryWithLineBreaks(
         ['نص القرآن الكريم - Tanzil Quran Text'],
         'Quran text: Tanzil Quran Text (Simple), Tanzil Project - https://tanzil.net\n'

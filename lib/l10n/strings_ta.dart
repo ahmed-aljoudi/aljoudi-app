@@ -1807,6 +1807,7 @@ const Map<String, String> kStringsTa = {
   "heart_duas": "துஆக்களும் திக்ருகளும்",
   "heart_hadith": "ஹதீஸ்",
   "heart_part_of": "ஹதீஸிலிருந்து",
+  "heart_enc_source": "மூலம்: இஸ்லாமிய உள்ளடக்கக் கலைக்களஞ்சியம் (islamenc.com)",
   "heart_sources":
       "வசனங்கள் அல்-ஜூதி முஸ்ஹஃப் உரையிலிருந்து; துஆக்களும் ஹதீஸ்களும் சுன்னா நூல்களிலிருந்து எண்களுடன்.",
   "heart_worried": "கவலையில்",

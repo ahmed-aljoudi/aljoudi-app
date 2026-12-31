@@ -1733,8 +1733,9 @@ const Map<String, String> kStringsFa = {
       "دکمه‌ای در صفحهٔ اصلی بالای «دعای امروز»: آیه‌ها، دعاها و حدیث بنا بر حالت",
   "heart_ayat": "آیه‌ها",
   "heart_duas": "دعاها و اذکار",
-  "heart_hadith": "حدیث",
+  "heart_hadith": "احادیث",
   "heart_part_of": "از یک حدیث",
+  "heart_enc_source": "منبع: دانشنامه محتوای اسلامی (islamenc.com)",
   "heart_sources":
       "آیه‌ها از متن مصحف الجودی است و دعاها و حدیث‌ها از کتاب‌های سنت با شماره‌شان.",
   "heart_worried": "نگران",

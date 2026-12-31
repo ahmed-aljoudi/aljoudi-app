@@ -1750,6 +1750,7 @@ const Map<String, String> kStringsHi = {
   "heart_duas": "दुआएँ और ज़िक्र",
   "heart_hadith": "हदीस",
   "heart_part_of": "हदीस का अंश",
+  "heart_enc_source": "स्रोत: इस्लामी सामग्री विश्वकोश (islamenc.com)",
   "heart_sources":
       "आयतें अल-जूदी के मुसहफ़ से, दुआएँ और हदीसें सुन्नत की किताबों से नंबर के साथ।",
   "heart_worried": "फ़िक्रमंद",

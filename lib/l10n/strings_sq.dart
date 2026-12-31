@@ -1772,6 +1772,7 @@ const Map<String, String> kStringsSq = {
   "heart_duas": "Lutje dhe dhikr",
   "heart_hadith": "Hadith",
   "heart_part_of": "Nga një hadith",
+  "heart_enc_source": "Burimi: Enciklopedia e përmbajtjes islame (islamenc.com)",
   "heart_sources":
       "Ajetet janë nga teksti i Mushafit në Aljoodi; lutjet dhe hadithet nga librat e Sunetit, me numrat e tyre.",
   "heart_worried": "I shqetësuar",
