@@ -264,6 +264,7 @@ const Map<String, String> kStringsZh = {
   'notif_duha_title': '上午拜（杜哈）',
   'notif_duha_body': '其时间持续到 {end}',
   'notif_hadith_title': '每日圣训',
+  'home_card_hadith': '每日圣训',
   'notif_after_fajr_title': '晨礼后的赞念',
   'notif_after_maghrib_title': '昏礼后的赞念',
   'notif_after_fm_body': '打开并诵读此时的赞念',

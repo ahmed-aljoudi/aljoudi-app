@@ -283,6 +283,7 @@ const Map<String, String> kStringsFa = {
   'notif_duha_title': "نماز ضحی",
   'notif_duha_body': "وقتش تا {end} ادامه دارد",
   'notif_hadith_title': "حدیث روز",
+  'home_card_hadith': "حدیث روز",
   'notif_after_fajr_title': "اذکار پس از صبح",
   'notif_after_maghrib_title': "اذکار پس از مغرب",
   'notif_after_fm_body': "باز کنید و اذکار این وقت را بخوانید",

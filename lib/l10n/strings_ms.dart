@@ -289,6 +289,7 @@ const Map<String, String> kStringsMs = {
   'notif_duha_title': "Solat Dhuha",
   'notif_duha_body': "Waktunya berterusan hingga {end}",
   'notif_hadith_title': "Hadis hari ini",
+  'home_card_hadith': "Hadis hari ini",
   'notif_after_fajr_title': "Zikir selepas Subuh",
   'notif_after_maghrib_title': "Zikir selepas Maghrib",
   'notif_after_fm_body': "Buka dan baca zikir untuk waktu ini",

@@ -55,7 +55,12 @@ const List<String> kHomeMainDefault = [
 ];
 
 /// البطاقات اللي فوك الأقسام وتنخفى إذا يريد
-const List<String> kHomeCards = ['card_prayers', 'card_today', 'card_dua'];
+const List<String> kHomeCards = [
+  'card_prayers',
+  'card_today',
+  'card_dua',
+  'card_hadith',
+];
 
 /// الأقسام بالترتيب اللي اختاره (والجديدة بآخرها)
 List<HomeTileDef> orderedHomeTiles(List<String> order) {

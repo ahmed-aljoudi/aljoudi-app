@@ -190,6 +190,7 @@ const Map<String, String> kStringsEn = {
   'notif_duha_title': 'Duha prayer',
   'notif_duha_body': 'Its time lasts until {end}',
   'notif_hadith_title': 'Hadith of the day',
+  'home_card_hadith': 'Hadith of the day',
   'notif_after_fajr_title': 'Adhkar after Fajr',
   'notif_after_maghrib_title': 'Adhkar after Maghrib',
   'notif_after_fm_body': 'Open and read the adhkar for this time',

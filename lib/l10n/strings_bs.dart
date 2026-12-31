@@ -286,6 +286,7 @@ const Map<String, String> kStringsBs = {
   'notif_duha_title': 'Duha-namaz',
   'notif_duha_body': 'Njegovo vrijeme traje do {end}',
   'notif_hadith_title': 'Hadis dana',
+  'home_card_hadith': 'Hadis dana',
   'notif_after_fajr_title': 'Zikrovi poslije sabaha',
   'notif_after_maghrib_title': 'Zikrovi poslije akšama',
   'notif_after_fm_body': 'Otvori i prouči zikrove za ovo vrijeme',

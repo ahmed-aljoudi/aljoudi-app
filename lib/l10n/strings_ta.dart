@@ -291,6 +291,7 @@ const Map<String, String> kStringsTa = {
   'notif_duha_title': 'ளுஹா தொழுகை',
   'notif_duha_body': 'இதன் நேரம் {end} வரை உள்ளது',
   'notif_hadith_title': 'இன்றைய ஹதீஸ்',
+  'home_card_hadith': 'இன்றைய ஹதீஸ்',
   'notif_after_fajr_title': 'ஃபஜ்ருக்குப் பிந்தைய அத்கார்',
   'notif_after_maghrib_title': 'மஃரிபுக்குப் பிந்தைய அத்கார்',
   'notif_after_fm_body': 'திறந்து இந்த நேரத்துக்கான அத்காரை ஓதுங்கள்',

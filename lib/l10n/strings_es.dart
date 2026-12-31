@@ -289,6 +289,7 @@ const Map<String, String> kStringsEs = {
   'notif_duha_title': "Oración del Duha",
   'notif_duha_body': "Su tiempo dura hasta las {end}",
   'notif_hadith_title': "Hadiz del día",
+  'home_card_hadith': "Hadiz del día",
   'notif_after_fajr_title': "Adhkar después del Fajr",
   'notif_after_maghrib_title': "Adhkar después del Maghrib",
   'notif_after_fm_body': "Abre y lee los adhkar de este momento",

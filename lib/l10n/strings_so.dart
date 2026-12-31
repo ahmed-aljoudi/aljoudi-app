@@ -292,6 +292,7 @@ const Map<String, String> kStringsSo = {
   'notif_duha_title': "Salaadda Duxa",
   'notif_duha_body': "Waqtigeedu wuxuu socdaa ilaa {end}",
   'notif_hadith_title': "Xadiiska maalinta",
+  'home_card_hadith': "Xadiiska maalinta",
   'notif_after_fajr_title': "Adkaarta kadib Subax",
   'notif_after_maghrib_title': "Adkaarta kadib Maqrib",
   'notif_after_fm_body': "Fur oo akhri adkaarta waqtigan",

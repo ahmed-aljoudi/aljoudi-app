@@ -278,6 +278,7 @@ const Map<String, String> kStringsPs = {
   'notif_duha_title': 'د څاښت لمونځ',
   'notif_duha_body': 'وخت یې تر {end} پورې دی',
   'notif_hadith_title': 'د ورځې حدیث',
+  'home_card_hadith': 'د ورځې حدیث',
   'notif_after_fajr_title': 'د سهار وروسته اذکار',
   'notif_after_maghrib_title': 'د ماښام وروسته اذکار',
   'notif_after_fm_body': 'خلاص یې کړئ او د دې وخت اذکار ولولئ',

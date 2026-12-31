@@ -289,6 +289,7 @@ const Map<String, String> kStringsHa = {
   'notif_duha_title': "Sallar Walaha",
   'notif_duha_body': "Lokacinta yana ci gaba har {end}",
   'notif_hadith_title': "Hadisin yau",
+  'home_card_hadith': "Hadisin yau",
   'notif_after_fajr_title': "Azkar bayan Asuba",
   'notif_after_maghrib_title': "Azkar bayan Magariba",
   'notif_after_fm_body': "Buɗe ka karanta azkar na wannan lokaci",

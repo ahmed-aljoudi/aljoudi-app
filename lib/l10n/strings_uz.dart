@@ -287,6 +287,7 @@ const Map<String, String> kStringsUz = {
   'notif_duha_title': 'Zuho namozi',
   'notif_duha_body': 'Vaqti {end} gacha davom etadi',
   'notif_hadith_title': 'Kun hadisi',
+  'home_card_hadith': 'Kun hadisi',
   'notif_after_fajr_title': 'Bomdoddan keyingi zikrlar',
   'notif_after_maghrib_title': 'Shomdan keyingi zikrlar',
   'notif_after_fm_body': 'Oching va shu vaqt zikrlarini oʻqing',

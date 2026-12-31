@@ -186,6 +186,7 @@ const Map<String, String> kStringsAr = {
   'notif_duha_title': 'صلاة الضحى',
   'notif_duha_body': 'يمتد وقتها حتى {end}',
   'notif_hadith_title': 'حديث اليوم',
+  'home_card_hadith': 'حديث اليوم',
   'notif_after_fajr_title': 'أذكار بعد الفجر',
   'notif_after_maghrib_title': 'أذكار بعد المغرب',
   'notif_after_fm_body': 'افتح واقرأ الأذكار الخاصة بهذا الوقت',

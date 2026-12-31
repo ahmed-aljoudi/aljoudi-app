@@ -286,6 +286,7 @@ const Map<String, String> kStringsRu = {
   'notif_duha_title': "Намаз Духа",
   'notif_duha_body': "Его время длится до {end}",
   'notif_hadith_title': "Хадис дня",
+  'home_card_hadith': "Хадис дня",
   'notif_after_fajr_title': "Азкары после Фаджра",
   'notif_after_maghrib_title': "Азкары после Магриба",
   'notif_after_fm_body': "Откройте и прочтите азкары этого времени",

@@ -290,6 +290,7 @@ const Map<String, String> kStringsMl = {
   'notif_duha_title': 'ളുഹാ നമസ്കാരം',
   'notif_duha_body': 'അതിന്റെ സമയം {end} വരെ',
   'notif_hadith_title': 'ഇന്നത്തെ ഹദീസ്',
+  'home_card_hadith': 'ഇന്നത്തെ ഹദീസ്',
   'notif_after_fajr_title': 'സുബ്ഹിന് ശേഷമുള്ള ദിക്റുകൾ',
   'notif_after_maghrib_title': 'മഗ്‌രിബിന് ശേഷമുള്ള ദിക്റുകൾ',
   'notif_after_fm_body': 'തുറന്ന് ഈ സമയത്തെ ദിക്റുകൾ ചൊല്ലുക',

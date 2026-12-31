@@ -286,6 +286,7 @@ const Map<String, String> kStringsHi = {
   'notif_duha_title': "चाश्त की नमाज़",
   'notif_duha_body': "इसका वक़्त {end} तक रहता है",
   'notif_hadith_title': "आज की हदीस",
+  'home_card_hadith': "आज की हदीस",
   'notif_after_fajr_title': "फ़ज्र के बाद के अज़कार",
   'notif_after_maghrib_title': "मग़रिब के बाद के अज़कार",
   'notif_after_fm_body': "खोलें और इस वक़्त के अज़कार पढ़ें",

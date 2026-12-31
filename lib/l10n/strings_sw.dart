@@ -289,6 +289,7 @@ const Map<String, String> kStringsSw = {
   'notif_duha_title': "Swala ya Dhuha",
   'notif_duha_body': "Wakati wake unaendelea hadi {end}",
   'notif_hadith_title': "Hadithi ya siku",
+  'home_card_hadith': "Hadithi ya siku",
   'notif_after_fajr_title': "Adhkari baada ya Alfajiri",
   'notif_after_maghrib_title': "Adhkari baada ya Magharibi",
   'notif_after_fm_body': "Fungua usome adhkari za wakati huu",

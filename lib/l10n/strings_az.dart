@@ -287,6 +287,7 @@ const Map<String, String> kStringsAz = {
   'notif_duha_title': 'Duha namazı',
   'notif_duha_body': 'Vaxtı {end} saatına qədər davam edir',
   'notif_hadith_title': 'Günün hədisi',
+  'home_card_hadith': 'Günün hədisi',
   'notif_after_fajr_title': 'Sübhdən sonrakı zikrlər',
   'notif_after_maghrib_title': 'Məğribdən sonrakı zikrlər',
   'notif_after_fm_body': 'Açın və bu vaxtın zikrlərini oxuyun',

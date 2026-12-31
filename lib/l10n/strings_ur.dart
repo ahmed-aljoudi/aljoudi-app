@@ -284,6 +284,7 @@ const Map<String, String> kStringsUr = {
   'notif_duha_title': "چاشت کی نماز",
   'notif_duha_body': "اس کا وقت {end} تک ہے",
   'notif_hadith_title': "آج کی حدیث",
+  'home_card_hadith': "آج کی حدیث",
   'notif_after_fajr_title': "فجر کے بعد کے اذکار",
   'notif_after_maghrib_title': "مغرب کے بعد کے اذکار",
   'notif_after_fm_body': "کھولیں اور اس وقت کے اذکار پڑھیں",

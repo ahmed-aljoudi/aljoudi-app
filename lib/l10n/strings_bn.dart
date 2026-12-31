@@ -283,6 +283,7 @@ const Map<String, String> kStringsBn = {
   'notif_duha_title': "চাশতের নামাজ",
   'notif_duha_body': "এর সময় {end} পর্যন্ত থাকে",
   'notif_hadith_title': "আজকের হাদিস",
+  'home_card_hadith': "আজকের হাদিস",
   'notif_after_fajr_title': "ফজরের পরের জিকির",
   'notif_after_maghrib_title': "মাগরিবের পরের জিকির",
   'notif_after_fm_body': "খুলুন এবং এই সময়ের জিকির পড়ুন",

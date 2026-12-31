@@ -9,6 +9,7 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../config/app_config.dart';
+import '../data/daily_content.dart';
 import '../data/daily_duas.dart';
 import '../services/user_background.dart';
 import 'audio/listen_screen.dart';
@@ -194,6 +195,15 @@ class _HomeScreenState extends State<HomeScreen> {
               icon: Icons.auto_awesome,
             ),
             _DailyDuasCard(date: now),
+          ],
+          // أحمد ٢٩ ك١: «طلّعه بالرئيسية»: حديث اليوم تحت دعاء اليوم، يتبدّل
+          // نص الليل بتوقيت الهاتف، من الأحاديث الصحيحة الموجودة ويا مصادرها
+          if (!s.homeHidden.contains('card_hadith')) ...[
+            SectionTitle(
+              context.tr('notif_hadith_title'),
+              icon: Icons.menu_book_rounded,
+            ),
+            _DailyHadithCard(date: now),
           ],
           SectionTitle(
             context.tr('home_sections'),
@@ -716,6 +726,70 @@ class _MeasureState extends State<_Measure> {
       if (size != null) widget.onSize(size);
     });
     return widget.child;
+  }
+}
+
+/// حديث اليوم: النص، ومصدره، ومعناه بالإنكليزي لما الواجهة مو عربية
+class _DailyHadithCard extends StatelessWidget {
+  const _DailyHadithCard({required this.date});
+  final DateTime date;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = hadithOfDay(date);
+    final source = context.isAr ? h.source : h.sourceEn;
+    return Card(
+      key: const ValueKey('daily_hadith_card'),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '«${h.text}»',
+              textAlign: TextAlign.center,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                fontFamily: 'Amiri',
+                fontSize: 22,
+                height: 1.9,
+                color: AppColors.text,
+              ),
+            ),
+            if (!context.isAr) ...[
+              const SizedBox(height: 6),
+              Text(
+                h.meaningEn,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16, color: AppColors.textSoft),
+              ),
+            ],
+            const SizedBox(height: 8),
+            Text(
+              source,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, color: AppColors.primaryMid),
+            ),
+            const Divider(height: 20),
+            Builder(
+              builder: (btnCtx) => TextButton.icon(
+                onPressed: () =>
+                    ShareService.shareText(btnCtx, h.text, reference: h.source),
+                icon: Icon(Icons.share, color: AppColors.primary),
+                label: Text(
+                  context.tr('home_share'),
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

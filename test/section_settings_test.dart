@@ -59,7 +59,8 @@ void main() {
       'st_alert_sounds',
       'reliability_title',
     ]) {
-      expect(find.text(tr(t, k)), findsWidgets, reason: k);
+      // «لغة التطبيق · Language» (أحمد ٣١ ك١: اختيار اللغة أوضح)
+      expect(find.textContaining(tr(t, k)), findsWidgets, reason: k);
     }
     for (final k in [
       // ترتيب الرئيسية صار من زر القلم بالرئيسية بس (أحمد: «شيل السطر»)

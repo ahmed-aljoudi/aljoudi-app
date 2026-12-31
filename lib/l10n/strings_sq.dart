@@ -289,6 +289,7 @@ const Map<String, String> kStringsSq = {
   'notif_duha_title': 'Namazi i Duhasë',
   'notif_duha_body': 'Koha e tij zgjat deri në {end}',
   'notif_hadith_title': 'Hadithi i ditës',
+  'home_card_hadith': 'Hadithi i ditës',
   'notif_after_fajr_title': 'Dhikri pas sabahut',
   'notif_after_maghrib_title': 'Dhikri pas akshamit',
   'notif_after_fm_body': 'Hapeni dhe lexoni dhikret e kësaj kohe',

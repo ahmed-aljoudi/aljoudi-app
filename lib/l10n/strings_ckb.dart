@@ -288,6 +288,7 @@ const Map<String, String> kStringsCkb = {
   'notif_duha_title': 'نوێژی چێشتەنگاو',
   'notif_duha_body': 'کاتەکەی تا {end} دەمێنێت',
   'notif_hadith_title': 'فەرموودەی ڕۆژ',
+  'home_card_hadith': 'فەرموودەی ڕۆژ',
   'notif_after_fajr_title': 'زیکری دوای بەیانی',
   'notif_after_maghrib_title': 'زیکری دوای ئێوارە',
   'notif_after_fm_body': 'بیکەرەوە و زیکری ئەم کاتە بخوێنە',
