@@ -312,7 +312,8 @@ const Map<String, String> kStringsFr = {
   'after_others_hint':
       "Un rappel 20 minutes après l’adhan qui ouvre les adhkar de cette prière",
   "after_fajr_maghrib_hint_n": "Rappel {n} minutes après l’adhan",
-  "after_others_hint_n": "Un rappel {n} minutes après l’adhan qui ouvre les adhkar de cette prière",
+  "after_others_hint_n":
+      "Un rappel {n} minutes après l’adhan qui ouvre les adhkar de cette prière",
   "after_minutes_title": "Délai du rappel après l’adhan",
   'dhikr_play': "Écouter",
   'dhikr_stop': "Arrêter",
@@ -1782,10 +1783,23 @@ const Map<String, String> kStringsFr = {
   "today_week": "7 derniers jours",
   "today_private":
       "Tout reste uniquement sur votre téléphone et recommence chaque jour",
+  "journal_title": "Mon journal",
+  "journal_open_hint": "Ce que tu écris pour toi, uniquement sur ton appareil",
+  "journal_private":
+      "Écrit uniquement sur ton appareil, et jamais envoyé ailleurs.",
+  "journal_backup": "Inclure dans la sauvegarde",
+  "journal_backup_hint":
+      "Désactivé, ton journal n’est pas inclus dans la sauvegarde.",
+  "journal_new": "Écrire quelque chose",
+  "journal_hint": "Écris ce que tu as sur le cœur…",
+  "journal_empty": "Tu n’as encore rien écrit.",
+  "journal_delete": "Supprimer l’entrée",
+  "journal_delete_msg": "Cette entrée sera supprimée définitivement.",
   "anote_title": "Ma note",
   "anote_write": "Écrire une note",
   "anote_hint": "Que te rappelle ce verset ?",
-  "anote_private": "La note reste sur ton appareil et est enregistrée avec la sauvegarde.",
+  "anote_private":
+      "La note reste sur ton appareil et est enregistrée avec la sauvegarde.",
   "anote_delete": "Supprimer la note",
   "anote_delete_msg": "Ta note sur ce verset sera supprimée.",
   "sleep_title": "Arrêter le son après",
@@ -1795,7 +1809,8 @@ const Map<String, String> kStringsFr = {
   "sleep_end_hint": "Le son s’arrête à la fin de la sourate",
   "pqada_title": "Prières à rattraper",
   "pqada_left": "Reste {n}",
-  "pqada_hint": "Indique combien de prières tu dois rattraper, et appuie sur «J’en ai rattrapé une» à chaque fois. Cela reste uniquement sur ton appareil.",
+  "pqada_hint":
+      "Indique combien de prières tu dois rattraper, et appuie sur «J’en ai rattrapé une» à chaque fois. Cela reste uniquement sur ton appareil.",
   "pqada_one": "J’en ai rattrapé une",
   "pqada_type": "Saisir le nombre",
   "pqada_hide": "Masquer le compteur",

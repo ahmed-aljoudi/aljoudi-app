@@ -309,7 +309,8 @@ const Map<String, String> kStringsHa = {
   'after_others_hint':
       "Tunatarwa minti 20 bayan kiran sallah wadda ke buɗe azkar na wannan sallar",
   "after_fajr_maghrib_hint_n": "Tunatarwa minti {n} bayan kiran sallah",
-  "after_others_hint_n": "Tunatarwa minti {n} bayan kiran sallah wadda ke buɗe azkar na wannan sallar",
+  "after_others_hint_n":
+      "Tunatarwa minti {n} bayan kiran sallah wadda ke buɗe azkar na wannan sallar",
   "after_minutes_title": "Lokacin tunatarwa bayan kiran sallah",
   'dhikr_play': "Saurara",
   'dhikr_stop': "Tsaya",
@@ -1751,10 +1752,22 @@ const Map<String, String> kStringsHa = {
   "today_week": "Kwanaki 7 da suka wuce",
   "today_private":
       "Duk wannan yana zama a wayarka kawai kuma yana farawa sabo kowace rana",
+  "journal_title": "Littafin tunanina",
+  "journal_open_hint": "Abin da kake rubutawa kanka, a wayarka kawai",
+  "journal_private": "An rubuta a wayarka kawai, ba a aika ko’ina.",
+  "journal_backup": "Saka a cikin ajiyar bayanai",
+  "journal_backup_hint":
+      "Idan a kashe yake, littafinka ba zai shiga ajiyar ba.",
+  "journal_new": "Rubuta sabon abu",
+  "journal_hint": "Rubuta abin da ke zuciyarka…",
+  "journal_empty": "Ba ka rubuta komai ba tukuna.",
+  "journal_delete": "Goge rubutun",
+  "journal_delete_msg": "Za a goge wannan rubutun gaba ɗaya.",
   "anote_title": "Bayanina",
   "anote_write": "Rubuta bayani",
   "anote_hint": "Me wannan ayar take tuna maka?",
-  "anote_private": "Bayanin yana zama a wayarka, kuma ana adana shi tare da ajiyar bayanai.",
+  "anote_private":
+      "Bayanin yana zama a wayarka, kuma ana adana shi tare da ajiyar bayanai.",
   "anote_delete": "Goge bayani",
   "anote_delete_msg": "Za a goge bayaninka akan wannan ayar.",
   "sleep_title": "Kashe sauti bayan",
@@ -1764,7 +1777,8 @@ const Map<String, String> kStringsHa = {
   "sleep_end_hint": "Sauti zai tsaya a ƙarshen sura",
   "pqada_title": "Ramuwar sallah",
   "pqada_left": "Saura {n}",
-  "pqada_hint": "Rubuta yawan sallolin da ake binka, sannan ka danna «Na rama ɗaya» duk lokacin da ka rama ɗaya. Yana zama a wayarka kawai.",
+  "pqada_hint":
+      "Rubuta yawan sallolin da ake binka, sannan ka danna «Na rama ɗaya» duk lokacin da ka rama ɗaya. Yana zama a wayarka kawai.",
   "pqada_one": "Na rama ɗaya",
   "pqada_type": "Rubuta adadi",
   "pqada_hide": "Ɓoye ma’auni",

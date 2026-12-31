@@ -306,7 +306,8 @@ const Map<String, String> kStringsBs = {
   'after_others_hint':
       'Podsjetnik 20 minuta nakon ezana koji otvara zikrove tog namaza',
   "after_fajr_maghrib_hint_n": "Podsjetnik {n} minuta nakon ezana",
-  "after_others_hint_n": "Podsjetnik {n} minuta nakon ezana koji otvara zikrove tog namaza",
+  "after_others_hint_n":
+      "Podsjetnik {n} minuta nakon ezana koji otvara zikrove tog namaza",
   "after_minutes_title": "Vrijeme podsjetnika nakon ezana",
   'dhikr_play': 'Slušaj',
   'dhikr_stop': 'Zaustavi',
@@ -1738,10 +1739,22 @@ const Map<String, String> kStringsBs = {
   "today_week": "Zadnjih 7 dana",
   "today_private":
       "Sve ostaje samo na tvom telefonu i počinje iznova svaki dan",
+  "journal_title": "Moj dnevnik",
+  "journal_open_hint": "Ono što pišete za sebe, samo na vašem uređaju",
+  "journal_private": "Napisano samo na vašem uređaju i ne šalje se nikuda.",
+  "journal_backup": "Uključi u sigurnosnu kopiju",
+  "journal_backup_hint":
+      "Ako je isključeno, dnevnik ne ulazi u sigurnosnu kopiju.",
+  "journal_new": "Napiši nešto novo",
+  "journal_hint": "Napiši šta ti je na srcu…",
+  "journal_empty": "Još niste ništa napisali.",
+  "journal_delete": "Izbriši zapis",
+  "journal_delete_msg": "Ovaj zapis bit će trajno izbrisan.",
   "anote_title": "Moja bilješka",
   "anote_write": "Napiši bilješku",
   "anote_hint": "Na šta vas podsjeća ovaj ajet?",
-  "anote_private": "Bilješka ostaje na vašem uređaju i sprema se u sigurnosnu kopiju.",
+  "anote_private":
+      "Bilješka ostaje na vašem uređaju i sprema se u sigurnosnu kopiju.",
   "anote_delete": "Izbriši bilješku",
   "anote_delete_msg": "Vaša bilješka uz ovaj ajet bit će izbrisana.",
   "sleep_title": "Ugasi zvuk nakon",
@@ -1751,7 +1764,8 @@ const Map<String, String> kStringsBs = {
   "sleep_end_hint": "Zvuk se zaustavlja na kraju sure",
   "pqada_title": "Naklanjanje namaza (kada)",
   "pqada_left": "Preostalo: {n}",
-  "pqada_hint": "Upišite koliko namaza dugujete i pritisnite «Naklanjao sam jedan» svaki put kad jedan naklanjate. Ostaje samo na vašem uređaju.",
+  "pqada_hint":
+      "Upišite koliko namaza dugujete i pritisnite «Naklanjao sam jedan» svaki put kad jedan naklanjate. Ostaje samo na vašem uređaju.",
   "pqada_one": "Naklanjao sam jedan",
   "pqada_type": "Upiši broj",
   "pqada_hide": "Sakrij brojač",

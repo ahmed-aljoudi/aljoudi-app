@@ -33,10 +33,14 @@ class BackupService {
 
   static bool _keep(String k) => !deviceOnly.contains(k);
 
+  /// «مذكراتي» تدخل بالنسخة بس إذا شغّل «احفظها مع النسخة الاحتياطية»
+  static bool _keepFor(SharedPreferences p, String k) =>
+      _keep(k) && (k != 'journal' || p.getBool('journalInBackup') == true);
+
   /// كل البيانات القابلة للنقل، مع نوع كل قيمة حتى ترجع مثل ما هي
   static Map<String, dynamic> export(SharedPreferences p, {DateTime? now}) {
     final data = <String, dynamic>{};
-    final keys = p.getKeys().where(_keep).toList()..sort();
+    final keys = p.getKeys().where((k) => _keepFor(p, k)).toList()..sort();
     for (final k in keys) {
       final v = p.get(k);
       if (v is bool) {
@@ -124,6 +128,8 @@ class BackupService {
       }
     }
     for (final k in p.getKeys().where(_keep).toList()) {
+      // نسخة ما بيها «مذكراتي»: المذكرات اللي بالجهاز تبقى، ما تنمسح
+      if (k == 'journal' && !ok.containsKey('journal')) continue;
       await p.remove(k);
     }
     for (final e in ok.entries) {

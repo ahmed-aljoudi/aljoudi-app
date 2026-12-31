@@ -309,7 +309,8 @@ const Map<String, String> kStringsSw = {
   'after_others_hint':
       "Kikumbusho dakika 20 baada ya adhana kinachofungua adhkari za swala hiyo",
   "after_fajr_maghrib_hint_n": "Kikumbusho dakika {n} baada ya adhana",
-  "after_others_hint_n": "Kikumbusho dakika {n} baada ya adhana kinachofungua adhkari za swala hiyo",
+  "after_others_hint_n":
+      "Kikumbusho dakika {n} baada ya adhana kinachofungua adhkari za swala hiyo",
   "after_minutes_title": "Muda wa ukumbusho baada ya adhana",
   'dhikr_play': "Sikiliza",
   'dhikr_stop': "Simamisha",
@@ -1760,10 +1761,22 @@ const Map<String, String> kStringsSw = {
   "today_week": "Siku 7 zilizopita",
   "today_private":
       "Haya yote yanabaki kwenye simu yako tu na yanaanza upya kila siku",
+  "journal_title": "Shajara yangu",
+  "journal_open_hint": "Unachojiandikia mwenyewe, kwenye kifaa chako tu",
+  "journal_private": "Imeandikwa kwenye kifaa chako tu, na haitumwi popote.",
+  "journal_backup": "Jumuisha kwenye nakala ya akiba",
+  "journal_backup_hint":
+      "Ikizimwa, shajara yako haiingii kwenye nakala ya akiba.",
+  "journal_new": "Andika kitu kipya",
+  "journal_hint": "Andika kilicho moyoni mwako…",
+  "journal_empty": "Bado hujaandika chochote.",
+  "journal_delete": "Futa ingizo",
+  "journal_delete_msg": "Ingizo hili litafutwa kabisa.",
   "anote_title": "Kidokezo changu",
   "anote_write": "Andika kidokezo",
   "anote_hint": "Aya hii inakukumbusha nini?",
-  "anote_private": "Kidokezo kinabaki kwenye kifaa chako na kinahifadhiwa pamoja na nakala ya akiba.",
+  "anote_private":
+      "Kidokezo kinabaki kwenye kifaa chako na kinahifadhiwa pamoja na nakala ya akiba.",
   "anote_delete": "Futa kidokezo",
   "anote_delete_msg": "Kidokezo chako kwenye aya hii kitafutwa.",
   "sleep_title": "Zima sauti baada ya",
@@ -1773,7 +1786,8 @@ const Map<String, String> kStringsSw = {
   "sleep_end_hint": "Sauti itasimama mwisho wa sura",
   "pqada_title": "Kulipa swala",
   "pqada_left": "Zimebaki {n}",
-  "pqada_hint": "Andika idadi ya swala unazodaiwa, na ubonyeze «Nimelipa moja» kila unapolipa moja. Inabaki kwenye kifaa chako tu.",
+  "pqada_hint":
+      "Andika idadi ya swala unazodaiwa, na ubonyeze «Nimelipa moja» kila unapolipa moja. Inabaki kwenye kifaa chako tu.",
   "pqada_one": "Nimelipa moja",
   "pqada_type": "Andika idadi",
   "pqada_hide": "Ficha kihesabu",

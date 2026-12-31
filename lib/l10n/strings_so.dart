@@ -312,7 +312,8 @@ const Map<String, String> kStringsSo = {
   'after_others_hint':
       "Xusuusin 20 daqiiqo kadib aadaanka oo furaysa adkaarta salaaddaas",
   "after_fajr_maghrib_hint_n": "Xusuusin {n} daqiiqo kadib aadaanka",
-  "after_others_hint_n": "Xusuusin {n} daqiiqo kadib aadaanka oo furaysa adkaarta salaaddaas",
+  "after_others_hint_n":
+      "Xusuusin {n} daqiiqo kadib aadaanka oo furaysa adkaarta salaaddaas",
   "after_minutes_title": "Waqtiga xusuusinta kadib aadaanka",
   'dhikr_play': "Dhageyso",
   'dhikr_stop': "Jooji",
@@ -1789,20 +1790,35 @@ const Map<String, String> kStringsSo = {
   "today_week": "7-dii maalmood ee la soo dhaafay",
   "today_private":
       "Dhammaan kuwan waxay ku jiraan taleefankaaga oo keliya, maalin walbana dib ayay u bilaabmaan",
+  "journal_title": "Xusuus-qorkayga",
+  "journal_open_hint": "Waxa aad naftaada u qorto, qalabkaaga oo keliya",
+  "journal_private":
+      "Waxaa lagu qoray qalabkaaga oo keliya, meelna looma diro.",
+  "journal_backup": "Ku dar nuqulka keydka",
+  "journal_backup_hint":
+      "Haddii la damiyo, xusuus-qorkaagu kuma jiro nuqulka keydka.",
+  "journal_new": "Qor wax cusub",
+  "journal_hint": "Qor waxa qalbigaaga ku jira…",
+  "journal_empty": "Weli wax ma aadan qorin.",
+  "journal_delete": "Tirtir qoraalka",
+  "journal_delete_msg": "Qoraalkan si buuxda ayaa loo tirtiri doonaa.",
   "anote_title": "Qoraalkayga",
   "anote_write": "Qor qoraal",
   "anote_hint": "Aayaddan maxay ku xasuusinaysaa?",
-  "anote_private": "Qoraalku wuxuu ku jiraa qalabkaaga, waxaana lagu kaydiyaa nuqulka keydka.",
+  "anote_private":
+      "Qoraalku wuxuu ku jiraa qalabkaaga, waxaana lagu kaydiyaa nuqulka keydka.",
   "anote_delete": "Tirtir qoraalka",
   "anote_delete_msg": "Qoraalkaaga aayaddan waa la tirtiri doonaa.",
   "sleep_title": "Dami codka kadib",
   "sleep_end_surah": "Dhammaadka suuradda",
   "sleep_off": "Saacad la’aan",
-  "sleep_left": "Codku wuxuu istaagayaa {t} kadib, daqiiqadda u dambeysa wuu yaraanayaa",
+  "sleep_left":
+      "Codku wuxuu istaagayaa {t} kadib, daqiiqadda u dambeysa wuu yaraanayaa",
   "sleep_end_hint": "Codku wuxuu istaagayaa dhammaadka suuradda",
   "pqada_title": "Qadada salaadaha",
   "pqada_left": "Haray {n}",
-  "pqada_hint": "Qor tirada salaadaha lagugu leeyahay, oo riix «Mid ayaan qadeeyay» mar kasta oo aad mid qadeyso. Waxay ku jirtaa qalabkaaga oo keliya.",
+  "pqada_hint":
+      "Qor tirada salaadaha lagugu leeyahay, oo riix «Mid ayaan qadeeyay» mar kasta oo aad mid qadeyso. Waxay ku jirtaa qalabkaaga oo keliya.",
   "pqada_one": "Mid ayaan qadeeyay",
   "pqada_type": "Qor tirada",
   "pqada_hide": "Qari tiriyaha",

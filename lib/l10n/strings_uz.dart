@@ -307,7 +307,8 @@ const Map<String, String> kStringsUz = {
   'after_others_hint':
       'Azondan 20 daqiqa keyin oʻsha namoz zikrlarini ochadigan eslatma',
   "after_fajr_maghrib_hint_n": "Azondan {n} daqiqa keyin eslatma",
-  "after_others_hint_n": "Azondan {n} daqiqa keyin oʻsha namoz zikrlarini ochadigan eslatma",
+  "after_others_hint_n":
+      "Azondan {n} daqiqa keyin oʻsha namoz zikrlarini ochadigan eslatma",
   "after_minutes_title": "Azondan keyin eslatma vaqti",
   'dhikr_play': 'Tinglash',
   'dhikr_stop': 'Toʻxtatish',
@@ -1754,10 +1755,23 @@ const Map<String, String> kStringsUz = {
   "today_week": "Oxirgi 7 kun",
   "today_private":
       "Bularning hammasi faqat telefoningizda qoladi va har kuni yangidan boshlanadi",
+  "journal_title": "Kundaligim",
+  "journal_open_hint": "O‘zingiz uchun yozganlaringiz, faqat qurilmangizda",
+  "journal_private":
+      "Faqat qurilmangizda yoziladi va hech qayerga yuborilmaydi.",
+  "journal_backup": "Zaxira nusxaga qo‘shish",
+  "journal_backup_hint":
+      "O‘chiq bo‘lsa, kundaligingiz zaxira nusxaga kirmaydi.",
+  "journal_new": "Yangi narsa yozish",
+  "journal_hint": "Yuragingizdagini yozing…",
+  "journal_empty": "Hali hech narsa yozmadingiz.",
+  "journal_delete": "Yozuvni o‘chirish",
+  "journal_delete_msg": "Bu yozuv butunlay o‘chiriladi.",
   "anote_title": "Mening eslatmam",
   "anote_write": "Eslatma yozish",
   "anote_hint": "Bu oyat sizga nimani eslatadi?",
-  "anote_private": "Eslatma qurilmangizda qoladi va zaxira nusxa bilan saqlanadi.",
+  "anote_private":
+      "Eslatma qurilmangizda qoladi va zaxira nusxa bilan saqlanadi.",
   "anote_delete": "Eslatmani o‘chirish",
   "anote_delete_msg": "Bu oyatdagi eslatmangiz o‘chiriladi.",
   "sleep_title": "Ovozni o‘chirish",
@@ -1767,7 +1781,8 @@ const Map<String, String> kStringsUz = {
   "sleep_end_hint": "Ovoz sura oxirida to‘xtaydi",
   "pqada_title": "Qazo namozlar",
   "pqada_left": "Qoldi: {n}",
-  "pqada_hint": "Zimmangizdagi namozlar sonini yozing va har birini o‘qiganingizda «Bittasini o‘qidim» tugmasini bosing. Faqat qurilmangizda qoladi.",
+  "pqada_hint":
+      "Zimmangizdagi namozlar sonini yozing va har birini o‘qiganingizda «Bittasini o‘qidim» tugmasini bosing. Faqat qurilmangizda qoladi.",
   "pqada_one": "Bittasini o‘qidim",
   "pqada_type": "Sonini yozing",
   "pqada_hide": "Hisoblagichni yashirish",

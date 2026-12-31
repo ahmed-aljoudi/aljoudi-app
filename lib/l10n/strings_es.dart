@@ -309,7 +309,8 @@ const Map<String, String> kStringsEs = {
   'after_others_hint':
       "Un recordatorio 20 minutos después del adhan que abre los adhkar de ese salat",
   "after_fajr_maghrib_hint_n": "Recordatorio {n} minutos después del adhan",
-  "after_others_hint_n": "Un recordatorio {n} minutos después del adhan que abre los adhkar de ese salat",
+  "after_others_hint_n":
+      "Un recordatorio {n} minutos después del adhan que abre los adhkar de ese salat",
   "after_minutes_title": "Hora del recordatorio tras el adhan",
   'dhikr_play': "Escuchar",
   'dhikr_stop': "Detener",
@@ -1771,10 +1772,22 @@ const Map<String, String> kStringsEs = {
   "today_week": "Últimos 7 días",
   "today_private":
       "Todo esto se queda solo en tu teléfono y empieza de nuevo cada día",
+  "journal_title": "Mi diario",
+  "journal_open_hint": "Lo que escribes para ti, solo en tu dispositivo",
+  "journal_private":
+      "Escrito solo en tu dispositivo y no se envía a ningún sitio.",
+  "journal_backup": "Incluir en la copia de seguridad",
+  "journal_backup_hint": "Si está apagado, tu diario no entra en la copia.",
+  "journal_new": "Escribir algo nuevo",
+  "journal_hint": "Escribe lo que llevas en el corazón…",
+  "journal_empty": "Aún no has escrito nada.",
+  "journal_delete": "Borrar la entrada",
+  "journal_delete_msg": "Esta entrada se borrará para siempre.",
   "anote_title": "Mi nota",
   "anote_write": "Escribir una nota",
   "anote_hint": "¿Qué te recuerda esta aleya?",
-  "anote_private": "La nota se queda en tu dispositivo y se guarda con la copia de seguridad.",
+  "anote_private":
+      "La nota se queda en tu dispositivo y se guarda con la copia de seguridad.",
   "anote_delete": "Borrar la nota",
   "anote_delete_msg": "Se borrará tu nota sobre esta aleya.",
   "sleep_title": "Detener el audio tras",
@@ -1784,7 +1797,8 @@ const Map<String, String> kStringsEs = {
   "sleep_end_hint": "El audio se detiene al terminar la sura",
   "pqada_title": "Oraciones por recuperar",
   "pqada_left": "Quedan {n}",
-  "pqada_hint": "Escribe cuántas oraciones debes y pulsa «Recuperé una» cada vez que recuperes una. Se queda solo en tu dispositivo.",
+  "pqada_hint":
+      "Escribe cuántas oraciones debes y pulsa «Recuperé una» cada vez que recuperes una. Se queda solo en tu dispositivo.",
   "pqada_one": "Recuperé una",
   "pqada_type": "Escribir número",
   "pqada_hide": "Ocultar contador",

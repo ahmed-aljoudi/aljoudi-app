@@ -307,7 +307,8 @@ const Map<String, String> kStringsPt = {
   'after_others_hint':
       'Um lembrete 20 minutos depois do adhan que abre os adhkar daquela oração',
   "after_fajr_maghrib_hint_n": "Lembrete {n} minutos depois do adhan",
-  "after_others_hint_n": "Um lembrete {n} minutos depois do adhan que abre os adhkar daquela oração",
+  "after_others_hint_n":
+      "Um lembrete {n} minutos depois do adhan que abre os adhkar daquela oração",
   "after_minutes_title": "Hora do lembrete após o adhan",
   'dhikr_play': 'Ouvir',
   'dhikr_stop': 'Parar',
@@ -1768,10 +1769,22 @@ const Map<String, String> kStringsPt = {
   "today_goals": "Minhas metas",
   "today_week": "Últimos 7 dias",
   "today_private": "Tudo fica só no seu telefone e recomeça todo dia",
+  "journal_title": "O meu diário",
+  "journal_open_hint": "O que escreves para ti, apenas no teu dispositivo",
+  "journal_private":
+      "Escrito apenas no teu dispositivo e nunca enviado para lado nenhum.",
+  "journal_backup": "Incluir na cópia de segurança",
+  "journal_backup_hint": "Desligado, o diário fica fora da cópia de segurança.",
+  "journal_new": "Escrever algo novo",
+  "journal_hint": "Escreve o que te vai no coração…",
+  "journal_empty": "Ainda não escreveste nada.",
+  "journal_delete": "Apagar a entrada",
+  "journal_delete_msg": "Esta entrada será apagada para sempre.",
   "anote_title": "A minha nota",
   "anote_write": "Escrever uma nota",
   "anote_hint": "O que te lembra este versículo?",
-  "anote_private": "A nota fica no teu dispositivo e é guardada com a cópia de segurança.",
+  "anote_private":
+      "A nota fica no teu dispositivo e é guardada com a cópia de segurança.",
   "anote_delete": "Apagar a nota",
   "anote_delete_msg": "A tua nota sobre este versículo será apagada.",
   "sleep_title": "Parar o áudio após",
@@ -1781,7 +1794,8 @@ const Map<String, String> kStringsPt = {
   "sleep_end_hint": "O áudio para no fim da surata",
   "pqada_title": "Orações a repor",
   "pqada_left": "Faltam {n}",
-  "pqada_hint": "Escreve quantas orações deves e toca em «Repus uma» sempre que repuseres uma. Fica apenas no teu dispositivo.",
+  "pqada_hint":
+      "Escreve quantas orações deves e toca em «Repus uma» sempre que repuseres uma. Fica apenas no teu dispositivo.",
   "pqada_one": "Repus uma",
   "pqada_type": "Escrever número",
   "pqada_hide": "Ocultar contador",

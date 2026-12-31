@@ -7,6 +7,7 @@ import 'package:aljoodi/app.dart';
 import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
 import 'package:aljoodi/screens/quran/bookmarks_screen.dart';
+import 'package:aljoodi/screens/quran/journal_screen.dart';
 import 'package:aljoodi/services/player_service.dart';
 import 'package:aljoodi/services/sleep_timer.dart';
 import 'package:aljoodi/widgets/app_bar.dart';
@@ -233,6 +234,32 @@ void main() {
           'favAyahs':
               '[{"page":252,"surah":13,"ayah":28,"date":"2026-12-31T10:00:00"},{"page":49,"surah":2,"ayah":286,"date":"2026-12-30T10:00:00"}]',
           'ayahNotes': '{"13:28":"أرجعلها كل ما يضيق صدري"}',
+        },
+        BookmarksScreen(onOpen: (_) async {}),
+        size: const Size(360, 720),
+      );
+    });
+    testWidgets('journal $lang', (t) async {
+      await shot(
+        t,
+        'journal_$lang',
+        {
+          'language': lang,
+          'journal':
+              '[{"id":"2","date":"2026-12-31T21:00:00","text":"اليوم ضاق صدري من الشغل، قريت أذكار المساء وارتاحت نفسي."},{"id":"1","date":"2026-12-30T20:00:00","text":"أدعو لأهلي بالصحة والعافية."}]',
+        },
+        const JournalScreen(),
+        size: const Size(360, 720),
+      );
+    });
+    testWidgets('saved with journal $lang', (t) async {
+      await shot(
+        t,
+        'saved_journal_$lang',
+        {
+          'language': lang,
+          'favAyahs':
+              '[{"page":252,"surah":13,"ayah":28,"date":"2026-12-31T10:00:00"}]',
         },
         BookmarksScreen(onOpen: (_) async {}),
         size: const Size(360, 720),

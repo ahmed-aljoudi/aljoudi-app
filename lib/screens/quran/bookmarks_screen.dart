@@ -7,6 +7,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
+import 'journal_screen.dart';
 
 /// العلامات المحفوظة بالمصحف
 class BookmarksScreen extends StatelessWidget {
@@ -38,123 +39,128 @@ class BookmarksScreen extends StatelessWidget {
             ),
         ],
       ),
-      body: list.isEmpty && favs.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(28),
-                child: Text(
-                  context.tr('bookmarks_empty'),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 19, color: AppColors.textSoft),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        children: [
+          Card(
+            margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            child: ListTile(
+              key: const ValueKey('open_journal'),
+              leading: Icon(
+                Icons.edit_note_rounded,
+                color: AppColors.primaryMid,
+                size: 32,
+              ),
+              title: Text(
+                context.tr('journal_title'),
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-            )
-          : ListView(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              children: [
-                for (final b in list)
-                  Card(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 4,
-                    ),
-                    child: ListTile(
-                      leading: Icon(
-                        Icons.bookmark,
-                        color: AppColors.primaryMid,
-                        size: 32,
-                      ),
-                      title: Text(
-                        context.surahName(
-                          b.surah,
-                          QuranService.surah(b.surah).name,
-                        ),
-                        style: const TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      subtitle: Text(
-                        context.tr('page_n', {'n': context.num(b.page)}),
-                      ),
-                      trailing: IconButton(
-                        tooltip: context.tr('bookmark_remove'),
-                        icon: const Icon(Icons.close),
-                        onPressed: () async {
-                          final ok = await confirmDanger(
-                            context,
-                            titleKey: 'bookmark_remove',
-                            messageKey: 'bookmark_remove_msg',
-                          );
-                          if (ok) await s.removeBookmark(b.page);
-                        },
-                      ),
-                      onTap: () => onOpen(b.page),
-                    ),
-                  ),
-                if (favs.isNotEmpty)
-                  SectionTitle(
-                    context.tr('fav_ayahs'),
-                    icon: Icons.favorite_rounded,
-                  ),
-                for (final f in favs)
-                  Card(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 4,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        ListTile(
-                          leading: const Icon(
-                            Icons.favorite,
-                            color: Color(0xFFC0546A),
-                            size: 30,
-                          ),
-                          title: Text(
-                            AppTheme.qt(
-                              QuranService.verse(
-                                f.surah,
-                                f.ayah,
-                                stripBasmala: true,
-                              ),
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            textDirection: TextDirection.rtl,
-                            style: TextStyle(
-                              fontFamily: AppTheme.quranFont,
-                              fontSize: 19,
-                              height: 1.7,
-                            ),
-                          ),
-                          subtitle: Text(
-                            '${context.surahName(f.surah, QuranService.surah(f.surah).name)} · ${context.tr('ayah_n', {'n': context.num(f.ayah)})}',
-                          ),
-                          trailing: IconButton(
-                            tooltip: context.tr('fav_ayah_remove'),
-                            icon: const Icon(Icons.close),
-                            onPressed: () async {
-                              final ok = await confirmDanger(
-                                context,
-                                titleKey: 'fav_ayah_remove',
-                                messageKey: 'fav_ayah_remove_msg',
-                              );
-                              if (ok) await s.removeFavAyah(f.surah, f.ayah);
-                            },
-                          ),
-                          onTap: () {
-                            s.setLastAyah(f.surah, f.ayah);
-                            onOpen(f.page);
-                          },
-                        ),
-                        AyahNoteRow(surah: f.surah, ayah: f.ayah),
-                      ],
-                    ),
-                  ),
-              ],
+              subtitle: Text(context.tr('journal_open_hint')),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const JournalScreen()),
+              ),
             ),
+          ),
+          if (list.isEmpty && favs.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(28),
+              child: Text(
+                context.tr('bookmarks_empty'),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 19, color: AppColors.textSoft),
+              ),
+            ),
+          for (final b in list)
+            Card(
+              margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+              child: ListTile(
+                leading: Icon(
+                  Icons.bookmark,
+                  color: AppColors.primaryMid,
+                  size: 32,
+                ),
+                title: Text(
+                  context.surahName(b.surah, QuranService.surah(b.surah).name),
+                  style: const TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                subtitle: Text(
+                  context.tr('page_n', {'n': context.num(b.page)}),
+                ),
+                trailing: IconButton(
+                  tooltip: context.tr('bookmark_remove'),
+                  icon: const Icon(Icons.close),
+                  onPressed: () async {
+                    final ok = await confirmDanger(
+                      context,
+                      titleKey: 'bookmark_remove',
+                      messageKey: 'bookmark_remove_msg',
+                    );
+                    if (ok) await s.removeBookmark(b.page);
+                  },
+                ),
+                onTap: () => onOpen(b.page),
+              ),
+            ),
+          if (favs.isNotEmpty)
+            SectionTitle(context.tr('fav_ayahs'), icon: Icons.favorite_rounded),
+          for (final f in favs)
+            Card(
+              margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ListTile(
+                    leading: const Icon(
+                      Icons.favorite,
+                      color: Color(0xFFC0546A),
+                      size: 30,
+                    ),
+                    title: Text(
+                      AppTheme.qt(
+                        QuranService.verse(f.surah, f.ayah, stripBasmala: true),
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textDirection: TextDirection.rtl,
+                      style: TextStyle(
+                        fontFamily: AppTheme.quranFont,
+                        fontSize: 19,
+                        height: 1.7,
+                      ),
+                    ),
+                    subtitle: Text(
+                      '${context.surahName(f.surah, QuranService.surah(f.surah).name)} · ${context.tr('ayah_n', {'n': context.num(f.ayah)})}',
+                    ),
+                    trailing: IconButton(
+                      tooltip: context.tr('fav_ayah_remove'),
+                      icon: const Icon(Icons.close),
+                      onPressed: () async {
+                        final ok = await confirmDanger(
+                          context,
+                          titleKey: 'fav_ayah_remove',
+                          messageKey: 'fav_ayah_remove_msg',
+                        );
+                        if (ok) await s.removeFavAyah(f.surah, f.ayah);
+                      },
+                    ),
+                    onTap: () {
+                      s.setLastAyah(f.surah, f.ayah);
+                      onOpen(f.page);
+                    },
+                  ),
+                  AyahNoteRow(surah: f.surah, ayah: f.ayah),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

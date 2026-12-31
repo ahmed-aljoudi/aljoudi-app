@@ -307,7 +307,8 @@ const Map<String, String> kStringsAz = {
   'after_others_hint':
       'Azandan 20 dəqiqə sonra o namazın zikrlərini açan xatırlatma',
   "after_fajr_maghrib_hint_n": "Azandan {n} dəqiqə sonra xatırlatma",
-  "after_others_hint_n": "Azandan {n} dəqiqə sonra o namazın zikrlərini açan xatırlatma",
+  "after_others_hint_n":
+      "Azandan {n} dəqiqə sonra o namazın zikrlərini açan xatırlatma",
   "after_minutes_title": "Azandan sonra xatırlatma vaxtı",
   'dhikr_play': 'Dinlə',
   'dhikr_stop': 'Dayandır',
@@ -1735,6 +1736,16 @@ const Map<String, String> kStringsAz = {
   "today_week": "Son 7 gün",
   "today_private":
       "Bunların hamısı yalnız telefonunda qalır və hər gün yenidən başlayır",
+  "journal_title": "Gündəliyim",
+  "journal_open_hint": "Özünüz üçün yazdıqlarınız, yalnız cihazınızda",
+  "journal_private": "Yalnız cihazınızda yazılır və heç yerə göndərilmir.",
+  "journal_backup": "Ehtiyat nüsxəyə daxil et",
+  "journal_backup_hint": "Söndürülübsə, gündəliyiniz ehtiyat nüsxəyə düşmür.",
+  "journal_new": "Yeni bir şey yaz",
+  "journal_hint": "Ürəyindən keçəni yaz…",
+  "journal_empty": "Hələ heç nə yazmamısınız.",
+  "journal_delete": "Qeydi sil",
+  "journal_delete_msg": "Bu qeyd həmişəlik silinəcək.",
   "anote_title": "Qeydim",
   "anote_write": "Qeyd yaz",
   "anote_hint": "Bu ayə sizə nəyi xatırladır?",
@@ -1748,7 +1759,8 @@ const Map<String, String> kStringsAz = {
   "sleep_end_hint": "Səs surənin sonunda dayanacaq",
   "pqada_title": "Qəza namazları",
   "pqada_left": "Qalıb: {n}",
-  "pqada_hint": "Üzərinizdə olan namazların sayını yazın və hər birini qılanda «Bir namaz qıldım» düyməsini basın. Yalnız cihazınızda qalır.",
+  "pqada_hint":
+      "Üzərinizdə olan namazların sayını yazın və hər birini qılanda «Bir namaz qıldım» düyməsini basın. Yalnız cihazınızda qalır.",
   "pqada_one": "Bir namaz qıldım",
   "pqada_type": "Sayı yazın",
   "pqada_hide": "Sayğacı gizlət",

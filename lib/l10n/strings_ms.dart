@@ -309,7 +309,8 @@ const Map<String, String> kStringsMs = {
   'after_others_hint':
       "Peringatan 20 minit selepas azan yang membuka zikir solat tersebut",
   "after_fajr_maghrib_hint_n": "Peringatan {n} minit selepas azan",
-  "after_others_hint_n": "Peringatan {n} minit selepas azan yang membuka zikir solat tersebut",
+  "after_others_hint_n":
+      "Peringatan {n} minit selepas azan yang membuka zikir solat tersebut",
   "after_minutes_title": "Masa peringatan selepas azan",
   'dhikr_play': "Dengar",
   'dhikr_stop': "Henti",
@@ -1773,6 +1774,19 @@ const Map<String, String> kStringsMs = {
   "today_week": "7 hari lepas",
   "today_private":
       "Semua ini kekal di telefon anda sahaja dan bermula semula setiap hari",
+  "journal_title": "Diari saya",
+  "journal_open_hint":
+      "Apa yang anda tulis untuk diri sendiri, di peranti anda sahaja",
+  "journal_private":
+      "Ditulis di peranti anda sahaja, dan tidak dihantar ke mana-mana.",
+  "journal_backup": "Sertakan dalam sandaran",
+  "journal_backup_hint":
+      "Jika dimatikan, diari anda tidak dimasukkan dalam sandaran.",
+  "journal_new": "Tulis sesuatu yang baharu",
+  "journal_hint": "Tulis apa yang ada di hati…",
+  "journal_empty": "Anda belum menulis apa-apa.",
+  "journal_delete": "Padam catatan",
+  "journal_delete_msg": "Catatan ini akan dipadam selama-lamanya.",
   "anote_title": "Nota saya",
   "anote_write": "Tulis nota",
   "anote_hint": "Ayat ini mengingatkan anda tentang apa?",
@@ -1786,7 +1800,8 @@ const Map<String, String> kStringsMs = {
   "sleep_end_hint": "Audio berhenti di akhir surah",
   "pqada_title": "Qada solat",
   "pqada_left": "Baki {n}",
-  "pqada_hint": "Tulis bilangan solat yang perlu diqada, dan tekan «Sudah qada satu» setiap kali anda qada satu. Kekal di peranti anda sahaja.",
+  "pqada_hint":
+      "Tulis bilangan solat yang perlu diqada, dan tekan «Sudah qada satu» setiap kali anda qada satu. Kekal di peranti anda sahaja.",
   "pqada_one": "Sudah qada satu",
   "pqada_type": "Tulis bilangan",
   "pqada_hide": "Sembunyikan pembilang",

@@ -309,7 +309,8 @@ const Map<String, String> kStringsSq = {
   'after_others_hint':
       'Kujtesë 20 minuta pas ezanit që hap dhikret e atij namazi',
   "after_fajr_maghrib_hint_n": "Kujtesë {n} minuta pas ezanit",
-  "after_others_hint_n": "Kujtesë {n} minuta pas ezanit që hap dhikret e atij namazi",
+  "after_others_hint_n":
+      "Kujtesë {n} minuta pas ezanit që hap dhikret e atij namazi",
   "after_minutes_title": "Koha e kujtesës pas ezanit",
   'dhikr_play': 'Dëgjo',
   'dhikr_stop': 'Ndalo',
@@ -1751,10 +1752,22 @@ const Map<String, String> kStringsSq = {
   "today_week": "7 ditët e fundit",
   "today_private":
       "Të gjitha qëndrojnë vetëm në telefonin tënd dhe fillojnë nga e para çdo ditë",
+  "journal_title": "Ditari im",
+  "journal_open_hint": "Ato që shkruan për veten, vetëm në pajisjen tënde",
+  "journal_private":
+      "Shkruhet vetëm në pajisjen tënde dhe nuk dërgohet askund.",
+  "journal_backup": "Përfshi në kopjen rezervë",
+  "journal_backup_hint": "Kur është fikur, ditari nuk hyn në kopjen rezervë.",
+  "journal_new": "Shkruaj diçka të re",
+  "journal_hint": "Shkruaj atë që ke në zemër…",
+  "journal_empty": "Ende nuk ke shkruar asgjë.",
+  "journal_delete": "Fshi shënimin",
+  "journal_delete_msg": "Ky shënim do të fshihet përgjithmonë.",
   "anote_title": "Shënimi im",
   "anote_write": "Shkruaj një shënim",
   "anote_hint": "Çfarë të kujton ky ajet?",
-  "anote_private": "Shënimi mbetet në pajisjen tënde dhe ruhet me kopjen rezervë.",
+  "anote_private":
+      "Shënimi mbetet në pajisjen tënde dhe ruhet me kopjen rezervë.",
   "anote_delete": "Fshi shënimin",
   "anote_delete_msg": "Shënimi yt për këtë ajet do të fshihet.",
   "sleep_title": "Ndalo zërin pas",
@@ -1764,7 +1777,8 @@ const Map<String, String> kStringsSq = {
   "sleep_end_hint": "Zëri ndalon në fund të sures",
   "pqada_title": "Namazet kaza",
   "pqada_left": "Kanë mbetur {n}",
-  "pqada_hint": "Shkruaj sa namaze ke borxh dhe shtyp «E fala një» sa herë që fal një. Mbetet vetëm në pajisjen tënde.",
+  "pqada_hint":
+      "Shkruaj sa namaze ke borxh dhe shtyp «E fala një» sa herë që fal një. Mbetet vetëm në pajisjen tënde.",
   "pqada_one": "E fala një",
   "pqada_type": "Shkruaj numrin",
   "pqada_hide": "Fshih numëruesin",

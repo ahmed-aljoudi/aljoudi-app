@@ -310,7 +310,8 @@ const Map<String, String> kStringsId = {
   'after_others_hint':
       "Pengingat 20 menit setelah azan yang membuka zikir salat tersebut",
   "after_fajr_maghrib_hint_n": "Pengingat {n} menit setelah azan",
-  "after_others_hint_n": "Pengingat {n} menit setelah azan yang membuka zikir salat tersebut",
+  "after_others_hint_n":
+      "Pengingat {n} menit setelah azan yang membuka zikir salat tersebut",
   "after_minutes_title": "Waktu pengingat setelah azan",
   'dhikr_play': "Dengar",
   'dhikr_stop': "Berhenti",
@@ -1768,10 +1769,22 @@ const Map<String, String> kStringsId = {
   "today_week": "7 hari terakhir",
   "today_private":
       "Semua ini hanya tersimpan di ponselmu dan mulai baru setiap hari",
+  "journal_title": "Catatan harianku",
+  "journal_open_hint": "Yang kamu tulis untuk dirimu, hanya di perangkatmu",
+  "journal_private":
+      "Tertulis hanya di perangkatmu, dan tidak dikirim ke mana pun.",
+  "journal_backup": "Sertakan dalam cadangan",
+  "journal_backup_hint": "Jika mati, catatan harianmu tidak masuk cadangan.",
+  "journal_new": "Tulis sesuatu yang baru",
+  "journal_hint": "Tulis isi hatimu…",
+  "journal_empty": "Kamu belum menulis apa pun.",
+  "journal_delete": "Hapus catatan",
+  "journal_delete_msg": "Catatan ini akan dihapus selamanya.",
   "anote_title": "Catatanku",
   "anote_write": "Tulis catatan",
   "anote_hint": "Ayat ini mengingatkanmu pada apa?",
-  "anote_private": "Catatan tetap di perangkatmu dan disimpan bersama cadangan.",
+  "anote_private":
+      "Catatan tetap di perangkatmu dan disimpan bersama cadangan.",
   "anote_delete": "Hapus catatan",
   "anote_delete_msg": "Catatanmu pada ayat ini akan dihapus.",
   "sleep_title": "Matikan suara setelah",
@@ -1781,7 +1794,8 @@ const Map<String, String> kStringsId = {
   "sleep_end_hint": "Suara berhenti di akhir surah",
   "pqada_title": "Qadha salat",
   "pqada_left": "Sisa {n}",
-  "pqada_hint": "Tulis jumlah salat yang menjadi utangmu, lalu tekan «Sudah qadha satu» setiap kali kamu mengqadha satu. Hanya tersimpan di perangkatmu.",
+  "pqada_hint":
+      "Tulis jumlah salat yang menjadi utangmu, lalu tekan «Sudah qadha satu» setiap kali kamu mengqadha satu. Hanya tersimpan di perangkatmu.",
   "pqada_one": "Sudah qadha satu",
   "pqada_type": "Tulis jumlah",
   "pqada_hide": "Sembunyikan penghitung",

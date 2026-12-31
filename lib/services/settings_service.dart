@@ -389,6 +389,11 @@ class SettingsService extends ChangeNotifier {
   /// «ملاحظتي» على الآيات المحفوظة: 'سورة:آية' → النص. على الجهاز فقط
   /// وتدخل بالنسخة الاحتياطية.
   Map<String, String> ayahNotes = {};
+
+  /// «مذكراتي» بـ«محفوظاتي»: كتابات يكتبها لنفسه، على الجهاز فقط.
+  /// ما تدخل بالنسخة الاحتياطية إلا إذا شغّل journalInBackup.
+  List<JournalEntry> journal = [];
+  bool journalInBackup = false;
   bool showTranslation = false;
   String translationId = 'qenc:english_saheeh';
   String tafsirId = 'qenc:arabic_mokhtasar';
@@ -415,6 +420,44 @@ class SettingsService extends ChangeNotifier {
     favAyahs.insert(0, QuranBookmark(page, surah, ayah, DateTime.now()));
     await _saveFavAyahs();
     return true;
+  }
+
+  Future<void> _saveJournal() async {
+    await _prefs.setString(
+      'journal',
+      jsonEncode([for (final e in journal) e.toJson()]),
+    );
+    notifyListeners();
+  }
+
+  /// يضيف مذكرة جديدة أو يعدّل الموجودة (بنفس id)؛ النص الفارغ ما ينحفظ
+  Future<void> saveJournalEntry(JournalEntry e) async {
+    final t = e.text.trim();
+    if (t.isEmpty) return;
+    final x = JournalEntry(
+      e.id,
+      e.date,
+      t.length > 5000 ? t.substring(0, 5000) : t,
+    );
+    final i = journal.indexWhere((j) => j.id == e.id);
+    journal = [...journal];
+    if (i >= 0) {
+      journal[i] = x;
+    } else {
+      journal.insert(0, x);
+    }
+    await _saveJournal();
+  }
+
+  Future<void> removeJournalEntry(String id) async {
+    journal = journal.where((j) => j.id != id).toList();
+    await _saveJournal();
+  }
+
+  Future<void> setJournalInBackup(bool on) async {
+    journalInBackup = on;
+    await _prefs.setBool('journalInBackup', on);
+    notifyListeners();
   }
 
   String? ayahNote(int surah, int ayah) => ayahNotes['$surah:$ayah'];
@@ -879,6 +922,18 @@ class SettingsService extends ChangeNotifier {
             (e) => QuranBookmark.fromJson(Map<String, dynamic>.from(e as Map)),
           )
           .toList();
+    }
+    journalInBackup = _prefs.getBool('journalInBackup') ?? false;
+    final jr = _prefs.getString('journal');
+    if (jr != null) {
+      try {
+        journal = [
+          for (final m in jsonDecode(jr) as List)
+            JournalEntry.fromJson(m as Map<String, dynamic>),
+        ];
+      } catch (_) {
+        journal = [];
+      }
     }
     final an = _prefs.getString('ayahNotes');
     if (an != null) {
@@ -3118,6 +3173,26 @@ class SettingsService extends ChangeNotifier {
 }
 
 /// علامة مرجعية بالمصحف
+/// مذكرة وحدة بـ«مذكراتي»
+class JournalEntry {
+  final String id;
+  final DateTime date;
+  final String text;
+  const JournalEntry(this.id, this.date, this.text);
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'date': date.toIso8601String(),
+    'text': text,
+  };
+
+  factory JournalEntry.fromJson(Map<String, dynamic> m) => JournalEntry(
+    '${m['id']}',
+    DateTime.tryParse(m['date'] as String? ?? '') ?? DateTime.now(),
+    '${m['text'] ?? ''}',
+  );
+}
+
 class QuranBookmark {
   final int page;
   final int surah;

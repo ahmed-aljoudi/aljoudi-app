@@ -312,7 +312,8 @@ const Map<String, String> kStringsDe = {
   'after_others_hint':
       "Eine Erinnerung 20 Minuten nach dem Adhan, die die Adhkar dieses Gebets öffnet",
   "after_fajr_maghrib_hint_n": "Erinnerung {n} Minuten nach dem Adhan",
-  "after_others_hint_n": "Eine Erinnerung {n} Minuten nach dem Adhan, die die Adhkar dieses Gebets öffnet",
+  "after_others_hint_n":
+      "Eine Erinnerung {n} Minuten nach dem Adhan, die die Adhkar dieses Gebets öffnet",
   "after_minutes_title": "Erinnerungszeit nach dem Adhan",
   'dhikr_play': "Anhören",
   'dhikr_stop': "Stopp",
@@ -1786,10 +1787,23 @@ const Map<String, String> kStringsDe = {
   "today_week": "Letzte 7 Tage",
   "today_private":
       "Alles bleibt nur auf deinem Handy und beginnt jeden Tag neu",
+  "journal_title": "Mein Tagebuch",
+  "journal_open_hint": "Was du für dich schreibst, nur auf deinem Gerät",
+  "journal_private":
+      "Nur auf deinem Gerät gespeichert und nirgendwohin gesendet.",
+  "journal_backup": "Mit der Sicherung speichern",
+  "journal_backup_hint":
+      "Ausgeschaltet kommt dein Tagebuch nicht in die Sicherung.",
+  "journal_new": "Etwas Neues schreiben",
+  "journal_hint": "Schreib, was dir auf dem Herzen liegt…",
+  "journal_empty": "Du hast noch nichts geschrieben.",
+  "journal_delete": "Eintrag löschen",
+  "journal_delete_msg": "Dieser Eintrag wird endgültig gelöscht.",
   "anote_title": "Meine Notiz",
   "anote_write": "Notiz schreiben",
   "anote_hint": "Woran erinnert dich dieser Vers?",
-  "anote_private": "Die Notiz bleibt auf deinem Gerät und wird mit der Sicherung gespeichert.",
+  "anote_private":
+      "Die Notiz bleibt auf deinem Gerät und wird mit der Sicherung gespeichert.",
   "anote_delete": "Notiz löschen",
   "anote_delete_msg": "Deine Notiz zu diesem Vers wird gelöscht.",
   "sleep_title": "Ton ausschalten nach",
@@ -1799,7 +1813,8 @@ const Map<String, String> kStringsDe = {
   "sleep_end_hint": "Der Ton stoppt am Ende der Sure",
   "pqada_title": "Nachzuholende Gebete",
   "pqada_left": "Noch {n}",
-  "pqada_hint": "Trage ein, wie viele Gebete du nachholen musst, und tippe bei jedem nachgeholten Gebet auf «Eines nachgeholt». Bleibt nur auf deinem Gerät.",
+  "pqada_hint":
+      "Trage ein, wie viele Gebete du nachholen musst, und tippe bei jedem nachgeholten Gebet auf «Eines nachgeholt». Bleibt nur auf deinem Gerät.",
   "pqada_one": "Eines nachgeholt",
   "pqada_type": "Zahl eingeben",
   "pqada_hide": "Zähler ausblenden",

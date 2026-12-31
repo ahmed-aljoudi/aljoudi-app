@@ -210,7 +210,8 @@ const Map<String, String> kStringsEn = {
   'after_others_hint':
       'A reminder 20 minutes after the adhan that opens that prayer\'s adhkar',
   "after_fajr_maghrib_hint_n": "Reminder {n} minutes after the adhan",
-  "after_others_hint_n": "A reminder {n} minutes after the adhan that opens that prayer's adhkar",
+  "after_others_hint_n":
+      "A reminder {n} minutes after the adhan that opens that prayer's adhkar",
   "after_minutes_title": "Reminder time after the adhan",
   'dhikr_play': 'Listen',
   'dhikr_stop': 'Stop',
@@ -1666,10 +1667,21 @@ const Map<String, String> kStringsEn = {
   "today_week": "Last 7 days",
   "today_private":
       "All of this stays on your phone only, and starts fresh each day",
+  "journal_title": "My journal",
+  "journal_open_hint": "What you write for yourself, on your device only",
+  "journal_private": "Written on your device only, and never sent anywhere.",
+  "journal_backup": "Include in backup",
+  "journal_backup_hint": "When off, your journal is left out of the backup.",
+  "journal_new": "Write something new",
+  "journal_hint": "Write what is on your heart…",
+  "journal_empty": "You haven’t written anything yet.",
+  "journal_delete": "Delete entry",
+  "journal_delete_msg": "This entry will be deleted for good.",
   "anote_title": "My note",
   "anote_write": "Write a note",
   "anote_hint": "What does this ayah remind you of?",
-  "anote_private": "The note stays on your device and is saved with your backup.",
+  "anote_private":
+      "The note stays on your device and is saved with your backup.",
   "anote_delete": "Delete note",
   "anote_delete_msg": "Your note on this ayah will be deleted.",
   "sleep_title": "Stop audio after",
@@ -1679,7 +1691,8 @@ const Map<String, String> kStringsEn = {
   "sleep_end_hint": "Audio stops at the end of the surah",
   "pqada_title": "Prayers to make up",
   "pqada_left": "{n} left",
-  "pqada_hint": "Enter how many prayers you owe, and tap «Made one up» each time you make one up. It stays on your device only.",
+  "pqada_hint":
+      "Enter how many prayers you owe, and tap «Made one up» each time you make one up. It stays on your device only.",
   "pqada_one": "Made one up",
   "pqada_type": "Enter number",
   "pqada_hide": "Hide counter",
