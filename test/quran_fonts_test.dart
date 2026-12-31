@@ -138,10 +138,14 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 100));
+    // الفقرة صارت أسطر منفصلة (أحمد ٣١ ك١: بلا فراغات كبيرة)، فنتأكد
+    // من أول كلمتين من الآية بالرسم العثماني
+    final firstWords = QuranService.display(
+      112,
+      1,
+    ).split(' ').take(2).join(' ');
     final uthmani = find.byWidgetPredicate(
-      (w) =>
-          w is RichText &&
-          w.text.toPlainText().contains(QuranService.display(112, 1)),
+      (w) => w is RichText && w.text.toPlainText().contains(firstWords),
     );
     expect(uthmani, findsWidgets);
     expect(find.text(QuranService.displayBasmala), findsWidgets);

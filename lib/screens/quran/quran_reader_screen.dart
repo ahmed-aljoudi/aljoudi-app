@@ -28,6 +28,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/arabic.dart';
 import '../../widgets/rainbow_picker.dart';
 import '../../widgets/ayah_marker.dart';
+import '../../widgets/balanced_paragraph.dart';
 import '../../widgets/common.dart';
 import 'hifz_screen.dart' show hifzWords;
 import '../tarteel/tarteel_play_sheet.dart';
@@ -2087,9 +2088,14 @@ class _MushafPageState extends State<_MushafPage> {
               dark ? const Color(0xFFD4A877) : const Color(0xFF9A6A3A),
             _ => pal.frame,
           };
+          final mSize = widget.fontSize * 1.25;
+          final oval = s.ayahMarker == 'bronze';
           spans.add(
-            WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
+            SizedWidgetSpan(
+              size: Size(
+                (oval ? mSize * 0.92 : mSize) + widget.fontSize * 0.24,
+                oval ? mSize * 1.12 : mSize,
+              ),
               child: GestureDetector(
                 onTap: r != null || !s.quranTapNumberStop
                     ? null
@@ -2107,23 +2113,30 @@ class _MushafPageState extends State<_MushafPage> {
                     ),
                     child: AyahMarker(
                       number: a,
-                      size: widget.fontSize * 1.25,
+                      size: mSize,
                       color: markerColor,
                       pageColor: pal.page,
                       stop: stopHere,
-                      oval: s.ayahMarker == 'bronze',
+                      oval: oval,
                     ),
                   ),
                 ),
               ),
             ),
           );
+          // أحمد ٣١ ك١ (الأعراف ٤٦ و٨٢): «اكو دائما فراغات بين الاسطر». السبب:
+          // الآية اللي بعد الرقم تبدي بلا مسافة، فآخر كلمة + الرقم + أول كلمة
+          // من الآية الجاية يصيرن كتلة وحدة ما تنكسر، وإذا ما وسعت بالسطر تنزل
+          // كلها، والسطر المضبوط (justify) يوزّع الفراغ الكبير على مسافات قليلة.
+          // هسه مسافة بعد الرقم بس: الرقم يبقى لاصق بآيته (ما يبدي بيه سطر)،
+          // والسطر يقدر ينكسر بعده. النص نفسه ما تغيّر.
+          spans.add(const TextSpan(text: ' '));
         }
         // علامة التوقف بالشكل الكلاسيكي: شارة صغيرة بعد رقم الآية
         if (stopHere && s.ayahMarker == 'classic') {
           spans.add(
-            WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
+            SizedWidgetSpan(
+              size: Size(widget.fontSize * 0.7 + 12, widget.fontSize * 0.7 + 8),
               child: Semantics(
                 label: context.tr('stop_mark'),
                 child: Container(
@@ -2145,9 +2158,8 @@ class _MushafPageState extends State<_MushafPage> {
         }
       }
       children.add(
-        Text.rich(
-          TextSpan(children: spans),
-          textAlign: TextAlign.justify,
+        BalancedParagraph(
+          spans: spans,
           style: TextStyle(
             fontFamily: AppTheme.quranFont,
             fontSize: widget.fontSize,

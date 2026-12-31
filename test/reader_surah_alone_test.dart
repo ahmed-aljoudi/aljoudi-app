@@ -4,6 +4,7 @@ import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:aljoodi/widgets/balanced_paragraph.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -116,11 +117,18 @@ void main() {
     await pumpReader(tester, page: 50);
     await tester.pump(const Duration(seconds: 5));
     final t = find
-        .byType(RichText)
+        .descendant(
+          of: find.byType(BalancedParagraph),
+          matching: find.byType(RichText),
+        )
         .evaluate()
         .map((e) => e.renderObject)
         .whereType<RenderParagraph>()
-        .where((p) => p.text.toPlainText().length > 200)
+        .where(
+          (p) =>
+              p.text.toPlainText().length > 14 &&
+              !p.text.toPlainText().contains('\uFFFC'),
+        )
         .first;
     final word = t
         .getBoxesForSelection(
