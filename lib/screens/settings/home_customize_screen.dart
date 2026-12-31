@@ -51,6 +51,13 @@ class HomeCustomizeScreen extends StatelessWidget {
               value: !s.homeHidden.contains(c),
               onChanged: (_) => s.toggleHomeHidden(c),
             ),
+          SwitchListTile(
+            key: const ValueKey('home_card_heart'),
+            title: Text(context.tr('heart_title')),
+            subtitle: Text(context.tr('heart_switch_hint')),
+            value: s.heartOn,
+            onChanged: s.setHeartOn,
+          ),
           SectionTitle(context.tr('home_custom_tiles')),
           ReorderableListView(
             shrinkWrap: true,

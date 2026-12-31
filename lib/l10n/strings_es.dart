@@ -1772,6 +1772,24 @@ const Map<String, String> kStringsEs = {
   "today_week": "Últimos 7 días",
   "today_private":
       "Todo esto se queda solo en tu teléfono y empieza de nuevo cada día",
+  "heart_title": "¿Cómo está tu corazón hoy?",
+  "heart_switch_hint":
+      "Botón en Inicio sobre «Súplica del día»: aleyas, súplicas y un hadiz según cómo estés",
+  "heart_ayat": "Aleyas",
+  "heart_duas": "Súplicas y dhikr",
+  "heart_hadith": "Hadiz",
+  "heart_part_of": "De un hadiz",
+  "heart_sources":
+      "Las aleyas vienen del texto del Mushaf de Aljoodi; súplicas y hadices de los libros de la Sunna, con su número.",
+  "heart_worried": "Preocupado",
+  "heart_afraid": "Con miedo",
+  "heart_sad": "Triste",
+  "heart_provision": "Escaso de sustento",
+  "heart_sick": "Enfermo",
+  "heart_angry": "Enfadado",
+  "heart_lethargic": "Desganado en la adoración",
+  "heart_repent": "Pequé y quiero arrepentirme",
+  "heart_grateful": "Agradecido y contento",
   "journal_title": "Mi diario",
   "journal_open_hint": "Lo que escribes para ti, solo en tu dispositivo",
   "journal_private":

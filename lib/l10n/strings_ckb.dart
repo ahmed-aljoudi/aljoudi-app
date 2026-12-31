@@ -1736,6 +1736,24 @@ const Map<String, String> kStringsCkb = {
   "today_week": "٧ ڕۆژی ڕابردوو",
   "today_private":
       "هەموو ئەمانە تەنها لە مۆبایلەکەت دەمێننەوە و هەموو ڕۆژێک لە نوێوە دەست پێدەکەن",
+  "heart_title": "دڵت ئەمڕۆ چۆنە؟",
+  "heart_switch_hint":
+      "دوگمەیەک لە سەرەکی لەسەر «دوعای ئەمڕۆ»: ئایەت و دوعا و فەرموودە بەپێی حاڵت",
+  "heart_ayat": "ئایەتەکان",
+  "heart_duas": "دوعا و زیکرەکان",
+  "heart_hadith": "فەرموودە",
+  "heart_part_of": "لە فەرموودەیەکەوە",
+  "heart_sources":
+      "ئایەتەکان لە دەقی مسحەفی الجودیە، و دوعا و فەرموودەکان لە کتێبەکانی سوننەتن لەگەڵ ژمارەکانیان.",
+  "heart_worried": "خەمبار",
+  "heart_afraid": "ترساو",
+  "heart_sad": "دڵتەنگ",
+  "heart_provision": "ڕزقم تەنگ بووە",
+  "heart_sick": "نەخۆش",
+  "heart_angry": "تووڕە",
+  "heart_lethargic": "سارد لە پەرستن",
+  "heart_repent": "گوناهم کردووە، تەوبە دەکەم",
+  "heart_grateful": "سوپاسگوزار و دڵخۆش",
   "journal_title": "یادداشتەکانم",
   "journal_open_hint": "ئەوەی بۆ خۆت دەینووسیت، تەنها لەسەر ئامێرەکەت",
   "journal_private":

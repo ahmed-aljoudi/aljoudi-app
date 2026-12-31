@@ -1755,6 +1755,24 @@ const Map<String, String> kStringsUz = {
   "today_week": "Oxirgi 7 kun",
   "today_private":
       "Bularning hammasi faqat telefoningizda qoladi va har kuni yangidan boshlanadi",
+  "heart_title": "Bugun qalbingiz qanday?",
+  "heart_switch_hint":
+      "Bosh sahifada «Bugungi duo» ustida tugma: holatingizga mos oyatlar, duolar va hadis",
+  "heart_ayat": "Oyatlar",
+  "heart_duas": "Duolar va zikrlar",
+  "heart_hadith": "Hadis",
+  "heart_part_of": "Hadisdan",
+  "heart_sources":
+      "Oyatlar Aljoodi Mushafi matnidan, duolar va hadislar sunnat kitoblaridan raqamlari bilan.",
+  "heart_worried": "Tashvishda",
+  "heart_afraid": "Qo‘rquvda",
+  "heart_sad": "Mahzun",
+  "heart_provision": "Rizqim tor",
+  "heart_sick": "Kasal",
+  "heart_angry": "G‘azabda",
+  "heart_lethargic": "Ibodatda sustlik",
+  "heart_repent": "Gunoh qildim, tavba qilmoqchiman",
+  "heart_grateful": "Shukrli va xursand",
   "journal_title": "Kundaligim",
   "journal_open_hint": "O‘zingiz uchun yozganlaringiz, faqat qurilmangizda",
   "journal_private":

@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:aljoodi/app.dart';
 import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
+import 'package:aljoodi/screens/heart_screen.dart';
 import 'package:aljoodi/screens/quran/bookmarks_screen.dart';
 import 'package:aljoodi/screens/quran/journal_screen.dart';
 import 'package:aljoodi/services/player_service.dart';
@@ -263,6 +264,24 @@ void main() {
         },
         BookmarksScreen(onOpen: (_) async {}),
         size: const Size(360, 720),
+      );
+    });
+    testWidgets('heart $lang', (t) async {
+      await shot(
+        t,
+        'heart_$lang',
+        {'language': lang},
+        const HeartScreen(),
+        size: const Size(360, 1700),
+      );
+    });
+    testWidgets('home heart $lang', (t) async {
+      await shot(
+        t,
+        'home_heart_$lang',
+        {'language': lang, 'heartOn': true},
+        null,
+        size: const Size(360, 1300),
       );
     });
   }

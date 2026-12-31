@@ -1769,6 +1769,24 @@ const Map<String, String> kStringsId = {
   "today_week": "7 hari terakhir",
   "today_private":
       "Semua ini hanya tersimpan di ponselmu dan mulai baru setiap hari",
+  "heart_title": "Bagaimana hatimu hari ini?",
+  "heart_switch_hint":
+      "Tombol di Beranda di atas «Doa hari ini»: ayat, doa, dan hadis sesuai keadaanmu",
+  "heart_ayat": "Ayat",
+  "heart_duas": "Doa dan zikir",
+  "heart_hadith": "Hadis",
+  "heart_part_of": "Dari sebuah hadis",
+  "heart_sources":
+      "Ayat dari teks Mushaf Aljoodi; doa dan hadis dari kitab-kitab Sunnah beserta nomornya.",
+  "heart_worried": "Gelisah",
+  "heart_afraid": "Takut",
+  "heart_sad": "Sedih",
+  "heart_provision": "Rezeki sempit",
+  "heart_sick": "Sakit",
+  "heart_angry": "Marah",
+  "heart_lethargic": "Malas beribadah",
+  "heart_repent": "Berdosa, ingin bertobat",
+  "heart_grateful": "Bersyukur dan gembira",
   "journal_title": "Catatan harianku",
   "journal_open_hint": "Yang kamu tulis untuk dirimu, hanya di perangkatmu",
   "journal_private":

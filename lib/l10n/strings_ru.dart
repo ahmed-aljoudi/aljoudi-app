@@ -1744,6 +1744,24 @@ const Map<String, String> kStringsRu = {
   "today_week": "Последние 7 дней",
   "today_private":
       "Всё это хранится только на вашем телефоне и каждый день начинается заново",
+  "heart_title": "Как ваше сердце сегодня?",
+  "heart_switch_hint":
+      "Кнопка на главной над «Дуа дня»: аяты, дуа и хадис по вашему состоянию",
+  "heart_ayat": "Аяты",
+  "heart_duas": "Дуа и зикры",
+  "heart_hadith": "Хадис",
+  "heart_part_of": "Из хадиса",
+  "heart_sources":
+      "Аяты из текста Мусхафа в Aljoodi, дуа и хадисы из книг Сунны с номерами.",
+  "heart_worried": "Озабочен",
+  "heart_afraid": "Страшно",
+  "heart_sad": "Грустно",
+  "heart_provision": "Трудно с пропитанием",
+  "heart_sick": "Болен",
+  "heart_angry": "Злюсь",
+  "heart_lethargic": "Вялость в поклонении",
+  "heart_repent": "Согрешил, хочу покаяться",
+  "heart_grateful": "Благодарен и рад",
   "journal_title": "Мой дневник",
   "journal_open_hint": "То, что вы пишете для себя, только на вашем устройстве",
   "journal_private":

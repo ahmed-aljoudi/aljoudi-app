@@ -1710,6 +1710,24 @@ const Map<String, String> kStringsPs = {
   "today_week": "وروستي ۷ ورځې",
   "today_private":
       "دا ټول یوازې ستاسو په تلیفون کې پاتې کېږي او هره ورځ له سره پیلېږي",
+  "heart_title": "نن ستا زړه څنګه دی؟",
+  "heart_switch_hint":
+      "په کور پاڼه کې د «د نن دعا» پر سر تڼۍ: ستا د حال سره سم آیتونه، دعاګانې او حدیث",
+  "heart_ayat": "آیتونه",
+  "heart_duas": "دعاګانې او اذکار",
+  "heart_hadith": "حدیث",
+  "heart_part_of": "له یوه حدیثه",
+  "heart_sources":
+      "آیتونه د الجودي د مصحف له متن څخه، او دعاګانې او حدیثونه د سنتو له کتابونو له شمېرو سره.",
+  "heart_worried": "خپه",
+  "heart_afraid": "ډار",
+  "heart_sad": "غمجن",
+  "heart_provision": "روزي مې تنګه ده",
+  "heart_sick": "ناروغ",
+  "heart_angry": "غوسه",
+  "heart_lethargic": "په عبادت کې سست",
+  "heart_repent": "ګناه مې کړې، توبه غواړم",
+  "heart_grateful": "شکرګزار او خوشاله",
   "journal_title": "زما یادښتونه",
   "journal_open_hint": "هغه څه چې ځان ته یې لیکې، یوازې ستا په وسیله کې",
   "journal_private":

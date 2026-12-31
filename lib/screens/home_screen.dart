@@ -41,6 +41,7 @@ import 'fasting/fasting_screen.dart';
 import 'hadith/hadith_screens.dart';
 import 'fasting/ramadan_screen.dart';
 import 'contact_screen.dart';
+import 'heart_screen.dart';
 import 'prayer_times_screen.dart';
 import 'settings_screen.dart';
 import 'share_app_screen.dart';
@@ -167,6 +168,9 @@ class _HomeScreenState extends State<HomeScreen> {
           const ReliabilityNudge(),
           if (!s.homeHidden.contains('card_today'))
             _TodayCard(onTap: () => _push(const TodayScreen())),
+          // أحمد ٣١ ك١: «كيف حال قلبك اليوم؟» فوق «دعاء اليوم»، اختياري
+          if (s.heartOn)
+            HeartHomeButton(onTap: () => _push(const HeartScreen())),
           if (!s.homeHidden.contains('card_dua')) ...[
             SectionTitle(
               context.tr('home_daily_dua'),

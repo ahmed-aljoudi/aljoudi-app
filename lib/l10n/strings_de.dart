@@ -1787,6 +1787,24 @@ const Map<String, String> kStringsDe = {
   "today_week": "Letzte 7 Tage",
   "today_private":
       "Alles bleibt nur auf deinem Handy und beginnt jeden Tag neu",
+  "heart_title": "Wie geht es deinem Herzen heute?",
+  "heart_switch_hint":
+      "Knopf auf der Startseite über «Bittgebet des Tages»: Verse, Bittgebete und ein Hadith passend zu deinem Zustand",
+  "heart_ayat": "Verse",
+  "heart_duas": "Bittgebete und Dhikr",
+  "heart_hadith": "Hadith",
+  "heart_part_of": "Aus einem Hadith",
+  "heart_sources":
+      "Die Verse stammen aus dem Mushaf-Text in Aljoodi, Bittgebete und Hadithe aus den Sunna-Büchern mit Nummern.",
+  "heart_worried": "Besorgt",
+  "heart_afraid": "Ängstlich",
+  "heart_sad": "Traurig",
+  "heart_provision": "Knapper Lebensunterhalt",
+  "heart_sick": "Krank",
+  "heart_angry": "Wütend",
+  "heart_lethargic": "Lustlos beim Gottesdienst",
+  "heart_repent": "Ich habe gesündigt und will bereuen",
+  "heart_grateful": "Dankbar und froh",
   "journal_title": "Mein Tagebuch",
   "journal_open_hint": "Was du für dich schreibst, nur auf deinem Gerät",
   "journal_private":

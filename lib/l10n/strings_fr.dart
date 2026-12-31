@@ -1783,6 +1783,24 @@ const Map<String, String> kStringsFr = {
   "today_week": "7 derniers jours",
   "today_private":
       "Tout reste uniquement sur votre téléphone et recommence chaque jour",
+  "heart_title": "Comment va ton cœur aujourd’hui ?",
+  "heart_switch_hint":
+      "Un bouton sur l’accueil au-dessus de «Invocation du jour» : versets, invocations et un hadith selon ton état",
+  "heart_ayat": "Versets",
+  "heart_duas": "Invocations et dhikr",
+  "heart_hadith": "Hadith",
+  "heart_part_of": "Extrait d’un hadith",
+  "heart_sources":
+      "Les versets viennent du texte du Mushaf d’Aljoodi ; invocations et hadiths des livres de la Sunna, avec leurs numéros.",
+  "heart_worried": "Soucieux",
+  "heart_afraid": "Inquiet",
+  "heart_sad": "Triste",
+  "heart_provision": "Subsistance difficile",
+  "heart_sick": "Malade",
+  "heart_angry": "En colère",
+  "heart_lethargic": "Peu d’élan pour l’adoration",
+  "heart_repent": "J’ai péché et je veux me repentir",
+  "heart_grateful": "Reconnaissant et heureux",
   "journal_title": "Mon journal",
   "journal_open_hint": "Ce que tu écris pour toi, uniquement sur ton appareil",
   "journal_private":

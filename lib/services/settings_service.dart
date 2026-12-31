@@ -727,6 +727,9 @@ class SettingsService extends ChangeNotifier {
   /// الأقسام والبطاقات اللي أخفاها من الرئيسية
   Set<String> homeHidden = {};
 
+  /// زر «كيف حال قلبك اليوم؟» بالرئيسية فوق «دعاء اليوم»: مطفّى بالأصل
+  bool heartOn = false;
+
   /// كم مربع بالسطر بالرئيسية (٢ أو ٣ أو ٤)
   int homeCols = 3;
 
@@ -1085,6 +1088,7 @@ class SettingsService extends ChangeNotifier {
         .toList();
     homeOrder = _prefs.getStringList('homeOrder') ?? [];
     homeHidden = (_prefs.getStringList('homeHidden') ?? const []).toSet();
+    heartOn = _prefs.getBool('heartOn') ?? false;
     homeCols = (_prefs.getInt('homeCols') ?? 3).clamp(2, 4);
     homeMain = _prefs.getStringList('homeMain');
     locationExplained = _prefs.getBool('locationExplained') ?? false;
@@ -1175,6 +1179,12 @@ class SettingsService extends ChangeNotifier {
   Future<void> setHomeOrder(List<String> v) async {
     homeOrder = List.of(v);
     await _prefs.setStringList('homeOrder', homeOrder);
+    notifyListeners();
+  }
+
+  Future<void> setHeartOn(bool on) async {
+    heartOn = on;
+    await _prefs.setBool('heartOn', on);
     notifyListeners();
   }
 

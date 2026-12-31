@@ -1774,6 +1774,24 @@ const Map<String, String> kStringsMs = {
   "today_week": "7 hari lepas",
   "today_private":
       "Semua ini kekal di telefon anda sahaja dan bermula semula setiap hari",
+  "heart_title": "Bagaimana hati anda hari ini?",
+  "heart_switch_hint":
+      "Butang di Laman Utama di atas «Doa hari ini»: ayat, doa dan hadis mengikut keadaan anda",
+  "heart_ayat": "Ayat",
+  "heart_duas": "Doa dan zikir",
+  "heart_hadith": "Hadis",
+  "heart_part_of": "Daripada hadis",
+  "heart_sources":
+      "Ayat daripada teks Mushaf Aljoodi; doa dan hadis daripada kitab Sunnah beserta nombornya.",
+  "heart_worried": "Risau",
+  "heart_afraid": "Takut",
+  "heart_sad": "Sedih",
+  "heart_provision": "Rezeki sempit",
+  "heart_sick": "Sakit",
+  "heart_angry": "Marah",
+  "heart_lethargic": "Malas beribadat",
+  "heart_repent": "Berdosa, mahu bertaubat",
+  "heart_grateful": "Bersyukur dan gembira",
   "journal_title": "Diari saya",
   "journal_open_hint":
       "Apa yang anda tulis untuk diri sendiri, di peranti anda sahaja",

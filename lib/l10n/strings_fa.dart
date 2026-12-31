@@ -1715,6 +1715,24 @@ const Map<String, String> kStringsFa = {
   "today_week": "۷ روز گذشته",
   "today_private":
       "همه این‌ها فقط روی گوشی شما می‌ماند و هر روز از نو شروع می‌شود",
+  "heart_title": "امروز دلت چطور است؟",
+  "heart_switch_hint":
+      "دکمه‌ای در صفحهٔ اصلی بالای «دعای امروز»: آیه‌ها، دعاها و حدیث بنا بر حالت",
+  "heart_ayat": "آیه‌ها",
+  "heart_duas": "دعاها و اذکار",
+  "heart_hadith": "حدیث",
+  "heart_part_of": "از یک حدیث",
+  "heart_sources":
+      "آیه‌ها از متن مصحف الجودی است و دعاها و حدیث‌ها از کتاب‌های سنت با شماره‌شان.",
+  "heart_worried": "نگران",
+  "heart_afraid": "ترسان",
+  "heart_sad": "غمگین",
+  "heart_provision": "روزی‌ام تنگ شده",
+  "heart_sick": "بیمار",
+  "heart_angry": "خشمگین",
+  "heart_lethargic": "سست در عبادت",
+  "heart_repent": "گناه کرده‌ام و توبه می‌خواهم",
+  "heart_grateful": "شاکر و شاد",
   "journal_title": "یادداشت‌های من",
   "journal_open_hint": "آنچه برای خودت می‌نویسی، فقط روی دستگاهت",
   "journal_private":

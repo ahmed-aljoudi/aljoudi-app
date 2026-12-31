@@ -1752,6 +1752,24 @@ const Map<String, String> kStringsSq = {
   "today_week": "7 ditët e fundit",
   "today_private":
       "Të gjitha qëndrojnë vetëm në telefonin tënd dhe fillojnë nga e para çdo ditë",
+  "heart_title": "Si është zemra jote sot?",
+  "heart_switch_hint":
+      "Buton në faqen kryesore mbi «Lutja e ditës»: ajete, lutje dhe një hadith sipas gjendjes sate",
+  "heart_ayat": "Ajete",
+  "heart_duas": "Lutje dhe dhikr",
+  "heart_hadith": "Hadith",
+  "heart_part_of": "Nga një hadith",
+  "heart_sources":
+      "Ajetet janë nga teksti i Mushafit në Aljoodi; lutjet dhe hadithet nga librat e Sunetit, me numrat e tyre.",
+  "heart_worried": "I shqetësuar",
+  "heart_afraid": "I frikësuar",
+  "heart_sad": "I trishtuar",
+  "heart_provision": "Rizk i ngushtë",
+  "heart_sick": "I sëmurë",
+  "heart_angry": "I zemëruar",
+  "heart_lethargic": "I plogësht në adhurim",
+  "heart_repent": "Mëkatova, dua të pendohem",
+  "heart_grateful": "Mirënjohës dhe i gëzuar",
   "journal_title": "Ditari im",
   "journal_open_hint": "Ato që shkruan për veten, vetëm në pajisjen tënde",
   "journal_private":

@@ -1790,6 +1790,24 @@ const Map<String, String> kStringsSo = {
   "today_week": "7-dii maalmood ee la soo dhaafay",
   "today_private":
       "Dhammaan kuwan waxay ku jiraan taleefankaaga oo keliya, maalin walbana dib ayay u bilaabmaan",
+  "heart_title": "Qalbigaagu sidee yahay maanta?",
+  "heart_switch_hint":
+      "Badhan bogga hore oo ka sarreeya «Ducada maanta»: aayado, ducooyin iyo xadiis sida xaaladdaada",
+  "heart_ayat": "Aayado",
+  "heart_duas": "Ducooyin iyo dikri",
+  "heart_hadith": "Xadiis",
+  "heart_part_of": "Xadiis ka mid ah",
+  "heart_sources":
+      "Aayaduhu waxay ka yimaadeen qoraalka Mushafka Aljoodi; ducooyinka iyo xadiisyada kutubta Sunnada iyo lambarradooda.",
+  "heart_worried": "Walwalsan",
+  "heart_afraid": "Cabsi",
+  "heart_sad": "Murugaysan",
+  "heart_provision": "Risqi ciriiri",
+  "heart_sick": "Xanuunsan",
+  "heart_angry": "Cadhaysan",
+  "heart_lethargic": "Caajis cibaado",
+  "heart_repent": "Waan dembaabay, waan toobad keenayaa",
+  "heart_grateful": "Mahadnaqe oo faraxsan",
   "journal_title": "Xusuus-qorkayga",
   "journal_open_hint": "Waxa aad naftaada u qorto, qalabkaaga oo keliya",
   "journal_private":
