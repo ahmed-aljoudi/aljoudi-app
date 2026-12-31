@@ -2229,6 +2229,8 @@ const Map<String, String> kStringsTr = {
       "Her bölüm için “Göster” veya “Gizle”yi seçin. Sıralamak için tutamacı sürükleyin.",
   "home_show": "Göster",
   "home_hide": "Gizle",
+  "home_shown": "Görünür",
+  "home_hidden": "Gizli",
   "cd_look_title": "Ana ekran geri sayım rengi",
   "cd_look_current": "Olduğu gibi",
   "cd_look_white": "Beyaz",

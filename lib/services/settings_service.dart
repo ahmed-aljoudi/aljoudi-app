@@ -1088,6 +1088,20 @@ class SettingsService extends ChangeNotifier {
         .split(',')
         .where((e) => e.isNotEmpty)
         .toList();
+    // أحمد ٣١ ك١: «اظهر الكل ولي يريد يخفي براحته». مرة وحدة بعد التحديث:
+    // كل الأقسام والبطاقات ترجع ظاهرة حتى عند اللي أخفى شي بالنسخ القديمة،
+    // وبعدها اختياره يبقى مثل ما هو.
+    if (!(_prefs.getBool('homeAllShown1173') ?? false)) {
+      for (final k in const [
+        'homeMain',
+        'homeHidden',
+        'heartOn',
+        'prayerQadaOn',
+      ]) {
+        _prefs.remove(k);
+      }
+      _prefs.setBool('homeAllShown1173', true);
+    }
     homeOrder = _prefs.getStringList('homeOrder') ?? [];
     homeHidden = (_prefs.getStringList('homeHidden') ?? const []).toSet();
     heartOn = _prefs.getBool('heartOn') ?? true;

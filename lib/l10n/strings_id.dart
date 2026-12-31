@@ -2106,6 +2106,8 @@ const Map<String, String> kStringsId = {
       "Pilih “Tampilkan” atau “Sembunyikan” untuk tiap bagian. Seret pegangan untuk mengurutkan.",
   "home_show": "Tampilkan",
   "home_hide": "Sembunyikan",
+  "home_shown": "Tampil",
+  "home_hidden": "Tersembunyi",
   "ltile_tajweed": "Pelajaran tajwid",
   "cd_look_title": "Warna hitung mundur di beranda",
   "cd_look_current": "Seperti sekarang",

@@ -2124,6 +2124,8 @@ const Map<String, String> kStringsFr = {
       "Choisissez « Afficher » ou « Masquer » pour chaque section. Faites glisser la poignée pour réordonner.",
   "home_show": "Afficher",
   "home_hide": "Masquer",
+  "home_shown": "Affiché",
+  "home_hidden": "Masqué",
   "ltile_tajweed": "Leçons de tajwid",
   "cd_look_title": "Couleur du compte à rebours de l’accueil",
   "cd_look_current": "Tel quel",

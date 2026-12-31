@@ -2110,6 +2110,8 @@ const Map<String, String> kStringsIt = {
       "Scegli «Mostra» o «Nascondi» per ogni sezione. Trascina la maniglia per riordinare.",
   "home_show": "Mostra",
   "home_hide": "Nascondi",
+  "home_shown": "Visibile",
+  "home_hidden": "Nascosto",
   "ltile_tajweed": "Lezioni di tajwid",
   "cd_look_title": "Colore del conto alla rovescia nella home",
   "cd_look_current": "Com’è",

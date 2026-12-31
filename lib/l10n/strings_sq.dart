@@ -2088,6 +2088,8 @@ const Map<String, String> kStringsSq = {
       "Zgjidhni “Shfaq” ose “Fshih” për çdo seksion. Tërhiqni dorezën për renditje.",
   "home_show": "Shfaq",
   "home_hide": "Fshih",
+  "home_shown": "E shfaqur",
+  "home_hidden": "E fshehur",
   "ltile_tajweed": "Mësime të texhvidit",
   "cd_look_title": "Ngjyra e numërimit mbrapsht në faqen kryesore",
   "cd_look_current": "Siç është",

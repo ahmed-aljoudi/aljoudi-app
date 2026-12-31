@@ -2104,6 +2104,8 @@ const Map<String, String> kStringsPt = {
       "Escolha “Mostrar” ou “Ocultar” para cada seção. Arraste a alça para reordenar.",
   "home_show": "Mostrar",
   "home_hide": "Ocultar",
+  "home_shown": "Visível",
+  "home_hidden": "Oculto",
   "ltile_tajweed": "Lições de tajwid",
   "cd_look_title": "Cor da contagem regressiva no início",
   "cd_look_current": "Como está",

@@ -2132,6 +2132,8 @@ const Map<String, String> kStringsSo = {
       "Qayb kasta u dooro “Muuji” ama “Qari”. Jiid gacan-qabsiga si aad u habayso.",
   "home_show": "Muuji",
   "home_hide": "Qari",
+  "home_shown": "Muuqda",
+  "home_hidden": "Qarsoon",
   "ltile_tajweed": "Casharrada tajwiidka",
   "cd_look_title": "Midabka tirinta dib-u-dhaca ee bogga hore",
   "cd_look_current": "Sida uu yahay",

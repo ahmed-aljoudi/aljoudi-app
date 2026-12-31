@@ -2151,6 +2151,8 @@ const Map<String, String> kStringsEn = {
       "Choose Show or Hide for each section. Drag the handle to reorder.",
   "home_show": "Show",
   "home_hide": "Hide",
+  "home_shown": "Shown",
+  "home_hidden": "Hidden",
   "cd_look_title": "Home countdown colour",
   "cd_look_current": "As it is",
   "cd_look_white": "White",

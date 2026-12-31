@@ -2050,6 +2050,8 @@ const Map<String, String> kStringsUr = {
       "ہر حصے کے لیے «دکھائیں» یا «چھپائیں» چنیں، اور ترتیب کے لیے لکیروں سے کھینچیں۔",
   "home_show": "دکھائیں",
   "home_hide": "چھپائیں",
+  "home_shown": "ظاہر",
+  "home_hidden": "چھپا ہوا",
   "ltile_tajweed": "تجوید کے اسباق",
   "cd_look_title": "ہوم پر الٹی گنتی کا رنگ",
   "cd_look_current": "جیسا ہے",

@@ -1844,6 +1844,8 @@ const Map<String, String> kStringsZh = {
   "home_custom_hint2": "为每个栏目选择“显示”或“隐藏”。拖动手柄调整顺序。",
   "home_show": "显示",
   "home_hide": "隐藏",
+  "home_shown": "显示中",
+  "home_hidden": "已隐藏",
   "ltile_tajweed": "泰吉威德课程",
   "cd_look_title": "首页倒计时颜色",
   "cd_look_current": "保持原样",

@@ -2249,6 +2249,8 @@ const Map<String, String> kStringsCkb = {
       "بۆ هەر بەشێک «پیشاندان» یان «شاردنەوە» هەڵبژێرە، و بۆ ڕیزکردن لە هێڵەکانەوە ڕایبکێشە.",
   "home_show": "پیشاندان",
   "home_hide": "شاردنەوە",
+  "home_shown": "دیارە",
+  "home_hidden": "شاراوە",
   "cd_look_title": "ڕەنگی ژماردنی پێچەوانە لە سەرەکی",
   "cd_look_current": "وەک خۆی",
   "cd_look_white": "سپی",

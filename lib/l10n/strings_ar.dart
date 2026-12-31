@@ -2090,6 +2090,8 @@ const Map<String, String> kStringsAr = {
       "اختر «إظهار» أو «إخفاء» لكل قسم، واسحب من الخطوط لترتّب.",
   "home_show": "إظهار",
   "home_hide": "إخفاء",
+  "home_shown": "ظاهر",
+  "home_hidden": "مخفي",
   "cd_look_title": "لون العدّ التنازلي في الرئيسية",
   "cd_look_current": "كما هو",
   "cd_look_white": "أبيض",

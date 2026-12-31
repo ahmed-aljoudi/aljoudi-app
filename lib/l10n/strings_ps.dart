@@ -2041,6 +2041,8 @@ const Map<String, String> kStringsPs = {
       "د هرې برخې لپاره «ښودل» یا «پټول» وټاکئ، او د ترتیب لپاره له کرښو یې کش کړئ.",
   "home_show": "ښودل",
   "home_hide": "پټول",
+  "home_shown": "ښکاره",
+  "home_hidden": "پټ",
   "ltile_tajweed": "د تجوید درسونه",
   "cd_look_title": "په کور پاڼه کې د شاته شمېرنې رنګ",
   "cd_look_current": "لکه څنګه چې دی",

@@ -150,37 +150,42 @@ void main() {
     tmp = Directory.systemTemp.createTempSync('gap');
     PathProviderPlatform.instance = _Paths(tmp.path);
   });
-  final mainIds = [ // الأطفال والجمعة مخفيين
+  final kidsHidden = [
     for (final t in kHomeTiles)
-      if (t.id != 'kids' && t.id != 'friday') t.id,
+      if (t.id != 'kids') t.id,
   ];
-  for (final lang in ['ar', 'en', 'tr']) {
-    testWidgets('customize $lang', (t) async {
+  for (final look in [1, 2, 3]) {
+    for (final lang in ['ar', 'en']) {
+      testWidgets('look $look $lang', (t) async {
+        HomeCustomizeScreen.look = look;
+        await shot(
+          t,
+          'look${look}_$lang',
+          {'colorTheme': 'teal', 'language': lang},
+          const HomeCustomizeScreen(),
+          size: const Size(387, 3400),
+        );
+      });
+    }
+    testWidgets('look $look kids hidden', (t) async {
+      HomeCustomizeScreen.look = look;
       await shot(
         t,
-        'customize_$lang',
-        {'colorTheme': 'teal', 'language': lang, 'homeMain': mainIds},
+        'look${look}_kids_hidden',
+        {'colorTheme': 'teal', 'language': 'ar', 'homeMain': kidsHidden, 'homeAllShown1173': true},
         const HomeCustomizeScreen(),
         size: const Size(387, 3400),
       );
     });
+    testWidgets('look $look 320', (t) async {
+      HomeCustomizeScreen.look = look;
+      await shot(
+        t,
+        'look${look}_320',
+        {'colorTheme': 'teal', 'language': 'ar'},
+        const HomeCustomizeScreen(),
+        size: const Size(320, 3600),
+      );
+    });
   }
-  testWidgets('customize 320 ar', (t) async {
-    await shot(
-      t,
-      'customize_320_ar',
-      {'colorTheme': 'teal', 'language': 'ar', 'homeMain': mainIds},
-      const HomeCustomizeScreen(),
-      size: const Size(320, 3600),
-    );
-  });
-  testWidgets('home with hidden ar', (t) async {
-    await shot(
-      t,
-      'home_hidden_ar',
-      {'colorTheme': 'teal', 'language': 'ar', 'homeMain': mainIds},
-      null,
-      size: const Size(387, 3000),
-    );
-  });
 }

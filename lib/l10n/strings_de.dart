@@ -2128,6 +2128,8 @@ const Map<String, String> kStringsDe = {
       "Wähle für jeden Bereich „Zeigen“ oder „Ausblenden“. Zum Sortieren am Griff ziehen.",
   "home_show": "Zeigen",
   "home_hide": "Ausblenden",
+  "home_shown": "Sichtbar",
+  "home_hidden": "Ausgeblendet",
   "ltile_tajweed": "Tadschwid-Lektionen",
   "cd_look_title": "Farbe des Countdowns auf der Startseite",
   "cd_look_current": "Wie bisher",

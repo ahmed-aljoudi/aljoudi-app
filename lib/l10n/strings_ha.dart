@@ -2089,6 +2089,8 @@ const Map<String, String> kStringsHa = {
       "Zaɓi “Nuna” ko “Ɓoye” ga kowane sashe. Ja hannun don tsarawa.",
   "home_show": "Nuna",
   "home_hide": "Ɓoye",
+  "home_shown": "Ana nunawa",
+  "home_hidden": "A ɓoye",
   "ltile_tajweed": "Darussan tajwidi",
   "cd_look_title": "Launin ƙirgawar baya a babban shafi",
   "cd_look_current": "Kamar yadda yake",

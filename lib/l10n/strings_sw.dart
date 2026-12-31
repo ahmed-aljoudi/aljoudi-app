@@ -2097,6 +2097,8 @@ const Map<String, String> kStringsSw = {
       "Chagua “Onyesha” au “Ficha” kwa kila sehemu. Buruta kishiko kupanga.",
   "home_show": "Onyesha",
   "home_hide": "Ficha",
+  "home_shown": "Inaonekana",
+  "home_hidden": "Imefichwa",
   "ltile_tajweed": "Masomo ya tajwidi",
   "cd_look_title": "Rangi ya muda uliobaki kwenye ukurasa wa mwanzo",
   "cd_look_current": "Kama ilivyo",

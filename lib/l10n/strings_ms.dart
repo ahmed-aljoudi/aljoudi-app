@@ -2111,6 +2111,8 @@ const Map<String, String> kStringsMs = {
       "Pilih “Papar” atau “Sembunyi” bagi setiap bahagian. Seret pemegang untuk menyusun.",
   "home_show": "Papar",
   "home_hide": "Sembunyi",
+  "home_shown": "Dipapar",
+  "home_hidden": "Tersembunyi",
   "ltile_tajweed": "Pelajaran tajwid",
   "cd_look_title": "Warna kiraan detik di skrin utama",
   "cd_look_current": "Seperti sedia ada",

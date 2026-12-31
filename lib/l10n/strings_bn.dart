@@ -2050,6 +2050,8 @@ const Map<String, String> kStringsBn = {
       "প্রতিটি বিভাগের জন্য «দেখান» বা «লুকান» বেছে নিন, সাজাতে হাতল টেনে নিন।",
   "home_show": "দেখান",
   "home_hide": "লুকান",
+  "home_shown": "দেখা যাচ্ছে",
+  "home_hidden": "লুকানো",
   "ltile_tajweed": "তাজবিদের পাঠ",
   "cd_look_title": "হোমে কাউন্টডাউনের রং",
   "cd_look_current": "যেমন আছে",

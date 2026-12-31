@@ -2049,6 +2049,8 @@ const Map<String, String> kStringsFa = {
       "برای هر بخش «نمایش» یا «پنهان» را انتخاب کنید و برای مرتب کردن از خط‌ها بکشید.",
   "home_show": "نمایش",
   "home_hide": "پنهان",
+  "home_shown": "نمایان",
+  "home_hidden": "پنهان",
   "ltile_tajweed": "درس‌های تجوید",
   "cd_look_title": "رنگ شمارش معکوس صفحهٔ اصلی",
   "cd_look_current": "همان‌طور که هست",

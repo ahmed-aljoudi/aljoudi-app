@@ -2068,6 +2068,8 @@ const Map<String, String> kStringsAz = {
       "Hər bölmə üçün «Göstər» və ya «Gizlət» seçin, sıralamaq üçün tutacaqdan dartın.",
   "home_show": "Göstər",
   "home_hide": "Gizlət",
+  "home_shown": "Görünür",
+  "home_hidden": "Gizli",
   "ltile_tajweed": "Təcvid dərsləri",
   "cd_look_title": "Əsas ekranda geri sayımın rəngi",
   "cd_look_current": "Olduğu kimi",

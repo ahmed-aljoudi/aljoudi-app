@@ -2110,6 +2110,8 @@ const Map<String, String> kStringsEs = {
       "Elige «Mostrar» u «Ocultar» para cada sección. Arrastra el asa para ordenar.",
   "home_show": "Mostrar",
   "home_hide": "Ocultar",
+  "home_shown": "Visible",
+  "home_hidden": "Oculto",
   "ltile_tajweed": "Lecciones de tayuid",
   "cd_look_title": "Color de la cuenta atrás en el inicio",
   "cd_look_current": "Como está",

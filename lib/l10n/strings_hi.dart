@@ -2059,6 +2059,8 @@ const Map<String, String> kStringsHi = {
       "हर विभाग के लिए «दिखाएँ» या «छिपाएँ» चुनें। क्रम बदलने के लिए हैंडल खींचें।",
   "home_show": "दिखाएँ",
   "home_hide": "छिपाएँ",
+  "home_shown": "दिख रहा",
+  "home_hidden": "छिपा",
   "ltile_tajweed": "तजवीद के पाठ",
   "cd_look_title": "होम पर उलटी गिनती का रंग",
   "cd_look_current": "जैसा है",

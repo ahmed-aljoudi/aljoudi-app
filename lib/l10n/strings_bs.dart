@@ -2075,6 +2075,8 @@ const Map<String, String> kStringsBs = {
       "Za svaki odjeljak odaberite „Prikaži“ ili „Sakrij“, a ručkom povucite za redoslijed.",
   "home_show": "Prikaži",
   "home_hide": "Sakrij",
+  "home_shown": "Prikazano",
+  "home_hidden": "Sakriveno",
   "ltile_tajweed": "Lekcije tedžvida",
   "cd_look_title": "Boja odbrojavanja na početnoj",
   "cd_look_current": "Kako jeste",

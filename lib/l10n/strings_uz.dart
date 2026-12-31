@@ -2094,6 +2094,8 @@ const Map<String, String> kStringsUz = {
       "Har bir boʻlim uchun «Koʻrsatish» yoki «Yashirish»ni tanlang. Tartiblash uchun dastagidan torting.",
   "home_show": "Koʻrsatish",
   "home_hide": "Yashirish",
+  "home_shown": "Koʻrinadi",
+  "home_hidden": "Yashirin",
   "ltile_tajweed": "Tajvid darslari",
   "cd_look_title": "Bosh sahifadagi teskari sanoq rangi",
   "cd_look_current": "Avvalgidek",
