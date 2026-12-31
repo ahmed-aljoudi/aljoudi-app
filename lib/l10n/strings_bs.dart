@@ -1738,6 +1738,11 @@ const Map<String, String> kStringsBs = {
   "today_week": "Zadnjih 7 dana",
   "today_private":
       "Sve ostaje samo na tvom telefonu i počinje iznova svaki dan",
+  "sleep_title": "Ugasi zvuk nakon",
+  "sleep_end_surah": "Kraj sure",
+  "sleep_off": "Bez tajmera",
+  "sleep_left": "Zvuk se zaustavlja za {t}, u zadnjoj minuti se stišava",
+  "sleep_end_hint": "Zvuk se zaustavlja na kraju sure",
   "pqada_title": "Naklanjanje namaza (kada)",
   "pqada_left": "Preostalo: {n}",
   "pqada_hint": "Upišite koliko namaza dugujete i pritisnite «Naklanjao sam jedan» svaki put kad jedan naklanjate. Ostaje samo na vašem uređaju.",

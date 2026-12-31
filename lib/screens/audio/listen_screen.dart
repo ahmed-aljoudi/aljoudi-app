@@ -8,6 +8,7 @@ import '../../services/player_service.dart';
 import '../../services/quran_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/sleep_timer_card.dart';
 import '../../widgets/common.dart';
 import '../../widgets/icon_tile.dart';
 import '../quran/quran_reader_screen.dart';
@@ -169,8 +170,10 @@ class _ListenSectionScreenState extends State<ListenSectionScreen> {
                 child: ListView(
                   padding: const EdgeInsets.only(bottom: 24),
                   children: [
-                    if (!searching)
+                    if (!searching) ...[
                       MushafListenCard(reciters: all, mode: 'audio'),
+                      const SleepTimerCard(),
+                    ],
                     ..._reciterList(context, s, all, filtered, searching),
                   ],
                 ),

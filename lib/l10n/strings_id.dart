@@ -1768,6 +1768,11 @@ const Map<String, String> kStringsId = {
   "today_week": "7 hari terakhir",
   "today_private":
       "Semua ini hanya tersimpan di ponselmu dan mulai baru setiap hari",
+  "sleep_title": "Matikan suara setelah",
+  "sleep_end_surah": "Akhir surah",
+  "sleep_off": "Tanpa pengatur waktu",
+  "sleep_left": "Suara berhenti dalam {t}, mengecil di menit terakhir",
+  "sleep_end_hint": "Suara berhenti di akhir surah",
   "pqada_title": "Qadha salat",
   "pqada_left": "Sisa {n}",
   "pqada_hint": "Tulis jumlah salat yang menjadi utangmu, lalu tekan «Sudah qadha satu» setiap kali kamu mengqadha satu. Hanya tersimpan di perangkatmu.",

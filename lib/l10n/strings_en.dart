@@ -1666,6 +1666,11 @@ const Map<String, String> kStringsEn = {
   "today_week": "Last 7 days",
   "today_private":
       "All of this stays on your phone only, and starts fresh each day",
+  "sleep_title": "Stop audio after",
+  "sleep_end_surah": "End of surah",
+  "sleep_off": "No timer",
+  "sleep_left": "Audio stops in {t}, fading out in the last minute",
+  "sleep_end_hint": "Audio stops at the end of the surah",
   "pqada_title": "Prayers to make up",
   "pqada_left": "{n} left",
   "pqada_hint": "Enter how many prayers you owe, and tap «Made one up» each time you make one up. It stays on your device only.",

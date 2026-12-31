@@ -1718,6 +1718,11 @@ const Map<String, String> kStringsTr = {
   "today_week": "Son 7 gün",
   "today_private":
       "Bunların hepsi sadece telefonunda kalır ve her gün yeniden başlar",
+  "sleep_title": "Sesi kapat",
+  "sleep_end_surah": "Sure bitince",
+  "sleep_off": "Zamanlayıcı yok",
+  "sleep_left": "Ses {t} sonra durur, son dakikada yavaşça kısılır",
+  "sleep_end_hint": "Ses sure bitince durur",
   "pqada_title": "Kaza namazları",
   "pqada_left": "Kalan {n}",
   "pqada_hint": "Üzerindeki namaz sayısını yaz, her birini kıldığında «Birini kıldım» düğmesine bas. Yalnızca cihazında kalır.",

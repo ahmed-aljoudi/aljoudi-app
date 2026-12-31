@@ -1735,6 +1735,11 @@ const Map<String, String> kStringsAz = {
   "today_week": "Son 7 gün",
   "today_private":
       "Bunların hamısı yalnız telefonunda qalır və hər gün yenidən başlayır",
+  "sleep_title": "Səsi söndür",
+  "sleep_end_surah": "Surənin sonunda",
+  "sleep_off": "Taymer yoxdur",
+  "sleep_left": "Səs {t} sonra dayanacaq, son dəqiqədə yavaş-yavaş azalacaq",
+  "sleep_end_hint": "Səs surənin sonunda dayanacaq",
   "pqada_title": "Qəza namazları",
   "pqada_left": "Qalıb: {n}",
   "pqada_hint": "Üzərinizdə olan namazların sayını yazın və hər birini qılanda «Bir namaz qıldım» düyməsini basın. Yalnız cihazınızda qalır.",

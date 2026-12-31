@@ -1760,6 +1760,11 @@ const Map<String, String> kStringsSw = {
   "today_week": "Siku 7 zilizopita",
   "today_private":
       "Haya yote yanabaki kwenye simu yako tu na yanaanza upya kila siku",
+  "sleep_title": "Zima sauti baada ya",
+  "sleep_end_surah": "Mwisho wa sura",
+  "sleep_off": "Bila kipima muda",
+  "sleep_left": "Sauti itasimama baada ya {t}, ikipungua dakika ya mwisho",
+  "sleep_end_hint": "Sauti itasimama mwisho wa sura",
   "pqada_title": "Kulipa swala",
   "pqada_left": "Zimebaki {n}",
   "pqada_hint": "Andika idadi ya swala unazodaiwa, na ubonyeze «Nimelipa moja» kila unapolipa moja. Inabaki kwenye kifaa chako tu.",

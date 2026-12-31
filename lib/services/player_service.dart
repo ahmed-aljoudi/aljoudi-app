@@ -14,6 +14,7 @@ import 'ayat_timing.dart';
 import 'ayah_audio_store.dart';
 import 'media_api.dart';
 import 'quran_service.dart';
+import 'sleep_timer.dart';
 
 /// اللي شغّال هسه (يظهر بشريط التشغيل الصغير تحت)
 class NowPlaying {
@@ -101,6 +102,14 @@ class PlayerService {
         if (st == ProcessingState.completed && _cont != null) {
           final c = _cont!;
           _cont = null;
+          // مؤقت النوم على «نهاية السورة»: ما نكمل السورة اللي بعدها
+          // (يخلص مثل نهاية التلاوة، ومكان الاستماع محفوظ)
+          if (SleepTimer.takeEndOfSurah()) {
+            playingAyah.value = null;
+            playingUrl.value = null;
+            now.value = null;
+            return;
+          }
           unawaited(
             playRange(
               c.reciter,

@@ -4,7 +4,13 @@
 import 'dart:io';
 
 import 'package:aljoodi/app.dart';
+import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
+import 'package:aljoodi/services/player_service.dart';
+import 'package:aljoodi/services/sleep_timer.dart';
+import 'package:aljoodi/widgets/app_bar.dart';
+import 'package:aljoodi/widgets/mini_player.dart';
+import 'package:aljoodi/widgets/sleep_timer_card.dart';
 import 'package:aljoodi/screens/settings/reminders_screen.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/quran_text_api.dart';
@@ -189,6 +195,32 @@ void main() {
             alignment: 0.6,
           );
         },
+      );
+    });
+    testWidgets('sleep timer $lang', (t) async {
+      PlayerService.now.value = const NowPlaying(
+        'سورة الملك',
+        'مشاري العفاسي',
+        surah: 67,
+      );
+      addTearDown(() {
+        SleepTimer.debugReset();
+        PlayerService.now.value = null;
+      });
+      SleepTimer.choice.value = 30;
+      SleepTimer.left.value = const Duration(minutes: 29, seconds: 41);
+      await shot(
+        t,
+        'sleep_timer_$lang',
+        {'language': lang},
+        Builder(
+          builder: (c) => Scaffold(
+            appBar: JAppBar(title: Text(c.tr('ltile_audio_only'))),
+            bottomNavigationBar: const PlayerBar(),
+            body: ListView(children: const [SleepTimerCard()]),
+          ),
+        ),
+        size: const Size(360, 720),
       );
     });
   }

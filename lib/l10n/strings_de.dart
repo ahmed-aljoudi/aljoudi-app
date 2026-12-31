@@ -1786,6 +1786,11 @@ const Map<String, String> kStringsDe = {
   "today_week": "Letzte 7 Tage",
   "today_private":
       "Alles bleibt nur auf deinem Handy und beginnt jeden Tag neu",
+  "sleep_title": "Ton ausschalten nach",
+  "sleep_end_surah": "Ende der Sure",
+  "sleep_off": "Kein Timer",
+  "sleep_left": "Der Ton stoppt in {t} und wird in der letzten Minute leiser",
+  "sleep_end_hint": "Der Ton stoppt am Ende der Sure",
   "pqada_title": "Nachzuholende Gebete",
   "pqada_left": "Noch {n}",
   "pqada_hint": "Trage ein, wie viele Gebete du nachholen musst, und tippe bei jedem nachgeholten Gebet auf «Eines nachgeholt». Bleibt nur auf deinem Gerät.",

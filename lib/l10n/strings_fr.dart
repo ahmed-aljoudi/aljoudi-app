@@ -1782,6 +1782,11 @@ const Map<String, String> kStringsFr = {
   "today_week": "7 derniers jours",
   "today_private":
       "Tout reste uniquement sur votre téléphone et recommence chaque jour",
+  "sleep_title": "Arrêter le son après",
+  "sleep_end_surah": "Fin de la sourate",
+  "sleep_off": "Pas de minuteur",
+  "sleep_left": "Le son s’arrête dans {t} et baisse pendant la dernière minute",
+  "sleep_end_hint": "Le son s’arrête à la fin de la sourate",
   "pqada_title": "Prières à rattraper",
   "pqada_left": "Reste {n}",
   "pqada_hint": "Indique combien de prières tu dois rattraper, et appuie sur «J’en ai rattrapé une» à chaque fois. Cela reste uniquement sur ton appareil.",

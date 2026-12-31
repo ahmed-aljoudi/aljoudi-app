@@ -1789,6 +1789,11 @@ const Map<String, String> kStringsSo = {
   "today_week": "7-dii maalmood ee la soo dhaafay",
   "today_private":
       "Dhammaan kuwan waxay ku jiraan taleefankaaga oo keliya, maalin walbana dib ayay u bilaabmaan",
+  "sleep_title": "Dami codka kadib",
+  "sleep_end_surah": "Dhammaadka suuradda",
+  "sleep_off": "Saacad la’aan",
+  "sleep_left": "Codku wuxuu istaagayaa {t} kadib, daqiiqadda u dambeysa wuu yaraanayaa",
+  "sleep_end_hint": "Codku wuxuu istaagayaa dhammaadka suuradda",
   "pqada_title": "Qadada salaadaha",
   "pqada_left": "Haray {n}",
   "pqada_hint": "Qor tirada salaadaha lagugu leeyahay, oo riix «Mid ayaan qadeeyay» mar kasta oo aad mid qadeyso. Waxay ku jirtaa qalabkaaga oo keliya.",

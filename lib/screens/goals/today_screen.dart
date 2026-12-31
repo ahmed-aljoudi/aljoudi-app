@@ -321,6 +321,7 @@ class _PrayerQada extends StatelessWidget {
             children: [
               IconButton.outlined(
                 key: const ValueKey('pqada_minus'),
+                tooltip: context.tr('a11y_less'),
                 icon: const Icon(Icons.remove_rounded),
                 onPressed: n > 0 ? () => s.setPrayerQada(n - 1) : null,
               ),
@@ -344,6 +345,7 @@ class _PrayerQada extends StatelessWidget {
               ),
               IconButton.outlined(
                 key: const ValueKey('pqada_plus'),
+                tooltip: context.tr('a11y_more'),
                 icon: const Icon(Icons.add_rounded),
                 onPressed: () => s.setPrayerQada(n + 1),
               ),

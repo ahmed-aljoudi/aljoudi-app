@@ -1754,6 +1754,11 @@ const Map<String, String> kStringsUz = {
   "today_week": "Oxirgi 7 kun",
   "today_private":
       "Bularning hammasi faqat telefoningizda qoladi va har kuni yangidan boshlanadi",
+  "sleep_title": "Ovozni o‘chirish",
+  "sleep_end_surah": "Sura oxirida",
+  "sleep_off": "Taymersiz",
+  "sleep_left": "Ovoz {t} dan keyin to‘xtaydi, oxirgi daqiqada pasayadi",
+  "sleep_end_hint": "Ovoz sura oxirida to‘xtaydi",
   "pqada_title": "Qazo namozlar",
   "pqada_left": "Qoldi: {n}",
   "pqada_hint": "Zimmangizdagi namozlar sonini yozing va har birini o‘qiganingizda «Bittasini o‘qidim» tugmasini bosing. Faqat qurilmangizda qoladi.",

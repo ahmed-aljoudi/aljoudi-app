@@ -1771,6 +1771,11 @@ const Map<String, String> kStringsEs = {
   "today_week": "Últimos 7 días",
   "today_private":
       "Todo esto se queda solo en tu teléfono y empieza de nuevo cada día",
+  "sleep_title": "Detener el audio tras",
+  "sleep_end_surah": "Fin de la sura",
+  "sleep_off": "Sin temporizador",
+  "sleep_left": "El audio se detiene en {t} y baja en el último minuto",
+  "sleep_end_hint": "El audio se detiene al terminar la sura",
   "pqada_title": "Oraciones por recuperar",
   "pqada_left": "Quedan {n}",
   "pqada_hint": "Escribe cuántas oraciones debes y pulsa «Recuperé una» cada vez que recuperes una. Se queda solo en tu dispositivo.",

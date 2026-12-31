@@ -1751,6 +1751,11 @@ const Map<String, String> kStringsHa = {
   "today_week": "Kwanaki 7 da suka wuce",
   "today_private":
       "Duk wannan yana zama a wayarka kawai kuma yana farawa sabo kowace rana",
+  "sleep_title": "Kashe sauti bayan",
+  "sleep_end_surah": "Ƙarshen sura",
+  "sleep_off": "Babu lokaci",
+  "sleep_left": "Sauti zai tsaya bayan {t}, ya yi ƙasa a minti na ƙarshe",
+  "sleep_end_hint": "Sauti zai tsaya a ƙarshen sura",
   "pqada_title": "Ramuwar sallah",
   "pqada_left": "Saura {n}",
   "pqada_hint": "Rubuta yawan sallolin da ake binka, sannan ka danna «Na rama ɗaya» duk lokacin da ka rama ɗaya. Yana zama a wayarka kawai.",

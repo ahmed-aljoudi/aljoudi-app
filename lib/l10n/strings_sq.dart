@@ -1751,6 +1751,11 @@ const Map<String, String> kStringsSq = {
   "today_week": "7 ditët e fundit",
   "today_private":
       "Të gjitha qëndrojnë vetëm në telefonin tënd dhe fillojnë nga e para çdo ditë",
+  "sleep_title": "Ndalo zërin pas",
+  "sleep_end_surah": "Fundi i sures",
+  "sleep_off": "Pa kohëmatës",
+  "sleep_left": "Zëri ndalon pas {t} dhe ulet në minutën e fundit",
+  "sleep_end_hint": "Zëri ndalon në fund të sures",
   "pqada_title": "Namazet kaza",
   "pqada_left": "Kanë mbetur {n}",
   "pqada_hint": "Shkruaj sa namaze ke borxh dhe shtyp «E fala një» sa herë që fal një. Mbetet vetëm në pajisjen tënde.",

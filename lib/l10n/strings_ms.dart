@@ -1773,6 +1773,11 @@ const Map<String, String> kStringsMs = {
   "today_week": "7 hari lepas",
   "today_private":
       "Semua ini kekal di telefon anda sahaja dan bermula semula setiap hari",
+  "sleep_title": "Hentikan audio selepas",
+  "sleep_end_surah": "Akhir surah",
+  "sleep_off": "Tiada pemasa",
+  "sleep_left": "Audio berhenti dalam {t}, perlahan pada minit terakhir",
+  "sleep_end_hint": "Audio berhenti di akhir surah",
   "pqada_title": "Qada solat",
   "pqada_left": "Baki {n}",
   "pqada_hint": "Tulis bilangan solat yang perlu diqada, dan tekan «Sudah qada satu» setiap kali anda qada satu. Kekal di peranti anda sahaja.",
