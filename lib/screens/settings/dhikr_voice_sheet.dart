@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/adhkar_data.dart';
 import '../../l10n/strings.dart';
+import '../../services/azkar_audio.dart';
 import '../../services/dhikr_voice.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
@@ -90,6 +91,46 @@ class _DhikrVoiceSheetState extends State<_DhikrVoiceSheet> {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
+            // أحمد ٣١ ك١: «الاثنين»: صوتين مسجّلين يختار بيناتهم، والأصل صوت الهاتف
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+              child: Text(
+                context.tr('azkar_voice_title'),
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+            RadioGroup<String>(
+              groupValue: s.azkarVoice,
+              onChanged: (x) {
+                if (x != null) s.setAzkarVoice(x);
+              },
+              child: Column(
+                children: [
+                  for (final (v, k) in const [
+                    ('device', 'azkar_voice_device'),
+                    ('jumah', 'azkar_voice_jumah'),
+                    ('afasy', 'azkar_voice_afasy'),
+                  ])
+                    RadioListTile<String>(
+                      key: ValueKey('azkar_voice_$v'),
+                      value: v,
+                      title: Text(context.tr(k)),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+              child: Text(
+                context.tr('azkar_voice_hint'),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+            const _SavedAzkarAudio(),
+            const Divider(height: 16),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(
@@ -183,6 +224,60 @@ class _DhikrVoiceSheetState extends State<_DhikrVoiceSheet> {
         onPressed: () => _try(s, voice),
       ),
       onTap: () => s.setDhikrTts(voice: voice),
+    );
+  }
+}
+
+/// حذف تسجيلات الأذكار المحفوظة (محمد جمعة والعفاسي) بضغطتين
+class _SavedAzkarAudio extends StatefulWidget {
+  const _SavedAzkarAudio();
+
+  @override
+  State<_SavedAzkarAudio> createState() => _SavedAzkarAudioState();
+}
+
+class _SavedAzkarAudioState extends State<_SavedAzkarAudio> {
+  double _mb = 0;
+  bool _arm = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    if (kIsWeb) return;
+    final a = await AzkarAudio.savedMb('jumah');
+    final b = await AzkarAudio.savedMb('afasy');
+    if (mounted) setState(() => _mb = a + b);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_mb < 0.05) return const SizedBox.shrink();
+    return ListTile(
+      key: const ValueKey('azkar_saved_delete'),
+      leading: Icon(
+        Icons.delete_outline_rounded,
+        color: _arm ? Colors.red.shade400 : AppColors.textSoft,
+      ),
+      title: Text(
+        context.tr(_arm ? 'azkar_delete_again' : 'azkar_saved_delete', {
+          'mb': context.num(_mb.ceil()),
+        }),
+      ),
+      onTap: () async {
+        if (!_arm) {
+          setState(() => _arm = true);
+          return;
+        }
+        await DhikrVoice.stop();
+        await AzkarAudio.deleteAll('jumah');
+        await AzkarAudio.deleteAll('afasy');
+        _arm = false;
+        await _load();
+      },
     );
   }
 }

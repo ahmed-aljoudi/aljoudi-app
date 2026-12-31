@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../data/opendua_data.dart';
+
 /// معلومات النسخة الحالية (تُقرأ تلقائياً من pubspec.yaml عند البناء)
 /// + تسجيل تراخيص الخطوط ونص القرآن حتى تظهر بصفحة التراخيص.
 class AppInfo {
@@ -131,6 +133,24 @@ class AppInfo {
         'Runs with ONNX Runtime (MIT License, Copyright (c) Microsoft '
         'Corporation) through flutter_onnxruntime (MIT License).\n\n'
         '$apache',
+      );
+      // أحمد ٣١ ك١: «الاثنين» (صوتين للأذكار) و«اوك ضيفها كل شي»
+      yield const LicenseEntryWithLineBreaks(
+        ['أذكار بصوت محمد جمعة ومعانيها بالإنكليزي - OpenDua'],
+        '$kOpenDuaAudioCredit\n$kOpenDuaDataCredit\n'
+        'The recordings and the English meanings are used unchanged. They are '
+        'downloaded only when the user picks them. No endorsement by OpenDua, '
+        'Ihsan Labs or the Human Development Fund is implied. The licence '
+        'covers the recordings and the English text only, not the Arabic '
+        'supplication text.',
+      );
+      yield const LicenseEntryWithLineBreaks(
+        ['أذكار الصباح والمساء بصوت مشاري العفاسي - IslamHouse.com'],
+        'القارئ: مشاري بن راشد العفاسي — المصدر: IslamHouse.com\n'
+        'أذكار الصباح: https://islamhouse.com/ar/audios/92368/\n'
+        'أذكار المساء: https://islamhouse.com/ar/audios/327603/\n'
+        'بإذن مكتوب من فريق IslamHouse.com (٢٤ كانون الأول ٢٠٢٦): الصوت كما '
+        'هو بلا تغيير ولا مزج، مجانًا للمستخدم، وينزل فقط إذا اختاره.',
       );
       yield const LicenseEntryWithLineBreaks(
         ['نص القرآن الكريم - Tanzil Quran Text'],

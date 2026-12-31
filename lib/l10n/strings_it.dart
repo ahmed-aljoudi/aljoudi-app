@@ -293,6 +293,18 @@ const Map<String, String> kStringsIt = {
   'notif_duha_body': 'Il suo tempo dura fino alle {end}',
   'notif_hadith_title': 'Hadith del giorno',
   'home_card_hadith': 'Hadith del giorno',
+  'azkar_voice_title': 'Voce degli adhkar',
+  'azkar_voice_device': 'Voce del telefono',
+  'azkar_voice_jumah': 'Muhammad Jumah (ogni dhikr)',
+  'azkar_voice_afasy': 'Mishary Alafasy (mattina e sera complete)',
+  'azkar_voice_hint':
+      'Le registrazioni si scaricano una volta, al primo ascolto, e poi funzionano senza internet.',
+  'azkar_afasy_listen': 'Ascolta tutto con la voce di Mishary Alafasy',
+  'azkar_download': 'Scarica ({mb} MB)',
+  'azkar_saved_delete':
+      'Elimina le registrazioni salvate degli adhkar ({mb} MB)',
+  'azkar_delete_again': 'Tocca di nuovo per eliminare',
+  'azkar_meaning': 'Significato',
   'notif_after_fajr_title': 'Adhkar dopo il Fajr',
   'notif_after_maghrib_title': 'Adhkar dopo il Maghrib',
   'notif_after_fm_body': 'Apri e leggi gli adhkar di questo momento',

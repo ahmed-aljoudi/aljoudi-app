@@ -715,6 +715,7 @@ class PlayerService {
   }
 
   /// يشغّل مقطع قصير مرة وحدة من ملفات التطبيق (مثل تسجيل دعاء)
+  /// [asset]: ملف داخل التطبيق، أو مسار ملف بالجهاز (يبدي بـ /)، أو رابط http
   static Future<void> playClip(String asset, String title) async {
     await init();
     _resetLong();
@@ -726,12 +727,21 @@ class PlayerService {
     now.value = null;
     await player.setLoopMode(LoopMode.off);
     await player.setSpeed(1);
-    await player.setAudioSource(
-      AudioSource.asset(
-        asset,
-        tag: MediaItem(id: 'clip_$asset', title: title, artist: 'الجودي'),
-      ),
-    );
+    final source = asset.startsWith('http')
+        ? AudioSource.uri(
+            Uri.parse(asset),
+            tag: MediaItem(id: 'clip_$asset', title: title, artist: 'الجودي'),
+          )
+        : asset.startsWith('/')
+        ? AudioSource.file(
+            asset,
+            tag: MediaItem(id: 'clip_$asset', title: title, artist: 'الجودي'),
+          )
+        : AudioSource.asset(
+            asset,
+            tag: MediaItem(id: 'clip_$asset', title: title, artist: 'الجودي'),
+          );
+    await player.setAudioSource(source);
     unawaited(player.play());
   }
 

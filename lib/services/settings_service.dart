@@ -452,6 +452,13 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setAzkarVoice(String v) async {
+    if (!const ['device', 'jumah', 'afasy'].contains(v)) return;
+    azkarVoice = v;
+    await _prefs.setString('azkarVoice', v);
+    notifyListeners();
+  }
+
   Future<void> setDhikrTts({
     String? voice,
     double? pitch,
@@ -575,6 +582,10 @@ class SettingsService extends ChangeNotifier {
 
   /// طبقة الصوت: ١ عادية، أقل = أعمق
   double dhikrTtsPitch = 1.0;
+
+  /// صوت الأذكار المسجّل (أحمد ٣١ ك١: «الاثنين»): device صوت الهاتف (كما هو)،
+  /// jumah محمد جمعة لكل ذكر، afasy مشاري العفاسي للصباح والمساء كاملة
+  String azkarVoice = 'device';
 
   /// الدعاء اللي إله تسجيل حقيقي يشتغل بالتسجيل بدل صوت الموبايل
   bool dhikrRecordings = true;
@@ -934,6 +945,14 @@ class SettingsService extends ChangeNotifier {
     reciteEngine = _prefs.getString('reciteEngine') ?? 'google';
     tarteelModel = 'asr';
     dhikrTtsPitch = (_prefs.getDouble('dhikrTtsPitch') ?? 1.0).clamp(0.5, 1.5);
+    azkarVoice =
+        const [
+          'device',
+          'jumah',
+          'afasy',
+        ].contains(_prefs.getString('azkarVoice'))
+        ? _prefs.getString('azkarVoice')!
+        : 'device';
     dhikrRecordings = _prefs.getBool('dhikrRecordings') ?? true;
     dailyHadithOn = _prefs.getBool('dailyHadithOn') ?? false;
     dailyHadithMinute = _prefs.getInt('dailyHadithMinute') ?? 9 * 60;

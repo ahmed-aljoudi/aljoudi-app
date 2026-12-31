@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -5,7 +7,10 @@ import '../../data/adhkar_data.dart';
 import '../../data/daily_duas.dart';
 import '../../l10n/strings.dart';
 import '../../services/quran_service.dart';
+import '../../data/opendua_data.dart';
+import '../../services/azkar_audio.dart';
 import '../../services/dhikr_voice.dart';
+import 'afasy_card.dart';
 import '../../services/feel_service.dart';
 import '../../services/player_service.dart';
 import '../../data/ayah_reciters.dart';
@@ -195,176 +200,205 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
           ),
         ),
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        itemCount: items.length + (more.isEmpty ? 0 : more.length + 1),
-        itemBuilder: (context, row) {
-          // بعد الأذكار الأساسية: عنوان "المزيد" وتحته الأذكار الإضافية
-          if (more.isNotEmpty && row == items.length) {
-            return _MoreHeader(count: more.length);
-          }
-          final i = row < items.length ? row : row - 1;
-          final d = i < items.length ? items[i] : more[i - items.length];
-          final count = _progress[i] ?? 0;
-          final done = count >= d.count;
-          final text = _textOf(d);
-          final isQuran = d.quran != null;
-          return Card(
-            key: Key('dhikr_card_$i'),
-            color: done ? AppColors.primarySoft : AppColors.surface,
-            child: InkWell(
-              key: _keyOf(i),
-              borderRadius: BorderRadius.circular(18),
-              onTap: () => _tap(i, d),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (done)
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: Row(
-                          key: Key('dhikr_done_$i'),
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.check_circle_rounded,
+      body: Column(
+        children: [
+          if (AppScope.of(context).azkarVoice == 'afasy' &&
+              (widget.category.id == 'morning' ||
+                  widget.category.id == 'evening'))
+            AfasyCard(evening: widget.category.id == 'evening'),
+          Expanded(child: _list(items, more)),
+        ],
+      ),
+    );
+  }
+
+  Widget _list(List<Dhikr> items, List<Dhikr> more) {
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      itemCount: items.length + (more.isEmpty ? 0 : more.length + 1),
+      itemBuilder: (context, row) {
+        // بعد الأذكار الأساسية: عنوان "المزيد" وتحته الأذكار الإضافية
+        if (more.isNotEmpty && row == items.length) {
+          return _MoreHeader(count: more.length);
+        }
+        final i = row < items.length ? row : row - 1;
+        final d = i < items.length ? items[i] : more[i - items.length];
+        final count = _progress[i] ?? 0;
+        final done = count >= d.count;
+        final text = _textOf(d);
+        final isQuran = d.quran != null;
+        return Card(
+          key: Key('dhikr_card_$i'),
+          color: done ? AppColors.primarySoft : AppColors.surface,
+          child: InkWell(
+            key: _keyOf(i),
+            borderRadius: BorderRadius.circular(18),
+            onTap: () => _tap(i, d),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (done)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Row(
+                        key: Key('dhikr_done_$i'),
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.check_circle_rounded,
+                            color: AppColors.accent,
+                            size: 22,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            context.tr('adhkar_item_done'),
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.accent,
-                              size: 22,
                             ),
-                            const SizedBox(width: 4),
-                            Text(
-                              context.tr('adhkar_item_done'),
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.accent,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    if (d.title != null)
-                      Text(
-                        d.titleFor(context.isAr)!,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.accent,
-                        ),
-                      ),
-                    if (d.instruction != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6),
-                        child: Text(
-                          d.instruction!,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: AppColors.textSoft,
                           ),
-                        ),
-                      ),
-                    if (d.prefix != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6),
-                        child: Text(
-                          AppTheme.qt(d.prefix!),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: AppTheme.quranFont,
-                            fontSize: 20,
-                            color: AppColors.primaryMid,
-                          ),
-                        ),
-                      ),
-                    const SizedBox(height: 6),
-                    Text(
-                      isQuran ? AppTheme.qt(text) : text,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: isQuran
-                            ? AppTheme.quranFont
-                            : AppTheme.duaFont,
-                        fontSize: isQuran ? 24 : 25,
-                        height: isQuran ? 2.0 : 1.9,
-                        color: AppColors.text,
+                        ],
                       ),
                     ),
-                    if (d.virtue != null) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        context.tr('adhkar_virtue', {'text': d.virtue}),
+                  if (d.title != null)
+                    Text(
+                      d.titleFor(context.isAr)!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.accent,
+                      ),
+                    ),
+                  if (d.instruction != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        d.instruction!,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 16,
-                          color: AppColors.primaryMid,
-                        ),
-                      ),
-                    ],
-                    // سطر الدرجة (من رواه ورقمه وحكمه) بدل سطر المصدر إذا موجود
-                    if ((d.grade ?? d.source) != null)
-                      Text(
-                        d.grade ?? d.source!,
-                        key: const ValueKey('dhikr_grade'),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 14,
                           color: AppColors.textSoft,
                         ),
                       ),
-                    const Divider(height: 18),
-                    Row(
-                      children: [
-                        Builder(
-                          builder: (btnCtx) => IconButton(
-                            tooltip: context.tr('adhkar_share'),
-                            icon: Icon(Icons.share, color: AppColors.primary),
-                            onPressed: () => ShareService.shareText(
-                              btnCtx,
-                              '${d.prefix != null && d.instruction == null ? '${d.prefix}\n' : ''}$text',
-                              reference: d.quran != null
-                                  ? d.quran!.label(context)
-                                  : d.source,
-                            ),
-                          ),
+                    ),
+                  if (d.prefix != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        AppTheme.qt(d.prefix!),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: AppTheme.quranFont,
+                          fontSize: 20,
+                          color: AppColors.primaryMid,
                         ),
-                        IconButton(
-                          tooltip: context.tr('adhkar_copy'),
-                          icon: Icon(Icons.copy, color: AppColors.primary),
-                          onPressed: () async {
-                            await Clipboard.setData(ClipboardData(text: text));
-                            if (context.mounted) {
-                              showSnack(context, context.tr('adhkar_copied'));
-                            }
-                          },
+                      ),
+                    ),
+                  const SizedBox(height: 6),
+                  Text(
+                    isQuran ? AppTheme.qt(text) : text,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: isQuran
+                          ? AppTheme.quranFont
+                          : AppTheme.duaFont,
+                      fontSize: isQuran ? 24 : 25,
+                      height: isQuran ? 2.0 : 1.9,
+                      color: AppColors.text,
+                    ),
+                  ),
+                  // معنى الذكر بالإنكليزي لما الواجهة مو عربية (OpenDua، CC BY 4.0)
+                  if (!context.isAr && !isQuran)
+                    if (openDuaFor(d.text) case final clip?) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        clip.meaningEn,
+                        key: const ValueKey('dhikr_meaning'),
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(fontSize: 16, color: AppColors.text),
+                      ),
+                      Text(
+                        '${context.tr('azkar_meaning')}: OpenDua (CC BY 4.0)',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSoft,
                         ),
-                        if (AppScope.of(context).adhkarAudioOn)
-                          _ListenButton(dhikr: d, text: text),
-                        Expanded(
-                          child: Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: _Counter(
-                                count: count,
-                                total: d.count,
-                                done: done,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
+                    ],
+                  if (d.virtue != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      context.tr('adhkar_virtue', {'text': d.virtue}),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.primaryMid,
+                      ),
                     ),
                   ],
-                ),
+                  // سطر الدرجة (من رواه ورقمه وحكمه) بدل سطر المصدر إذا موجود
+                  if ((d.grade ?? d.source) != null)
+                    Text(
+                      d.grade ?? d.source!,
+                      key: const ValueKey('dhikr_grade'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+                    ),
+                  const Divider(height: 18),
+                  Row(
+                    children: [
+                      Builder(
+                        builder: (btnCtx) => IconButton(
+                          tooltip: context.tr('adhkar_share'),
+                          icon: Icon(Icons.share, color: AppColors.primary),
+                          onPressed: () => ShareService.shareText(
+                            btnCtx,
+                            '${d.prefix != null && d.instruction == null ? '${d.prefix}\n' : ''}$text',
+                            reference: d.quran != null
+                                ? d.quran!.label(context)
+                                : d.source,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: context.tr('adhkar_copy'),
+                        icon: Icon(Icons.copy, color: AppColors.primary),
+                        onPressed: () async {
+                          await Clipboard.setData(ClipboardData(text: text));
+                          if (context.mounted) {
+                            showSnack(context, context.tr('adhkar_copied'));
+                          }
+                        },
+                      ),
+                      if (AppScope.of(context).adhkarAudioOn)
+                        _ListenButton(dhikr: d, text: text),
+                      Expanded(
+                        child: Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: _Counter(
+                              count: count,
+                              total: d.count,
+                              done: done,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
@@ -466,6 +500,22 @@ class _ListenButton extends StatelessWidget {
       return;
     }
     final s = AppScope.read(context);
+    // صوت محمد جمعة (OpenDua) إذا مختاره وللذكر تسجيل بنفس نصّه:
+    // المحفوظ يشتغل بلا نت، وغير المحفوظ يشتغل من النت وينحفظ وياه
+    if (s.azkarVoice == 'jumah') {
+      final clip = AzkarAudio.jumahFor(dhikr.text);
+      if (clip != null) {
+        final isAr = isArabicBase(s.language);
+        final saved = await AzkarAudio.saved('jumah', clip.url);
+        final played = await DhikrVoice.playRecording(
+          saved?.path ?? clip.url,
+          text,
+          title: dhikr.titleFor(isAr) ?? 'محمد جمعة',
+        );
+        if (saved == null) unawaited(AzkarAudio.download('jumah', clip.url));
+        if (played) return;
+      }
+    }
     // تسجيل حقيقي إذا موجود ومختار، وإلا صوت الموبايل
     final rec = dhikr.audioAsset;
     if (rec != null && s.dhikrRecordings) {
