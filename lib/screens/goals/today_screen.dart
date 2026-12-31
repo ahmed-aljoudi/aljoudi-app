@@ -269,12 +269,12 @@ class _PrayerQada extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(ctx.tr('pqada_cancel')),
+            child: Text(ctx.tr('common_cancel')),
           ),
           FilledButton(
             key: const ValueKey('pqada_save'),
             onPressed: () => Navigator.pop(ctx, _parse(c.text)),
-            child: Text(ctx.tr('pqada_save')),
+            child: Text(ctx.tr('common_save')),
           ),
         ],
       ),

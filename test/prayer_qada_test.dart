@@ -40,7 +40,7 @@ void main() {
         'pqada_type',
         'pqada_hide',
         'pqada_add',
-        'pqada_cancel',
+        'common_cancel',
         'pqada_save',
       ]) {
         expect(Strings.get(l.code, k), isNot(k), reason: '${l.code} $k');

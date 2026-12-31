@@ -1754,6 +1754,12 @@ const Map<String, String> kStringsUz = {
   "today_week": "Oxirgi 7 kun",
   "today_private":
       "Bularning hammasi faqat telefoningizda qoladi va har kuni yangidan boshlanadi",
+  "anote_title": "Mening eslatmam",
+  "anote_write": "Eslatma yozish",
+  "anote_hint": "Bu oyat sizga nimani eslatadi?",
+  "anote_private": "Eslatma qurilmangizda qoladi va zaxira nusxa bilan saqlanadi.",
+  "anote_delete": "Eslatmani o‘chirish",
+  "anote_delete_msg": "Bu oyatdagi eslatmangiz o‘chiriladi.",
   "sleep_title": "Ovozni o‘chirish",
   "sleep_end_surah": "Sura oxirida",
   "sleep_off": "Taymersiz",
@@ -1766,8 +1772,8 @@ const Map<String, String> kStringsUz = {
   "pqada_type": "Sonini yozing",
   "pqada_hide": "Hisoblagichni yashirish",
   "pqada_add": "Qazo namozlar hisoblagichini qo‘shish",
-  "pqada_cancel": "Bekor qilish",
-  "pqada_save": "Saqlash",
+  "common_cancel": "Bekor qilish",
+  "common_save": "Saqlash",
   "today_open": "Ochish",
   "today_msg_0":
       "Har bir kichik qadamning savobi bor. Bitta zikr bilan boshlang",

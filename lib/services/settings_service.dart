@@ -385,6 +385,10 @@ class SettingsService extends ChangeNotifier {
 
   /// الآيات المفضلة (كل آية لوحدها)
   List<QuranBookmark> favAyahs = [];
+
+  /// «ملاحظتي» على الآيات المحفوظة: 'سورة:آية' → النص. على الجهاز فقط
+  /// وتدخل بالنسخة الاحتياطية.
+  Map<String, String> ayahNotes = {};
   bool showTranslation = false;
   String translationId = 'qenc:english_saheeh';
   String tafsirId = 'qenc:arabic_mokhtasar';
@@ -411,6 +415,21 @@ class SettingsService extends ChangeNotifier {
     favAyahs.insert(0, QuranBookmark(page, surah, ayah, DateTime.now()));
     await _saveFavAyahs();
     return true;
+  }
+
+  String? ayahNote(int surah, int ayah) => ayahNotes['$surah:$ayah'];
+
+  /// يحفظ الملاحظة؛ النص الفارغ يمسحها
+  Future<void> setAyahNote(int surah, int ayah, String text) async {
+    final t = text.trim();
+    ayahNotes = {...ayahNotes};
+    if (t.isEmpty) {
+      ayahNotes.remove('$surah:$ayah');
+    } else {
+      ayahNotes['$surah:$ayah'] = t.length > 2000 ? t.substring(0, 2000) : t;
+    }
+    await _prefs.setString('ayahNotes', jsonEncode(ayahNotes));
+    notifyListeners();
   }
 
   Future<void> removeFavAyah(int surah, int ayah) async {
@@ -860,6 +879,14 @@ class SettingsService extends ChangeNotifier {
             (e) => QuranBookmark.fromJson(Map<String, dynamic>.from(e as Map)),
           )
           .toList();
+    }
+    final an = _prefs.getString('ayahNotes');
+    if (an != null) {
+      try {
+        ayahNotes = (jsonDecode(an) as Map).map((k, v) => MapEntry('$k', '$v'));
+      } catch (_) {
+        ayahNotes = {};
+      }
     }
     final fa = _prefs.getString('favAyahs');
     if (fa != null) {
