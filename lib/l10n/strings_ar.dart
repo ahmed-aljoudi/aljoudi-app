@@ -1226,7 +1226,7 @@ const Map<String, String> kStringsAr = {
   'qibla_sky_low_moon': 'القمر منخفض قريب من الأفق، فالقراءة تقريبية.',
   'qibla_sky_moves':
       'يتحدّث الاتجاه وحده كل نصف دقيقة، لأن الشمس والقمر يتحركان.',
-  'home_custom_title': 'تخصيص الرئيسية',
+  'home_custom_title': "تعديل الرئيسية",
   "home_edit": "تعديل",
   'home_custom_hint':
       'اختر ما يظهر في الرئيسية وبأي ترتيب. اسحب من الخطوط لترتّب، والمفتاح يُخفي أو يُعيد.',
@@ -2087,9 +2087,7 @@ const Map<String, String> kStringsAr = {
   "lockscreen_bg_open": "الخطوات",
   "home_all_sections": "كل الأقسام",
   "home_custom_hint2":
-      "اختر «إظهار» أو «إخفاء» لكل قسم، واسحب من الخطوط لترتّب.",
-  "home_show": "إظهار",
-  "home_hide": "إخفاء",
+      "اضغط المفتاح لتُظهر القسم أو تخفيه، واسحب من الخطوط لترتّب.",
   "home_shown": "ظاهر",
   "home_hidden": "مخفي",
   "cd_look_title": "لون العدّ التنازلي في الرئيسية",

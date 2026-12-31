@@ -1368,7 +1368,7 @@ const Map<String, String> kStringsId = {
   'qibla_sky_low_moon': "Bulan rendah dekat cakrawala, jadi ini perkiraan.",
   'qibla_sky_moves':
       "Ini diperbarui setiap 30 detik karena matahari dan bulan bergerak.",
-  'home_custom_title': "Atur beranda",
+  'home_custom_title': "Ubah beranda",
   "home_edit": "Ubah",
   'home_custom_hint':
       "Pilih apa yang tampil di layar utama dan urutannya. Seret pegangan untuk mengubah urutan; sakelar untuk menyembunyikan atau menampilkan.",
@@ -2103,9 +2103,7 @@ const Map<String, String> kStringsId = {
   "lock_next_title": "Salat berikutnya",
   "home_all_sections": "Semua bagian",
   "home_custom_hint2":
-      "Pilih “Tampilkan” atau “Sembunyikan” untuk tiap bagian. Seret pegangan untuk mengurutkan.",
-  "home_show": "Tampilkan",
-  "home_hide": "Sembunyikan",
+      "Ketuk sakelar untuk menampilkan atau menyembunyikan bagian. Seret pegangan untuk mengurutkan.",
   "home_shown": "Tampil",
   "home_hidden": "Tersembunyi",
   "ltile_tajweed": "Pelajaran tajwid",

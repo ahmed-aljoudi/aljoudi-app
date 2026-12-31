@@ -208,38 +208,52 @@ void main() {
     await finish(t);
   });
 
-  testWidgets('الرئيسية: كل الأقسام ظاهرة، ما اكو «كل الأقسام»، والإخفاء والإظهار من «تعديل»', (
-    t,
-  ) async {
-    final s = await app(t);
-    for (final id in ['qibla', 'friday', 'kids', 'about']) {
-      await show(t, find.byKey(ValueKey('home_tile_$id')));
-      expect(find.byKey(ValueKey('home_tile_$id')), findsOneWidget, reason: id);
-    }
-    expect(find.byKey(const ValueKey('home_all_sections')), findsNothing);
-    await tapKey(t, 'home_customize');
-    expect(find.byType(HomeCustomizeScreen), findsOneWidget);
-    final vis = find.byKey(const ValueKey('home_vis_tile_kids'));
-    await show(t, vis);
-    await t.tap(find.descendant(of: vis, matching: find.text('إخفاء')));
-    await t.pump(const Duration(milliseconds: 300));
-    expect((s.homeMain ?? kHomeMainDefault).contains('kids'), isFalse);
-    await back(t);
-    expect(find.byKey(const ValueKey('home_tile_kids')), findsNothing);
-    expect(
-      find.byKey(const ValueKey('home_all_sections')),
-      findsNothing,
-      reason: 'المخفي يرجع من «تعديل» بس',
-    );
-    await tapKey(t, 'home_customize');
-    await show(t, vis);
-    await t.tap(find.descendant(of: vis, matching: find.text('إظهار')));
-    await t.pump(const Duration(milliseconds: 300));
-    await back(t);
-    await show(t, find.byKey(const ValueKey('home_tile_kids')));
-    expect(find.byKey(const ValueKey('home_tile_kids')), findsOneWidget);
-    await finish(t);
-  });
+  testWidgets(
+    'الرئيسية: كل الأقسام ظاهرة، ما اكو «كل الأقسام»، والإخفاء والإظهار بمفتاح «تعديل»',
+    (t) async {
+      final s = await app(t);
+      for (final id in ['qibla', 'friday', 'kids', 'about']) {
+        await show(t, find.byKey(ValueKey('home_tile_$id')));
+        expect(
+          find.byKey(ValueKey('home_tile_$id')),
+          findsOneWidget,
+          reason: id,
+        );
+      }
+      expect(find.byKey(const ValueKey('home_all_sections')), findsNothing);
+      await tapKey(t, 'home_customize');
+      expect(find.byType(HomeCustomizeScreen), findsOneWidget);
+      final vis = find.byKey(const ValueKey('home_vis_tile_kids'));
+      await show(t, vis);
+      await t.tap(vis);
+      await t.pump(const Duration(milliseconds: 400));
+      expect((s.homeMain ?? kHomeMainDefault).contains('kids'), isFalse);
+      expect(
+        find.descendant(of: vis, matching: find.text('مخفي')),
+        findsOneWidget,
+      );
+      await back(t);
+      expect(find.byKey(const ValueKey('home_tile_kids')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('home_all_sections')),
+        findsNothing,
+        reason: 'المخفي يرجع من «تعديل» بس',
+      );
+      await tapKey(t, 'home_customize');
+      await show(t, vis);
+      expect(
+        find.descendant(of: vis, matching: find.text('مخفي')),
+        findsOneWidget,
+      );
+      await t.tap(vis);
+      await t.pump(const Duration(milliseconds: 400));
+      expect((s.homeMain ?? kHomeMainDefault).contains('kids'), isTrue);
+      await back(t);
+      await show(t, find.byKey(const ValueKey('home_tile_kids')));
+      expect(find.byKey(const ValueKey('home_tile_kids')), findsOneWidget);
+      await finish(t);
+    },
+  );
 
   testWidgets('زر «تعديل» بالترس بدل القلم يفتح تخصيص الرئيسية', (t) async {
     await app(t);
@@ -257,5 +271,25 @@ void main() {
     await tapKey(t, 'home_customize');
     expect(find.byType(HomeCustomizeScreen), findsOneWidget);
     await finish(t);
+  });
+
+  test('بعد التحديث: كلشي يرجع ظاهر مرة وحدة، وبعدها اختياره يبقى', () async {
+    SharedPreferences.setMockInitialValues({
+      'homeMain': ['quran'],
+      'homeHidden': ['card_today'],
+      'heartOn': false,
+      'prayerQadaOn': false,
+    });
+    final p = await SharedPreferences.getInstance();
+    var s = SettingsService(p);
+    expect(s.homeMain, isNull);
+    expect(s.homeHidden, isEmpty);
+    expect(s.heartOn, isTrue);
+    expect(s.prayerQadaOn, isTrue);
+    await s.toggleHomeMain('kids', kHomeMainDefault);
+    await s.setHeartOn(false);
+    s = SettingsService(p);
+    expect(s.homeMain!.contains('kids'), isFalse, reason: 'اختياره يبقى');
+    expect(s.heartOn, isFalse);
   });
 }

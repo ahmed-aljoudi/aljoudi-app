@@ -1329,7 +1329,7 @@ const Map<String, String> kStringsTr = {
   'qibla_sky_low_moon': 'Ay ufka yakın, bu yüzden değer yaklaşıktır.',
   'qibla_sky_moves':
       'Güneş ve Ay hareket ettiği için her 30 saniyede güncellenir.',
-  'home_custom_title': 'Ana sayfayı düzenle',
+  'home_custom_title': "Ana sayfayı düzenle",
   "home_edit": "Düzenle",
   'home_custom_hint':
       'Ana sayfada neyin hangi sırayla görüneceğini seçin. Sıralamak için tutamağı sürükleyin; anahtar gizler ya da gösterir.',
@@ -2226,9 +2226,7 @@ const Map<String, String> kStringsTr = {
   "lockscreen_bg_open": "Adımlar",
   "home_all_sections": "Tüm bölümler",
   "home_custom_hint2":
-      "Her bölüm için “Göster” veya “Gizle”yi seçin. Sıralamak için tutamacı sürükleyin.",
-  "home_show": "Göster",
-  "home_hide": "Gizle",
+      "Bir bölümü göstermek veya gizlemek için anahtara dokunun. Sıralamak için tutamacı sürükleyin.",
   "home_shown": "Görünür",
   "home_hidden": "Gizli",
   "cd_look_title": "Ana ekran geri sayım rengi",

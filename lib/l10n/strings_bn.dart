@@ -1330,7 +1330,7 @@ const Map<String, String> kStringsBn = {
   'qibla_sky_low_moon': "চাঁদ দিগন্তের কাছে নিচু, তাই এটি আনুমানিক।",
   'qibla_sky_moves':
       "সূর্য ও চাঁদ সরে যায়, তাই এটি প্রতি ৩০ সেকেন্ডে হালনাগাদ হয়।",
-  'home_custom_title': "হোম সাজান",
+  'home_custom_title': "হোম সম্পাদনা",
   "home_edit": "সম্পাদনা",
   'home_custom_hint':
       "হোম স্ক্রিনে কী দেখাবে এবং কোন ক্রমে, বেছে নিন। ক্রম বদলাতে হাতল টানুন; সুইচ দিয়ে লুকান বা দেখান।",
@@ -2047,9 +2047,7 @@ const Map<String, String> kStringsBn = {
   "lock_next_title": "পরবর্তী নামাজ",
   "home_all_sections": "সব বিভাগ",
   "home_custom_hint2":
-      "প্রতিটি বিভাগের জন্য «দেখান» বা «লুকান» বেছে নিন, সাজাতে হাতল টেনে নিন।",
-  "home_show": "দেখান",
-  "home_hide": "লুকান",
+      "বিভাগ দেখাতে বা লুকাতে সুইচে চাপ দিন, সাজাতে হাতল টেনে নিন।",
   "home_shown": "দেখা যাচ্ছে",
   "home_hidden": "লুকানো",
   "ltile_tajweed": "তাজবিদের পাঠ",

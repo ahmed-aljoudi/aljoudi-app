@@ -1344,7 +1344,7 @@ const Map<String, String> kStringsBs = {
       'Mjesec je nisko, blizu horizonta, pa je ovo približno.',
   'qibla_sky_moves':
       'Ovo se ažurira svakih 30 sekundi jer se sunce i mjesec kreću.',
-  'home_custom_title': 'Prilagodi početnu',
+  'home_custom_title': "Uredi početnu",
   "home_edit": "Uredi",
   'home_custom_hint':
       'Odaberi šta se prikazuje na početnom ekranu i kojim redom. Povuci ručku za promjenu redoslijeda; prekidač sakriva ili prikazuje.',
@@ -2072,9 +2072,7 @@ const Map<String, String> kStringsBs = {
   "lock_next_title": "Sljedeći namaz",
   "home_all_sections": "Svi odjeljci",
   "home_custom_hint2":
-      "Za svaki odjeljak odaberite „Prikaži“ ili „Sakrij“, a ručkom povucite za redoslijed.",
-  "home_show": "Prikaži",
-  "home_hide": "Sakrij",
+      "Dodirnite prekidač da prikažete ili sakrijete odjeljak, a ručkom povucite za redoslijed.",
   "home_shown": "Prikazano",
   "home_hidden": "Sakriveno",
   "ltile_tajweed": "Lekcije tedžvida",

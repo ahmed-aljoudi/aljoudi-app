@@ -1359,7 +1359,7 @@ const Map<String, String> kStringsUz = {
       'Oy ufqqa yaqin past turibdi, shuning uchun bu taxminiy.',
   'qibla_sky_moves':
       'Quyosh va oy harakatlangani uchun bu har 30 soniyada yangilanadi.',
-  'home_custom_title': 'Bosh sahifani moslash',
+  'home_custom_title': "Bosh sahifani tahrirlash",
   "home_edit": "Tahrirlash",
   'home_custom_hint':
       'Bosh ekranda nima va qanday tartibda koʻrinishini tanlang. Tartibni oʻzgartirish uchun dastakni suring; kalit yashiradi yoki koʻrsatadi.',
@@ -2091,9 +2091,7 @@ const Map<String, String> kStringsUz = {
   "lock_next_title": "Keyingi namoz",
   "home_all_sections": "Barcha boʻlimlar",
   "home_custom_hint2":
-      "Har bir boʻlim uchun «Koʻrsatish» yoki «Yashirish»ni tanlang. Tartiblash uchun dastagidan torting.",
-  "home_show": "Koʻrsatish",
-  "home_hide": "Yashirish",
+      "Boʻlimni koʻrsatish yoki yashirish uchun kalitga bosing. Tartiblash uchun dastagidan torting.",
   "home_shown": "Koʻrinadi",
   "home_hidden": "Yashirin",
   "ltile_tajweed": "Tajvid darslari",

@@ -1375,7 +1375,7 @@ const Map<String, String> kStringsIt = {
       'La luna è bassa vicino all\'orizzonte, quindi è un valore approssimativo.',
   'qibla_sky_moves':
       'Si aggiorna ogni 30 secondi perché il sole e la luna si muovono.',
-  'home_custom_title': 'Personalizza la Home',
+  'home_custom_title': "Modifica la Home",
   "home_edit": "Modifica",
   'home_custom_hint':
       'Scegli cosa mostrare nella schermata Home e in quale ordine. Trascina la maniglia per riordinare; l\'interruttore nasconde o mostra.',
@@ -2107,9 +2107,7 @@ const Map<String, String> kStringsIt = {
   "lock_next_title": "Prossima preghiera",
   "home_all_sections": "Tutte le sezioni",
   "home_custom_hint2":
-      "Scegli «Mostra» o «Nascondi» per ogni sezione. Trascina la maniglia per riordinare.",
-  "home_show": "Mostra",
-  "home_hide": "Nascondi",
+      "Tocca l’interruttore per mostrare o nascondere una sezione. Trascina la maniglia per riordinare.",
   "home_shown": "Visibile",
   "home_hidden": "Nascosto",
   "ltile_tajweed": "Lezioni di tajwid",

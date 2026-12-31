@@ -1354,7 +1354,7 @@ const Map<String, String> kStringsSq = {
       'Hëna është e ulët pranë horizontit, ndaj kjo është e përafërt.',
   'qibla_sky_moves':
       'Kjo përditësohet çdo 30 sekonda sepse dielli dhe hëna lëvizin.',
-  'home_custom_title': 'Përshtat kryefaqen',
+  'home_custom_title': "Ndrysho kryefaqen",
   "home_edit": "Ndrysho",
   'home_custom_hint':
       'Zgjidhni çfarë shfaqet në ekranin kryesor dhe me çfarë radhe. Tërhiqni dorezën për ta rirenditur; çelësi e fsheh ose e shfaq.',
@@ -2085,9 +2085,7 @@ const Map<String, String> kStringsSq = {
   "lock_next_title": "Namazi i radhës",
   "home_all_sections": "Të gjitha seksionet",
   "home_custom_hint2":
-      "Zgjidhni “Shfaq” ose “Fshih” për çdo seksion. Tërhiqni dorezën për renditje.",
-  "home_show": "Shfaq",
-  "home_hide": "Fshih",
+      "Prekni çelësin për ta shfaqur ose fshehur një seksion. Tërhiqni dorezën për renditje.",
   "home_shown": "E shfaqur",
   "home_hidden": "E fshehur",
   "ltile_tajweed": "Mësime të texhvidit",

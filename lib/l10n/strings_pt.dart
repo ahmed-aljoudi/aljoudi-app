@@ -1369,7 +1369,7 @@ const Map<String, String> kStringsPt = {
       'A lua está baixa, perto do horizonte, então isto é aproximado.',
   'qibla_sky_moves':
       'Isto é atualizado a cada 30 segundos porque o sol e a lua se movem.',
-  'home_custom_title': 'Personalizar o início',
+  'home_custom_title': "Editar o início",
   "home_edit": "Editar",
   'home_custom_hint':
       'Escolha o que aparece na tela inicial e em que ordem. Arraste a alça para reordenar; o botão oculta ou mostra.',
@@ -2101,9 +2101,7 @@ const Map<String, String> kStringsPt = {
   "lock_next_title": "Próxima oração",
   "home_all_sections": "Todas as seções",
   "home_custom_hint2":
-      "Escolha “Mostrar” ou “Ocultar” para cada seção. Arraste a alça para reordenar.",
-  "home_show": "Mostrar",
-  "home_hide": "Ocultar",
+      "Toque no interruptor para mostrar ou ocultar uma seção. Arraste a alça para reordenar.",
   "home_shown": "Visível",
   "home_hidden": "Oculto",
   "ltile_tajweed": "Lições de tajwid",

@@ -12,9 +12,6 @@ import '../../widgets/mini_player.dart';
 class HomeCustomizeScreen extends StatelessWidget {
   const HomeCustomizeScreen({super.key});
 
-  /// شكل الأسطر: ١ زر واحد «ظاهر/مخفي»، ٢ مفتاح، ٣ مفتاح حديث متدرّج. (للمعاينة لحد ما يختار)
-  static int look = 1;
-
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
@@ -92,9 +89,11 @@ class HomeCustomizeScreen extends StatelessWidget {
                           s.toggleHomeMain(tiles[i].id, kHomeMainDefault),
                       trailing: ReorderableDragStartListener(
                         index: i,
-                        child: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Icon(Icons.drag_handle_rounded),
+                        child: Padding(
+                          padding: EdgeInsets.all(
+                            MediaQuery.sizeOf(context).width < 360 ? 4 : 8,
+                          ),
+                          child: const Icon(Icons.drag_handle_rounded),
                         ),
                       ),
                     ),
@@ -123,8 +122,8 @@ class HomeCustomizeScreen extends StatelessWidget {
   }
 }
 
-/// سطر قسم أو بطاقة بزرّين واضحين «إظهار» و«إخفاء» (أحمد ٣١ ك١:
-/// «خلي تعديل بيها اظهار او إخفاء»). الضغط على السطر نفسه يقلب الحالة.
+/// سطر قسم أو بطاقة بمفتاح حديث «ظاهر/مخفي» (أحمد ٣١ ك١: «خلي تعديل بيها
+/// اظهار او إخفاء»، «الازرار حديثه»، اختار التصميم ٣). الضغط على السطر يقلبها.
 class _ShowHideTile extends StatelessWidget {
   const _ShowHideTile({
     super.key,
@@ -147,173 +146,60 @@ class _ShowHideTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final look = HomeCustomizeScreen.look;
     final soft = shown ? null : AppColors.textSoft;
-    final badge = icon == null
-        ? null
-        : look == 0
-        ? Icon(icon, color: shown ? AppColors.primaryMid : AppColors.textSoft)
-        : Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: shown
-                  ? AppColors.primarySoft
-                  : AppColors.textSoft.withValues(alpha: 0.12),
-            ),
-            child: Icon(
-              icon,
-              size: 22,
-              color: shown ? AppColors.primaryMid : AppColors.textSoft,
-            ),
-          );
-    final titleText = Text(
-      title,
-      style: TextStyle(
-        color: soft,
-        fontSize: 17,
-        fontWeight: shown ? FontWeight.w600 : FontWeight.w400,
-      ),
-    );
-    final hintText = hint == null
-        ? null
-        : Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Text(
-              hint!,
-              style: TextStyle(fontSize: 13.5, color: AppColors.textSoft),
-            ),
-          );
-
-    // ١: زر واحد يبين الحالة، الضغط يقلبها
-    Widget pill() {
-      final c = shown ? AppColors.primary : AppColors.textSoft;
-      return Material(
-        key: ValueKey('home_vis_$id'),
-        color: shown ? AppColors.primary : Colors.transparent,
-        shape: StadiumBorder(side: BorderSide(color: c, width: 1.4)),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: () => onChanged(!shown),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  shown
-                      ? Icons.visibility_rounded
-                      : Icons.visibility_off_rounded,
-                  size: 18,
-                  color: shown ? AppColors.white : c,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  context.tr(shown ? 'home_shown' : 'home_hidden'),
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w700,
-                    color: shown ? AppColors.white : c,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    // ٢: مفتاح وتحته كلمة الحالة
-    Widget sw() => Column(
-      key: ValueKey('home_vis_$id'),
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Switch(
-          value: shown,
-          onChanged: onChanged,
-          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        ),
-        Text(
-          context.tr(shown ? 'home_shown' : 'home_hidden'),
-          style: TextStyle(
-            fontSize: 12,
-            height: 1.0,
-            color: shown ? AppColors.primaryMid : AppColors.textSoft,
-          ),
-        ),
-      ],
-    );
-
-    // ٣ (و٠): زرّين «إظهار» و«إخفاء»
-    Widget twoButtons() => FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: AlignmentDirectional.centerStart,
-      child: SegmentedButton<bool>(
-        key: ValueKey('home_vis_$id'),
-        showSelectedIcon: false,
-        style: const ButtonStyle(
-          visualDensity: VisualDensity.compact,
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        ),
-        segments: [
-          ButtonSegment(
-            value: true,
-            icon: const Icon(Icons.visibility_rounded, size: 18),
-            label: Text(context.tr('home_show'), maxLines: 1, softWrap: false),
-          ),
-          ButtonSegment(
-            value: false,
-            icon: const Icon(Icons.visibility_off_rounded, size: 18),
-            label: Text(context.tr('home_hide'), maxLines: 1, softWrap: false),
-          ),
-        ],
-        selected: {shown},
-        onSelectionChanged: (v) {
-          if (v.first != shown) onChanged(v.first);
-        },
-      ),
-    );
-
-    final inline = look != 0;
+    final small = MediaQuery.sizeOf(context).width < 360;
     return ListTile(
       onTap: () => onChanged(!shown),
-      contentPadding: const EdgeInsetsDirectional.only(start: 14, end: 4),
-      leading: badge,
-      title: titleText,
-      subtitle: inline
-          ? hintText
-          : Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (hintText != null) ...[
-                    hintText,
-                    const SizedBox(height: 6),
-                  ],
-                  twoButtons(),
-                ],
+      contentPadding: EdgeInsetsDirectional.only(
+        start: small ? 10 : 14,
+        end: 4,
+      ),
+      horizontalTitleGap: small ? 10 : null,
+      leading: icon == null
+          ? null
+          : Container(
+              width: small ? 34 : 40,
+              height: small ? 34 : 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: shown
+                    ? AppColors.primarySoft
+                    : AppColors.textSoft.withValues(alpha: 0.12),
+              ),
+              child: Icon(
+                icon,
+                size: small ? 19 : 22,
+                color: shown ? AppColors.primaryMid : AppColors.textSoft,
               ),
             ),
-      trailing: !inline
-          ? trailing
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                look == 1
-                    ? pill()
-                    : look == 2
-                    ? sw()
-                    : _TechToggle(
-                        key: ValueKey('home_vis_$id'),
-                        on: shown,
-                        onChanged: onChanged,
-                      ),
-                if (trailing != null) trailing! else const SizedBox(width: 10),
-              ],
+      title: Text(
+        title,
+        style: TextStyle(
+          color: soft,
+          fontSize: small ? 16 : 17,
+          fontWeight: shown ? FontWeight.w600 : FontWeight.w400,
+        ),
+      ),
+      subtitle: hint == null
+          ? null
+          : Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(
+                hint!,
+                style: TextStyle(fontSize: 13.5, color: AppColors.textSoft),
+              ),
             ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _TechToggle(
+            key: ValueKey('home_vis_$id'),
+            on: shown,
+            onChanged: onChanged,
+          ),
+          if (trailing != null) trailing! else const SizedBox(width: 10),
+        ],
+      ),
     );
   }
 }
@@ -325,9 +211,6 @@ class _Group extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (HomeCustomizeScreen.look == 0) {
-      return Column(children: children);
-    }
     final deco = AppDeco.surface();
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -358,7 +241,10 @@ class _TechToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const d = Duration(milliseconds: 260);
-    const w = 104.0, h = 38.0, knob = 30.0;
+    // أصغر تلفون: المفتاح يصغر شوية حتى ما تنكسر أسماء الأقسام
+    final small = MediaQuery.sizeOf(context).width < 360;
+    final w = small ? 84.0 : 104.0, h = small ? 34.0 : 38.0;
+    final knob = small ? 26.0 : 30.0;
     return Semantics(
       toggled: on,
       button: true,
@@ -405,7 +291,7 @@ class _TechToggle extends StatelessWidget {
                     context.tr(on ? 'home_shown' : 'home_hidden'),
                     maxLines: 1,
                     style: TextStyle(
-                      fontSize: 13.5,
+                      fontSize: small ? 12 : 13.5,
                       fontWeight: FontWeight.w700,
                       color: on ? AppColors.white : AppColors.textSoft,
                     ),

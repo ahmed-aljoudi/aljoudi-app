@@ -378,6 +378,7 @@ void main() {
       'colorTheme': 'teal',
       'homeCols': 4,
       'homeHidden': <String>['card_prayers', 'card_dua', 'card_continue'],
+      'homeAllShown1173': true,
       'homeOrder': <String>['fajr', 'adhkar', 'quran', 'car', 'qibla'],
     }, null),
   );

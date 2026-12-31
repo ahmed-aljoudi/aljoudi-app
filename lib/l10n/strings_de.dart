@@ -1382,7 +1382,7 @@ const Map<String, String> kStringsDe = {
       "Der Mond steht tief am Horizont, daher ist dies nur ungefähr.",
   'qibla_sky_moves':
       "Dies wird alle 30 Sekunden aktualisiert, weil sich Sonne und Mond bewegen.",
-  'home_custom_title': "Startseite anpassen",
+  'home_custom_title': "Startseite bearbeiten",
   "home_edit": "Bearbeiten",
   'home_custom_hint':
       "Wähle, was auf der Startseite erscheint und in welcher Reihenfolge. Zieh am Griff zum Umsortieren; der Schalter blendet aus oder ein.",
@@ -2125,9 +2125,7 @@ const Map<String, String> kStringsDe = {
   "lock_next_title": "Nächstes Gebet",
   "home_all_sections": "Alle Bereiche",
   "home_custom_hint2":
-      "Wähle für jeden Bereich „Zeigen“ oder „Ausblenden“. Zum Sortieren am Griff ziehen.",
-  "home_show": "Zeigen",
-  "home_hide": "Ausblenden",
+      "Tippe auf den Schalter, um einen Bereich zu zeigen oder auszublenden. Zum Sortieren am Griff ziehen.",
   "home_shown": "Sichtbar",
   "home_hidden": "Ausgeblendet",
   "ltile_tajweed": "Tadschwid-Lektionen",

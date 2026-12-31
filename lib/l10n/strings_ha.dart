@@ -1356,7 +1356,7 @@ const Map<String, String> kStringsHa = {
       "Wata ya yi ƙasa kusa da sararin sama, don haka wannan kimantawa ce.",
   'qibla_sky_moves':
       "Wannan yana sabuntawa kowace daƙiƙa 30 saboda rana da wata suna motsi.",
-  'home_custom_title': "Tsara shafin gida",
+  'home_custom_title': "Gyara shafin gida",
   "home_edit": "Gyara",
   'home_custom_hint':
       "Zaɓi abin da ke bayyana a shafin gida da tsarinsa. Ja maƙalli don sake tsarawa; makunnin yana ɓoye ko nunawa.",
@@ -2086,9 +2086,7 @@ const Map<String, String> kStringsHa = {
   "lock_next_title": "Sallah mai zuwa",
   "home_all_sections": "Duk sassa",
   "home_custom_hint2":
-      "Zaɓi “Nuna” ko “Ɓoye” ga kowane sashe. Ja hannun don tsarawa.",
-  "home_show": "Nuna",
-  "home_hide": "Ɓoye",
+      "Taɓa maɓalli don nuna ko ɓoye sashe. Ja hannun don tsarawa.",
   "home_shown": "Ana nunawa",
   "home_hidden": "A ɓoye",
   "ltile_tajweed": "Darussan tajwidi",

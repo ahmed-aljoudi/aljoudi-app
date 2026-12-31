@@ -1322,7 +1322,7 @@ const Map<String, String> kStringsPs = {
   'qibla_sky_low_sun': 'لمر افق ته نږدې ټیټ دی، نو دا نږدې اټکل دی.',
   'qibla_sky_low_moon': 'سپوږمۍ افق ته نږدې ټیټه ده، نو دا نږدې اټکل دی.',
   'qibla_sky_moves': 'دا هرې 30 ثانیې تازه کېږي ځکه چې لمر او سپوږمۍ حرکت کوي.',
-  'home_custom_title': 'کور پاڼه جوړه کړئ',
+  'home_custom_title': "د کور پاڼې سمون",
   "home_edit": "سمون",
   'home_custom_hint':
       'وټاکئ چې د کور پر سکرین څه او په کوم ترتیب ښکاره شي. د ترتیب لپاره لاستی کش کړئ؛ سویچ پټوي یا ښيي.',
@@ -2038,9 +2038,7 @@ const Map<String, String> kStringsPs = {
   "lock_next_title": "راتلونکی لمونځ",
   "home_all_sections": "ټولې برخې",
   "home_custom_hint2":
-      "د هرې برخې لپاره «ښودل» یا «پټول» وټاکئ، او د ترتیب لپاره له کرښو یې کش کړئ.",
-  "home_show": "ښودل",
-  "home_hide": "پټول",
+      "د برخې د ښودلو یا پټولو لپاره سویچ ووهئ، او د ترتیب لپاره له کرښو یې کش کړئ.",
   "home_shown": "ښکاره",
   "home_hidden": "پټ",
   "ltile_tajweed": "د تجوید درسونه",

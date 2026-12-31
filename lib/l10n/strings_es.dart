@@ -1371,7 +1371,7 @@ const Map<String, String> kStringsEs = {
       "La luna está baja, cerca del horizonte, así que es aproximado.",
   'qibla_sky_moves':
       "Se actualiza cada 30 segundos porque el sol y la luna se mueven.",
-  'home_custom_title': "Personalizar el inicio",
+  'home_custom_title': "Editar el inicio",
   "home_edit": "Editar",
   'home_custom_hint':
       "Elige qué aparece en la pantalla de inicio y en qué orden. Arrastra el asa para reordenar; el interruptor oculta o muestra.",
@@ -2107,9 +2107,7 @@ const Map<String, String> kStringsEs = {
   "lock_next_title": "Próxima oración",
   "home_all_sections": "Todas las secciones",
   "home_custom_hint2":
-      "Elige «Mostrar» u «Ocultar» para cada sección. Arrastra el asa para ordenar.",
-  "home_show": "Mostrar",
-  "home_hide": "Ocultar",
+      "Toca el interruptor para mostrar u ocultar una sección. Arrastra el asa para ordenar.",
   "home_shown": "Visible",
   "home_hidden": "Oculto",
   "ltile_tajweed": "Lecciones de tayuid",

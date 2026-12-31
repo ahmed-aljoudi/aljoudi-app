@@ -1262,7 +1262,7 @@ const Map<String, String> kStringsEn = {
       'The moon is low near the horizon, so this is approximate.',
   'qibla_sky_moves':
       'This updates every 30 seconds because the sun and moon move.',
-  'home_custom_title': 'Customize home',
+  'home_custom_title': "Edit home",
   "home_edit": "Edit",
   'home_custom_hint':
       'Choose what shows on the home screen and in what order. Drag the handle to reorder; the switch hides or shows.',
@@ -2148,9 +2148,7 @@ const Map<String, String> kStringsEn = {
   "lockscreen_bg_open": "Steps",
   "home_all_sections": "All sections",
   "home_custom_hint2":
-      "Choose Show or Hide for each section. Drag the handle to reorder.",
-  "home_show": "Show",
-  "home_hide": "Hide",
+      "Tap the switch to show or hide a section. Drag the handle to reorder.",
   "home_shown": "Shown",
   "home_hidden": "Hidden",
   "cd_look_title": "Home countdown colour",

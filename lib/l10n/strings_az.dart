@@ -1343,7 +1343,7 @@ const Map<String, String> kStringsAz = {
   'qibla_sky_low_moon': 'Ay üfüqə yaxın alçaqdadır, ona görə bu təxminidir.',
   'qibla_sky_moves':
       'Günəş və ay hərəkət etdiyi üçün bu hər 30 saniyədən bir yenilənir.',
-  'home_custom_title': 'Ana səhifəni fərdiləşdir',
+  'home_custom_title': "Ana səhifəni redaktə et",
   "home_edit": "Redaktə",
   'home_custom_hint':
       'Ana ekranda nəyin və hansı ardıcıllıqla görünəcəyini seçin. Sıranı dəyişmək üçün tutacağı sürükləyin; açar gizlədir və ya göstərir.',
@@ -2065,9 +2065,7 @@ const Map<String, String> kStringsAz = {
   "lock_next_title": "Növbəti namaz",
   "home_all_sections": "Bütün bölmələr",
   "home_custom_hint2":
-      "Hər bölmə üçün «Göstər» və ya «Gizlət» seçin, sıralamaq üçün tutacaqdan dartın.",
-  "home_show": "Göstər",
-  "home_hide": "Gizlət",
+      "Bölməni göstərmək və ya gizlətmək üçün açara toxunun, sıralamaq üçün tutacaqdan dartın.",
   "home_shown": "Görünür",
   "home_hidden": "Gizli",
   "ltile_tajweed": "Təcvid dərsləri",

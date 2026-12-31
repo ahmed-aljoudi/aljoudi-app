@@ -60,7 +60,7 @@ void main() {
 
   testWidgets('add, count down, type a number, hide', (tester) async {
     // اللي شاله قبل: يرجّعه بزر الإضافة
-    SharedPreferences.setMockInitialValues({'prayerQadaOn': false});
+    SharedPreferences.setMockInitialValues({'prayerQadaOn': false, 'homeAllShown1173': true});
     final s = SettingsService(await SharedPreferences.getInstance());
     await tester.pumpWidget(
       AppScope(

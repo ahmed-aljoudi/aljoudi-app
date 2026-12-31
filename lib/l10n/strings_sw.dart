@@ -1361,7 +1361,7 @@ const Map<String, String> kStringsSw = {
       "Mwezi uko chini karibu na upeo wa macho, kwa hiyo hii ni takriban.",
   'qibla_sky_moves':
       "Hii inasasishwa kila sekunde 30 kwa sababu jua na mwezi vinasogea.",
-  'home_custom_title': "Panga ukurasa wa mwanzo",
+  'home_custom_title': "Hariri ukurasa wa mwanzo",
   "home_edit": "Hariri",
   'home_custom_hint':
       "Chagua kinachoonekana kwenye skrini ya mwanzo na kwa mpangilio gani. Buruta kishikio kupanga upya; swichi inaficha au kuonyesha.",
@@ -2094,9 +2094,7 @@ const Map<String, String> kStringsSw = {
   "lock_next_title": "Swala ijayo",
   "home_all_sections": "Sehemu zote",
   "home_custom_hint2":
-      "Chagua “Onyesha” au “Ficha” kwa kila sehemu. Buruta kishiko kupanga.",
-  "home_show": "Onyesha",
-  "home_hide": "Ficha",
+      "Gusa swichi kuonyesha au kuficha sehemu. Buruta kishiko kupanga.",
   "home_shown": "Inaonekana",
   "home_hidden": "Imefichwa",
   "ltile_tajweed": "Masomo ya tajwidi",

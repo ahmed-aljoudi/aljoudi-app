@@ -81,7 +81,9 @@ void main() {
     await _loadFont('NotoSansArabic', ['assets/fonts/NotoSansArabic.ttf']);
     await QuranService.loadHafs();
     // لغات غير العربي والإنكليزي تستعمل خط النظام، نحمّل خط حقيقي بداله
-    await _loadFont('Roboto', ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']);
+    await _loadFont('Roboto', [
+      '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+    ]);
     final flutterRoot =
         Platform.environment['FLUTTER_ROOT'] ?? '/opt/sdk/flutter';
     await _loadFont('MaterialIcons', [
@@ -154,38 +156,47 @@ void main() {
     for (final t in kHomeTiles)
       if (t.id != 'kids') t.id,
   ];
-  for (final look in [1, 2, 3]) {
-    for (final lang in ['ar', 'en']) {
-      testWidgets('look $look $lang', (t) async {
-        HomeCustomizeScreen.look = look;
-        await shot(
-          t,
-          'look${look}_$lang',
-          {'colorTheme': 'teal', 'language': lang},
-          const HomeCustomizeScreen(),
-          size: const Size(387, 3400),
-        );
-      });
-    }
-    testWidgets('look $look kids hidden', (t) async {
-      HomeCustomizeScreen.look = look;
+  for (final lang in ['ar', 'en', 'tr']) {
+    testWidgets('edit $lang', (t) async {
       await shot(
         t,
-        'look${look}_kids_hidden',
-        {'colorTheme': 'teal', 'language': 'ar', 'homeMain': kidsHidden, 'homeAllShown1173': true},
+        'edit_$lang',
+        {'colorTheme': 'teal', 'language': lang},
         const HomeCustomizeScreen(),
         size: const Size(387, 3400),
       );
     });
-    testWidgets('look $look 320', (t) async {
-      HomeCustomizeScreen.look = look;
-      await shot(
-        t,
-        'look${look}_320',
-        {'colorTheme': 'teal', 'language': 'ar'},
-        const HomeCustomizeScreen(),
-        size: const Size(320, 3600),
-      );
-    });
   }
+  testWidgets('edit kids hidden', (t) async {
+    await shot(
+      t,
+      'edit_kids_hidden',
+      {
+        'colorTheme': 'teal',
+        'language': 'ar',
+        'homeMain': kidsHidden,
+        'homeAllShown1173': true,
+      },
+      const HomeCustomizeScreen(),
+      size: const Size(387, 3400),
+    );
+  });
+  testWidgets('edit 320', (t) async {
+    await shot(
+      t,
+      'edit_320',
+      {'colorTheme': 'teal', 'language': 'ar'},
+      const HomeCustomizeScreen(),
+      size: const Size(320, 3600),
+    );
+  });
+  testWidgets('home ar', (t) async {
+    await shot(
+      t,
+      'home_ar',
+      {'colorTheme': 'teal', 'language': 'ar', 'homeMain': kidsHidden},
+      null,
+      size: const Size(387, 3000),
+    );
+  });
 }

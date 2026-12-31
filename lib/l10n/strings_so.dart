@@ -1383,7 +1383,7 @@ const Map<String, String> kStringsSo = {
       "Dayaxu wuu hooseeyaa oo u dhow jiidda cirka, markaa tani waa qiyaas.",
   'qibla_sky_moves':
       "Tani waxay cusboonaataa 30 ilbiriqsi kasta maxaa yeelay qorraxda iyo dayaxu way dhaqaaqaan.",
-  'home_custom_title': "Habee bogga hore",
+  'home_custom_title': "Wax ka beddel bogga hore",
   "home_edit": "Wax ka beddel",
   'home_custom_hint':
       "Dooro waxa ka muuqda shaashadda hore iyo kala horreyntooda. Jiid gacan-qabsiga si aad u kala hormariso; furaha ayaa qariya ama muujiya.",
@@ -2129,9 +2129,7 @@ const Map<String, String> kStringsSo = {
   "lock_next_title": "Salaadda xigta",
   "home_all_sections": "Dhammaan qaybaha",
   "home_custom_hint2":
-      "Qayb kasta u dooro “Muuji” ama “Qari”. Jiid gacan-qabsiga si aad u habayso.",
-  "home_show": "Muuji",
-  "home_hide": "Qari",
+      "Taabo furaha si aad u muujiso ama u qariso qayb. Jiid gacan-qabsiga si aad u habayso.",
   "home_shown": "Muuqda",
   "home_hidden": "Qarsoon",
   "ltile_tajweed": "Casharrada tajwiidka",

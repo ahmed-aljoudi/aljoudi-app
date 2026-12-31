@@ -127,6 +127,7 @@ void main() {
               'colorTheme': palette,
               // الرئيسية: ٤ مربعات بالسطر مع خط كبير، وبطاقات مخفية حتى تبين الشبكة
               'homeCols': big ? 4 : 2,
+              'homeAllShown1173': true,
               if (big)
                 'homeHidden': <String>[
                   'card_prayers',

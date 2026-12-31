@@ -1383,7 +1383,7 @@ const Map<String, String> kStringsFr = {
       "La lune est basse près de l’horizon, c’est donc approximatif.",
   'qibla_sky_moves':
       "Mise à jour toutes les 30 secondes, car le soleil et la lune se déplacent.",
-  'home_custom_title': "Personnaliser l’accueil",
+  'home_custom_title': "Modifier l’accueil",
   "home_edit": "Modifier",
   'home_custom_hint':
       "Choisissez ce qui s’affiche sur l’écran d’accueil et dans quel ordre. Faites glisser la poignée pour réordonner ; l’interrupteur masque ou affiche.",
@@ -2121,9 +2121,7 @@ const Map<String, String> kStringsFr = {
   "lock_next_title": "Prochaine prière",
   "home_all_sections": "Toutes les sections",
   "home_custom_hint2":
-      "Choisissez « Afficher » ou « Masquer » pour chaque section. Faites glisser la poignée pour réordonner.",
-  "home_show": "Afficher",
-  "home_hide": "Masquer",
+      "Touchez l’interrupteur pour afficher ou masquer une section. Faites glisser la poignée pour réordonner.",
   "home_shown": "Affiché",
   "home_hidden": "Masqué",
   "ltile_tajweed": "Leçons de tajwid",

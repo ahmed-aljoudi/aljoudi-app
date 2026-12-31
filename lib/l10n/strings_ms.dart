@@ -1372,7 +1372,7 @@ const Map<String, String> kStringsMs = {
       "Bulan rendah berhampiran ufuk, jadi ini anggaran sahaja.",
   'qibla_sky_moves':
       "Ini dikemas kini setiap 30 saat kerana matahari dan bulan bergerak.",
-  'home_custom_title': "Ubah suai skrin utama",
+  'home_custom_title': "Sunting skrin utama",
   "home_edit": "Sunting",
   'home_custom_hint':
       "Pilih apa yang dipaparkan pada skrin utama dan susunannya. Seret pemegang untuk menyusun semula; suis untuk menyembunyikan atau memaparkan.",
@@ -2108,9 +2108,7 @@ const Map<String, String> kStringsMs = {
   "lock_next_title": "Solat seterusnya",
   "home_all_sections": "Semua bahagian",
   "home_custom_hint2":
-      "Pilih “Papar” atau “Sembunyi” bagi setiap bahagian. Seret pemegang untuk menyusun.",
-  "home_show": "Papar",
-  "home_hide": "Sembunyi",
+      "Ketik suis untuk memapar atau menyembunyikan bahagian. Seret pemegang untuk menyusun.",
   "home_shown": "Dipapar",
   "home_hidden": "Tersembunyi",
   "ltile_tajweed": "Pelajaran tajwid",
