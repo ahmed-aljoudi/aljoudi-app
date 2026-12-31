@@ -136,22 +136,27 @@ void main() {
     expect(listen, contains(RegExp(r"button\(\s*context,\s*'listen_audio'")));
     final ids = [for (final t in kHomeTiles) t.id];
     expect(ids.toSet().length, ids.length);
+    // أحمد ٣١ ك١: «شيلها من الرئيسية»: أقسام الاستماع بس بتبويب «استمع»
     for (final id in [
+      'quran',
+      'tarteel',
+      'adhkar',
       'l_mushaf',
       'l_tafsir',
       'l_audio',
       'tajweed',
       'l_live',
       'l_radio',
-      'tarteel',
     ]) {
-      expect(ids, contains(id));
+      expect(ids, isNot(contains(id)));
     }
     expect(ids, isNot(contains('listen')));
     expect(ids, isNot(contains('live')));
     final home = f('lib/screens/home_screen.dart');
-    for (final m in ['mushaf', 'tafsir', 'audio', 'live', 'radio']) {
-      expect(home, contains("ListenSectionScreen(mode: '$m')"));
+    expect(home, isNot(contains('ListenSectionScreen(mode:')));
+    final tab = f('lib/screens/audio/listen_screen.dart');
+    for (final m in ['mushaf', 'tafsir', 'audio', 'tajweed', 'live', 'radio']) {
+      expect(tab, contains("'$m'"));
     }
   });
 }

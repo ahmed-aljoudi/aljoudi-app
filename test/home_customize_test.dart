@@ -5,9 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('order keeps chosen tiles first and appends the rest', () {
-    final t = orderedHomeTiles(['qibla', 'nope', 'quran']);
+    final t = orderedHomeTiles(['qibla', 'nope', 'hadith']);
     expect(t.first.id, 'qibla');
-    expect(t[1].id, 'quran');
+    expect(t[1].id, 'hadith');
     expect(t.length, kHomeTiles.length);
     expect(t.map((e) => e.id).toSet().length, kHomeTiles.length);
   });

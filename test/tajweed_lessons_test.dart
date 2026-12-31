@@ -155,11 +155,13 @@ void main() {
         ).contains('class TajweedScreen '),
         isFalse,
       );
+      // أحمد ٣١ ك١: أقسام الاستماع انشالت من الرئيسية، وأحكام التجويد
+      // تنفتح من تبويب «استمع»
       expect(
         f(
           'lib/screens/home_screen.dart',
         ).contains("ListenSectionScreen(mode: 'tajweed')"),
-        isTrue,
+        isFalse,
       );
       final reader = f('lib/screens/quran/quran_reader_screen.dart');
       // قسم القرآن ما ينمس: مفتاح الألوان وهادئة/زاهية و«دروس التجويد» بمكانهم

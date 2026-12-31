@@ -5,9 +5,7 @@
 import 'dart:io';
 
 import 'package:aljoodi/app.dart';
-import 'package:aljoodi/data/adhkar_data.dart';
 import 'package:aljoodi/screens/adhkar/adhkar_menu_screen.dart';
-import 'package:aljoodi/screens/settings/dhikr_voice_sheet.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/quran_text_api.dart';
 import 'package:aljoodi/services/settings_service.dart';

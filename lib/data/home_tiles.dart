@@ -10,20 +10,14 @@ class HomeTileDef {
 
 /// الأقسام بترتيبها الأصلي
 const List<HomeTileDef> kHomeTiles = [
-  HomeTileDef('quran', Icons.menu_book_rounded, 'home_quran'),
+  // القرآن وصحّح ترتيلي والأذكار انشالت من الرئيسية (أحمد ٣١ ك١: «شيلها من
+  // الرئيسية»): إلهن أزرار بالشريط تحت، حتى ما تتكرر.
   HomeTileDef('qibla', Icons.explore_rounded, 'home_qibla'),
   HomeTileDef('hadith', Icons.auto_stories_rounded, 'home_hadith'),
   HomeTileDef('lessons', Icons.school_rounded, 'lessons_title'),
   HomeTileDef('library', Icons.local_library_rounded, 'home_library'),
-  HomeTileDef('tarteel', Icons.mic_rounded, 'tarteel_section'),
-  // أقسام الاستماع، كل مربع يفتح قسمه (أحمد ٢٥ ك١: «الرئيسية كل الاقسام»)
-  HomeTileDef('l_mushaf', Icons.menu_book_outlined, 'ltile_with_mushaf'),
-  HomeTileDef('l_tafsir', Icons.record_voice_over_rounded, 'ltile_tafsir'),
-  HomeTileDef('l_audio', Icons.headphones_rounded, 'ltile_audio_only'),
-  HomeTileDef('tajweed', Icons.school_rounded, 'ltile_tajweed'),
-  HomeTileDef('l_live', Icons.live_tv_rounded, 'ltile_live'),
-  HomeTileDef('l_radio', Icons.radio_rounded, 'ltile_radios'),
-  HomeTileDef('adhkar', Icons.wb_twilight_rounded, 'home_adhkar'),
+  // أقسام الاستماع الست انشالت من الرئيسية (أحمد ٣١ ك١: «شيلها من
+  // الرئيسية»): هي بس بتبويب «استمع» بالشريط تحت، حتى ما تتكرر.
   HomeTileDef('goals', Icons.task_alt_rounded, 'home_goals'),
   HomeTileDef('friday', Icons.event_note_rounded, 'home_friday'),
   HomeTileDef('prayers', Icons.self_improvement_rounded, 'home_prayers'),
@@ -41,15 +35,12 @@ const List<HomeTileDef> kHomeTiles = [
 
 /// الأقسام اللي تبين بالرئيسية أول مرة (٩)، والباقي بزر «كل الأقسام».
 /// يختار غيرها من زر القلم (أحمد ٢٦ ك١ فكرة ١٤: «موافق هسه»).
-/// أقسام الاستماع الستة مو بيها: بتبويب «استمع» وبـ«كل الأقسام».
+/// أقسام الاستماع الستة مو بيها: بتبويب «استمع» بس.
 const List<String> kHomeMainDefault = [
-  'quran',
   'qibla',
   'hadith',
   'lessons',
   'library',
-  'tarteel',
-  'adhkar',
   'prayers',
   'week',
 ];

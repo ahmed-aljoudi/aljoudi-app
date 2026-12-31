@@ -1,5 +1,4 @@
 import 'qibla_screen.dart';
-import 'shell.dart' show Tabs;
 import 'lessons/lessons_screen.dart';
 import 'library/library_screen.dart';
 import 'dart:async';
@@ -12,7 +11,6 @@ import '../config/app_config.dart';
 import '../data/daily_content.dart';
 import '../data/daily_duas.dart';
 import '../services/user_background.dart';
-import 'audio/listen_screen.dart';
 import '../data/fasting_data.dart';
 import '../l10n/strings.dart';
 import '../services/prayer_service.dart';
@@ -78,18 +76,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _openTile(String id) {
     switch (id) {
-      case 'quran':
-        widget.onOpenTab(Tabs.quran);
       case 'hadith':
         _push(const HadithHomeScreen());
       case 'library':
         _push(const LibraryScreen());
       case 'lessons':
         _push(const LessonsScreen());
-      case 'tajweed':
-        _push(const ListenSectionScreen(mode: 'tajweed'));
-      case 'adhkar':
-        widget.onOpenTab(Tabs.adhkar);
       case 'goals':
         _push(const GoalsScreen());
       case 'friday':
@@ -106,18 +98,6 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'qibla':
         // القبلة صارت أيقونة بالرئيسية (مو بالشريط تحت)
         _push(const QiblaScreen());
-      case 'tarteel':
-        widget.onOpenTab(Tabs.tarteel);
-      case 'l_mushaf':
-        _push(const ListenSectionScreen(mode: 'mushaf'));
-      case 'l_tafsir':
-        _push(const ListenSectionScreen(mode: 'tafsir'));
-      case 'l_audio':
-        _push(const ListenSectionScreen(mode: 'audio'));
-      case 'l_live':
-        _push(const ListenSectionScreen(mode: 'live'));
-      case 'l_radio':
-        _push(const ListenSectionScreen(mode: 'radio'));
       case 'ramadan':
         _push(const RamadanScreen());
       case 'fasting':
