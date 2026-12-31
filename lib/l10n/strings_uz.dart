@@ -1755,6 +1755,7 @@ const Map<String, String> kStringsUz = {
   "today_week": "Oxirgi 7 kun",
   "today_private":
       "Bularning hammasi faqat telefoningizda qoladi va har kuni yangidan boshlanadi",
+  "share_as_image": "Rasm sifatida ulashish",
   "heart_title": "Bugun qalbingiz qanday?",
   "heart_switch_hint":
       "Bosh sahifada «Bugungi duo» ustida tugma: holatingizga mos oyatlar, duolar va hadis",

@@ -1783,6 +1783,7 @@ const Map<String, String> kStringsFr = {
   "today_week": "7 derniers jours",
   "today_private":
       "Tout reste uniquement sur votre téléphone et recommence chaque jour",
+  "share_as_image": "Partager en image",
   "heart_title": "Comment va ton cœur aujourd’hui ?",
   "heart_switch_hint":
       "Un bouton sur l’accueil au-dessus de «Invocation du jour» : versets, invocations et un hadith selon ton état",

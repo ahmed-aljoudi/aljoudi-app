@@ -1618,6 +1618,7 @@ const Map<String, String> kStringsAr = {
   "today_goals": "أهدافي",
   "today_week": "آخر ٧ أيام",
   "today_private": 'كل هذا يبقى على جهازك فقط، ويبدأ من جديد كل يوم',
+  "share_as_image": "شارك كصورة",
   "heart_title": "كيف حال قلبك اليوم؟",
   "heart_switch_hint":
       "زر في الرئيسية فوق «دعاء اليوم»: آيات وأدعية وحديث حسب حالك",

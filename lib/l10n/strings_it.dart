@@ -1773,6 +1773,7 @@ const Map<String, String> kStringsIt = {
   "today_goals": "I miei obiettivi",
   "today_week": "Ultimi 7 giorni",
   "today_private": "Tutto resta solo sul tuo telefono e ricomincia ogni giorno",
+  "share_as_image": "Condividi come immagine",
   "heart_title": "Come sta il tuo cuore oggi?",
   "heart_switch_hint":
       "Un pulsante nella Home sopra «Supplica del giorno»: versetti, suppliche e un hadith secondo il tuo stato",

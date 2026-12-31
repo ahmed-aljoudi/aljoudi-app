@@ -1752,6 +1752,7 @@ const Map<String, String> kStringsHa = {
   "today_week": "Kwanaki 7 da suka wuce",
   "today_private":
       "Duk wannan yana zama a wayarka kawai kuma yana farawa sabo kowace rana",
+  "share_as_image": "Raba a matsayin hoto",
   "heart_title": "Yaya zuciyarka take yau?",
   "heart_switch_hint":
       "Maɓalli a babban shafi sama da «Addu’ar yau»: ayoyi, addu’o’i da hadisi gwargwadon halinka",

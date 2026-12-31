@@ -1769,6 +1769,7 @@ const Map<String, String> kStringsId = {
   "today_week": "7 hari terakhir",
   "today_private":
       "Semua ini hanya tersimpan di ponselmu dan mulai baru setiap hari",
+  "share_as_image": "Bagikan sebagai gambar",
   "heart_title": "Bagaimana hatimu hari ini?",
   "heart_switch_hint":
       "Tombol di Beranda di atas «Doa hari ini»: ayat, doa, dan hadis sesuai keadaanmu",

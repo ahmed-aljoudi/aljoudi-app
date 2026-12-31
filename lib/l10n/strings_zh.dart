@@ -1545,6 +1545,7 @@ const Map<String, String> kStringsZh = {
   "today_goals": "我的目标",
   "today_week": "最近 7 天",
   "today_private": "这些都只保存在你的手机上，每天重新开始",
+  "share_as_image": "以图片分享",
   "heart_title": "今天你的心情如何？",
   "heart_switch_hint": "首页「今日祈祷」上方的按钮：按你的心情显示经文、祈祷词和圣训",
   "heart_ayat": "经文",

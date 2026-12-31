@@ -59,9 +59,17 @@ class AyahCardScreen extends StatefulWidget {
     super.key,
     required this.text,
     required this.reference,
+    this.quran = true,
+    this.hadith = false,
   });
   final String text;
   final String reference;
+
+  /// false: دعاء أو ذكر أو حديث (أحمد ٣١ ك١: «شارك كصورة» ويا المصدر دائمًا)
+  final bool quran;
+
+  /// حديث: النص بين «»
+  final bool hadith;
   @override
   State<AyahCardScreen> createState() => _AyahCardScreenState();
 }
@@ -85,7 +93,9 @@ class _AyahCardScreenState extends State<AyahCardScreen> {
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path, mimeType: 'image/png')],
-          text: '﴿${widget.text}﴾ [${widget.reference}]',
+          text: widget.quran
+              ? '﴿${widget.text}﴾ [${widget.reference}]'
+              : '${widget.hadith ? '«${widget.text}»' : widget.text}\n(${widget.reference})',
           sharePositionOrigin: origin == null || !origin.hasSize
               ? null
               : origin.localToGlobal(Offset.zero) & origin.size,
@@ -104,7 +114,9 @@ class _AyahCardScreenState extends State<AyahCardScreen> {
     final long = widget.text.length > 260;
     return Scaffold(
       bottomNavigationBar: const PlayerBar(),
-      appBar: JAppBar(title: Text(context.tr('ayah_card'))),
+      appBar: JAppBar(
+        title: Text(context.tr(widget.quran ? 'ayah_card' : 'share_as_image')),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -128,11 +140,17 @@ class _AyahCardScreenState extends State<AyahCardScreen> {
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 320),
                             child: Text(
-                              AppTheme.qt('﴿${widget.text}﴾'),
+                              widget.quran
+                                  ? AppTheme.qt('﴿${widget.text}﴾')
+                                  : widget.hadith
+                                  ? '«${widget.text}»'
+                                  : widget.text,
                               textAlign: TextAlign.center,
                               textDirection: TextDirection.rtl,
                               style: TextStyle(
-                                fontFamily: AppTheme.quranFont,
+                                fontFamily: widget.quran
+                                    ? AppTheme.quranFont
+                                    : AppTheme.duaFont,
                                 fontSize: long ? 20 : 26,
                                 height: 2,
                                 color: st.text,
@@ -144,7 +162,9 @@ class _AyahCardScreenState extends State<AyahCardScreen> {
                     ),
                     Text(
                       widget.reference,
+                      key: const ValueKey('card_reference'),
                       textAlign: TextAlign.center,
+                      textDirection: widget.quran ? null : TextDirection.rtl,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,

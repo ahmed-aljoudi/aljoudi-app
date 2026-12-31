@@ -1719,6 +1719,7 @@ const Map<String, String> kStringsTr = {
   "today_week": "Son 7 gün",
   "today_private":
       "Bunların hepsi sadece telefonunda kalır ve her gün yeniden başlar",
+  "share_as_image": "Resim olarak paylaş",
   "heart_title": "Bugün kalbin nasıl?",
   "heart_switch_hint":
       "Ana sayfada «Günün duası» üstünde düğme: hâline göre ayetler, dualar ve hadis",

@@ -1721,6 +1721,7 @@ const Map<String, String> kStringsBn = {
   "today_goals": "আমার লক্ষ্য",
   "today_week": "গত ৭ দিন",
   "today_private": "এসব শুধু আপনার ফোনেই থাকে এবং প্রতিদিন নতুন করে শুরু হয়",
+  "share_as_image": "ছবি হিসেবে শেয়ার",
   "heart_title": "আজ আপনার মন কেমন?",
   "heart_switch_hint":
       "হোমে «আজকের দোয়া»-র উপরে বোতাম: আপনার অবস্থা অনুযায়ী আয়াত, দোয়া ও হাদিস",

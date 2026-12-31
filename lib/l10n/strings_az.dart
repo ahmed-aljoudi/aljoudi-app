@@ -1736,6 +1736,7 @@ const Map<String, String> kStringsAz = {
   "today_week": "Son 7 gün",
   "today_private":
       "Bunların hamısı yalnız telefonunda qalır və hər gün yenidən başlayır",
+  "share_as_image": "Şəkil kimi paylaş",
   "heart_title": "Bu gün ürəyiniz necədir?",
   "heart_switch_hint":
       "Ana səhifədə «Günün duası» üstündə düymə: halınıza uyğun ayələr, dualar və hədis",

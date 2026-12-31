@@ -1774,6 +1774,7 @@ const Map<String, String> kStringsMs = {
   "today_week": "7 hari lepas",
   "today_private":
       "Semua ini kekal di telefon anda sahaja dan bermula semula setiap hari",
+  "share_as_image": "Kongsi sebagai gambar",
   "heart_title": "Bagaimana hati anda hari ini?",
   "heart_switch_hint":
       "Butang di Laman Utama di atas «Doa hari ini»: ayat, doa dan hadis mengikut keadaan anda",

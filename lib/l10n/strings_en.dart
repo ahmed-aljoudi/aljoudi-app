@@ -1667,6 +1667,7 @@ const Map<String, String> kStringsEn = {
   "today_week": "Last 7 days",
   "today_private":
       "All of this stays on your phone only, and starts fresh each day",
+  "share_as_image": "Share as image",
   "heart_title": "How is your heart today?",
   "heart_switch_hint":
       "A button on Home above «Dua of the day»: ayat, duas and a hadith for how you feel",

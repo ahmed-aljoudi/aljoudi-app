@@ -1739,6 +1739,7 @@ const Map<String, String> kStringsBs = {
   "today_week": "Zadnjih 7 dana",
   "today_private":
       "Sve ostaje samo na tvom telefonu i počinje iznova svaki dan",
+  "share_as_image": "Podijeli kao sliku",
   "heart_title": "Kako ti je srce danas?",
   "heart_switch_hint":
       "Dugme na početnoj iznad «Dove dana»: ajeti, dove i hadis prema tvom stanju",

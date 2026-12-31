@@ -1752,6 +1752,7 @@ const Map<String, String> kStringsSq = {
   "today_week": "7 ditët e fundit",
   "today_private":
       "Të gjitha qëndrojnë vetëm në telefonin tënd dhe fillojnë nga e para çdo ditë",
+  "share_as_image": "Ndaj si foto",
   "heart_title": "Si është zemra jote sot?",
   "heart_switch_hint":
       "Buton në faqen kryesore mbi «Lutja e ditës»: ajete, lutje dhe një hadith sipas gjendjes sate",

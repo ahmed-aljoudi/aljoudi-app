@@ -1790,6 +1790,7 @@ const Map<String, String> kStringsSo = {
   "today_week": "7-dii maalmood ee la soo dhaafay",
   "today_private":
       "Dhammaan kuwan waxay ku jiraan taleefankaaga oo keliya, maalin walbana dib ayay u bilaabmaan",
+  "share_as_image": "U wadaag sawir ahaan",
   "heart_title": "Qalbigaagu sidee yahay maanta?",
   "heart_switch_hint":
       "Badhan bogga hore oo ka sarreeya «Ducada maanta»: aayado, ducooyin iyo xadiis sida xaaladdaada",

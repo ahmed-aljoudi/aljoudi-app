@@ -1772,6 +1772,7 @@ const Map<String, String> kStringsEs = {
   "today_week": "Últimos 7 días",
   "today_private":
       "Todo esto se queda solo en tu teléfono y empieza de nuevo cada día",
+  "share_as_image": "Compartir como imagen",
   "heart_title": "¿Cómo está tu corazón hoy?",
   "heart_switch_hint":
       "Botón en Inicio sobre «Súplica del día»: aleyas, súplicas y un hadiz según cómo estés",

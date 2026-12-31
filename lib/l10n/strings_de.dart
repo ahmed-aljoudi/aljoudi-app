@@ -1787,6 +1787,7 @@ const Map<String, String> kStringsDe = {
   "today_week": "Letzte 7 Tage",
   "today_private":
       "Alles bleibt nur auf deinem Handy und beginnt jeden Tag neu",
+  "share_as_image": "Als Bild teilen",
   "heart_title": "Wie geht es deinem Herzen heute?",
   "heart_switch_hint":
       "Knopf auf der Startseite über «Bittgebet des Tages»: Verse, Bittgebete und ein Hadith passend zu deinem Zustand",

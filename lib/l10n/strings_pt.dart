@@ -1769,6 +1769,7 @@ const Map<String, String> kStringsPt = {
   "today_goals": "Minhas metas",
   "today_week": "Últimos 7 dias",
   "today_private": "Tudo fica só no seu telefone e recomeça todo dia",
+  "share_as_image": "Partilhar como imagem",
   "heart_title": "Como está o teu coração hoje?",
   "heart_switch_hint":
       "Botão no Início acima de «Súplica do dia»: versículos, súplicas e um hadith conforme o teu estado",

@@ -6,6 +6,7 @@ import '../../services/hadith_api.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../quran/ayah_card_screen.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
 
@@ -433,6 +434,26 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
                         },
                         icon: const Icon(Icons.copy),
                         label: Text(context.tr('copy')),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    // أحمد ٣١ ك١: «شارك كصورة» ويا المصدر دائمًا
+                    IconButton.outlined(
+                      key: const ValueKey('hadith_image'),
+                      tooltip: context.tr('share_as_image'),
+                      icon: const Icon(Icons.image_rounded),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => AyahCardScreen(
+                            text: h.text,
+                            reference: [
+                              h.attribution,
+                              h.grade,
+                            ].where((e) => e.isNotEmpty).join(' • '),
+                            quran: false,
+                            hadith: true,
+                          ),
+                        ),
                       ),
                     ),
                   ],

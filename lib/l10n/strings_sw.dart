@@ -1761,6 +1761,7 @@ const Map<String, String> kStringsSw = {
   "today_week": "Siku 7 zilizopita",
   "today_private":
       "Haya yote yanabaki kwenye simu yako tu na yanaanza upya kila siku",
+  "share_as_image": "Shiriki kama picha",
   "heart_title": "Moyo wako uko vipi leo?",
   "heart_switch_hint":
       "Kitufe kwenye Mwanzo juu ya «Dua ya leo»: aya, dua na hadithi kulingana na hali yako",

@@ -7,6 +7,7 @@ import 'package:aljoodi/app.dart';
 import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
 import 'package:aljoodi/screens/heart_screen.dart';
+import 'package:aljoodi/screens/quran/ayah_card_screen.dart';
 import 'package:aljoodi/screens/quran/bookmarks_screen.dart';
 import 'package:aljoodi/screens/quran/journal_screen.dart';
 import 'package:aljoodi/services/player_service.dart';
@@ -282,6 +283,35 @@ void main() {
         {'language': lang, 'heartOn': true},
         null,
         size: const Size(360, 1300),
+      );
+    });
+    testWidgets('dua image $lang', (t) async {
+      await shot(
+        t,
+        'dua_image_$lang',
+        {'language': lang},
+        const AyahCardScreen(
+          text:
+              'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.',
+          reference: 'رواه البخاري (٦٣٦٣)',
+          quran: false,
+        ),
+        size: const Size(360, 860),
+      );
+    });
+    testWidgets('hadith image $lang', (t) async {
+      await shot(
+        t,
+        'hadith_image_$lang',
+        {'language': lang},
+        const AyahCardScreen(
+          text:
+              'ما يُصيبُ المُسلِمَ مِن نَصَبٍ ولا وصَبٍ، ولا هَمٍّ ولا حُزنٍ، ولا أذًى ولا غَمٍّ، حتَّى الشَّوكةِ يُشاكُها، إلَّا كَفَّرَ اللهُ بها مِن خَطاياه.',
+          reference: 'رواه البخاري (٥٦٤١) ومسلم (٢٥٧٣)',
+          quran: false,
+          hadith: true,
+        ),
+        size: const Size(360, 860),
       );
     });
   }

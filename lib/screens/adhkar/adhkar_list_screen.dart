@@ -17,6 +17,7 @@ import '../../data/ayah_reciters.dart';
 import '../../services/settings_service.dart';
 import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
+import '../quran/ayah_card_screen.dart';
 import '../../widgets/common.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
@@ -366,6 +367,28 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                           ),
                         ),
                       ),
+                      // أحمد ٣١ ك١: «شارك كصورة» ويا المصدر دائمًا
+                      if ((d.quran != null
+                              ? d.quran!.label(context)
+                              : (d.grade ?? d.source))
+                          case final ref?)
+                        IconButton(
+                          key: const ValueKey('dhikr_image'),
+                          tooltip: context.tr('share_as_image'),
+                          icon: Icon(
+                            Icons.image_rounded,
+                            color: AppColors.primary,
+                          ),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => AyahCardScreen(
+                                text: text,
+                                reference: ref,
+                                quran: d.quran != null,
+                              ),
+                            ),
+                          ),
+                        ),
                       IconButton(
                         tooltip: context.tr('adhkar_copy'),
                         icon: Icon(Icons.copy, color: AppColors.primary),
