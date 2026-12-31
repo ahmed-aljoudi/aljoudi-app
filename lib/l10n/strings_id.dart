@@ -2103,7 +2103,9 @@ const Map<String, String> kStringsId = {
   "lock_next_title": "Salat berikutnya",
   "home_all_sections": "Semua bagian",
   "home_custom_hint2":
-      "Nyalakan sakelar untuk menampilkan bagian di beranda; sisanya ada di “Semua bagian”. Seret pegangan untuk mengurutkan.",
+      "Pilih “Tampilkan” atau “Sembunyikan” untuk tiap bagian. Seret pegangan untuk mengurutkan.",
+  "home_show": "Tampilkan",
+  "home_hide": "Sembunyikan",
   "ltile_tajweed": "Pelajaran tajwid",
   "cd_look_title": "Warna hitung mundur di beranda",
   "cd_look_current": "Seperti sekarang",

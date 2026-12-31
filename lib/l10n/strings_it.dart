@@ -2107,7 +2107,9 @@ const Map<String, String> kStringsIt = {
   "lock_next_title": "Prossima preghiera",
   "home_all_sections": "Tutte le sezioni",
   "home_custom_hint2":
-      "Attiva l’interruttore per mostrare una sezione nella home; le altre sono in «Tutte le sezioni». Trascina la maniglia per riordinare.",
+      "Scegli «Mostra» o «Nascondi» per ogni sezione. Trascina la maniglia per riordinare.",
+  "home_show": "Mostra",
+  "home_hide": "Nascondi",
   "ltile_tajweed": "Lezioni di tajwid",
   "cd_look_title": "Colore del conto alla rovescia nella home",
   "cd_look_current": "Com’è",

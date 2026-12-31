@@ -2094,7 +2094,9 @@ const Map<String, String> kStringsSw = {
   "lock_next_title": "Swala ijayo",
   "home_all_sections": "Sehemu zote",
   "home_custom_hint2":
-      "Washa swichi kuonyesha sehemu kwenye ukurasa wa mwanzo; zilizobaki ziko kwenye “Sehemu zote”. Buruta kishiko kupanga.",
+      "Chagua “Onyesha” au “Ficha” kwa kila sehemu. Buruta kishiko kupanga.",
+  "home_show": "Onyesha",
+  "home_hide": "Ficha",
   "ltile_tajweed": "Masomo ya tajwidi",
   "cd_look_title": "Rangi ya muda uliobaki kwenye ukurasa wa mwanzo",
   "cd_look_current": "Kama ilivyo",

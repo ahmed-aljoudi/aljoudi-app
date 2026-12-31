@@ -208,7 +208,7 @@ void main() {
     await finish(t);
   });
 
-  testWidgets('الرئيسية: كل الأقسام ظاهرة، و«كل الأقسام» يبين بس إذا شال قسم', (
+  testWidgets('الرئيسية: كل الأقسام ظاهرة، ما اكو «كل الأقسام»، والإخفاء والإظهار من «تعديل»', (
     t,
   ) async {
     final s = await app(t);
@@ -217,11 +217,27 @@ void main() {
       expect(find.byKey(ValueKey('home_tile_$id')), findsOneWidget, reason: id);
     }
     expect(find.byKey(const ValueKey('home_all_sections')), findsNothing);
-    await s.toggleHomeMain('kids', kHomeMainDefault);
+    await tapKey(t, 'home_customize');
+    expect(find.byType(HomeCustomizeScreen), findsOneWidget);
+    final vis = find.byKey(const ValueKey('home_vis_tile_kids'));
+    await show(t, vis);
+    await t.tap(find.descendant(of: vis, matching: find.text('إخفاء')));
     await t.pump(const Duration(milliseconds: 300));
-    await show(t, find.byKey(const ValueKey('home_all_sections')));
-    expect(find.byKey(const ValueKey('home_all_sections')), findsOneWidget);
+    expect((s.homeMain ?? kHomeMainDefault).contains('kids'), isFalse);
+    await back(t);
     expect(find.byKey(const ValueKey('home_tile_kids')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('home_all_sections')),
+      findsNothing,
+      reason: 'المخفي يرجع من «تعديل» بس',
+    );
+    await tapKey(t, 'home_customize');
+    await show(t, vis);
+    await t.tap(find.descendant(of: vis, matching: find.text('إظهار')));
+    await t.pump(const Duration(milliseconds: 300));
+    await back(t);
+    await show(t, find.byKey(const ValueKey('home_tile_kids')));
+    expect(find.byKey(const ValueKey('home_tile_kids')), findsOneWidget);
     await finish(t);
   });
 

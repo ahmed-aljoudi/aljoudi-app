@@ -2072,7 +2072,9 @@ const Map<String, String> kStringsBs = {
   "lock_next_title": "Sljedeći namaz",
   "home_all_sections": "Svi odjeljci",
   "home_custom_hint2":
-      "Uključite prekidač da se odjeljak prikaže na početnoj; ostali su u „Svi odjeljci“. Povucite ručku za redoslijed.",
+      "Za svaki odjeljak odaberite „Prikaži“ ili „Sakrij“, a ručkom povucite za redoslijed.",
+  "home_show": "Prikaži",
+  "home_hide": "Sakrij",
   "ltile_tajweed": "Lekcije tedžvida",
   "cd_look_title": "Boja odbrojavanja na početnoj",
   "cd_look_current": "Kako jeste",

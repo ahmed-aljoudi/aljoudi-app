@@ -234,18 +234,6 @@ void main() {
   testWidgets('c1150_home_big_text', (t) async {
     await shot(t, 'c1150_home_big_text', {'colorTheme': 'teal', 'textScale': 1.4}, null, size: const Size(360, 780));
   });
-  testWidgets('c1150_all_sections', (t) async {
-    await shot(t, 'c1150_all_sections', {'colorTheme': 'teal'}, null, size: const Size(360, 780), before: (t) async {
-      final g = find.byKey(const ValueKey('home_all_sections'));
-      await t.scrollUntilVisible(g, 300,
-          scrollable: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first);
-      await t.drag(find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first, const Offset(0, -200));
-      await t.pump(const Duration(milliseconds: 400));
-      await t.tap(g);
-      await t.pump();
-      await t.pump(const Duration(milliseconds: 800));
-    });
-  });
   testWidgets('c1150_settings_notify', (t) async {
     await shot(t, 'c1150_settings_notify', {'colorTheme': 'teal'}, const SettingsScreen(), size: const Size(360, 3600));
   });

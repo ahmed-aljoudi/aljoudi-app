@@ -2087,7 +2087,9 @@ const Map<String, String> kStringsAr = {
   "lockscreen_bg_open": "الخطوات",
   "home_all_sections": "كل الأقسام",
   "home_custom_hint2":
-      "المفتاح المفعّل يضع القسم في الرئيسية، والباقي تجده في «كل الأقسام». اسحب من الخطوط لترتّب.",
+      "اختر «إظهار» أو «إخفاء» لكل قسم، واسحب من الخطوط لترتّب.",
+  "home_show": "إظهار",
+  "home_hide": "إخفاء",
   "cd_look_title": "لون العدّ التنازلي في الرئيسية",
   "cd_look_current": "كما هو",
   "cd_look_white": "أبيض",

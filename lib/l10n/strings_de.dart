@@ -2125,7 +2125,9 @@ const Map<String, String> kStringsDe = {
   "lock_next_title": "Nächstes Gebet",
   "home_all_sections": "Alle Bereiche",
   "home_custom_hint2":
-      "Schalter an, um einen Bereich auf der Startseite zu zeigen; die übrigen findest du unter „Alle Bereiche“. Zum Sortieren am Griff ziehen.",
+      "Wähle für jeden Bereich „Zeigen“ oder „Ausblenden“. Zum Sortieren am Griff ziehen.",
+  "home_show": "Zeigen",
+  "home_hide": "Ausblenden",
   "ltile_tajweed": "Tadschwid-Lektionen",
   "cd_look_title": "Farbe des Countdowns auf der Startseite",
   "cd_look_current": "Wie bisher",

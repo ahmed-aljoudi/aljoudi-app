@@ -2091,7 +2091,9 @@ const Map<String, String> kStringsUz = {
   "lock_next_title": "Keyingi namoz",
   "home_all_sections": "Barcha boʻlimlar",
   "home_custom_hint2":
-      "Boʻlimni bosh sahifada koʻrsatish uchun kalitni yoqing; qolganlari «Barcha boʻlimlar»da. Tartiblash uchun dastagidan torting.",
+      "Har bir boʻlim uchun «Koʻrsatish» yoki «Yashirish»ni tanlang. Tartiblash uchun dastagidan torting.",
+  "home_show": "Koʻrsatish",
+  "home_hide": "Yashirish",
   "ltile_tajweed": "Tajvid darslari",
   "cd_look_title": "Bosh sahifadagi teskari sanoq rangi",
   "cd_look_current": "Avvalgidek",

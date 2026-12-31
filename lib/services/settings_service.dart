@@ -1196,7 +1196,7 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// يحط القسم بالرئيسية أو يرجّعه لـ«كل الأقسام»
+  /// يُظهر القسم بالرئيسية أو يخفيه (من «تعديل»)
   Future<void> toggleHomeMain(String id, List<String> defaults) async {
     final v = List.of(homeMain ?? defaults);
     if (!v.remove(id)) v.add(id);

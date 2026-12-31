@@ -2107,7 +2107,9 @@ const Map<String, String> kStringsEs = {
   "lock_next_title": "Próxima oración",
   "home_all_sections": "Todas las secciones",
   "home_custom_hint2":
-      "Activa el interruptor para mostrar una sección en el inicio; las demás están en «Todas las secciones». Arrastra el asa para ordenar.",
+      "Elige «Mostrar» u «Ocultar» para cada sección. Arrastra el asa para ordenar.",
+  "home_show": "Mostrar",
+  "home_hide": "Ocultar",
   "ltile_tajweed": "Lecciones de tayuid",
   "cd_look_title": "Color de la cuenta atrás en el inicio",
   "cd_look_current": "Como está",

@@ -2086,7 +2086,9 @@ const Map<String, String> kStringsHa = {
   "lock_next_title": "Sallah mai zuwa",
   "home_all_sections": "Duk sassa",
   "home_custom_hint2":
-      "Kunna maɓalli don nuna sashe a babban shafi; sauran suna cikin “Duk sassa”. Ja hannun don tsarawa.",
+      "Zaɓi “Nuna” ko “Ɓoye” ga kowane sashe. Ja hannun don tsarawa.",
+  "home_show": "Nuna",
+  "home_hide": "Ɓoye",
   "ltile_tajweed": "Darussan tajwidi",
   "cd_look_title": "Launin ƙirgawar baya a babban shafi",
   "cd_look_current": "Kamar yadda yake",

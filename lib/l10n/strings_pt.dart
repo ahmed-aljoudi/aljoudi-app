@@ -2101,7 +2101,9 @@ const Map<String, String> kStringsPt = {
   "lock_next_title": "Próxima oração",
   "home_all_sections": "Todas as seções",
   "home_custom_hint2":
-      "Ative o interruptor para mostrar uma seção no início; as demais ficam em “Todas as seções”. Arraste a alça para reordenar.",
+      "Escolha “Mostrar” ou “Ocultar” para cada seção. Arraste a alça para reordenar.",
+  "home_show": "Mostrar",
+  "home_hide": "Ocultar",
   "ltile_tajweed": "Lições de tajwid",
   "cd_look_title": "Cor da contagem regressiva no início",
   "cd_look_current": "Como está",

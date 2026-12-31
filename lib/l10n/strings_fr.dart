@@ -2121,7 +2121,9 @@ const Map<String, String> kStringsFr = {
   "lock_next_title": "Prochaine prière",
   "home_all_sections": "Toutes les sections",
   "home_custom_hint2":
-      "Activez l’interrupteur pour afficher une section sur l’accueil ; les autres sont dans « Toutes les sections ». Faites glisser la poignée pour réordonner.",
+      "Choisissez « Afficher » ou « Masquer » pour chaque section. Faites glisser la poignée pour réordonner.",
+  "home_show": "Afficher",
+  "home_hide": "Masquer",
   "ltile_tajweed": "Leçons de tajwid",
   "cd_look_title": "Couleur du compte à rebours de l’accueil",
   "cd_look_current": "Tel quel",

@@ -23,7 +23,6 @@ import 'settings/reliability_screen.dart';
 import 'settings/alert_sounds_screen.dart';
 import 'settings/home_customize_screen.dart';
 import '../data/home_tiles.dart';
-import 'all_sections_screen.dart';
 import '../utils/arabic.dart';
 import '../widgets/hourglass.dart';
 import 'wasaya/wasaya_screen.dart';
@@ -121,16 +120,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final today = PrayerService.today(s);
     final next = PrayerService.next(s);
     final remaining = next.time.difference(now);
-    // ٩ أقسام بالرئيسية (يختارها من القلم) والباقي بـ«كل الأقسام»
+    // الأقسام اللي بالرئيسية، واللي يشيلها يرجّعها من «تعديل» (أحمد ٣١ ك١: «كل الأقسام» تكرار، «شيله»)
     final chosen = (s.homeMain ?? kHomeMainDefault).toSet();
     final all = orderedHomeTiles(s.homeOrder);
     final main = [
       for (final t in all)
         if (chosen.contains(t.id)) t,
-    ];
-    final rest = [
-      for (final t in all)
-        if (!chosen.contains(t.id)) t,
     ];
     // الخط الكبير: مربعين بالسطر حتى ما تنكص الكلمات، إلا إذا اختار العدد بنفسه
     final bigText = MediaQuery.textScalerOf(context).scale(10) > 13;
@@ -238,15 +233,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: t.icon,
                     label: context.tr(t.labelKey),
                     onTap: () => _openTile(t.id),
-                  ),
-                if (rest.isNotEmpty)
-                  BigTile(
-                    key: const ValueKey('home_all_sections'),
-                    icon: Icons.apps_rounded,
-                    label: context.tr('home_all_sections'),
-                    onTap: () => _push(
-                      AllSectionsScreen(tiles: rest, onOpen: _openTile),
-                    ),
                   ),
               ],
             ),
@@ -848,8 +834,9 @@ class _DuaCard extends StatelessWidget {
               style: TextStyle(fontSize: 16, color: AppColors.primaryMid),
             ),
             const Divider(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            // Wrap: بلغات كلماتها طويلة الزرين ينزلون سطرين بدل ما يطلعون برا
+            Wrap(
+              alignment: WrapAlignment.center,
               children: [
                 Builder(
                   builder: (btnCtx) => TextButton.icon(

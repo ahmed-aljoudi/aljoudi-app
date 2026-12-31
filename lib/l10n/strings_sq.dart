@@ -2085,7 +2085,9 @@ const Map<String, String> kStringsSq = {
   "lock_next_title": "Namazi i radhës",
   "home_all_sections": "Të gjitha seksionet",
   "home_custom_hint2":
-      "Ndizni çelësin për ta shfaqur një seksion në faqen kryesore; të tjerat janë te “Të gjitha seksionet”. Tërhiqni dorezën për renditje.",
+      "Zgjidhni “Shfaq” ose “Fshih” për çdo seksion. Tërhiqni dorezën për renditje.",
+  "home_show": "Shfaq",
+  "home_hide": "Fshih",
   "ltile_tajweed": "Mësime të texhvidit",
   "cd_look_title": "Ngjyra e numërimit mbrapsht në faqen kryesore",
   "cd_look_current": "Siç është",

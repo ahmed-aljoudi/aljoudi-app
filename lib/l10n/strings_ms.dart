@@ -2108,7 +2108,9 @@ const Map<String, String> kStringsMs = {
   "lock_next_title": "Solat seterusnya",
   "home_all_sections": "Semua bahagian",
   "home_custom_hint2":
-      "Hidupkan suis untuk memaparkan bahagian di skrin utama; selebihnya dalam “Semua bahagian”. Seret pemegang untuk menyusun.",
+      "Pilih “Papar” atau “Sembunyi” bagi setiap bahagian. Seret pemegang untuk menyusun.",
+  "home_show": "Papar",
+  "home_hide": "Sembunyi",
   "ltile_tajweed": "Pelajaran tajwid",
   "cd_look_title": "Warna kiraan detik di skrin utama",
   "cd_look_current": "Seperti sedia ada",

@@ -2148,7 +2148,9 @@ const Map<String, String> kStringsEn = {
   "lockscreen_bg_open": "Steps",
   "home_all_sections": "All sections",
   "home_custom_hint2":
-      "Switch on to show a section on the home screen; the rest are in “All sections”. Drag the handle to reorder.",
+      "Choose Show or Hide for each section. Drag the handle to reorder.",
+  "home_show": "Show",
+  "home_hide": "Hide",
   "cd_look_title": "Home countdown colour",
   "cd_look_current": "As it is",
   "cd_look_white": "White",

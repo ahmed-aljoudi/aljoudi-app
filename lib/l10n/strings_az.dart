@@ -2065,7 +2065,9 @@ const Map<String, String> kStringsAz = {
   "lock_next_title": "Növbəti namaz",
   "home_all_sections": "Bütün bölmələr",
   "home_custom_hint2":
-      "Bölməni əsas ekranda göstərmək üçün açarı yandırın; qalanları «Bütün bölmələr»dədir. Sıralamaq üçün tutacaqdan dartın.",
+      "Hər bölmə üçün «Göstər» və ya «Gizlət» seçin, sıralamaq üçün tutacaqdan dartın.",
+  "home_show": "Göstər",
+  "home_hide": "Gizlət",
   "ltile_tajweed": "Təcvid dərsləri",
   "cd_look_title": "Əsas ekranda geri sayımın rəngi",
   "cd_look_current": "Olduğu kimi",

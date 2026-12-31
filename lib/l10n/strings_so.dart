@@ -2129,7 +2129,9 @@ const Map<String, String> kStringsSo = {
   "lock_next_title": "Salaadda xigta",
   "home_all_sections": "Dhammaan qaybaha",
   "home_custom_hint2":
-      "Daar furaha si qaybta ay uga muuqato bogga hore; inta kale waxay ku jiraan “Dhammaan qaybaha”. Jiid gacan-qabsiga si aad u habayso.",
+      "Qayb kasta u dooro “Muuji” ama “Qari”. Jiid gacan-qabsiga si aad u habayso.",
+  "home_show": "Muuji",
+  "home_hide": "Qari",
   "ltile_tajweed": "Casharrada tajwiidka",
   "cd_look_title": "Midabka tirinta dib-u-dhaca ee bogga hore",
   "cd_look_current": "Sida uu yahay",
