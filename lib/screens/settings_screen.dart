@@ -397,7 +397,8 @@ class _HubRow extends StatelessWidget {
           ? null
           : Text(
               value ?? subtitle!,
-              maxLines: 2,
+              // فحص ٣١ ك١: الشرح الطويل (بالإنكليزي خصوصًا) چان ينقص بسطرين
+              maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 15,

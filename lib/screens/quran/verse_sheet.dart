@@ -882,7 +882,9 @@ class _AyahRulesSheetState extends State<AyahRulesSheet> {
                         textAlign: TextAlign.center,
                       ),
                       TextButton.icon(
-                        onPressed: () => setState(() => _future = _load()),
+                        onPressed: () => setState(() {
+                          _future = _load();
+                        }),
                         icon: const Icon(Icons.refresh),
                         label: Text(context.tr('retry')),
                       ),

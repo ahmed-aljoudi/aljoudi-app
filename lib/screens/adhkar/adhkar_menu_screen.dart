@@ -164,7 +164,6 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
         child: Row(
           children: [
             Expanded(
-              flex: 3,
               child: Text(
                 context.tr(AdhkarMenuScreen._groupKeys[g]!),
                 style: TextStyle(
@@ -175,10 +174,10 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
               ),
             ),
             // «عرض الكل»: يفتح كل أقسام المجموعة بصفحة وحدة، حتى اللي ما يعرف
-            // يسحب الصف يلكاها
+            // يسحب الصف يلكاها. (فحص ٣١ ك١: بعرض ٣٦٠ چانت تنقص «عرض الكـ»،
+            // فالزر هسه ياخذ نص السطر بدل الخُمسين)
             if (count != null)
               Flexible(
-                flex: 2,
                 child: TextButton.icon(
                   key: Key('see_all_${g.name}'),
                   onPressed: () => Navigator.of(context).push(
@@ -208,10 +207,11 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
     // اكو بعد بالصف
     final screenW = MediaQuery.sizeOf(context).width;
     final w = cardWidthFor(screenW, big: big);
+    final ts = MediaQuery.textScalerOf(context).scale(1);
     return [
       _groupTitle(context, g, count: list.length + (hub ? 1 : 0)),
       SizedBox(
-        height: big ? 300 : w + 60,
+        height: big ? 300 : w + 10 + 6 + 2 * 17 * 1.25 * ts + 20 * ts + 4,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -361,15 +361,28 @@ class _SceneCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // فحص ٣١ ك١: بالتلفون الصغير الاسم چان ينقص («أذكار الركوب والسـ…»).
+            // هسه الاسم يكمل بسطر ثاني، ومكان السطرين محجوز بكل البطاقات
+            // حتى الصور تبقى بنفس الطول.
             Expanded(
               child: SizedBox(width: width, child: AdhkarArt(c.id)),
             ),
             const SizedBox(height: 6),
-            Text(
-              c.titleFor(context.isAr),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            SizedBox(
+              height: MediaQuery.textScalerOf(context).scale(17 * 1.25 * 2),
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
+                child: Text(
+                  c.titleFor(context.isAr),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    height: 1.25,
+                  ),
+                ),
+              ),
             ),
             Text(
               context.tr('adhkar_count', {'n': context.num(n)}),
@@ -413,7 +426,7 @@ class _DuaCard extends StatelessWidget {
                   children: [
                     Text(
                       c.titleFor(context.isAr),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 18,
@@ -601,17 +614,24 @@ class _HubCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: SizedBox(
-                width: width,
-                child: AdhkarArt('after_dhuhr'),
-              ),
+              child: SizedBox(width: width, child: AdhkarArt('after_dhuhr')),
             ),
             const SizedBox(height: 6),
-            Text(
-              context.tr('adhkar_hub_title'),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            SizedBox(
+              height: MediaQuery.textScalerOf(context).scale(17 * 1.25 * 2),
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
+                child: Text(
+                  context.tr('adhkar_hub_title'),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    height: 1.25,
+                  ),
+                ),
+              ),
             ),
             Text(
               context.tr('adhkar_hub_sub'),

@@ -82,7 +82,9 @@ class _LivePanelState extends State<LivePanel> {
         }
         if (snap.hasError || snap.data == null) {
           return NetErrorView(
-            onRetry: () => setState(() => _future = _load(refresh: true)),
+            onRetry: () => setState(() {
+              _future = _load(refresh: true);
+            }),
           );
         }
         final (tv, radios) = snap.data!;

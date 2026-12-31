@@ -236,98 +236,119 @@ class TarteelHomeScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 8),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: 1.55,
-            children: [
-              _Tile(
-                key: const Key('tarteel_tile_surah'),
-                icon: Icons.menu_book_rounded,
-                title: context.tr('tarteel_pick_surah'),
-                onTap: () => pickSurah(context),
-              ),
-              _Tile(
-                key: const Key('tarteel_tile_review'),
-                icon: Icons.event_repeat_rounded,
-                title: context.tr('tarteel_review'),
-                badge: due,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => const TarteelReviewScreen(),
+          // فحص ٣١ ك١: بالتلفون الصغير والإنكليزي العنوان (سطرين) كان يطلع
+          // من المربع. نفس الشكل، بس المربع ما يقصر أقل من اللي يلزم المحتوى.
+          LayoutBuilder(
+            builder: (context, c) {
+              final w = (c.maxWidth - 8) / 2;
+              final need =
+                  24 +
+                  30 +
+                  6 +
+                  MediaQuery.textScalerOf(context).scale(16 * 1.6 * 2);
+              return GridView(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 8,
+                  crossAxisSpacing: 8,
+                  mainAxisExtent: w / 1.55 > need ? w / 1.55 : need,
+                ),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  _Tile(
+                    key: const Key('tarteel_tile_surah'),
+                    icon: Icons.menu_book_rounded,
+                    title: context.tr('tarteel_pick_surah'),
+                    onTap: () => pickSurah(context),
                   ),
-                ),
-              ),
-              _Tile(
-                key: const Key('tarteel_tile_mistakes'),
-                icon: Icons.error_outline_rounded,
-                title: context.tr('tarteel_my_mistakes'),
-                badge: mistakes,
-                badgeColor: TarteelColors.red,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => const TarteelMistakesScreen(),
+                  _Tile(
+                    key: const Key('tarteel_tile_review'),
+                    icon: Icons.event_repeat_rounded,
+                    title: context.tr('tarteel_review'),
+                    badge: due,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const TarteelReviewScreen(),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              _Tile(
-                key: const Key('tarteel_tile_stats'),
-                icon: Icons.insights_rounded,
-                title: context.tr('tarteel_stats'),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const TarteelStatsScreen()),
-                ),
-              ),
-              _Tile(
-                key: const Key('tarteel_tile_search'),
-                icon: Icons.manage_search_rounded,
-                title: context.tr('tarteel_voice_search'),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => const VoiceSearchScreen(returnPage: false),
+                  _Tile(
+                    key: const Key('tarteel_tile_mistakes'),
+                    icon: Icons.error_outline_rounded,
+                    title: context.tr('tarteel_my_mistakes'),
+                    badge: mistakes,
+                    badgeColor: TarteelColors.red,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const TarteelMistakesScreen(),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              _Tile(
-                key: const Key('tarteel_tile_range'),
-                icon: Icons.format_list_numbered_rtl_rounded,
-                title: context.tr('tarteel_range'),
-                onTap: () => Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => const HifzScreen())),
-              ),
-              _Tile(
-                key: const Key('tarteel_tile_engine'),
-                icon: s.reciteEngine == 'tarteel'
-                    ? Icons.offline_bolt_rounded
-                    : Icons.cloud_outlined,
-                title: context.tr('recite_engine'),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const ReciteEngineScreen()),
-                ),
-              ),
-              _Tile(
-                key: const Key('tarteel_tile_tajweed'),
-                icon: Icons.record_voice_over_rounded,
-                title: context.tr('tajweed_check'),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const TajweedCheckScreen()),
-                ),
-              ),
-              _Tile(
-                key: const Key('tarteel_tile_recordings'),
-                icon: Icons.download_for_offline_rounded,
-                title: context.tr('tarteel_recordings'),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => const TarteelRecordingsScreen(),
+                  _Tile(
+                    key: const Key('tarteel_tile_stats'),
+                    icon: Icons.insights_rounded,
+                    title: context.tr('tarteel_stats'),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const TarteelStatsScreen(),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ],
+                  _Tile(
+                    key: const Key('tarteel_tile_search'),
+                    icon: Icons.manage_search_rounded,
+                    title: context.tr('tarteel_voice_search'),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            const VoiceSearchScreen(returnPage: false),
+                      ),
+                    ),
+                  ),
+                  _Tile(
+                    key: const Key('tarteel_tile_range'),
+                    icon: Icons.format_list_numbered_rtl_rounded,
+                    title: context.tr('tarteel_range'),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const HifzScreen()),
+                    ),
+                  ),
+                  _Tile(
+                    key: const Key('tarteel_tile_engine'),
+                    icon: s.reciteEngine == 'tarteel'
+                        ? Icons.offline_bolt_rounded
+                        : Icons.cloud_outlined,
+                    title: context.tr('recite_engine'),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const ReciteEngineScreen(),
+                      ),
+                    ),
+                  ),
+                  _Tile(
+                    key: const Key('tarteel_tile_tajweed'),
+                    icon: Icons.record_voice_over_rounded,
+                    title: context.tr('tajweed_check'),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const TajweedCheckScreen(),
+                      ),
+                    ),
+                  ),
+                  _Tile(
+                    key: const Key('tarteel_tile_recordings'),
+                    icon: Icons.download_for_offline_rounded,
+                    title: context.tr('tarteel_recordings'),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const TarteelRecordingsScreen(),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 12),
           Text(

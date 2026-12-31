@@ -102,8 +102,15 @@ class QuranService {
     // إذا عدد الآيات ما يطابق، نبقى على النص العادي حتى ما يصير خلط
     if (lines.length < total) return;
     _offsets = offsets;
-    _hafs = lines;
+    _hafs = [for (final l in lines) hizbMark(l)];
   }
+
+  /// أحمد ٣١ ك١: «اية ٤٦ شنو هاي العلامتين او نجمتين». هاي علامة ربع
+  /// الحزب (۞)، وخط المجمع يرسمها نجمة. بملف النص كانت مكرّرة (۞۞) بـ ١٩٩
+  /// موضع، وبأول ٤٠ سورة لاصقة بالكلمة بلا مسافة. نخليها علامة وحدة وبعدها
+  /// مسافة، مثل المصحف المطبوع. حروف القرآن وحركاته ما تتغيّر.
+  static String hizbMark(String v) => v.replaceAll(_hizb, '\u06DE ');
+  static final RegExp _hizb = RegExp('\u06DE+ ?');
 
   static bool get _uthmaniOn => useUthmani && _hafs != null;
 

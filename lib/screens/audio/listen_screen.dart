@@ -73,7 +73,9 @@ class _ListenSectionScreenState extends State<ListenSectionScreen> {
     });
   }
 
-  void _reload() => setState(() => _future = MediaApi.reciters(refresh: true));
+  void _reload() => setState(() {
+    _future = MediaApi.reciters(refresh: true);
+  });
 
   String get _titleKey =>
       ListenSections.all.firstWhere((e) => e.$1 == widget.mode).$3;

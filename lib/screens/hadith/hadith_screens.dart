@@ -50,8 +50,9 @@ class _HadithCategoryScreenState extends State<HadithCategoryScreen> {
           }
           if (snap.hasError || snap.data == null) {
             return NetErrorView(
-              onRetry: () =>
-                  setState(() => _future = HadithApi.categories(_lang)),
+              onRetry: () => setState(() {
+                _future = HadithApi.categories(_lang);
+              }),
             );
           }
           final all = snap.data!;
@@ -282,8 +283,9 @@ class _HadithDetailScreenState extends State<HadithDetailScreen> {
           }
           if (snap.hasError || snap.data == null) {
             return NetErrorView(
-              onRetry: () =>
-                  setState(() => _future = HadithApi.one(_lang, widget.id)),
+              onRetry: () => setState(() {
+                _future = HadithApi.one(_lang, widget.id);
+              }),
             );
           }
           final h = snap.data!;

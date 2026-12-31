@@ -57,3 +57,4 @@ android/mushaf_pages/src/main/assets/mushaf/info.json
 
 # معاينات فيها صفحات المصحف المطبوع (ما تنرفع للمستودع)
 tool/screenshots/preview_private/
+tool/audit/out/
