@@ -102,8 +102,6 @@ class _HomeScreenState extends State<HomeScreen> {
         _push(const RamadanScreen());
       case 'fasting':
         _push(const FastingScreen());
-      case 'week':
-        _push(const PrayerTimesScreen());
       case 'share':
         _push(const ShareAppScreen());
       case 'contact':
@@ -473,15 +471,32 @@ class _PrayerList extends StatelessWidget {
           children: [
             for (final p in PrayerName.values)
               _row(context, p, today.times[p]!, sameDay && next.prayer == p),
-            TextButton.icon(
-              onPressed: onTap,
-              icon: Icon(Icons.calendar_month, color: AppColors.primary),
-              label: Text(
-                context.tr('home_week_times'),
-                style: TextStyle(
-                  fontSize: 17,
+            // أحمد ٣١ ك١: «كبر شوية زر لي بالبطاقة مفهوم»: زر واضح بعرض
+            // البطاقة بدل الكلمة الصغيرة، لأن مربع الرئيسية انشال
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+              child: OutlinedButton.icon(
+                key: const ValueKey('home_week_button'),
+                onPressed: onTap,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(54),
+                  side: BorderSide(color: AppColors.primaryMid, width: 1.4),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                icon: Icon(
+                  Icons.calendar_month_rounded,
                   color: AppColors.primary,
-                  fontWeight: FontWeight.w700,
+                  size: 26,
+                ),
+                label: Text(
+                  context.tr('home_week_times'),
+                  style: TextStyle(
+                    fontSize: 19,
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),

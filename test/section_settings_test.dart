@@ -138,6 +138,7 @@ void main() {
     expect(ids.toSet().length, ids.length);
     // أحمد ٣١ ك١: «شيلها من الرئيسية»: أقسام الاستماع بس بتبويب «استمع»
     for (final id in [
+      'week',
       'quran',
       'tarteel',
       'adhkar',
@@ -154,6 +155,7 @@ void main() {
     expect(ids, isNot(contains('live')));
     final home = f('lib/screens/home_screen.dart');
     expect(home, isNot(contains('ListenSectionScreen(mode:')));
+    expect(home, contains("ValueKey('home_week_button')"));
     final tab = f('lib/screens/audio/listen_screen.dart');
     for (final m in ['mushaf', 'tafsir', 'audio', 'tajweed', 'live', 'radio']) {
       expect(tab, contains("'$m'"));

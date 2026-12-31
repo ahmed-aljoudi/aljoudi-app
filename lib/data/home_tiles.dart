@@ -26,7 +26,7 @@ const List<HomeTileDef> kHomeTiles = [
   HomeTileDef('car', Icons.place_rounded, 'home_places'),
   HomeTileDef('ramadan', Icons.nights_stay_rounded, 'ramadan_title'),
   HomeTileDef('fasting', Icons.event_available_rounded, 'fasting_title'),
-  HomeTileDef('week', Icons.access_time_filled, 'home_week_times'),
+  // «مواقيت الأسبوع» انشال (أحمد ٣١ ك١: «شيلة»): زرّه داخل بطاقة الأوقات.
   HomeTileDef('share', Icons.volunteer_activism, 'home_share_app'),
   HomeTileDef('contact', Icons.forum_rounded, 'home_contact'),
   HomeTileDef('guide', Icons.help_outline_rounded, 'home_guide'),
@@ -42,7 +42,6 @@ const List<String> kHomeMainDefault = [
   'lessons',
   'library',
   'prayers',
-  'week',
 ];
 
 /// البطاقات اللي فوك الأقسام وتنخفى إذا يريد
