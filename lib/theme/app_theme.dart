@@ -854,6 +854,10 @@ MushafPalette customMushafPalette(Color c) {
   );
 }
 
+/// لون صفحة المصحف الأصلي: «عاجي هادئ» (أحمد ٣١ ك١: «اضبطة انته كرئيسية
+/// ولي يريد يغير يغير»). اللي اختار لون قبل يبقى على اختياره.
+const int kDefaultMushafColor = 4;
+
 const List<MushafPalette> kMushafColors = [
   MushafPalette(
     'mushaf_color_white',

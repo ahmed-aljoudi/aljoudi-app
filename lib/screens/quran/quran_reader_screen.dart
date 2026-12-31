@@ -1604,12 +1604,12 @@ class MushafViewSettings extends StatelessWidget {
                 ),
               ],
             ),
-            if (s.mushafColor != 0)
+            if (s.mushafColor != kDefaultMushafColor)
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
                   key: const Key('mushaf_color_reset'),
-                  onPressed: () => s.setMushafColor(0),
+                  onPressed: () => s.setMushafColor(kDefaultMushafColor),
                   icon: const Icon(Icons.restart_alt),
                   label: Text(context.tr('color_reset')),
                 ),

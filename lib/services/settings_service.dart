@@ -214,7 +214,7 @@ class SettingsService extends ChangeNotifier {
   String reciterName = '';
 
   // ---------- المصحف ----------
-  int mushafColor = 0; // رقم لون صفحة المصحف من kMushafColors
+  int mushafColor = kDefaultMushafColor; // رقم لون صفحة المصحف من kMushafColors
   bool nightMode = false;
 
   /// شكل التطبيق: 'system' يتبع الموبايل، 'light' نهاري، 'dark' ليلي
@@ -802,7 +802,7 @@ class SettingsService extends ChangeNotifier {
     reciterId = _prefs.getInt('reciterId');
     moshafId = _prefs.getInt('moshafId');
     reciterName = _prefs.getString('reciterName') ?? '';
-    mushafColor = _prefs.getInt('mushafColor') ?? 0;
+    mushafColor = _prefs.getInt('mushafColor') ?? kDefaultMushafColor;
     nightMode = _prefs.getBool('nightMode') ?? false;
     appTheme = _prefs.getString('appTheme') ?? 'system';
     colorTheme = _prefs.getString('colorTheme') ?? 'teal';

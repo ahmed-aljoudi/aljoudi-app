@@ -117,11 +117,12 @@ void main() {
   test('لون المصحف الخاص يتحفظ ويرجع للأصلي', () async {
     SharedPreferences.setMockInitialValues({});
     final s = SettingsService(await SharedPreferences.getInstance());
-    expect(s.mushafPalette, same(kMushafColors.first));
+    // الأصلي صار «عاجي هادئ» (أحمد ٣١ ك١)
+    expect(s.mushafPalette, same(kMushafColors[kDefaultMushafColor]));
     await s.setMushafCustomColor(0xFF203040);
     expect(s.mushafPalette.nameKey, 'mushaf_color_custom');
     expect(s.mushafPalette.page, const Color(0xFF203040));
-    await s.setMushafColor(0);
-    expect(s.mushafPalette, same(kMushafColors.first));
+    await s.setMushafColor(kDefaultMushafColor);
+    expect(s.mushafPalette, same(kMushafColors[kDefaultMushafColor]));
   });
 }
