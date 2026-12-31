@@ -720,6 +720,10 @@ class SettingsService extends ChangeNotifier {
   /// أيام القضاء الباقية اللي الشخص كتبها بنفسه
   int qadaOwed = 0;
 
+  /// عدّاد قضاء الصلوات بـ«إنجاز اليوم»: اختياري، مطفّى بالأصل.
+  bool prayerQadaOn = false;
+  int prayerQada = 0;
+
   /// عاشوراء تذكيرها اختياري: يشغّله بنفسه من الصيام (أحمد فكرة ٦: «موافق»)
   Set<String> fastReminders = {
     'arafah',
@@ -1011,6 +1015,8 @@ class SettingsService extends ChangeNotifier {
       }
     } catch (_) {}
     qadaOwed = _prefs.getInt('qadaOwed') ?? 0;
+    prayerQadaOn = _prefs.getBool('prayerQadaOn') ?? false;
+    prayerQada = (_prefs.getInt('prayerQada') ?? 0).clamp(0, 99999);
     fastRemindMinute = _prefs.getInt('fastRemindMinute') ?? 21 * 60;
     suhoorOn = _prefs.getBool('suhoorOn') ?? true;
     suhoorMinutes = _prefs.getInt('suhoorMinutes') ?? 45;
@@ -1159,6 +1165,18 @@ class SettingsService extends ChangeNotifier {
   Future<void> setQadaOwed(int n) async {
     qadaOwed = n.clamp(0, 999);
     await _prefs.setInt('qadaOwed', qadaOwed);
+    notifyListeners();
+  }
+
+  Future<void> setPrayerQadaOn(bool on) async {
+    prayerQadaOn = on;
+    await _prefs.setBool('prayerQadaOn', on);
+    notifyListeners();
+  }
+
+  Future<void> setPrayerQada(int n) async {
+    prayerQada = n.clamp(0, 99999);
+    await _prefs.setInt('prayerQada', prayerQada);
     notifyListeners();
   }
 

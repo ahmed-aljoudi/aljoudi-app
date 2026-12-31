@@ -112,6 +112,7 @@ class _TodayScreenState extends State<TodayScreen> {
               ],
             ),
           ),
+          if (s.prayerQadaOn) const _PrayerQada(),
           _Section(
             icon: Icons.wb_sunny_rounded,
             title: context.tr('today_adhkar'),
@@ -224,12 +225,156 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ),
           _WeekBars(percents: s.dayPercents, todayPct: d.percent),
+          if (!s.prayerQadaOn)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const ValueKey('pqada_add'),
+                icon: const Icon(Icons.history_rounded),
+                label: Text(context.tr('pqada_add')),
+                onPressed: () => s.setPrayerQadaOn(true),
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 12, 10, 0),
             child: Text(
               context.tr('today_private'),
               style: TextStyle(fontSize: 13.5, color: AppColors.textSoft),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// عدّاد قضاء الصلوات: يكتب كم صلاة عليه، وينقص كل ما يقضي وحدة.
+/// اختياري ومطفّى بالأصل، ويبقى على الجهاز (ويدخل بالنسخة الاحتياطية).
+class _PrayerQada extends StatelessWidget {
+  const _PrayerQada();
+
+  Future<void> _type(BuildContext context, SettingsService s) async {
+    final c = TextEditingController(text: '${s.prayerQada}');
+    final n = await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.tr('pqada_title')),
+        content: TextField(
+          key: const ValueKey('pqada_field'),
+          controller: c,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          maxLength: 5,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(ctx.tr('pqada_cancel')),
+          ),
+          FilledButton(
+            key: const ValueKey('pqada_save'),
+            onPressed: () => Navigator.pop(ctx, _parse(c.text)),
+            child: Text(ctx.tr('pqada_save')),
+          ),
+        ],
+      ),
+    );
+    if (n != null) await s.setPrayerQada(n);
+  }
+
+  /// يقبل الأرقام العربية والهندية والفارسية أيضًا
+  static int? _parse(String t) {
+    const sets = ['٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹', '०१२३४५६७८९'];
+    final b = StringBuffer();
+    for (final ch in t.trim().split('')) {
+      var d = ch;
+      for (final set in sets) {
+        final i = set.indexOf(ch);
+        if (i >= 0) d = '$i';
+      }
+      b.write(d);
+    }
+    return int.tryParse(b.toString());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final n = s.prayerQada;
+    return _Section(
+      icon: Icons.history_rounded,
+      title: context.tr('pqada_title'),
+      trailing: context.tr('pqada_left', {'n': context.num(n)}),
+      done: false,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            context.tr('pqada_hint'),
+            style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              IconButton.outlined(
+                key: const ValueKey('pqada_minus'),
+                icon: const Icon(Icons.remove_rounded),
+                onPressed: n > 0 ? () => s.setPrayerQada(n - 1) : null,
+              ),
+              InkWell(
+                key: const ValueKey('pqada_count'),
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => _type(context, s),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  child: Text(
+                    context.num(n),
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+              IconButton.outlined(
+                key: const ValueKey('pqada_plus'),
+                icon: const Icon(Icons.add_rounded),
+                onPressed: () => s.setPrayerQada(n + 1),
+              ),
+              FilledButton.tonalIcon(
+                key: const ValueKey('pqada_one'),
+                icon: const Icon(Icons.check_rounded),
+                label: Text(context.tr('pqada_one')),
+                onPressed: n > 0
+                    ? () {
+                        FeelService.tick('light');
+                        s.setPrayerQada(n - 1);
+                      }
+                    : null,
+              ),
+            ],
+          ),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            children: [
+              TextButton.icon(
+                key: const ValueKey('pqada_type'),
+                icon: const Icon(Icons.edit_rounded),
+                label: Text(context.tr('pqada_type')),
+                onPressed: () => _type(context, s),
+              ),
+              TextButton(
+                key: const ValueKey('pqada_hide'),
+                onPressed: () => s.setPrayerQadaOn(false),
+                child: Text(context.tr('pqada_hide')),
+              ),
+            ],
           ),
         ],
       ),

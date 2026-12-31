@@ -1754,6 +1754,15 @@ const Map<String, String> kStringsUz = {
   "today_week": "Oxirgi 7 kun",
   "today_private":
       "Bularning hammasi faqat telefoningizda qoladi va har kuni yangidan boshlanadi",
+  "pqada_title": "Qazo namozlar",
+  "pqada_left": "Qoldi: {n}",
+  "pqada_hint": "Zimmangizdagi namozlar sonini yozing va har birini o‘qiganingizda «Bittasini o‘qidim» tugmasini bosing. Faqat qurilmangizda qoladi.",
+  "pqada_one": "Bittasini o‘qidim",
+  "pqada_type": "Sonini yozing",
+  "pqada_hide": "Hisoblagichni yashirish",
+  "pqada_add": "Qazo namozlar hisoblagichini qo‘shish",
+  "pqada_cancel": "Bekor qilish",
+  "pqada_save": "Saqlash",
   "today_open": "Ochish",
   "today_msg_0":
       "Har bir kichik qadamning savobi bor. Bitta zikr bilan boshlang",
