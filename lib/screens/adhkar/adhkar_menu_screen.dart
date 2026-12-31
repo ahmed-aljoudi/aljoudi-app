@@ -123,6 +123,8 @@ class _AdhkarMenuScreenState extends State<AdhkarMenuScreen> {
               onChanged: (v) => setState(() => _q = v.trim()),
               decoration: InputDecoration(
                 hintText: context.tr('adhkar_search'),
+                // أصغر تلفون (320): التلميح الطويل ينزل لسطر ثاني بدل ما ينقص
+                hintMaxLines: 2,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _q.isEmpty
                     ? null

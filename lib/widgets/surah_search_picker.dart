@@ -66,6 +66,8 @@ class _SurahSearchState extends State<_SurahSearch> {
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search_rounded),
                   hintText: context.tr('surah_search_hint'),
+                  // أصغر تلفون (320): التلميح الطويل ينزل لسطر ثاني بدل ما ينقص
+                  hintMaxLines: 2,
                   border: const OutlineInputBorder(),
                 ),
                 onChanged: (v) => setState(() => _q = v.trim()),

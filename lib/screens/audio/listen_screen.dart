@@ -201,6 +201,8 @@ class _ListenSectionScreenState extends State<ListenSectionScreen> {
         decoration: InputDecoration(
           prefixIcon: const Icon(Icons.search),
           hintText: context.tr('search_reciter'),
+          // أصغر تلفون (320): التلميح الطويل ينزل لسطر ثاني بدل ما ينقص
+          hintMaxLines: 2,
           filled: true,
           fillColor: AppColors.surface,
           border: OutlineInputBorder(

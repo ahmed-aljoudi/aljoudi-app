@@ -140,6 +140,8 @@ class _LivePanelState extends State<LivePanel> {
                 child: TextField(
                   decoration: InputDecoration(
                     hintText: context.tr('search_radio'),
+                    // أصغر تلفون (320): التلميح الطويل ينزل لسطر ثاني بدل ما ينقص
+                    hintMaxLines: 2,
                     prefixIcon: const Icon(Icons.search),
                     filled: true,
                     fillColor: AppColors.surface,

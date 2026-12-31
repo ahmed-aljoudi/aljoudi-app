@@ -146,6 +146,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
               style: const TextStyle(fontSize: 20),
               decoration: InputDecoration(
                 hintText: context.tr('search_surah'),
+                // أصغر تلفون (320): التلميح الطويل ينزل لسطر ثاني بدل ما ينقص
+                hintMaxLines: 2,
                 prefixIcon: Icon(
                   Icons.search,
                   color: AppColors.primary,

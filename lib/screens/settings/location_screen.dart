@@ -215,6 +215,8 @@ class _LocationScreenState extends State<LocationScreen> {
               },
               decoration: InputDecoration(
                 hintText: context.tr('search_city_world'),
+                // أصغر تلفون (320): التلميح الطويل ينزل لسطر ثاني بدل ما ينقص
+                hintMaxLines: 2,
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
                 fillColor: AppColors.surface,

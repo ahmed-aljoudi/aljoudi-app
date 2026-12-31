@@ -5,6 +5,7 @@
 import 'dart:io';
 
 import 'package:aljoodi/app.dart';
+import 'package:aljoodi/screens/quran/surah_list_screen.dart';
 import 'package:aljoodi/screens/adhkar/adhkar_menu_screen.dart';
 import 'package:aljoodi/services/quran_service.dart';
 import 'package:aljoodi/services/quran_text_api.dart';
@@ -148,6 +149,18 @@ void main() {
     tmp = Directory.systemTemp.createTempSync('gap');
     PathProviderPlatform.instance = _Paths(tmp.path);
   });
+  // تلميح البحث الطويل بأصغر تلفون: ينزل لسطر ثاني بدل ما ينقص (أحمد ٣١ ك١)
+  for (final l in ['ar', 'en']) {
+    testWidgets('surah search 320 $l', (t) async {
+      await shot(
+        t,
+        'surah_search_320_$l',
+        {'colorTheme': 'teal', 'language': l},
+        const SurahListScreen(),
+        size: const Size(320, 700),
+      );
+    });
+  }
   for (final l in ['ar', 'en']) {
     testWidgets('adhkar 320 $l', (t) async {
       await shot(

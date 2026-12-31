@@ -974,6 +974,8 @@ class _EditionPickerState extends State<_EditionPicker> {
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
                 hintText: context.tr('st_search_lang'),
+                // أصغر تلفون (320): التلميح الطويل ينزل لسطر ثاني بدل ما ينقص
+                hintMaxLines: 2,
                 border: const OutlineInputBorder(),
               ),
               onChanged: (v) => setState(() => _q = v.trim().toLowerCase()),
