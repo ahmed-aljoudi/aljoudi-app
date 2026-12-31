@@ -1330,6 +1330,7 @@ const Map<String, String> kStringsTr = {
   'qibla_sky_moves':
       'Güneş ve Ay hareket ettiği için her 30 saniyede güncellenir.',
   'home_custom_title': 'Ana sayfayı düzenle',
+  "home_edit": "Düzenle",
   'home_custom_hint':
       'Ana sayfada neyin hangi sırayla görüneceğini seçin. Sıralamak için tutamağı sürükleyin; anahtar gizler ya da gösterir.',
   'home_custom_cols': 'Satır başına kutu',

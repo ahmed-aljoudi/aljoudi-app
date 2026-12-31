@@ -1383,6 +1383,7 @@ const Map<String, String> kStringsDe = {
   'qibla_sky_moves':
       "Dies wird alle 30 Sekunden aktualisiert, weil sich Sonne und Mond bewegen.",
   'home_custom_title': "Startseite anpassen",
+  "home_edit": "Bearbeiten",
   'home_custom_hint':
       "Wähle, was auf der Startseite erscheint und in welcher Reihenfolge. Zieh am Griff zum Umsortieren; der Schalter blendet aus oder ein.",
   'home_custom_cols': "Kacheln pro Reihe",

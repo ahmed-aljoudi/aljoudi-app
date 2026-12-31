@@ -1345,6 +1345,7 @@ const Map<String, String> kStringsBs = {
   'qibla_sky_moves':
       'Ovo se ažurira svakih 30 sekundi jer se sunce i mjesec kreću.',
   'home_custom_title': 'Prilagodi početnu',
+  "home_edit": "Uredi",
   'home_custom_hint':
       'Odaberi šta se prikazuje na početnom ekranu i kojim redom. Povuci ručku za promjenu redoslijeda; prekidač sakriva ili prikazuje.',
   'home_custom_cols': 'Pločica po redu',

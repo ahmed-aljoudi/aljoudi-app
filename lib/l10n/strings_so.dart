@@ -1384,6 +1384,7 @@ const Map<String, String> kStringsSo = {
   'qibla_sky_moves':
       "Tani waxay cusboonaataa 30 ilbiriqsi kasta maxaa yeelay qorraxda iyo dayaxu way dhaqaaqaan.",
   'home_custom_title': "Habee bogga hore",
+  "home_edit": "Wax ka beddel",
   'home_custom_hint':
       "Dooro waxa ka muuqda shaashadda hore iyo kala horreyntooda. Jiid gacan-qabsiga si aad u kala hormariso; furaha ayaa qariya ama muujiya.",
   'home_custom_cols': "Tiirarka saf kasta",

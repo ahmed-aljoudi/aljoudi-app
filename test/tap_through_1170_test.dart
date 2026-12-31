@@ -3,6 +3,7 @@ import 'package:aljoodi/data/home_tiles.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
 import 'package:aljoodi/screens/quran/ayah_card_screen.dart';
 import 'package:aljoodi/screens/heart_screen.dart';
+import 'package:aljoodi/screens/settings/home_customize_screen.dart';
 import 'package:aljoodi/screens/quran/bookmarks_screen.dart';
 import 'package:aljoodi/screens/quran/journal_screen.dart';
 import 'package:aljoodi/screens/tarteel/hifz_test_screen.dart';
@@ -221,6 +222,24 @@ void main() {
     await show(t, find.byKey(const ValueKey('home_all_sections')));
     expect(find.byKey(const ValueKey('home_all_sections')), findsOneWidget);
     expect(find.byKey(const ValueKey('home_tile_kids')), findsNothing);
+    await finish(t);
+  });
+
+  testWidgets('زر «تعديل» بالترس بدل القلم يفتح تخصيص الرئيسية', (t) async {
+    await app(t);
+    final btn = find.byKey(const ValueKey('home_customize'));
+    await show(t, btn);
+    expect(
+      find.descendant(of: btn, matching: find.byIcon(Icons.settings_rounded)),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: btn, matching: find.text('تعديل')),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.edit_rounded), findsNothing);
+    await tapKey(t, 'home_customize');
+    expect(find.byType(HomeCustomizeScreen), findsOneWidget);
     await finish(t);
   });
 }

@@ -1357,6 +1357,7 @@ const Map<String, String> kStringsHa = {
   'qibla_sky_moves':
       "Wannan yana sabuntawa kowace daƙiƙa 30 saboda rana da wata suna motsi.",
   'home_custom_title': "Tsara shafin gida",
+  "home_edit": "Gyara",
   'home_custom_hint':
       "Zaɓi abin da ke bayyana a shafin gida da tsarinsa. Ja maƙalli don sake tsarawa; makunnin yana ɓoye ko nunawa.",
   'home_custom_cols': "Akwatuna a kowane layi",

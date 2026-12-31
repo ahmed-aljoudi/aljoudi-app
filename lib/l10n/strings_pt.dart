@@ -1370,6 +1370,7 @@ const Map<String, String> kStringsPt = {
   'qibla_sky_moves':
       'Isto é atualizado a cada 30 segundos porque o sol e a lua se movem.',
   'home_custom_title': 'Personalizar o início',
+  "home_edit": "Editar",
   'home_custom_hint':
       'Escolha o que aparece na tela inicial e em que ordem. Arraste a alça para reordenar; o botão oculta ou mostra.',
   'home_custom_cols': 'Blocos por linha',

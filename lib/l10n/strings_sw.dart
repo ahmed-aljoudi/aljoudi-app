@@ -1362,6 +1362,7 @@ const Map<String, String> kStringsSw = {
   'qibla_sky_moves':
       "Hii inasasishwa kila sekunde 30 kwa sababu jua na mwezi vinasogea.",
   'home_custom_title': "Panga ukurasa wa mwanzo",
+  "home_edit": "Hariri",
   'home_custom_hint':
       "Chagua kinachoonekana kwenye skrini ya mwanzo na kwa mpangilio gani. Buruta kishikio kupanga upya; swichi inaficha au kuonyesha.",
   'home_custom_cols': "Vigae kwa kila mstari",

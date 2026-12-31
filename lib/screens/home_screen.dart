@@ -190,11 +190,36 @@ class _HomeScreenState extends State<HomeScreen> {
           SectionTitle(
             context.tr('home_sections'),
             icon: Icons.grid_view_rounded,
-            trailing: IconButton(
-              key: const ValueKey('home_customize'),
-              tooltip: context.tr('home_custom_title'),
-              icon: Icon(Icons.edit_rounded, color: AppColors.primaryMid),
-              onPressed: () => _push(const HomeCustomizeScreen()),
+            // أحمد ٣١ ك١: القلم ما يبين إنه إعدادات، فصار ترس ويا كلمة «تعديل»
+            trailing: Semantics(
+              button: true,
+              label: context.tr('home_custom_title'),
+              excludeSemantics: true,
+              child: TextButton.icon(
+                key: const ValueKey('home_customize'),
+                onPressed: () => _push(const HomeCustomizeScreen()),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.primaryMid,
+                  minimumSize: const Size(48, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                ),
+                icon: const Icon(Icons.settings_rounded, size: 22),
+                label: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 120),
+                  child: Text(
+                    context.tr('home_edit'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textScaler: MediaQuery.textScalerOf(
+                      context,
+                    ).clamp(maxScaleFactor: 1.2),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
           Padding(

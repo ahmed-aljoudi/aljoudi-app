@@ -1344,6 +1344,7 @@ const Map<String, String> kStringsAz = {
   'qibla_sky_moves':
       'Günəş və ay hərəkət etdiyi üçün bu hər 30 saniyədən bir yenilənir.',
   'home_custom_title': 'Ana səhifəni fərdiləşdir',
+  "home_edit": "Redaktə",
   'home_custom_hint':
       'Ana ekranda nəyin və hansı ardıcıllıqla görünəcəyini seçin. Sıranı dəyişmək üçün tutacağı sürükləyin; açar gizlədir və ya göstərir.',
   'home_custom_cols': 'Sırada neçə xana',

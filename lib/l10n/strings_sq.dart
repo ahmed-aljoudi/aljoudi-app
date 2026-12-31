@@ -1355,6 +1355,7 @@ const Map<String, String> kStringsSq = {
   'qibla_sky_moves':
       'Kjo përditësohet çdo 30 sekonda sepse dielli dhe hëna lëvizin.',
   'home_custom_title': 'Përshtat kryefaqen',
+  "home_edit": "Ndrysho",
   'home_custom_hint':
       'Zgjidhni çfarë shfaqet në ekranin kryesor dhe me çfarë radhe. Tërhiqni dorezën për ta rirenditur; çelësi e fsheh ose e shfaq.',
   'home_custom_cols': 'Pllaka për rresht',

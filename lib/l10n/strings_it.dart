@@ -1376,6 +1376,7 @@ const Map<String, String> kStringsIt = {
   'qibla_sky_moves':
       'Si aggiorna ogni 30 secondi perché il sole e la luna si muovono.',
   'home_custom_title': 'Personalizza la Home',
+  "home_edit": "Modifica",
   'home_custom_hint':
       'Scegli cosa mostrare nella schermata Home e in quale ordine. Trascina la maniglia per riordinare; l\'interruttore nasconde o mostra.',
   'home_custom_cols': 'Riquadri per riga',

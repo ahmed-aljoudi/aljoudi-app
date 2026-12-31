@@ -1199,6 +1199,7 @@ const Map<String, String> kStringsZh = {
   'qibla_sky_low_moon': '月亮低垂接近地平线，因此只是大致方向。',
   'qibla_sky_moves': '由于日月在移动，此信息每 30 秒更新一次。',
   'home_custom_title': '自定义首页',
+  "home_edit": "编辑",
   'home_custom_hint': '选择首页显示的内容及其顺序。拖动手柄调整顺序；开关用于隐藏或显示。',
   'home_custom_cols': '每行图块数',
   'home_custom_cards': '卡片',

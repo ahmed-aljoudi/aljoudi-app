@@ -1360,6 +1360,7 @@ const Map<String, String> kStringsUz = {
   'qibla_sky_moves':
       'Quyosh va oy harakatlangani uchun bu har 30 soniyada yangilanadi.',
   'home_custom_title': 'Bosh sahifani moslash',
+  "home_edit": "Tahrirlash",
   'home_custom_hint':
       'Bosh ekranda nima va qanday tartibda koʻrinishini tanlang. Tartibni oʻzgartirish uchun dastakni suring; kalit yashiradi yoki koʻrsatadi.',
   'home_custom_cols': 'Har qatordagi plitkalar',

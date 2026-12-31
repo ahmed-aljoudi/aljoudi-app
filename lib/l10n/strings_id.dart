@@ -1369,6 +1369,7 @@ const Map<String, String> kStringsId = {
   'qibla_sky_moves':
       "Ini diperbarui setiap 30 detik karena matahari dan bulan bergerak.",
   'home_custom_title': "Atur beranda",
+  "home_edit": "Ubah",
   'home_custom_hint':
       "Pilih apa yang tampil di layar utama dan urutannya. Seret pegangan untuk mengubah urutan; sakelar untuk menyembunyikan atau menampilkan.",
   'home_custom_cols': "Kotak per baris",

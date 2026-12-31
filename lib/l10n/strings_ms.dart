@@ -1373,6 +1373,7 @@ const Map<String, String> kStringsMs = {
   'qibla_sky_moves':
       "Ini dikemas kini setiap 30 saat kerana matahari dan bulan bergerak.",
   'home_custom_title': "Ubah suai skrin utama",
+  "home_edit": "Sunting",
   'home_custom_hint':
       "Pilih apa yang dipaparkan pada skrin utama dan susunannya. Seret pemegang untuk menyusun semula; suis untuk menyembunyikan atau memaparkan.",
   'home_custom_cols': "Jubin setiap baris",

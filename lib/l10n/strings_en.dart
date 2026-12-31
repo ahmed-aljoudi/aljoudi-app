@@ -1263,6 +1263,7 @@ const Map<String, String> kStringsEn = {
   'qibla_sky_moves':
       'This updates every 30 seconds because the sun and moon move.',
   'home_custom_title': 'Customize home',
+  "home_edit": "Edit",
   'home_custom_hint':
       'Choose what shows on the home screen and in what order. Drag the handle to reorder; the switch hides or shows.',
   'home_custom_cols': 'Tiles per row',
