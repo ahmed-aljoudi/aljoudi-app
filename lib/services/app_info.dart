@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../data/hisn_translations.dart';
 import '../data/opendua_data.dart';
 
 /// معلومات النسخة الحالية (تُقرأ تلقائياً من pubspec.yaml عند البناء)
@@ -151,6 +152,20 @@ class AppInfo {
         'أذكار المساء: https://islamhouse.com/ar/audios/327603/\n'
         'بإذن مكتوب من فريق IslamHouse.com (٢٤ كانون الأول ٢٠٢٦): الصوت كما '
         'هو بلا تغيير ولا مزج، مجانًا للمستخدم، وينزل فقط إذا اختاره.',
+      );
+      // أحمد ٣١ ك١: «اي ضيفها» (ترجمات حصن المسلم، بإذن IslamHouse.com)
+      yield LicenseEntryWithLineBreaks(
+        ['ترجمات حصن المسلم - IslamHouse.com'],
+        'معاني الأذكار بلغة المستخدم من ترجمات كتاب «حصن المسلم» '
+        '(سعيد بن علي بن وهف القحطاني).\n'
+        'المصدر: IslamHouse.com - https://islamhouse.com\n'
+        'من «موسوعة المحتوى الإسلامي» (islamenc.com)، الإصدار $kHisnVersion:\n'
+        '${[for (final l in kHisnMeanings.keys) hisnPageUrl(l)].join('\n')}\n'
+        'بإذن مكتوب من فريق IslamHouse.com (٣١ كانون الأول ٢٠٢٦): الترجمة كما '
+        'نُشرت دون تغيير، ومجانًا للمستخدم. تُحذف أرقام الحواشي فقط.\n'
+        'Hisn al-Muslim translations from IslamHouse.com, via the Islamic '
+        'Content Encyclopedia (islamenc.com), version $kHisnVersion, shown as '
+        'published, with written permission.',
       );
       yield const LicenseEntryWithLineBreaks(
         ['نص القرآن الكريم - Tanzil Quran Text'],

@@ -7,6 +7,7 @@ import '../../data/adhkar_data.dart';
 import '../../data/daily_duas.dart';
 import '../../l10n/strings.dart';
 import '../../services/quran_service.dart';
+import '../../data/hisn_translations.dart';
 import '../../data/opendua_data.dart';
 import '../../services/azkar_audio.dart';
 import '../../services/dhikr_voice.dart';
@@ -312,9 +313,39 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                       color: AppColors.text,
                     ),
                   ),
-                  // معنى الذكر بالإنكليزي لما الواجهة مو عربية (OpenDua، CC BY 4.0)
+                  // معنى الذكر بلغة الواجهة من «حصن المسلم» (IslamHouse.com، بإذنهم
+                  // ٣١ ك١، أحمد: «اي ضيفها»)، ويا المصدر ورابط صفحة الكتاب
                   if (!context.isAr && !isQuran)
-                    if (openDuaFor(d.text) case final clip?) ...[
+                    if (hisnMeaningFor(context.lang, d.text, openDuaKey)
+                        case final meaning?) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        meaning,
+                        key: const ValueKey('dhikr_meaning_hisn'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 16, color: AppColors.text),
+                      ),
+                      InkWell(
+                        key: const ValueKey('hisn_source'),
+                        onTap: () =>
+                            ShareService.openUrl(hisnPageUrl(context.lang)),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Text(
+                            '${context.tr('dl_adhan_source')}: IslamHouse.com',
+                            textAlign: TextAlign.center,
+                            textDirection: TextDirection.ltr,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSoft,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ]
+                    // وإذا ماكو ترجمة بلغته: المعنى بالإنكليزي (OpenDua، CC BY 4.0)
+                    else if (openDuaFor(d.text) case final clip?) ...[
                       const SizedBox(height: 6),
                       Text(
                         clip.meaningEn,
