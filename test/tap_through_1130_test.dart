@@ -191,8 +191,8 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    // حديث اليوم صار بالرئيسية، فالمربع ممكن يكون تحت الشريط
-    await t.drag(find.byType(Scrollable).first, const Offset(0, -150));
+    // المحتوى فوك الأقسام يتغيّر: نخلي المربع بنص الشاشة
+    await t.ensureVisible(tile);
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(tile);
     await t.pump(const Duration(milliseconds: 800));

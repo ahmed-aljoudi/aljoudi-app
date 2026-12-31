@@ -78,13 +78,18 @@ void main() {
     ),
   );
 
-  testWidgets('off by default; switch in home customize', (t) async {
+  testWidgets('on by default (أحمد: «كلهم يطلعون»); switch in home customize', (
+    t,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final s = SettingsService(await SharedPreferences.getInstance());
-    expect(s.heartOn, isFalse);
+    expect(s.heartOn, isTrue);
     await t.pumpWidget(app(s, const HomeCustomizeScreen()));
     final sw = find.byKey(const ValueKey('home_card_heart'));
     await t.scrollUntilVisible(sw, 200);
+    await t.tap(sw);
+    await t.pump();
+    expect(s.heartOn, isFalse, reason: 'اللي ما يريده يشيله');
     await t.tap(sw);
     await t.pump();
     expect(s.heartOn, isTrue);

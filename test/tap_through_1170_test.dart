@@ -1,4 +1,5 @@
 import 'package:aljoodi/app.dart';
+import 'package:aljoodi/data/home_tiles.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
 import 'package:aljoodi/screens/quran/ayah_card_screen.dart';
 import 'package:aljoodi/screens/heart_screen.dart';
@@ -91,54 +92,69 @@ void main() {
     }
   }
 
-  testWidgets('جديد مستخدم: المصحف «عاجي هادئ»، وكل الجديد مطفي', (t) async {
+  testWidgets('مستخدم جديد: المصحف «عاجي هادئ»، وكل الجديد ظاهر بمكانه', (
+    t,
+  ) async {
     final s = await app(t);
     expect(s.mushafPalette.nameKey, 'mushaf_color_ivory');
-    expect(s.heartOn, isFalse);
-    expect(s.prayerQadaOn, isFalse);
-    expect(s.journalInBackup, isFalse);
-    expect(find.byKey(const ValueKey('home_heart')), findsNothing);
+    // أحمد ٣١ ك١: «كلهم يطلعون»
+    expect(s.heartOn, isTrue);
+    expect(s.prayerQadaOn, isTrue);
+    await show(t, find.byKey(const ValueKey('home_heart')));
+    expect(find.byKey(const ValueKey('home_heart')), findsOneWidget);
     await finish(t);
   });
 
-  testWidgets('الرئيسية ← القلم ← «كيف حال قلبك» ← حالة ← آياتها', (t) async {
-    final s = await app(t);
-    await tapKey(t, 'home_customize');
-    await tapKey(t, 'home_card_heart');
-    expect(s.heartOn, isTrue);
+  Future<void> back(WidgetTester t) async {
     await t.tap(find.byIcon(Icons.arrow_back_rounded).hitTestable().first);
     for (var i = 0; i < 8; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
-    expect(
-      find.byKey(const ValueKey('home_card_heart')),
-      findsNothing,
-      reason: 'رجع للرئيسية',
-    );
-    await tapKey(t, 'home_heart');
-    expect(find.byType(HeartScreen), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('heart_sad')));
-    await t.pump(const Duration(milliseconds: 300));
-    expect(find.byType(HeartScreen), findsOneWidget);
-    await finish(t);
-  });
+  }
 
-  testWidgets('الرئيسية ← «إنجاز اليوم» ← عدّاد القضاء', (t) async {
+  testWidgets(
+    'الرئيسية: «كيف حال قلبك» ظاهر ← حالة ← آياتها، ويتشال من القلم',
+    (t) async {
+      final s = await app(t);
+      await tapKey(t, 'home_heart');
+      expect(find.byType(HeartScreen), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('heart_sad')));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.byType(HeartScreen), findsOneWidget);
+      await back(t);
+      await tapKey(t, 'home_customize');
+      await tapKey(t, 'home_card_heart');
+      expect(s.heartOn, isFalse);
+      await back(t);
+      expect(
+        find.byKey(const ValueKey('home_card_heart')),
+        findsNothing,
+        reason: 'رجع للرئيسية',
+      );
+      expect(find.byKey(const ValueKey('home_heart')), findsNothing);
+      await finish(t);
+    },
+  );
+
+  testWidgets('الرئيسية ← «إنجاز اليوم» ← عدّاد القضاء ظاهر، يتشال ويرجع', (
+    t,
+  ) async {
     final s = await app(t);
     final card = find.byWidgetPredicate(
       (w) => w.runtimeType.toString() == '_TodayCard',
     );
     await show(t, card);
-    await t.pump(const Duration(milliseconds: 300));
     await t.tap(card);
     for (var i = 0; i < 8; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
     expect(find.byType(TodayScreen), findsOneWidget);
-    await tapKey(t, 'pqada_add');
-    expect(s.prayerQadaOn, isTrue);
     await tapKey(t, 'pqada_one');
     expect(s.prayerQada, 0, reason: 'لا ينزل تحت الصفر');
+    await tapKey(t, 'pqada_hide');
+    expect(s.prayerQadaOn, isFalse);
+    await tapKey(t, 'pqada_add');
+    expect(s.prayerQadaOn, isTrue);
     await finish(t);
   });
 
@@ -188,6 +204,23 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
     }
     expect(find.byType(AyahCardScreen), findsOneWidget);
+    await finish(t);
+  });
+
+  testWidgets('الرئيسية: كل الأقسام ظاهرة، و«كل الأقسام» يبين بس إذا شال قسم', (
+    t,
+  ) async {
+    final s = await app(t);
+    for (final id in ['qibla', 'friday', 'kids', 'about']) {
+      await show(t, find.byKey(ValueKey('home_tile_$id')));
+      expect(find.byKey(ValueKey('home_tile_$id')), findsOneWidget, reason: id);
+    }
+    expect(find.byKey(const ValueKey('home_all_sections')), findsNothing);
+    await s.toggleHomeMain('kids', kHomeMainDefault);
+    await t.pump(const Duration(milliseconds: 300));
+    await show(t, find.byKey(const ValueKey('home_all_sections')));
+    expect(find.byKey(const ValueKey('home_all_sections')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home_tile_kids')), findsNothing);
     await finish(t);
   });
 }

@@ -33,16 +33,11 @@ const List<HomeTileDef> kHomeTiles = [
   HomeTileDef('about', Icons.info_outline, 'home_about'),
 ];
 
-/// الأقسام اللي تبين بالرئيسية أول مرة (٩)، والباقي بزر «كل الأقسام».
-/// يختار غيرها من زر القلم (أحمد ٢٦ ك١ فكرة ١٤: «موافق هسه»).
+/// الأقسام اللي تبين بالرئيسية أول مرة: كلها (أحمد ٣١ ك١: «كلها تطلع»).
+/// اللي يشيله من «تخصيص الرئيسية» يروح لزر «كل الأقسام»، وهذا الزر ما يبين
+/// إلا إذا شال قسم، حتى يبقى يوصله.
 /// أقسام الاستماع الستة مو بيها: بتبويب «استمع» بس.
-const List<String> kHomeMainDefault = [
-  'qibla',
-  'hadith',
-  'lessons',
-  'library',
-  'prayers',
-];
+final List<String> kHomeMainDefault = [for (final t in kHomeTiles) t.id];
 
 /// البطاقات اللي فوك الأقسام وتنخفى إذا يريد
 const List<String> kHomeCards = [

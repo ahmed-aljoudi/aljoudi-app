@@ -14,22 +14,27 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(tzdata.initializeTimeZones);
 
-  test('off by default, count saved, never below zero, in backup', () async {
-    SharedPreferences.setMockInitialValues({});
-    final p = await SharedPreferences.getInstance();
-    final s = SettingsService(p);
-    expect(s.prayerQadaOn, isFalse);
-    expect(s.prayerQada, 0);
-    await s.setPrayerQadaOn(true);
-    await s.setPrayerQada(-5);
-    expect(s.prayerQada, 0);
-    await s.setPrayerQada(120);
-    final s2 = SettingsService(p);
-    expect(s2.prayerQadaOn, isTrue);
-    expect(s2.prayerQada, 120);
-    expect(BackupService.deviceOnly, isNot(contains('prayerQada')));
-    expect(BackupService.deviceOnly, isNot(contains('prayerQadaOn')));
-  });
+  test(
+    'on by default (أحمد: «كلهم يطلعون»), count saved, never below zero, in backup',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final p = await SharedPreferences.getInstance();
+      final s = SettingsService(p);
+      expect(s.prayerQadaOn, isTrue);
+      expect(s.prayerQada, 0);
+      await s.setPrayerQadaOn(false);
+      expect(SettingsService(p).prayerQadaOn, isFalse, reason: 'إخفاؤه ينحفظ');
+      await s.setPrayerQadaOn(true);
+      await s.setPrayerQada(-5);
+      expect(s.prayerQada, 0);
+      await s.setPrayerQada(120);
+      final s2 = SettingsService(p);
+      expect(s2.prayerQadaOn, isTrue);
+      expect(s2.prayerQada, 120);
+      expect(BackupService.deviceOnly, isNot(contains('prayerQada')));
+      expect(BackupService.deviceOnly, isNot(contains('prayerQadaOn')));
+    },
+  );
 
   test('all strings in every language', () {
     for (final l in kLanguages) {
@@ -54,7 +59,8 @@ void main() {
   });
 
   testWidgets('add, count down, type a number, hide', (tester) async {
-    SharedPreferences.setMockInitialValues({});
+    // اللي شاله قبل: يرجّعه بزر الإضافة
+    SharedPreferences.setMockInitialValues({'prayerQadaOn': false});
     final s = SettingsService(await SharedPreferences.getInstance());
     await tester.pumpWidget(
       AppScope(

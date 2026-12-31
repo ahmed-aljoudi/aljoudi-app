@@ -727,8 +727,9 @@ class SettingsService extends ChangeNotifier {
   /// الأقسام والبطاقات اللي أخفاها من الرئيسية
   Set<String> homeHidden = {};
 
-  /// زر «كيف حال قلبك اليوم؟» بالرئيسية فوق «دعاء اليوم»: مطفّى بالأصل
-  bool heartOn = false;
+  /// زر «كيف حال قلبك اليوم؟» بالرئيسية فوق «دعاء اليوم». أحمد ٣١ ك١:
+  /// «كلهم يطلعون»: ظاهر بالأصل، واللي ما يريده يشيله من قلم الرئيسية
+  bool heartOn = true;
 
   /// كم مربع بالسطر بالرئيسية (٢ أو ٣ أو ٤)
   int homeCols = 3;
@@ -785,8 +786,9 @@ class SettingsService extends ChangeNotifier {
   /// أيام القضاء الباقية اللي الشخص كتبها بنفسه
   int qadaOwed = 0;
 
-  /// عدّاد قضاء الصلوات بـ«إنجاز اليوم»: اختياري، مطفّى بالأصل.
-  bool prayerQadaOn = false;
+  /// عدّاد قضاء الصلوات بـ«إنجاز اليوم». أحمد ٣١ ك١: «كلهم يطلعون»:
+  /// ظاهر بالأصل، ويتشال بزر الإخفاء ويرجع بزر الإضافة.
+  bool prayerQadaOn = true;
   int prayerQada = 0;
 
   /// عاشوراء تذكيرها اختياري: يشغّله بنفسه من الصيام (أحمد فكرة ٦: «موافق»)
@@ -1088,7 +1090,7 @@ class SettingsService extends ChangeNotifier {
         .toList();
     homeOrder = _prefs.getStringList('homeOrder') ?? [];
     homeHidden = (_prefs.getStringList('homeHidden') ?? const []).toSet();
-    heartOn = _prefs.getBool('heartOn') ?? false;
+    heartOn = _prefs.getBool('heartOn') ?? true;
     homeCols = (_prefs.getInt('homeCols') ?? 3).clamp(2, 4);
     homeMain = _prefs.getStringList('homeMain');
     locationExplained = _prefs.getBool('locationExplained') ?? false;
@@ -1101,7 +1103,7 @@ class SettingsService extends ChangeNotifier {
       }
     } catch (_) {}
     qadaOwed = _prefs.getInt('qadaOwed') ?? 0;
-    prayerQadaOn = _prefs.getBool('prayerQadaOn') ?? false;
+    prayerQadaOn = _prefs.getBool('prayerQadaOn') ?? true;
     prayerQada = (_prefs.getInt('prayerQada') ?? 0).clamp(0, 99999);
     fastRemindMinute = _prefs.getInt('fastRemindMinute') ?? 21 * 60;
     suhoorOn = _prefs.getBool('suhoorOn') ?? true;
