@@ -1736,6 +1736,17 @@ const Map<String, String> kStringsCkb = {
   "today_week": "٧ ڕۆژی ڕابردوو",
   "today_private":
       "هەموو ئەمانە تەنها لە مۆبایلەکەت دەمێننەوە و هەموو ڕۆژێک لە نوێوە دەست پێدەکەن",
+  "hifzt_progress": "{n} لە {t} دەرخراوە",
+  "hifz_test": "تاقیکردنەوەی لەبەرکردن",
+  "hifz_easy": "ئاسان",
+  "hifz_medium": "مامناوەند",
+  "hifz_hard": "قورس",
+  "hifz_range": "ئایەتەکانی {a}–{b}",
+  "hifz_hint": "دەست بنێ بە وشە شاراوەکەدا بۆ دەرکەوتنی",
+  "hifz_shuffle": "وشەی تر بشارەوە",
+  "hifz_reveal_all": "هەمووی دەربخە",
+  "hifz_note":
+      "دەقی قورئان خۆیەتی بێ گۆڕان، وشەکان تەنها لەسەر شاشە دادەپۆشرێن.",
   "share_as_image": "وەک وێنە بڵاوی بکەرەوە",
   "heart_title": "دڵت ئەمڕۆ چۆنە؟",
   "heart_switch_hint":

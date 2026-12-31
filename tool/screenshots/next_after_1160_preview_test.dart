@@ -7,6 +7,8 @@ import 'package:aljoodi/app.dart';
 import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/screens/goals/today_screen.dart';
 import 'package:aljoodi/screens/heart_screen.dart';
+import 'package:aljoodi/screens/tarteel/hifz_test_screen.dart';
+import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/quran/ayah_card_screen.dart';
 import 'package:aljoodi/screens/quran/bookmarks_screen.dart';
 import 'package:aljoodi/screens/quran/journal_screen.dart';
@@ -312,6 +314,30 @@ void main() {
           hadith: true,
         ),
         size: const Size(360, 860),
+      );
+    });
+    testWidgets('hifz test $lang', (t) async {
+      await shot(
+        t,
+        'hifz_test_$lang',
+        {'language': lang},
+        const HifzTestScreen(surah: 112, seed: 3),
+        size: const Size(360, 860),
+        before: (t) async {
+          await t.tap(
+            find.byKey(const ValueKey('hifz_word_2')).first,
+            warnIfMissed: false,
+          );
+        },
+      );
+    });
+    testWidgets('tarteel tile $lang', (t) async {
+      await shot(
+        t,
+        'tarteel_tiles_$lang',
+        {'language': lang},
+        const TarteelHomeScreen(),
+        size: const Size(360, 1400),
       );
     });
   }

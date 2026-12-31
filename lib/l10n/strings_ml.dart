@@ -1777,6 +1777,16 @@ const Map<String, String> kStringsMl = {
   "today_week": "കഴിഞ്ഞ 7 ദിവസം",
   "today_private":
       "ഇതെല്ലാം നിങ്ങളുടെ ഫോണിൽ മാത്രം നിൽക്കും, ഓരോ ദിവസവും പുതുതായി തുടങ്ങും",
+  "hifzt_progress": "{t}-ൽ {n} തുറന്നു",
+  "hifz_test": "മനഃപാഠ പരീക്ഷ",
+  "hifz_easy": "എളുപ്പം",
+  "hifz_medium": "ഇടത്തരം",
+  "hifz_hard": "കഠിനം",
+  "hifz_range": "ആയത്ത് {a}–{b}",
+  "hifz_hint": "മറച്ച വാക്ക് കാണാൻ അമർത്തുക",
+  "hifz_shuffle": "മറ്റു വാക്കുകൾ മറയ്ക്കുക",
+  "hifz_reveal_all": "എല്ലാം കാണിക്കുക",
+  "hifz_note": "ഖുർആൻ പാഠം മാറ്റമില്ല; വാക്കുകൾ സ്ക്രീനിൽ മാത്രം മറയ്ക്കുന്നു.",
   "share_as_image": "ചിത്രമായി പങ്കിടുക",
   "heart_title": "ഇന്ന് നിങ്ങളുടെ മനസ്സ് എങ്ങനെയുണ്ട്?",
   "heart_switch_hint":

@@ -1755,6 +1755,16 @@ const Map<String, String> kStringsUz = {
   "today_week": "Oxirgi 7 kun",
   "today_private":
       "Bularning hammasi faqat telefoningizda qoladi va har kuni yangidan boshlanadi",
+  "hifzt_progress": "{t} tadan {n} ochildi",
+  "hifz_test": "Yodlash sinovi",
+  "hifz_easy": "Oson",
+  "hifz_medium": "O‘rta",
+  "hifz_hard": "Qiyin",
+  "hifz_range": "Oyatlar {a}–{b}",
+  "hifz_hint": "Yashirin so‘zni ko‘rish uchun bosing",
+  "hifz_shuffle": "Boshqa so‘zlarni yashirish",
+  "hifz_reveal_all": "Hammasini ko‘rsatish",
+  "hifz_note": "Qur’on matni o‘zgarmaydi, so‘zlar faqat ekranda yopiladi.",
   "share_as_image": "Rasm sifatida ulashish",
   "heart_title": "Bugun qalbingiz qanday?",
   "heart_switch_hint":

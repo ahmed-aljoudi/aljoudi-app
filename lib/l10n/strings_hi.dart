@@ -1730,6 +1730,17 @@ const Map<String, String> kStringsHi = {
   "today_week": "पिछले 7 दिन",
   "today_private":
       "यह सब सिर्फ़ आपके फ़ोन पर रहता है और हर दिन नए सिरे से शुरू होता है",
+  "hifzt_progress": "{t} में से {n} खोले",
+  "hifz_test": "हिफ़्ज़ टेस्ट",
+  "hifz_easy": "आसान",
+  "hifz_medium": "मध्यम",
+  "hifz_hard": "मुश्किल",
+  "hifz_range": "आयतें {a}–{b}",
+  "hifz_hint": "छिपे शब्द को दिखाने के लिए दबाएँ",
+  "hifz_shuffle": "दूसरे शब्द छिपाएँ",
+  "hifz_reveal_all": "सब दिखाएँ",
+  "hifz_note":
+      "क़ुरआन का पाठ बिना बदलाव के है, शब्द सिर्फ़ स्क्रीन पर ढके जाते हैं।",
   "share_as_image": "तस्वीर के रूप में शेयर करें",
   "heart_title": "आज आपका दिल कैसा है?",
   "heart_switch_hint":

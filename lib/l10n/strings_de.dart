@@ -1787,6 +1787,17 @@ const Map<String, String> kStringsDe = {
   "today_week": "Letzte 7 Tage",
   "today_private":
       "Alles bleibt nur auf deinem Handy und beginnt jeden Tag neu",
+  "hifzt_progress": "{n} von {t} aufgedeckt",
+  "hifz_test": "Auswendig-Test",
+  "hifz_easy": "Leicht",
+  "hifz_medium": "Mittel",
+  "hifz_hard": "Schwer",
+  "hifz_range": "Verse {a}–{b}",
+  "hifz_hint": "Tippe auf das verdeckte Wort, um es zu zeigen",
+  "hifz_shuffle": "Andere Wörter verdecken",
+  "hifz_reveal_all": "Alles zeigen",
+  "hifz_note":
+      "Der Korantext bleibt unverändert, Wörter werden nur auf dem Bildschirm verdeckt.",
   "share_as_image": "Als Bild teilen",
   "heart_title": "Wie geht es deinem Herzen heute?",
   "heart_switch_hint":

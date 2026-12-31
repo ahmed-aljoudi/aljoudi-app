@@ -1773,6 +1773,17 @@ const Map<String, String> kStringsIt = {
   "today_goals": "I miei obiettivi",
   "today_week": "Ultimi 7 giorni",
   "today_private": "Tutto resta solo sul tuo telefono e ricomincia ogni giorno",
+  "hifzt_progress": "{n} di {t} mostrate",
+  "hifz_test": "Test di memorizzazione",
+  "hifz_easy": "Facile",
+  "hifz_medium": "Medio",
+  "hifz_hard": "Difficile",
+  "hifz_range": "Versetti {a}–{b}",
+  "hifz_hint": "Tocca la parola nascosta per vederla",
+  "hifz_shuffle": "Nascondi altre parole",
+  "hifz_reveal_all": "Mostra tutto",
+  "hifz_note":
+      "Il testo del Corano non cambia; le parole sono solo coperte sullo schermo.",
   "share_as_image": "Condividi come immagine",
   "heart_title": "Come sta il tuo cuore oggi?",
   "heart_switch_hint":

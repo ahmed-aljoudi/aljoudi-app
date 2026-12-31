@@ -1790,6 +1790,17 @@ const Map<String, String> kStringsSo = {
   "today_week": "7-dii maalmood ee la soo dhaafay",
   "today_private":
       "Dhammaan kuwan waxay ku jiraan taleefankaaga oo keliya, maalin walbana dib ayay u bilaabmaan",
+  "hifzt_progress": "{n} ka mid ah {t} ayaa la muujiyay",
+  "hifz_test": "Imtixaanka xifdiga",
+  "hifz_easy": "Fudud",
+  "hifz_medium": "Dhexdhexaad",
+  "hifz_hard": "Adag",
+  "hifz_range": "Aayadaha {a}–{b}",
+  "hifz_hint": "Taabo erayga qarsoon si uu u muuqdo",
+  "hifz_shuffle": "Qari ereyo kale",
+  "hifz_reveal_all": "Muuji dhammaan",
+  "hifz_note":
+      "Qoraalka Quraanku isma beddelo; ereyada shaashadda kaliya ayaa lagu daboolaa.",
   "share_as_image": "U wadaag sawir ahaan",
   "heart_title": "Qalbigaagu sidee yahay maanta?",
   "heart_switch_hint":

@@ -1739,6 +1739,17 @@ const Map<String, String> kStringsBs = {
   "today_week": "Zadnjih 7 dana",
   "today_private":
       "Sve ostaje samo na tvom telefonu i počinje iznova svaki dan",
+  "hifzt_progress": "Otkriveno {n} od {t}",
+  "hifz_test": "Test hifza",
+  "hifz_easy": "Lako",
+  "hifz_medium": "Srednje",
+  "hifz_hard": "Teško",
+  "hifz_range": "Ajeti {a}–{b}",
+  "hifz_hint": "Dodirni skrivenu riječ da se pokaže",
+  "hifz_shuffle": "Sakrij druge riječi",
+  "hifz_reveal_all": "Otkrij sve",
+  "hifz_note":
+      "Tekst Kur’ana je nepromijenjen, riječi se samo prekrivaju na ekranu.",
   "share_as_image": "Podijeli kao sliku",
   "heart_title": "Kako ti je srce danas?",
   "heart_switch_hint":

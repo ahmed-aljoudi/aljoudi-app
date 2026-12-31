@@ -1769,6 +1769,17 @@ const Map<String, String> kStringsPt = {
   "today_goals": "Minhas metas",
   "today_week": "Últimos 7 dias",
   "today_private": "Tudo fica só no seu telefone e recomeça todo dia",
+  "hifzt_progress": "{n} de {t} mostradas",
+  "hifz_test": "Teste de memorização",
+  "hifz_easy": "Fácil",
+  "hifz_medium": "Médio",
+  "hifz_hard": "Difícil",
+  "hifz_range": "Versículos {a}–{b}",
+  "hifz_hint": "Toca na palavra escondida para a ver",
+  "hifz_shuffle": "Esconder outras palavras",
+  "hifz_reveal_all": "Mostrar tudo",
+  "hifz_note":
+      "O texto do Alcorão não muda; as palavras só são tapadas no ecrã.",
   "share_as_image": "Partilhar como imagem",
   "heart_title": "Como está o teu coração hoje?",
   "heart_switch_hint":

@@ -1774,6 +1774,16 @@ const Map<String, String> kStringsMs = {
   "today_week": "7 hari lepas",
   "today_private":
       "Semua ini kekal di telefon anda sahaja dan bermula semula setiap hari",
+  "hifzt_progress": "{n} daripada {t} dibuka",
+  "hifz_test": "Ujian hafazan",
+  "hifz_easy": "Mudah",
+  "hifz_medium": "Sederhana",
+  "hifz_hard": "Sukar",
+  "hifz_range": "Ayat {a}–{b}",
+  "hifz_hint": "Tekan perkataan tersembunyi untuk melihatnya",
+  "hifz_shuffle": "Sembunyikan perkataan lain",
+  "hifz_reveal_all": "Tunjukkan semua",
+  "hifz_note": "Teks al-Quran tidak berubah; perkataan hanya ditutup di skrin.",
   "share_as_image": "Kongsi sebagai gambar",
   "heart_title": "Bagaimana hati anda hari ini?",
   "heart_switch_hint":

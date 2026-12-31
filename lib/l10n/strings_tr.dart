@@ -1719,6 +1719,16 @@ const Map<String, String> kStringsTr = {
   "today_week": "Son 7 gün",
   "today_private":
       "Bunların hepsi sadece telefonunda kalır ve her gün yeniden başlar",
+  "hifzt_progress": "{t} kelimeden {n} açıldı",
+  "hifz_test": "Ezber testi",
+  "hifz_easy": "Kolay",
+  "hifz_medium": "Orta",
+  "hifz_hard": "Zor",
+  "hifz_range": "Ayetler {a}–{b}",
+  "hifz_hint": "Gizli kelimeye dokun, görünsün",
+  "hifz_shuffle": "Başka kelimeleri gizle",
+  "hifz_reveal_all": "Hepsini göster",
+  "hifz_note": "Kur’an metni değişmez; kelimeler yalnızca ekranda örtülür.",
   "share_as_image": "Resim olarak paylaş",
   "heart_title": "Bugün kalbin nasıl?",
   "heart_switch_hint":

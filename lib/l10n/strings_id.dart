@@ -1769,6 +1769,16 @@ const Map<String, String> kStringsId = {
   "today_week": "7 hari terakhir",
   "today_private":
       "Semua ini hanya tersimpan di ponselmu dan mulai baru setiap hari",
+  "hifzt_progress": "{n} dari {t} terbuka",
+  "hifz_test": "Tes hafalan",
+  "hifz_easy": "Mudah",
+  "hifz_medium": "Sedang",
+  "hifz_hard": "Sulit",
+  "hifz_range": "Ayat {a}–{b}",
+  "hifz_hint": "Ketuk kata tersembunyi untuk melihatnya",
+  "hifz_shuffle": "Sembunyikan kata lain",
+  "hifz_reveal_all": "Tampilkan semua",
+  "hifz_note": "Teks Al-Qur’an tidak berubah; kata hanya ditutup di layar.",
   "share_as_image": "Bagikan sebagai gambar",
   "heart_title": "Bagaimana hatimu hari ini?",
   "heart_switch_hint":

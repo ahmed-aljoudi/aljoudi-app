@@ -1752,6 +1752,17 @@ const Map<String, String> kStringsSq = {
   "today_week": "7 ditët e fundit",
   "today_private":
       "Të gjitha qëndrojnë vetëm në telefonin tënd dhe fillojnë nga e para çdo ditë",
+  "hifzt_progress": "{n} nga {t} u shfaqën",
+  "hifz_test": "Test i mësimit përmendsh",
+  "hifz_easy": "Lehtë",
+  "hifz_medium": "Mesatar",
+  "hifz_hard": "Vështirë",
+  "hifz_range": "Ajetet {a}–{b}",
+  "hifz_hint": "Prek fjalën e fshehur që të shfaqet",
+  "hifz_shuffle": "Fshih fjalë të tjera",
+  "hifz_reveal_all": "Shfaqi të gjitha",
+  "hifz_note":
+      "Teksti i Kur’anit nuk ndryshon; fjalët vetëm mbulohen në ekran.",
   "share_as_image": "Ndaj si foto",
   "heart_title": "Si është zemra jote sot?",
   "heart_switch_hint":

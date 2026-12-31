@@ -1752,6 +1752,17 @@ const Map<String, String> kStringsHa = {
   "today_week": "Kwanaki 7 da suka wuce",
   "today_private":
       "Duk wannan yana zama a wayarka kawai kuma yana farawa sabo kowace rana",
+  "hifzt_progress": "An bayyana {n} cikin {t}",
+  "hifz_test": "Gwajin haddace",
+  "hifz_easy": "Sauƙi",
+  "hifz_medium": "Matsakaici",
+  "hifz_hard": "Wahala",
+  "hifz_range": "Ayoyi {a}–{b}",
+  "hifz_hint": "Danna kalmar da aka ɓoye don ta bayyana",
+  "hifz_shuffle": "Ɓoye wasu kalmomi",
+  "hifz_reveal_all": "Bayyana duka",
+  "hifz_note":
+      "Rubutun Alƙur’ani bai canja ba, kalmomi ana rufe su a allo kawai.",
   "share_as_image": "Raba a matsayin hoto",
   "heart_title": "Yaya zuciyarka take yau?",
   "heart_switch_hint":

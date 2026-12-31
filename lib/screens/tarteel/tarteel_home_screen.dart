@@ -16,6 +16,7 @@ import 'tarteel_widgets.dart';
 import 'voice_search_screen.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/mini_player.dart';
+import 'hifz_test_screen.dart';
 
 /// قسم «الترتيل»: عالم الحفظ والمراجعة لحاله، والقراءة العادية تبقى بسيطة.
 /// كل شي بيه اختياري، ومحفوظ على الموبايل بس.
@@ -334,6 +335,15 @@ class TarteelHomeScreen extends StatelessWidget {
                       MaterialPageRoute(
                         builder: (_) => const TajweedCheckScreen(),
                       ),
+                    ),
+                  ),
+                  // أحمد ٣١ ك١: «اختبار الحفظ» زر جديد داخل «صحّح ترتيلي»
+                  _Tile(
+                    key: const Key('tarteel_tile_hifz_test'),
+                    icon: Icons.visibility_off_rounded,
+                    title: context.tr('hifz_test'),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const HifzTestScreen()),
                     ),
                   ),
                   _Tile(

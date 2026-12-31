@@ -1783,6 +1783,17 @@ const Map<String, String> kStringsFr = {
   "today_week": "7 derniers jours",
   "today_private":
       "Tout reste uniquement sur votre téléphone et recommence chaque jour",
+  "hifzt_progress": "{n} sur {t} affichés",
+  "hifz_test": "Test de mémorisation",
+  "hifz_easy": "Facile",
+  "hifz_medium": "Moyen",
+  "hifz_hard": "Difficile",
+  "hifz_range": "Versets {a}–{b}",
+  "hifz_hint": "Touche le mot caché pour l’afficher",
+  "hifz_shuffle": "Cacher d’autres mots",
+  "hifz_reveal_all": "Tout afficher",
+  "hifz_note":
+      "Le texte du Coran reste inchangé ; les mots sont seulement masqués à l’écran.",
   "share_as_image": "Partager en image",
   "heart_title": "Comment va ton cœur aujourd’hui ?",
   "heart_switch_hint":

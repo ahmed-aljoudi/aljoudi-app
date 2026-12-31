@@ -1715,6 +1715,17 @@ const Map<String, String> kStringsFa = {
   "today_week": "۷ روز گذشته",
   "today_private":
       "همه این‌ها فقط روی گوشی شما می‌ماند و هر روز از نو شروع می‌شود",
+  "hifzt_progress": "{n} از {t} نمایان شد",
+  "hifz_test": "آزمون حفظ",
+  "hifz_easy": "آسان",
+  "hifz_medium": "متوسط",
+  "hifz_hard": "سخت",
+  "hifz_range": "آیه‌های {a}–{b}",
+  "hifz_hint": "روی کلمهٔ پنهان بزن تا دیده شود",
+  "hifz_shuffle": "کلمه‌های دیگر را پنهان کن",
+  "hifz_reveal_all": "نمایش همه",
+  "hifz_note":
+      "متن قرآن بدون هیچ تغییری است و کلمه‌ها فقط روی صفحه پوشانده می‌شوند.",
   "share_as_image": "اشتراک به‌صورت تصویر",
   "heart_title": "امروز دلت چطور است؟",
   "heart_switch_hint":

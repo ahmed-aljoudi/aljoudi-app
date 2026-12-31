@@ -1710,6 +1710,16 @@ const Map<String, String> kStringsPs = {
   "today_week": "وروستي ۷ ورځې",
   "today_private":
       "دا ټول یوازې ستاسو په تلیفون کې پاتې کېږي او هره ورځ له سره پیلېږي",
+  "hifzt_progress": "له {t} څخه {n} ښکاره شول",
+  "hifz_test": "د حفظ ازموینه",
+  "hifz_easy": "اسانه",
+  "hifz_medium": "منځنۍ",
+  "hifz_hard": "سخته",
+  "hifz_range": "آیتونه {a}–{b}",
+  "hifz_hint": "پټ شوي کلمې ته لاس ورکړه چې ښکاره شي",
+  "hifz_shuffle": "نورې کلمې پټې کړه",
+  "hifz_reveal_all": "ټول ښکاره کړه",
+  "hifz_note": "د قرآن متن بې له بدلون دی، کلمې یوازې په پرده پټېږي.",
   "share_as_image": "د انځور په توګه شریک کړه",
   "heart_title": "نن ستا زړه څنګه دی؟",
   "heart_switch_hint":

@@ -1736,6 +1736,16 @@ const Map<String, String> kStringsAz = {
   "today_week": "Son 7 gün",
   "today_private":
       "Bunların hamısı yalnız telefonunda qalır və hər gün yenidən başlayır",
+  "hifzt_progress": "{t} sözdən {n} açıldı",
+  "hifz_test": "Əzbər testi",
+  "hifz_easy": "Asan",
+  "hifz_medium": "Orta",
+  "hifz_hard": "Çətin",
+  "hifz_range": "Ayələr {a}–{b}",
+  "hifz_hint": "Gizli sözü göstərmək üçün ona toxunun",
+  "hifz_shuffle": "Başqa sözləri gizlət",
+  "hifz_reveal_all": "Hamısını göstər",
+  "hifz_note": "Quran mətni olduğu kimidir, sözlər yalnız ekranda örtülür.",
   "share_as_image": "Şəkil kimi paylaş",
   "heart_title": "Bu gün ürəyiniz necədir?",
   "heart_switch_hint":

@@ -1761,6 +1761,17 @@ const Map<String, String> kStringsSw = {
   "today_week": "Siku 7 zilizopita",
   "today_private":
       "Haya yote yanabaki kwenye simu yako tu na yanaanza upya kila siku",
+  "hifzt_progress": "{n} kati ya {t} zimeonyeshwa",
+  "hifz_test": "Jaribio la kuhifadhi",
+  "hifz_easy": "Rahisi",
+  "hifz_medium": "Wastani",
+  "hifz_hard": "Ngumu",
+  "hifz_range": "Aya {a}–{b}",
+  "hifz_hint": "Gusa neno lililofichwa lionekane",
+  "hifz_shuffle": "Ficha maneno mengine",
+  "hifz_reveal_all": "Onyesha yote",
+  "hifz_note":
+      "Maandishi ya Qur’ani hayabadiliki; maneno yanafunikwa kwenye skrini tu.",
   "share_as_image": "Shiriki kama picha",
   "heart_title": "Moyo wako uko vipi leo?",
   "heart_switch_hint":

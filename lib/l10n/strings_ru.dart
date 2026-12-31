@@ -1744,6 +1744,16 @@ const Map<String, String> kStringsRu = {
   "today_week": "Последние 7 дней",
   "today_private":
       "Всё это хранится только на вашем телефоне и каждый день начинается заново",
+  "hifzt_progress": "Открыто {n} из {t}",
+  "hifz_test": "Проверка заучивания",
+  "hifz_easy": "Легко",
+  "hifz_medium": "Средне",
+  "hifz_hard": "Сложно",
+  "hifz_range": "Аяты {a}–{b}",
+  "hifz_hint": "Нажмите на скрытое слово, чтобы его увидеть",
+  "hifz_shuffle": "Скрыть другие слова",
+  "hifz_reveal_all": "Показать всё",
+  "hifz_note": "Текст Корана не меняется, слова лишь закрываются на экране.",
   "share_as_image": "Поделиться картинкой",
   "heart_title": "Как ваше сердце сегодня?",
   "heart_switch_hint":

@@ -1720,6 +1720,17 @@ const Map<String, String> kStringsUr = {
   "today_week": "پچھلے ۷ دن",
   "today_private":
       "یہ سب صرف آپ کے فون پر رہتا ہے اور ہر دن نئے سرے سے شروع ہوتا ہے",
+  "hifzt_progress": "{t} میں سے {n} کھولے",
+  "hifz_test": "حفظ کا امتحان",
+  "hifz_easy": "آسان",
+  "hifz_medium": "درمیانہ",
+  "hifz_hard": "مشکل",
+  "hifz_range": "آیات {a}–{b}",
+  "hifz_hint": "چھپے ہوئے لفظ پر ٹیپ کریں تاکہ نظر آئے",
+  "hifz_shuffle": "دوسرے الفاظ چھپائیں",
+  "hifz_reveal_all": "سب دکھائیں",
+  "hifz_note":
+      "قرآن کا متن بغیر تبدیلی کے ہے، الفاظ صرف اسکرین پر ڈھکے جاتے ہیں۔",
   "share_as_image": "تصویر کے طور پر شیئر کریں",
   "heart_title": "آج آپ کا دل کیسا ہے؟",
   "heart_switch_hint":
