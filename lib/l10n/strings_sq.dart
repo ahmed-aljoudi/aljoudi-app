@@ -308,6 +308,9 @@ const Map<String, String> kStringsSq = {
   'after_others': 'Dhikri pas drekës, ikindisë dhe jacisë',
   'after_others_hint':
       'Kujtesë 20 minuta pas ezanit që hap dhikret e atij namazi',
+  "after_fajr_maghrib_hint_n": "Kujtesë {n} minuta pas ezanit",
+  "after_others_hint_n": "Kujtesë {n} minuta pas ezanit që hap dhikret e atij namazi",
+  "after_minutes_title": "Koha e kujtesës pas ezanit",
   'dhikr_play': 'Dëgjo',
   'dhikr_stop': 'Ndalo',
   'dhikr_tts_missing':

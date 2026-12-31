@@ -204,6 +204,9 @@ const Map<String, String> kStringsAr = {
   'notif_after_prayer_title': 'أذكار بعد {prayer}',
   'after_others': 'أذكار بعد الظهر والعصر والعشاء',
   'after_others_hint': 'تذكير بعد الأذان بثلث ساعة، يفتح أذكار الصلاة نفسها',
+  "after_fajr_maghrib_hint_n": "تذكير بعد الأذان بـ{n} دقيقة",
+  "after_others_hint_n": "تذكير بعد الأذان بـ{n} دقيقة، يفتح أذكار الصلاة نفسها",
+  "after_minutes_title": "وقت التذكير بعد الأذان",
   'dhikr_play': 'اسمع',
   'dhikr_stop': 'إيقاف',
   'dhikr_tts_missing':

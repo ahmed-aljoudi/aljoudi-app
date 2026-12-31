@@ -297,6 +297,9 @@ const Map<String, String> kStringsPs = {
   'after_others': 'د ماسپښین، مازدیګر او ماخستن وروسته اذکار',
   'after_others_hint':
       'له اذان 20 دقیقې وروسته یادونه چې د هماغه لمانځه اذکار خلاصوي',
+  "after_fajr_maghrib_hint_n": "له اذان {n} دقیقې وروسته یادونه",
+  "after_others_hint_n": "له اذان {n} دقیقې وروسته یادونه چې د هماغه لمانځه اذکار خلاصوي",
+  "after_minutes_title": "له اذان وروسته د یادونې وخت",
   'dhikr_play': 'اورېدل',
   'dhikr_stop': 'درول',
   'dhikr_tts_missing':

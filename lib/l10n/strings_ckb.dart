@@ -307,6 +307,9 @@ const Map<String, String> kStringsCkb = {
   'after_others': 'زیکری دوای نیوەڕۆ و عەسر و عیشا',
   'after_others_hint':
       'بیرخستنەوە ٢٠ خولەک دوای بانگ، زیکری هەمان نوێژ دەکاتەوە',
+  "after_fajr_maghrib_hint_n": "بیرخستنەوە {n} خولەک دوای بانگ",
+  "after_others_hint_n": "بیرخستنەوە {n} خولەک دوای بانگ، زیکری هەمان نوێژ دەکاتەوە",
+  "after_minutes_title": "کاتی بیرخستنەوە دوای بانگ",
   'dhikr_play': 'گوێبگرە',
   'dhikr_stop': 'ڕاگرتن',
   'dhikr_tts_missing':

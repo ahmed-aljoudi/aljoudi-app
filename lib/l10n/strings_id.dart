@@ -309,6 +309,9 @@ const Map<String, String> kStringsId = {
   'after_others': "Zikir setelah Zuhur, Asar, dan Isya",
   'after_others_hint':
       "Pengingat 20 menit setelah azan yang membuka zikir salat tersebut",
+  "after_fajr_maghrib_hint_n": "Pengingat {n} menit setelah azan",
+  "after_others_hint_n": "Pengingat {n} menit setelah azan yang membuka zikir salat tersebut",
+  "after_minutes_title": "Waktu pengingat setelah azan",
   'dhikr_play': "Dengar",
   'dhikr_stop': "Berhenti",
   'dhikr_tts_missing':

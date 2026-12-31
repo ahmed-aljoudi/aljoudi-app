@@ -209,6 +209,9 @@ const Map<String, String> kStringsEn = {
   'after_others': 'Adhkar after Dhuhr, Asr and Isha',
   'after_others_hint':
       'A reminder 20 minutes after the adhan that opens that prayer\'s adhkar',
+  "after_fajr_maghrib_hint_n": "Reminder {n} minutes after the adhan",
+  "after_others_hint_n": "A reminder {n} minutes after the adhan that opens that prayer's adhkar",
+  "after_minutes_title": "Reminder time after the adhan",
   'dhikr_play': 'Listen',
   'dhikr_stop': 'Stop',
   'dhikr_tts_missing':

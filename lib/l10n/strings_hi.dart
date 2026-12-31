@@ -305,6 +305,9 @@ const Map<String, String> kStringsHi = {
   'after_others': "ज़ुहर, अस्र और इशा के बाद के अज़कार",
   'after_others_hint':
       "अज़ान के 20 मिनट बाद एक याद-दिहानी, जो उसी नमाज़ के अज़कार खोलती है",
+  "after_fajr_maghrib_hint_n": "अज़ान के {n} मिनट बाद याद-दिहानी",
+  "after_others_hint_n": "अज़ान के {n} मिनट बाद एक याद-दिहानी, जो उसी नमाज़ के अज़कार खोलती है",
+  "after_minutes_title": "अज़ान के बाद याद-दिहानी का समय",
   'dhikr_play': "सुनें",
   'dhikr_stop': "रोकें",
   'dhikr_tts_missing':

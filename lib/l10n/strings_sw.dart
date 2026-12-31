@@ -308,6 +308,9 @@ const Map<String, String> kStringsSw = {
   'after_others': "Adhkari baada ya Adhuhuri, Alasiri na Isha",
   'after_others_hint':
       "Kikumbusho dakika 20 baada ya adhana kinachofungua adhkari za swala hiyo",
+  "after_fajr_maghrib_hint_n": "Kikumbusho dakika {n} baada ya adhana",
+  "after_others_hint_n": "Kikumbusho dakika {n} baada ya adhana kinachofungua adhkari za swala hiyo",
+  "after_minutes_title": "Muda wa ukumbusho baada ya adhana",
   'dhikr_play': "Sikiliza",
   'dhikr_stop': "Simamisha",
   'dhikr_tts_missing':

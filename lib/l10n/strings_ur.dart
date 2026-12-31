@@ -303,6 +303,9 @@ const Map<String, String> kStringsUr = {
   'after_others': "ظہر، عصر اور عشاء کے بعد کے اذکار",
   'after_others_hint':
       "اذان کے 20 منٹ بعد یاد دہانی جو اس نماز کے اذکار کھولتی ہے",
+  "after_fajr_maghrib_hint_n": "اذان کے {n} منٹ بعد یاد دہانی",
+  "after_others_hint_n": "اذان کے {n} منٹ بعد یاد دہانی جو اس نماز کے اذکار کھولتی ہے",
+  "after_minutes_title": "اذان کے بعد یاد دہانی کا وقت",
   'dhikr_play': "سنیں",
   'dhikr_stop': "روکیں",
   'dhikr_tts_missing':

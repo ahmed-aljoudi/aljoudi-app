@@ -305,6 +305,9 @@ const Map<String, String> kStringsRu = {
   'after_others': "Азкары после Зухра, Асра и Иша",
   'after_others_hint':
       "Напоминание через 20 минут после азана, открывающее азкары этого намаза",
+  "after_fajr_maghrib_hint_n": "Напоминание через {n} минут после азана",
+  "after_others_hint_n": "Напоминание через {n} минут после азана, открывающее азкары этого намаза",
+  "after_minutes_title": "Время напоминания после азана",
   'dhikr_play': "Слушать",
   'dhikr_stop': "Стоп",
   'dhikr_tts_missing':

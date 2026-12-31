@@ -191,7 +191,11 @@ class RemindersScreen extends StatelessWidget {
                 SwitchListTile(
                   secondary: Icon(Icons.wb_twilight, color: AppColors.primary),
                   title: Text(context.tr('after_fajr_maghrib')),
-                  subtitle: Text(context.tr('after_fajr_maghrib_hint')),
+                  subtitle: Text(
+                    context.tr('after_fajr_maghrib_hint_n', {
+                      'n': context.num(s.afterPrayerMinutes),
+                    }),
+                  ),
                   value: s.afterFajrMaghribOn,
                   onChanged: (v) => s.setExtras(afterFajrMaghrib: v),
                 ),
@@ -200,10 +204,49 @@ class RemindersScreen extends StatelessWidget {
                   key: const ValueKey('after_others_switch'),
                   secondary: Icon(Icons.mosque, color: AppColors.primary),
                   title: Text(context.tr('after_others')),
-                  subtitle: Text(context.tr('after_others_hint')),
+                  subtitle: Text(
+                    context.tr('after_others_hint_n', {
+                      'n': context.num(s.afterPrayerMinutes),
+                    }),
+                  ),
                   value: s.afterOthersOn,
                   onChanged: s.setAfterOthers,
                 ),
+                // أحمد ٣١ ك١: «ضيف اختيار الدقايق»: بعد كم دقيقة من الأذان
+                if (s.afterFajrMaghribOn || s.afterOthersOn) ...[
+                  const Divider(height: 1),
+                  Padding(
+                    key: const ValueKey('after_minutes_row'),
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.tr('after_minutes_title'),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: [
+                            for (final m in SettingsService.kAfterPrayerMinutes)
+                              ChoiceChip(
+                                key: ValueKey('after_min_$m'),
+                                label: Text(
+                                  context.tr('minutes_n', {
+                                    'n': context.num(m),
+                                  }),
+                                ),
+                                selected: s.afterPrayerMinutes == m,
+                                onSelected: (_) => s.setAfterPrayerMinutes(m),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 const Divider(height: 1),
                 SwitchListTile(
                   key: const ValueKey('adhkar_audio_switch'),

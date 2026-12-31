@@ -312,6 +312,9 @@ const Map<String, String> kStringsIt = {
   'after_others': 'Adhkar dopo Dhuhr, Asr e Isha',
   'after_others_hint':
       'Un promemoria 20 minuti dopo l\'adhan che apre gli adhkar di quella preghiera',
+  "after_fajr_maghrib_hint_n": "Promemoria {n} minuti dopo l'adhan",
+  "after_others_hint_n": "Un promemoria {n} minuti dopo l'adhan che apre gli adhkar di quella preghiera",
+  "after_minutes_title": "Orario del promemoria dopo l'adhan",
   'dhikr_play': 'Ascolta',
   'dhikr_stop': 'Ferma',
   'dhikr_tts_missing':

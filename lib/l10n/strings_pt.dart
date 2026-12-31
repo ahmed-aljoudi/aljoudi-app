@@ -306,6 +306,9 @@ const Map<String, String> kStringsPt = {
   'after_others': 'Adhkar depois do Dhuhr, do Asr e do Isha',
   'after_others_hint':
       'Um lembrete 20 minutos depois do adhan que abre os adhkar daquela oração',
+  "after_fajr_maghrib_hint_n": "Lembrete {n} minutos depois do adhan",
+  "after_others_hint_n": "Um lembrete {n} minutos depois do adhan que abre os adhkar daquela oração",
+  "after_minutes_title": "Hora do lembrete após o adhan",
   'dhikr_play': 'Ouvir',
   'dhikr_stop': 'Parar',
   'dhikr_tts_missing':

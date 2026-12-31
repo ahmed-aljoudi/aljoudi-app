@@ -302,6 +302,9 @@ const Map<String, String> kStringsFa = {
   'after_others': "اذکار پس از ظهر، عصر و عشا",
   'after_others_hint':
       "یادآوری ۲۰ دقیقه پس از اذان که اذکار همان نماز را باز می‌کند",
+  "after_fajr_maghrib_hint_n": "یادآوری {n} دقیقه پس از اذان",
+  "after_others_hint_n": "یادآوری {n} دقیقه پس از اذان که اذکار همان نماز را باز می‌کند",
+  "after_minutes_title": "زمان یادآوری پس از اذان",
   'dhikr_play': "شنیدن",
   'dhikr_stop': "توقف",
   'dhikr_tts_missing':

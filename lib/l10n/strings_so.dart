@@ -311,6 +311,9 @@ const Map<String, String> kStringsSo = {
   'after_others': "Adkaarta kadib Duhur, Casar iyo Cishe",
   'after_others_hint':
       "Xusuusin 20 daqiiqo kadib aadaanka oo furaysa adkaarta salaaddaas",
+  "after_fajr_maghrib_hint_n": "Xusuusin {n} daqiiqo kadib aadaanka",
+  "after_others_hint_n": "Xusuusin {n} daqiiqo kadib aadaanka oo furaysa adkaarta salaaddaas",
+  "after_minutes_title": "Waqtiga xusuusinta kadib aadaanka",
   'dhikr_play': "Dhageyso",
   'dhikr_stop': "Jooji",
   'dhikr_tts_missing':

@@ -306,6 +306,9 @@ const Map<String, String> kStringsAz = {
   'after_others': 'Zöhr, Əsr və İşadan sonrakı zikrlər',
   'after_others_hint':
       'Azandan 20 dəqiqə sonra o namazın zikrlərini açan xatırlatma',
+  "after_fajr_maghrib_hint_n": "Azandan {n} dəqiqə sonra xatırlatma",
+  "after_others_hint_n": "Azandan {n} dəqiqə sonra o namazın zikrlərini açan xatırlatma",
+  "after_minutes_title": "Azandan sonra xatırlatma vaxtı",
   'dhikr_play': 'Dinlə',
   'dhikr_stop': 'Dayandır',
   'dhikr_tts_missing':

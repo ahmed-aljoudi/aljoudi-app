@@ -302,6 +302,9 @@ const Map<String, String> kStringsBn = {
   'after_others': "যোহর, আসর ও এশার পরের জিকির",
   'after_others_hint':
       "আজানের ২০ মিনিট পর একটি রিমাইন্ডার, যা ওই নামাজের জিকির খুলে দেয়",
+  "after_fajr_maghrib_hint_n": "আজানের {n} মিনিট পর রিমাইন্ডার",
+  "after_others_hint_n": "আজানের {n} মিনিট পর একটি রিমাইন্ডার, যা ওই নামাজের জিকির খুলে দেয়",
+  "after_minutes_title": "আজানের পর রিমাইন্ডারের সময়",
   'dhikr_play': "শুনুন",
   'dhikr_stop': "থামান",
   'dhikr_tts_missing':

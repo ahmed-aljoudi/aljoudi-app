@@ -306,6 +306,9 @@ const Map<String, String> kStringsUz = {
   'after_others': 'Peshin, Asr va Xuftondan keyingi zikrlar',
   'after_others_hint':
       'Azondan 20 daqiqa keyin oʻsha namoz zikrlarini ochadigan eslatma',
+  "after_fajr_maghrib_hint_n": "Azondan {n} daqiqa keyin eslatma",
+  "after_others_hint_n": "Azondan {n} daqiqa keyin oʻsha namoz zikrlarini ochadigan eslatma",
+  "after_minutes_title": "Azondan keyin eslatma vaqti",
   'dhikr_play': 'Tinglash',
   'dhikr_stop': 'Toʻxtatish',
   'dhikr_tts_missing':

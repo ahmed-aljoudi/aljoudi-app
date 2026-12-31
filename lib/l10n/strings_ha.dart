@@ -308,6 +308,9 @@ const Map<String, String> kStringsHa = {
   'after_others': "Azkar bayan Azahar, La'asar da Isha",
   'after_others_hint':
       "Tunatarwa minti 20 bayan kiran sallah wadda ke buɗe azkar na wannan sallar",
+  "after_fajr_maghrib_hint_n": "Tunatarwa minti {n} bayan kiran sallah",
+  "after_others_hint_n": "Tunatarwa minti {n} bayan kiran sallah wadda ke buɗe azkar na wannan sallar",
+  "after_minutes_title": "Lokacin tunatarwa bayan kiran sallah",
   'dhikr_play': "Saurara",
   'dhikr_stop': "Tsaya",
   'dhikr_tts_missing':

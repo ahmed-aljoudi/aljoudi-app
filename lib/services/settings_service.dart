@@ -485,6 +485,13 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setAfterPrayerMinutes(int v) async {
+    if (!kAfterPrayerMinutes.contains(v)) return;
+    afterPrayerMinutes = v;
+    await _prefs.setInt('afterPrayerMinutes', v);
+    notifyListeners();
+  }
+
   Future<void> setAfterOthers(bool v) async {
     afterOthersOn = v;
     await _prefs.setBool('afterOthersOn', v);
@@ -576,6 +583,11 @@ class SettingsService extends ChangeNotifier {
   bool rawatibOn = false; // تذكير بالسنن الرواتب ويا تنبيه الأذان
   bool afterFajrMaghribOn = true; // أذكار بعد صلاة الفجر والمغرب
   bool afterOthersOn = false; // أذكار بعد الظهر والعصر والعشاء (اختياري)
+
+  /// بعد كم دقيقة من الأذان يجي تذكير أذكار بعد الصلاة (أحمد ٣١ ك١:
+  /// «ضيف اختيار الدقايق»). الأصل ٢٠ مثل ما چان.
+  int afterPrayerMinutes = 20;
+  static const List<int> kAfterPrayerMinutes = [10, 15, 20, 30];
   bool adhkarAudioOn = true; // زر الصوت جنب كل ذكر
   /// صوت قارئ الأذكار (من أصوات الموبايل). فارغ = صوت الموبايل الافتراضي
   String dhikrTtsVoice = '';
@@ -940,6 +952,8 @@ class SettingsService extends ChangeNotifier {
     rawatibOn = _prefs.getBool('rawatibOn') ?? false;
     afterFajrMaghribOn = _prefs.getBool('afterFajrMaghribOn') ?? true;
     afterOthersOn = _prefs.getBool('afterOthersOn') ?? false;
+    final apm = _prefs.getInt('afterPrayerMinutes') ?? 20;
+    afterPrayerMinutes = kAfterPrayerMinutes.contains(apm) ? apm : 20;
     adhkarAudioOn = _prefs.getBool('adhkarAudioOn') ?? true;
     dhikrTtsVoice = _prefs.getString('dhikrTtsVoice') ?? '';
     reciteEngine = _prefs.getString('reciteEngine') ?? 'google';
@@ -2040,6 +2054,7 @@ class SettingsService extends ChangeNotifier {
     rawatibOn,
     afterFajrMaghribOn,
     afterOthersOn,
+    afterPrayerMinutes,
     dailyHadithOn,
     dailyHadithMinute,
     kahfOn,

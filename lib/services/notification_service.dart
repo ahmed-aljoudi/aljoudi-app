@@ -741,11 +741,11 @@ class NotificationService {
             );
           }
 
-          // أذكار خاصة بعد الفجر والمغرب: بعد الأذان بـ ٢٠ دقيقة (بعد ما يصلي)
+          // أذكار خاصة بعد الفجر والمغرب: بعد الأذان بالدقايق اللي اختارها (الأصل ٢٠)
           if (s.afterFajrMaghribOn &&
               (p == PrayerName.fajr || p == PrayerName.maghrib)) {
             await at(
-              tm.add(const Duration(minutes: 20)),
+              tm.add(Duration(minutes: s.afterPrayerMinutes)),
               t(
                 p == PrayerName.fajr
                     ? 'notif_after_fajr_title'
@@ -765,7 +765,7 @@ class NotificationService {
                   p == PrayerName.asr ||
                   p == PrayerName.isha)) {
             await at(
-              tm.add(const Duration(minutes: 20)),
+              tm.add(Duration(minutes: s.afterPrayerMinutes)),
               t('notif_after_prayer_title', {'prayer': name}),
               t('notif_after_fm_body'),
               soft,

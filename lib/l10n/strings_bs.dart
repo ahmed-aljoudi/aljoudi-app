@@ -305,6 +305,9 @@ const Map<String, String> kStringsBs = {
   'after_others': 'Zikrovi poslije podne, ikindije i jacije',
   'after_others_hint':
       'Podsjetnik 20 minuta nakon ezana koji otvara zikrove tog namaza',
+  "after_fajr_maghrib_hint_n": "Podsjetnik {n} minuta nakon ezana",
+  "after_others_hint_n": "Podsjetnik {n} minuta nakon ezana koji otvara zikrove tog namaza",
+  "after_minutes_title": "Vrijeme podsjetnika nakon ezana",
   'dhikr_play': 'Slušaj',
   'dhikr_stop': 'Zaustavi',
   'dhikr_tts_missing':
