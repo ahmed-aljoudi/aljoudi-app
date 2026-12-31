@@ -52,7 +52,11 @@ void main() {
       // لا انتظار ولا مؤقت ولا قفل تشغيل (HONOR يوقفها والشاشة منطفية)
       expect(svc, isNot(contains('waitLock')));
       expect(svc, isNot(contains('WakeLock')));
-      expect(svc, isNot(contains('ACTION_SCREEN_ON')));
+      // تشغيل الشاشة ما يفتح أي شي: بس يلغي فحص القفل (٣١ ك١)
+      expect(
+        RegExp(r'ACTION_SCREEN_ON ->[^\n]*').stringMatch(svc),
+        'ACTION_SCREEN_ON -> LockScreen.cancelCheck(ctx)',
+      );
       // وإذا رجّع الشاشة والتلفون مو مقفول تتسكّر وحدها
       expect(kt, contains('closeIfUnlocked()'));
     },

@@ -239,6 +239,58 @@ object LockScreen {
     /** الصلاة القادمة الجاية (حتى نحدّث الإشعار بوقتها) */
     fun nextAt(ctx: Context): Long? = next(ctx)?.until
 
+    /** التلفون مقفول فعلاً (القفل ظاهر أو راح يطلع وياه) */
+    fun locked(ctx: Context): Boolean {
+        val km = ctx.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager ?: return true
+        return km.isKeyguardLocked
+    }
+
+    fun interactive(ctx: Context): Boolean {
+        val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return true
+        return pm.isInteractive
+    }
+
+    // ---------- انتظار القفل بالمنبّه (مو بعدّاد التطبيق) ----------
+    /** فحوصات بعد انطفاء الشاشة والتلفون بعده مو مقفول: بعد ٥ و١٥ و٤٠ ثانية */
+    private val CHECK_AFTER_MS = longArrayOf(5_000L, 15_000L, 40_000L)
+    const val EXTRA_TRY = "try"
+
+    private fun checkIntent(ctx: Context, attempt: Int): PendingIntent =
+        PendingIntent.getBroadcast(
+            ctx, 7432,
+            Intent(ctx, LockCheckReceiver::class.java).putExtra(EXTRA_TRY, attempt),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+    /**
+     * ٣١ ك١ (أحمد، الرمشة السودة وقت التصفح والفيديو، وما صارت لما طفّى
+     * «شاشة الجودي»): الشاشة تنطفي وحدها والتلفون بعده مو مقفول، وإحنا كنا
+     * نفتح شاشتنا (خلفيتها سودة) فوق تطبيقه، وأول ما يرجّع الشاشة تتسكّر:
+     * رمشة سودة، وتطبيقه (الفيديو) يوقف ويرجع. هسه ما نفتح شي إلا والتلفون
+     * مقفول فعلاً. إذا القفل يجي بعد شوية، نفحص بمنبّه النظام (هواتف HONOR
+     * توقف عدّادات التطبيق والشاشة منطفية، بس المنبّه يشتغل).
+     */
+    fun scheduleCheck(ctx: Context, attempt: Int) {
+        if (attempt >= CHECK_AFTER_MS.size) return
+        val am = ctx.getSystemService(Context.ALARM_SERVICE) as? android.app.AlarmManager ?: return
+        val at = SystemClock.elapsedRealtime() + CHECK_AFTER_MS[attempt]
+        val pi = checkIntent(ctx, attempt)
+        try {
+            val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
+            if (exact) am.setExactAndAllowWhileIdle(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, at, pi)
+            else am.setAndAllowWhileIdle(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, at, pi)
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    fun cancelCheck(ctx: Context) {
+        try {
+            val am = ctx.getSystemService(Context.ALARM_SERVICE) as? android.app.AlarmManager ?: return
+            am.cancel(checkIntent(ctx, 0))
+        } catch (ignored: Throwable) {
+        }
+    }
+
     fun inCall(ctx: Context): Boolean {
         val am = ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return false
         return am.mode == AudioManager.MODE_IN_CALL || am.mode == AudioManager.MODE_IN_COMMUNICATION ||
@@ -282,6 +334,23 @@ class LockScreenService : Service() {
      */
     private fun showLock(ctx: Context) {
         if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
+        // التلفون مو مقفول (الشاشة انطفت وحدها، أو حسّاس القرب، أو القفل
+        // يجي بعد شوية): ما نفتح فوق تطبيقه. نفحص بعدين بالمنبّه.
+        if (!LockScreen.locked(ctx)) {
+            LockScreen.scheduleCheck(ctx, 0)
+            return
+        }
+        launch(ctx)
+    }
+
+    /** من فحص المنبّه: الشاشة بعدها منطفية والتلفون صار مقفول */
+    fun showFromCheck(ctx: Context, attempt: Int) {
+        if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
+        if (LockScreen.interactive(ctx) || LockActivity.showing) return
+        if (LockScreen.locked(ctx)) launch(ctx) else LockScreen.scheduleCheck(ctx, attempt + 1)
+    }
+
+    private fun launch(ctx: Context) {
         try {
             LockScreen.engine(ctx)
             ctx.startActivity(
@@ -300,8 +369,11 @@ class LockScreenService : Service() {
         override fun onReceive(ctx: Context, intent: Intent) {
             when (intent.action) {
                 Intent.ACTION_SCREEN_OFF -> showLock(ctx)
+                // الشاشة رجعت: فحوصات القفل ما عاد إلها داعي
+                Intent.ACTION_SCREEN_ON -> LockScreen.cancelCheck(ctx)
                 // فتح القفل: نجهّز المحرّك بعد ثواني (مو وقت الرجوع)
                 Intent.ACTION_USER_PRESENT -> {
+                    LockScreen.cancelCheck(ctx)
                     main.removeCallbacks(warmTask)
                     main.postDelayed(warmTask, 3000)
                 }
@@ -369,6 +441,7 @@ class LockScreenService : Service() {
         }
         val f = IntentFilter(Intent.ACTION_SCREEN_OFF)
         f.addAction(Intent.ACTION_USER_PRESENT)
+        f.addAction(Intent.ACTION_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(screen, f, Context.RECEIVER_NOT_EXPORTED)
         } else {
@@ -407,6 +480,7 @@ class LockScreenService : Service() {
         if (instance === this) instance = null
         main.removeCallbacks(tick)
         main.removeCallbacks(warmTask)
+        LockScreen.cancelCheck(this)
         removeDot()
         try {
             unregisterReceiver(screen)
@@ -485,6 +559,9 @@ class LockActivity : FlutterActivity() {
             window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
         }
         super.onCreate(savedInstanceState)
+        // حارس ثاني: الشاشة شغّالة والتلفون مو مقفول = المستخدم بتطبيقه.
+        // نتسكّر قبل ما تنرسم النافذة، فما يشوف أي رمشة.
+        if (LockScreen.interactive(this) && !LockScreen.locked(this)) finish()
     }
 
     override fun provideFlutterEngine(context: Context): FlutterEngine = LockScreen.engine(context)
@@ -606,5 +683,14 @@ class LockActivity : FlutterActivity() {
 class LockScreenReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (LockScreen.isOn(context) && LockScreen.canOverlay(context)) LockScreen.start(context)
+    }
+}
+
+/** فحص القفل بعد انطفاء الشاشة (منبّه النظام، يشتغل حتى بهواتف HONOR) */
+class LockCheckReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val attempt = intent.getIntExtra(LockScreen.EXTRA_TRY, 0)
+        val s = LockScreenService.instance ?: return
+        s.showFromCheck(context, attempt)
     }
 }

@@ -1,0 +1,2 @@
+package io.flutter.plugins.sharedpreferences
+class SharedPreferencesPlugin

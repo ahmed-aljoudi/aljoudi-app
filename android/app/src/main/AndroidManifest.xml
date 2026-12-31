@@ -206,6 +206,8 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="User-enabled option: shows the next prayer time and a tasbeeh (dhikr) counter over the lock screen when the screen turns on."/>
         </service>
+        <!-- فحص القفل بعد انطفاء الشاشة (قبل ما تطلع «شاشة الجودي») -->
+        <receiver android:exported="false" android:name=".LockCheckReceiver"/>
         <receiver android:exported="false" android:name=".LockScreenReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
