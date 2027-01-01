@@ -33,6 +33,7 @@ void main() {
           {'id': 'dl_azan_long', 'name': 'Long adhan', 'uri': 'content://x/2'},
           {'id': 'mine_1', 'name': 'My adhan', 'uri': 'content://x/3'},
         ]),
+        'soundReset2027': true,
         'prayerSounds': jsonEncode({
           'dhuhr': 'dl_aaqib_azeez',
           'asr': 'dl_azan_long',

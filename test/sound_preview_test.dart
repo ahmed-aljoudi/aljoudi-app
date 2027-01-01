@@ -127,7 +127,7 @@ void main() {
   );
 
   test(
-    'الفجر أذان IANT والباقي التكبير، للجديد واللي عنده التطبيق وما اختار؛ اللي اختار يبقى',
+    'الفجر أذان IANT والباقي التكبير للكل مرة وحدة بالتحديث، وبعدها الاختيار يبقى',
     () async {
       SharedPreferences.setMockInitialValues({});
       final fresh = SettingsService(await SharedPreferences.getInstance());
@@ -137,12 +137,18 @@ void main() {
 
       SharedPreferences.setMockInitialValues({
         'onboardingDone': true,
-        'prayerSounds': '{"asr":"tone_nay"}',
+        'prayerSounds': '{"asr":"tone_nay","fajr":"adhan_fajr"}',
+        'prayerMuted': ['maghrib'],
       });
       final old = SettingsService(await SharedPreferences.getInstance());
       expect(old.prayerSound('fajr'), 'adhan_fajr_iant');
       expect(old.prayerSound('dhuhr'), 'adhan_takbeer');
-      expect(old.prayerSound('asr'), 'tone_nay');
+      // حتى اللي جان مختار صوت: يرجع للأساسي مرة وحدة (أحمد، مكالمة ١ ك٢)
+      expect(old.prayerSound('asr'), 'adhan_takbeer');
+      expect(old.isPrayerMuted('maghrib'), isTrue); // الكتم يبقى
+      await old.setPrayerSound('asr', 'tone_nay');
+      final again = SettingsService(await SharedPreferences.getInstance());
+      expect(again.prayerSound('asr'), 'tone_nay'); // ما يرجع مرة ثانية
     },
   );
 
@@ -154,6 +160,7 @@ void main() {
         'customSounds':
             '[{"id":"custom_takbeer","name":"تكبير","uri":"content://media/5"}]',
         'prayerSounds': '{"dhuhr":"custom_takbeer","fajr":"adhan_fajr"}',
+        'soundReset2027': true,
         'iqamaSound': 'custom_takbeer',
       });
       final s = SettingsService(await SharedPreferences.getInstance());
@@ -178,6 +185,7 @@ void main() {
         'customSounds':
             '[{"id":"dl_amin_fajr","name":"Amin","uri":"content://media/7"}]',
         'prayerSounds': '{"fajr":"dl_amin_fajr"}',
+        'soundReset2027': true,
       });
       final s = SettingsService(await SharedPreferences.getInstance());
       expect(s.customSounds.single['v2'], isNull);

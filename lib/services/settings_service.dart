@@ -1023,6 +1023,7 @@ class SettingsService extends ChangeNotifier {
     }
     _syncCustomSounds();
     AlertSounds.hidden = hiddenSounds;
+    _resetSoundsOnce();
     final iq = _prefs.getString('iqamaMinutes');
     if (iq != null) {
       final m = Map<String, dynamic>.from(jsonDecode(iq) as Map);
@@ -1849,9 +1850,20 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ---------- أصوات التنبيه ----------
-  /// أحمد ١ ك٢ ٢٠٢٧ («بتحديث سوي يمهم»): الأساسي للفجر أذان مسجد IANT، وباقي
-  /// الصلوات تكبير الجبوري، للجديد وللي عنده التطبيق من قبل وما اختار صوت بنفسه.
-  /// اللي اختار صوت يبقى على اختياره (محفوظ بـ prayerSounds)، وكلهم يكدرون يغيّرون.
+  /// أحمد ١ ك٢ ٢٠٢٧ (مكالمة: «غيرها على ما اتفقنا... تخلي الفجر وتخلي التكبيرات
+  /// الباقيات، وهو بعدين راح يفوت يغير براحته»): مرة وحدة بهذا التحديث، أصوات
+  /// الصلوات الخمس لكل من عنده التطبيق ترجع للأساسي الجديد (الفجر أذان IANT،
+  /// والباقي تكبير الجبوري)، حتى اللي جان مختار صوت أو إشعار بس. بعدها يغيّر
+  /// براحته وما ترجع مرة ثانية. كتم الصلاة (الجرس بالرئيسية) يبقى مثل ما هو.
+  void _resetSoundsOnce() {
+    if (_prefs.getBool('soundReset2027') ?? false) return;
+    _prefs.setBool('soundReset2027', true);
+    var changed = false;
+    for (final k in const ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
+      if (prayerSounds.remove(k) != null) changed = true;
+    }
+    if (changed) _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
+  }
 
   /// الأساسي: إذا انمسح من التطبيق أو ملفه ما موجود بالنسخة، الفجر يرجع لفجر
   /// الحرم، وإذا هم ماكو، صوت الجهاز
