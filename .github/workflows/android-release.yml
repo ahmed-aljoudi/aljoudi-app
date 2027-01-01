@@ -80,10 +80,31 @@ jobs:
           fi
           KS="$RUNNER_TEMP/upload-keystore.jks"
           printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$KS"
-          if ! keytool -list -keystore "$KS" -storepass "$KEYSTORE_PASSWORD" -alias upload > /dev/null 2>&1; then
-            echo "::error::ملف المفتاح أو كلمة سر المخزن غلط، أو ما بيه مفتاح باسم upload"
+          # تشخيص بلا أسرار: حجم الملف ونوعه، وهل كلمة سر المخزن تفتحه، وأسماء المفاتيح
+          SIZE=$(wc -c < "$KS")
+          MAGIC=$(head -c 4 "$KS" | od -An -tx1 | tr -d ' \n')
+          case "$MAGIC" in
+            feedfeed) TYPE=JKS ;;
+            30*) TYPE=PKCS12 ;;
+            *) TYPE="unknown ($MAGIC)" ;;
+          esac
+          echo "ملف المفتاح: $SIZE بايت، النوع $TYPE"
+          if [ "$SIZE" -lt 500 ]; then
+            echo "::error::ملف المفتاح صغير ($SIZE بايت): نص ALJOODI_KEYSTORE_BASE64 ناقص أو مو نسخة الملف"
             exit 1
           fi
+          if ! keytool -list -keystore "$KS" -storepass "$KEYSTORE_PASSWORD" > "$RUNNER_TEMP/ks.txt" 2>&1; then
+            grep -iE "password|tampered|Invalid keystore|format" "$RUNNER_TEMP/ks.txt" | head -3 || true
+            echo "::error::كلمة سر المخزن (ALJOODI_KEYSTORE_PASSWORD) ما تفتح ملف المفتاح، أو الملف مو ملف مفاتيح"
+            exit 1
+          fi
+          ALIASES=$(grep -E "PrivateKeyEntry" "$RUNNER_TEMP/ks.txt" | cut -d, -f1 | tr '\n' ' ')
+          echo "المفاتيح بالملف: $ALIASES"
+          if ! grep -qE "^upload," "$RUNNER_TEMP/ks.txt"; then
+            echo "::error::ما بالملف مفتاح باسم upload. الموجود: $ALIASES"
+            exit 1
+          fi
+          rm -f "$RUNNER_TEMP/ks.txt"
           {
             echo "storePassword=$KEYSTORE_PASSWORD"
             echo "keyPassword=$KEY_PASSWORD"
