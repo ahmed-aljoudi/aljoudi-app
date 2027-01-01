@@ -19,7 +19,7 @@ object Fade {
         val steps = SECONDS * 1000 / STEP_MS
         try {
             mp.setVolume(target * START, target * START)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             return
         }
         var i = 0L
@@ -32,7 +32,7 @@ object Fade {
                 val v = target * (START + (1f - START) * t * t)
                 try {
                     mp.setVolume(v, v)
-                } catch (_: Exception) {
+                } catch (e: Exception) {
                     return
                 }
                 if (t < 1f) h.postDelayed(this, STEP_MS)

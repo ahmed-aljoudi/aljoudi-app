@@ -64,11 +64,11 @@ object SoundPreview {
     fun stop() {
         try {
             player?.stop()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
         }
         try {
             player?.release()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
         }
         player = null
         current = null
