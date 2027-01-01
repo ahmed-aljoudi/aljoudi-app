@@ -210,6 +210,7 @@ class SystemService {
     String? uri,
     String? file,
     bool loud = false,
+    bool fade = false,
   }) async {
     if (!android || (uri == null && file == null)) return false;
     final was = previewing.value;
@@ -218,6 +219,7 @@ class SystemService {
         'uri': uri ?? '',
         'file': file ?? '',
         'loud': loud,
+        'fade': fade,
       });
       if (ok != true) {
         previewing.value = null;

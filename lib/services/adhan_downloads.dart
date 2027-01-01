@@ -39,6 +39,21 @@ class AdhanDownloads {
     if (uri != null && uri.isNotEmpty) await SystemService.deleteSound(uri);
   }
 
+  /// الأذانات اللي انحفظت قبل بصيغة WAV الكبيرة: تنزل مرة ثانية بملفها الأصلي
+  /// (على الواي فاي بس)، بنفس رقمها، فكل صلاة مختارته تبقى عليه.
+  static Future<void> shrinkOldDownloads(SettingsService s) async {
+    final old = [
+      for (final c in s.customSounds)
+        if (c['id']!.startsWith('dl_') && c['v2'] != '1') c['id']!,
+    ];
+    if (old.isEmpty || !await SystemService.onWifi()) return;
+    for (final id in old) {
+      final a = MediaConfig.downloadableAdhan(id.substring(3));
+      if (a == null) continue;
+      await download(s, a, replace: true);
+    }
+  }
+
   static bool isDownloaded(SettingsService s, DownloadableAdhan a) =>
       s.customSounds.any((c) => c['id'] == a.soundId);
 
@@ -46,12 +61,16 @@ class AdhanDownloads {
       progress.value = {...progress.value, id: v};
 
   /// ينزّل الأذان ويضيفه لقائمة الأصوات. يرجّع false إذا فشل.
+  /// أحمد ١ ك٢ ٢٠٢٧ («اي»): الأذان المنزّل ينحفظ ملفه الأصلي (MP3، ٣ لـ ٦ ميغا)
+  /// مثل ما هو، مو WAV (١٥ لـ ٢٧ ميغا). الـ WAV جان ينسوّى من نفس الـ MP3 وبقناة
+  /// وحدة، فما جان أحسن صوت. البداية الهادئة صارت وقت التشغيل.
   static Future<bool> download(
     SettingsService s,
     DownloadableAdhan a, {
-    required bool fade,
+    bool replace = false,
   }) async {
-    if (progress.value.containsKey(a.id) || isDownloaded(s, a)) return true;
+    if (progress.value.containsKey(a.id)) return true;
+    if (!replace && isDownloaded(s, a)) return true;
     _set(a.id, 0);
     final client = http.Client();
     File? tmp;
@@ -75,9 +94,20 @@ class AdhanDownloads {
       final uri = await SystemService.importAdhanFile(
         path: tmp.path,
         name: a.nameEn,
-        fade: fade,
+        fade: false,
       );
-      await s.addCustomSound(a.soundId, a.nameEn, uri);
+      if (replace) {
+        final old = s.customSounds
+            .where((c) => c['id'] == a.soundId)
+            .map((c) => c['uri'])
+            .firstOrNull;
+        await s.replaceCustomSoundUri(a.soundId, uri);
+        if (old != null && old.isNotEmpty && old != uri) {
+          await SystemService.deleteSound(old);
+        }
+      } else {
+        await s.addCustomSound(a.soundId, a.nameEn, uri, v2: true);
+      }
       return true;
     } catch (e) {
       debugPrint('adhan download: $e');

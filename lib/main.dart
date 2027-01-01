@@ -54,9 +54,9 @@ Future<void> main() async {
   unawaited(settings.dropLockScreenIfOff());
   // «أذان عاقب عزيز» و«أذان طويل» انشالوا (١.١٥.١): نمسح نسختهم المنزّلة
   unawaited(
-    AdhanDownloads.purgeRemoved(
-      settings,
-    ).then((_) => AdhanDownloads.replaceOldTakbeer(settings)),
+    AdhanDownloads.purgeRemoved(settings)
+        .then((_) => AdhanDownloads.replaceOldTakbeer(settings))
+        .then((_) => AdhanDownloads.shrinkOldDownloads(settings)),
   );
   // مربع الشاشة الرئيسية أوقات الصلاة بس (١.١٥.١): مربع ساعة قديم يتحدّث للأوقات
   unawaited(WidgetService.update(settings));

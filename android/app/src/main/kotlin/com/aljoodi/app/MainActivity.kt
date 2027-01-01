@@ -178,6 +178,7 @@ class MainActivity : AudioServiceActivity() {
                                 call.argument<String>("uri") ?: "",
                                 call.argument<String>("file") ?: "",
                                 call.argument<Boolean>("loud") ?: false,
+                                call.argument<Boolean>("fade") ?: false,
                             )
                         )
                         "previewPlaying" -> result.success(SoundPreview.playing())

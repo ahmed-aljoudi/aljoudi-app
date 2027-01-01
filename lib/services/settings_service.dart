@@ -1023,7 +1023,6 @@ class SettingsService extends ChangeNotifier {
     }
     _syncCustomSounds();
     AlertSounds.hidden = hiddenSounds;
-    _pinOldSoundDefaults();
     final iq = _prefs.getString('iqamaMinutes');
     if (iq != null) {
       final m = Map<String, dynamic>.from(jsonDecode(iq) as Map);
@@ -1850,21 +1849,9 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ---------- أصوات التنبيه ----------
-  /// أحمد ١ ك٢ ٢٠٢٧: الأساسي للفجر صار أذان مسجد IANT، وباقي الصلوات نغمة جرس،
-  /// لكل واحد ينزّل التطبيق جديد. اللي عنده التطبيق من قبل وما اختار شي،
-  /// يبقى على اللي جان يسمعه (فجر الحرم والأذان الهادئ)، حتى ما يتغيّر أذانه فجأة.
-  void _pinOldSoundDefaults() {
-    if (_prefs.getBool('soundDefaults2027') ?? false) return;
-    _prefs.setBool('soundDefaults2027', true);
-    if (!onboardingDone) return; // تنزيل جديد: ياخذ الأساسي الجديد
-    var changed = false;
-    for (final k in const ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
-      if (prayerSounds.containsKey(k)) continue;
-      prayerSounds[k] = k == 'fajr' ? 'adhan_fajr' : 'adhan_calm';
-      changed = true;
-    }
-    if (changed) _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
-  }
+  /// أحمد ١ ك٢ ٢٠٢٧ («بتحديث سوي يمهم»): الأساسي للفجر أذان مسجد IANT، وباقي
+  /// الصلوات تكبير الجبوري، للجديد وللي عنده التطبيق من قبل وما اختار صوت بنفسه.
+  /// اللي اختار صوت يبقى على اختياره (محفوظ بـ prayerSounds)، وكلهم يكدرون يغيّرون.
 
   /// الأساسي: إذا انمسح من التطبيق أو ملفه ما موجود بالنسخة، الفجر يرجع لفجر
   /// الحرم، وإذا هم ماكو، صوت الجهاز
@@ -1949,6 +1936,19 @@ class SettingsService extends ChangeNotifier {
     ];
   }
 
+  /// نفس الصوت بملف جديد (نفس الرقم، فكل اختيار عليه يبقى)
+  Future<void> replaceCustomSoundUri(String id, String uri) async {
+    for (final c in customSounds) {
+      if (c['id'] == id) {
+        c['uri'] = uri;
+        c['v2'] = '1';
+      }
+    }
+    _syncCustomSounds();
+    await _prefs.setString('customSounds', jsonEncode(customSounds));
+    notifyListeners();
+  }
+
   /// يغيّر اسم صوت من موبايل المستخدم
   Future<void> renameCustomSound(String id, String name) async {
     final n = name.trim();
@@ -1980,12 +1980,15 @@ class SettingsService extends ChangeNotifier {
     String name,
     String uri, {
     bool fajrOnly = false,
+    bool v2 = false,
   }) async {
     customSounds.add({
       'id': id,
       'name': name,
       'uri': uri,
       if (fajrOnly) 'fajr': '1',
+      // أذان منزّل محفوظ بملفه الأصلي (MP3)، مو WAV الكبير
+      if (v2) 'v2': '1',
     });
     _syncCustomSounds();
     await _prefs.setString('customSounds', jsonEncode(customSounds));

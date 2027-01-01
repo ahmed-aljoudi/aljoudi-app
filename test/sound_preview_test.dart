@@ -46,6 +46,8 @@ void main() {
     await NotificationService.preview(s, 'dl_jubouri_bayat');
     final c = calls.singleWhere((c) => c.method == 'previewSound');
     expect((c.arguments as Map)['uri'], 'content://media/1');
+    // الملف الأصلي (MP3)، والبداية الهادئة وقت التشغيل
+    expect((c.arguments as Map)['fade'], isTrue);
     expect(SystemService.previewing.value, 'dl_jubouri_bayat');
     // ضغطة ثانية توقفه
     await NotificationService.preview(s, 'dl_jubouri_bayat');
@@ -58,6 +60,7 @@ void main() {
     await NotificationService.preview(s, 'tone_soft');
     final c = calls.singleWhere((c) => c.method == 'previewSound');
     expect((c.arguments as Map)['file'], 'tone_soft');
+    expect((c.arguments as Map)['fade'], isFalse);
     expect(SystemService.previewing.value, 'tone_soft');
   });
 
@@ -124,7 +127,7 @@ void main() {
   );
 
   test(
-    'تنزيل جديد: الفجر أذان IANT والباقي التكبير؛ اللي عنده التطبيق يبقى على أذانه',
+    'الفجر أذان IANT والباقي التكبير، للجديد واللي عنده التطبيق وما اختار؛ اللي اختار يبقى',
     () async {
       SharedPreferences.setMockInitialValues({});
       final fresh = SettingsService(await SharedPreferences.getInstance());
@@ -137,8 +140,8 @@ void main() {
         'prayerSounds': '{"asr":"tone_nay"}',
       });
       final old = SettingsService(await SharedPreferences.getInstance());
-      expect(old.prayerSound('fajr'), 'adhan_fajr');
-      expect(old.prayerSound('dhuhr'), 'adhan_calm');
+      expect(old.prayerSound('fajr'), 'adhan_fajr_iant');
+      expect(old.prayerSound('dhuhr'), 'adhan_takbeer');
       expect(old.prayerSound('asr'), 'tone_nay');
     },
   );
@@ -166,4 +169,41 @@ void main() {
       expect(find.byKey(const ValueKey('takbeer_add')), findsNothing);
     },
   );
+
+  test(
+    'أذان منزّل قديم (WAV الكبير) ينبدّل بملفه الأصلي ويبقى اختيار الصلاة عليه',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'onboardingDone': true,
+        'customSounds':
+            '[{"id":"dl_amin_fajr","name":"Amin","uri":"content://media/7"}]',
+        'prayerSounds': '{"fajr":"dl_amin_fajr"}',
+      });
+      final s = SettingsService(await SharedPreferences.getInstance());
+      expect(s.customSounds.single['v2'], isNull);
+      await s.replaceCustomSoundUri('dl_amin_fajr', 'content://media/9');
+      expect(s.customSounds.single['uri'], 'content://media/9');
+      expect(s.customSounds.single['v2'], '1');
+      expect(s.prayerSound('fajr'), 'dl_amin_fajr');
+      // الجديد ينحفظ v2 من أول مرة، فما ينزل مرة ثانية
+      await s.addCustomSound('dl_x', 'x', 'content://media/3', v2: true);
+      expect(s.customSounds.last['v2'], '1');
+    },
+  );
+
+  test('بدون واي فاي: ما ينزل شي للتبديل', () async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(ch, (c) async {
+          calls.add(c);
+          return c.method == 'onWifi' ? false : true;
+        });
+    SharedPreferences.setMockInitialValues({
+      'customSounds':
+          '[{"id":"dl_amin_fajr","name":"Amin","uri":"content://media/7"}]',
+    });
+    final s = SettingsService(await SharedPreferences.getInstance());
+    await AdhanDownloads.shrinkOldDownloads(s);
+    expect(s.customSounds.single['uri'], 'content://media/7');
+    expect(calls.where((c) => c.method == 'importAdhanFile'), isEmpty);
+  });
 }

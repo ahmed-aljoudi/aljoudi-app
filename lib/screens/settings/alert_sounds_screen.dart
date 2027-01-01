@@ -512,7 +512,8 @@ class _DownloadableAdhans extends StatelessWidget {
   Future<void> _download(BuildContext context, DownloadableAdhan a) async {
     final s = AppScope.read(context);
     await PlayerService.stop();
-    final ok = await AdhanDownloads.download(s, a, fade: true);
+    // الملف الأصلي مثل ما هو (MP3)، والبداية الهادئة وقت التشغيل
+    final ok = await AdhanDownloads.download(s, a);
     if (!context.mounted) return;
     if (!ok) {
       showSnack(context, context.tr('dl_adhan_failed'));

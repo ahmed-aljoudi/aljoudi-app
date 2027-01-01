@@ -718,6 +718,8 @@ class NotificationService {
                   't': tm.millisecondsSinceEpoch,
                   'file': ?sound.file,
                   'uri': ?sound.uri,
+                  // الأذان المنزّل: بدايته هادئة وتعلى بالتدريج (٨ ثواني)
+                  if (sound.id.startsWith('dl_')) 'fade': true,
                   'loud': loud,
                   'title': title,
                   'body': body,
@@ -1209,6 +1211,7 @@ class NotificationService {
         uri: sound.uri,
         file: sound.uri == null ? sound.file : null,
         loud: s.loudAlerts,
+        fade: sound.id.startsWith('dl_'),
       );
       if (ok) return;
     }

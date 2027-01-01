@@ -308,6 +308,8 @@ class AdhanService : Service() {
             mp.setVolume(vol, vol)
             mp.start()
             player = mp
+            // الأذان المنزّل محفوظ بملفه الأصلي: بدايته الهادئة هنا وقت التشغيل
+            if (a.optBoolean("fade")) Fade.rampUp(mp, vol) { player === mp }
             true
         } catch (e: Exception) {
             false

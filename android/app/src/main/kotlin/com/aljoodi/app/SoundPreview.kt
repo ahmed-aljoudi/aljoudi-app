@@ -16,7 +16,7 @@ object SoundPreview {
     private var current: String? = null
 
     /** يرجّع true إذا بدأ يشتغل أو وقف، وfalse إذا ما كدر يشغّله */
-    fun toggle(ctx: Context, uri: String, file: String, loud: Boolean): Boolean {
+    fun toggle(ctx: Context, uri: String, file: String, loud: Boolean, fade: Boolean = false): Boolean {
         val key = if (uri.isNotEmpty()) uri else file
         if (key.isEmpty()) return false
         if (player != null && current == key) {
@@ -51,6 +51,7 @@ object SoundPreview {
             mp.start()
             player = mp
             current = key
+            if (fade) Fade.rampUp(mp, 1f) { player === mp }
             true
         } catch (e: Exception) {
             stop()
