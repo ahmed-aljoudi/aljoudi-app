@@ -120,7 +120,13 @@ void main() {
       await tapKey(t, 'home_heart');
       expect(find.byType(HeartScreen), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('heart_sad')));
-      await t.pump(const Duration(milliseconds: 300));
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(HeartStateScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('heart_ayah_12:86')), findsOneWidget);
+      await back(t);
+      expect(find.byType(HeartStateScreen), findsNothing);
       expect(find.byType(HeartScreen), findsOneWidget);
       await back(t);
       await tapKey(t, 'home_customize');

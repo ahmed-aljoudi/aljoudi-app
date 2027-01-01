@@ -50,7 +50,7 @@ void main() {
     'home': () => HomeScreen(onOpenTab: (_) {}),
     'home_custom': () => const HomeCustomizeScreen(),
     'heart': () => const HeartScreen(),
-    'heart_sad': () => const HeartScreen(initial: 2),
+    'heart_sad': () => const HeartStateScreen(index: 2),
     'journal': () => const JournalScreen(),
     'hifz_test': () => const HifzTestScreen(seed: 1),
     'goals': () => const GoalsScreen(),

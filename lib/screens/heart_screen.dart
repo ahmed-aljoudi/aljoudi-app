@@ -10,61 +10,132 @@ import '../widgets/mini_player.dart';
 
 /// «كيف حال قلبك اليوم؟» (أحمد ٣١ ك١: «اعتمدها»، والقائمة معتمدة كلها):
 /// يختار حاله، وتطلع له آيات وأدعية وحديث يطمّن، كلها ويا مصادرها.
-/// يفتح من زر بالرئيسية فوق «دعاء اليوم»، والزر مطفّى بالأصل.
-class HeartScreen extends StatefulWidget {
-  const HeartScreen({super.key, this.initial = 0});
-  final int initial;
+/// يفتح من زر بالرئيسية فوق «دعاء اليوم».
+/// أحمد ١ ك٢ ٢٠٢٧ (صور الاختيار ٢ و٣ و٤: «صح بس اول واحد لا»): أول صفحة
+/// الحالات التسع مربعات كبيرة، ومن يدوس حالة تنفتح صفحتها لحالها بيها
+/// الآيات، وبعدها الأدعية والأذكار، وبعدها الأحاديث ورا بعض، بدون أقسام
+/// يختار منها.
+class HeartScreen extends StatelessWidget {
+  const HeartScreen({super.key});
 
-  @override
-  State<HeartScreen> createState() => _HeartScreenState();
-}
-
-class _HeartScreenState extends State<HeartScreen> {
-  late int _i = widget.initial.clamp(0, kHeartStates.length - 1);
-
-  /// القسم داخل الحالة: ٠ آيات، ١ أدعية، ٢ أحاديث (أحمد ٣١ ك١: «سويها ايضا
-  /// بداخلها اقسام»)
-  int _tab = 0;
+  static const icons = <String, IconData>{
+    'worried': Icons.cloud_rounded,
+    'afraid': Icons.shield_moon_rounded,
+    'sad': Icons.water_drop_rounded,
+    'provision': Icons.savings_rounded,
+    'sick': Icons.healing_rounded,
+    'angry': Icons.local_fire_department_rounded,
+    'lethargic': Icons.battery_2_bar_rounded,
+    'repent': Icons.replay_rounded,
+    'grateful': Icons.wb_sunny_rounded,
+  };
 
   @override
   Widget build(BuildContext context) {
-    final st = kHeartStates[_i];
+    Widget cell(int i) {
+      final st = kHeartStates[i];
+      return Card(
+        margin: EdgeInsets.zero,
+        child: InkWell(
+          key: ValueKey('heart_${st.id}'),
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => HeartStateScreen(index: i))),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 118),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    icons[st.id] ?? Icons.favorite_rounded,
+                    size: 34,
+                    color: AppColors.primaryMid,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    context.tr('heart_${st.id}'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('heart_title'))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 24),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
         children: [
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            alignment: WrapAlignment.center,
-            children: [
-              for (var i = 0; i < kHeartStates.length; i++)
-                ChoiceChip(
-                  key: ValueKey('heart_${kHeartStates[i].id}'),
-                  label: Text(
-                    context.tr('heart_${kHeartStates[i].id}'),
-                    style: const TextStyle(fontSize: 16),
-                  ),
-                  selected: i == _i,
-                  onSelected: (_) => setState(() => _i = i),
+          for (var i = 0; i < kHeartStates.length; i += 2)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: cell(i)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: i + 1 < kHeartStates.length
+                          ? cell(i + 1)
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
                 ),
-            ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// صفحة حالة وحدة: الآيات، الأدعية والأذكار، الأحاديث، ورا بعض
+class HeartStateScreen extends StatelessWidget {
+  const HeartStateScreen({super.key, required this.index});
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = kHeartStates[index.clamp(0, kHeartStates.length - 1)];
+    return Scaffold(
+      bottomNavigationBar: const PlayerBar(),
+      appBar: JAppBar(title: Text(context.tr('heart_${st.id}'))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+        children: [
+          _Head(
+            key: const ValueKey('heart_head_ayat'),
+            icon: Icons.menu_book_rounded,
+            label: context.tr('heart_ayat'),
+            count: st.ayat.length,
           ),
-          const SizedBox(height: 12),
-          _Tabs(
-            tab: _tab,
-            counts: [st.ayat.length, st.duas.length, st.hadith.length],
-            onTap: (t) => setState(() => _tab = t),
+          for (final (s, a) in st.ayat) _AyahCard(surah: s, ayah: a),
+          _Head(
+            key: const ValueKey('heart_head_duas'),
+            icon: Icons.volunteer_activism,
+            label: context.tr('heart_duas'),
+            count: st.duas.length,
           ),
-          const SizedBox(height: 6),
-          if (_tab == 0)
-            for (final (s, a) in st.ayat) _AyahCard(surah: s, ayah: a)
-          else if (_tab == 1)
-            for (final d in st.duas) _TextCard(item: d)
-          else
-            for (final h in st.hadith) _TextCard(item: h, hadith: true),
+          for (final d in st.duas) _TextCard(item: d),
+          _Head(
+            key: const ValueKey('heart_head_hadith'),
+            icon: Icons.format_quote_rounded,
+            label: context.tr('heart_hadith'),
+            count: st.hadith.length,
+          ),
+          for (final h in st.hadith) _TextCard(item: h, hadith: true),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 14, 8, 0),
             child: Text(
@@ -73,6 +144,45 @@ class _HeartScreenState extends State<HeartScreen> {
               style: TextStyle(fontSize: 13.5, color: AppColors.textSoft),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// عنوان صغير فوق كل نوع، ويا عدده
+class _Head extends StatelessWidget {
+  const _Head({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.count,
+  });
+  final IconData icon;
+  final String label;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 16, 6, 6),
+      child: Row(
+        children: [
+          Icon(icon, color: AppColors.primaryMid, size: 24),
+          const SizedBox(width: 8),
+          Flexible(
+            flex: 3,
+            child: Text(
+              '$label (${context.num(count)})',
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: Divider(color: AppColors.primarySoft, thickness: 2)),
         ],
       ),
     );
@@ -207,81 +317,6 @@ class HeartHomeButton extends StatelessWidget {
           style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
         ),
         onPressed: onTap,
-      ),
-    );
-  }
-}
-
-/// ثلاث أقسام داخل الحالة، كل واحد بعدده
-class _Tabs extends StatelessWidget {
-  const _Tabs({required this.tab, required this.counts, required this.onTap});
-  final int tab;
-  final List<int> counts;
-  final ValueChanged<int> onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    const icons = [
-      Icons.menu_book_rounded,
-      Icons.volunteer_activism,
-      Icons.format_quote_rounded,
-    ];
-    const keys = ['heart_ayat', 'heart_duas', 'heart_hadith'];
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: AppColors.primarySoft,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          for (var i = 0; i < 3; i++)
-            Expanded(
-              child: GestureDetector(
-                key: ValueKey('heart_tab_$i'),
-                onTap: () => onTap(i),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 9,
-                    horizontal: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: i == tab ? AppColors.primary : Colors.transparent,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        icons[i],
-                        size: 22,
-                        color: i == tab
-                            ? AppColors.white
-                            : AppColors.primaryMid,
-                      ),
-                      const SizedBox(height: 3),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          '${context.tr(keys[i])} (${context.num(counts[i])})',
-                          maxLines: 1,
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: i == tab
-                                ? AppColors.white
-                                : AppColors.primary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-        ],
       ),
     );
   }

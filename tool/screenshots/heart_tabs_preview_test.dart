@@ -151,41 +151,40 @@ void main() {
     tmp = Directory.systemTemp.createTempSync('gap');
     PathProviderPlatform.instance = _Paths(tmp.path);
   });
-  for (final tab in [0, 1, 2]) {
-    testWidgets('heart tab $tab', (t) async {
-      await shot(
-        t,
-        'heart_tab_$tab',
-        {'colorTheme': 'teal', 'language': 'ar'},
-        const HeartScreen(),
-        size: const Size(387, 3000),
-        before: (t) async {
-          await t.tap(find.byKey(ValueKey('heart_tab_$tab')));
-          await t.pump(const Duration(milliseconds: 400));
-        },
-      );
-    });
-  }
-  testWidgets('heart 320 hadith', (t) async {
+  testWidgets('heart grid', (t) async {
     await shot(
       t,
-      'heart_320_hadith',
+      'heart_grid',
       {'colorTheme': 'teal', 'language': 'ar'},
-      const HeartScreen(initial: 1),
-      size: const Size(320, 3000),
-      before: (t) async {
-        await t.tap(find.byKey(const ValueKey('heart_tab_2')));
-        await t.pump(const Duration(milliseconds: 400));
-      },
+      const HeartScreen(),
+      size: const Size(387, 820),
     );
   });
-  testWidgets('heart en', (t) async {
+  testWidgets('heart afraid page', (t) async {
     await shot(
       t,
-      'heart_en',
+      'heart_afraid',
+      {'colorTheme': 'teal', 'language': 'ar'},
+      const HeartStateScreen(index: 1),
+      size: const Size(387, 2700),
+    );
+  });
+  testWidgets('heart 320 en grid', (t) async {
+    await shot(
+      t,
+      'heart_320_en',
       {'colorTheme': 'teal', 'language': 'en'},
       const HeartScreen(),
-      size: const Size(387, 2000),
+      size: const Size(320, 720),
+    );
+  });
+  testWidgets('home prayer times aligned', (t) async {
+    await shot(
+      t,
+      'home_times',
+      {'colorTheme': 'teal', 'language': 'ar', 'homeAllShown1173': true},
+      null,
+      size: const Size(387, 1500),
     );
   });
 }

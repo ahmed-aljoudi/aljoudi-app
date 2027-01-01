@@ -552,8 +552,12 @@ class _PrayerList extends StatelessWidget {
           ),
           // ١ ك٢ ٢٠٢٧ (فحص أصغر تلفون): الوقت بنظام ١٢ ساعة (AM/PM) كان يطلع
           // برّا الصف ٢٢ نقطة على عرض 320 باللغات اللاتينية. هسه يصغر بداله.
-          Flexible(
+          // أحمد ١ ك٢ ٢٠٢٧ («الفجر بقياس يختلف»): «ص» أعرض من «م»، فكان جرس
+          // الفجر يطلع بمكان غير عن باقي الأجراس. هسه مكان الوقت ثابت لكل
+          // الصفوف، والوقت لازك بالجرس، والأجراس كلها بعمود واحد.
+          Expanded(
             child: FittedBox(
+              key: Key('prayer_time_${p.key}'),
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerEnd,
               child: Text(
@@ -567,7 +571,7 @@ class _PrayerList extends StatelessWidget {
               ),
             ),
           ),
-          if (p.isPrayer) _bell(context, p) else const SizedBox(width: 44),
+          if (p.isPrayer) _bell(context, p) else const SizedBox(width: 48),
         ],
       ),
     );

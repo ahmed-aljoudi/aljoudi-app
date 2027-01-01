@@ -145,42 +145,53 @@ void main() {
     expect(s.heartOn, isTrue);
   });
 
-  testWidgets('pick a state shows its ayat', (t) async {
+  testWidgets('الحالات مربعات؛ من يدوس حالة تنفتح صفحتها بآياتها', (t) async {
     SharedPreferences.setMockInitialValues({});
     final s = SettingsService(await SharedPreferences.getInstance());
     await t.pumpWidget(app(s, const HeartScreen()));
-    expect(find.byKey(const ValueKey('heart_ayah_94:5')), findsOneWidget);
+    for (final st in kHeartStates) {
+      expect(find.byKey(ValueKey('heart_${st.id}')), findsOneWidget);
+    }
+    expect(find.byKey(const ValueKey('heart_ayah_94:5')), findsNothing);
     await t.tap(find.byKey(const ValueKey('heart_angry')));
-    await t.pump();
+    await t.pumpAndSettle();
+    expect(find.byType(HeartStateScreen), findsOneWidget);
     expect(find.byKey(const ValueKey('heart_ayah_3:134')), findsOneWidget);
     expect(find.byKey(const ValueKey('heart_ayah_94:5')), findsNothing);
   });
 
   testWidgets(
-    'داخل كل حالة ٣ أقسام: آيات، أدعية، أحاديث، والحديث ويا رابط مصدره',
+    'صفحة الحالة وحدة: آيات ثم أدعية وأذكار ثم أحاديث، بدون أقسام تختار منها',
     (t) async {
       SharedPreferences.setMockInitialValues({});
       final s = SettingsService(await SharedPreferences.getInstance());
-      await t.pumpWidget(app(s, const HeartScreen()));
-      expect(find.byKey(const ValueKey('heart_ayah_94:6')), findsOneWidget);
-      await t.tap(find.byKey(const ValueKey('heart_tab_1')));
-      await t.pump(const Duration(milliseconds: 300));
+      await t.pumpWidget(app(s, const HeartStateScreen(index: 0)));
+      expect(find.byKey(const ValueKey('heart_tab_1')), findsNothing);
+      expect(find.byKey(const ValueKey('heart_head_ayat')), findsOneWidget);
+      expect(find.byKey(const ValueKey('heart_ayah_94:5')), findsOneWidget);
+      // الترتيب بالنزول فقط: الآيات، بعدها الأدعية والأذكار، بعدها الأحاديث
+      final duasHead = find.byKey(const ValueKey('heart_head_duas'));
+      await t.scrollUntilVisible(duasHead, 300);
+      final dua = find.textContaining('مِنَ الْهَمِّ وَالْحَزَنِ');
+      await t.scrollUntilVisible(dua, 300);
+      expect(dua, findsOneWidget);
+      final hadHead = find.byKey(const ValueKey('heart_head_hadith'));
+      await t.scrollUntilVisible(hadHead, 300);
       expect(find.byKey(const ValueKey('heart_ayah_94:5')), findsNothing);
-      expect(find.textContaining('مِنَ الْهَمِّ وَالْحَزَنِ'), findsOneWidget);
-      await t.tap(find.byKey(const ValueKey('heart_tab_2')));
-      await t.pump(const Duration(milliseconds: 300));
-      expect(
-        find.byKey(
-          const ValueKey('heart_src_https://islamenc.com/ar/enc/101/card/7943'),
-        ),
-        findsOneWidget,
+      final src = find.byKey(
+        const ValueKey('heart_src_https://islamenc.com/ar/enc/101/card/7943'),
       );
-      // تبقى بنفس القسم لما يبدّل الحالة
-      await t.tap(find.byKey(const ValueKey('heart_angry')));
-      await t.pump(const Duration(milliseconds: 300));
-      final hilm = find.textContaining('الْحِلْمُ');
-    await t.scrollUntilVisible(hilm, 300);
-    expect(hilm, findsOneWidget);
+      await t.scrollUntilVisible(src, 300);
+      expect(src, findsOneWidget);
     },
   );
+
+  test('كل حالة بيها آيات وأدعية وأحاديث', () {
+    for (final st in kHeartStates) {
+      expect(st.ayat, isNotEmpty, reason: st.id);
+      expect(st.duas, isNotEmpty, reason: st.id);
+      expect(st.hadith, isNotEmpty, reason: st.id);
+      expect(HeartScreen.icons.containsKey(st.id), isTrue, reason: st.id);
+    }
+  });
 }
