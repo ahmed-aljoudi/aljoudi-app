@@ -214,6 +214,21 @@ void main() {
             reason: '${st.id} $s:$a',
           );
         }
+        // دعاء من القرآن: نصه حرفيًا من مصحف الجودي (مثل ما يطلع بالشاشة)
+        for (final h in st.duas) {
+          final m = RegExp(r'سورة (\S+): (\S+)').firstMatch(h.source);
+          if (m == null) continue;
+          final text = h.text.replaceAll(RegExp(r'[.،]$'), '');
+          final all = [
+            for (var su = 1; su <= 114; su++)
+              for (var a = 1; a <= QuranService.surah(su).ayahCount; a++)
+                if (QuranService.joinMarks(
+                  QuranService.verse(su, a),
+                ).contains(text))
+                  '$su:$a',
+          ];
+          expect(all, isNotEmpty, reason: '${st.id}: ${h.source}');
+        }
         for (final h in [...st.duas, ...st.hadith]) {
           expect(h.source, isNotEmpty, reason: h.text);
           if (h.url != null) {
