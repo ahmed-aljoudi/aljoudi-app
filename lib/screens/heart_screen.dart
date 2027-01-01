@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/heart_states.dart';
+import '../data/wish_states.dart';
 import '../l10n/strings.dart';
 import '../services/quran_service.dart';
 import '../services/share_service.dart';
@@ -16,7 +17,14 @@ import '../widgets/mini_player.dart';
 /// الآيات، وبعدها الأدعية والأذكار، وبعدها الأحاديث ورا بعض، بدون أقسام
 /// يختار منها.
 class HeartScreen extends StatelessWidget {
-  const HeartScreen({super.key});
+  const HeartScreen({super.key, this.wishes = false});
+
+  /// أحمد ١ ك٢ ٢٠٢٧: «ماذا تتمنى من الله اليوم؟» قسم لحاله بنفس الشكل،
+  /// حاجاته بمربعات ومن يدوس وحدة تنفتح صفحتها.
+  final bool wishes;
+
+  List<HeartState> get _states => wishes ? kWishStates : kHeartStates;
+  String get _prefix => wishes ? 'wish_' : 'heart_';
 
   /// أحمد ١ ك٢ ٢٠٢٧: «كل شي بيها صورة حلوة... ملونة»: كل حالة أيقونة
   /// تناسب معناها، بلون خاص بيها ودائرة فاتحة وراها.
@@ -32,18 +40,47 @@ class HeartScreen extends StatelessWidget {
     'grateful': (Icons.wb_sunny_rounded, Color(0xFFF0A81C)),
   };
 
+  /// أيقونة ولون لكل حاجة (أحمد: «السفر علامة الطيارة، عدالة ميزان...»)
+  static const wishIcons = <String, (IconData, Color)>{
+    'nar': (Icons.health_and_safety_rounded, Color(0xFFD9534F)),
+    'janna': (Icons.park_rounded, Color(0xFF2E9E6A)),
+    'khatima': (Icons.hourglass_bottom_rounded, Color(0xFF7D6BB8)),
+    'hidaya': (Icons.explore_rounded, Color(0xFF2F8FB0)),
+    'hubb': (Icons.favorite_rounded, Color(0xFFD65A86)),
+    'quran': (Icons.menu_book_rounded, Color(0xFF2E7D5B)),
+    'ilm': (Icons.school_rounded, Color(0xFF3B6FC4)),
+    'dayn': (Icons.account_balance_wallet_rounded, Color(0xFF9A6A3A)),
+    'baraka': (Icons.spa_rounded, Color(0xFF4FA35A)),
+    'qarar': (Icons.alt_route_rounded, Color(0xFF5C7CBA)),
+    'zawaj': (Icons.diamond_rounded, Color(0xFFC77DBA)),
+    'dhurriya': (Icons.child_care_rounded, Color(0xFFE59A3C)),
+    'sakina': (Icons.home_rounded, Color(0xFF3FA39B)),
+    'islah': (Icons.handshake_rounded, Color(0xFFCF8A3A)),
+    'walidayn': (Icons.family_restroom_rounded, Color(0xFFB5656A)),
+    'safar': (Icons.flight_rounded, Color(0xFF3F8FD1)),
+    'adl': (Icons.balance_rounded, Color(0xFF6B7A8F)),
+    'waqt': (Icons.schedule_rounded, Color(0xFFD69A2D)),
+    'fitan': (Icons.gpp_good_rounded, Color(0xFF4A6FA5)),
+    'khuluq': (Icons.sentiment_satisfied_alt_rounded, Color(0xFFE0A23B)),
+    'qalb': (Icons.self_improvement_rounded, Color(0xFFC0546A)),
+  };
+
   @override
   Widget build(BuildContext context) {
+    final states = _states;
+    final iconMap = wishes ? wishIcons : icons;
     Widget cell(int i) {
-      final st = kHeartStates[i];
+      final st = states[i];
       return Card(
         margin: EdgeInsets.zero,
         child: InkWell(
-          key: ValueKey('heart_${st.id}'),
+          key: ValueKey('$_prefix${st.id}'),
           borderRadius: BorderRadius.circular(16),
-          onTap: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => HeartStateScreen(index: i))),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => HeartStateScreen(index: i, wishes: wishes),
+            ),
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 84),
             child: Padding(
@@ -54,7 +91,7 @@ class HeartScreen extends StatelessWidget {
                   Builder(
                     builder: (_) {
                       final (ic, col) =
-                          icons[st.id] ??
+                          iconMap[st.id] ??
                           (Icons.favorite_rounded, AppColors.primaryMid);
                       return Container(
                         width: 44,
@@ -69,7 +106,7 @@ class HeartScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    context.tr('heart_${st.id}'),
+                    context.tr('$_prefix${st.id}'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 14.5,
@@ -87,12 +124,14 @@ class HeartScreen extends StatelessWidget {
 
     return Scaffold(
       bottomNavigationBar: const PlayerBar(),
-      appBar: JAppBar(title: Text(context.tr('heart_title'))),
+      appBar: JAppBar(
+        title: Text(context.tr(wishes ? 'wish_title' : 'heart_title')),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 14, 12, 24),
         children: [
           // أحمد ١ ك٢ ٢٠٢٧ («صغر مربع الاقسام»): ثلاث بالصف بدل اثنين
-          for (var i = 0; i < kHeartStates.length; i += 3)
+          for (var i = 0; i < states.length; i += 3)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: IntrinsicHeight(
@@ -102,7 +141,7 @@ class HeartScreen extends StatelessWidget {
                     for (var j = i; j < i + 3; j++) ...[
                       if (j > i) const SizedBox(width: 10),
                       Expanded(
-                        child: j < kHeartStates.length
+                        child: j < states.length
                             ? cell(j)
                             : const SizedBox.shrink(),
                       ),
@@ -119,15 +158,19 @@ class HeartScreen extends StatelessWidget {
 
 /// صفحة حالة وحدة: الآيات، الأدعية والأذكار، الأحاديث، ورا بعض
 class HeartStateScreen extends StatelessWidget {
-  const HeartStateScreen({super.key, required this.index});
+  const HeartStateScreen({super.key, required this.index, this.wishes = false});
   final int index;
+  final bool wishes;
 
   @override
   Widget build(BuildContext context) {
-    final st = kHeartStates[index.clamp(0, kHeartStates.length - 1)];
+    final states = wishes ? kWishStates : kHeartStates;
+    final st = states[index.clamp(0, states.length - 1)];
     return Scaffold(
       bottomNavigationBar: const PlayerBar(),
-      appBar: JAppBar(title: Text(context.tr('heart_${st.id}'))),
+      appBar: JAppBar(
+        title: Text(context.tr('${wishes ? 'wish_' : 'heart_'}${st.id}')),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
         children: [
@@ -312,27 +355,78 @@ class _TextCard extends StatelessWidget {
   }
 }
 
-/// زر الرئيسية فوق «دعاء اليوم»
+/// مستطيل الرئيسية فوق «دعاء اليوم»: «كيف حال قلبك اليوم؟» وجواته
+/// «ماذا تتمنى من الله اليوم؟» (أحمد ١ ك٢ ٢٠٢٧: «نفس المستطيل»، بأيقونة
+/// يدين الدعاء).
 class HeartHomeButton extends StatelessWidget {
-  const HeartHomeButton({super.key, required this.onTap});
+  const HeartHomeButton({super.key, required this.onTap, required this.onWish});
   final VoidCallback onTap;
+  final VoidCallback onWish;
 
   @override
   Widget build(BuildContext context) {
+    Widget row(
+      Key key,
+      IconData icon,
+      Color color,
+      String label,
+      VoidCallback f,
+    ) => InkWell(
+      key: key,
+      onTap: f,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          child: Row(
+            children: [
+              Icon(icon, color: color, size: 26),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: AppColors.primaryMid),
+            ],
+          ),
+        ),
+      ),
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-      child: OutlinedButton.icon(
-        key: const ValueKey('home_heart'),
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size.fromHeight(54),
-          side: BorderSide(color: AppColors.primaryMid, width: 1.4),
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.primaryMid, width: 1.4),
         ),
-        icon: const Icon(Icons.favorite_rounded, color: Color(0xFFC0546A)),
-        label: Text(
-          context.tr('heart_title'),
-          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            children: [
+              row(
+                const ValueKey('home_heart'),
+                Icons.favorite_rounded,
+                const Color(0xFFC0546A),
+                context.tr('heart_title'),
+                onTap,
+              ),
+              Divider(height: 1, color: AppColors.primarySoft),
+              row(
+                const ValueKey('home_wish'),
+                Icons.volunteer_activism,
+                const Color(0xFF8E6BBF),
+                context.tr('wish_title'),
+                onWish,
+              ),
+            ],
+          ),
         ),
-        onPressed: onTap,
       ),
     );
   }

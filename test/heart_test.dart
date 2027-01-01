@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'package:aljoodi/data/heart_states.dart';
+import 'package:aljoodi/data/wish_states.dart';
 import 'package:aljoodi/l10n/strings.dart';
 import 'package:aljoodi/screens/heart_screen.dart';
 import 'package:aljoodi/screens/settings/home_customize_screen.dart';
@@ -194,4 +195,57 @@ void main() {
       expect(HeartScreen.icons.containsKey(st.id), isTrue, reason: st.id);
     }
   });
+
+  test(
+    '«ماذا تتمنى من الله اليوم؟»: كل حاجة بيها آيات وأدعية وأحاديث وأيقونة',
+    () {
+      expect(kWishStates.length, 21);
+      final ids = <String>{};
+      for (final st in kWishStates) {
+        expect(ids.add(st.id), isTrue, reason: 'مكررة ${st.id}');
+        expect(st.ayat.length, greaterThanOrEqualTo(3), reason: st.id);
+        expect(st.duas, isNotEmpty, reason: st.id);
+        expect(st.hadith, isNotEmpty, reason: st.id);
+        expect(HeartScreen.wishIcons.containsKey(st.id), isTrue, reason: st.id);
+        for (final (s, a) in st.ayat) {
+          expect(
+            QuranService.verse(s, a),
+            isNotEmpty,
+            reason: '${st.id} $s:$a',
+          );
+        }
+        for (final h in [...st.duas, ...st.hadith]) {
+          expect(h.source, isNotEmpty, reason: h.text);
+          if (h.url != null) {
+            expect(h.url, startsWith('https://islamenc.com/ar/enc/101/card/'));
+            expect(h.source, contains('موسوعة الأحاديث النبوية'));
+          }
+        }
+      }
+    },
+  );
+
+  testWidgets(
+    'مستطيل الرئيسية بي الاثنين، و«ماذا تتمنى» تفتح حاجاتها وصفحتها',
+    (t) async {
+      SharedPreferences.setMockInitialValues({});
+      final s = SettingsService(await SharedPreferences.getInstance());
+      var wish = 0;
+      await t.pumpWidget(
+        app(s, HeartHomeButton(onTap: () {}, onWish: () => wish++)),
+      );
+      expect(find.byKey(const ValueKey('home_heart')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('home_wish')));
+      expect(wish, 1);
+      await t.pumpWidget(app(s, const HeartScreen(wishes: true)));
+      for (final st in kWishStates.take(6)) {
+        expect(find.byKey(ValueKey('wish_${st.id}')), findsOneWidget);
+      }
+      expect(find.byKey(const ValueKey('heart_worried')), findsNothing);
+      await t.tap(find.byKey(const ValueKey('wish_nar')));
+      await t.pumpAndSettle();
+      expect(find.byType(HeartStateScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('heart_ayah_3:185')), findsOneWidget);
+    },
+  );
 }

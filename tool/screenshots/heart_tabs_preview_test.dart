@@ -187,4 +187,22 @@ void main() {
       size: const Size(387, 1500),
     );
   });
+  testWidgets('wish grid', (t) async {
+    await shot(
+      t,
+      'wish_grid',
+      {'colorTheme': 'teal', 'language': 'ar'},
+      const HeartScreen(wishes: true),
+      size: const Size(387, 1000),
+    );
+  });
+  testWidgets('wish safar', (t) async {
+    await shot(
+      t,
+      'wish_safar',
+      {'colorTheme': 'teal', 'language': 'ar'},
+      const HeartStateScreen(index: 15, wishes: true),
+      size: const Size(387, 2400),
+    );
+  });
 }

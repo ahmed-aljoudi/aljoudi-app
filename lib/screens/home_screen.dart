@@ -165,7 +165,10 @@ class _HomeScreenState extends State<HomeScreen> {
             _TodayCard(onTap: () => _push(const TodayScreen())),
           // أحمد ٣١ ك١: «كيف حال قلبك اليوم؟» فوق «دعاء اليوم»، اختياري
           if (s.heartOn)
-            HeartHomeButton(onTap: () => _push(const HeartScreen())),
+            HeartHomeButton(
+              onTap: () => _push(const HeartScreen()),
+              onWish: () => _push(const HeartScreen(wishes: true)),
+            ),
           if (!s.homeHidden.contains('card_dua')) ...[
             SectionTitle(
               context.tr('home_daily_dua'),
