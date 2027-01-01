@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -203,6 +205,66 @@ class SystemService {
     if (!android) return;
     try {
       await _channel.invokeMethod('deleteSound', {'uri': uri});
+    } catch (_) {}
+  }
+
+  // ---------- «اسمعه»: الصوت نفسه بمشغّل التطبيق ----------
+
+  /// الصوت اللي دا يشتغل هسه بزر «اسمعه» (null = ماكو شي شغّال)
+  static final ValueNotifier<String?> previewing = ValueNotifier(null);
+  static Timer? _previewWatch;
+
+  /// يشغّل الأذان أو النغمة بنفس مشغّل الأذان (مو إشعار تجربة).
+  /// ضغطة ثانية على نفس الصوت توقفه. يرجّع false إذا ما كدر يشغّله.
+  static Future<bool> previewSound({
+    required String id,
+    String? uri,
+    String? file,
+    bool loud = false,
+  }) async {
+    if (!android || (uri == null && file == null)) return false;
+    final was = previewing.value;
+    try {
+      final ok = await _channel.invokeMethod<bool>('previewSound', {
+        'uri': uri ?? '',
+        'file': file ?? '',
+        'loud': loud,
+      });
+      if (ok != true) {
+        previewing.value = null;
+        return false;
+      }
+      previewing.value = was == id ? null : id;
+      _previewWatch?.cancel();
+      if (previewing.value != null) {
+        _previewWatch = Timer.periodic(const Duration(seconds: 1), (t) async {
+          bool on;
+          try {
+            on = await _channel.invokeMethod<bool>('previewPlaying') ?? false;
+          } catch (_) {
+            on = false;
+          }
+          if (!on) {
+            t.cancel();
+            previewing.value = null;
+          }
+        });
+      }
+      return true;
+    } catch (_) {
+      previewing.value = null;
+      return false;
+    }
+  }
+
+  /// يوقف «اسمعه» (لما يختار صوت أو يطلع من الصفحة)
+  static Future<void> stopPreview() async {
+    _previewWatch?.cancel();
+    if (previewing.value == null) return;
+    previewing.value = null;
+    if (!android) return;
+    try {
+      await _channel.invokeMethod('stopPreview');
     } catch (_) {}
   }
 }

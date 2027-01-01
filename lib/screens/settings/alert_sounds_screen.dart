@@ -261,7 +261,6 @@ class AlertSoundsScreen extends StatelessWidget {
     bool allowSilent = true,
     bool fajr = false,
   }) {
-    final s = AppScope.read(context);
     final canImport = SystemService.android;
     final options = [
       for (final x in AlertSounds.all)
@@ -292,12 +291,7 @@ class AlertSoundsScreen extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (!x.isSilent && !kIsWeb)
-                      IconButton(
-                        tooltip: context.tr('preview_sound'),
-                        icon: const Icon(Icons.play_circle_outline),
-                        onPressed: () =>
-                            NotificationService.showTest(s, soundId: x.id),
-                      ),
+                      SoundPreviewButton(soundId: x.id),
                     if (x.id == current)
                       Icon(Icons.check_circle, color: AppColors.accent),
                   ],
@@ -314,209 +308,211 @@ class AlertSoundsScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ).whenComplete(SystemService.stopPreview);
   }
 
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    return Scaffold(
-      bottomNavigationBar: const PlayerBar(),
-      appBar: JAppBar(title: Text(context.tr('alert_sounds_title'))),
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 4),
-            child: Text(
-              context.tr('alert_sounds_intro'),
-              style: TextStyle(fontSize: 16, color: AppColors.textSoft),
-            ),
-          ),
-          const _VolumeCard(),
-          Card(
-            child: Column(
-              children: [
-                for (final p in PrayerName.values)
-                  if (p.isPrayer)
-                    ListTile(
-                      key: Key('sound_row_${p.key}'),
-                      selected: p.key == prayer,
-                      selectedTileColor: AppColors.accentSoft,
-                      // ٢٨ ك١ (أحمد «إي شيله»): الكتم بجرس الرئيسية بس،
-                      // وهنا يبقى «صامت» و«هزاز» بالاختيار.
-                      title: Text(
-                        context.prayer(p),
-                        style: const TextStyle(fontSize: 19),
-                      ),
-                      subtitle: Text(
-                        s.isPrayerMuted(p.key)
-                            ? soundName(context, 'vibrate')
-                            : soundName(context, s.prayerSound(p.key)),
-                      ),
-                      trailing: const GoChevron(),
-                      onTap: () async {
-                        final id = await pickSound(
-                          context,
-                          s.prayerSound(p.key),
-                          forPrayer: p.key,
-                        );
-                        if (id == null) return;
-                        await s.setPrayerSound(p.key, id);
-                        // الجرس انشال من هنا: اختيار صوت يرجّع الصلاة المكتومة
-                        // بجرس الرئيسية حتى ينسمع الصوت اللي اختاره
-                        if (!AlertSounds.byId(id).noSound &&
-                            s.isPrayerMuted(p.key)) {
-                          await s.setPrayerMuted(p.key, false);
-                        }
-                      },
-                    ),
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: OutlinedButton.icon(
-                    onPressed: () async {
-                      final id = await pickSound(
-                        context,
-                        s.prayerSound('dhuhr'),
-                        forPrayer: 'all',
-                      );
-                      if (id == null) return;
-                      await s.setAllPrayerSounds(id);
-                      final snd = AlertSounds.byId(id);
-                      if (!snd.noSound) {
-                        for (final k in kPrayerKeys) {
-                          if (snd.fajrOnly && k != 'fajr') continue;
-                          if (s.isPrayerMuted(k)) {
-                            await s.setPrayerMuted(k, false);
-                          }
-                        }
-                      }
-                    },
-                    icon: const Icon(Icons.done_all),
-                    label: Text(context.tr('same_sound_all')),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Card(
-            child: SwitchListTile(
-              secondary: Icon(Icons.volume_up, color: AppColors.primary),
-              title: Text(context.tr('loud_alerts')),
-              subtitle: Text(context.tr('loud_alerts_hint')),
-              value: s.loudAlerts,
-              onChanged: s.setLoudAlerts,
-            ),
-          ),
-          if (!kIsWeb)
+    return _StopPreviewOnExit(
+      child: Scaffold(
+        bottomNavigationBar: const PlayerBar(),
+        appBar: JAppBar(title: Text(context.tr('alert_sounds_title'))),
+        body: ListView(
+          padding: const EdgeInsets.only(bottom: 24),
+          children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
-              child: FilledButton.icon(
-                onPressed: () => NotificationService.showTest(s),
-                icon: const Icon(Icons.notifications),
-                label: Text(context.tr('test_alert')),
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 4),
+              child: Text(
+                context.tr('alert_sounds_intro'),
+                style: TextStyle(fontSize: 16, color: AppColors.textSoft),
               ),
             ),
-          if (SystemService.android)
+            const _VolumeCard(),
             Card(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  ListTile(
-                    leading: Icon(Icons.mosque, color: AppColors.primary),
-                    title: Text(
-                      context.tr('custom_adhan_title'),
-                      style: const TextStyle(fontSize: 19),
-                    ),
-                    subtitle: Text(context.tr('custom_adhan_intro')),
-                  ),
-                  // أصوات المستخدم، وأي أذان منزّل قديم انشال من القائمة (حتى يكدر يمسحه)
-                  for (final x in AlertSounds.custom)
-                    if (!x.id.startsWith('dl_') ||
-                        MediaConfig.downloadableAdhan(x.id.substring(3)) ==
-                            null)
+                  for (final p in PrayerName.values)
+                    if (p.isPrayer)
                       ListTile(
-                        leading: const Icon(Icons.music_note),
-                        title: Text(context.isAr ? x.nameAr : x.nameEn),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              tooltip: context.tr('preview_sound'),
-                              icon: const Icon(Icons.play_circle_outline),
-                              onPressed: () => NotificationService.showTest(
-                                s,
-                                soundId: x.id,
-                              ),
-                            ),
-                            IconButton(
-                              key: ValueKey('sound_delete_${x.id}'),
-                              tooltip: context.tr('custom_adhan_delete_title'),
-                              icon: Icon(
-                                Icons.delete_outline_rounded,
-                                color: AppColors.danger,
-                              ),
-                              onPressed: () => deleteCustom(context, x),
-                            ),
-                            PopupMenuButton<String>(
-                              onSelected: (v) async {
-                                if (v == 'fajr') {
-                                  await s.setCustomFajrOnly(x.id, !x.fajrOnly);
-                                } else if (v == 'rename') {
-                                  await _rename(context, x);
-                                }
-                              },
-                              itemBuilder: (ctx) => [
-                                CheckedPopupMenuItem(
-                                  value: 'fajr',
-                                  checked: x.fajrOnly,
-                                  child: Text(ctx.tr('custom_adhan_fajr_only')),
-                                ),
-                                PopupMenuItem(
-                                  value: 'rename',
-                                  child: Text(ctx.tr('custom_adhan_rename')),
-                                ),
-                              ],
-                            ),
-                          ],
+                        key: Key('sound_row_${p.key}'),
+                        selected: p.key == prayer,
+                        selectedTileColor: AppColors.accentSoft,
+                        // ٢٨ ك١ (أحمد «إي شيله»): الكتم بجرس الرئيسية بس،
+                        // وهنا يبقى «صامت» و«هزاز» بالاختيار.
+                        title: Text(
+                          context.prayer(p),
+                          style: const TextStyle(fontSize: 19),
                         ),
+                        subtitle: Text(
+                          s.isPrayerMuted(p.key)
+                              ? soundName(context, 'vibrate')
+                              : soundName(context, s.prayerSound(p.key)),
+                        ),
+                        trailing: const GoChevron(),
+                        onTap: () async {
+                          final id = await pickSound(
+                            context,
+                            s.prayerSound(p.key),
+                            forPrayer: p.key,
+                          );
+                          if (id == null) return;
+                          await s.setPrayerSound(p.key, id);
+                          // الجرس انشال من هنا: اختيار صوت يرجّع الصلاة المكتومة
+                          // بجرس الرئيسية حتى ينسمع الصوت اللي اختاره
+                          if (!AlertSounds.byId(id).noSound &&
+                              s.isPrayerMuted(p.key)) {
+                            await s.setPrayerMuted(p.key, false);
+                          }
+                        },
                       ),
                   Padding(
                     padding: const EdgeInsets.all(12),
                     child: OutlinedButton.icon(
-                      onPressed: () => importAdhan(context),
-                      icon: const Icon(Icons.audio_file),
-                      label: Text(context.tr('custom_adhan_add')),
+                      onPressed: () async {
+                        final id = await pickSound(
+                          context,
+                          s.prayerSound('dhuhr'),
+                          forPrayer: 'all',
+                        );
+                        if (id == null) return;
+                        await s.setAllPrayerSounds(id);
+                        final snd = AlertSounds.byId(id);
+                        if (!snd.noSound) {
+                          for (final k in kPrayerKeys) {
+                            if (snd.fajrOnly && k != 'fajr') continue;
+                            if (s.isPrayerMuted(k)) {
+                              await s.setPrayerMuted(k, false);
+                            }
+                          }
+                        }
+                      },
+                      icon: const Icon(Icons.done_all),
+                      label: Text(context.tr('same_sound_all')),
                     ),
                   ),
-                  if (!s.customSounds.any((c) => c['id'] == takbeerId) &&
-                      !AlertSounds.missingBuiltIn.contains('adhan_builtin'))
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                      child: OutlinedButton.icon(
-                        key: const ValueKey('takbeer_add'),
-                        onPressed: () => addTakbeer(context),
-                        icon: const Icon(Icons.campaign_outlined),
-                        label: Text(context.tr('takbeer_add')),
-                      ),
-                    ),
                 ],
               ),
             ),
-          if (!kIsWeb) const _BuiltInSoundsCard(),
-          if (SystemService.android &&
-              MediaConfig.downloadableAdhans.isNotEmpty)
-            const _DownloadableAdhans(),
-          if (AlertSounds.adhanVoices.isEmpty &&
-              MediaConfig.downloadableAdhans.isEmpty)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
-              child: Text(
-                context.tr('adhan_voices_soon'),
-                style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+            Card(
+              child: SwitchListTile(
+                secondary: Icon(Icons.volume_up, color: AppColors.primary),
+                title: Text(context.tr('loud_alerts')),
+                subtitle: Text(context.tr('loud_alerts_hint')),
+                value: s.loudAlerts,
+                onChanged: s.setLoudAlerts,
               ),
             ),
-        ],
+            if (!kIsWeb)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+                child: FilledButton.icon(
+                  onPressed: () => NotificationService.showTest(s),
+                  icon: const Icon(Icons.notifications),
+                  label: Text(context.tr('test_alert')),
+                ),
+              ),
+            if (SystemService.android)
+              Card(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ListTile(
+                      leading: Icon(Icons.mosque, color: AppColors.primary),
+                      title: Text(
+                        context.tr('custom_adhan_title'),
+                        style: const TextStyle(fontSize: 19),
+                      ),
+                      subtitle: Text(context.tr('custom_adhan_intro')),
+                    ),
+                    // أصوات المستخدم، وأي أذان منزّل قديم انشال من القائمة (حتى يكدر يمسحه)
+                    for (final x in AlertSounds.custom)
+                      if (!x.id.startsWith('dl_') ||
+                          MediaConfig.downloadableAdhan(x.id.substring(3)) ==
+                              null)
+                        ListTile(
+                          leading: const Icon(Icons.music_note),
+                          title: Text(context.isAr ? x.nameAr : x.nameEn),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SoundPreviewButton(soundId: x.id),
+                              IconButton(
+                                key: ValueKey('sound_delete_${x.id}'),
+                                tooltip: context.tr(
+                                  'custom_adhan_delete_title',
+                                ),
+                                icon: Icon(
+                                  Icons.delete_outline_rounded,
+                                  color: AppColors.danger,
+                                ),
+                                onPressed: () => deleteCustom(context, x),
+                              ),
+                              PopupMenuButton<String>(
+                                onSelected: (v) async {
+                                  if (v == 'fajr') {
+                                    await s.setCustomFajrOnly(
+                                      x.id,
+                                      !x.fajrOnly,
+                                    );
+                                  } else if (v == 'rename') {
+                                    await _rename(context, x);
+                                  }
+                                },
+                                itemBuilder: (ctx) => [
+                                  CheckedPopupMenuItem(
+                                    value: 'fajr',
+                                    checked: x.fajrOnly,
+                                    child: Text(
+                                      ctx.tr('custom_adhan_fajr_only'),
+                                    ),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'rename',
+                                    child: Text(ctx.tr('custom_adhan_rename')),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: OutlinedButton.icon(
+                        onPressed: () => importAdhan(context),
+                        icon: const Icon(Icons.audio_file),
+                        label: Text(context.tr('custom_adhan_add')),
+                      ),
+                    ),
+                    if (!s.customSounds.any((c) => c['id'] == takbeerId) &&
+                        !AlertSounds.missingBuiltIn.contains('adhan_builtin'))
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                        child: OutlinedButton.icon(
+                          key: const ValueKey('takbeer_add'),
+                          onPressed: () => addTakbeer(context),
+                          icon: const Icon(Icons.campaign_outlined),
+                          label: Text(context.tr('takbeer_add')),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            if (!kIsWeb) const _BuiltInSoundsCard(),
+            if (SystemService.android &&
+                MediaConfig.downloadableAdhans.isNotEmpty)
+              const _DownloadableAdhans(),
+            if (AlertSounds.adhanVoices.isEmpty &&
+                MediaConfig.downloadableAdhans.isEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+                child: Text(
+                  context.tr('adhan_voices_soon'),
+                  style: TextStyle(fontSize: 14, color: AppColors.textSoft),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -653,12 +649,7 @@ class _DownloadableAdhans extends StatelessWidget {
       trailing = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(
-            tooltip: context.tr('preview_sound'),
-            icon: const Icon(Icons.play_circle_outline),
-            onPressed: () =>
-                NotificationService.showTest(s, soundId: a.soundId),
-          ),
+          SoundPreviewButton(soundId: a.soundId),
           IconButton(
             key: ValueKey('dl_adhan_delete_${a.id}'),
             tooltip: context.tr('custom_adhan_delete_title'),
@@ -872,12 +863,7 @@ class _BuiltInSoundsCard extends StatelessWidget {
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton(
-                    tooltip: context.tr('preview_sound'),
-                    icon: const Icon(Icons.play_circle_outline),
-                    onPressed: () =>
-                        NotificationService.showTest(s, soundId: x.id),
-                  ),
+                  SoundPreviewButton(soundId: x.id),
                   IconButton(
                     key: ValueKey('sound_delete_${x.id}'),
                     tooltip: context.tr('sound_delete_title'),
@@ -908,4 +894,49 @@ class _BuiltInSoundsCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// يوقف «اسمع الصوت» لما يطلع من صفحة الأصوات
+class _StopPreviewOnExit extends StatefulWidget {
+  const _StopPreviewOnExit({required this.child});
+  final Widget child;
+
+  @override
+  State<_StopPreviewOnExit> createState() => _StopPreviewOnExitState();
+}
+
+class _StopPreviewOnExitState extends State<_StopPreviewOnExit> {
+  @override
+  void dispose() {
+    SystemService.stopPreview();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// زر «اسمع الصوت» بجنب كل أذان ونغمة: يشغّل الصوت نفسه داخل التطبيق
+/// (مو إشعار تجربة)، وضغطة ثانية توقفه. زر «تجربة التنبيه» يبقى مثل ما هو.
+class SoundPreviewButton extends StatelessWidget {
+  const SoundPreviewButton({super.key, required this.soundId});
+  final String soundId;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<String?>(
+    valueListenable: SystemService.previewing,
+    builder: (context, playing, _) {
+      final on = playing == soundId;
+      return IconButton(
+        key: ValueKey('sound_preview_$soundId'),
+        tooltip: context.tr(on ? 'player_stop' : 'preview_sound'),
+        icon: Icon(
+          on ? Icons.stop_circle_outlined : Icons.play_circle_outline,
+          color: on ? AppColors.accent : null,
+        ),
+        onPressed: () =>
+            NotificationService.preview(AppScope.read(context), soundId),
+      );
+    },
+  );
 }

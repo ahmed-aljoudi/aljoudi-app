@@ -170,6 +170,21 @@ class MainActivity : AudioServiceActivity() {
                             result
                         )
                         "makeTakbeer" -> makeTakbeer(result)
+                        // «اسمعه»: نشغّل الصوت بنفس مشغّل الأذان (مو بالإشعار)،
+                        // حتى اللي يسمعه هو نفسه اللي يطلع وقت الصلاة
+                        "previewSound" -> result.success(
+                            SoundPreview.toggle(
+                                this,
+                                call.argument<String>("uri") ?: "",
+                                call.argument<String>("file") ?: "",
+                                call.argument<Boolean>("loud") ?: false,
+                            )
+                        )
+                        "previewPlaying" -> result.success(SoundPreview.playing())
+                        "stopPreview" -> {
+                            SoundPreview.stop()
+                            result.success(true)
+                        }
                         "deleteSound" -> {
                             AdhanImporter.delete(this, call.argument<String>("uri") ?: "")
                             result.success(true)

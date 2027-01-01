@@ -140,6 +140,16 @@ class NotificationService {
         : AndroidScheduleMode.inexactAllowWhileIdle;
   }
 
+  /// رقم ثابت لنص (مو hashCode لأن هذا يتغيّر بين تشغيل وتشغيل)
+  static String _stableHash(String v) {
+    var h = 0x811c9dc5;
+    for (final c in v.codeUnits) {
+      h ^= c;
+      h = (h * 0x01000193) & 0xffffffff;
+    }
+    return h.toRadixString(36);
+  }
+
   /// تفاصيل التنبيه حسب الصوت المختار.
   /// بالأندرويد كل صوت له قناة خاصة (لأن صوت القناة ما يتغيّر بعد ما تنسوى).
   static NotificationDetails details(
@@ -150,7 +160,11 @@ class NotificationService {
     String channelSuffix = '',
   }) {
     final loudKey = loud && !sound.noSound ? '_alarm' : '';
-    final channelId = 'aljoodi_${sound.id}$loudKey$channelSuffix';
+    // صوت منزّل أو من الموبايل: رقم من عنوانه بالقناة، لأن قناة الأندرويد تحفظ
+    // أول صوت انسوت بيه؛ إذا المستخدم مسح الأذان ونزّله مرة ثانية، القناة
+    // القديمة تبقى على الملف الممسوح وتطلع جرس الموبايل بداله.
+    final uriKey = sound.uri == null ? '' : '_${_stableHash(sound.uri!)}';
+    final channelId = 'aljoodi_${sound.id}$uriKey$loudKey$channelSuffix';
     final channelName =
         '${Strings.get(lang, 'notif_channel')}: ${isArabicBase(lang) ? sound.nameAr : sound.nameEn}';
     final android = AndroidNotificationDetails(
@@ -689,7 +703,15 @@ class NotificationService {
             final title = iftarNow
                 ? t('notif_iftar_title')
                 : t('notif_adhan_title', {'prayer': name});
-            if (byApp && !muted && !sound.noSound) {
+            // الأذان المنزّل أو من ملف الموبايل: التطبيق يشغّله بنفسه دائماً
+            // (إذا التوقيت الدقيق مسموح)، لأن بعض الموبايلات (مثل هونر) تطلع
+            // جرس الموبايل بدال ملف الأذان إذا انترك للإشعار
+            final viaApp =
+                byApp ||
+                (android &&
+                    sound.uri != null &&
+                    mode == AndroidScheduleMode.exactAllowWhileIdle);
+            if (viaApp && !muted && !sound.noSound) {
               if (tm.isAfter(now)) {
                 // بدون قيم فارغة: الأندرويد يقرأ null كنص «null»
                 adhanAlarms.add({
@@ -1175,6 +1197,22 @@ class NotificationService {
           : mode,
     );
     return at.toLocal();
+  }
+
+  /// زر «اسمعه» بجنب كل صوت: يشغّل الأذان نفسه بمشغّل التطبيق (مثل وقت الصلاة).
+  /// إذا ما كدر (مو أندرويد، أو اهتزاز فقط) يطلع إشعار التجربة مثل قبل.
+  static Future<void> preview(SettingsService s, String soundId) async {
+    final sound = AlertSounds.byId(soundId);
+    if (!sound.noSound && (sound.uri != null || sound.file != null)) {
+      final ok = await SystemService.previewSound(
+        id: sound.id,
+        uri: sound.uri,
+        file: sound.uri == null ? sound.file : null,
+        loud: s.loudAlerts,
+      );
+      if (ok) return;
+    }
+    await showTest(s, soundId: soundId);
   }
 
   static Future<void> showTest(SettingsService s, {String? soundId}) async {
