@@ -121,4 +121,24 @@ void main() {
       expect(AlertSounds.byId('dl_amin_fajr').fajrOnly, isTrue);
     },
   );
+
+  test(
+    'تنزيل جديد: الفجر أذان IANT والباقي جرس؛ اللي عنده التطبيق يبقى على أذانه',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final fresh = SettingsService(await SharedPreferences.getInstance());
+      expect(fresh.prayerSound('fajr'), 'adhan_fajr_iant');
+      expect(fresh.prayerSound('dhuhr'), 'tone_bell');
+      expect(AlertSounds.byId('adhan_fajr_iant').fajrOnly, isTrue);
+
+      SharedPreferences.setMockInitialValues({
+        'onboardingDone': true,
+        'prayerSounds': '{"asr":"tone_nay"}',
+      });
+      final old = SettingsService(await SharedPreferences.getInstance());
+      expect(old.prayerSound('fajr'), 'adhan_fajr');
+      expect(old.prayerSound('dhuhr'), 'adhan_calm');
+      expect(old.prayerSound('asr'), 'tone_nay');
+    },
+  );
 }

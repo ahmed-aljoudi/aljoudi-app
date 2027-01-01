@@ -17,7 +17,6 @@ void main() {
       'amin_fajr',
       'bellaha',
       'bajwa_fajr',
-      'iant_fajr',
       'djazuli_fajr',
       'izberbash',
       'bas_fajr',
@@ -72,7 +71,8 @@ void main() {
     };
     expect(fajr['amin_fajr'], isTrue);
     expect(fajr['bajwa_fajr'], isTrue);
-    expect(fajr['iant_fajr'], isTrue);
+    // مسجد IANT صار أذان الفجر الأساسي داخل التطبيق (أحمد ١ ك٢ ٢٠٢٧)
+    expect(fajr.containsKey('iant_fajr'), isFalse);
     expect(fajr['djazuli_fajr'], isTrue);
     expect(fajr['bas_fajr'], isTrue);
     expect(fajr['jubouri_bayat'], isFalse);

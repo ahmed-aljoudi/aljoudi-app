@@ -71,7 +71,10 @@ class AppInfo {
       yield const LicenseEntryWithLineBreaks(
         ['الأذان داخل التطبيق - Built-in adhan recordings'],
         'Calm adhan: "Beautiful adhan" by Adam-synagda, Wikimedia Commons, CC0 1.0.\n'
-        'Fajr adhan, Masjid al-Haram: by forrecordings, Internet Archive, CC0 1.0.',
+        'Fajr adhan, Masjid al-Haram: by forrecordings, Internet Archive, CC0 1.0.\n'
+        'Fajr adhan, IANT mosque (USA): IANT mosque, Richardson, Texas, edited '
+        '(trimmed and cleaned) by Athaan.org, YouTube 6yqhzDnF5ec, CC BY 3.0 - '
+        'https://www.youtube.com/watch?v=6yqhzDnF5ec',
       );
       yield const LicenseEntryWithLineBreaks(
         ['أذانات تنزل بضغطة - Downloadable adhan recordings'],
@@ -89,8 +92,6 @@ class AppInfo {
         'https://www.youtube.com/watch?v=dbcCOtyKPQU\n'
         'Shahid Bajwa (Fajr): Shahid Bajwa, YouTube 6TmruRy6YdM, CC BY 3.0 - '
         'https://www.youtube.com/watch?v=6TmruRy6YdM\n'
-        'IANT mosque muezzin (Fajr): IANT mosque, Richardson, Texas, YouTube 6yqhzDnF5ec, CC BY 3.0 - '
-        'https://www.youtube.com/watch?v=6yqhzDnF5ec\n'
         'Djazuli (Fajr): Djazuli (filmed by Agung Ilmiawan), YouTube OMNqU8jxpkU, CC BY 3.0 - '
         'https://www.youtube.com/watch?v=OMNqU8jxpkU\n'
         'Izberbash Central Mosque muezzin: Izberbash Central Mosque, YouTube 2Ap1oQU6DIg, CC BY 3.0 - '

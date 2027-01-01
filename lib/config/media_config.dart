@@ -341,12 +341,22 @@ class MediaConfig {
       'Fajr adhan, Makkah',
       'adhan_fajr',
     ),
+    // أحمد ١ ك٢ ٢٠٢٧ («رقم ٣ اذان الفجر»): أذان الفجر الأساسي. داخل التطبيق
+    // من أول تنزيل (ينزل وقت البناء من تنزيلات المستودع adhan-licensed-v1)،
+    // CC BY 3.0، مقصوص ومنظّف من Athaan.org. انشال من قائمة التنزيل حتى ما يتكرر.
+    AdhanVoice(
+      'fajr_iant',
+      'أذان الفجر، مسجد IANT (أمريكا)',
+      'Fajr adhan, IANT mosque (USA)',
+      'adhan_fajr_iant',
+    ),
   ];
 
-  /// الصوت الافتراضي للأذان: فجر بأذان الفجر، والباقي بالأذان الهادئ.
-  /// (إذا الملف ما موجود بالنسخة، التطبيق يرجع لصوت الجهاز وحده.)
+  /// الصوت الأساسي لكل واحد ينزّل التطبيق جديد (أحمد ١ ك٢ ٢٠٢٧): الفجر بأذان
+  /// مسجد IANT، وباقي الصلوات نغمة جرس. «أذان هادئ» صار اختياري بس.
+  /// (إذا الملف ما موجود بالنسخة: فجر الحرم، وبعدين صوت الجهاز.)
   static String defaultPrayerSound(String prayerKey) =>
-      prayerKey == 'fajr' ? 'adhan_fajr' : 'adhan_calm';
+      prayerKey == 'fajr' ? 'adhan_fajr_iant' : 'tone_bell';
 
   // ---------------- أذانات تنزل بضغطة ----------------
   /// تسجيلات أذان تنزل من مصدرها مرة وحدة وتشتغل بعدها بدون نت.
@@ -463,20 +473,6 @@ class MediaConfig {
       sourcePage: 'https://www.youtube.com/watch?v=6TmruRy6YdM',
     ),
     DownloadableAdhan(
-      id: 'iant_fajr',
-      nameAr: 'مؤذن مسجد IANT (الفجر)',
-      nameEn: 'IANT mosque muezzin (Fajr)',
-      countryAr: 'أمريكا',
-      countryEn: 'USA',
-      url: '$_licensedAdhanBase/iant_fajr.mp3',
-      sizeMb: 4.5,
-      minutes: '3:56',
-      credit:
-          'IANT mosque, Richardson, Texas, edited (trimmed and cleaned) by Athaan.org',
-      license: 'CC BY 3.0',
-      sourcePage: 'https://www.youtube.com/watch?v=6yqhzDnF5ec',
-    ),
-    DownloadableAdhan(
       id: 'djazuli_fajr',
       nameAr: 'جزولي (الفجر)',
       nameEn: 'Djazuli (Fajr)',
@@ -540,6 +536,8 @@ class MediaConfig {
   static const List<String> removedDownloadIds = [
     'dl_aaqib_azeez',
     'dl_azan_long',
+    // صار داخل التطبيق (أذان الفجر الأساسي)، فنسخته المنزّلة تنمسح
+    'dl_iant_fajr',
   ];
 
   static DownloadableAdhan? downloadableAdhan(String id) {

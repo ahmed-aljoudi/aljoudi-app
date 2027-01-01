@@ -1020,6 +1020,7 @@ class SettingsService extends ChangeNotifier {
     }
     _syncCustomSounds();
     AlertSounds.hidden = hiddenSounds;
+    _pinOldSoundDefaults();
     final iq = _prefs.getString('iqamaMinutes');
     if (iq != null) {
       final m = Map<String, dynamic>.from(jsonDecode(iq) as Map);
@@ -1840,16 +1841,42 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ---------- أصوات التنبيه ----------
+  /// أحمد ١ ك٢ ٢٠٢٧: الأساسي للفجر صار أذان مسجد IANT، وباقي الصلوات نغمة جرس،
+  /// لكل واحد ينزّل التطبيق جديد. اللي عنده التطبيق من قبل وما اختار شي،
+  /// يبقى على اللي جان يسمعه (فجر الحرم والأذان الهادئ)، حتى ما يتغيّر أذانه فجأة.
+  void _pinOldSoundDefaults() {
+    if (_prefs.getBool('soundDefaults2027') ?? false) return;
+    _prefs.setBool('soundDefaults2027', true);
+    if (!onboardingDone) return; // تنزيل جديد: ياخذ الأساسي الجديد
+    var changed = false;
+    for (final k in const ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
+      if (prayerSounds.containsKey(k)) continue;
+      prayerSounds[k] = k == 'fajr' ? 'adhan_fajr' : 'adhan_calm';
+      changed = true;
+    }
+    if (changed) _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
+  }
+
+  /// الأساسي: إذا انمسح من التطبيق أو ملفه ما موجود بالنسخة، الفجر يرجع لفجر
+  /// الحرم، وإذا هم ماكو، صوت الجهاز
+  String _defaultSound(String prayerKey) {
+    // موجود بالقائمة (مو ممسوح، وملفه نزل ويا النسخة)
+    bool ok(String id) =>
+        !AlertSounds.hidden.contains(id) &&
+        AlertSounds.all.any((x) => x.id == id);
+
+    final d = MediaConfig.defaultPrayerSound(prayerKey);
+    if (ok(d)) return d;
+    if (prayerKey == 'fajr' && ok('adhan_fajr')) return 'adhan_fajr';
+    return 'default';
+  }
+
   /// صوت الصلاة. أذان الفجر ما ينطبق على غير الفجر (يرجع للافتراضي).
   String prayerSound(String prayerKey) {
     final id = prayerSounds[prayerKey];
-    if (id == null) {
-      final d = MediaConfig.defaultPrayerSound(prayerKey);
-      // الأذان الأساسي انمسح: صوت الجهاز بداله
-      return AlertSounds.hidden.contains(d) ? 'default' : d;
-    }
+    if (id == null) return _defaultSound(prayerKey);
     if (prayerKey != 'fajr' && AlertSounds.byId(id).fajrOnly) {
-      return MediaConfig.defaultPrayerSound(prayerKey);
+      return _defaultSound(prayerKey);
     }
     return id;
   }

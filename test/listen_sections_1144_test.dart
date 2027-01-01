@@ -335,9 +335,13 @@ void main() {
     expect(AlertSounds.all.any((x) => x.id == 'tone_bell'), isFalse);
     // اللي كان مختاره يرجع لصوت ثاني
     expect(s.iqamaSound, 'tone_short');
-    // الأذان الأساسي انمسح: الصلاة تاخذ صوت الجهاز
-    final d = MediaConfig.defaultPrayerSound('dhuhr');
+    // أذان الفجر الأساسي انمسح: الفجر ياخذ فجر الحرم، وإذا هم انمسح صوت الجهاز
+    final d = MediaConfig.defaultPrayerSound('fajr');
     await s.hideSound(d);
+    expect(s.prayerSound('fajr'), 'adhan_fajr');
+    await s.hideSound('adhan_fajr');
+    expect(s.prayerSound('fajr'), 'default');
+    // نغمة الجرس (أساسي باقي الصلوات) انمسحت فوك: صوت الجهاز
     expect(s.prayerSound('dhuhr'), 'default');
     // يبقى محفوظ بعد ما يسكّر التطبيق
     final again = SettingsService(await SharedPreferences.getInstance());

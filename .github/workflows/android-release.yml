@@ -67,6 +67,7 @@ jobs:
           }
           get adhan_builtin.ogg "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg" 500000
           get adhan_fajr.mp3 "https://archive.org/download/28MayFajrAdhanMakkah/28MayFajrAdhanMakkah.mp3" 2000000
+          get adhan_fajr_iant.mp3 "https://github.com/ahmed-aljoudi/aljoudi-app/releases/download/adhan-licensed-v1/iant_fajr.mp3" 2000000
 
       - name: تجهيز ملف التوقيع
         env:
