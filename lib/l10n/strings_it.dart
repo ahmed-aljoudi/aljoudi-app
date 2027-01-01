@@ -719,6 +719,7 @@ const Map<String, String> kStringsIt = {
   'custom_adhan_added_low':
       'Suono aggiunto, ma questo file è di bassa qualità e potrebbe sentirsi poco chiaro. Se hai una copia più chiara dello stesso adhan, aggiungi quella.',
   'custom_adhan_fajr_only': 'Solo Fajr',
+  "fajr_only_refuse": "Questo adhan è solo per il Fajr, perché contiene «As-salatu khayrun min an-nawm».",
   'custom_adhan_rename': 'Rinomina',
   'custom_adhan_fajr_saved':
       'Questo è un adhan del Fajr, quindi compare solo nell\'elenco del Fajr. Puoi cambiarlo dal menu del suono.',

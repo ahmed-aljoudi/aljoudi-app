@@ -623,6 +623,7 @@ const Map<String, String> kStringsZh = {
   'custom_adhan_working': '正在准备声音...',
   'custom_adhan_added_low': '声音已添加，但此文件质量较低，可能听起来不清晰。如果您有同一宣礼的更清晰版本，请改为添加那个。',
   'custom_adhan_fajr_only': '仅限晨礼',
+  "fajr_only_refuse": "这段宣礼只用于晨礼，因为其中有“礼拜胜于睡眠”。",
   'custom_adhan_rename': '重命名',
   'custom_adhan_fajr_saved': '这是晨礼宣礼，因此只在晨礼列表中显示。您可以在声音菜单中更改。',
   'custom_adhan_added_many': '已添加 {n} 个声音。可为任意礼拜选择；晨礼宣礼只显示在晨礼中。',

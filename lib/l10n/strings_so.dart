@@ -717,6 +717,7 @@ const Map<String, String> kStringsSo = {
   'custom_adhan_added_low':
       "Codka waa lagu daray, laakiin faylkani tayadiisu way hooseysaa, markaa si cad uma maqlaami karo. Haddii aad haysato nuqul cad oo isla aadaankaas ah, kaas ku dar.",
   'custom_adhan_fajr_only': "Subax oo keliya",
+  "fajr_only_refuse": "Aadaankan waa subax oo keliya, maxaa yeelay waxaa ku jira «As-salaatu khayrun mina-nawm».",
   'custom_adhan_rename': "Magac u beddel",
   'custom_adhan_fajr_saved':
       "Kani waa aadaanka Subax, markaa wuxuu ka muuqdaa liiska Subax oo keliya. Waxaad tan ka beddeli kartaa liiska codka.",

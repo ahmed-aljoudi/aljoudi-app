@@ -697,6 +697,7 @@ const Map<String, String> kStringsTr = {
   'custom_adhan_added_low':
       'Ses eklendi, ancak dosyanın kalitesi düşük, bu yüzden net duyulmayabilir. Aynı ezanın daha net bir kopyası varsa onu ekleyin.',
   'custom_adhan_fajr_only': 'Yalnızca sabah namazı',
+  "fajr_only_refuse": "Bu ezan yalnızca sabah namazı içindir, çünkü içinde «Es-salâtü hayrun mine'n-nevm» vardır.",
   'custom_adhan_rename': 'Yeniden adlandır',
   'custom_adhan_fajr_saved':
       'Bu bir sabah ezanı, bu yüzden yalnızca sabah listesinde görünür. Bunu sesin menüsünden değiştirebilirsiniz.',

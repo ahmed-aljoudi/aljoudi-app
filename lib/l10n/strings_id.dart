@@ -710,6 +710,7 @@ const Map<String, String> kStringsId = {
   'custom_adhan_added_low':
       "Suara ditambahkan, tetapi kualitas file ini rendah sehingga mungkin kurang jelas. Jika Anda punya salinan azan yang sama yang lebih jernih, tambahkan itu saja.",
   'custom_adhan_fajr_only': "Khusus Subuh",
+  "fajr_only_refuse": "Azan ini hanya untuk Subuh, karena berisi «Ash-shalatu khairun minan-naum».",
   'custom_adhan_rename': "Ganti nama",
   'custom_adhan_fajr_saved':
       "Ini azan Subuh, jadi hanya muncul di daftar Subuh. Anda bisa mengubahnya dari menu suara.",

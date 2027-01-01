@@ -1,4 +1,7 @@
+import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
 import 'package:aljoodi/services/alert_sounds.dart';
+import 'package:aljoodi/theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:aljoodi/services/notification_service.dart';
 import 'package:aljoodi/services/settings_service.dart';
 import 'package:aljoodi/services/system_service.dart';
@@ -60,12 +63,62 @@ void main() {
   test('قناة الإشعار تتغيّر إذا الملف تغيّر (مسح ونزّل من جديد)', () {
     const a = AlertSound('dl_x', 'x', 'x', null, uri: 'content://media/1');
     const b = AlertSound('dl_x', 'x', 'x', null, uri: 'content://media/2');
-    String id(AlertSound x) =>
-        (NotificationService.details(x, lang: 'ar', loud: false).android!)
-            .channelId;
+    String id(AlertSound x) => (NotificationService.details(
+      x,
+      lang: 'ar',
+      loud: false,
+    ).android!).channelId;
     expect(id(a), isNot(id(b)));
     expect(id(a), startsWith('aljoodi_dl_x_'));
     const t = AlertSound('tone_soft', 'x', 'x', 'tone_soft');
     expect(id(t), 'aljoodi_tone_soft');
   });
+
+  testWidgets(
+    'أذان الفجر بقائمة الظهر: يبيّن بس ما ينختار، ويطلع «للفجر فقط»',
+    (t) async {
+      SharedPreferences.setMockInitialValues({
+        'language': 'ar',
+        'onboardingDone': true,
+      });
+      final s = SettingsService(await SharedPreferences.getInstance());
+      await s.addCustomSound('dl_amin_fajr', 'Amin', 'content://media/9');
+      String? picked = 'none';
+      await t.pumpWidget(
+        AppScope(
+          settings: s,
+          child: MaterialApp(
+            theme: AppTheme.light(font: AppTheme.fontFor('ar')),
+            home: Builder(
+              builder: (c) => Scaffold(
+                body: TextButton(
+                  onPressed: () async =>
+                      picked = await AlertSoundsScreen.pickSound(
+                        c,
+                        'tone_soft',
+                        forPrayer: 'dhuhr',
+                      ),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.text('open'));
+      await t.pumpAndSettle();
+      final row = find.byKey(const ValueKey('sound_fajr_only_dl_amin_fajr'));
+      await t.scrollUntilVisible(
+        row,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await t.tap(row);
+      await t.pumpAndSettle();
+      expect(find.textContaining('للفجر فقط'), findsWidgets);
+      expect(find.textContaining('الصلاة خير من النوم'), findsOneWidget);
+      expect(picked, 'none'); // ما انختار
+      expect(AlertSounds.byId('dl_amin_fajr').fajrOnly, isTrue);
+    },
+  );
 }

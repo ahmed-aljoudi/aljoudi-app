@@ -703,6 +703,7 @@ const Map<String, String> kStringsBs = {
   'custom_adhan_added_low':
       'Zvuk dodan, ali je ova datoteka slabog kvaliteta pa može zvučati nejasno. Ako imaš jasniju kopiju istog ezana, dodaj nju.',
   'custom_adhan_fajr_only': 'Samo sabah',
+  "fajr_only_refuse": "Ovaj ezan je samo za sabah, jer sadrži «Es-salatu hajrun minen-nevm».",
   'custom_adhan_rename': 'Preimenuj',
   'custom_adhan_fajr_saved':
       'Ovo je sabahski ezan, pa se prikazuje samo na listi za sabah. To možeš promijeniti u meniju zvuka.',

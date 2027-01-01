@@ -266,6 +266,13 @@ class AlertSoundsScreen extends StatelessWidget {
       for (final x in AlertSounds.all)
         if ((allowSilent || !x.isSilent) && (fajr || !x.fajrOnly)) x,
     ];
+    // أذانات الفجر (بيها «الصلاة خير من النوم») تبيّن بآخر القائمة لباقي
+    // الصلوات، بس ما تنختار: تطلع رسالة «للفجر فقط» (أحمد ١ ك٢ ٢٠٢٧)
+    final fajrOnlyShown = [
+      if (!fajr)
+        for (final x in AlertSounds.all)
+          if (x.fajrOnly) x,
+    ];
     return showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
@@ -297,6 +304,29 @@ class AlertSoundsScreen extends StatelessWidget {
                   ],
                 ),
                 onTap: () => Navigator.pop(ctx, x.id),
+              ),
+            for (final x in fajrOnlyShown)
+              ListTile(
+                key: ValueKey('sound_fajr_only_${x.id}'),
+                leading: Icon(Icons.wb_twilight, color: AppColors.textSoft),
+                title: Text(
+                  context.isAr ? x.nameAr : x.nameEn,
+                  style: TextStyle(color: AppColors.textSoft),
+                ),
+                subtitle: Text(context.tr('custom_adhan_fajr_only')),
+                trailing: kIsWeb ? null : SoundPreviewButton(soundId: x.id),
+                onTap: () => showDialog<void>(
+                  context: ctx,
+                  builder: (d) => AlertDialog(
+                    content: Text(d.tr('fajr_only_refuse')),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(d),
+                        child: Text(d.tr('dl_adhan_close')),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             if (canImport)
               ListTile(

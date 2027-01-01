@@ -709,6 +709,7 @@ const Map<String, String> kStringsUz = {
   'custom_adhan_added_low':
       'Ovoz qoʻshildi, lekin bu fayl sifati past, shuning uchun noaniq eshitilishi mumkin. Agar oʻsha azonning tiniqroq nusxasi boʻlsa, uning oʻrniga oʻshani qoʻshing.',
   'custom_adhan_fajr_only': 'Faqat Bomdod',
+  "fajr_only_refuse": "Bu azon faqat bomdod uchun, chunki unda «As-salotu xoyrun minan-navm» bor.",
   'custom_adhan_rename': 'Nomini oʻzgartirish',
   'custom_adhan_fajr_saved':
       'Bu Bomdod azoni, shuning uchun faqat Bomdod roʻyxatida koʻrinadi. Buni ovozlar menyusidan oʻzgartirishingiz mumkin.',

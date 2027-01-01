@@ -698,6 +698,7 @@ const Map<String, String> kStringsAz = {
   'custom_adhan_added_low':
       'Səs əlavə olundu, lakin bu faylın keyfiyyəti aşağıdır, ona görə aydın səslənməyə bilər. Eyni azanın daha aydın surəti varsa, onu əlavə edin.',
   'custom_adhan_fajr_only': 'Yalnız Sübh',
+  "fajr_only_refuse": "Bu azan yalnız sübh namazı üçündür, çünki içində «Əs-salətu xayrun minən-nəvm» var.",
   'custom_adhan_rename': 'Adını dəyiş',
   'custom_adhan_fajr_saved':
       'Bu Sübh azanıdır, ona görə yalnız Sübh siyahısında görünür. Bunu səs menyusundan dəyişə bilərsiniz.',

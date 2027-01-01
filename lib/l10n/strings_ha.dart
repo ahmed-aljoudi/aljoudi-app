@@ -703,6 +703,7 @@ const Map<String, String> kStringsHa = {
   'custom_adhan_added_low':
       "An ƙara sautin, amma ingancin wannan fayil ya yi ƙasa, don haka zai iya zama ba a ji shi sosai ba. Idan kana da kwafi mafi kyau na wannan kiran sallah, ƙara shi maimakon haka.",
   'custom_adhan_fajr_only': "Asuba kawai",
+  "fajr_only_refuse": "Wannan kiran sallah na Asuba ne kawai, domin yana da «As-salatu khairun minan-naum».",
   'custom_adhan_rename': "Canza suna",
   'custom_adhan_fajr_saved':
       "Wannan kiran sallar Asuba ne, don haka yana bayyana ne kawai a jerin Asuba. Za ka iya canza wannan daga menu na sauti.",

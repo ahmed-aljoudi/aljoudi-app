@@ -708,6 +708,7 @@ const Map<String, String> kStringsSw = {
   'custom_adhan_added_low':
       "Sauti imeongezwa, lakini faili hii ina ubora wa chini, kwa hiyo huenda isisikike vizuri. Ukiwa na nakala safi zaidi ya adhana hiyo hiyo, iongeze hiyo badala yake.",
   'custom_adhan_fajr_only': "Alfajiri tu",
+  "fajr_only_refuse": "Adhana hii ni ya Alfajiri tu, kwa sababu ina «As-salatu khairun minan-naum».",
   'custom_adhan_rename': "Badilisha jina",
   'custom_adhan_fajr_saved':
       "Hii ni adhana ya Alfajiri, kwa hiyo inaonekana kwenye orodha ya Alfajiri tu. Unaweza kubadilisha hili kwenye menyu ya sauti.",

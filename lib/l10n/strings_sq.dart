@@ -706,6 +706,7 @@ const Map<String, String> kStringsSq = {
   'custom_adhan_added_low':
       'Tingulli u shtua, por ky skedar ka cilësi të ulët, ndaj mund të mos tingëllojë qartë. Nëse keni një kopje më të qartë të të njëjtit ezan, shtoni atë.',
   'custom_adhan_fajr_only': 'Vetëm sabahu',
+  "fajr_only_refuse": "Ky ezan është vetëm për sabahun, sepse përmban «Es-salatu hajrun minen-nevm».",
   'custom_adhan_rename': 'Riemërto',
   'custom_adhan_fajr_saved':
       'Ky është ezan sabahu, ndaj shfaqet vetëm në listën e sabahut. Mund ta ndryshoni këtë nga menyja e tingullit.',
