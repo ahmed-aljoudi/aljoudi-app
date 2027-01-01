@@ -53,7 +53,11 @@ Future<void> main() async {
   // (إذا انشالت بنسخة جاية بـAppConfig.lockScreenFeature، ينطفي إعدادها بهدوء)
   unawaited(settings.dropLockScreenIfOff());
   // «أذان عاقب عزيز» و«أذان طويل» انشالوا (١.١٥.١): نمسح نسختهم المنزّلة
-  unawaited(AdhanDownloads.purgeRemoved(settings));
+  unawaited(
+    AdhanDownloads.purgeRemoved(
+      settings,
+    ).then((_) => AdhanDownloads.replaceOldTakbeer(settings)),
+  );
   // مربع الشاشة الرئيسية أوقات الصلاة بس (١.١٥.١): مربع ساعة قديم يتحدّث للأوقات
   unawaited(WidgetService.update(settings));
   if (settings.lockScreenOn) unawaited(LockScreenService.apply(settings));

@@ -341,7 +341,9 @@ void main() {
     expect(s.prayerSound('fajr'), 'adhan_fajr');
     await s.hideSound('adhan_fajr');
     expect(s.prayerSound('fajr'), 'default');
-    // نغمة الجرس (أساسي باقي الصلوات) انمسحت فوك: صوت الجهاز
+    // التكبير الرسمي (أساسي باقي الصلوات) انمسح: صوت الجهاز
+    expect(s.prayerSound('dhuhr'), 'adhan_takbeer');
+    await s.hideSound('adhan_takbeer');
     expect(s.prayerSound('dhuhr'), 'default');
     // يبقى محفوظ بعد ما يسكّر التطبيق
     final again = SettingsService(await SharedPreferences.getInstance());

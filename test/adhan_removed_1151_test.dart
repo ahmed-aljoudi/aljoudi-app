@@ -15,8 +15,8 @@ void main() {
     // «أذان هادئ» وأذان الفجر باقيين داخل التطبيق
     final ids = MediaConfig.adhanVoices.map((v) => v.id).toList();
     expect(ids, containsAll(['calm', 'fajr']));
-    // ١ ك٢ ٢٠٢٧: الأساسي للتنزيل الجديد: فجر مسجد IANT، والباقي نغمة جرس
-    expect(MediaConfig.defaultPrayerSound('dhuhr'), 'tone_bell');
+    // ١ ك٢ ٢٠٢٧: الأساسي للتنزيل الجديد: فجر مسجد IANT، والباقي التكبير الرسمي
+    expect(MediaConfig.defaultPrayerSound('dhuhr'), 'adhan_takbeer');
     expect(MediaConfig.defaultPrayerSound('fajr'), 'adhan_fajr_iant');
   });
 
@@ -43,8 +43,8 @@ void main() {
       await AdhanDownloads.purgeRemoved(s);
       final left = s.customSounds.map((c) => c['id']).toList();
       expect(left, ['mine_1'], reason: 'أذان من ملف الهاتف يبقى');
-      expect(s.prayerSound('dhuhr'), 'tone_bell');
-      expect(s.prayerSound('asr'), 'tone_bell');
+      expect(s.prayerSound('dhuhr'), 'adhan_takbeer');
+      expect(s.prayerSound('asr'), 'adhan_takbeer');
       expect(s.prayerSound('isha'), 'mine_1');
       // مرة ثانية ما يسوي شي
       await AdhanDownloads.purgeRemoved(s);

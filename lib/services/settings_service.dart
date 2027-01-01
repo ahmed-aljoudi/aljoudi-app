@@ -1992,6 +1992,19 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// صوت انبدل بغيره: كل مكان مختار [from] ياخذ [to]
+  Future<void> swapSoundUses(String from, String to) async {
+    for (final k in prayerSounds.keys.toList()) {
+      if (prayerSounds[k] == from) prayerSounds[k] = to;
+    }
+    await _prefs.setString('prayerSounds', jsonEncode(prayerSounds));
+    if (iqamaSound == from) await setIqamaSound(to);
+    if (adhkarSound == from) await setAdhkarSound(to);
+    if (dhikrSound == from) await setDhikrReminder(sound: to);
+    if (salawatSound == from) await setSalawat(sound: to);
+    notifyListeners();
+  }
+
   /// صوت انمسح: كل مكان مختاره يرجع لصوت موجود
   Future<void> _dropSoundUses(String id) async {
     String back(String want) =>

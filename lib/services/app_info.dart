@@ -72,6 +72,9 @@ class AppInfo {
         ['الأذان داخل التطبيق - Built-in adhan recordings'],
         'Calm adhan: "Beautiful adhan" by Adam-synagda, Wikimedia Commons, CC0 1.0.\n'
         'Fajr adhan, Masjid al-Haram: by forrecordings, Internet Archive, CC0 1.0.\n'
+        'Takbeer (opening «Allahu akbar, Allahu akbar» only): cut from the Bayat adhan of '
+        'Mohammed Riyadh Al-Jubouri, edited (trimmed and cleaned) by Athaan.org, '
+        'YouTube 84G8m00HLzw, CC BY 3.0 - https://www.youtube.com/watch?v=84G8m00HLzw\n'
         'Fajr adhan, IANT mosque (USA): IANT mosque, Richardson, Texas, edited '
         '(trimmed and cleaned) by Athaan.org, YouTube 6yqhzDnF5ec, CC BY 3.0 - '
         'https://www.youtube.com/watch?v=6yqhzDnF5ec',

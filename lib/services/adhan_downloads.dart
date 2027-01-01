@@ -28,6 +28,17 @@ class AdhanDownloads {
     }
   }
 
+  /// التكبير القديم («أضف صوت التكبير»، ينقص من «أذان هادئ» داخل الموبايل):
+  /// ينمسح، وكل مكان جان مختاره ياخذ التكبير الرسمي (أحمد ١ ك٢ ٢٠٢٧: «امسحها»).
+  static Future<void> replaceOldTakbeer(SettingsService s) async {
+    final c = s.customSounds.where((c) => c['id'] == 'custom_takbeer').toList();
+    if (c.isEmpty) return;
+    await s.swapSoundUses('custom_takbeer', 'adhan_takbeer');
+    await s.removeCustomSound('custom_takbeer');
+    final uri = c.first['uri'];
+    if (uri != null && uri.isNotEmpty) await SystemService.deleteSound(uri);
+  }
+
   static bool isDownloaded(SettingsService s, DownloadableAdhan a) =>
       s.customSounds.any((c) => c['id'] == a.soundId);
 

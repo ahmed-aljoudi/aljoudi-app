@@ -1,4 +1,5 @@
 import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
+import 'package:aljoodi/services/adhan_downloads.dart';
 import 'package:aljoodi/services/alert_sounds.dart';
 import 'package:aljoodi/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -123,12 +124,12 @@ void main() {
   );
 
   test(
-    'تنزيل جديد: الفجر أذان IANT والباقي جرس؛ اللي عنده التطبيق يبقى على أذانه',
+    'تنزيل جديد: الفجر أذان IANT والباقي التكبير؛ اللي عنده التطبيق يبقى على أذانه',
     () async {
       SharedPreferences.setMockInitialValues({});
       final fresh = SettingsService(await SharedPreferences.getInstance());
       expect(fresh.prayerSound('fajr'), 'adhan_fajr_iant');
-      expect(fresh.prayerSound('dhuhr'), 'tone_bell');
+      expect(fresh.prayerSound('dhuhr'), 'adhan_takbeer');
       expect(AlertSounds.byId('adhan_fajr_iant').fajrOnly, isTrue);
 
       SharedPreferences.setMockInitialValues({
@@ -139,6 +140,30 @@ void main() {
       expect(old.prayerSound('fajr'), 'adhan_fajr');
       expect(old.prayerSound('dhuhr'), 'adhan_calm');
       expect(old.prayerSound('asr'), 'tone_nay');
+    },
+  );
+
+  test(
+    'التكبير القديم (من الأذان الهادئ) ينشال ومكانه التكبير الرسمي',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'onboardingDone': true,
+        'customSounds':
+            '[{"id":"custom_takbeer","name":"تكبير","uri":"content://media/5"}]',
+        'prayerSounds': '{"dhuhr":"custom_takbeer","fajr":"adhan_fajr"}',
+        'iqamaSound': 'custom_takbeer',
+      });
+      final s = SettingsService(await SharedPreferences.getInstance());
+      await AdhanDownloads.replaceOldTakbeer(s);
+      expect(s.customSounds, isEmpty);
+      expect(s.prayerSound('dhuhr'), 'adhan_takbeer');
+      expect(s.prayerSound('fajr'), 'adhan_fajr');
+      expect(s.iqamaSound, 'adhan_takbeer');
+      expect(calls.where((c) => c.method == 'deleteSound').single.arguments, {
+        'uri': 'content://media/5',
+      });
+      expect(AlertSounds.byId('adhan_takbeer').fajrOnly, isFalse);
+      expect(find.byKey(const ValueKey('takbeer_add')), findsNothing);
     },
   );
 }
