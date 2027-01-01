@@ -1262,6 +1262,7 @@ const Map<String, String> kStringsSw = {
   'qfont_naskh': "Naskh iliyo wazi",
   'qfont_lateef': "Lateef",
   'qfont_madinah': "Msahafu wa Madina (hati ya King Fahd Complex)",
+  "qfont_madinah3": "Msahafu wa Madina, toleo 3.0 (hati ya King Fahd Complex, 2021)",
   'qfont_amiri': "Amiri",
   'qfont_harmattan': "Harmattan",
   'qfont_kufi': "Kufi iliyo wazi",

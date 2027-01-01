@@ -1235,6 +1235,7 @@ const Map<String, String> kStringsTr = {
   'qfont_naskh': 'Sade Nesih',
   'qfont_lateef': 'Lateef',
   'qfont_madinah': 'Medine Mushafı (Kral Fahd Kompleksi hattı)',
+  "qfont_madinah3": "Medine Mushafı, 3.0 sürümü (Kral Fahd Kompleksi hattı, 2021)",
   'qfont_amiri': 'Amiri',
   'qfont_harmattan': 'Harmattan',
   'qfont_kufi': 'Sade Kufi',

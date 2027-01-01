@@ -1233,6 +1233,7 @@ const Map<String, String> kStringsFa = {
   'qfont_naskh': "نسخ خوانا",
   'qfont_lateef': "لطیف",
   'qfont_madinah': "مصحف مدینه (خط مجمع ملک فهد)",
+  "qfont_madinah3": "مصحف مدینه، نسخهٔ ۳٫۰ (خط مجمع ملک فهد، ۲۰۲۱)",
   'qfont_amiri': "امیری",
   'qfont_harmattan': "هرمتان",
   'qfont_kufi': "کوفی خوانا",

@@ -1248,6 +1248,7 @@ const Map<String, String> kStringsRu = {
   'qfont_naskh': "Чёткий насх",
   'qfont_lateef': "Lateef",
   'qfont_madinah': "Мединский мусхаф (шрифт Комплекса короля Фахда)",
+  "qfont_madinah3": "Мединский мусхаф, версия 3.0 (шрифт Комплекса короля Фахда, 2021)",
   'qfont_amiri': "Amiri",
   'qfont_harmattan': "Harmattan",
   'qfont_kufi': "Чёткий куфи",

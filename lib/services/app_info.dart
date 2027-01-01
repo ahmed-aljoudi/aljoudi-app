@@ -49,7 +49,7 @@ class AppInfo {
         'assets/fonts/KFGQPC-UthmanicHafs-LICENSE.txt',
       );
       yield LicenseEntryWithLineBreaks([
-        'خط مصحف المدينة - KFGQPC HAFS Uthmanic Script',
+        'خط مصحف المدينة - KFGQPC HAFS Uthmanic Script (0.18 + 3.0)',
       ], hafsFont);
       yield const LicenseEntryWithLineBreaks(
         ['نص مصحف المدينة - KFGQPC Uthmani Hafs text'],

@@ -1227,6 +1227,7 @@ const Map<String, String> kStringsPs = {
   'qfont_naskh': 'واضح نسخ',
   'qfont_lateef': 'Lateef',
   'qfont_madinah': 'د مدینې مصحف (د ملک فهد مجتمع لیک)',
+  "qfont_madinah3": "د مدینې مصحف، ۳٫۰ نسخه (د ملک فهد مجتمع لیک، ۲۰۲۱)",
   'qfont_amiri': 'Amiri',
   'qfont_harmattan': 'Harmattan',
   'qfont_kufi': 'واضح کوفي',

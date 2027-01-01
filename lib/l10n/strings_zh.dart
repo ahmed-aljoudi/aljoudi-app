@@ -1113,6 +1113,7 @@ const Map<String, String> kStringsZh = {
   'qfont_naskh': '清晰纳斯赫体',
   'qfont_lateef': 'Lateef',
   'qfont_madinah': '麦地那古兰经本（法赫德国王印经厂字体）',
+  "qfont_madinah3": "麦地那古兰经本 3.0 版（法赫德国王印经厂字体，2021）",
   'qfont_amiri': 'Amiri',
   'qfont_harmattan': 'Harmattan',
   'qfont_kufi': '清晰库法体',

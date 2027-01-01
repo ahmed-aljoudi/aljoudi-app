@@ -65,7 +65,7 @@ Future<void> main() async {
   const MethodChannel(
     'aljoodi/media',
   ).setMethodCallHandler(PlayerService.handleLockMedia);
-  if (settings.quranFontId == AppTheme.madinahFontId) {
+  if (AppTheme.isUthmaniFont(settings.quranFontId)) {
     try {
       await QuranService.loadHafs();
     } catch (_) {

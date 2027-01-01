@@ -1270,6 +1270,7 @@ const Map<String, String> kStringsPt = {
   'qfont_naskh': 'Naskh nítido',
   'qfont_lateef': 'Lateef',
   'qfont_madinah': 'Mushaf de Medina (caligrafia do Complexo Rei Fahd)',
+  "qfont_madinah3": "Mushaf de Medina, versão 3.0 (caligrafia do Complexo Rei Fahd, 2021)",
   'qfont_amiri': 'Amiri',
   'qfont_harmattan': 'Harmattan',
   'qfont_kufi': 'Kufi nítido',

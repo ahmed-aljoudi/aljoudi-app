@@ -1233,6 +1233,7 @@ const Map<String, String> kStringsBn = {
   'qfont_naskh': "স্পষ্ট নাসখ",
   'qfont_lateef': "Lateef",
   'qfont_madinah': "মদিনা মুসহাফ (বাদশাহ ফাহাদ কমপ্লেক্সের লিপি)",
+  "qfont_madinah3": "মদিনা মুসহাফ, সংস্করণ ৩.০ (বাদশাহ ফাহাদ কমপ্লেক্সের লিপি, ২০২১)",
   'qfont_amiri': "Amiri",
   'qfont_harmattan': "Harmattan",
   'qfont_kufi': "স্পষ্ট কুফি",

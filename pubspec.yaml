@@ -103,6 +103,11 @@ flutter:
     - family: UthmanicHafs
       fonts:
         - asset: assets/fonts/UthmanicHafs.ttf
+    # نفس الخط، الإصدار ٣٫٠ الرسمي من qurancomplex.gov.sa (hafs-3.0.zip،
+    # SHA-256 DB6329E4…5C29)، بنفس الرخصة، ملف الخط مثل ما هو بدون تعديل
+    - family: UthmanicHafs3
+      fonts:
+        - asset: assets/fonts/UthmanicHafs3.ttf
     - family: Harmattan
       fonts:
         - asset: assets/fonts/Harmattan-Regular.ttf

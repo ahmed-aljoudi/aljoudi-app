@@ -516,6 +516,8 @@ class AppTheme {
   /// (المعرّف، اسم الخط، مفتاح الاسم الظاهر)
   static const List<(String, String, String)> quranFonts = [
     ('madinah', 'UthmanicHafs', 'qfont_madinah'),
+    // خيار إضافي (أحمد ١ ك٢ ٢٠٢٧): نفس خط المجمع، الإصدار ٣٫٠
+    ('madinah3', 'UthmanicHafs3', 'qfont_madinah3'),
     ('amiri_quran', 'AmiriQuran', 'qfont_amiri_quran'),
     ('amiri', 'Amiri', 'qfont_amiri'),
     ('scheherazade', 'ScheherazadeNew', 'qfont_scheherazade'),
@@ -531,6 +533,9 @@ class AppTheme {
 
   /// خط مصحف المدينة يحتاج النص بالرسم العثماني حتى يطلع مثل المطبوع
   static const String madinahFontId = 'madinah';
+
+  /// خطوط المجمع (الإصدار القديم و٣٫٠) كلها تحتاج النص بالرسم العثماني
+  static bool isUthmaniFont(String id) => id == 'madinah' || id == 'madinah3';
 
   static String quranFamilyFor(String id) => quranFonts
       .firstWhere(

@@ -38,6 +38,11 @@ void main() {
     expect(ids, contains(AppTheme.madinahFontId));
     expect(ids, contains(AppTheme.defaultQuranFontId));
     expect(AppTheme.quranFamilyFor('madinah'), 'UthmanicHafs');
+    // خيار إضافي ٣٫٠، والقديم باقي والافتراضي ما تغيّر
+    expect(AppTheme.quranFamilyFor('madinah3'), 'UthmanicHafs3');
+    expect(AppTheme.defaultQuranFontId, 'madinah');
+    expect(AppTheme.isUthmaniFont('madinah3'), isTrue);
+    expect(AppTheme.isUthmaniFont('amiri'), isFalse);
     expect(
       AppTheme.quranFamilyFor('مو موجود'),
       AppTheme.quranFamilyFor(AppTheme.defaultQuranFontId),

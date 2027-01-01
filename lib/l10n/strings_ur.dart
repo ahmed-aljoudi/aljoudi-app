@@ -1234,6 +1234,7 @@ const Map<String, String> kStringsUr = {
   'qfont_naskh': "صاف نسخ",
   'qfont_lateef': "لطیف",
   'qfont_madinah': "مصحف مدینہ (شاہ فہد کمپلیکس کا رسم الخط)",
+  "qfont_madinah3": "مصحف مدینہ، ورژن 3.0 (شاہ فہد کمپلیکس کا رسم الخط، 2021)",
   'qfont_amiri': "امیری",
   'qfont_harmattan': "ہرمتان",
   'qfont_kufi': "صاف کوفی",

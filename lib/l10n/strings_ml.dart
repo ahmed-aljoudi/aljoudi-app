@@ -1275,6 +1275,7 @@ const Map<String, String> kStringsMl = {
   'qfont_naskh': 'വ്യക്തമായ നസ്ഖ്',
   'qfont_lateef': 'Lateef',
   'qfont_madinah': 'മദീന മുസ്ഹഫ് (കിംഗ് ഫഹദ് കോംപ്ലക്സ് ലിപി)',
+  "qfont_madinah3": "മദീന മുസ്ഹഫ്, പതിപ്പ് 3.0 (കിംഗ് ഫഹദ് കോംപ്ലക്സ് ലിപി, 2021)",
   'qfont_amiri': 'Amiri',
   'qfont_harmattan': 'Harmattan',
   'qfont_kufi': 'വ്യക്തമായ കൂഫി',

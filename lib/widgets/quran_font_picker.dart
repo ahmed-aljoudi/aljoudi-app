@@ -30,7 +30,7 @@ class QuranFontPicker extends StatelessWidget {
             child: _FontOption(
               label: context.tr(key),
               family: family,
-              sample: id == AppTheme.madinahFontId ? _sampleUthmani : _sample,
+              sample: AppTheme.isUthmaniFont(id) ? _sampleUthmani : _sample,
               selected: s.quranFontId == id,
               // خطّي أميري يرسمون الحركات بمستوى ثابت بعيد عن الحرف
               note: id == 'amiri_quran' || id == 'amiri'

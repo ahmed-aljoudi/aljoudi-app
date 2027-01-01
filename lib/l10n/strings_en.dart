@@ -1164,6 +1164,7 @@ const Map<String, String> kStringsEn = {
   'qfont_naskh': 'Clear Naskh',
   'qfont_lateef': 'Lateef',
   'qfont_madinah': 'Madinah Mushaf (King Fahd Complex script)',
+  "qfont_madinah3": "Madinah Mushaf, version 3.0 (King Fahd Complex script, 2021)",
   'qfont_amiri': 'Amiri',
   'qfont_harmattan': 'Harmattan',
   'qfont_kufi': 'Clear Kufi',

@@ -1257,6 +1257,7 @@ const Map<String, String> kStringsHa = {
   'qfont_naskh': "Naskh mai haske",
   'qfont_lateef': "Lateef",
   'qfont_madinah': "Mushafin Madina (rubutun Cibiyar Sarki Fahd)",
+  "qfont_madinah3": "Mushafin Madina, siga ta 3.0 (rubutun Cibiyar Sarki Fahd, 2021)",
   'qfont_amiri': "Amiri",
   'qfont_harmattan': "Harmattan",
   'qfont_kufi': "Kufi mai haske",

@@ -1282,6 +1282,7 @@ const Map<String, String> kStringsTa = {
   'qfont_naskh': 'தெளிவான நஸ்க்',
   'qfont_lateef': 'Lateef',
   'qfont_madinah': 'மதீனா முஸ்ஹஃப் (மன்னர் ஃபஹத் வளாக எழுத்து)',
+  "qfont_madinah3": "மதீனா முஸ்ஹஃப், பதிப்பு 3.0 (மன்னர் ஃபஹத் வளாக எழுத்து, 2021)",
   'qfont_amiri': 'Amiri',
   'qfont_harmattan': 'Harmattan',
   'qfont_kufi': 'தெளிவான கூஃபீ',

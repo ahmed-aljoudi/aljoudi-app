@@ -1262,6 +1262,7 @@ const Map<String, String> kStringsUz = {
   'qfont_naskh': 'Aniq Nasx',
   'qfont_lateef': 'Lateef',
   'qfont_madinah': 'Madina mushafi (Qirol Fahd majmuasi xati)',
+  "qfont_madinah3": "Madina mushafi, 3.0 versiyasi (Qirol Fahd majmuasi xati, 2021)",
   'qfont_amiri': 'Amiri',
   'qfont_harmattan': 'Harmattan',
   'qfont_kufi': 'Aniq Kufiy',

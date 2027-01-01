@@ -1255,6 +1255,7 @@ const Map<String, String> kStringsSq = {
   'qfont_naskh': 'Nesh i qartë',
   'qfont_lateef': 'Lateef',
   'qfont_madinah': 'Mus\'hafi i Medinës (shkrimi i Kompleksit Mbreti Fahd)',
+  "qfont_madinah3": "Mus'hafi i Medinës, versioni 3.0 (shkrimi i Kompleksit Mbreti Fahd, 2021)",
   'qfont_amiri': 'Amiri',
   'qfont_harmattan': 'Harmattan',
   'qfont_kufi': 'Kufi i qartë',

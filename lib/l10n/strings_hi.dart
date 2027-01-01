@@ -1245,6 +1245,7 @@ const Map<String, String> kStringsHi = {
   'qfont_naskh': "साफ़ नस्ख़",
   'qfont_lateef': "Lateef",
   'qfont_madinah': "मदीना मुसहफ़ (किंग फ़हद कॉम्प्लेक्स की लिखावट)",
+  "qfont_madinah3": "मदीना मुसहफ़, संस्करण 3.0 (किंग फ़हद कॉम्प्लेक्स की लिखावट, 2021)",
   'qfont_amiri': "Amiri",
   'qfont_harmattan': "Harmattan",
   'qfont_kufi': "साफ़ कूफ़ी",

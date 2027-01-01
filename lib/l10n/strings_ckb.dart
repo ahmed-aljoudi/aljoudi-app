@@ -1246,6 +1246,7 @@ const Map<String, String> kStringsCkb = {
   'qfont_naskh': 'نەسخی ڕوون',
   'qfont_lateef': 'لەتیف',
   'qfont_madinah': 'موسحەفی مەدینە (فۆنتی کۆمەڵگەی شا فەهد)',
+  "qfont_madinah3": "موسحەفی مەدینە، وەشانی 3.0 (فۆنتی کۆمەڵگەی شا فەهد، 2021)",
   'qfont_amiri': 'ئەمیری',
   'qfont_harmattan': 'هەرمەتان',
   'qfont_kufi': 'کوفیی ڕوون',

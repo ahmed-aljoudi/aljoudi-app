@@ -1284,6 +1284,7 @@ const Map<String, String> kStringsSo = {
   'qfont_naskh': "Naskh cad",
   'qfont_lateef': "Lateef",
   'qfont_madinah': "Mushafka Madiina (qoraalka King Fahd Complex)",
+  "qfont_madinah3": "Mushafka Madiina, nuqulka 3.0 (qoraalka King Fahd Complex, 2021)",
   'qfont_amiri': "Amiri",
   'qfont_harmattan': "Harmattan",
   'qfont_kufi': "Kufi cad",

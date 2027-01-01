@@ -1132,6 +1132,7 @@ const Map<String, String> kStringsAr = {
   'qfont_naskh': 'نسخ واضح',
   'qfont_lateef': 'لطيف',
   'qfont_madinah': 'مصحف المدينة (خط مجمع الملك فهد)',
+  "qfont_madinah3": "مصحف المدينة، الإصدار ٣٫٠ (خط مجمع الملك فهد، ٢٠٢١)",
   'qfont_amiri': 'أميري',
   'qfont_harmattan': 'هرمتان',
   'qfont_kufi': 'كوفي واضح',

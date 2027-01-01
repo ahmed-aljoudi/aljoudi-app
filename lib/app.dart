@@ -73,7 +73,7 @@ class _AljoodiAppState extends State<AljoodiApp> with WidgetsBindingObserver {
             s.customColor,
           );
           final styleChanged = AppTheme.applyStyle(s.uiStyle);
-          QuranService.useUthmani = s.quranFontId == AppTheme.madinahFontId;
+          QuranService.useUthmani = AppTheme.isUthmaniFont(s.quranFontId);
           final fontChanged = AppTheme.applyQuranFont(s.quranFontId);
           if (darkChanged || paletteChanged || styleChanged || fontChanged) {
             _repaintAll(context);

@@ -2678,8 +2678,8 @@ class SettingsService extends ChangeNotifier {
   }
 
   Future<void> setQuranFontId(String id) async {
-    // خط مصحف المدينة يحتاج نصّه العثماني، نحمّله قبل ما نبدّل
-    if (id == AppTheme.madinahFontId) {
+    // خط مصحف المدينة (القديم و٣٫٠) يحتاج نصّه العثماني، نحمّله قبل ما نبدّل
+    if (AppTheme.isUthmaniFont(id)) {
       try {
         await QuranService.loadHafs();
       } catch (_) {}
