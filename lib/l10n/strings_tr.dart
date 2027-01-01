@@ -1553,7 +1553,7 @@ const Map<String, String> kStringsTr = {
   "tarteel_continue": "Okumaya devam: sayfa {p}",
   "tarteel_pick_surah": "Bir sure oku",
   "tarteel_review": "Bugünkü tekrar",
-  "tarteel_my_mistakes": "Hatalarım",
+  "tarteel_my_mistakes": "Tekrar edilecek kelimeler",
   "tarteel_listen_repeat": "Dinle ve tekrarla",
   "tarteel_stats": "İstatistiklerim",
   "tarteel_range": "Seçtiğin ayetleri oku",

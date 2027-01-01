@@ -1549,7 +1549,7 @@ const Map<String, String> kStringsFa = {
   "tarteel_continue": "ادامه تسمیع: صفحه {p}",
   "tarteel_pick_surah": "یک سوره بخوانید",
   "tarteel_review": "مرور امروز",
-  "tarteel_my_mistakes": "اشتباهات من",
+  "tarteel_my_mistakes": "کلمه‌ها برای مرور",
   "tarteel_listen_repeat": "بشنو و تکرار کن",
   "tarteel_stats": "آمار من",
   "tarteel_range": "آیه‌های انتخابی را بخوانید",

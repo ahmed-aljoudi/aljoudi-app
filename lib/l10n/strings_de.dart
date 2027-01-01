@@ -1615,7 +1615,7 @@ const Map<String, String> kStringsDe = {
   "tarteel_continue": "Weiter rezitieren: Seite {p}",
   "tarteel_pick_surah": "Eine Sure rezitieren",
   "tarteel_review": "Heutige Wiederholung",
-  "tarteel_my_mistakes": "Meine Fehler",
+  "tarteel_my_mistakes": "Wörter zum Wiederholen",
   "tarteel_listen_repeat": "Hören und wiederholen",
   "tarteel_stats": "Meine Statistik",
   "tarteel_range": "Ausgewählte Verse rezitieren",

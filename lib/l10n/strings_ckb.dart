@@ -1567,7 +1567,7 @@ const Map<String, String> kStringsCkb = {
   "tarteel_continue": "بەردەوامبە لە خوێندنەوە: پەڕە {p}",
   "tarteel_pick_surah": "سورەتێک بخوێنەوە",
   "tarteel_review": "پێداچوونەوەی ئەمڕۆ",
-  "tarteel_my_mistakes": "هەڵەکانم",
+  "tarteel_my_mistakes": "وشەکان بۆ پێداچوونەوە",
   "tarteel_listen_repeat": "گوێبگرە و دووبارەی بکەرەوە",
   "tarteel_stats": "ئامارەکانم",
   "tarteel_range": "ئایەتی هەڵبژاردە بخوێنەوە",

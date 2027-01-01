@@ -1590,7 +1590,7 @@ const Map<String, String> kStringsSw = {
   "tarteel_continue": "Endelea kusoma: ukurasa {p}",
   "tarteel_pick_surah": "Soma sura",
   "tarteel_review": "Marudio ya leo",
-  "tarteel_my_mistakes": "Makosa yangu",
+  "tarteel_my_mistakes": "Maneno ya kurudia",
   "tarteel_listen_repeat": "Sikiliza na rudia",
   "tarteel_stats": "Takwimu zangu",
   "tarteel_range": "Soma aya ulizochagua",

@@ -1597,7 +1597,7 @@ const Map<String, String> kStringsId = {
   "tarteel_continue": "Lanjut setoran: halaman {p}",
   "tarteel_pick_surah": "Setorkan surah",
   "tarteel_review": "Murajaah hari ini",
-  "tarteel_my_mistakes": "Kesalahanku",
+  "tarteel_my_mistakes": "Kata untuk diulang",
   "tarteel_listen_repeat": "Dengar dan ulangi",
   "tarteel_stats": "Statistikku",
   "tarteel_range": "Setorkan ayat pilihan",

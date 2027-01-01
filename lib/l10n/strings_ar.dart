@@ -1444,7 +1444,7 @@ const Map<String, String> kStringsAr = {
   "tarteel_continue": 'أكمل التسميع: صفحة {p}',
   "tarteel_pick_surah": "سمّع سورة",
   "tarteel_review": "مراجعة اليوم",
-  "tarteel_my_mistakes": 'أخطائي',
+  "tarteel_my_mistakes": "كلمات للمراجعة",
   "tarteel_listen_repeat": 'استمع وكرّر',
   "tarteel_stats": "إحصائياتي",
   "tarteel_range": "سمّع آيات تختارها",

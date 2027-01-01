@@ -1603,7 +1603,7 @@ const Map<String, String> kStringsMs = {
   "tarteel_continue": "Sambung semakan: halaman {p}",
   "tarteel_pick_surah": "Semak satu surah",
   "tarteel_review": "Ulangan hari ini",
-  "tarteel_my_mistakes": "Kesilapan saya",
+  "tarteel_my_mistakes": "Perkataan untuk diulang kaji",
   "tarteel_listen_repeat": "Dengar dan ulang",
   "tarteel_stats": "Statistik saya",
   "tarteel_range": "Semak ayat pilihan",

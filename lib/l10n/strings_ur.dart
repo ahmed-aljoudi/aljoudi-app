@@ -1552,7 +1552,7 @@ const Map<String, String> kStringsUr = {
   "tarteel_continue": "سنانا جاری رکھیں: صفحہ {p}",
   "tarteel_pick_surah": "کوئی سورت سنائیں",
   "tarteel_review": "آج کی دہرائی",
-  "tarteel_my_mistakes": "میری غلطیاں",
+  "tarteel_my_mistakes": "دہرانے کے الفاظ",
   "tarteel_listen_repeat": "سنیں اور دہرائیں",
   "tarteel_stats": "میرے اعداد و شمار",
   "tarteel_range": "منتخب آیات سنائیں",

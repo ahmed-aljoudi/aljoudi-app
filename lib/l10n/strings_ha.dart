@@ -1582,7 +1582,7 @@ const Map<String, String> kStringsHa = {
   "tarteel_continue": "Ci gaba da karatu: shafi {p}",
   "tarteel_pick_surah": "Karanta sura",
   "tarteel_review": "Maimaitawar yau",
-  "tarteel_my_mistakes": "Kurakuraina",
+  "tarteel_my_mistakes": "Kalmomin da za a sake duba",
   "tarteel_listen_repeat": "Saurara ka maimaita",
   "tarteel_stats": "Ƙididdigana",
   "tarteel_range": "Karanta zaɓaɓɓun ayoyi",

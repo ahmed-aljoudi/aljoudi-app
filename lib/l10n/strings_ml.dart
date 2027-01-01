@@ -1604,7 +1604,7 @@ const Map<String, String> kStringsMl = {
   "tarteel_continue": "ഓതൽ തുടരുക: പേജ് {p}",
   "tarteel_pick_surah": "ഒരു സൂറ ഓതുക",
   "tarteel_review": "ഇന്നത്തെ ആവർത്തനം",
-  "tarteel_my_mistakes": "എന്റെ തെറ്റുകൾ",
+  "tarteel_my_mistakes": "വീണ്ടും നോക്കേണ്ട വാക്കുകൾ",
   "tarteel_listen_repeat": "കേൾക്കുക, ആവർത്തിക്കുക",
   "tarteel_stats": "എന്റെ കണക്കുകൾ",
   "tarteel_range": "തിരഞ്ഞെടുത്ത ആയത്തുകൾ ഓതുക",

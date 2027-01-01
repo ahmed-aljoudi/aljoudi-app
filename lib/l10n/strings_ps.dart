@@ -1545,7 +1545,7 @@ const Map<String, String> kStringsPs = {
   "tarteel_continue": "لوستل دوام کړئ: مخ {p}",
   "tarteel_pick_surah": "یو سورت ولولئ",
   "tarteel_review": "د نن تکرار",
-  "tarteel_my_mistakes": "زما غلطۍ",
+  "tarteel_my_mistakes": "د بیا کتنې لپاره کلمې",
   "tarteel_listen_repeat": "واورئ او تکرار یې کړئ",
   "tarteel_stats": "زما شمېرې",
   "tarteel_range": "ټاکلي آیتونه ولولئ",

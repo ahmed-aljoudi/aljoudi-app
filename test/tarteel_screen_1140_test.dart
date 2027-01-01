@@ -77,7 +77,7 @@ void main() {
   ) async {
     await open(t);
     // «أغلاطي» تحت دائرة: صح خضرة بلا أغلاط، وحمرة بيها العدد من يصير غلط
-    expect(find.text('أخطائي'), findsOneWidget);
+    expect(find.text('كلمات للمراجعة'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byKey(const Key('tarteel_mistakes_btn')),

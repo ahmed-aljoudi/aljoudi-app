@@ -1574,7 +1574,7 @@ const Map<String, String> kStringsRu = {
   "tarteel_continue": "Продолжить: стр. {p}",
   "tarteel_pick_surah": "Прочитать суру",
   "tarteel_review": "Повторение на сегодня",
-  "tarteel_my_mistakes": "Мои ошибки",
+  "tarteel_my_mistakes": "Слова для повторения",
   "tarteel_listen_repeat": "Слушать и повторять",
   "tarteel_stats": "Моя статистика",
   "tarteel_range": "Прочитать выбранные аяты",

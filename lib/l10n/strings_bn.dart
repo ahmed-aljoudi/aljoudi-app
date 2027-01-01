@@ -1553,7 +1553,7 @@ const Map<String, String> kStringsBn = {
   "tarteel_continue": "শোনানো চালিয়ে যান: পৃষ্ঠা {p}",
   "tarteel_pick_surah": "একটি সূরা শোনান",
   "tarteel_review": "আজকের পুনরাবৃত্তি",
-  "tarteel_my_mistakes": "আমার ভুল",
+  "tarteel_my_mistakes": "পর্যালোচনার শব্দ",
   "tarteel_listen_repeat": "শুনুন ও পুনরাবৃত্তি করুন",
   "tarteel_stats": "আমার পরিসংখ্যান",
   "tarteel_range": "বাছাই করা আয়াত শোনান",

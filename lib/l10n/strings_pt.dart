@@ -1599,7 +1599,7 @@ const Map<String, String> kStringsPt = {
   "tarteel_continue": "Continuar recitando: página {p}",
   "tarteel_pick_surah": "Recitar uma surata",
   "tarteel_review": "Revisão de hoje",
-  "tarteel_my_mistakes": "Meus erros",
+  "tarteel_my_mistakes": "Palavras para rever",
   "tarteel_listen_repeat": "Ouvir e repetir",
   "tarteel_stats": "Minhas estatísticas",
   "tarteel_range": "Recitar versículos escolhidos",

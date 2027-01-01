@@ -1584,7 +1584,7 @@ const Map<String, String> kStringsSq = {
   "tarteel_continue": "Vazhdo leximin: faqja {p}",
   "tarteel_pick_surah": "Lexo një sure",
   "tarteel_review": "Përsëritja e sotme",
-  "tarteel_my_mistakes": "Gabimet e mia",
+  "tarteel_my_mistakes": "Fjalë për rishikim",
   "tarteel_listen_repeat": "Dëgjo dhe përsërit",
   "tarteel_stats": "Statistikat e mia",
   "tarteel_range": "Lexo ajete të zgjedhura",

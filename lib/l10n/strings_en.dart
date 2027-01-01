@@ -1490,7 +1490,7 @@ const Map<String, String> kStringsEn = {
   "tarteel_continue": "Continue reciting: page {p}",
   "tarteel_pick_surah": "Recite a surah",
   "tarteel_review": "Today's review",
-  "tarteel_my_mistakes": "My mistakes",
+  "tarteel_my_mistakes": "Words to review",
   "tarteel_listen_repeat": "Listen and repeat",
   "tarteel_stats": "My stats",
   "tarteel_range": "Recite chosen verses",

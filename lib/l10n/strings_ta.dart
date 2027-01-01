@@ -1614,7 +1614,7 @@ const Map<String, String> kStringsTa = {
   "tarteel_continue": "ஓதுதலைத் தொடருங்கள்: பக்கம் {p}",
   "tarteel_pick_surah": "ஒரு சூரா ஓதுங்கள்",
   "tarteel_review": "இன்றைய மீள்பார்வை",
-  "tarteel_my_mistakes": "என் தவறுகள்",
+  "tarteel_my_mistakes": "மீண்டும் பார்க்க வேண்டிய சொற்கள்",
   "tarteel_listen_repeat": "கேட்டு மீண்டும் சொல்லுங்கள்",
   "tarteel_stats": "என் புள்ளிவிவரம்",
   "tarteel_range": "தேர்ந்த வசனங்களை ஓதுங்கள்",

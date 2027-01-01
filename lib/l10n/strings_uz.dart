@@ -1587,7 +1587,7 @@ const Map<String, String> kStringsUz = {
   "tarteel_continue": "O'qishni davom ettirish: sahifa {p}",
   "tarteel_pick_surah": "Sura o'qish",
   "tarteel_review": "Bugungi takror",
-  "tarteel_my_mistakes": "Xatolarim",
+  "tarteel_my_mistakes": "Takrorlanadigan so'zlar",
   "tarteel_listen_repeat": "Tinglang va takrorlang",
   "tarteel_stats": "Statistikam",
   "tarteel_range": "Tanlangan oyatlarni o'qish",

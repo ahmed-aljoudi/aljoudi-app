@@ -1391,7 +1391,7 @@ const Map<String, String> kStringsZh = {
   "tarteel_continue": "继续背诵：第 {p} 页",
   "tarteel_pick_surah": "背诵一章",
   "tarteel_review": "今日复习",
-  "tarteel_my_mistakes": "我的错误",
+  "tarteel_my_mistakes": "待复习的词",
   "tarteel_listen_repeat": "听并重复",
   "tarteel_stats": "我的统计",
   "tarteel_range": "背诵所选经文",

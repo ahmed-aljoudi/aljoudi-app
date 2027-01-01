@@ -1570,7 +1570,7 @@ const Map<String, String> kStringsBs = {
   "tarteel_continue": "Nastavi učenje: stranica {p}",
   "tarteel_pick_surah": "Prouči suru",
   "tarteel_review": "Današnje ponavljanje",
-  "tarteel_my_mistakes": "Moje greške",
+  "tarteel_my_mistakes": "Riječi za ponavljanje",
   "tarteel_listen_repeat": "Slušaj i ponavljaj",
   "tarteel_stats": "Moja statistika",
   "tarteel_range": "Prouči odabrane ajete",

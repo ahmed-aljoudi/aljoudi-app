@@ -1615,7 +1615,7 @@ const Map<String, String> kStringsSo = {
   "tarteel_continue": "Sii wad akhrinta: bog {p}",
   "tarteel_pick_surah": "Akhri suurad",
   "tarteel_review": "Dib-u-eegista maanta",
-  "tarteel_my_mistakes": "Khaladaadkayga",
+  "tarteel_my_mistakes": "Ereyo dib loo eegayo",
   "tarteel_listen_repeat": "Dhegayso oo ku celi",
   "tarteel_stats": "Tirakoobkayga",
   "tarteel_range": "Akhri aayado aad dooratay",

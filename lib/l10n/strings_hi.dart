@@ -1564,7 +1564,7 @@ const Map<String, String> kStringsHi = {
   "tarteel_continue": "सुनाना जारी रखें: पेज {p}",
   "tarteel_pick_surah": "कोई सूरह सुनाएँ",
   "tarteel_review": "आज का दोहराना",
-  "tarteel_my_mistakes": "मेरी ग़लतियाँ",
+  "tarteel_my_mistakes": "दोहराने के शब्द",
   "tarteel_listen_repeat": "सुनें और दोहराएँ",
   "tarteel_stats": "मेरे आँकड़े",
   "tarteel_range": "चुनी हुई आयतें सुनाएँ",
