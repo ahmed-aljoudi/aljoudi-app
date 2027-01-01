@@ -78,6 +78,9 @@ jobs:
             echo "::error::أسرار التوقيع ناقصة (ALJOODI_KEYSTORE_BASE64 / ALJOODI_KEYSTORE_PASSWORD / ALJOODI_KEY_PASSWORD)"
             exit 1
           fi
+          # لو انضغط Enter بعد كلمة السر بصندوق GitHub، ينحفظ سطر جديد وياها
+          KEYSTORE_PASSWORD=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '\r\n')
+          KEY_PASSWORD=$(printf '%s' "$KEY_PASSWORD" | tr -d '\r\n')
           KS="$RUNNER_TEMP/upload-keystore.jks"
           printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$KS"
           # تشخيص بلا أسرار: حجم الملف ونوعه، وهل كلمة سر المخزن تفتحه، وأسماء المفاتيح
