@@ -3,7 +3,12 @@ package android.content
 object Sim { var on = true; var locked = false; var interactive = true; var inCall = false
     val launches = mutableListOf<String>(); val alarms = mutableListOf<Long>(); var cancels = 0
     val receivers = mutableListOf<BroadcastReceiver>(); var finished = 0
-    fun reset() { on = true; locked = false; interactive = true; inCall = false; launches.clear(); alarms.clear(); cancels = 0; receivers.clear(); finished = 0 } }
+    var opaque = 0; var alpha = 1f; var notTouchable = false
+    val posted = mutableListOf<Pair<Runnable, Long>>()
+    /** يشغّل المؤجّلات القصيرة (أقل من ثانية) مثل إعادة الفحص، مو الحارس ولا التجهيز */
+    fun runShort() { while (true) { val p = posted.firstOrNull { it.second < 1000 } ?: break; posted.remove(p); p.first.run() } }
+    fun reset() { on = true; locked = false; interactive = true; inCall = false; launches.clear(); alarms.clear(); cancels = 0; receivers.clear(); finished = 0
+        opaque = 0; alpha = 1f; notTouchable = false; posted.clear(); android.os.Build.VERSION.SDK_INT = 34 } }
 open class Context {
     companion object {
         const val MODE_PRIVATE = 0; const val NOTIFICATION_SERVICE = "n"; const val AUDIO_SERVICE = "a"

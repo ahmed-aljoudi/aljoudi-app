@@ -27,6 +27,7 @@ import android.view.WindowManager
 import android.widget.RemoteViews
 import io.flutter.FlutterInjector
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.RenderMode
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodChannel
@@ -291,6 +292,16 @@ object LockScreen {
         }
     }
 
+    /**
+     * ١ ك٢ ٢٠٢٧ (أحمد، 1.17.3: «شاشة جودي بلفقل الشاشة ميشتغل»): بهواتف HONOR
+     * القفل ما يبين «مقفول» وقت انطفاء الشاشة (يتسجّل بعدين)، والفحص بالمنبّه
+     * يتأخر دقايق إذا إذن «المنبّهات الدقيقة» مو مفعّل، فكانت ما تطلع أبد.
+     * أندرويد ١١ وفوق: نفتح الشاشة وقت الانطفاء مثل 1.14.4 بس مخفية تماماً
+     * (شفافة، ما تنلمس، التطبيق اللي تحتها يبين)، وأول ما ترجع الشاشة نقرر:
+     * مقفول = تبين، مو مقفول = تتسكّر بدون ما يشوف شي (فما ترجع الرمشة السودة).
+     */
+    fun hiddenStart(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+
     fun inCall(ctx: Context): Boolean {
         val am = ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return false
         return am.mode == AudioManager.MODE_IN_CALL || am.mode == AudioManager.MODE_IN_COMMUNICATION ||
@@ -336,11 +347,11 @@ class LockScreenService : Service() {
         if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
         // التلفون مو مقفول (الشاشة انطفت وحدها، أو حسّاس القرب، أو القفل
         // يجي بعد شوية): ما نفتح فوق تطبيقه. نفحص بعدين بالمنبّه.
-        if (!LockScreen.locked(ctx)) {
-            LockScreen.scheduleCheck(ctx, 0)
+        if (LockScreen.locked(ctx) || LockScreen.hiddenStart()) {
+            launch(ctx)
             return
         }
-        launch(ctx)
+        LockScreen.scheduleCheck(ctx, 0)
     }
 
     /** من فحص المنبّه: الشاشة بعدها منطفية والتلفون صار مقفول */
@@ -370,10 +381,14 @@ class LockScreenService : Service() {
             when (intent.action) {
                 Intent.ACTION_SCREEN_OFF -> showLock(ctx)
                 // الشاشة رجعت: فحوصات القفل ما عاد إلها داعي
-                Intent.ACTION_SCREEN_ON -> LockScreen.cancelCheck(ctx)
+                Intent.ACTION_SCREEN_ON -> {
+                    LockScreen.cancelCheck(ctx)
+                    LockActivity.current?.decide()
+                }
                 // فتح القفل: نجهّز المحرّك بعد ثواني (مو وقت الرجوع)
                 Intent.ACTION_USER_PRESENT -> {
                     LockScreen.cancelCheck(ctx)
+                    LockActivity.current?.closeIfHidden()
                     main.removeCallbacks(warmTask)
                     main.postDelayed(warmTask, 3000)
                 }
@@ -500,6 +515,71 @@ class LockActivity : FlutterActivity() {
 
         /** إذا الشاشة ما رسمت خلال هالمدة بعد اشتغال الشاشة: تتسكّر ويبين القفل العادي */
         const val FIRST_FRAME_MS = 2000L
+
+        /** الشاشة المفتوحة هسه (حتى الخدمة تبلغها وقت ترجع الشاشة) */
+        @Volatile
+        var current: LockActivity? = null
+
+        /** بعد رجوع الشاشة والتلفون مو مقفول: نعيد الفحص بعد هالمدد قبل ما نتسكّر */
+        val RECHECK_MS = longArrayOf(150L, 300L)
+    }
+
+    /** مفتوحة ومخفية (شفافة وما تنلمس)، تنتظر رجوع الشاشة حتى نعرف مقفول لو لا */
+    var hidden = false
+        private set
+    private var rechecks = 0
+    private val recheck = Runnable { decide() }
+
+    private fun hide() {
+        hidden = true
+        try {
+            val lp = window.attributes
+            lp.alpha = 0f
+            window.attributes = lp
+            window.addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    private fun reveal() {
+        if (!hidden) return
+        hidden = false
+        handler.removeCallbacks(recheck)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) setTranslucent(false)
+            val lp = window.attributes
+            lp.alpha = 1f
+            window.attributes = lp
+            window.clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
+        } catch (ignored: Throwable) {
+        }
+        startWatchdog()
+        try {
+            MethodChannel(LockScreen.engine(this).dartExecutor.binaryMessenger, "aljoodi/lock_screen")
+                .invokeMethod("refresh", null)
+        } catch (ignored: Exception) {
+        }
+    }
+
+    /** الشاشة رجعت: مقفول = تبين، مو مقفول = تتسكّر (بعد فحصين قصار) */
+    fun decide() {
+        if (!hidden || isFinishing) return
+        if (!LockScreen.interactive(this)) return
+        if (LockScreen.locked(this)) {
+            reveal()
+            return
+        }
+        if (rechecks < RECHECK_MS.size) {
+            handler.removeCallbacks(recheck)
+            handler.postDelayed(recheck, RECHECK_MS[rechecks++])
+        } else {
+            finish()
+        }
+    }
+
+    /** فتح القفل والشاشة بعدها مخفية: تتسكّر */
+    fun closeIfHidden() {
+        if (hidden && !isFinishing) finish()
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -516,7 +596,7 @@ class LockActivity : FlutterActivity() {
 
     /** نبدي العدّ بس والشاشة شغّالة (وهي منطفية ما ترسم أصلاً) */
     private fun startWatchdog() {
-        if (drawn) return
+        if (drawn || hidden) return
         val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
         if (pm != null && !pm.isInteractive) return
         handler.removeCallbacks(watchdog)
@@ -547,6 +627,8 @@ class LockActivity : FlutterActivity() {
 
     override fun onDestroy() {
         handler.removeCallbacks(watchdog)
+        handler.removeCallbacks(recheck)
+        if (current === this) current = null
         showing = false
         super.onDestroy()
     }
@@ -561,10 +643,22 @@ class LockActivity : FlutterActivity() {
         super.onCreate(savedInstanceState)
         // حارس ثاني: الشاشة شغّالة والتلفون مو مقفول = المستخدم بتطبيقه.
         // نتسكّر قبل ما تنرسم النافذة، فما يشوف أي رمشة.
-        if (LockScreen.interactive(this) && !LockScreen.locked(this)) finish()
+        if (LockScreen.interactive(this) && !LockScreen.locked(this)) {
+            finish()
+            return
+        }
+        current = this
+        // أندرويد ١١ وفوق: التلفون بعده مو مقفول، فنبدي مخفية لحد ما ترجع الشاشة
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            if (LockScreen.locked(this)) setTranslucent(false) else hide()
+        }
     }
 
     override fun provideFlutterEngine(context: Context): FlutterEngine = LockScreen.engine(context)
+
+    /** الرسم داخل نافذة الشاشة نفسها، حتى وهي مخفية ما يبين منها شي */
+    override fun getRenderMode(): RenderMode =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) RenderMode.texture else super.getRenderMode()
 
     override fun shouldDestroyEngineWithHost(): Boolean = false
 
@@ -651,6 +745,10 @@ class LockActivity : FlutterActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (hidden) {
+            decide()
+            if (hidden || isFinishing) return
+        }
         if (closeIfUnlocked()) return
         startWatchdog()
         // آخر الإعدادات والعدّاد من التطبيق

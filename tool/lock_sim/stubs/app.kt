@@ -6,8 +6,11 @@ open class KeyguardManager {
     fun requestDismissKeyguard(a: Activity, cb: KeyguardDismissCallback?) {}
     abstract class KeyguardDismissCallback { open fun onDismissSucceeded() {} }
 }
-open class Activity : Context() { open fun finish() { Sim.finished++ }; open val isFinishing: Boolean get() = false
-    open val window: android.view.Window get() = TODO(); open fun setShowWhenLocked(b: Boolean) {} }
+open class Activity : Context() { private var fin = false
+    open fun finish() { if (!fin) { fin = true; Sim.finished++ } }; open val isFinishing: Boolean get() = fin
+    private val w = android.view.Window()
+    open val window: android.view.Window get() = w; open fun setShowWhenLocked(b: Boolean) {}
+    fun setTranslucent(b: Boolean): Boolean { if (!b) Sim.opaque++; return true } }
 class Notification {
     companion object { const val VISIBILITY_PUBLIC = 1; const val CATEGORY_STATUS = "s" }
     class Builder { constructor(c: Context, ch: String); constructor(c: Context)
