@@ -41,6 +41,11 @@ class BalancedParagraph extends StatelessWidget {
 
   static final Map<String, double> _widthCache = {};
 
+  /// أحمد ١ ك٢ ٢٠٢٧ («بدون فراغات»، مع خط المجمع ٣٫٠): مثل برامج الطباعة،
+  /// المسافة بين الكلمات تكدر تضيق شوية (لحد الربع) حتى كلمة تدخل بسطرها،
+  /// بدل ما تنزل وتخلي السطر فاضي بفراغات كبيرة. الحروف نفسها ما تتغيّر.
+  static const double shrink = 0.25;
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -72,14 +77,19 @@ class BalancedParagraph extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final l in lines)
-              _line(l, c.maxWidth, _measure(l.pieces, base, scaler, locale)),
+              _line(
+                l,
+                c.maxWidth,
+                _measure(l.pieces, base, scaler, locale),
+                _measure([const TextSpan(text: ' ')], base, scaler, locale),
+              ),
           ],
         );
       },
     );
   }
 
-  Widget _line(BalancedLine l, double width, double natural) {
+  Widget _line(BalancedLine l, double width, double natural, double space) {
     // آخر سطر بالفقرة يبقى على طبيعته، مثل الضبط العادي. العرض يتقاس
     // للسطر كله مرة ثانية حتى يوصل للطرفين بالضبط.
     // المسافة اللي بعد رقم الآية مباشرة ما يوسّعها المحرّك (تنحسب ويا الرقم)،
@@ -97,9 +107,9 @@ class BalancedParagraph extends StatelessWidget {
       pieces.add(q);
       prev = p;
     }
-    final extra = l.last || spaces <= 0
+    final extra = spaces <= 0 || (l.last && natural <= width)
         ? 0.0
-        : math.max(0.0, (width - natural - 0.5) / spaces);
+        : math.max(-space * shrink, (width - natural - 0.5) / spaces);
     final text = Text.rich(
       TextSpan(
         style: extra == 0 ? null : TextStyle(wordSpacing: extra),
@@ -112,7 +122,7 @@ class BalancedParagraph extends StatelessWidget {
       overflow: TextOverflow.visible,
       style: style,
     );
-    if (natural > width) {
+    if (natural + extra * spaces > width) {
       // كلمة وحدة أعرض من السطر (خط كبير جدًا): تصغر شوية بدل ما تنقص
       return FittedBox(
         fit: BoxFit.scaleDown,
@@ -285,11 +295,16 @@ class BalancedParagraph extends StatelessWidget {
       for (var i = j - 1; i >= 0; i--) {
         width += w[i] + (i < j - 1 ? space : 0);
         spaces += inner[i] + (i < j - 1 ? 1 : 0);
-        if (width > maxWidth && i < j - 1) break;
+        final squeeze = spaces * space * shrink;
+        if (width > maxWidth + squeeze && i < j - 1) break;
         final last = j == n;
         double c;
-        if (width > maxWidth) {
+        if (width > maxWidth + squeeze) {
           c = 1e9; // كلمة وحدة أعرض من السطر
+        } else if (width > maxWidth) {
+          // يدخل بتضييق المسافات: أغلى شوية من السطر المضبوط
+          final per = (width - maxWidth) / spaces;
+          c = 2 * per * per;
         } else if (last) {
           c = 0;
         } else {

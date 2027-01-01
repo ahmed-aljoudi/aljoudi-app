@@ -133,6 +133,7 @@ Future<void> showTarteelWordSheet(
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: AppTheme.quranFont,
+                  fontFamilyFallback: AppTheme.quranFallback,
                   fontSize: 40,
                   height: 1.8,
                   color: TarteelColors.green,

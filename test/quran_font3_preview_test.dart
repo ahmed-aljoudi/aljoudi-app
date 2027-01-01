@@ -71,14 +71,15 @@ void main() {
   });
 
   if (out == null) return;
-  final cases = <(String, int, double, bool)>[
-    ('الفاتحة_خط_صغير', 1, 22, false),
-    ('الفاتحة_خط_كبير', 1, 40, false),
-    ('صفحة_سجدة_الأعراف_206', 176, 26, false),
-    ('صفحة_بتلوين_التجويد', 2, 26, true),
-    ('صفحة_الكرسي_خط_كبير', 42, 36, false),
+  final cases = <(String, int, double, bool, bool)>[
+    ('الفاتحة_خط_صغير', 1, 22, false, false),
+    ('الفاتحة_خط_كبير', 1, 40, false, false),
+    ('صفحة_سجدة_الأعراف_206', 176, 26, false, false),
+    ('صفحة_بتلوين_التجويد', 2, 26, true, false),
+    ('صفحة_الكرسي_خط_كبير', 42, 36, false, false),
+    ('الموبايل_بالعرض_خط_كبير', 50, 40, true, true),
   ];
-  for (final (name, page, size, tajweed) in cases) {
+  for (final (name, page, size, tajweed, land) in cases) {
     for (final (fontId, label) in const [
       ('madinah', 'قبل_0.18'),
       ('madinah3', 'بعد_3.0'),
@@ -96,8 +97,10 @@ void main() {
         AppTheme.applyQuranFont(fontId);
         QuranService.useUthmani = true;
         // طول كافي حتى الصفحة كلها تبين (آية السجدة آخر الصفحة)
-        await t.binding.setSurfaceSize(const Size(393, 1900));
-        t.view.devicePixelRatio = 2;
+        await t.binding.setSurfaceSize(
+          land ? const Size(852, 1400) : const Size(393, 1900),
+        );
+        t.view.devicePixelRatio = 3;
         final key = GlobalKey();
         await t.pumpWidget(
           RepaintBoundary(
@@ -119,7 +122,7 @@ void main() {
         await t.runAsync(() async {
           final b =
               key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-          final img = await b.toImage(pixelRatio: 2);
+          final img = await b.toImage(pixelRatio: 3);
           final data = await img.toByteData(format: ui.ImageByteFormat.png);
           Directory(out).createSync(recursive: true);
           File(
@@ -133,4 +136,50 @@ void main() {
       });
     }
   }
+
+  testWidgets('صورة حرف آ بالأذكار بخط ٣٫٠', (t) async {
+    // آية الكرسي والدعاء من النص العادي (بيه «آ») مثل الأذكار والقلب
+    const text = 'آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ';
+    TextStyle st(String f, List<String>? fb) => TextStyle(
+      fontFamily: f,
+      fontFamilyFallback: fb,
+      fontSize: 30,
+      color: const Color(0xFF3A2418),
+    );
+    await t.binding.setSurfaceSize(const Size(393, 420));
+    t.view.devicePixelRatio = 3;
+    final key = GlobalKey();
+    await t.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: Directionality(
+          textDirection: TextDirection.rtl,
+          child: ColoredBox(
+            color: const Color(0xFFFFFBF3),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Text(text, style: st('UthmanicHafs', null)),
+                Text(text, style: st('UthmanicHafs3', null)),
+                Text(text, style: st('UthmanicHafs3', const ['UthmanicHafs'])),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pump();
+    await t.runAsync(() async {
+      final b =
+          key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      final img = await b.toImage(pixelRatio: 3);
+      final data = await img.toByteData(format: ui.ImageByteFormat.png);
+      Directory(out).createSync(recursive: true);
+      File(
+        '$out/حرف_آ_القديم_الجديد_الجديد_مع_البديل.png',
+      ).writeAsBytesSync(data!.buffer.asUint8List());
+    });
+    t.view.resetDevicePixelRatio();
+    await t.binding.setSurfaceSize(null);
+  });
 }

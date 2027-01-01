@@ -40,9 +40,26 @@ void main() {
     expect(AppTheme.quranFamilyFor('madinah'), 'UthmanicHafs');
     // خيار إضافي ٣٫٠، والقديم باقي والافتراضي ما تغيّر
     expect(AppTheme.quranFamilyFor('madinah3'), 'UthmanicHafs3');
-    expect(AppTheme.defaultQuranFontId, 'madinah');
+    expect(AppTheme.defaultQuranFontId, 'madinah3');
     expect(AppTheme.isUthmaniFont('madinah3'), isTrue);
     expect(AppTheme.isUthmaniFont('amiri'), isFalse);
+    // ٣٫٠ ما بيه «آ»: ياخذه من خط المجمع القديم (نفس الرسم)، وكل مكان
+    // يستعمل خط القرآن يمرر هذا البديل
+    AppTheme.applyQuranFont('madinah3');
+    expect(AppTheme.quranFallback, ['UthmanicHafs']);
+    AppTheme.applyQuranFont('amiri');
+    expect(AppTheme.quranFallback, isNull);
+    AppTheme.applyQuranFont('madinah3');
+    for (final f in Directory('lib').listSync(recursive: true)) {
+      if (f is! File || !f.path.endsWith('.dart')) continue;
+      if (f.path.endsWith('app_theme.dart')) continue;
+      final lines = f.readAsLinesSync();
+      for (var i = 0; i < lines.length; i++) {
+        if (!RegExp(r'AppTheme\.quranFont\b(?!s)').hasMatch(lines[i])) continue;
+        final near = lines.skip(i).take(4).join('\n');
+        expect(near, contains('quranFallback'), reason: '${f.path}:${i + 1}');
+      }
+    }
     expect(
       AppTheme.quranFamilyFor('مو موجود'),
       AppTheme.quranFamilyFor(AppTheme.defaultQuranFontId),

@@ -131,6 +131,7 @@ class BookmarksScreen extends StatelessWidget {
                       textDirection: TextDirection.rtl,
                       style: TextStyle(
                         fontFamily: AppTheme.quranFont,
+                        fontFamilyFallback: AppTheme.quranFallback,
                         fontSize: 19,
                         height: 1.7,
                       ),

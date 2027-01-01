@@ -334,6 +334,7 @@ class _VerseSheetState extends State<VerseSheet> {
                     textDirection: TextDirection.rtl,
                     style: TextStyle(
                       fontFamily: AppTheme.quranFont,
+                      fontFamilyFallback: AppTheme.quranFallback,
                       fontSize: 24,
                       height: 2,
                     ),

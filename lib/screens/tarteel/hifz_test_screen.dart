@@ -194,6 +194,7 @@ class _HifzTestScreenState extends State<HifzTestScreen> {
                               '﴿${Arabic.digits(_words[i].ayah)}﴾',
                               style: TextStyle(
                                 fontFamily: AppTheme.quranFont,
+                                fontFamilyFallback: AppTheme.quranFallback,
                                 fontSize: 18,
                                 color: AppColors.primaryMid,
                               ),
@@ -268,6 +269,7 @@ class _HifzTestScreenState extends State<HifzTestScreen> {
     final w = _words[i];
     final style = TextStyle(
       fontFamily: AppTheme.quranFont,
+      fontFamilyFallback: AppTheme.quranFallback,
       fontSize: 23,
       height: 1.7,
       color: AppColors.text,

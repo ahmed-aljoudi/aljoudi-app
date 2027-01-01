@@ -34,7 +34,7 @@ void main() {
   const widths = [320.0, 360.0, 393.0, 480.0, 600.0, 840.0];
   const pages = [1, 2, 50, 282, 293, 604];
   // خط المصحف الأساسي (٠٫١٨) والخيار الإضافي ٣٫٠ (أحمد ١ ك٢ ٢٠٢٧)
-  for (final fontId in const ['madinah', 'madinah3'])
+  for (final fontId in const ['madinah', 'madinah3']) {
     for (final w in widths) {
       for (final land in [false, true]) {
         for (final (font, tajweed) in const [(20.0, false), (44.0, true)]) {
@@ -77,4 +77,5 @@ void main() {
         }
       }
     }
+  }
 }

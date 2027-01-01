@@ -508,7 +508,13 @@ class AppTheme {
   static const String duaFont = 'Amiri';
 
   /// خط القرآن المختار (يتغيّر من الإعدادات). الافتراضي مصحف المدينة.
-  static String quranFont = 'UthmanicHafs';
+  static String quranFont = 'UthmanicHafs3';
+
+  /// خط المجمع ٣٫٠ ما بيه حرف «آ» (U+0622)، والنص العادي (الأذكار، القلب،
+  /// الرئيسية) بيه. ما نعدّل الخط (رخصته)، فالحرف ياخذه من نفس خط المجمع
+  /// الإصدار القديم، بنفس الرسم.
+  static List<String>? get quranFallback =>
+      quranFont == 'UthmanicHafs3' ? const ['UthmanicHafs'] : null;
 
   /// خطوط القرآن المتوفرة، كلها محفوظة داخل التطبيق (تشتغل بدون نت):
   /// خط مصحف المدينة لمجمع الملك فهد (مجاني بشرط ما ينباع ولا يتعدّل)،
@@ -529,7 +535,9 @@ class AppTheme {
   ];
 
   /// خط المصحف الافتراضي
-  static const String defaultQuranFontId = 'madinah';
+  /// أحمد ١ ك٢ ٢٠٢٧ («اي الجديد أساسي، بس مفحوص»): خط المجمع ٣٫٠ هو الأساسي
+  /// لكل من ما اختار خط بنفسه؛ القديم ٠٫١٨ والباقي خيارات.
+  static const String defaultQuranFontId = 'madinah3';
 
   /// خط مصحف المدينة يحتاج النص بالرسم العثماني حتى يطلع مثل المطبوع
   static const String madinahFontId = 'madinah';

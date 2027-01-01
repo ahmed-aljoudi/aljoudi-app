@@ -268,6 +268,7 @@ class _AyahCard extends StatelessWidget {
               textDirection: TextDirection.rtl,
               style: TextStyle(
                 fontFamily: AppTheme.quranFont,
+                fontFamilyFallback: AppTheme.quranFallback,
                 fontSize: 22,
                 height: 1.9,
               ),

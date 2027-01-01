@@ -36,6 +36,7 @@ class WaqfMarksCard extends StatelessWidget {
                           textDirection: TextDirection.rtl,
                           style: TextStyle(
                             fontFamily: AppTheme.quranFont,
+                            fontFamilyFallback: AppTheme.quranFallback,
                             fontSize: 24,
                             color: AppColors.accent,
                             fontWeight: FontWeight.w700,
@@ -233,6 +234,7 @@ class _TajweedRuleCardState extends State<TajweedRuleCard> {
                   ),
                   style: TextStyle(
                     fontFamily: AppTheme.quranFont,
+                    fontFamilyFallback: AppTheme.quranFallback,
                     fontSize: 24,
                     height: 1.9,
                   ),

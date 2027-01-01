@@ -851,6 +851,7 @@ class _DuaCard extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: AppTheme.quranFont,
+                fontFamilyFallback: AppTheme.quranFallback,
                 fontSize: 24,
                 height: 2.0,
                 color: AppColors.text,

@@ -193,7 +193,11 @@ class _TajweedCheckScreenState extends State<TajweedCheckScreen> {
               Text(
                 word,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: AppTheme.quranFont, fontSize: 30),
+                style: TextStyle(
+                  fontFamily: AppTheme.quranFont,
+                  fontFamilyFallback: AppTheme.quranFallback,
+                  fontSize: 30,
+                ),
               ),
               const SizedBox(height: 8),
               for (final n in w.notes)
@@ -386,6 +390,7 @@ class _TajweedCheckScreenState extends State<TajweedCheckScreen> {
         word,
         style: TextStyle(
           fontFamily: AppTheme.quranFont,
+          fontFamilyFallback: AppTheme.quranFallback,
           fontSize: 26,
           height: 1.7,
           color: color != null && !w!.ok ? color : null,

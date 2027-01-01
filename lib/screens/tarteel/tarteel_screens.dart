@@ -321,6 +321,8 @@ class _TarteelMistakesScreenState extends State<TarteelMistakesScreen> {
                                       AppTheme.qt(w),
                                       style: TextStyle(
                                         fontFamily: AppTheme.quranFont,
+                                        fontFamilyFallback:
+                                            AppTheme.quranFallback,
                                         fontSize: 20,
                                         color: TarteelColors.red,
                                       ),

@@ -151,6 +151,9 @@ class _AyahCardScreenState extends State<AyahCardScreen> {
                                 fontFamily: widget.quran
                                     ? AppTheme.quranFont
                                     : AppTheme.duaFont,
+                                fontFamilyFallback: widget.quran
+                                    ? AppTheme.quranFallback
+                                    : null,
                                 fontSize: long ? 20 : 26,
                                 height: 2,
                                 color: st.text,

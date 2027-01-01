@@ -512,6 +512,7 @@ class _HifzScreenState extends State<HifzScreen> {
     final done = _shown >= words.length;
     final style = TextStyle(
       fontFamily: AppTheme.quranFont,
+      fontFamilyFallback: AppTheme.quranFallback,
       fontSize: 26,
       height: 1.9,
       color: AppColors.text,
@@ -638,6 +639,7 @@ class _HifzScreenState extends State<HifzScreen> {
   Widget _voiceTest(BuildContext context) {
     final style = TextStyle(
       fontFamily: AppTheme.quranFont,
+      fontFamilyFallback: AppTheme.quranFallback,
       fontSize: 26,
       height: 1.9,
       color: AppColors.text,

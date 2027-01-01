@@ -160,7 +160,7 @@ class SettingsService extends ChangeNotifier {
   int minutesBefore = 10;
   double textScale = 1.0;
   double quranFontSize = 28;
-  String quranFontId = 'madinah'; // خط المصحف (مصحف المدينة افتراضي)
+  String quranFontId = 'madinah3'; // خط المصحف (مصحف المدينة ٣٫٠ افتراضي)
   int lastQuranPage = 0; // 0 = بعد ما قرى
   int lastQuranSurah = 0; // آخر آية وقف عندها (0 = ما اكو)
   int lastQuranAyah = 0;
@@ -850,13 +850,14 @@ class SettingsService extends ChangeNotifier {
     minutesBefore = _prefs.getInt('minutesBefore') ?? 10;
     textScale = _prefs.getDouble('textScale') ?? 1.0;
     quranFontSize = _prefs.getDouble('quranFontSize') ?? 28;
-    quranFontId = _prefs.getString('quranFontId') ?? 'madinah';
+    quranFontId =
+        _prefs.getString('quranFontId') ?? AppTheme.defaultQuranFontId;
     // ٢٠ ك١ ٢٠٢٦: خط «أميري قرآن» يرسم الحركات بعيد عن حروفها، فالمصحف صار
     // يفتح بخط مصحف المدينة. مرة وحدة نحوّل اللي جان على الخط القديم
     // (هو كان الافتراضي)، وبعدها يكدر يرجع له من الإعدادات إذا يريد.
     if (!(_prefs.getBool('quranFontV2') ?? false)) {
       if (quranFontId == 'amiri_quran') {
-        quranFontId = 'madinah';
+        quranFontId = AppTheme.madinahFontId;
         _prefs.setString('quranFontId', quranFontId);
       }
       _prefs.setBool('quranFontV2', true);

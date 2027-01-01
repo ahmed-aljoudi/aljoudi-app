@@ -224,6 +224,7 @@ class _VoiceSearchScreenState extends State<VoiceSearchScreen> {
                   textDirection: TextDirection.rtl,
                   style: TextStyle(
                     fontFamily: AppTheme.quranFont,
+                    fontFamilyFallback: AppTheme.quranFallback,
                     fontSize: 20,
                     height: 1.8,
                   ),

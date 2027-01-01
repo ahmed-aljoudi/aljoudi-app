@@ -285,6 +285,7 @@ class _LessonScreenState extends State<LessonScreen> {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: AppTheme.quranFont,
+                        fontFamilyFallback: AppTheme.quranFallback,
                         fontSize: 24,
                         height: 1.9,
                       ),

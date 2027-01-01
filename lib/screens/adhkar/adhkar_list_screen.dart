@@ -295,6 +295,7 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: AppTheme.quranFont,
+                          fontFamilyFallback: AppTheme.quranFallback,
                           fontSize: 20,
                           color: AppColors.primaryMid,
                         ),
@@ -308,6 +309,9 @@ class _AdhkarListScreenState extends State<AdhkarListScreen> {
                       fontFamily: isQuran
                           ? AppTheme.quranFont
                           : AppTheme.duaFont,
+                      fontFamilyFallback: isQuran
+                          ? AppTheme.quranFallback
+                          : null,
                       fontSize: isQuran ? 24 : 25,
                       height: isQuran ? 2.0 : 1.9,
                       color: AppColors.text,

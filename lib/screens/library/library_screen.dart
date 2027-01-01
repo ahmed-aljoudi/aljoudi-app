@@ -607,6 +607,7 @@ class _TafsirSurahScreenState extends State<TafsirSurahScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: AppTheme.quranFont,
+                          fontFamilyFallback: AppTheme.quranFallback,
                           fontSize: 22,
                           height: 2,
                         ),

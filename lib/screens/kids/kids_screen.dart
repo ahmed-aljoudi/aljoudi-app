@@ -773,6 +773,7 @@ class _KidSurahScreenState extends State<KidSurahScreen> {
                         textDirection: TextDirection.rtl,
                         style: TextStyle(
                           fontFamily: AppTheme.quranFont,
+                          fontFamilyFallback: AppTheme.quranFallback,
                           fontSize: 24,
                           color: widget.color,
                         ),
@@ -805,6 +806,7 @@ class _KidSurahScreenState extends State<KidSurahScreen> {
                               textDirection: TextDirection.rtl,
                               style: TextStyle(
                                 fontFamily: AppTheme.quranFont,
+                                fontFamilyFallback: AppTheme.quranFallback,
                                 fontSize: 28,
                                 height: 2,
                                 color: AppColors.text,

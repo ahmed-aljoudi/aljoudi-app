@@ -276,6 +276,7 @@ class TajweedExampleView extends StatelessWidget {
                     TextSpan(children: spans),
                     style: TextStyle(
                       fontFamily: AppTheme.quranFont,
+                      fontFamilyFallback: AppTheme.quranFallback,
                       fontSize: 23,
                       height: 1.9,
                       color: base,

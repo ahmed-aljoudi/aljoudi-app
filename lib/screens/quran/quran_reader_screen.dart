@@ -2054,6 +2054,7 @@ class _MushafPageState extends State<_MushafPage> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: AppTheme.quranFont,
+                  fontFamilyFallback: AppTheme.quranFallback,
                   fontSize: widget.fontSize,
                   color: basmalaShown
                       ? pal.text
@@ -2267,6 +2268,7 @@ class _MushafPageState extends State<_MushafPage> {
           spans: spans,
           style: TextStyle(
             fontFamily: AppTheme.quranFont,
+            fontFamilyFallback: AppTheme.quranFallback,
             fontSize: widget.fontSize,
             height: 2.1,
             color: pal.text,
