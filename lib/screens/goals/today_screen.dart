@@ -411,6 +411,7 @@ class _Section extends StatelessWidget {
                 Icon(icon, color: AppColors.primaryMid),
                 const SizedBox(width: 8),
                 Expanded(
+                  flex: 2,
                   child: Text(
                     title,
                     style: Theme.of(context).textTheme.titleMedium,
@@ -424,12 +425,18 @@ class _Section extends StatelessWidget {
                       color: AppColors.primary,
                     ),
                   ),
-                Text(
-                  trailing,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primaryMid,
+                // ١ ك٢ ٢٠٢٧ (فحص): باللغات الطويلة والخط الكبير كان يطلع برّا
+                Flexible(
+                  child: Text(
+                    trailing,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primaryMid,
+                    ),
                   ),
                 ),
               ],

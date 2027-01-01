@@ -6,6 +6,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'journal_file.dart';
+
 /// نسخة احتياطية من إعدادات المستخدم وسجلاته (ملف JSON يحفظه وين ما يريد).
 /// كلها على جهازه: ما ترتفع لأي سيرفر، ولا تحتاج حساب.
 class BackupService {
@@ -55,6 +57,11 @@ class BackupService {
         data[k] = {'t': 'l', 'v': v.map((e) => '$e').toList()};
       }
     }
+    // «مذكراتي» صارت بملف لحالها: تدخل بس إذا اختار
+    if (JournalFile.ready && p.getBool('journalInBackup') == true) {
+      final j = JournalFile.read();
+      if (j != null) data['journal'] = {'t': 's', 'v': j};
+    }
     return {
       'app': appId,
       'v': version,
@@ -89,6 +96,7 @@ class BackupService {
     void Function()? check,
   }) async {
     final old = jsonEncode(export(p));
+    final oldJournal = JournalFile.read();
     final n = await _write(p, text);
     if (n < 0 || check == null) return n;
     try {
@@ -96,6 +104,7 @@ class BackupService {
       return n;
     } catch (_) {
       await _write(p, old);
+      if (JournalFile.ready) JournalFile.write(oldJournal);
       check();
       return -1;
     }
@@ -134,6 +143,9 @@ class BackupService {
     }
     for (final e in ok.entries) {
       final v = e.value;
+      if (e.key == 'journal' && v is String && JournalFile.ready) {
+        if (JournalFile.write(v)) continue;
+      }
       if (v is bool) {
         await p.setBool(e.key, v);
       } else if (v is int) {

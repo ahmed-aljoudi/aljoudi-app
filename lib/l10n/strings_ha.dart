@@ -1540,7 +1540,7 @@ const Map<String, String> kStringsHa = {
   'tarteel_credit':
       "Samfurin gane karatu: quran-asr-tiny na Abdou a Hugging Face, lasisin MIT. Yana aiki a wayarka kanta, muryarka ba ta fita daga ita.",
   'tarteel_fallback':
-      'Tarteel bai fara aiki a wannan wayar ba, don haka mun koma sabis ɗin waya.',
+      'Tarteel bai fara aiki a wannan wayar ba, don haka mun koma sabis ɗin waya. Sabis ɗin waya na iya amfani da intanet.',
   'recite_engine_google': 'Sauraro: sabis ɗin waya',
   'recite_engine_offline': 'Sauraro: Tarteel, ba tare da intanet ba',
   'about_privacy_tarteel':
@@ -1789,7 +1789,7 @@ const Map<String, String> kStringsHa = {
   "journal_private": "An rubuta a wayarka kawai, ba a aika ko’ina.",
   "journal_backup": "Saka a cikin ajiyar bayanai",
   "journal_backup_hint":
-      "Idan a kashe yake, littafinka ba zai shiga ajiyar ba.",
+      "Idan a kashe yake, littafinka ba zai shiga ajiyar ba. Fayil ɗin ajiyar ba shi da kalmar sirri, don haka ajiye shi a wuri mai aminci.",
   "journal_new": "Rubuta sabon abu",
   "journal_hint": "Rubuta abin da ke zuciyarka…",
   "journal_empty": "Ba ka rubuta komai ba tukuna.",
@@ -2055,7 +2055,7 @@ const Map<String, String> kStringsHa = {
   "a11y_prev_ayah": "Aya ta baya",
   "a11y_next_ayah": "Aya ta gaba",
   "tarteel_fallback_silent":
-      "Tarteel bai gane ko kalma ɗaya ba, don haka mun koma sabis na waya. Ci gaba da karatu.",
+      "Tarteel bai gane ko kalma ɗaya ba, don haka mun koma sabis na waya. Ci gaba da karatu. Sabis ɗin waya na iya amfani da intanet.",
   "printed_title": "Mus'hafi da aka buga (shafukan King Fahd Complex)",
   "printed_hint":
       "Shafukan Mus'hafin Madina daidai kamar yadda aka buga. Sauke sau ɗaya, sannan su yi aiki ba tare da intanet ba.",

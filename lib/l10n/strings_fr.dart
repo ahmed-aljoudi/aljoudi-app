@@ -1571,7 +1571,7 @@ const Map<String, String> kStringsFr = {
   'tarteel_credit':
       "Modèle de reconnaissance de la récitation : quran-asr-tiny d’Abdou sur Hugging Face, licence MIT. Il fonctionne sur votre téléphone même, et votre voix n’en sort pas.",
   'tarteel_fallback':
-      'Tarteel n\'a pas démarré sur ce téléphone, nous sommes donc passés au service du téléphone.',
+      'Tarteel n\'a pas démarré sur ce téléphone, nous sommes donc passés au service du téléphone. Le service du téléphone peut utiliser Internet.',
   'recite_engine_google': 'Écoute : service du téléphone',
   'recite_engine_offline': 'Écoute : Tarteel, hors ligne',
   'about_privacy_tarteel':
@@ -1803,7 +1803,8 @@ const Map<String, String> kStringsFr = {
   "heart_duas": "Invocations et dhikr",
   "heart_hadith": "Hadith",
   "heart_part_of": "Extrait d’un hadith",
-  "heart_enc_source": "Source : Encyclopédie du contenu islamique (islamenc.com)",
+  "heart_enc_source":
+      "Source : Encyclopédie du contenu islamique (islamenc.com)",
   "heart_sources":
       "Les versets viennent du texte du Mushaf d’Aljoodi ; invocations et hadiths des livres de la Sunna, avec leurs numéros.",
   "heart_worried": "Soucieux",
@@ -1821,7 +1822,7 @@ const Map<String, String> kStringsFr = {
       "Écrit uniquement sur ton appareil, et jamais envoyé ailleurs.",
   "journal_backup": "Inclure dans la sauvegarde",
   "journal_backup_hint":
-      "Désactivé, ton journal n’est pas inclus dans la sauvegarde.",
+      "Désactivé, ton journal n’est pas inclus dans la sauvegarde. Le fichier de sauvegarde n'est pas protégé par mot de passe : gardez-le en lieu sûr.",
   "journal_new": "Écrire quelque chose",
   "journal_hint": "Écris ce que tu as sur le cœur…",
   "journal_empty": "Tu n’as encore rien écrit.",
@@ -2089,7 +2090,7 @@ const Map<String, String> kStringsFr = {
   "a11y_prev_ayah": "Verset précédent",
   "a11y_next_ayah": "Verset suivant",
   "tarteel_fallback_silent":
-      "Tarteel n'a reconnu aucun mot, nous sommes passés au service du téléphone. Continuez la récitation.",
+      "Tarteel n'a reconnu aucun mot, nous sommes passés au service du téléphone. Continuez la récitation. Le service du téléphone peut utiliser Internet.",
   "printed_title": "Mushaf imprimé (pages du Complexe Roi Fahd)",
   "printed_hint":
       "Les pages du Mushaf de Médine comme imprimées. Un seul téléchargement, puis hors ligne.",

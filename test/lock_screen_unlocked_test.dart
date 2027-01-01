@@ -53,10 +53,11 @@ void main() {
       expect(svc, isNot(contains('waitLock')));
       expect(svc, isNot(contains('WakeLock')));
       // تشغيل الشاشة ما يفتح أي شي: بس يلغي فحص القفل (٣١ ك١)
-      expect(
-        RegExp(r'ACTION_SCREEN_ON ->[^\n]*').stringMatch(svc),
-        'ACTION_SCREEN_ON -> LockScreen.cancelCheck(ctx)',
-      );
+      final on = svc.substring(svc.indexOf('ACTION_SCREEN_ON -> {'));
+      final onBody = on.substring(0, on.indexOf('}'));
+      expect(onBody, contains('LockScreen.cancelCheck(ctx)'));
+      expect(onBody, isNot(contains('launch(')));
+      expect(onBody, isNot(contains('startActivity')));
       // وإذا رجّع الشاشة والتلفون مو مقفول تتسكّر وحدها
       expect(kt, contains('closeIfUnlocked()'));
     },

@@ -1512,7 +1512,7 @@ const Map<String, String> kStringsTr = {
   'tarteel_credit':
       "Tilavet tanıma modeli: Hugging Face'te Abdou'nun quran-asr-tiny modeli, MIT lisansı. Telefonunuzun kendisinde çalışır, sesiniz telefondan çıkmaz.",
   'tarteel_fallback':
-      'Tarteel bu telefonda başlamadı, bu yüzden telefon hizmetine geçtik.',
+      'Tarteel bu telefonda başlamadı, bu yüzden telefon hizmetine geçtik. Telefon hizmeti internet kullanabilir.',
   'recite_engine_google': 'Dinleme: telefon hizmeti',
   'recite_engine_offline': 'Dinleme: Tarteel, çevrimdışı',
   'about_privacy_tarteel':
@@ -1754,7 +1754,8 @@ const Map<String, String> kStringsTr = {
   "journal_open_hint": "Kendin için yazdıkların, yalnızca cihazında",
   "journal_private": "Yalnızca cihazına yazılır ve hiçbir yere gönderilmez.",
   "journal_backup": "Yedeğe dahil et",
-  "journal_backup_hint": "Kapalıyken günlüğün yedeğe girmez.",
+  "journal_backup_hint":
+      "Kapalıyken günlüğün yedeğe girmez. Yedek dosyası şifreyle korunmuyor, bu yüzden onu güvenli bir yerde saklayın.",
   "journal_new": "Yeni bir şey yaz",
   "journal_hint": "İçinden geçeni yaz…",
   "journal_empty": "Henüz bir şey yazmadın.",
@@ -2016,7 +2017,7 @@ const Map<String, String> kStringsTr = {
   "a11y_prev_ayah": "Önceki ayet",
   "a11y_next_ayah": "Sonraki ayet",
   "tarteel_fallback_silent":
-      "Tarteel hiçbir kelimeyi anlamadı, bu yüzden telefon hizmetine geçtik. Okumaya devam edin.",
+      "Tarteel hiçbir kelimeyi anlamadı, bu yüzden telefon hizmetine geçtik. Okumaya devam edin. Telefon hizmeti internet kullanabilir.",
   "printed_title": "Basılı Mushaf (Kral Fahd Kompleksi sayfaları)",
   "printed_hint":
       "Medine Mushafı sayfaları basıldığı gibi. Bir kez indirilir, sonra internetsiz çalışır.",

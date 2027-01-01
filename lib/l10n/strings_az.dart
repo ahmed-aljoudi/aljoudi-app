@@ -1528,7 +1528,7 @@ const Map<String, String> kStringsAz = {
   'tarteel_credit':
       "Tilavəti tanıma modeli: Hugging Face-də Abdou-nun quran-asr-tiny modeli, MIT lisenziyası. Telefonunuzun özündə işləyir, səsiniz ondan çıxmır.",
   'tarteel_fallback':
-      'Tarteel bu telefonda işə düşmədi, ona görə telefon xidmətinə keçdik.',
+      'Tarteel bu telefonda işə düşmədi, ona görə telefon xidmətinə keçdik. Telefon xidməti internetdən istifadə edə bilər.',
   'recite_engine_google': 'Dinləmə: telefon xidməti',
   'recite_engine_offline': 'Dinləmə: Tarteel, oflayn',
   'about_privacy_tarteel':
@@ -1771,7 +1771,8 @@ const Map<String, String> kStringsAz = {
   "journal_open_hint": "Özünüz üçün yazdıqlarınız, yalnız cihazınızda",
   "journal_private": "Yalnız cihazınızda yazılır və heç yerə göndərilmir.",
   "journal_backup": "Ehtiyat nüsxəyə daxil et",
-  "journal_backup_hint": "Söndürülübsə, gündəliyiniz ehtiyat nüsxəyə düşmür.",
+  "journal_backup_hint":
+      "Söndürülübsə, gündəliyiniz ehtiyat nüsxəyə düşmür. Nüsxə faylı parolla qorunmur, ona görə onu təhlükəsiz yerdə saxlayın.",
   "journal_new": "Yeni bir şey yaz",
   "journal_hint": "Ürəyindən keçəni yaz…",
   "journal_empty": "Hələ heç nə yazmamısınız.",
@@ -2033,7 +2034,7 @@ const Map<String, String> kStringsAz = {
   "a11y_prev_ayah": "Əvvəlki ayə",
   "a11y_next_ayah": "Növbəti ayə",
   "tarteel_fallback_silent":
-      "Tarteel heç bir sözü tanımadı, ona görə telefon xidmətinə keçdik. Oxumağa davam edin.",
+      "Tarteel heç bir sözü tanımadı, ona görə telefon xidmətinə keçdik. Oxumağa davam edin. Telefon xidməti internetdən istifadə edə bilər.",
   "printed_title": "Çap Mushafı (Kral Fəhd Kompleksinin səhifələri)",
   "printed_hint":
       "Mədinə Mushafının səhifələri çap olunduğu kimi. Bir dəfə yüklənir, sonra internetsiz işləyir.",

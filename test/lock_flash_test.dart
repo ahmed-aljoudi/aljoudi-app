@@ -45,10 +45,12 @@ void main() {
     expect(f.contains('LockScreen.interactive(ctx)'), isTrue);
     expect(f.contains('LockScreen.locked(ctx)'), isTrue);
     expect(kt.contains('ELAPSED_REALTIME_WAKEUP'), isTrue);
-    expect(
-      kt.contains('Intent.ACTION_SCREEN_ON -> LockScreen.cancelCheck(ctx)'),
-      isTrue,
-    );
+    // تشغيل الشاشة: يلغي الفحص ويبلّغ الشاشة المخفية تقرر، وما يفتح شي جديد
+    final on = kt.substring(kt.indexOf('Intent.ACTION_SCREEN_ON -> {'));
+    final onBody = on.substring(0, on.indexOf('}'));
+    expect(onBody, contains('LockScreen.cancelCheck(ctx)'));
+    expect(onBody, contains('LockActivity.current?.decide()'));
+    expect(onBody, isNot(contains('launch(')));
   });
 
   test('حارس بالشاشة نفسها: تتسكّر قبل ما تنرسم إذا التلفون مفتوح', () {

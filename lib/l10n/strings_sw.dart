@@ -1548,7 +1548,7 @@ const Map<String, String> kStringsSw = {
   'tarteel_credit':
       "Modeli ya kutambua kisomo: quran-asr-tiny ya Abdou kwenye Hugging Face, leseni ya MIT. Hufanya kazi kwenye simu yako yenyewe, sauti yako haitoki humo.",
   'tarteel_fallback':
-      'Tarteel haikuanza kwenye simu hii, kwa hivyo tumehamia huduma ya simu.',
+      'Tarteel haikuanza kwenye simu hii, kwa hivyo tumehamia huduma ya simu. Huduma ya simu inaweza kutumia intaneti.',
   'recite_engine_google': 'Kusikiliza: huduma ya simu',
   'recite_engine_offline': 'Kusikiliza: Tarteel, bila intaneti',
   'about_privacy_tarteel':
@@ -1781,7 +1781,8 @@ const Map<String, String> kStringsSw = {
   "heart_duas": "Dua na dhikri",
   "heart_hadith": "Hadithi",
   "heart_part_of": "Kutoka hadithi",
-  "heart_enc_source": "Chanzo: Ensaiklopidia ya Maudhui ya Kiislamu (islamenc.com)",
+  "heart_enc_source":
+      "Chanzo: Ensaiklopidia ya Maudhui ya Kiislamu (islamenc.com)",
   "heart_sources":
       "Aya ni kutoka maandishi ya Msahafu wa Aljoodi; dua na hadithi kutoka vitabu vya Sunna pamoja na namba zake.",
   "heart_worried": "Mwenye wasiwasi",
@@ -1798,7 +1799,7 @@ const Map<String, String> kStringsSw = {
   "journal_private": "Imeandikwa kwenye kifaa chako tu, na haitumwi popote.",
   "journal_backup": "Jumuisha kwenye nakala ya akiba",
   "journal_backup_hint":
-      "Ikizimwa, shajara yako haiingii kwenye nakala ya akiba.",
+      "Ikizimwa, shajara yako haiingii kwenye nakala ya akiba. Faili la nakala halina nenosiri, kwa hivyo lihifadhi mahali salama.",
   "journal_new": "Andika kitu kipya",
   "journal_hint": "Andika kilicho moyoni mwako…",
   "journal_empty": "Bado hujaandika chochote.",
@@ -2062,7 +2063,7 @@ const Map<String, String> kStringsSw = {
   "a11y_prev_ayah": "Aya iliyotangulia",
   "a11y_next_ayah": "Aya inayofuata",
   "tarteel_fallback_silent":
-      "Tarteel haikutambua neno lolote, kwa hiyo tumehamia huduma ya simu. Endelea kusoma.",
+      "Tarteel haikutambua neno lolote, kwa hiyo tumehamia huduma ya simu. Endelea kusoma. Huduma ya simu inaweza kutumia intaneti.",
   "printed_title": "Msahafu uliochapishwa (kurasa za King Fahd Complex)",
   "printed_hint":
       "Kurasa za Msahafu wa Madina kama zilivyochapishwa. Pakua mara moja, kisha zinafanya kazi bila mtandao.",

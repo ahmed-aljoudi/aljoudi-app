@@ -159,6 +159,9 @@ class AyahAudioStore {
     return job.cancelled ? -1 : job.failed;
   }
 
+  /// أكبر حجم لصوت آية وحدة (أطول آية أقل من هذا بكثير)
+  static const int maxAyahBytes = 20 * 1024 * 1024;
+
   static Future<bool> _one(
     http.Client client,
     String url,
@@ -168,17 +171,45 @@ class AyahAudioStore {
     final part = File('${dir.path}/$g.part');
     for (var tryNo = 0; tryNo < 2; tryNo++) {
       try {
+        // ١ ك٢ ٢٠٢٧ (فحص): ينكتب للملف وهو ينزل (مو كله بالذاكرة)، وبحد
+        // أعلى للحجم، والناقص ينمسح
         final res = await client
-            .get(Uri.parse(url))
+            .send(http.Request('GET', Uri.parse(url)))
             .timeout(const Duration(seconds: 40));
+        if (res.statusCode != 200 || (res.contentLength ?? 0) > maxAyahBytes) {
+          await res.stream.drain<void>().catchError((_) {});
+          continue;
+        }
+        final out = part.openWrite();
+        final head = <int>[];
+        var n = 0;
+        var tooBig = false;
+        try {
+          await for (final chunk in res.stream.timeout(
+            const Duration(seconds: 40),
+          )) {
+            n += chunk.length;
+            if (n > maxAyahBytes) {
+              tooBig = true;
+              break;
+            }
+            if (head.length < 3) head.addAll(chunk.take(3 - head.length));
+            out.add(chunk);
+          }
+        } finally {
+          await out.close();
+        }
         // ملف الصوت لازم يكون mp3 حقيقي، مو صفحة خطأ
-        final b = res.bodyBytes;
         final mp3 =
-            b.length > 1000 &&
-            ((b[0] == 0x49 && b[1] == 0x44 && b[2] == 0x33) ||
-                (b[0] == 0xFF && (b[1] & 0xE0) == 0xE0));
-        if (res.statusCode != 200 || !mp3) continue;
-        await part.writeAsBytes(b, flush: true);
+            !tooBig &&
+            n > 1000 &&
+            head.length == 3 &&
+            ((head[0] == 0x49 && head[1] == 0x44 && head[2] == 0x33) ||
+                (head[0] == 0xFF && (head[1] & 0xE0) == 0xE0));
+        if (!mp3) {
+          if (part.existsSync()) part.deleteSync();
+          continue;
+        }
         await part.rename('${dir.path}/$g.mp3');
         return true;
       } catch (_) {

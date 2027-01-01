@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:path_provider/path_provider.dart';
 import 'package:flutter/services.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -20,6 +21,7 @@ import 'services/adhan_downloads.dart';
 import 'services/quran_text_api.dart';
 import 'services/tarteel_model.dart';
 import 'services/settings_service.dart';
+import 'services/journal_file.dart';
 import 'services/widget_service.dart';
 import 'theme/app_theme.dart';
 
@@ -31,6 +33,10 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   final prefs = await SharedPreferences.getInstance();
+  // «مذكراتي» بملف لحالها ما يدخل بنسخة Google (لازم قبل قراءة الإعدادات)
+  try {
+    JournalFile.dir = (await getApplicationSupportDirectory()).path;
+  } catch (_) {}
   final settings = SettingsService(prefs);
 
   await AppInfo.init();

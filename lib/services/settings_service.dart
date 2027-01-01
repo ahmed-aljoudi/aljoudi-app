@@ -13,6 +13,7 @@ import '../l10n/strings.dart';
 import 'player_service.dart';
 import 'alert_sounds.dart';
 import 'day_summary.dart';
+import 'journal_file.dart';
 import 'quran_service.dart';
 import 'salawat.dart' show nearestDhikrEvery;
 import 'system_service.dart';
@@ -423,10 +424,13 @@ class SettingsService extends ChangeNotifier {
   }
 
   Future<void> _saveJournal() async {
-    await _prefs.setString(
-      'journal',
-      jsonEncode([for (final e in journal) e.toJson()]),
-    );
+    final text = jsonEncode([for (final e in journal) e.toJson()]);
+    // بملف لحالها (ما تدخل بنسخة Google)؛ وإذا ما نعرف المجلد، ويا الإعدادات
+    if (JournalFile.ready && JournalFile.write(text)) {
+      if (_prefs.containsKey('journal')) await _prefs.remove('journal');
+    } else {
+      await _prefs.setString('journal', text);
+    }
     notifyListeners();
   }
 
@@ -815,17 +819,28 @@ class SettingsService extends ChangeNotifier {
   void _load() {
     cityIndex = _prefs.getInt('cityIndex') ?? 0;
     final cp = _prefs.getString('customPlace');
-    customPlace = cp == null
-        ? null
-        : City.fromJson(Map<String, dynamic>.from(jsonDecode(cp) as Map));
+    // ١ ك٢ ٢٠٢٧: قيمة تالفة كانت توقف فتح التطبيق؛ هسه نرجع للمدينة المختارة
+    try {
+      customPlace = cp == null
+          ? null
+          : City.fromJson(Map<String, dynamic>.from(jsonDecode(cp) as Map));
+    } catch (_) {
+      customPlace = null;
+    }
     currentTimeZone = city.timeZone;
     methodKey = _prefs.getString('methodKey') ?? defaultMethodFor(customPlace);
     hanafiAsr = _prefs.getBool('hanafiAsr') ?? false;
     final off = _prefs.getString('offsets');
     if (off != null) {
-      final m = Map<String, dynamic>.from(jsonDecode(off) as Map);
-      for (final k in kPrayerKeys) {
-        offsets[k] = (m[k] as num?)?.toInt() ?? 0;
+      try {
+        final m = Map<String, dynamic>.from(jsonDecode(off) as Map);
+        for (final k in kPrayerKeys) {
+          offsets[k] = (m[k] as num?)?.toInt() ?? 0;
+        }
+      } catch (_) {
+        for (final k in kPrayerKeys) {
+          offsets[k] = 0;
+        }
       }
     }
     notifyBefore = _prefs.getBool('notifyBefore') ?? true;
@@ -929,7 +944,14 @@ class SettingsService extends ChangeNotifier {
           .toList();
     }
     journalInBackup = _prefs.getBool('journalInBackup') ?? false;
-    final jr = _prefs.getString('journal');
+    final old = _prefs.getString('journal');
+    var jr = JournalFile.ready ? JournalFile.read() : null;
+    if (old != null && JournalFile.ready) {
+      // نقل مرة وحدة من الإعدادات للملف (وإذا الملف ما انكتب تبقى مثل ما هي)
+      if (jr == null && JournalFile.write(old)) jr = old;
+      if (jr != null) _prefs.remove('journal');
+    }
+    jr ??= old;
     if (jr != null) {
       try {
         journal = [

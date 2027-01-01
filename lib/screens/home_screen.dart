@@ -550,12 +550,21 @@ class _PrayerList extends StatelessWidget {
               ),
             ),
           ),
-          Text(
-            context.time(t),
-            style: TextStyle(
-              fontSize: small ? 18 : 23,
-              fontWeight: FontWeight.w700,
-              color: small ? AppColors.textSoft : AppColors.text,
+          // ١ ك٢ ٢٠٢٧ (فحص أصغر تلفون): الوقت بنظام ١٢ ساعة (AM/PM) كان يطلع
+          // برّا الصف ٢٢ نقطة على عرض 320 باللغات اللاتينية. هسه يصغر بداله.
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerEnd,
+              child: Text(
+                context.time(t),
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: small ? 18 : 23,
+                  fontWeight: FontWeight.w700,
+                  color: small ? AppColors.textSoft : AppColors.text,
+                ),
+              ),
             ),
           ),
           if (p.isPrayer) _bell(context, p) else const SizedBox(width: 44),

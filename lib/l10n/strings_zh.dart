@@ -1350,7 +1350,7 @@ const Map<String, String> kStringsZh = {
   'tarteel_wifi': '只需下载一次；最好使用 Wi-Fi。',
   'tarteel_credit':
       "诵读识别模型：Hugging Face 上 Abdou 的 quran-asr-tiny，MIT 许可。它在你的手机本机运行，你的声音不会离开手机。",
-  'tarteel_fallback': 'Tarteel 无法在这台手机上启动，已切换到手机语音服务。',
+  'tarteel_fallback': 'Tarteel 无法在这台手机上启动，已切换到手机语音服务。手机服务可能会使用互联网。',
   'recite_engine_google': '聆听：手机语音服务',
   'recite_engine_offline': '聆听：Tarteel，离线',
   'about_privacy_tarteel':
@@ -1578,7 +1578,7 @@ const Map<String, String> kStringsZh = {
   "journal_open_hint": "写给自己的话，只保存在你的设备上",
   "journal_private": "只写在你的设备上，不会发送到任何地方。",
   "journal_backup": "包含在备份中",
-  "journal_backup_hint": "关闭时，日记不会包含在备份中。",
+  "journal_backup_hint": "关闭时，日记不会包含在备份中。备份文件没有密码保护，请放在安全的地方。",
   "journal_new": "写点新的",
   "journal_hint": "写下你心里的话……",
   "journal_empty": "你还没有写任何内容。",
@@ -1815,7 +1815,7 @@ const Map<String, String> kStringsZh = {
   "a11y_clear_search": "清除搜索",
   "a11y_prev_ayah": "上一节",
   "a11y_next_ayah": "下一节",
-  "tarteel_fallback_silent": "Tarteel 没有识别到任何词，已切换到手机语音服务。请继续诵读。",
+  "tarteel_fallback_silent": "Tarteel 没有识别到任何词，已切换到手机语音服务。请继续诵读。手机服务可能会使用互联网。",
   "printed_title": "印刷版穆斯哈夫（法赫德国王古兰经印刷厂页面）",
   "printed_hint": "麦地那穆斯哈夫页面，与印刷版完全一致。下载一次即可离线使用。",
   "printed_size": "{n} MB",

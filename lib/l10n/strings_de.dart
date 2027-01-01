@@ -1572,7 +1572,7 @@ const Map<String, String> kStringsDe = {
   'tarteel_credit':
       "Modell zur Erkennung der Rezitation: quran-asr-tiny von Abdou auf Hugging Face, MIT-Lizenz. Es läuft auf deinem Handy selbst, deine Stimme verlässt es nicht.",
   'tarteel_fallback':
-      'Tarteel ist auf diesem Telefon nicht gestartet, daher wurde zur Spracherkennung des Telefons gewechselt.',
+      'Tarteel ist auf diesem Telefon nicht gestartet, daher wurde zur Spracherkennung des Telefons gewechselt. Der Telefondienst kann das Internet nutzen.',
   'recite_engine_google': 'Zuhören: Spracherkennung des Telefons',
   'recite_engine_offline': 'Zuhören: Tarteel, offline',
   'about_privacy_tarteel':
@@ -1825,7 +1825,7 @@ const Map<String, String> kStringsDe = {
       "Nur auf deinem Gerät gespeichert und nirgendwohin gesendet.",
   "journal_backup": "Mit der Sicherung speichern",
   "journal_backup_hint":
-      "Ausgeschaltet kommt dein Tagebuch nicht in die Sicherung.",
+      "Ausgeschaltet kommt dein Tagebuch nicht in die Sicherung. Die Sicherungsdatei ist nicht passwortgeschützt, bewahre sie daher sicher auf.",
   "journal_new": "Etwas Neues schreiben",
   "journal_hint": "Schreib, was dir auf dem Herzen liegt…",
   "journal_empty": "Du hast noch nichts geschrieben.",
@@ -2093,7 +2093,7 @@ const Map<String, String> kStringsDe = {
   "a11y_prev_ayah": "Vorheriger Vers",
   "a11y_next_ayah": "Nächster Vers",
   "tarteel_fallback_silent":
-      "Tarteel hat keine Wörter erkannt, daher wurde zum Telefondienst gewechselt. Lies einfach weiter.",
+      "Tarteel hat keine Wörter erkannt, daher wurde zum Telefondienst gewechselt. Lies einfach weiter. Der Telefondienst kann das Internet nutzen.",
   "printed_title": "Gedruckter Mushaf (Seiten des König-Fahd-Komplexes)",
   "printed_hint":
       "Seiten des Medina-Mushafs genau wie gedruckt. Einmal laden, dann offline nutzbar.",

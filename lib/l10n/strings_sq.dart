@@ -1542,7 +1542,7 @@ const Map<String, String> kStringsSq = {
   'tarteel_credit':
       "Modeli i njohjes së leximit: quran-asr-tiny nga Abdou në Hugging Face, licencë MIT. Punon në vetë telefonin tuaj dhe zëri juaj nuk del prej tij.",
   'tarteel_fallback':
-      'Tarteel nuk u nis në këtë telefon, prandaj kaluam te shërbimi i telefonit.',
+      'Tarteel nuk u nis në këtë telefon, prandaj kaluam te shërbimi i telefonit. Shërbimi i telefonit mund të përdorë internetin.',
   'recite_engine_google': 'Dëgjimi: shërbimi i telefonit',
   'recite_engine_offline': 'Dëgjimi: Tarteel, pa internet',
   'about_privacy_tarteel':
@@ -1772,7 +1772,8 @@ const Map<String, String> kStringsSq = {
   "heart_duas": "Lutje dhe dhikr",
   "heart_hadith": "Hadith",
   "heart_part_of": "Nga një hadith",
-  "heart_enc_source": "Burimi: Enciklopedia e përmbajtjes islame (islamenc.com)",
+  "heart_enc_source":
+      "Burimi: Enciklopedia e përmbajtjes islame (islamenc.com)",
   "heart_sources":
       "Ajetet janë nga teksti i Mushafit në Aljoodi; lutjet dhe hadithet nga librat e Sunetit, me numrat e tyre.",
   "heart_worried": "I shqetësuar",
@@ -1789,7 +1790,8 @@ const Map<String, String> kStringsSq = {
   "journal_private":
       "Shkruhet vetëm në pajisjen tënde dhe nuk dërgohet askund.",
   "journal_backup": "Përfshi në kopjen rezervë",
-  "journal_backup_hint": "Kur është fikur, ditari nuk hyn në kopjen rezervë.",
+  "journal_backup_hint":
+      "Kur është fikur, ditari nuk hyn në kopjen rezervë. Skedari i kopjes nuk mbrohet me fjalëkalim, prandaj ruajeni në një vend të sigurt.",
   "journal_new": "Shkruaj diçka të re",
   "journal_hint": "Shkruaj atë që ke në zemër…",
   "journal_empty": "Ende nuk ke shkruar asgjë.",
@@ -2053,7 +2055,7 @@ const Map<String, String> kStringsSq = {
   "a11y_prev_ayah": "Ajeti i mëparshëm",
   "a11y_next_ayah": "Ajeti tjetër",
   "tarteel_fallback_silent":
-      "Tarteel nuk njohu asnjë fjalë, prandaj kaluam te shërbimi i telefonit. Vazhdoni leximin.",
+      "Tarteel nuk njohu asnjë fjalë, prandaj kaluam te shërbimi i telefonit. Vazhdoni leximin. Shërbimi i telefonit mund të përdorë internetin.",
   "printed_title": "Mushafi i shtypur (faqet e Kompleksit Mbreti Fahd)",
   "printed_hint":
       "Faqet e Mushafit të Medinës ashtu si janë shtypur. Shkarkohen një herë, pastaj punojnë pa internet.",

@@ -1556,7 +1556,7 @@ const Map<String, String> kStringsPt = {
   'tarteel_credit':
       "Modelo de reconhecimento da recitação: quran-asr-tiny de Abdou no Hugging Face, licença MIT. Funciona no seu próprio celular, e sua voz não sai dele.",
   'tarteel_fallback':
-      'O Tarteel não iniciou neste telefone, então mudamos para o serviço do telefone.',
+      'O Tarteel não iniciou neste telefone, então mudamos para o serviço do telefone. O serviço do telefone pode usar a internet.',
   'recite_engine_google': 'Escuta: serviço do telefone',
   'recite_engine_offline': 'Escuta: Tarteel, offline',
   'about_privacy_tarteel':
@@ -1806,7 +1806,8 @@ const Map<String, String> kStringsPt = {
   "journal_private":
       "Escrito apenas no teu dispositivo e nunca enviado para lado nenhum.",
   "journal_backup": "Incluir na cópia de segurança",
-  "journal_backup_hint": "Desligado, o diário fica fora da cópia de segurança.",
+  "journal_backup_hint":
+      "Desligado, o diário fica fora da cópia de segurança. O arquivo de cópia não tem senha, então guarde-o em um lugar seguro.",
   "journal_new": "Escrever algo novo",
   "journal_hint": "Escreve o que te vai no coração…",
   "journal_empty": "Ainda não escreveste nada.",
@@ -2070,7 +2071,7 @@ const Map<String, String> kStringsPt = {
   "a11y_prev_ayah": "Versículo anterior",
   "a11y_next_ayah": "Próximo versículo",
   "tarteel_fallback_silent":
-      "O Tarteel não reconheceu nenhuma palavra, por isso mudamos para o serviço do telefone. Continue a recitar.",
+      "O Tarteel não reconheceu nenhuma palavra, por isso mudamos para o serviço do telefone. Continue a recitar. O serviço do telefone pode usar a internet.",
   "printed_title": "Mushaf impresso (páginas do Complexo Rei Fahd)",
   "printed_hint":
       "Páginas do Mushaf de Medina tal como impressas. Baixe uma vez e use sem internet.",

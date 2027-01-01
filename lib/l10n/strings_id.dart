@@ -1554,7 +1554,7 @@ const Map<String, String> kStringsId = {
   'tarteel_credit':
       "Model pengenal bacaan: quran-asr-tiny oleh Abdou di Hugging Face, lisensi MIT. Berjalan di ponsel Anda sendiri, suara Anda tidak keluar dari ponsel.",
   'tarteel_fallback':
-      'Tarteel tidak dapat dimulai di ponsel ini, jadi kami beralih ke layanan ponsel.',
+      'Tarteel tidak dapat dimulai di ponsel ini, jadi kami beralih ke layanan ponsel. Layanan ponsel mungkin menggunakan internet.',
   'recite_engine_google': 'Mendengar: layanan ponsel',
   'recite_engine_offline': 'Mendengar: Tarteel, offline',
   'about_privacy_tarteel':
@@ -1805,7 +1805,8 @@ const Map<String, String> kStringsId = {
   "journal_private":
       "Tertulis hanya di perangkatmu, dan tidak dikirim ke mana pun.",
   "journal_backup": "Sertakan dalam cadangan",
-  "journal_backup_hint": "Jika mati, catatan harianmu tidak masuk cadangan.",
+  "journal_backup_hint":
+      "Jika mati, catatan harianmu tidak masuk cadangan. File cadangan tidak dilindungi kata sandi, jadi simpan di tempat yang aman.",
   "journal_new": "Tulis sesuatu yang baru",
   "journal_hint": "Tulis isi hatimu…",
   "journal_empty": "Kamu belum menulis apa pun.",
@@ -2071,7 +2072,7 @@ const Map<String, String> kStringsId = {
   "a11y_prev_ayah": "Ayat sebelumnya",
   "a11y_next_ayah": "Ayat berikutnya",
   "tarteel_fallback_silent":
-      "Tarteel tidak menangkap satu kata pun, jadi kami beralih ke layanan ponsel. Lanjutkan bacaan.",
+      "Tarteel tidak menangkap satu kata pun, jadi kami beralih ke layanan ponsel. Lanjutkan bacaan. Layanan ponsel mungkin menggunakan internet.",
   "printed_title": "Mushaf cetak (halaman Kompleks Raja Fahd)",
   "printed_hint":
       "Halaman Mushaf Madinah persis seperti cetakan. Unduh sekali, lalu bisa tanpa internet.",

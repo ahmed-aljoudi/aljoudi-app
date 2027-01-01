@@ -1504,7 +1504,7 @@ const Map<String, String> kStringsPs = {
   'tarteel_credit':
       "د تلاوت پېژندنې ماډل: په Hugging Face کې د Abdou quran-asr-tiny، د MIT جواز. ستاسو په خپل تلیفون کار کوي، او ستاسو غږ ترې نه وځي.",
   'tarteel_fallback':
-      'Tarteel په دې موبایل کې پیل نه شو، نو د موبایل خدمت ته واوښتو.',
+      'Tarteel په دې موبایل کې پیل نه شو، نو د موبایل خدمت ته واوښتو. د تلیفون خدمت کېدای شي انټرنېټ وکاروي.',
   'recite_engine_google': 'اورېدل: د موبایل خدمت',
   'recite_engine_offline': 'اورېدل: Tarteel، بې انټرنیټه',
   'about_privacy_tarteel':
@@ -1746,7 +1746,8 @@ const Map<String, String> kStringsPs = {
   "journal_private":
       "یوازې ستا په وسیله کې لیکل کېږي، او هېچېرته نه لېږل کېږي.",
   "journal_backup": "له بیک‌اپ سره یې خوندي کړه",
-  "journal_backup_hint": "که بند وي، ستا یادښتونه په بیک‌اپ کې نه ځي.",
+  "journal_backup_hint":
+      "که بند وي، ستا یادښتونه په بیک‌اپ کې نه ځي. د بیک اپ فایل په پټنوم نه دی خوندي، نو په خوندي ځای کې یې وساتئ.",
   "journal_new": "یو څه نوی ولیکه",
   "journal_hint": "څه چې دې په زړه کې دي، ولیکه…",
   "journal_empty": "تر اوسه دې څه نه دي لیکلي.",

@@ -78,6 +78,21 @@ android {
     }
 }
 
+// ١ ك٢ ٢٠٢٧ (فحص): ملف المتجر (AAB) أو APK النشر بلا key.properties كان
+// يتوقّع بمفتاح التجربة بصمت، والمتجر يرفضه. هسه البناء يوقف ويقول السبب.
+// التشغيل العادي على الموبايل (debug وprofile) يبقى مثل ما هو.
+gradle.taskGraph.whenReady {
+    val release = allTasks.any { t ->
+        t.project.path == project.path && (t.name == "bundleRelease" || t.name == "assembleRelease")
+    }
+    if (release && !keystorePropertiesFile.exists()) {
+        throw GradleException(
+            "android/key.properties is missing: a release build must be signed with the upload key " +
+                "(Codemagic or GitHub Actions creates it from the keystore secrets)."
+        )
+    }
+}
+
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

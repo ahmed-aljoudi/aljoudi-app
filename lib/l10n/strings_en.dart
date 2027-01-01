@@ -1448,7 +1448,7 @@ const Map<String, String> kStringsEn = {
   'tarteel_credit':
       "Recitation recognition model: quran-asr-tiny by Abdou on Hugging Face, MIT licence. It runs on your phone itself, and your voice never leaves it.",
   'tarteel_fallback':
-      'Tarteel didn\'t start on this phone, so we switched to the phone service.',
+      'Tarteel didn\'t start on this phone, so we switched to the phone service. The phone service may use the internet.',
   'recite_engine_google': 'Listening: phone service',
   'recite_engine_offline': 'Listening: Tarteel, offline',
   'about_privacy_tarteel':
@@ -1702,7 +1702,8 @@ const Map<String, String> kStringsEn = {
   "journal_open_hint": "What you write for yourself, on your device only",
   "journal_private": "Written on your device only, and never sent anywhere.",
   "journal_backup": "Include in backup",
-  "journal_backup_hint": "When off, your journal is left out of the backup.",
+  "journal_backup_hint":
+      "When off, your journal is left out of the backup. The backup file isn't password-protected, so keep it somewhere safe.",
   "journal_new": "Write something new",
   "journal_hint": "Write what is on your heart…",
   "journal_empty": "You haven’t written anything yet.",
@@ -1966,7 +1967,7 @@ const Map<String, String> kStringsEn = {
   "a11y_prev_ayah": "Previous ayah",
   "a11y_next_ayah": "Next ayah",
   "tarteel_fallback_silent":
-      "Tarteel didn't catch any words, so we switched to the phone service. Keep reciting.",
+      "Tarteel didn't catch any words, so we switched to the phone service. Keep reciting. The phone service may use the internet.",
   "printed_title": "Printed Mushaf (King Fahd Complex pages)",
   "printed_hint":
       "Madinah Mushaf pages exactly as printed. Download once, then they work offline.",

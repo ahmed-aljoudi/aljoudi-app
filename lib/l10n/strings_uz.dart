@@ -1545,7 +1545,7 @@ const Map<String, String> kStringsUz = {
   'tarteel_credit':
       "Tilovatni tanish modeli: Hugging Face’dagi Abdou’ning quran-asr-tiny modeli, MIT litsenziyasi. Telefoningizning oʻzida ishlaydi, ovozingiz undan chiqmaydi.",
   'tarteel_fallback':
-      'Tarteel bu telefonda ishga tushmadi, shuning uchun telefon xizmatiga o\'tdik.',
+      'Tarteel bu telefonda ishga tushmadi, shuning uchun telefon xizmatiga o\'tdik. Telefon xizmati internetdan foydalanishi mumkin.',
   'recite_engine_google': 'Tinglash: telefon xizmati',
   'recite_engine_offline': 'Tinglash: Tarteel, oflayn',
   'about_privacy_tarteel':
@@ -1792,7 +1792,7 @@ const Map<String, String> kStringsUz = {
       "Faqat qurilmangizda yoziladi va hech qayerga yuborilmaydi.",
   "journal_backup": "Zaxira nusxaga qo‘shish",
   "journal_backup_hint":
-      "O‘chiq bo‘lsa, kundaligingiz zaxira nusxaga kirmaydi.",
+      "O‘chiq bo‘lsa, kundaligingiz zaxira nusxaga kirmaydi. Nusxa fayli parol bilan himoyalanmagan, shuning uchun uni xavfsiz joyda saqlang.",
   "journal_new": "Yangi narsa yozish",
   "journal_hint": "Yuragingizdagini yozing…",
   "journal_empty": "Hali hech narsa yozmadingiz.",
@@ -2059,7 +2059,7 @@ const Map<String, String> kStringsUz = {
   "a11y_prev_ayah": "Oldingi oyat",
   "a11y_next_ayah": "Keyingi oyat",
   "tarteel_fallback_silent":
-      "Tarteel birorta so'zni tanimadi, shuning uchun telefon xizmatiga o'tdik. O'qishni davom ettiring.",
+      "Tarteel birorta so'zni tanimadi, shuning uchun telefon xizmatiga o'tdik. O'qishni davom ettiring. Telefon xizmati internetdan foydalanishi mumkin.",
   "printed_title": "Bosma Mushaf (Qirol Fahd majmuasi sahifalari)",
   "printed_hint":
       "Madina Mushafi sahifalari xuddi bosmadagidek. Bir marta yuklang, keyin internetsiz ishlaydi.",

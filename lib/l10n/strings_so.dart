@@ -1573,7 +1573,7 @@ const Map<String, String> kStringsSo = {
   'tarteel_credit':
       "Moodeelka garashada akhriska: quran-asr-tiny oo uu sameeyay Abdou oo ku jira Hugging Face, ruqsadda MIT. Wuxuu ku shaqeeyaa taleefankaaga, codkaagu kama baxo.",
   'tarteel_fallback':
-      'Tarteel kuma shaqayn taleefankan, sidaas darteed waxaan u wareegnay adeegga taleefanka.',
+      'Tarteel kuma shaqayn taleefankan, sidaas darteed waxaan u wareegnay adeegga taleefanka. Adeegga taleefanku wuxuu isticmaali karaa internetka.',
   'recite_engine_google': 'Dhegaysiga: adeegga taleefanka',
   'recite_engine_offline': 'Dhegaysiga: Tarteel, internet la\'aan',
   'about_privacy_tarteel':
@@ -1810,7 +1810,8 @@ const Map<String, String> kStringsSo = {
   "heart_duas": "Ducooyin iyo dikri",
   "heart_hadith": "Xadiis",
   "heart_part_of": "Xadiis ka mid ah",
-  "heart_enc_source": "Isha: Encyclopedia-da Waxyaabaha Islaamka (islamenc.com)",
+  "heart_enc_source":
+      "Isha: Encyclopedia-da Waxyaabaha Islaamka (islamenc.com)",
   "heart_sources":
       "Aayaduhu waxay ka yimaadeen qoraalka Mushafka Aljoodi; ducooyinka iyo xadiisyada kutubta Sunnada iyo lambarradooda.",
   "heart_worried": "Walwalsan",
@@ -1828,7 +1829,7 @@ const Map<String, String> kStringsSo = {
       "Waxaa lagu qoray qalabkaaga oo keliya, meelna looma diro.",
   "journal_backup": "Ku dar nuqulka keydka",
   "journal_backup_hint":
-      "Haddii la damiyo, xusuus-qorkaagu kuma jiro nuqulka keydka.",
+      "Haddii la damiyo, xusuus-qorkaagu kuma jiro nuqulka keydka. Faylka kaydka kuma xidhna erey sir ah, markaa ku kaydi meel ammaan ah.",
   "journal_new": "Qor wax cusub",
   "journal_hint": "Qor waxa qalbigaaga ku jira…",
   "journal_empty": "Weli wax ma aadan qorin.",
@@ -2098,7 +2099,7 @@ const Map<String, String> kStringsSo = {
   "a11y_prev_ayah": "Aayadda hore",
   "a11y_next_ayah": "Aayadda xigta",
   "tarteel_fallback_silent":
-      "Tarteel ma aqoonsan wax eray ah, sidaas darteed waxaan u wareegnay adeegga taleefanka. Sii wad akhriska.",
+      "Tarteel ma aqoonsan wax eray ah, sidaas darteed waxaan u wareegnay adeegga taleefanka. Sii wad akhriska. Adeegga taleefanku wuxuu isticmaali karaa internetka.",
   "printed_title": "Kitaabka Qur'aanka la daabacay (bogagga King Fahd Complex)",
   "printed_hint":
       "Bogagga Kitaabka Madiina sida loo daabacay. Hal mar soo deji, kadibna internet la'aan ayay shaqeeyaan.",

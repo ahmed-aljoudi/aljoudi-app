@@ -1528,7 +1528,7 @@ const Map<String, String> kStringsBs = {
   'tarteel_credit':
       "Model za prepoznavanje učenja: quran-asr-tiny od Abdou na Hugging Faceu, MIT licenca. Radi na samom vašem telefonu, a vaš glas ga ne napušta.",
   'tarteel_fallback':
-      'Tarteel se nije pokrenuo na ovom telefonu, pa smo prešli na uslugu telefona.',
+      'Tarteel se nije pokrenuo na ovom telefonu, pa smo prešli na uslugu telefona. Usluga telefona može koristiti internet.',
   'recite_engine_google': 'Slušanje: usluga telefona',
   'recite_engine_offline': 'Slušanje: Tarteel, bez interneta',
   'about_privacy_tarteel':
@@ -1776,7 +1776,7 @@ const Map<String, String> kStringsBs = {
   "journal_private": "Napisano samo na vašem uređaju i ne šalje se nikuda.",
   "journal_backup": "Uključi u sigurnosnu kopiju",
   "journal_backup_hint":
-      "Ako je isključeno, dnevnik ne ulazi u sigurnosnu kopiju.",
+      "Ako je isključeno, dnevnik ne ulazi u sigurnosnu kopiju. Datoteka kopije nije zaštićena lozinkom, pa je čuvajte na sigurnom mjestu.",
   "journal_new": "Napiši nešto novo",
   "journal_hint": "Napiši šta ti je na srcu…",
   "journal_empty": "Još niste ništa napisali.",
@@ -2040,7 +2040,7 @@ const Map<String, String> kStringsBs = {
   "a11y_prev_ayah": "Prethodni ajet",
   "a11y_next_ayah": "Sljedeći ajet",
   "tarteel_fallback_silent":
-      "Tarteel nije prepoznao nijednu riječ, pa smo prešli na uslugu telefona. Nastavite učiti.",
+      "Tarteel nije prepoznao nijednu riječ, pa smo prešli na uslugu telefona. Nastavite učiti. Usluga telefona može koristiti internet.",
   "printed_title": "Štampani mushaf (stranice Kompleksa kralja Fahda)",
   "printed_hint":
       "Stranice Medinskog mushafa tačno kao štampane. Preuzmite jednom, zatim rade bez interneta.",
