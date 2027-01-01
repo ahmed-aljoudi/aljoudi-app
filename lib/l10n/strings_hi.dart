@@ -573,6 +573,9 @@ const Map<String, String> kStringsHi = {
   'tajweed_colors': "रंगीन तजवीद",
   'tajweed_colors_hint':
       "मुसहफ़ में क़ायदों को रंग देता है (हर सूरह के लिए एक बार इंटरनेट चाहिए)",
+  "sajdah_reminder": "तिलावत के सजदे की याद",
+  "sajdah_reminder_hint": "सजदे वाले पन्ने के नीचे छोटा निशान, जो सजदे की दुआ खोलता है",
+  "sajdah_chip": "۩ तिलावत का सजदा",
   'tajweed_lessons': "तजवीद के रंगों की व्याख्या",
   'tajweed_need_net':
       "रंगीन मुसहफ़ को पहली बार इंटरनेट चाहिए, फिर यह बिना इंटरनेट चलता है।",

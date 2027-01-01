@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../../data/adhkar_more.dart' show kInPrayer;
 import '../../data/ayah_reciters.dart';
 import '../../l10n/strings.dart';
 import '../../services/player_service.dart';
@@ -546,6 +547,93 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   /// المصحف يقلب ويا التلاوة آية بآية
   bool _wasListening = false;
   bool _stopChipGone = false;
+
+  /// الصفحة بيها آية سجدة (علامة ۩ بنص المصحف نفسه، ١٥ موضع)
+  bool _pageHasSajdah(int page) {
+    if (page < 1 || page > 604) return false;
+    for (final g in QuranService.page(page)) {
+      for (var a = g.start; a <= g.end; a++) {
+        if (QuranService.verse(g.surah, a).contains('\u06E9')) return true;
+      }
+    }
+    return false;
+  }
+
+  Widget _sajdahChip() => Material(
+    key: const ValueKey('sajdah_chip'),
+    color: AppColors.primary,
+    shape: const StadiumBorder(),
+    elevation: 3,
+    child: InkWell(
+      customBorder: const StadiumBorder(),
+      onTap: _showSajdahDua,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Text(
+          context.tr('sajdah_chip'),
+          style: const TextStyle(color: Colors.white, fontSize: 16),
+        ),
+      ),
+    ),
+  );
+
+  /// دعاء سجود التلاوة (حصن المسلم ٢١)، نفس نص الأذكار ومصدره
+  void _showSajdahDua() {
+    final duas = [
+      for (final d in kInPrayer)
+        if (d.title == 'دعاء سجود التلاوة') d,
+    ];
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          key: const ValueKey('sajdah_sheet'),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'دعاء سجود التلاوة',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              for (final d in duas) ...[
+                const SizedBox(height: 14),
+                Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Text(
+                    d.text ?? '',
+                    style: const TextStyle(fontSize: 21, height: 1.8),
+                  ),
+                ),
+                if (d.instruction != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      d.instruction!,
+                      style: TextStyle(color: AppColors.textSoft, fontSize: 14),
+                    ),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    d.source ?? '',
+                    style: TextStyle(color: AppColors.textSoft, fontSize: 14),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   bool _showStopChip(SettingsService s) =>
       widget.fromStopMark &&
@@ -1289,6 +1377,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                       right: 0,
                       child: Center(child: _stopChip(s)),
                     ),
+                  // تذكير سجود التلاوة (اختياري، مطفي): صفحة بيها سجدة
+                  if (s.sajdahReminder && _pageHasSajdah(_page))
+                    Positioned(
+                      bottom: 10,
+                      left: 0,
+                      right: 0,
+                      child: Center(child: _sajdahChip()),
+                    ),
                 ],
               ),
             ),
@@ -1412,6 +1508,15 @@ class MushafViewSettings extends StatelessWidget {
                   showSelectedIcon: false,
                 ),
               ),
+            SwitchListTile(
+              key: const ValueKey('reader_sajdah_switch'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.tr('sajdah_reminder')),
+              subtitle: Text(context.tr('sajdah_reminder_hint')),
+              secondary: const Icon(Icons.mosque_outlined),
+              value: s.sajdahReminder,
+              onChanged: s.setSajdahReminder,
+            ),
             // «طباعة كبيرة» انشالت (أحمد 24/12): التكبير والتصغير فوك يكفي
             const SizedBox(height: 4),
             Text(

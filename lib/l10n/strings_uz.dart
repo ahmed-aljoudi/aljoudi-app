@@ -581,6 +581,9 @@ const Map<String, String> kStringsUz = {
   'tajweed_colors': 'Rangli tajvid',
   'tajweed_colors_hint':
       'Mushafdagi qoidalarni ranglaydi (har bir sura uchun bir marta internet kerak)',
+  "sajdah_reminder": "Tilovat sajdasi eslatmasi",
+  "sajdah_reminder_hint": "Sajda bor sahifa ostida kichik belgi, tilovat sajdasi duosini ochadi",
+  "sajdah_chip": "۩ Tilovat sajdasi",
   'tajweed_lessons': 'Tajvid ranglari izohi',
   'tajweed_need_net':
       'Rangli tajvidli mushaf birinchi marta internet talab qiladi, keyin internetsiz ishlaydi.',

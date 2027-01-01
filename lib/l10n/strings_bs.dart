@@ -576,6 +576,9 @@ const Map<String, String> kStringsBs = {
   'tajweed_colors': 'Tedžvid u bojama',
   'tajweed_colors_hint':
       'Boji pravila u mushafu (internet treba jednom po suri)',
+  "sajdah_reminder": "Podsjetnik na sedždu tilaveta",
+  "sajdah_reminder_hint": "Mala oznaka na dnu stranice sa sedždom, otvara dovu sedžde tilaveta",
+  "sajdah_chip": "۩ Sedžda tilaveta",
   'tajweed_lessons': 'Objašnjenje boja tedžvida',
   'tajweed_need_net':
       'Mushaf u bojama prvi put treba internet, a zatim radi bez njega.',

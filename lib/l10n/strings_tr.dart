@@ -572,6 +572,9 @@ const Map<String, String> kStringsTr = {
   'tajweed_colors': 'Renkli tecvid',
   'tajweed_colors_hint':
       'Mushaftaki kuralları renklendirir (her sure için bir kez internet gerekir)',
+  "sajdah_reminder": "Tilavet secdesi hatırlatması",
+  "sajdah_reminder_hint": "Secde olan sayfanın altında küçük bir işaret, tilavet secdesi duasını açar",
+  "sajdah_chip": "۩ Tilavet secdesi",
   'tajweed_lessons': 'Tecvid renklerinin açıklaması',
   'tajweed_need_net':
       'Renkli tecvidli mushaf ilk seferde internet ister, sonra internetsiz çalışır.',

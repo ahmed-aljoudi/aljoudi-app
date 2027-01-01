@@ -580,6 +580,9 @@ const Map<String, String> kStringsSw = {
   'tajweed_colors': "Tajwidi kwa rangi",
   'tajweed_colors_hint':
       "Hupaka rangi hukumu kwenye msahafu (inahitaji intaneti mara moja kwa kila sura)",
+  "sajdah_reminder": "Ukumbusho wa sijda ya kisomo",
+  "sajdah_reminder_hint": "Alama ndogo chini ya ukurasa wenye sijda, hufungua dua ya sijda ya kisomo",
+  "sajdah_chip": "۩ Sijda ya kisomo",
   'tajweed_lessons': "Maelezo ya rangi za tajwidi",
   'tajweed_need_net':
       "Msahafu wenye rangi za tajwidi unahitaji intaneti mara ya kwanza, kisha unafanya kazi bila intaneti.",

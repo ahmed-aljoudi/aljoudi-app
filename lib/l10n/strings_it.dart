@@ -590,6 +590,9 @@ const Map<String, String> kStringsIt = {
   'tajweed_colors': 'Tajwid a colori',
   'tajweed_colors_hint':
       'Colora le regole nel mushaf (serve Internet una volta per ogni sura)',
+  "sajdah_reminder": "Promemoria della prosternazione di recitazione",
+  "sajdah_reminder_hint": "Un piccolo segno in fondo alla pagina con prosternazione, che apre l'invocazione",
+  "sajdah_chip": "۩ Prosternazione",
   'tajweed_lessons': 'I colori del tajwid spiegati',
   'tajweed_need_net':
       'Il mushaf a colori richiede Internet la prima volta, poi funziona offline.',

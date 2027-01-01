@@ -567,6 +567,9 @@ const Map<String, String> kStringsFa = {
   'tajweed_colors': "تجوید رنگی",
   'tajweed_colors_hint':
       "احکام را در مصحف رنگی می‌کند (برای هر سوره یک بار اینترنت لازم است)",
+  "sajdah_reminder": "یادآوری سجدهٔ تلاوت",
+  "sajdah_reminder_hint": "نشانی کوچک پایین صفحه‌ای که سجده دارد و دعای سجدهٔ تلاوت را باز می‌کند",
+  "sajdah_chip": "۩ سجدهٔ تلاوت",
   'tajweed_lessons': "توضیح رنگ‌های تجوید",
   'tajweed_need_net':
       "مصحف رنگی بار اول به اینترنت نیاز دارد و بعد بدون اینترنت کار می‌کند.",

@@ -478,6 +478,9 @@ const Map<String, String> kStringsAr = {
   'copied': 'تم النسخ ✓',
   'tajweed_colors': 'تلوين أحكام التجويد',
   'tajweed_colors_hint': 'يلوّن الأحكام بالمصحف (يحتاج نت أول مرة لكل سورة)',
+  "sajdah_reminder": "تذكير سجود التلاوة",
+  "sajdah_reminder_hint": "علامة صغيرة أسفل الصفحة التي فيها سجدة، تفتح دعاء سجود التلاوة",
+  "sajdah_chip": "۩ سجدة تلاوة",
   'tajweed_lessons': 'شرح ألوان التجويد',
   'tajweed_need_net':
       'المصحف الملوّن يحتاج إنترنت أول مرة، وبعدها يشتغل بدون نت.',

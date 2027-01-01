@@ -588,6 +588,9 @@ const Map<String, String> kStringsSo = {
   'tajweed_colors': "Tajwiid midabaysan",
   'tajweed_colors_hint':
       "Wuxuu midabeeyaa xukunnada mushafka (internet ayuu u baahan yahay hal mar suurad kasta)",
+  "sajdah_reminder": "Xusuusinta sujuudda akhriska",
+  "sajdah_reminder_hint": "Calaamad yar oo ku taal hoosta bogga sujuudda leh, furta ducada sujuudda",
+  "sajdah_chip": "۩ Sujuudda akhriska",
   'tajweed_lessons': "Sharraxaadda midabada tajwiidka",
   'tajweed_need_net':
       "Mushafka midabaysan wuxuu u baahan yahay internet markii ugu horreysay, kadibna internet la'aan ayuu ku shaqeeyaa.",

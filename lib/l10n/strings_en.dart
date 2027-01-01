@@ -493,6 +493,9 @@ const Map<String, String> kStringsEn = {
   'tajweed_colors': 'Color-coded tajweed',
   'tajweed_colors_hint':
       'Colors the rules in the mushaf (needs internet once per surah)',
+  "sajdah_reminder": "Sajdah reminder",
+  "sajdah_reminder_hint": "A small mark at the bottom of a page with a sajdah, opening the sajdah supplication",
+  "sajdah_chip": "۩ Sajdah",
   'tajweed_lessons': 'Tajweed colors explained',
   'tajweed_need_net':
       'The color-coded mushaf needs internet the first time, then works offline.',

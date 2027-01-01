@@ -580,6 +580,9 @@ const Map<String, String> kStringsSq = {
   'tajweed_colors': 'Texhvidi me ngjyra',
   'tajweed_colors_hint':
       'Ngjyros rregullat në Mus\'haf (kërkon internet një herë për çdo sure)',
+  "sajdah_reminder": "Kujtesë për sexhden e leximit",
+  "sajdah_reminder_hint": "Një shenjë e vogël në fund të faqes me sexhde, që hap lutjen e sexhdes",
+  "sajdah_chip": "۩ Sexhde e leximit",
   'tajweed_lessons': 'Shpjegimi i ngjyrave të texhvidit',
   'tajweed_need_net':
       'Mus\'hafi me ngjyra kërkon internet herën e parë, pastaj punon pa internet.',

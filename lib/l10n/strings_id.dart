@@ -582,6 +582,9 @@ const Map<String, String> kStringsId = {
   'tajweed_colors': "Tajwid berwarna",
   'tajweed_colors_hint':
       "Mewarnai hukum tajwid di mushaf (perlu internet sekali per surah)",
+  "sajdah_reminder": "Pengingat sujud tilawah",
+  "sajdah_reminder_hint": "Tanda kecil di bawah halaman yang ada sujud, membuka doa sujud tilawah",
+  "sajdah_chip": "۩ Sujud tilawah",
   'tajweed_lessons': "Penjelasan warna tajwid",
   'tajweed_need_net':
       "Mushaf tajwid berwarna perlu internet saat pertama kali, lalu bisa dipakai tanpa internet.",

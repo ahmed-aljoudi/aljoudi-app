@@ -359,6 +359,8 @@ class SettingsService extends ChangeNotifier {
   String userBgPath = '';
   bool tajweedColors = false; // تلوين أحكام التجويد بالمصحف
   bool tajweedCalm = true; // ألوان التجويد هادئة (أو زاهية)
+  /// علامة «سجدة تلاوة» أسفل صفحة المصحف اللي بيها سجدة (اختياري، مطفي)
+  bool sajdahReminder = false;
   int quranGoalMin = 5; // هدف القراءة اليومي بالدقائق (0 = مطفي)
   String quranReadDay = '';
   int quranReadSecs = 0; // كم ثانية قرى اليوم
@@ -915,6 +917,7 @@ class SettingsService extends ChangeNotifier {
     userBgPath = _prefs.getString('userBgPath') ?? '';
     tajweedColors = _prefs.getBool('tajweedColors') ?? false;
     tajweedCalm = _prefs.getBool('tajweedCalm') ?? true;
+    sajdahReminder = _prefs.getBool('sajdahReminder') ?? false;
     quranGoalMin = _prefs.getInt('quranGoalMin') ?? 5;
     quranReadDay = _prefs.getString('quranReadDay') ?? '';
     quranReadSecs = _prefs.getInt('quranReadSecs') ?? 0;
@@ -1632,6 +1635,12 @@ class SettingsService extends ChangeNotifier {
   Future<void> setAdhkarCards(bool v) async {
     adhkarCards = v;
     await _prefs.setBool('adhkarCards', v);
+    notifyListeners();
+  }
+
+  Future<void> setSajdahReminder(bool v) async {
+    sajdahReminder = v;
+    await _prefs.setBool('sajdahReminder', v);
     notifyListeners();
   }
 

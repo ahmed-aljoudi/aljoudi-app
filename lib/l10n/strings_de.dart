@@ -589,6 +589,9 @@ const Map<String, String> kStringsDe = {
   'tajweed_colors': "Farbiges Tajwid",
   'tajweed_colors_hint':
       "Färbt die Regeln im Mushaf ein (einmal Internet pro Sure nötig)",
+  "sajdah_reminder": "Erinnerung an die Rezitationsniederwerfung",
+  "sajdah_reminder_hint": "Ein kleines Zeichen unten auf einer Seite mit Niederwerfung, das das Bittgebet öffnet",
+  "sajdah_chip": "۩ Niederwerfung",
   'tajweed_lessons': "Tajwid-Farben erklärt",
   'tajweed_need_net':
       "Der farbcodierte Mushaf braucht beim ersten Mal Internet, danach funktioniert er offline.",

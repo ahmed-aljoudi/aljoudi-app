@@ -573,6 +573,9 @@ const Map<String, String> kStringsAz = {
   'tajweed_colors': 'Rəngli təcvid',
   'tajweed_colors_hint':
       'Mushafda qaydaları rənglə göstərir (hər surə üçün bir dəfə internet lazımdır)',
+  "sajdah_reminder": "Tilavət səcdəsi xatırlatması",
+  "sajdah_reminder_hint": "Səcdə olan səhifənin altında kiçik işarə, tilavət səcdəsinin duasını açır",
+  "sajdah_chip": "۩ Tilavət səcdəsi",
   'tajweed_lessons': 'Təcvid rənglərinin izahı',
   'tajweed_need_net':
       'Rəngli təcvidli Mushaf ilk dəfə internet tələb edir, sonra internetsiz işləyir.',

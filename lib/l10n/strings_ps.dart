@@ -561,6 +561,9 @@ const Map<String, String> kStringsPs = {
   'tajweed_colors': 'رنګین تجوید',
   'tajweed_colors_hint':
       'په مصحف کې قواعد رنګوي (د هر سورت لپاره یو ځل انټرنېټ ته اړتیا لري)',
+  "sajdah_reminder": "د تلاوت سجدې یادونه",
+  "sajdah_reminder_hint": "د هغې پاڼې لاندې کوچنۍ نښه چې سجده لري، د تلاوت د سجدې دعا پرانیزي",
+  "sajdah_chip": "۩ د تلاوت سجده",
   'tajweed_lessons': 'د تجوید د رنګونو تشریح',
   'tajweed_need_net':
       'رنګین تجوید مصحف لومړی ځل انټرنېټ ته اړتیا لري، بیا له انټرنېټ پرته کار کوي.',

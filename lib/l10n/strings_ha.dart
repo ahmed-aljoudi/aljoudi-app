@@ -577,6 +577,9 @@ const Map<String, String> kStringsHa = {
   'tajweed_colors': "Tajwidi mai launuka",
   'tajweed_colors_hint':
       "Yana sa launi ga hukunce-hukunce a Mushafi (yana buƙatar intanet sau ɗaya kowace sura)",
+  "sajdah_reminder": "Tunatarwar sujadar karatu",
+  "sajdah_reminder_hint": "Ƙaramar alama a ƙasan shafin da ke da sujada, tana buɗe addu'ar sujadar karatu",
+  "sajdah_chip": "۩ Sujadar karatu",
   'tajweed_lessons': "Bayanin launukan tajwidi",
   'tajweed_need_net':
       "Mushafi mai launuka yana buƙatar intanet a karon farko, sannan yana aiki ba tare da intanet ba.",
