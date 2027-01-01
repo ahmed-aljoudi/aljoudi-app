@@ -77,6 +77,25 @@ void main() {
             }(),
         };
         expect(ends.length, 1, reason: 'الأوقات تخلص بنفس الخط: $ends');
+        // أيقونات الصلوات بعمود واحد، والأسماء تبدي من نفس الخط
+        final icons = find.byWidgetPredicate(
+          (x) => keyStarts(x, 'prayer_icon_'),
+        );
+        expect(icons, findsNWidgets(6));
+        final ix = {
+          for (final e in icons.evaluate())
+            t.getCenter(find.byWidget(e.widget)).dx.toStringAsFixed(1),
+        };
+        expect(ix.length, 1, reason: 'الأيقونات بعمود واحد: $ix');
+        final names = {
+          for (final e in icons.evaluate())
+            () {
+              final box = find.byWidget(e.widget);
+              return (rtl ? t.getTopLeft(box).dx : t.getTopRight(box).dx)
+                  .toStringAsFixed(1);
+            }(),
+        };
+        expect(names.length, 1, reason: 'خانة الأيقونة نفس العرض: $names');
         await t.pumpWidget(const SizedBox());
       });
     }

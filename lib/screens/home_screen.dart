@@ -532,12 +532,25 @@ class _PrayerList extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            _icons[p],
-            color: small ? AppColors.textSoft : AppColors.primary,
-            size: small ? 22 : 28,
+          // أحمد ١ ك٢ ٢٠٢٧ («هلال الفجر مو مستقيم ويه الظهر»): كل الأيقونات
+          // بخانة وحدة بنفس العرض والوسط، حتى الأسماء تبدي من نفس الخط.
+          // رسمة هلال الفجر بالخط مو بالوسط (مايلة ١٤ من ٢٤٠ لليسار)، فنعدلها.
+          SizedBox(
+            key: Key('prayer_icon_${p.key}'),
+            width: 32,
+            height: 32,
+            child: Center(
+              child: Transform.translate(
+                offset: Offset(p == PrayerName.fajr ? 28 * 14 / 240 : 0, 0),
+                child: Icon(
+                  _icons[p],
+                  color: small ? AppColors.textSoft : AppColors.primary,
+                  size: small ? 22 : 28,
+                ),
+              ),
+            ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               context.prayer(p),

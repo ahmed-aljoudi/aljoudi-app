@@ -43,23 +43,24 @@ class HeartScreen extends StatelessWidget {
             context,
           ).push(MaterialPageRoute(builder: (_) => HeartStateScreen(index: i))),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 118),
+            constraints: const BoxConstraints(minHeight: 84),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
                     icons[st.id] ?? Icons.favorite_rounded,
-                    size: 34,
+                    size: 26,
                     color: AppColors.primaryMid,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 5),
                   Text(
                     context.tr('heart_${st.id}'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontSize: 17,
+                      fontSize: 14.5,
+                      height: 1.25,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -75,22 +76,24 @@ class HeartScreen extends StatelessWidget {
       bottomNavigationBar: const PlayerBar(),
       appBar: JAppBar(title: Text(context.tr('heart_title'))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
+        padding: const EdgeInsets.fromLTRB(12, 14, 12, 24),
         children: [
-          for (var i = 0; i < kHeartStates.length; i += 2)
+          // أحمد ١ ك٢ ٢٠٢٧ («صغر مربع الاقسام»): ثلاث بالصف بدل اثنين
+          for (var i = 0; i < kHeartStates.length; i += 3)
             Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.only(bottom: 10),
               child: IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(child: cell(i)),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: i + 1 < kHeartStates.length
-                          ? cell(i + 1)
-                          : const SizedBox.shrink(),
-                    ),
+                    for (var j = i; j < i + 3; j++) ...[
+                      if (j > i) const SizedBox(width: 10),
+                      Expanded(
+                        child: j < kHeartStates.length
+                            ? cell(j)
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
                   ],
                 ),
               ),
