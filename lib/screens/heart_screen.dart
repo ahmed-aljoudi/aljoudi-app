@@ -18,16 +18,18 @@ import '../widgets/mini_player.dart';
 class HeartScreen extends StatelessWidget {
   const HeartScreen({super.key});
 
-  static const icons = <String, IconData>{
-    'worried': Icons.cloud_rounded,
-    'afraid': Icons.shield_moon_rounded,
-    'sad': Icons.water_drop_rounded,
-    'provision': Icons.savings_rounded,
-    'sick': Icons.healing_rounded,
-    'angry': Icons.local_fire_department_rounded,
-    'lethargic': Icons.battery_2_bar_rounded,
-    'repent': Icons.replay_rounded,
-    'grateful': Icons.wb_sunny_rounded,
+  /// أحمد ١ ك٢ ٢٠٢٧: «كل شي بيها صورة حلوة... ملونة»: كل حالة أيقونة
+  /// تناسب معناها، بلون خاص بيها ودائرة فاتحة وراها.
+  static const icons = <String, (IconData, Color)>{
+    'worried': (Icons.cloud_rounded, Color(0xFF6F8FAF)),
+    'afraid': (Icons.shield_rounded, Color(0xFF3F7CC9)),
+    'sad': (Icons.water_drop_rounded, Color(0xFF3FA3C9)),
+    'provision': (Icons.payments_rounded, Color(0xFF3C9D5D)),
+    'sick': (Icons.healing_rounded, Color(0xFFE0606E)),
+    'angry': (Icons.local_fire_department_rounded, Color(0xFFE8743B)),
+    'lethargic': (Icons.battery_charging_full_rounded, Color(0xFFD69A2D)),
+    'repent': (Icons.volunteer_activism, Color(0xFF8E6BBF)),
+    'grateful': (Icons.wb_sunny_rounded, Color(0xFFF0A81C)),
   };
 
   @override
@@ -49,10 +51,21 @@ class HeartScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    icons[st.id] ?? Icons.favorite_rounded,
-                    size: 26,
-                    color: AppColors.primaryMid,
+                  Builder(
+                    builder: (_) {
+                      final (ic, col) =
+                          icons[st.id] ??
+                          (Icons.favorite_rounded, AppColors.primaryMid);
+                      return Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: col.withValues(alpha: 0.14),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(ic, size: 26, color: col),
+                      );
+                    },
                   ),
                   const SizedBox(height: 5),
                   Text(
