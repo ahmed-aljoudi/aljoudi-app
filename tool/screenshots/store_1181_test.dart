@@ -6,7 +6,12 @@ import 'dart:io';
 import 'package:aljoodi/app.dart';
 import 'package:aljoodi/data/adhkar_data.dart';
 import 'package:aljoodi/screens/adhkar/adhkar_list_screen.dart';
+import 'package:aljoodi/lock/lock_screen.dart';
 import 'package:aljoodi/screens/audio/listen_screen.dart';
+import 'package:aljoodi/screens/adhkar/adhkar_menu_screen.dart';
+import 'package:aljoodi/screens/kids/kids_screen.dart';
+import 'package:aljoodi/screens/prayer_times_screen.dart';
+import 'package:aljoodi/screens/tarteel/tarteel_home_screen.dart';
 import 'package:aljoodi/screens/heart_screen.dart';
 import 'package:aljoodi/screens/qibla_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
@@ -160,22 +165,46 @@ void main() {
     tmp = Directory.systemTemp.createTempSync('store');
     PathProviderPlatform.instance = _Paths(tmp.path);
   });
-  // «بس خلي كم لون» (أحمد ٢ ك٢): «خلي صور متغيره الوانه»: كل صورة بلون حقيقي من ألوان التطبيق
-  Map<String, Object> p(String c) =>
-      {'language': 'ar', 'homeAllShown1173': true, 'colorTheme': c};
-  testWidgets('1 home', (t) => shot(t, '1_home_teal', p('teal'), null));
-  testWidgets('2 quran', (t) => shot(t, '2_quran_warm', p('warm'),
-      QuranReaderScreen(initialPage: QuranService.firstPageOf(36))));
-  testWidgets('3 heart', (t) => shot(t, '3_heart_rose', p('rose'), const HeartScreen()));
-  testWidgets('4 wish', (t) => shot(t, '4_wish_blue', p('blue'), const HeartScreen(wishes: true)));
-  testWidgets('5 adhkar', (t) => shot(t, '5_adhkar_green', p('green'), AdhkarListScreen(category: kAdhkar.first)));
-  testWidgets('6 listen', (t) => shot(t, '6_listen_violet', p('violet'), const ListenScreen()));
-  testWidgets('7 tasbeeh', (t) => shot(t, '7_tasbeeh_gold', p('gold'), const TasbeehScreen()));
-  testWidgets('8 qibla', (t) async {
-    final s = await settings(p('sky'));
+  // أحمد ٢ ك٢: «خلي صور متغيره الوانه»، بعدين «كثر الصور وقلل من الاوان الصارخه»:
+  // ألوان هادئة حقيقية من التطبيق، وخلفيات الرئيسية الحقيقية، وصور للتابلت.
+  Map<String, Object> p(String c, [String scene = 'none']) => {
+        'language': 'ar',
+        'homeAllShown1173': true,
+        'colorTheme': c,
+        'homeScene': scene,
+      };
+  Future<void> qibla(WidgetTester t, String name, String c, Size size) async {
+    final s = await settings(p(c));
     final q = PrayerService.qiblaFor(s.city);
     QiblaScreen.debugEvents = Stream.value(CompassEvent.fromList([q - 25, 0, 10]));
     addTearDown(() => QiblaScreen.debugEvents = null);
-    await shot(t, '8_qibla_sky', p('sky'), const QiblaScreen());
-  });
+    await shot(t, name, p(c), const QiblaScreen(), size: size);
+  }
+
+  // الموبايل: ٨ صور (أكثر شي يقبله Google Play)، 1080×1920
+  testWidgets('phone 1 home', (t) => shot(t, 'phone/1_home', p('teal', 'portal_dusk'), null));
+  testWidgets('phone 2 quran', (t) => shot(t, 'phone/2_quran', p('sand'),
+      QuranReaderScreen(initialPage: QuranService.firstPageOf(36))));
+  testWidgets('phone 3 heart', (t) => shot(t, 'phone/3_heart', p('dusty_rose'), const HeartScreen()));
+  testWidgets('phone 4 wish', (t) => shot(t, 'phone/4_wish', p('sky'), const HeartScreen(wishes: true)));
+  testWidgets('phone 5 adhkar', (t) => shot(t, 'phone/5_adhkar', p('green_gold'), AdhkarListScreen(category: kAdhkar.first)));
+  // «قفل الشاشه خلي صوره اله»: «شاشة الجودي» نفسها
+  testWidgets('phone 6 lock', (t) => shot(t, 'phone/6_lock', {...p('teal'), 'lockScreenColor': 'gold', 'lockScreenFace': 'dial', 'lockScreenStyle': 'classic'}, const LockScreenPage()));
+  testWidgets('phone 7 listen', (t) => shot(t, 'phone/7_listen', p('slate'), const ListenScreen()));
+  testWidgets('phone 8 tasbeeh', (t) => shot(t, 'phone/8_tasbeeh', p('soft_gold'), const TasbeehScreen()));
+
+  // التابلت: ٧ إنش 1260×2240 و١٠ إنش 1620×2880 (نسبة 9:16)، شاشات ثانية حتى تكثر الصور
+  for (final tab in const [('tab7', Size(630, 1120)), ('tab10', Size(810, 1440))]) {
+    final n = tab.$1, z = tab.$2;
+    testWidgets('$n 1 home', (t) => shot(t, '$n/1_home', p('olive', 'mosque_green_dawn'), null, size: z));
+    testWidgets('$n 2 quran', (t) => shot(t, '$n/2_quran', p('teal'),
+        QuranReaderScreen(initialPage: QuranService.firstPageOf(18)), size: z));
+    testWidgets('$n 3 heart', (t) => shot(t, '$n/3_heart', p('lavender'), const HeartStateScreen(index: 0), size: z));
+    testWidgets('$n 4 adhkar', (t) => shot(t, '$n/4_adhkar', p('peach'), const AdhkarMenuScreen(), size: z));
+    testWidgets('$n 5 kids', (t) => shot(t, '$n/5_kids', p('coffee'), const KidsScreen(), size: z));
+    testWidgets('$n 6 times', (t) => shot(t, '$n/6_times', p('sky', 'judi_sunrise'), const PrayerTimesScreen(), size: z));
+    testWidgets('$n 7 lock', (t) => shot(t, '$n/7_lock', {...p('mint'), 'lockScreenColor': 'emerald', 'lockScreenFace': 'dial', 'lockScreenStyle': 'classic'}, const LockScreenPage(), size: z));
+    testWidgets('$n 8 qibla', (t) => qibla(t, '$n/8_qibla', 'mint', z));
+  }
+
 }
