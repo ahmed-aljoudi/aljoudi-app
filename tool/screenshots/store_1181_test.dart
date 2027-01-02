@@ -10,7 +10,6 @@ import 'package:aljoodi/screens/audio/listen_screen.dart';
 import 'package:aljoodi/screens/heart_screen.dart';
 import 'package:aljoodi/screens/qibla_screen.dart';
 import 'package:aljoodi/screens/quran/quran_reader_screen.dart';
-import 'package:aljoodi/screens/settings/alert_sounds_screen.dart';
 import 'package:aljoodi/screens/tasbeeh_screen.dart';
 import 'package:aljoodi/services/prayer_service.dart';
 import 'package:flutter_compass/flutter_compass.dart';
@@ -161,21 +160,22 @@ void main() {
     tmp = Directory.systemTemp.createTempSync('store');
     PathProviderPlatform.instance = _Paths(tmp.path);
   });
-  const p = <String, Object>{'language': 'ar', 'homeAllShown1173': true};
-  testWidgets('1 home', (t) => shot(t, '1_home', p, null));
-  testWidgets('2 quran', (t) => shot(t, '2_quran', p,
+  // «بس خلي كم لون» (أحمد ٢ ك٢): ٤ ألوان حقيقية من ألوان التطبيق، موزّعة على ٨ صور
+  Map<String, Object> p(String c) =>
+      {'language': 'ar', 'homeAllShown1173': true, 'colorTheme': c};
+  testWidgets('1 home', (t) => shot(t, '1_home_teal', p('teal'), null));
+  testWidgets('2 quran', (t) => shot(t, '2_quran_warm', p('warm'),
       QuranReaderScreen(initialPage: QuranService.firstPageOf(36))));
-  testWidgets('3 heart', (t) => shot(t, '3_heart', p, const HeartScreen()));
-  testWidgets('4 wish', (t) => shot(t, '4_wish', p, const HeartScreen(wishes: true)));
-  testWidgets('5 sounds', (t) => shot(t, '5_sounds', p, const AlertSoundsScreen()));
-  testWidgets('6 adhkar', (t) => shot(t, '6_adhkar', p, AdhkarListScreen(category: kAdhkar.first)));
-  testWidgets('7 listen', (t) => shot(t, '7_listen', p, const ListenScreen()));
-  testWidgets('8 tasbeeh', (t) => shot(t, '8_tasbeeh', p, const TasbeehScreen()));
-  testWidgets('9 qibla', (t) async {
-    final s = await settings(p);
+  testWidgets('3 heart', (t) => shot(t, '3_heart_rose', p('rose'), const HeartScreen()));
+  testWidgets('4 wish', (t) => shot(t, '4_wish_blue', p('blue'), const HeartScreen(wishes: true)));
+  testWidgets('5 adhkar', (t) => shot(t, '5_adhkar_teal', p('teal'), AdhkarListScreen(category: kAdhkar.first)));
+  testWidgets('6 listen', (t) => shot(t, '6_listen_warm', p('warm'), const ListenScreen()));
+  testWidgets('7 tasbeeh', (t) => shot(t, '7_tasbeeh_rose', p('rose'), const TasbeehScreen()));
+  testWidgets('8 qibla', (t) async {
+    final s = await settings(p('blue'));
     final q = PrayerService.qiblaFor(s.city);
     QiblaScreen.debugEvents = Stream.value(CompassEvent.fromList([q - 25, 0, 10]));
     addTearDown(() => QiblaScreen.debugEvents = null);
-    await shot(t, '9_qibla', p, const QiblaScreen());
+    await shot(t, '8_qibla_blue', p('blue'), const QiblaScreen());
   });
 }
