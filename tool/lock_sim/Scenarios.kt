@@ -62,48 +62,53 @@ fun main() {
     LockActivity().onCreate(null)
     check("الشاشة انفتحت والتلفون مقفول: تبقى", Sim.finished == 0)
 
-    // ===== أندرويد ١١ وفوق (١ ك٢ ٢٠٢٧، أحمد: «شاشة جودي بلفقل الشاشة ميشتغل» بـ HONOR) =====
+    // ===== أندرويد ١١ وفوق =====
+    // ٢ ك٢ ٢٠٢٧ (أحمد، 1.18.0: «قفل الشاشة الجودي لا يعمل»): الشاشة دائماً نافذة
+    // عادية (مو شفافة، الشفافة ما تغطي القفل)؛ القفل المتأخر تنفتح وقت رجوع الشاشة.
     fun act(): LockActivity { val a = LockActivity(); a.onCreate(null); return a }
 
-    // 9) خلل 1.17.3: زر الطاقة، بس القفل يتسجّل بعد انطفاء الشاشة (HONOR)، والمنبّه يتأخر
-    service(); Sim.locked = false; Sim.interactive = false
+    // 9) HONOR: زر الطاقة، بس القفل يتسجّل بعد انطفاء الشاشة، والمنبّه يتأخر
+    service(); android.os.Build.VERSION.SDK_INT = 34; Sim.locked = false; Sim.interactive = false
     screen(Intent.ACTION_SCREEN_OFF)
-    check("HONOR: القفل متأخر وقت الانطفاء: الشاشة تنفتح (مخفية) هسه", Sim.launches == listOf("LockActivity"))
-    var a = act()
-    check("  ... مخفية: شفافة تماماً وما تنلمس", a.hidden && Sim.alpha == 0f && Sim.notTouchable)
+    check("HONOR: القفل متأخر وقت الانطفاء: ما تنفتح فوق تطبيقه هسه", Sim.launches.isEmpty())
     Sim.locked = true                       // القفل تسجّل والشاشة بعدها منطفية
-    a.onResume()
-    check("  ... الشاشة بعدها منطفية: تبقى مخفية", a.hidden && Sim.finished == 0)
-    Sim.interactive = true; screen(Intent.ACTION_SCREEN_ON); a.onResume()
-    check("  ... رجعت الشاشة والتلفون مقفول: تبين", !a.hidden && Sim.alpha == 1f && !Sim.notTouchable && Sim.opaque == 1 && Sim.finished == 0)
+    Sim.interactive = true; screen(Intent.ACTION_SCREEN_ON)
+    check("  ... رجعت الشاشة والتلفون مقفول: تنفتح مرة وحدة", Sim.launches == listOf("LockActivity"))
+    var a = act()
+    check("  ... نافذة عادية ظاهرة (مو مخفية ولا شفافة)", !a.hidden && Sim.alpha != 0f && !Sim.notTouchable && Sim.finished == 0)
 
     // 10) خلل الرمشة (لازم ما يرجع): الشاشة انطفت وحدها وهو يتصفح، التلفون مو مقفول
-    service(); Sim.locked = false; Sim.interactive = false
-    screen(Intent.ACTION_SCREEN_OFF); a = act()
-    Sim.interactive = true; screen(Intent.ACTION_SCREEN_ON); a.onResume(); Sim.runShort()
-    check("تصفح والشاشة انطفت وحدها: تتسكّر وهي مخفية (ماكو رمشة)", Sim.finished == 1 && Sim.alpha == 0f && Sim.opaque == 0)
-    check("  ... ولا مرة بانت أو انلمست", a.hidden && Sim.notTouchable)
+    service(); android.os.Build.VERSION.SDK_INT = 34; Sim.locked = false; Sim.interactive = false
+    screen(Intent.ACTION_SCREEN_OFF)
+    Sim.interactive = true; screen(Intent.ACTION_SCREEN_ON); Sim.runShort(); Sim.runShort()
+    check("تصفح والشاشة انطفت وحدها: ما تنفتح أبد (ماكو رمشة)", Sim.launches.isEmpty())
 
-    // 11) القفل يتسجّل لحظة بعد رجوع الشاشة: إعادة الفحص القصيرة تلحقه
-    service(); Sim.locked = false; Sim.interactive = false
-    screen(Intent.ACTION_SCREEN_OFF); a = act()
-    Sim.interactive = true; a.onResume()
-    check("  القفل متأخر لحظة بعد رجوع الشاشة: ما تتسكّر فوراً", Sim.finished == 0 && a.hidden)
+    // 11) القفل يتسجّل لحظة بعد رجوع الشاشة: الفحص القصير يلحقه
+    service(); android.os.Build.VERSION.SDK_INT = 34; Sim.locked = false; Sim.interactive = false
+    screen(Intent.ACTION_SCREEN_OFF)
+    Sim.interactive = true; screen(Intent.ACTION_SCREEN_ON)
+    check("  القفل متأخر لحظة بعد رجوع الشاشة: ما تنفتح فوراً", Sim.launches.isEmpty())
     Sim.locked = true; Sim.runShort()
-    check("  ... بالفحص الثاني: تبين", !a.hidden && Sim.alpha == 1f && Sim.finished == 0)
+    check("  ... بالفحص القصير: تنفتح", Sim.launches == listOf("LockActivity"))
 
-    // 12) زر الطاقة والقفل ظاهر من الأول: تنفتح عادية (مو مخفية) مثل قبل
-    service(); Sim.locked = true; Sim.interactive = false
+    // 12) زر الطاقة والقفل ظاهر من الأول: تنفتح وقت الانطفاء، عادية
+    service(); android.os.Build.VERSION.SDK_INT = 34; Sim.locked = true; Sim.interactive = false
     screen(Intent.ACTION_SCREEN_OFF); a = act()
-    check("قفل فوري: تنفتح عادية من الأول", !a.hidden && Sim.opaque == 1 && Sim.alpha == 1f)
-    Sim.interactive = true; a.onResume()
-    check("  ... رجعت الشاشة: تبقى ظاهرة", Sim.finished == 0)
+    check("قفل فوري: تنفتح عادية من الأول", Sim.launches == listOf("LockActivity") && !a.hidden && Sim.alpha != 0f)
+    Sim.interactive = true; screen(Intent.ACTION_SCREEN_ON); a.onResume()
+    check("  ... رجعت الشاشة: تبقى ظاهرة، وما تنفتح مرة ثانية", Sim.finished == 0 && Sim.launches.size == 1)
 
-    // 13) فتح القفل وهي بعدها مخفية: تتسكّر
-    service(); Sim.locked = false; Sim.interactive = false
-    screen(Intent.ACTION_SCREEN_OFF); a = act()
-    Sim.interactive = true; screen(Intent.ACTION_USER_PRESENT)
-    check("فتح القفل وهي مخفية: تتسكّر", Sim.finished == 1)
+    // 13) فتح القفل (بصمة/وجه) قبل ما نقرر: ما تنفتح
+    service(); android.os.Build.VERSION.SDK_INT = 34; Sim.locked = false; Sim.interactive = false
+    screen(Intent.ACTION_SCREEN_OFF)
+    Sim.interactive = true; screen(Intent.ACTION_USER_PRESENT); Sim.locked = true; Sim.runShort()
+    check("فتح القفل: ما تنفتح بعدين", Sim.launches.isEmpty())
+
+    // 13ب) القفل جا والشاشة بعدها منطفية (منبّه يشتغل): تنفتح من الفحص، ورجوع الشاشة ما يفتح ثانية
+    service(); android.os.Build.VERSION.SDK_INT = 34; Sim.locked = false; Sim.interactive = false
+    screen(Intent.ACTION_SCREEN_OFF); Sim.locked = true; fireAlarm(0)
+    Sim.interactive = true; screen(Intent.ACTION_SCREEN_ON)
+    check("القفل من الفحص: تنفتح مرة وحدة بس", Sim.launches == listOf("LockActivity"))
 
     // 14) مكالمة أو مطفية من الإعدادات: ما تنفتح حتى بأندرويد ١١ وفوق
     service(); Sim.locked = false; Sim.interactive = false; Sim.inCall = true

@@ -300,7 +300,17 @@ object LockScreen {
      * (شفافة، ما تنلمس، التطبيق اللي تحتها يبين)، وأول ما ترجع الشاشة نقرر:
      * مقفول = تبين، مو مقفول = تتسكّر بدون ما يشوف شي (فما ترجع الرمشة السودة).
      */
-    fun hiddenStart(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+    fun hiddenStart(): Boolean = false
+
+    /**
+     * ٢ ك٢ ٢٠٢٧ (أحمد، 1.18.0: «قفل الشاشة الجودي لا يعمل... كل لي منزله»):
+     * طريقة 1.17.4 (نافذة شفافة مخفية وقت الانطفاء) ما تشتغل: أندرويد ما يخلي
+     * نافذة شفافة تغطي القفل، فقفل الموبايل يبقى فوكها وهي ما تبين. هسه الشاشة
+     * دائماً نافذة عادية (مو شفافة). إذا القفل يتسجّل بعد انطفاء الشاشة (HONOR)،
+     * تنفتح أول ما ترجع الشاشة والتلفون مقفول. إذا رجعت والتلفون مو مقفول، ما
+     * تنفتح أبد (فما ترجع الرمشة السودة).
+     */
+    val WAKE_RECHECK_MS = longArrayOf(150L, 300L)
 
     fun inCall(ctx: Context): Boolean {
         val am = ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return false
@@ -344,21 +354,60 @@ class LockScreenService : Service() {
      * الشاشة ما نفتح أي شي.
      */
     private fun showLock(ctx: Context) {
+        pendingWake = false
         if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
         // التلفون مو مقفول (الشاشة انطفت وحدها، أو حسّاس القرب، أو القفل
-        // يجي بعد شوية): ما نفتح فوق تطبيقه. نفحص بعدين بالمنبّه.
-        if (LockScreen.locked(ctx) || LockScreen.hiddenStart()) {
+        // يجي بعد شوية): ما نفتح فوق تطبيقه. نفحص بعدين بالمنبّه، ولما ترجع الشاشة.
+        if (LockScreen.locked(ctx)) {
             launch(ctx)
             return
         }
+        pendingWake = true
         LockScreen.scheduleCheck(ctx, 0)
+    }
+
+    /** الشاشة انطفت والتلفون بعده مو مقفول: نقرر لما ترجع الشاشة */
+    private var pendingWake = false
+    private var wakeTries = 0
+    private val wakeCheck = object : Runnable {
+        override fun run() {
+            onWake(this@LockScreenService)
+        }
+    }
+
+    /** الشاشة رجعت: إذا انقفل بعد الانطفاء، تنفتح هسه (نافذة عادية فوق القفل) */
+    private fun onWake(ctx: Context) {
+        if (!pendingWake) return
+        if (LockActivity.showing || !LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) ||
+            LockScreen.inCall(ctx)
+        ) {
+            pendingWake = false
+            return
+        }
+        if (LockScreen.locked(ctx)) {
+            pendingWake = false
+            launch(ctx)
+            return
+        }
+        // القفل ممكن يتسجّل لحظة بعد رجوع الشاشة: فحصين قصار، وبعدها نترك
+        if (wakeTries < LockScreen.WAKE_RECHECK_MS.size) {
+            main.removeCallbacks(wakeCheck)
+            main.postDelayed(wakeCheck, LockScreen.WAKE_RECHECK_MS[wakeTries++])
+        } else {
+            pendingWake = false
+        }
     }
 
     /** من فحص المنبّه: الشاشة بعدها منطفية والتلفون صار مقفول */
     fun showFromCheck(ctx: Context, attempt: Int) {
         if (!LockScreen.isOn(ctx) || !LockScreen.canOverlay(ctx) || LockScreen.inCall(ctx)) return
         if (LockScreen.interactive(ctx) || LockActivity.showing) return
-        if (LockScreen.locked(ctx)) launch(ctx) else LockScreen.scheduleCheck(ctx, attempt + 1)
+        if (LockScreen.locked(ctx)) {
+            pendingWake = false
+            launch(ctx)
+        } else {
+            LockScreen.scheduleCheck(ctx, attempt + 1)
+        }
     }
 
     private fun launch(ctx: Context) {
@@ -384,10 +433,15 @@ class LockScreenService : Service() {
                 Intent.ACTION_SCREEN_ON -> {
                     LockScreen.cancelCheck(ctx)
                     LockActivity.current?.decide()
+                    wakeTries = 0
+                    main.removeCallbacks(wakeCheck)
+                    onWake(ctx)
                 }
                 // فتح القفل: نجهّز المحرّك بعد ثواني (مو وقت الرجوع)
                 Intent.ACTION_USER_PRESENT -> {
                     LockScreen.cancelCheck(ctx)
+                    pendingWake = false
+                    main.removeCallbacks(wakeCheck)
                     LockActivity.current?.closeIfHidden()
                     main.removeCallbacks(warmTask)
                     main.postDelayed(warmTask, 3000)
@@ -648,10 +702,8 @@ class LockActivity : FlutterActivity() {
             return
         }
         current = this
-        // أندرويد ١١ وفوق: التلفون بعده مو مقفول، فنبدي مخفية لحد ما ترجع الشاشة
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            if (LockScreen.locked(this)) setTranslucent(false) else hide()
-        }
+        // (1.17.4 جانت تبدي مخفية بأندرويد ١١+، وهاي اللي منعتها تبين فوق القفل)
+        if (LockScreen.hiddenStart() && !LockScreen.locked(this)) hide()
     }
 
     override fun provideFlutterEngine(context: Context): FlutterEngine = LockScreen.engine(context)
