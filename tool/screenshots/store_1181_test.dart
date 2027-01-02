@@ -160,7 +160,7 @@ void main() {
     tmp = Directory.systemTemp.createTempSync('store');
     PathProviderPlatform.instance = _Paths(tmp.path);
   });
-  // «بس خلي كم لون» (أحمد ٢ ك٢): ٤ ألوان حقيقية من ألوان التطبيق، موزّعة على ٨ صور
+  // «بس خلي كم لون» (أحمد ٢ ك٢): «خلي صور متغيره الوانه»: كل صورة بلون حقيقي من ألوان التطبيق
   Map<String, Object> p(String c) =>
       {'language': 'ar', 'homeAllShown1173': true, 'colorTheme': c};
   testWidgets('1 home', (t) => shot(t, '1_home_teal', p('teal'), null));
@@ -168,14 +168,14 @@ void main() {
       QuranReaderScreen(initialPage: QuranService.firstPageOf(36))));
   testWidgets('3 heart', (t) => shot(t, '3_heart_rose', p('rose'), const HeartScreen()));
   testWidgets('4 wish', (t) => shot(t, '4_wish_blue', p('blue'), const HeartScreen(wishes: true)));
-  testWidgets('5 adhkar', (t) => shot(t, '5_adhkar_teal', p('teal'), AdhkarListScreen(category: kAdhkar.first)));
-  testWidgets('6 listen', (t) => shot(t, '6_listen_warm', p('warm'), const ListenScreen()));
-  testWidgets('7 tasbeeh', (t) => shot(t, '7_tasbeeh_rose', p('rose'), const TasbeehScreen()));
+  testWidgets('5 adhkar', (t) => shot(t, '5_adhkar_green', p('green'), AdhkarListScreen(category: kAdhkar.first)));
+  testWidgets('6 listen', (t) => shot(t, '6_listen_violet', p('violet'), const ListenScreen()));
+  testWidgets('7 tasbeeh', (t) => shot(t, '7_tasbeeh_gold', p('gold'), const TasbeehScreen()));
   testWidgets('8 qibla', (t) async {
-    final s = await settings(p('blue'));
+    final s = await settings(p('sky'));
     final q = PrayerService.qiblaFor(s.city);
     QiblaScreen.debugEvents = Stream.value(CompassEvent.fromList([q - 25, 0, 10]));
     addTearDown(() => QiblaScreen.debugEvents = null);
-    await shot(t, '8_qibla_blue', p('blue'), const QiblaScreen());
+    await shot(t, '8_qibla_sky', p('sky'), const QiblaScreen());
   });
 }
